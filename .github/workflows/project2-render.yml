@@ -1,0 +1,21 @@
+name: Project 2 Zero-Cost Renderer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - chore/github-ci-canary
+
+jobs:
+  render-canary:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify runner
+        run: |
+          echo "Project 2 runner is alive"
+          ffmpeg -version
+          ffprobe -version
