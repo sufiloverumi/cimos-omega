@@ -9,6 +9,7 @@ on:
 jobs:
   render-canary:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -19,8 +20,63 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Verify runner
+      - name: Render Project 2 canary
         run: |
-          echo "Project 2 runner is alive"
-          ffmpeg -version
-          ffprobe -version
+          mkdir -p output
+
+          ffmpeg -y \
+            -f lavfi -i "testsrc2=size=1080x1920:rate=30" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000" \
+            -t 5 \
+            -c:v libx264 \
+            -preset veryfast \
+            -pix_fmt yuv420p \
+            -c:a aac \
+            -b:a 128k \
+            -movflags +faststart \
+            -shortest \
+            output/project2-canary.mp4
+
+      - name: Validate MP4
+        run: |
+          WIDTH=$(ffprobe -v error \
+            -select_streams v:0 \
+            -show_entries stream=width \
+            -of csv=p=0 \
+            output/project2-canary.mp4)
+
+          HEIGHT=$(ffprobe -v error \
+            -select_streams v:0 \
+            -show_entries stream=height \
+            -of csv=p=0 \
+            output/project2-canary.mp4)
+
+          VCODEC=$(ffprobe -v error \
+            -select_streams v:0 \
+            -show_entries stream=codec_name \
+            -of csv=p=0 \
+            output/project2-canary.mp4)
+
+          ACODEC=$(ffprobe -v error \
+            -select_streams a:0 \
+            -show_entries stream=codec_name \
+            -of csv=p=0 \
+            output/project2-canary.mp4)
+
+          echo "WIDTH=$WIDTH"
+          echo "HEIGHT=$HEIGHT"
+          echo "VCODEC=$VCODEC"
+          echo "ACODEC=$ACODEC"
+
+          test "$WIDTH" = "1080"
+          test "$HEIGHT" = "1920"
+          test "$VCODEC" = "h264"
+          test "$ACODEC" = "aac"
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: project2-canary
+          path: output/project2-canary.mp4
+          if-no-files-found: error
+          retention-days: 3
