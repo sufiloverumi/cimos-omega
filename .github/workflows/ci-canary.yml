@@ -1,0 +1,12 @@
+name: GitHub CI Canary
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm runner
+        run: echo "CIMOS GitHub Actions canary passed"
