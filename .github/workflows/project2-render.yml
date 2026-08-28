@@ -73,6 +73,37 @@ jobs:
           test "$VCODEC" = "h264"
           test "$ACODEC" = "aac"
 
+      - name: Diagnose R2 endpoint
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          echo "Checking R2 endpoint configuration..."
+
+          # Cloudflare Account IDs should be 32 hexadecimal characters.
+          if [[ "$R2_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]; then
+            echo "R2_ACCOUNT_ID_FORMAT=PASS"
+          else
+            echo "::error::R2_ACCOUNT_ID_FORMAT=FAIL"
+            echo "Expected only the 32-character Cloudflare Account ID."
+            exit 1
+          fi
+
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+
+          echo "Testing TLS connection to Cloudflare R2..."
+
+          curl \
+            --silent \
+            --show-error \
+            --head \
+            --connect-timeout 15 \
+            --max-time 30 \
+            "$ENDPOINT" \
+            -o /dev/null \
+            -w 'R2_ENDPOINT_HTTP=%{http_code}\n'
+
+          echo "R2_ENDPOINT_TLS=PASS"
+
       - name: Verify R2 secrets are available
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
