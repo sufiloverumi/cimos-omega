@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-08-29T19:55:57Z",
+  "state": "PARTIALLY_BOUND",
+  "youtube_connections_verified": [
+    {
+      "connection_id": 10596993,
+      "channel_id": "UCRL1MlHlx1OfecFS914N7hQ",
+      "channel_title": "DAAS-Business",
+      "handle": "@daas-business",
+      "video_count_at_audit": 3,
+      "view_count_at_audit": 6,
+      "status": "BOUND_VERIFIED"
+    },
+    {
+      "connection_id": 10664338,
+      "channel_id": "UCeGXroNr7OPtCgjrFjIq7wg",
+      "channel_title": "DAAS LIVE Media Group LLC",
+      "handle": "@daaslivemediagroupllc",
+      "video_count_at_audit": 0,
+      "view_count_at_audit": 0,
+      "status": "BOUND_VERIFIED"
+    }
+  ],
+  "third_channel": {
+    "status": "AUTHORIZATION_PENDING",
+    "logical_profile": "consumer_tech_tips"
+  },
+  "idempotency": {
+    "desired_guard": "P2VOICE::<content_id>::V1",
+    "existing_proven_datastore_id": 135193,
+    "status": "CONNECTOR_EDIT_BLOCKED",
+    "note": "Make connector currently refuses attaching the existing data store to newly created/patched scenarios even though the same store is active in historical CIMOS scenarios. Production retries must therefore be reconciled from execution history before any retry until the guard is added in Make editor or connector support permits it."
+  },
+  "policy": {
+    "exact_finished_video_reuse": false,
+    "font_color_only_variation": false,
+    "channel_match_required": true
+  }
+}
