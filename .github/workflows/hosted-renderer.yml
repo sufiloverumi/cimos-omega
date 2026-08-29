@@ -2,6 +2,11 @@ name: CIMOS Hosted FFmpeg Renderer
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feat/hosted-ffmpeg-renderer
+    paths:
+      - ops/render_canary_trigger.txt
 
 permissions:
   contents: read
