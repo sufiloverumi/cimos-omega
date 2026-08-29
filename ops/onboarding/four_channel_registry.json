@@ -1,7 +1,8 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "gate": "CIMOS_CHANNEL_ONBOARDING",
   "autofill_empty_metadata": true,
+  "default_post_onboarding_activation_state": "STANDBY_READY",
   "channels": [
     {
       "channel_key": "DAAS-BUSINESS",
@@ -10,7 +11,8 @@
       "expected_title": "DAAS-Business",
       "expected_handle": "@daas-business",
       "profile_key": "cyber_practical",
-      "onboarding_state": "ONBOARDED"
+      "onboarding_state": "ONBOARDED",
+      "activation_state": "STANDBY_READY"
     },
     {
       "channel_key": "DAAS-LIVE-MEDIA-GROUP",
@@ -19,7 +21,8 @@
       "expected_title": "DAAS LIVE Media Group LLC",
       "expected_handle": "@daaslivemediagroupllc",
       "profile_key": "media_tech_explainer",
-      "onboarding_state": "ONBOARDED"
+      "onboarding_state": "ONBOARDED",
+      "activation_state": "STANDBY_READY"
     },
     {
       "channel_key": "DAAS-ANIMATIONS",
@@ -28,7 +31,8 @@
       "expected_title": "DAAS-Animations",
       "expected_handle": "@daas-animations",
       "profile_key": "animations",
-      "onboarding_state": "ONBOARDED"
+      "onboarding_state": "ONBOARDED",
+      "activation_state": "STANDBY_READY"
     },
     {
       "channel_key": "DAAS-LUXURY",
@@ -37,7 +41,8 @@
       "expected_title": "DAAS-Luxury",
       "expected_handle": "@daas-luxury",
       "profile_key": "luxury",
-      "onboarding_state": "ONBOARDED"
+      "onboarding_state": "ONBOARDED",
+      "activation_state": "STANDBY_READY"
     }
   ]
 }
