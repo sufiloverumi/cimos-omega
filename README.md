@@ -1,2 +1,5 @@
-# cimos-omega
-OMEGA Autonomous Media Intelligence System — CIMOS production automation and control plane
+# CIMOS OMEGA
+
+CIMOS/Omega control-plane repository.
+
+The active recovery work is isolated on `feat/cimos-control-plane-v1`.
