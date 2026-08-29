@@ -1,0 +1,62 @@
+{
+  "content_id": "P2-LIVE-20260829-001",
+  "lane": "Project 2 / cyber-defense / YouTube Shorts",
+  "state": "PUBLIC_VERIFIED",
+  "production": {
+    "scenario_id": 6073174,
+    "execution_id": "e6ef7d7125324186a365630fcd2e13eb",
+    "voice_drive_file_id": "10gmE3ZZT076WrzWT4lenyksa2Ch_2EQg",
+    "voice_sha256": "87b36b3455e6014a9d3d160aa234b015d393ab3e96b5ee0ee744ec916611d7e2"
+  },
+  "render": {
+    "primary_provider": "Creatomate",
+    "primary_result": "FAILED_EXTERNAL_402_INSUFFICIENT_CREDITS",
+    "fallback": "local deterministic motion graphics + ffmpeg",
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 56.52,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "drive_file_id": "1AILPCMCVnAzEP5eNQ4Qws4aYFfCXoVPq"
+  },
+  "qa": {
+    "passed": true,
+    "checks": ["playable", "1080x1920", "audio-present", "safe-area-readable", "original-graphics", "metadata-reviewed", "policy-reviewed"]
+  },
+  "publish": {
+    "scenario_id": 6091835,
+    "execution_id": "2f38d97fff994b09947d4a527d0cb251",
+    "provider": "youtube",
+    "video_id": "jgHxl_ZxaEU",
+    "public_url": "https://www.youtube.com/watch?v=jgHxl_ZxaEU",
+    "channel_id": "UCRL1MlHlx1OfecFS914N7hQ",
+    "channel_title": "DAAS-Business",
+    "published_at": "2026-08-29T19:33:20Z"
+  },
+  "verification": {
+    "scenario_id": 6091838,
+    "execution_id": "f48fbbddeb3c42ee9aaa79b708e5e98f",
+    "http_status": 200,
+    "upload_status": "processed",
+    "privacy_status": "public",
+    "definition": "hd",
+    "duration": "PT57S"
+  },
+  "analytics_snapshot": {
+    "captured_at": "2026-08-29T19:33:24Z",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "note": "Initial post-publication snapshot only; insufficient observation time for performance optimization."
+  },
+  "optimization": {
+    "decision": "HOLD_BASELINE_UNTIL_MEASUREMENT_WINDOW",
+    "confidence": 1.0,
+    "reason": "No meaningful performance sample exists immediately after publication; preserve baseline and re-measure after an observation window."
+  },
+  "graduation": {
+    "this_canary_counts_as_verified_cycle": true,
+    "scale_unlocked": false,
+    "reason": "Repeated verified cycles remain required by Control Plane graduation policy."
+  }
+}
