@@ -2,4 +2,4 @@
 
 CIMOS/Omega control-plane repository.
 
-The active recovery work is isolated on `feat/cimos-control-plane-v1`.
+CIMOS Control Plane v1 provides a pilot-first orchestration foundation with authoritative state, verification, analytics, audit, and configurable graduation controls.
