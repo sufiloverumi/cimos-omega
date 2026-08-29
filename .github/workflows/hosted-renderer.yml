@@ -1,0 +1,61 @@
+name: CIMOS Hosted FFmpeg Renderer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify FFmpeg runtime
+        run: ffmpeg -version
+      - name: Install CIMOS renderer
+        run: python -m pip install -e .
+      - name: Claim one render job
+        id: claim
+        env:
+          CIMOS_RENDER_CLAIM_URL: ${{ secrets.CIMOS_RENDER_CLAIM_URL }}
+          CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          url = os.environ['CIMOS_RENDER_CLAIM_URL']
+          secret = os.environ['CIMOS_RENDER_SHARED_SECRET']
+          req = urllib.request.Request(url, method='POST', data=b'{}', headers={
+              'Authorization': f'Bearer {secret}',
+              'Content-Type': 'application/json',
+              'User-Agent': 'CIMOS-Renderer/1.0',
+          })
+          try:
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  body = response.read().decode().strip()
+          except urllib.error.HTTPError as exc:
+              if exc.code == 204:
+                  body = ''
+              else:
+                  raise
+          if not body:
+              print('has_job=false')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                  fh.write('has_job=false\n')
+              raise SystemExit(0)
+          json.loads(body)
+          delimiter = 'CIMOS_JOB_EOF'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write('has_job=true\n')
+              fh.write(f'job_json<<{delimiter}\n{body}\n{delimiter}\n')
+          PY
+      - name: Render and callback
+        if: steps.claim.outputs.has_job == 'true'
+        env:
+          CIMOS_RENDER_JOB_JSON: ${{ steps.claim.outputs.job_json }}
+          CIMOS_RENDER_COMPLETE_URL: ${{ secrets.CIMOS_RENDER_COMPLETE_URL }}
+          CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
+        run: cimos-render-worker
