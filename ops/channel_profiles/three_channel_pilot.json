@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "make_credit_balance_user_verified": {"remaining": 13743, "total": 14000},
+  "reserve_fraction": 0.25,
+  "channels": [
+    {
+      "profile_id": "cyber_practical",
+      "status": "BOUND_VERIFIED",
+      "youtube_connection_id": 10596993,
+      "youtube_channel_id": "UCRL1MlHlx1OfecFS914N7hQ",
+      "youtube_channel_title": "DAAS-Business",
+      "youtube_handle": "@daas-business",
+      "audience_angle": "practical business, privacy and cybersecurity decisions",
+      "visual_theme": "dark professional cyber",
+      "typography": "bold condensed headlines with clean sans-serif support text",
+      "pacing": "direct, controlled, medium-fast",
+      "hook_rule": "lead with a concrete risk, cost or hidden setting in the first 2 seconds",
+      "narration_rule": "authoritative conversational delivery",
+      "cta_rule": "save/check/follow for practical operating tips",
+      "metadata_rule": "search-led title, concrete benefit, education category, 3-5 focused hashtags"
+    },
+    {
+      "profile_id": "media_tech_explainer",
+      "status": "BOUND_VERIFIED",
+      "youtube_connection_id": 10664338,
+      "youtube_channel_id": "UCeGXroNr7OPtCgjrFjIq7wg",
+      "youtube_channel_title": "DAAS LIVE Media Group LLC",
+      "youtube_handle": "@daaslivemediagroupllc",
+      "audience_angle": "AI media systems, creator technology and digital operations",
+      "visual_theme": "futuristic media-tech with modular interface motifs",
+      "typography": "wide modern display headlines with compact technical labels",
+      "pacing": "faster, energetic, explanatory",
+      "hook_rule": "lead with a surprising system behavior, creator-tech shift or automation result",
+      "narration_rule": "energetic explainer delivery with stronger emphasis changes",
+      "cta_rule": "follow for creator-tech systems and media automation breakdowns",
+      "metadata_rule": "technology-first title, system/application language, distinct hashtags from cyber profile"
+    },
+    {
+      "profile_id": "consumer_tech_tips",
+      "status": "UNBOUND",
+      "youtube_connection_id": null,
+      "youtube_channel_id": null,
+      "youtube_channel_title": null,
+      "youtube_handle": null,
+      "audience_angle": "simple everyday technology tips for non-technical viewers",
+      "visual_theme": "bright high-contrast consumer-tech cards",
+      "typography": "large friendly sans-serif with oversized numbered steps",
+      "pacing": "simple, quick, highly scannable",
+      "hook_rule": "lead with an everyday annoyance or immediate benefit",
+      "narration_rule": "friendly plain-language delivery",
+      "cta_rule": "save/share with someone who needs the tip",
+      "metadata_rule": "plain-language title, benefit-first phrasing, consumer-tech hashtags"
+    }
+  ],
+  "variation_guardrails": {
+    "exact_finished_video_reuse": false,
+    "font_color_only_variation_allowed": false,
+    "require_distinct_hook": true,
+    "require_distinct_script_wording": true,
+    "require_distinct_scene_sequence": true,
+    "require_distinct_metadata": true,
+    "require_channel_match_verification": true
+  }
+}
