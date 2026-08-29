@@ -1,11 +1,13 @@
 {
-  "schema_version": "1.0",
-  "observed_at": "2026-08-29T20:44:01.706Z",
+  "schema_version": "1.1",
+  "observed_at": "2026-08-29T20:50:12.363Z",
   "make_scenario_id": 6092380,
-  "make_execution_id": "826967c7c45f43e2b20bda7453d7763d",
+  "make_execution_id": "7f36dc3974b347e492cccc05c29beb5c",
   "execution_status": "success",
   "youtube_operations": 4,
   "media_publish_operations": 0,
+  "autofill_repair_execution_id": "c587bac4aba5423cb66d4439227fbfcc",
+  "autofill_repair_operations": 6,
   "channels": [
     {
       "channel_key": "DAAS-BUSINESS",
@@ -40,9 +42,9 @@
       "observed_handle": "@daas-animations",
       "identity_match": true,
       "connection_usable": true,
-      "branding_description_present": false,
-      "final_state": "HOLD",
-      "reason": "Channel description/branding metadata is empty; metadata readiness gate is not satisfied."
+      "branding_description_present": true,
+      "autofill_applied": true,
+      "final_state": "ONBOARDED"
     },
     {
       "channel_key": "DAAS-LUXURY",
@@ -53,9 +55,9 @@
       "observed_handle": "@daas-luxury",
       "identity_match": true,
       "connection_usable": true,
-      "branding_description_present": false,
-      "final_state": "HOLD",
-      "reason": "Channel description/branding metadata is empty; metadata readiness gate is not satisfied."
+      "branding_description_present": true,
+      "autofill_applied": true,
+      "final_state": "ONBOARDED"
     }
   ]
 }
