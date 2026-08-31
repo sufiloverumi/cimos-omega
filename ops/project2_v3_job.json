@@ -1,16 +1,21 @@
 {
-  "content_id": "P3-004",
-  "voice_url": "https://drive.google.com/uc?export=download&id=1VEVwyY0OQG45bwiBpNsljrmXwa9GPGLG",
-  "script": "Your Unique Entity ID does not mean your SAM.gov registration stays active forever. SAM.gov says an entity registration must be renewed every 365 days to remain active. That distinction matters because the UEI itself does not expire, but your active registration can. If you plan to bid on federal contracts or apply directly for federal awards, an expired registration can become a real operational problem. Do not wait until the last day. SAM.gov also warns that a registration or renewal can take up to ten business days to become active, and validation issues can take longer. A better process is to put a renewal checkpoint on your calendar well before expiration, confirm your legal business name and address, tax information, points of contact and representations, then submit early enough to fix validation errors. The takeaway: protect your eligibility by managing the registration date, not just the UEI number. Save this and check your SAM expiration date before your next proposal cycle.",
-  "hook": "Your UEI does not mean your SAM.gov registration stays active forever.",
-  "title": "SAM.gov Renewal: The 365-Day Rule",
-  "description": "SAM.gov says entity registrations must be renewed every 365 days to stay active. This Short explains why a permanent UEI is not the same thing as a permanently active registration.",
-  "output_key": "v3/P3-004_sam_gov_renewal_365_day_rule.mp4",
+  "content_id": "P3-005",
+  "voice_url": "https://drive.google.com/uc?export=download&id=1VMP8WVTLcvLv7lgDRyz3LgQ7RiWDqk4G",
+  "script": "The six-hundred-dollar 1099 rule you remember is not the full 2026 rule. For many business payments that fall under Form 1099-NEC, including services performed by a nonemployee, the IRS says the reporting threshold for payments made in 2026 increased to two thousand dollars. Before 2026, that threshold was six hundred. But do not turn that into ‘anything under two thousand never needs reporting.’ If you withheld federal income tax under backup withholding rules, the IRS can still require a Form 1099-NEC regardless of the payment amount. And different information returns can have different rules, so contractor payments, payment-app transactions, rent, interest and other categories should not all be treated as the same form. The practical move is to collect a W-9 before paying a contractor, track annual totals by payee, identify the payment type, and use the correct form rules at year-end. What changed most for your business in 2026: contractor volume or payment methods? Comment with the one you want broken down next.",
+  "hook": "The six-hundred-dollar 1099 rule you remember is not the full 2026 rule.",
+  "title": "1099-NEC Threshold Changed to $2,000 in 2026",
+  "description": "For many Form 1099-NEC payments made in 2026, the IRS reporting threshold increased from $600 to $2,000. Backup withholding can still create a filing requirement regardless of amount.",
+  "output_key": "v3/P3-005_1099_nec_threshold_2000_v3.mp4",
   "visual_profile": {
     "background": "111827",
     "foreground": "ffffff",
     "accent": "a78bfa"
   },
-  "trigger_nonce": "2026-08-31T06:06:36-07:00",
-  "canonical_voice_file_id": "1VEVwyY0OQG45bwiBpNsljrmXwa9GPGLG"
+  "trigger_nonce": "2026-08-31T09:09:00-07:00",
+  "canonical_voice_file_id": "1VMP8WVTLcvLv7lgDRyz3LgQ7RiWDqk4G",
+  "fallback_drive_master_file_id": "1lgA6fRnJer0VnCP_Uf4rO8rwy0sCjRuM",
+  "fallback_media_url": "https://drive.google.com/uc?id=1lgA6fRnJer0VnCP_Uf4rO8rwy0sCjRuM&export=download",
+  "fallback_media_http_status": 200,
+  "fallback_media_bytes": 1408137,
+  "fallback_ffprobe": "1080x1920 H.264/AAC 71.0s"
 }
