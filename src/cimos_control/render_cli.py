@@ -44,6 +44,16 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence) -> dict:
                 "thumbnail_promise": job.thumbnail_promise,
             }
         )
+    if job.monetization_type:
+        metadata.update(
+            {
+                "monetization_type": job.monetization_type,
+                "affiliate_provider": job.affiliate_provider,
+                "affiliate_url": job.affiliate_url,
+                "cta_variant": job.cta_variant,
+                "affiliate_disclosure": job.affiliate_disclosure,
+            }
+        )
     metadata.update(build_vnext_completion_quality(job, evidence))
     return metadata
 
