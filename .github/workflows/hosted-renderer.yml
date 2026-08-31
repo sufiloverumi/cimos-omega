@@ -1,6 +1,9 @@
 name: CIMOS Hosted FFmpeg Renderer
 
 on:
+  push:
+    paths:
+      - 'ops/render_trigger.txt'
   schedule:
     - cron: '10 * * * *'
 
