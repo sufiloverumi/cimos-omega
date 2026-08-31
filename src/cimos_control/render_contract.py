@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from .quality_contract import PRE_RENDER_GATES, QUALITY_STANDARD
+
 
 ALLOWED_CHANNEL_KEYS = {
     "DAAS-BUSINESS",
@@ -26,6 +28,19 @@ def _required_text(data: dict[str, Any], key: str) -> str:
     return value.strip()
 
 
+def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
+    raw = data.get("quality_evidence")
+    if not isinstance(raw, dict):
+        raise RenderContractError("quality_evidence must be an object for VNext jobs")
+    normalized: dict[str, str] = {}
+    for gate in PRE_RENDER_GATES:
+        value = raw.get(gate)
+        normalized[gate] = value.strip().upper() if isinstance(value, str) else "UNKNOWN"
+        if normalized[gate] != "PASS":
+            raise RenderContractError(f"{gate} must be PASS before render")
+    return {str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN") for key, value in raw.items()}
+
+
 @dataclass(frozen=True)
 class RenderJob:
     content_id: str
@@ -39,6 +54,12 @@ class RenderJob:
     publish_slot: str
     attempt: int
     claim_token: str
+    quality_standard: str | None = None
+    quality_evidence: dict[str, str] | None = None
+
+    @property
+    def vnext_required(self) -> bool:
+        return self.quality_standard == QUALITY_STANDARD
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "RenderJob":
@@ -65,7 +86,29 @@ class RenderJob:
         attempt = data.get("attempt")
         if not isinstance(attempt, int) or isinstance(attempt, bool) or attempt < 1:
             raise RenderContractError("attempt must be a positive integer")
-        return cls(content_id, channel_key, voice_url, script, scene_manifest, visual_profile, title, description, publish_slot, attempt, claim_token)
+
+        quality_standard = data.get("quality_standard")
+        quality_evidence: dict[str, str] | None = None
+        if quality_standard is not None:
+            if quality_standard != QUALITY_STANDARD:
+                raise RenderContractError("quality_standard is not supported")
+            quality_evidence = _normalize_quality_evidence(data)
+
+        return cls(
+            content_id,
+            channel_key,
+            voice_url,
+            script,
+            scene_manifest,
+            visual_profile,
+            title,
+            description,
+            publish_slot,
+            attempt,
+            claim_token,
+            quality_standard,
+            quality_evidence,
+        )
 
 
 @dataclass(frozen=True)
