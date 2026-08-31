@@ -1,0 +1,135 @@
+name: Project 2 V3 Hosted Renderer
+
+on:
+  push:
+    paths:
+      - 'ops/project2_v3_job.json'
+      - '.github/workflows/project2-v3-render.yml'
+  schedule:
+    - cron: '20 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project2-v3-hosted-renderer
+  cancel-in-progress: false
+
+jobs:
+  render-one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R2_BUCKET: daas-tiktok-media
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ensure FFmpeg runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Validate R2 credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID"
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+      - name: Install renderer
+        run: python -m pip install -e .
+      - name: Read V3 job
+        id: job
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          p=json.load(open('ops/project2_v3_job.json'))
+          required=['content_id','voice_url','script','title','description','output_key']
+          for k in required:
+              if not isinstance(p.get(k),str) or not p[k].strip():
+                  raise SystemExit(f'missing {k}')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for k in ['content_id','voice_url','output_key']:
+                  f.write(f"{k}={p[k]}\n")
+          PY
+      - name: Check R2 idempotency
+        id: r2check
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          if aws s3api head-object --bucket "$R2_BUCKET" --key "${{ steps.job.outputs.output_key }}" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
+            echo 'exists=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'exists=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Render canonical V3 master
+        if: steps.r2check.outputs.exists != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, urllib.request
+          from cimos_control.render_contract import RenderJob
+          from cimos_control.render_worker import render_job
+          p=json.load(open('ops/project2_v3_job.json'))
+          job=RenderJob.from_dict({
+            'content_id':p['content_id'],
+            'channel_key':'DAAS-BUSINESS',
+            'voice_url':p['voice_url'],
+            'script':p['script'],
+            'scene_manifest':[{'text':p.get('hook') or p['title']}],
+            'visual_profile':p.get('visual_profile') or {'background':'08111f','foreground':'ffffff','accent':'38bdf8'},
+            'title':p['title'],
+            'description':p['description'],
+            'publish_slot':'09:15',
+            'attempt':1,
+            'claim_token':'project2-'+p['content_id'].lower()+'-render-v1'
+          })
+          voice=pathlib.Path('/tmp/project2-voice')
+          out=pathlib.Path('/tmp/project2-master.mp4')
+          req=urllib.request.Request(job.voice_url,headers={'User-Agent':'Project2-Renderer/1.0'})
+          with urllib.request.urlopen(req,timeout=60) as r, voice.open('wb') as f:
+              while True:
+                  b=r.read(1024*1024)
+                  if not b: break
+                  f.write(b)
+          ev=render_job(job,voice,out)
+          if not ev.passed: raise SystemExit('QA failed')
+          print(json.dumps(ev.__dict__,sort_keys=True))
+          PY
+      - name: Upload canonical master to R2
+        if: steps.r2check.outputs.exists != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp /tmp/project2-master.mp4 "s3://${R2_BUCKET}/${{ steps.job.outputs.output_key }}" --endpoint-url "$ENDPOINT" --content-type video/mp4
+      - name: Verify public media
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="${R2_PUBLIC_BASE}/${{ steps.job.outputs.output_key }}"
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -L -sS -o /dev/null -w '%{http_code}' "$URL" || true)
+            if [ "$code" = '200' ]; then
+              echo "verified=$URL"
+              exit 0
+            fi
+            sleep $((attempt*5))
+          done
+          echo 'public verification failed' >&2
+          exit 1
