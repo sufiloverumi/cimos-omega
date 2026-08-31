@@ -36,6 +36,14 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence) -> dict:
         "claim_token": job.claim_token,
         "evidence": asdict(evidence),
     }
+    if job.vnext_required:
+        metadata.update(
+            {
+                "viewer_intent": job.viewer_intent,
+                "seo_primary_query": job.seo_primary_query,
+                "thumbnail_promise": job.thumbnail_promise,
+            }
+        )
     metadata.update(build_vnext_completion_quality(job, evidence))
     return metadata
 
