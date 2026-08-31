@@ -1,0 +1,51 @@
+{
+  "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
+  "status": "LOCKED",
+  "scope": "all newly-created DAAS/CIMOS autonomous content identities after project cutover",
+  "grandfather": ["PUBLISHED", "READY", "INTENTIONALLY_IN_FLIGHT"],
+  "flow": [
+    "DISCOVER",
+    "INTENT_SEO",
+    "SCRIPT",
+    "SCRIPT_QA",
+    "VOICE",
+    "VOICE_QA",
+    "VISUAL_PLAN",
+    "RENDER",
+    "AV_QA",
+    "PACKAGE",
+    "SEO_QA",
+    "PUBLISH",
+    "VERIFY",
+    "ANALYTICS",
+    "LEARN",
+    "OPTIMIZE"
+  ],
+  "script_stages": ["HOOK", "PROMISE", "VALUE_FAST", "EVIDENCE", "RETENTION_LOOP", "PAYOFF", "CTA"],
+  "mandatory_gates": [
+    "INTENT_QA",
+    "SCRIPT_QA",
+    "VOICE_QA",
+    "VISUAL_QA",
+    "FORMAT_QA",
+    "CAPTION_QA",
+    "AUDIO_QA",
+    "SEO_QA",
+    "METADATA_QA",
+    "RIGHTS_QA",
+    "POLICY_QA",
+    "ORIGINALITY_QA"
+  ],
+  "pre_render_gates": ["INTENT_QA", "SCRIPT_QA", "VOICE_QA", "VISUAL_QA"],
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "required_audio": true,
+    "positive_duration": true,
+    "positive_file_size": true
+  },
+  "intent_alignment_rule": "viewer_intent == script_promise == video_content == title_promise == thumbnail_promise",
+  "publish_rule": "post-cutover VNext content requires READY and VNEXT_CERTIFIED=true",
+  "quality_failure_status": "HOLD_QUALITY"
+}
