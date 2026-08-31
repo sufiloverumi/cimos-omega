@@ -38,7 +38,10 @@ def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
         normalized[gate] = value.strip().upper() if isinstance(value, str) else "UNKNOWN"
         if normalized[gate] != "PASS":
             raise RenderContractError(f"{gate} must be PASS before render")
-    return {str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN") for key, value in raw.items()}
+    return {
+        str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN")
+        for key, value in raw.items()
+    }
 
 
 @dataclass(frozen=True)
@@ -56,6 +59,9 @@ class RenderJob:
     claim_token: str
     quality_standard: str | None = None
     quality_evidence: dict[str, str] | None = None
+    viewer_intent: str | None = None
+    seo_primary_query: str | None = None
+    thumbnail_promise: str | None = None
 
     @property
     def vnext_required(self) -> bool:
@@ -89,10 +95,16 @@ class RenderJob:
 
         quality_standard = data.get("quality_standard")
         quality_evidence: dict[str, str] | None = None
+        viewer_intent: str | None = None
+        seo_primary_query: str | None = None
+        thumbnail_promise: str | None = None
         if quality_standard is not None:
             if quality_standard != QUALITY_STANDARD:
                 raise RenderContractError("quality_standard is not supported")
             quality_evidence = _normalize_quality_evidence(data)
+            viewer_intent = _required_text(data, "viewer_intent")
+            seo_primary_query = _required_text(data, "seo_primary_query")
+            thumbnail_promise = _required_text(data, "thumbnail_promise")
 
         return cls(
             content_id,
@@ -108,6 +120,9 @@ class RenderJob:
             claim_token,
             quality_standard,
             quality_evidence,
+            viewer_intent,
+            seo_primary_query,
+            thumbnail_promise,
         )
 
 
@@ -124,4 +139,12 @@ class RenderEvidence:
 
     @property
     def passed(self) -> bool:
-        return self.width == 1080 and self.height == 1920 and self.video_codec.lower() in {"h264", "avc1"} and self.has_audio and bool(self.audio_codec) and self.duration_seconds > 0 and self.file_size > 0
+        return (
+            self.width == 1080
+            and self.height == 1920
+            and self.video_codec.lower() in {"h264", "avc1"}
+            and self.has_audio
+            and bool(self.audio_codec)
+            and self.duration_seconds > 0
+            and self.file_size > 0
+        )
