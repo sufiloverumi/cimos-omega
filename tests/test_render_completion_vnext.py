@@ -36,9 +36,10 @@ def test_legacy_completion_shape_remains_compatible():
     metadata = build_completion_metadata(_legacy_job(), _evidence())
     assert metadata["content_id"] == "CIMOS-TEST-001"
     assert "quality_standard" not in metadata
+    assert "viewer_intent" not in metadata
 
 
-def test_vnext_completion_includes_quality_version_and_av_gates():
+def test_vnext_completion_includes_quality_version_av_gates_and_intent_metadata():
     payload = {
         "content_id": "CIMOS-TEST-002",
         "channel_key": "DAAS-CLIPS",
@@ -52,6 +53,9 @@ def test_vnext_completion_includes_quality_version_and_av_gates():
         "attempt": 1,
         "claim_token": "claim-2",
         "quality_standard": QUALITY_STANDARD,
+        "viewer_intent": "Understand the satisfying mechanics of small systems",
+        "seo_primary_query": "satisfying engineering systems",
+        "thumbnail_promise": "3 tiny systems working perfectly",
         "quality_evidence": {
             "INTENT_QA": "PASS",
             "SCRIPT_QA": "PASS",
@@ -70,3 +74,6 @@ def test_vnext_completion_includes_quality_version_and_av_gates():
     assert metadata["quality_gates"]["FORMAT_QA"] == "PASS"
     assert metadata["quality_gates"]["AUDIO_QA"] == "PASS"
     assert metadata["vnext_certification_candidate"] is True
+    assert metadata["viewer_intent"] == payload["viewer_intent"]
+    assert metadata["seo_primary_query"] == payload["seo_primary_query"]
+    assert metadata["thumbnail_promise"] == payload["thumbnail_promise"]
