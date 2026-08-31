@@ -9,8 +9,10 @@ import urllib.request
 from dataclasses import asdict
 from pathlib import Path
 
+from .quality_runtime import build_vnext_completion_quality
 from .render_contract import RenderEvidence, RenderJob
 from .render_worker import render_job
+
 
 def load_job_from_environment() -> RenderJob:
     raw = os.environ.get("CIMOS_RENDER_JOB_JSON")
@@ -22,33 +24,71 @@ def load_job_from_environment() -> RenderJob:
         raise RuntimeError("CIMOS_RENDER_JOB_JSON is invalid JSON") from exc
     return RenderJob.from_dict(payload)
 
+
 def build_completion_metadata(job: RenderJob, evidence: RenderEvidence) -> dict:
-    return {"content_id": job.content_id, "channel_key": job.channel_key, "publish_slot": job.publish_slot, "title": job.title, "description": job.description, "attempt": job.attempt, "claim_token": job.claim_token, "evidence": asdict(evidence)}
+    metadata = {
+        "content_id": job.content_id,
+        "channel_key": job.channel_key,
+        "publish_slot": job.publish_slot,
+        "title": job.title,
+        "description": job.description,
+        "attempt": job.attempt,
+        "claim_token": job.claim_token,
+        "evidence": asdict(evidence),
+    }
+    metadata.update(build_vnext_completion_quality(job, evidence))
+    return metadata
+
 
 def _download(url: str, destination: Path) -> None:
-    request = urllib.request.Request(url, headers={"User-Agent":"CIMOS-Renderer/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "CIMOS-Renderer/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response, destination.open("wb") as handle:
         while True:
-            chunk = response.read(1024*1024)
+            chunk = response.read(1024 * 1024)
             if not chunk:
                 break
             handle.write(chunk)
 
-def _multipart(metadata: dict, file_path: Path) -> tuple[bytes,str]:
+
+def _multipart(metadata: dict, file_path: Path) -> tuple[bytes, str]:
     boundary = f"----CIMOS{secrets.token_hex(12)}"
     parts: list[bytes] = []
     meta_json = json.dumps(metadata, separators=(",", ":")).encode()
-    parts.extend([f"--{boundary}\r\n".encode(), b'Content-Disposition: form-data; name="metadata"\r\n', b"Content-Type: application/json\r\n\r\n", meta_json, b"\r\n"])
+    parts.extend([
+        f"--{boundary}\r\n".encode(),
+        b'Content-Disposition: form-data; name="metadata"\r\n',
+        b"Content-Type: application/json\r\n\r\n",
+        meta_json,
+        b"\r\n",
+    ])
     mime = mimetypes.guess_type(file_path.name)[0] or "application/octet-stream"
-    parts.extend([f"--{boundary}\r\n".encode(), f'Content-Disposition: form-data; name="file"; filename="{file_path.name}"\r\n'.encode(), f"Content-Type: {mime}\r\n\r\n".encode(), file_path.read_bytes(), b"\r\n", f"--{boundary}--\r\n".encode()])
+    parts.extend([
+        f"--{boundary}\r\n".encode(),
+        f'Content-Disposition: form-data; name="file"; filename="{file_path.name}"\r\n'.encode(),
+        f"Content-Type: {mime}\r\n\r\n".encode(),
+        file_path.read_bytes(),
+        b"\r\n",
+        f"--{boundary}--\r\n".encode(),
+    ])
     return b"".join(parts), boundary
 
+
 def _post_completion(url: str, secret: str, metadata: dict, file_path: Path) -> None:
-    body,boundary = _multipart(metadata,file_path)
-    request = urllib.request.Request(url,data=body,method="POST",headers={"Authorization":f"Bearer {secret}","Content-Type":f"multipart/form-data; boundary={boundary}","User-Agent":"CIMOS-Renderer/1.0"})
+    body, boundary = _multipart(metadata, file_path)
+    request = urllib.request.Request(
+        url,
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {secret}",
+            "Content-Type": f"multipart/form-data; boundary={boundary}",
+            "User-Agent": "CIMOS-Renderer/1.0",
+        },
+    )
     with urllib.request.urlopen(request, timeout=120) as response:
         if response.status < 200 or response.status >= 300:
             raise RuntimeError(f"completion callback failed with HTTP {response.status}")
+
 
 def main() -> int:
     job = load_job_from_environment()
@@ -64,8 +104,9 @@ def main() -> int:
         output_path = work / f"{job.content_id}-attempt-{job.attempt}.mp4"
         _download(job.voice_url, voice_path)
         evidence = render_job(job, voice_path, output_path)
-        _post_completion(complete_url, shared_secret, build_completion_metadata(job,evidence), output_path)
+        _post_completion(complete_url, shared_secret, build_completion_metadata(job, evidence), output_path)
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
