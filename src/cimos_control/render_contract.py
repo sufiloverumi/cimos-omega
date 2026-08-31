@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from .affiliate_contract import AffiliateContractError, validate_affiliate_payload
 from .quality_contract import PRE_RENDER_GATES, QUALITY_STANDARD
 
 
@@ -62,6 +63,11 @@ class RenderJob:
     viewer_intent: str | None = None
     seo_primary_query: str | None = None
     thumbnail_promise: str | None = None
+    monetization_type: str | None = None
+    affiliate_provider: str | None = None
+    affiliate_url: str | None = None
+    cta_variant: str | None = None
+    affiliate_disclosure: str | None = None
 
     @property
     def vnext_required(self) -> bool:
@@ -106,6 +112,31 @@ class RenderJob:
             seo_primary_query = _required_text(data, "seo_primary_query")
             thumbnail_promise = _required_text(data, "thumbnail_promise")
 
+        raw_monetization_type = data.get("monetization_type")
+        monetization_type = (
+            str(raw_monetization_type).strip().upper()
+            if raw_monetization_type is not None and str(raw_monetization_type).strip()
+            else None
+        )
+        affiliate_provider: str | None = None
+        affiliate_url: str | None = None
+        cta_variant: str | None = None
+        affiliate_disclosure: str | None = None
+        has_affiliate_fields = any(
+            data.get(key) not in (None, "")
+            for key in ("affiliate_provider", "affiliate_url", "cta_variant", "affiliate_disclosure")
+        )
+        if monetization_type == "AFFILIATE" or has_affiliate_fields:
+            try:
+                affiliate = validate_affiliate_payload(data)
+            except AffiliateContractError as exc:
+                raise RenderContractError(f"affiliate contract invalid: {exc}") from exc
+            monetization_type = affiliate.monetization_type
+            affiliate_provider = affiliate.affiliate_provider
+            affiliate_url = affiliate.affiliate_url
+            cta_variant = affiliate.cta_variant
+            affiliate_disclosure = affiliate.affiliate_disclosure
+
         return cls(
             content_id,
             channel_key,
@@ -123,6 +154,11 @@ class RenderJob:
             viewer_intent,
             seo_primary_query,
             thumbnail_promise,
+            monetization_type,
+            affiliate_provider,
+            affiliate_url,
+            cta_variant,
+            affiliate_disclosure,
         )
 
 
