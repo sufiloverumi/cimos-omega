@@ -11,6 +11,8 @@ _CHANNEL_DEFAULTS = {
     "DAAS-LIVE-MEDIA-GROUP": {"background": "101028", "foreground": "f8fafc", "accent": "a78bfa"},
     "DAAS-ANIMATIONS": {"background": "172554", "foreground": "fefce8", "accent": "facc15"},
     "DAAS-LUXURY": {"background": "120f0a", "foreground": "fff7d6", "accent": "d4af37"},
+    "DAAS-CLIPS": {"background": "0b1220", "foreground": "f8fafc", "accent": "22d3ee"},
+    "SIGNAL-FILES": {"background": "050816", "foreground": "f8fafc", "accent": "8b5cf6"},
 }
 
 def _hex(value: object, fallback: str) -> str:
