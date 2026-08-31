@@ -21,15 +21,31 @@ concurrency:
 jobs:
   render-one:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install FFmpeg runtime
+      - name: Ensure FFmpeg runtime
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          set -euo pipefail
+          if command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -version | head -n 1
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            echo "FFmpeg install attempt ${attempt}/3"
+            if sudo apt-get update && sudo apt-get install -y ffmpeg; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "FFmpeg installation failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep $((attempt * 10))
+          done
       - name: Verify FFmpeg runtime
         run: ffmpeg -version
       - name: Install CIMOS renderer
@@ -41,7 +57,7 @@ jobs:
           CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.error, urllib.request
           url = os.environ['CIMOS_RENDER_CLAIM_URL']
           secret = os.environ['CIMOS_RENDER_SHARED_SECRET']
           req = urllib.request.Request(url, method='POST', data=b'{}', headers={
