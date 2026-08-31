@@ -4,9 +4,19 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '10 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'ops/render_trigger.txt'
+      - '.github/workflows/hosted-renderer.yml'
 
 permissions:
   contents: read
+
+concurrency:
+  group: cimos-hosted-renderer
+  cancel-in-progress: false
 
 jobs:
   render-one:
