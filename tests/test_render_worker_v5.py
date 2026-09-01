@@ -1,0 +1,39 @@
+from pathlib import Path
+
+from cimos_control.render_contract import RenderJob
+from cimos_control.render_worker import build_ffmpeg_command
+
+
+def _job() -> RenderJob:
+    return RenderJob(
+        job_id="v5-test",
+        channel_key="DAAS-ANIMATIONS",
+        script="Hook. Beat two. Beat three. Beat four.",
+        voice_url="https://example.com/voice.mp3",
+        scene_manifest=[
+            {"text": "Hook", "kind": "orbit"},
+            {"text": "Beat two", "kind": "alerts"},
+            {"text": "Beat three", "kind": "chart"},
+            {"text": "Beat four", "kind": "loop"},
+        ],
+        visual_profile={},
+        output_filename="v5-test.mp4",
+    )
+
+
+def test_v5_renderer_is_exact_vertical_short_and_uses_multiple_scene_inputs(tmp_path: Path):
+    cmd = build_ffmpeg_command(_job(), tmp_path / "voice.mp3", tmp_path / "out.mp4")
+    joined = " ".join(cmd)
+    assert "1080x1920" in joined
+    assert "-r 30" in joined
+    assert "libx264" in joined
+    assert "aac" in joined
+    assert "xfade" in joined
+    assert "drawbox=x=80:y=240:w=920:h=12" not in joined
+
+
+def test_v5_renderer_uses_all_manifest_beats_not_only_first(tmp_path: Path):
+    cmd = build_ffmpeg_command(_job(), tmp_path / "voice.mp3", tmp_path / "out.mp4")
+    joined = " ".join(cmd)
+    for text in ("Hook", "Beat two", "Beat three", "Beat four"):
+        assert text in joined
