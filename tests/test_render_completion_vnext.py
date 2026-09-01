@@ -13,7 +13,7 @@ def _legacy_job():
         "visual_profile": {},
         "title": "A valid title #Shorts",
         "description": "A valid description",
-        "publish_slot": "09:15",
+        "publish_slot": "08:30",
         "attempt": 1,
         "claim_token": "claim-1",
     })
@@ -26,7 +26,7 @@ def _evidence():
         video_codec="h264",
         audio_codec="aac",
         has_audio=True,
-        duration_seconds=45.0,
+        duration_seconds=60.0,
         file_size=123456,
         output_path="/tmp/out.mp4",
     )
@@ -49,7 +49,7 @@ def test_vnext_completion_includes_quality_version_av_gates_and_intent_metadata(
         "visual_profile": {},
         "title": "A valid title #Shorts",
         "description": "A valid description",
-        "publish_slot": "09:15",
+        "publish_slot": "08:30",
         "attempt": 1,
         "claim_token": "claim-2",
         "quality_standard": QUALITY_STANDARD,
