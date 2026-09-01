@@ -26,7 +26,8 @@ def _hex(value: object, fallback: str) -> str:
 
 
 def _escape_drawtext(text: str) -> str:
-    return text.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'").replace("%", "\\%").replace("\n", " ")
+    normalized = text.replace("'", "’")
+    return normalized.replace("\\", "\\\\").replace(":", "\\:").replace("%", "\\%").replace("\n", " ")
 
 
 def _visuals(job: RenderJob) -> dict[str, str]:
