@@ -14,7 +14,7 @@ def base_payload():
         "visual_profile": {},
         "title": "A valid title #Shorts",
         "description": "A valid description",
-        "publish_slot": "09:15",
+        "publish_slot": "08:30",
         "attempt": 1,
         "claim_token": "claim-1",
     }
@@ -38,6 +38,21 @@ def vnext_payload():
 def test_legacy_payload_still_parses():
     job = RenderJob.from_dict(base_payload())
     assert job.vnext_required is False
+
+
+def test_new_publish_slots_are_allowed():
+    for slot in ("08:30", "10:00", "11:30"):
+        payload = base_payload()
+        payload["publish_slot"] = slot
+        assert RenderJob.from_dict(payload).publish_slot == slot
+
+
+def test_old_publish_slots_are_rejected():
+    for slot in ("09:15", "13:15", "18:15"):
+        payload = base_payload()
+        payload["publish_slot"] = slot
+        with pytest.raises(RenderContractError):
+            RenderJob.from_dict(payload)
 
 
 def test_vnext_requires_exact_standard_pre_render_passes_and_intent_metadata():
