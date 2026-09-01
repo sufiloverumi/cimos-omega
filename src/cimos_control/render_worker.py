@@ -52,24 +52,24 @@ def _scene_texts(job: RenderJob) -> list[str]:
 
 
 def build_ffmpeg_command(job: RenderJob, voice_path: Path, output_path: Path) -> list[str]:
-    """Build the approved V5 full-canvas, multi-scene, zero-credit Shorts render."""
+    """Build the approved V5 full-canvas, multi-scene, zero-credit 60-second Shorts render."""
     visuals = _visuals(job)
     texts = _scene_texts(job)
     count = len(texts)
-    scene_seconds = 3.2
+    target_seconds = 60.0
     transition = 0.30
+    scene_seconds = (target_seconds + transition * (count - 1)) / count
 
     command: list[str] = ["ffmpeg", "-y"]
     for index in range(count):
         color = visuals["background"] if index % 2 == 0 else visuals["accent"]
-        command += ["-f", "lavfi", "-t", str(scene_seconds), "-i", f"color=c=#{color}:s=1080x1920:r=30"]
+        command += ["-f", "lavfi", "-t", f"{scene_seconds:.3f}", "-i", f"color=c=#{color}:s=1080x1920:r=30"]
     command += ["-i", str(voice_path)]
 
     filters: list[str] = []
     for index, text in enumerate(texts):
         primary = visuals["accent"] if index % 2 == 0 else visuals["accent2"]
         escaped = _escape_drawtext(text)
-        # Full canvas: animated decorative geometry plus mobile-safe kinetic copy; no inner black card.
         filters.append(
             f"[{index}:v]"
             f"drawbox=x='80+40*sin(t*1.4)':y='300+35*cos(t)':w=300:h=300:color=#{primary}@0.28:t=fill,"
@@ -87,16 +87,17 @@ def build_ffmpeg_command(job: RenderJob, voice_path: Path, output_path: Path) ->
     offset = scene_seconds - transition
     for index in range(1, count):
         out = f"[x{index}]"
-        filters.append(f"{previous}[s{index}]xfade=transition=fade:duration={transition}:offset={offset:.2f}{out}")
+        filters.append(f"{previous}[s{index}]xfade=transition=fade:duration={transition}:offset={offset:.3f}{out}")
         previous = out
         offset += scene_seconds - transition
     filters.append(f"{previous}format=yuv420p[vout]")
+    filters.append(f"[{count}:a:0]apad=pad_dur=60,atrim=duration=60[aout]")
 
     command += [
         "-filter_complex", ";".join(filters),
-        "-map", "[vout]", "-map", f"{count}:a:0",
+        "-map", "[vout]", "-map", "[aout]",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "20", "-r", "30",
-        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(output_path),
+        "-c:a", "aac", "-b:a", "192k", "-t", "60", "-movflags", "+faststart", str(output_path),
     ]
     return command
 
