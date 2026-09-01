@@ -6,10 +6,10 @@ from cimos_control.render_worker import build_ffmpeg_command
 
 def _job() -> RenderJob:
     return RenderJob(
-        job_id="v5-test",
+        content_id="v5-test",
         channel_key="DAAS-ANIMATIONS",
-        script="Hook. Beat two. Beat three. Beat four.",
         voice_url="https://example.com/voice.mp3",
+        script="Hook. Beat two. Beat three. Beat four.",
         scene_manifest=[
             {"text": "Hook", "kind": "orbit"},
             {"text": "Beat two", "kind": "alerts"},
@@ -17,7 +17,11 @@ def _job() -> RenderJob:
             {"text": "Beat four", "kind": "loop"},
         ],
         visual_profile={},
-        output_filename="v5-test.mp4",
+        title="V5 test",
+        description="V5 renderer test",
+        publish_slot="09:15",
+        attempt=1,
+        claim_token="test-claim",
     )
 
 
