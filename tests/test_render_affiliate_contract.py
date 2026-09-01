@@ -16,7 +16,7 @@ def _payload():
         "visual_profile": {},
         "title": "Natural AI Voice QA #Shorts",
         "description": "Useful editorial content with a disclosed affiliate link.",
-        "publish_slot": "13:15",
+        "publish_slot": "10:00",
         "attempt": 1,
         "claim_token": "aff-claim-1",
         "quality_standard": QUALITY_STANDARD,
@@ -50,7 +50,7 @@ def _evidence():
         video_codec="h264",
         audio_codec="aac",
         has_audio=True,
-        duration_seconds=45.0,
+        duration_seconds=60.0,
         file_size=123456,
         output_path="/tmp/out.mp4",
     )
