@@ -95,7 +95,7 @@ jobs:
             'visual_profile':p.get('visual_profile') or {'background':'08111f','foreground':'ffffff','accent':'38bdf8'},
             'title':p['title'],
             'description':p['description'],
-            'publish_slot':'09:15',
+            'publish_slot':'08:30',
             'attempt':1,
             'claim_token':'project2-'+p['content_id'].lower()+'-render-v1'
           })
