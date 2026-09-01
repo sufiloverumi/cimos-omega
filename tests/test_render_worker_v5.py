@@ -41,3 +41,12 @@ def test_v5_renderer_uses_all_manifest_beats_not_only_first(tmp_path: Path):
     joined = " ".join(cmd)
     for text in ("Hook", "Beat two", "Beat three", "Beat four"):
         assert text in joined
+
+
+def test_v5_renderer_forces_every_short_to_exactly_60_seconds(tmp_path: Path):
+    cmd = build_ffmpeg_command(_job(), tmp_path / "voice.mp3", tmp_path / "out.mp4")
+    joined = " ".join(cmd)
+    assert "atrim=duration=60" in joined
+    assert "apad" in joined
+    assert "-t 60" in joined
+    assert "-shortest" not in joined
