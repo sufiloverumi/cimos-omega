@@ -15,7 +15,7 @@ ALLOWED_CHANNEL_KEYS = {
     "DAAS-CLIPS",
     "SIGNAL-FILES",
 }
-ALLOWED_PUBLISH_SLOTS = {"09:15", "13:15", "18:15"}
+ALLOWED_PUBLISH_SLOTS = {"08:30", "10:00", "11:30"}
 
 
 class RenderContractError(ValueError):
