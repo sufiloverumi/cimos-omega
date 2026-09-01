@@ -50,3 +50,12 @@ def test_v5_renderer_forces_every_short_to_exactly_60_seconds(tmp_path: Path):
     assert "apad" in joined
     assert "-t 60" in joined
     assert "-shortest" not in joined
+
+
+def test_v5_renderer_normalizes_ascii_apostrophes_before_drawtext(tmp_path: Path):
+    job = _job()
+    job.scene_manifest = [{"text": "The robot's job stays the same"}]
+    cmd = build_ffmpeg_command(job, tmp_path / "voice.mp3", tmp_path / "out.mp4")
+    filter_complex = cmd[cmd.index("-filter_complex") + 1]
+    assert "The robot’s job stays the same" in filter_complex
+    assert "The robot\\'s job stays the same" not in filter_complex
