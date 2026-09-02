@@ -24,5 +24,6 @@ def build_command_brief(rows: list[dict[str, Any]], *, run_id: str) -> dict[str,
         "authority": "READ_ONLY",
         "inventory": {"scheduled": scheduled, "render_pending": render_pending, "published": status_counts["PUBLISHED"]},
         "financial": {"monetization": "UNVERIFIED", "revenue": "UNKNOWN"},
+        "visual_qa": {"text_safe_zone": "UNVERIFIED"},
         "recommendations": recommendations,
     }
