@@ -19,6 +19,7 @@ class ShadowIntelligenceTest(unittest.TestCase):
         self.assertEqual(brief["inventory"]["scheduled"], 2)
         self.assertEqual(brief["inventory"]["render_pending"], 1)
         self.assertEqual(brief["financial"], {"monetization": "UNVERIFIED", "revenue": "UNKNOWN"})
+        self.assertEqual(brief["visual_qa"]["text_safe_zone"], "UNVERIFIED")
         self.assertEqual(brief["recommendations"], [
             {"action": "PUBLISH", "count": 2, "approval_required": False},
             {"action": "PRODUCE", "count": 1, "approval_required": False},
