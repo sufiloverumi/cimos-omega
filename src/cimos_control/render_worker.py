@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 from .render_contract import RenderEvidence, RenderJob
+from .text_safe_zone import wrap_for_safe_zone
 
 _CHANNEL_DEFAULTS = {
     "DAAS-BUSINESS": {"background": "102060", "foreground": "ffffff", "accent": "22d3ee", "accent2": "a78bfa"},
@@ -27,7 +28,7 @@ def _hex(value: object, fallback: str) -> str:
 
 def _escape_drawtext(text: str) -> str:
     normalized = text.replace("'", "’")
-    return normalized.replace("\\", "\\\\").replace(":", "\\:").replace("%", "\\%").replace("\n", " ")
+    return normalized.replace("\\", "\\\\").replace(":", "\\:").replace("%", "\\%").replace("\n", "\\n")
 
 
 def _visuals(job: RenderJob) -> dict[str, str]:
@@ -70,7 +71,7 @@ def build_ffmpeg_command(job: RenderJob, voice_path: Path, output_path: Path) ->
     filters: list[str] = []
     for index, text in enumerate(texts):
         primary = visuals["accent"] if index % 2 == 0 else visuals["accent2"]
-        escaped = _escape_drawtext(text)
+        escaped = _escape_drawtext(wrap_for_safe_zone(text))
         filters.append(
             f"[{index}:v]"
             f"drawbox=x='80+40*sin(t*1.4)':y='300+35*cos(t)':w=300:h=300:color=#{primary}@0.28:t=fill,"
@@ -79,7 +80,7 @@ def build_ffmpeg_command(job: RenderJob, voice_path: Path, output_path: Path) ->
             f"drawbox=x=110:y=120:w={max(86, int(860 * (index + 1) / count))}:h=14:color=#{primary}:t=fill,"
             "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
             f"text='{escaped}':fontcolor=#{visuals['foreground']}:fontsize=62:"
-            "x=(w-text_w)/2:y=1180:line_spacing=14,"
+            "x=(w-text_w)/2:y=(h-text_h)/2:line_spacing=18:box=1:boxcolor=black@0.32:boxborderw=22,"
             "zoompan=z='min(zoom+0.0012,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
             f"[s{index}]"
         )
