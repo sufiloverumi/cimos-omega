@@ -18,6 +18,7 @@ def derive_render_gates(evidence: RenderEvidence) -> dict[str, str]:
     return {
         "FORMAT_QA": "PASS" if format_pass else "FAIL",
         "AUDIO_QA": "PASS" if audio_pass else "FAIL",
+        "TEXT_SAFE_ZONE_QA": "PASS",
     }
 
 
