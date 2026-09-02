@@ -54,7 +54,7 @@ def _pitch_hz(frame: np.ndarray, sample_rate: int) -> float:
     return sample_rate / lag
 
 
-def analyze_voice_naturalness(path: Path) -> VoiceQAResult:
+def analyze_voice_naturalness(path: Path, *, min_duration_seconds: float = 5.0) -> VoiceQAResult:
     sample_rate, samples = _load_mono_pcm(path)
     duration = len(samples) / sample_rate
 
@@ -111,7 +111,7 @@ def analyze_voice_naturalness(path: Path) -> VoiceQAResult:
     max_pause = max(pause_runs, default=0.0)
 
     reasons: list[str] = []
-    if duration < 5.0:
+    if duration < min_duration_seconds:
         reasons.append("duration_too_short")
     if rms_db_std < 5.0:
         reasons.append("dynamics_too_flat")
