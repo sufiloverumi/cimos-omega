@@ -9,9 +9,11 @@ import urllib.request
 from dataclasses import asdict
 from pathlib import Path
 
+from .quality_contract import MANDATORY_GATES
 from .quality_runtime import build_vnext_completion_quality
 from .render_contract import RenderEvidence, RenderJob
 from .render_worker import render_job
+from .voice_qa import VoiceQAResult, analyze_voice_naturalness
 
 
 def load_job_from_environment() -> RenderJob:
@@ -25,7 +27,11 @@ def load_job_from_environment() -> RenderJob:
     return RenderJob.from_dict(payload)
 
 
-def build_completion_metadata(job: RenderJob, evidence: RenderEvidence) -> dict:
+def build_completion_metadata(
+    job: RenderJob,
+    evidence: RenderEvidence,
+    voice_qa: VoiceQAResult | None = None,
+) -> dict:
     metadata = {
         "content_id": job.content_id,
         "channel_key": job.channel_key,
@@ -55,6 +61,14 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence) -> dict:
             }
         )
     metadata.update(build_vnext_completion_quality(job, evidence))
+    if voice_qa is not None:
+        metadata["acoustic_voice_qa"] = asdict(voice_qa)
+        if job.vnext_required:
+            gates = metadata["quality_gates"]
+            gates["VOICE_QA"] = "PASS" if voice_qa.passed else "FAIL"
+            metadata["vnext_certification_candidate"] = all(
+                gates.get(gate) == "PASS" for gate in MANDATORY_GATES
+            )
     return metadata
 
 
@@ -118,11 +132,17 @@ def main() -> int:
         raise RuntimeError("CIMOS_RENDER_SHARED_SECRET is required")
     with tempfile.TemporaryDirectory(prefix="cimos-render-") as tmp:
         work = Path(tmp)
-        voice_path = work / "voice-input"
+        voice_path = work / "voice-input.wav"
         output_path = work / f"{job.content_id}-attempt-{job.attempt}.mp4"
         _download(job.voice_url, voice_path)
+        voice_qa = analyze_voice_naturalness(voice_path)
         evidence = render_job(job, voice_path, output_path)
-        _post_completion(complete_url, shared_secret, build_completion_metadata(job, evidence), output_path)
+        _post_completion(
+            complete_url,
+            shared_secret,
+            build_completion_metadata(job, evidence, voice_qa),
+            output_path,
+        )
     return 0
 
 
