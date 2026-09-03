@@ -7,6 +7,20 @@ from .render_contract import ALLOWED_CHANNEL_KEYS
 
 
 ALLOWED_AUDIENCE_TYPES = {"COMMUNITY_POST", "POLL", "QUIZ", "IMAGE_POST"}
+AUDIENCE_STATUSES = (
+    "DRAFT",
+    "QA_PENDING",
+    "APPROVED",
+    "STUDIO_READY",
+    "PUBLISHED",
+    "MEASURED",
+)
+REQUIRED_STUDIO_QA = {
+    "rights_qa": "PASS",
+    "policy_qa": "PASS",
+    "brand_qa": "PASS",
+    "approval_status": "APPROVED",
+}
 
 
 class AudienceContentError(ValueError):
@@ -69,3 +83,19 @@ def parse_audience_content(data: Mapping[str, Any]) -> AudienceContentDraft:
         cta=cta.strip() if isinstance(cta, str) else None,
         source_refs=tuple(ref.strip() for ref in raw_refs),
     )
+
+
+def advance_audience_status(current_status: str, qa: Mapping[str, Any]) -> str:
+    """Advance a draft without ever publishing it automatically."""
+    if current_status not in AUDIENCE_STATUSES:
+        raise AudienceContentError("current_status is not allowed")
+    if current_status in {"DRAFT", "QA_PENDING"}:
+        return "QA_PENDING"
+    if current_status == "APPROVED":
+        for gate, expected in REQUIRED_STUDIO_QA.items():
+            if qa.get(gate) != expected:
+                raise AudienceContentError(f"{gate} must be {expected}")
+        return "STUDIO_READY"
+    if current_status == "STUDIO_READY":
+        return "STUDIO_READY"
+    return current_status
