@@ -1,0 +1,41 @@
+from pathlib import Path
+
+from cimos_control.queue_producer import build_next_job, queue_depth
+
+
+def test_queue_depth_counts_only_unrendered_approved_jobs(tmp_path: Path):
+    (tmp_path / 'a.json').write_text('{"qa_approved": true, "output_key": "a.mp4"}')
+    (tmp_path / 'b.json').write_text('{"qa_approved": false, "output_key": "b.mp4"}')
+    assert queue_depth(tmp_path, rendered_keys={'old.mp4'}) == 1
+
+
+def test_build_next_job_is_unique_vnext_and_not_self_approved():
+    job = build_next_job(
+        sequence=4,
+        source={
+            'topic_id': 'sba-size-standards-2026',
+            'title': 'SBA Size Standards 2026 — Verify Before You Bid',
+            'script': 'word ' * 135,
+            'description': 'Evidence-backed small-business update.',
+            'post_text': 'Verify current SBA rules before acting.',
+            'voice_url': 'https://example.invalid/voice.wav',
+            'hook': 'A proposed SBA rule could change eligibility.'
+        },
+    )
+    assert job['content_id'] == 'VN-004-AUTO'
+    assert job['output_key'].endswith('VN-004-AUTO.mp4')
+    assert job['quality_standard'] == 'CIMOS-QUALITY-VNEXT-1.0'
+    assert job['qa_approved'] is False
+    assert job['producer_evidence']['source'] == 'deterministic_source_catalog'
+
+
+def test_build_next_job_rejects_script_outside_locked_word_range():
+    try:
+        build_next_job(sequence=5, source={
+            'topic_id':'bad','title':'Bad','script':'too short',
+            'description':'x','post_text':'x','voice_url':'https://example.invalid/v.wav','hook':'x'
+        })
+    except ValueError as exc:
+        assert '130-150 words' in str(exc)
+    else:
+        raise AssertionError('expected word-count gate')
