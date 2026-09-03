@@ -3,7 +3,7 @@ name: Project 2 V3 Hosted Renderer
 on:
   push:
     paths:
-      - 'ops/project2_v3_job.json'
+      - 'ops/project2_queue/**'
       - '.github/workflows/project2-v3-render.yml'
   schedule:
     - cron: '20 * * * *'
@@ -43,49 +43,57 @@ jobs:
           ffmpeg -version | head -n 1
       - name: Install renderer
         run: python -m pip install -e .
-      - name: Read V3 job
+      - name: Select next QA-approved job
         id: job
         shell: bash
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json, os
-          p=json.load(open('ops/project2_v3_job.json'))
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo 'R2 credentials are required for queue claiming' >&2
+            exit 1
+          fi
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          echo 'selected=false' >> "$GITHUB_OUTPUT"
+          shopt -s nullglob
+          for f in ops/project2_queue/*.json; do
+            if [ "$(jq -r '.qa_approved // false' "$f")" != "true" ]; then
+              echo "Skipping non-approved queue entry: $f"
+              continue
+            fi
+            python - "$f" <<'PY'
+          import json, sys
+          p=json.load(open(sys.argv[1]))
           required=['content_id','voice_url','script','title','description','output_key']
           for k in required:
               if not isinstance(p.get(k),str) or not p[k].strip():
-                  raise SystemExit(f'missing {k}')
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              for k in ['content_id','voice_url','output_key']:
-                  f.write(f"{k}={p[k]}\n")
+                  raise SystemExit(f'{sys.argv[1]} missing {k}')
+          if p.get('quality_standard') != 'CIMOS-QUALITY-VNEXT-1.0':
+              raise SystemExit(f'{sys.argv[1]} is not VNext certified')
           PY
-      - name: Check R2 idempotency
-        id: r2check
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
-            echo 'configured=false' >> "$GITHUB_OUTPUT"
-            echo 'exists=false' >> "$GITHUB_OUTPUT"
+            key=$(jq -r '.output_key' "$f")
+            if aws s3api head-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
+              echo "Skipping already-rendered queue entry: $f"
+              continue
+            fi
+            echo 'selected=true' >> "$GITHUB_OUTPUT"
+            echo "job_file=$f" >> "$GITHUB_OUTPUT"
+            echo "content_id=$(jq -r '.content_id' "$f")" >> "$GITHUB_OUTPUT"
+            echo "output_key=$key" >> "$GITHUB_OUTPUT"
             exit 0
-          fi
-          echo 'configured=true' >> "$GITHUB_OUTPUT"
-          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          if aws s3api head-object --bucket "$R2_BUCKET" --key "${{ steps.job.outputs.output_key }}" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
-            echo 'exists=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'exists=false' >> "$GITHUB_OUTPUT"
-          fi
+          done
+          echo 'No unrendered QA-approved Project 2 jobs are waiting.'
       - name: Render canonical V3 master
-        if: steps.r2check.outputs.exists != 'true'
+        if: steps.job.outputs.selected == 'true'
+        env:
+          JOB_FILE: ${{ steps.job.outputs.job_file }}
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, urllib.request
+          import json, os, pathlib, urllib.request
           from cimos_control.render_contract import RenderJob
           from cimos_control.render_worker import render_job
-          p=json.load(open('ops/project2_v3_job.json'))
+          p=json.load(open(os.environ['JOB_FILE']))
           job=RenderJob.from_dict({
             'content_id':p['content_id'],
             'channel_key':'DAAS-BUSINESS',
@@ -113,7 +121,7 @@ jobs:
           PY
       - name: Upload canonical master to R2
         id: r2upload
-        if: steps.r2check.outputs.exists != 'true' && steps.r2check.outputs.configured == 'true'
+        if: steps.job.outputs.selected == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -122,7 +130,7 @@ jobs:
           echo 'uploaded=true' >> "$GITHUB_OUTPUT"
       - name: Verify public R2 media
         id: publicverify
-        if: steps.r2check.outputs.exists == 'true' || steps.r2upload.outputs.uploaded == 'true'
+        if: steps.job.outputs.selected == 'true' && steps.r2upload.outputs.uploaded == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -140,12 +148,14 @@ jobs:
           exit 1
       - name: Enqueue verified master for durable Buffer drain
         id: publish
-        if: steps.r2check.outputs.exists != 'true' && steps.publicverify.outputs.verified == 'true'
+        if: steps.job.outputs.selected == 'true' && steps.publicverify.outputs.verified == 'true'
+        env:
+          JOB_FILE: ${{ steps.job.outputs.job_file }}
         shell: bash
         run: |
           set -euo pipefail
-          title=$(jq -r '.title' ops/project2_v3_job.json)
-          text=$(jq -r '.post_text // .description' ops/project2_v3_job.json)
+          title=$(jq -r '.title' "$JOB_FILE")
+          text=$(jq -r '.post_text // .description' "$JOB_FILE")
           media_url='${{ steps.publicverify.outputs.url }}'
           response=$(curl --fail --show-error --silent \
             --form-string "content_id=${{ steps.job.outputs.content_id }}" \
