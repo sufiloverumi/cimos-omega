@@ -1,0 +1,98 @@
+name: Project 2 Autonomous Producer
+
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project2-autonomous-producer
+  cancel-in-progress: false
+
+jobs:
+  replenish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install control plane
+        run: python -m pip install -e .
+      - name: Replenish staged queue when empty
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from cimos_control.queue_producer import build_next_job
+
+          qdir=Path('ops/project2_queue')
+          catalog=json.loads(Path('ops/project2_sources.json').read_text())['sources']
+          active=[x for x in catalog if x.get('active') is True]
+          if not active:
+              print('SYSTEM_FORCE HOLD: no evidence-controlled source available')
+              raise SystemExit(0)
+          ids=[]
+          for p in qdir.glob('*.json'):
+              try: ids.append(json.loads(p.read_text()).get('content_id',''))
+              except Exception: pass
+          nums=[]
+          for cid in ids:
+              if cid.startswith('VN-'):
+                  try: nums.append(int(cid.split('-')[1]))
+                  except Exception: pass
+          sequence=max(nums or [0])+1
+          source=active[(sequence-1) % len(active)]
+          job=build_next_job(sequence, source)
+          path=qdir / f"{job['content_id']}.staged.json"
+          if path.exists():
+              print('Idempotent no-op:', path)
+              raise SystemExit(0)
+          path.write_text(json.dumps(job, indent=2) + '\n')
+          print('STAGED_NOT_APPROVED', path)
+          PY
+      - name: Deterministic QA promotion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path('ops/project2_queue').glob('*.staged.json')):
+              p=json.loads(path.read_text())
+              words=p['script'].split()
+              gates={
+                'quality_standard': p.get('quality_standard') == 'CIMOS-QUALITY-VNEXT-1.0',
+                'word_count': 130 <= len(words) <= 150,
+                'required_fields': all(str(p.get(k,'')).strip() for k in ('content_id','voice_url','script','title','description','output_key')),
+                'producer_not_self_approved': p.get('producer_evidence',{}).get('self_approved') is False,
+              }
+              if not all(gates.values()):
+                  print('SYSTEM_FORCE HOLD', path, gates)
+                  continue
+              p['qa_approved']=True
+              p['qa_evidence']={'source':'deterministic_github_gate','gates':gates}
+              final=path.with_name(path.name.replace('.staged.json','.json'))
+              final.write_text(json.dumps(p,indent=2)+'\n')
+              path.unlink()
+              print('QA_PROMOTED', final)
+          PY
+      - name: Commit replenished queue
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- ops/project2_queue; then
+            echo 'No queue change.'
+            exit 0
+          fi
+          git config user.name 'cimos-producer-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add ops/project2_queue
+          git commit -m 'factory: autonomously replenish QA-approved queue'
+          git push
