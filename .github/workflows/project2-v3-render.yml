@@ -56,6 +56,10 @@ jobs:
           echo 'selected=false' >> "$GITHUB_OUTPUT"
           shopt -s nullglob
           for f in ops/project2_queue/*.json; do
+            if [ "$(jq -r '.qa_approved // false' "$f")" != "true" ]; then
+              echo "Skipping non-approved queue entry: $f"
+              continue
+            fi
             python - "$f" <<'PY'
           import json, sys
           p=json.load(open(sys.argv[1]))
@@ -63,19 +67,12 @@ jobs:
           for k in required:
               if not isinstance(p.get(k),str) or not p[k].strip():
                   raise SystemExit(f'{sys.argv[1]} missing {k}')
-          if p.get('qa_approved') is not True:
-              raise SystemExit(2)
           if p.get('quality_standard') != 'CIMOS-QUALITY-VNEXT-1.0':
               raise SystemExit(f'{sys.argv[1]} is not VNext certified')
           PY
-            rc=$?
-            if [ "$rc" -eq 2 ]; then
-              continue
-            elif [ "$rc" -ne 0 ]; then
-              exit "$rc"
-            fi
             key=$(jq -r '.output_key' "$f")
             if aws s3api head-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
+              echo "Skipping already-rendered queue entry: $f"
               continue
             fi
             echo 'selected=true' >> "$GITHUB_OUTPUT"
