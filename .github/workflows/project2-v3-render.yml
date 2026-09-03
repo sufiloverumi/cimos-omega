@@ -26,7 +26,7 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      FALLBACK_URL: https://hook.us2.make.com/4qv4vxwk33gmb68kkvxutjpamrl4juug
+      PUBLISH_INTAKE_URL: https://hook.us2.make.com/4qv4vxwk33gmb68kkvxutjpamrl4juug
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -116,16 +116,10 @@ jobs:
         if: steps.r2check.outputs.exists != 'true' && steps.r2check.outputs.configured == 'true'
         shell: bash
         run: |
-          set +e
+          set -euo pipefail
           ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           aws s3 cp /tmp/project2-master.mp4 "s3://${R2_BUCKET}/${{ steps.job.outputs.output_key }}" --endpoint-url "$ENDPOINT" --content-type video/mp4
-          rc=$?
-          if [ "$rc" -eq 0 ]; then
-            echo 'uploaded=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'uploaded=false' >> "$GITHUB_OUTPUT"
-          fi
-          exit 0
+          echo 'uploaded=true' >> "$GITHUB_OUTPUT"
       - name: Verify public R2 media
         id: publicverify
         if: steps.r2check.outputs.exists == 'true' || steps.r2upload.outputs.uploaded == 'true'
@@ -143,19 +137,31 @@ jobs:
             sleep $((attempt*5))
           done
           echo 'verified=false' >> "$GITHUB_OUTPUT"
-          exit 0
-      - name: Send rendered master to Make fallback
-        if: steps.r2check.outputs.exists != 'true' && steps.publicverify.outputs.verified != 'true'
+          exit 1
+      - name: Enqueue verified master for durable Buffer drain
+        id: publish
+        if: steps.r2check.outputs.exists != 'true' && steps.publicverify.outputs.verified == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          meta=$(python - <<'PY'
+          title=$(jq -r '.title' ops/project2_v3_job.json)
+          text=$(jq -r '.post_text // .description' ops/project2_v3_job.json)
+          media_url='${{ steps.publicverify.outputs.url }}'
+          response=$(curl --fail --show-error --silent \
+            --form-string "content_id=${{ steps.job.outputs.content_id }}" \
+            --form-string "title=$title" \
+            --form-string "text=$text" \
+            --form-string "media_url=$media_url" \
+            "$PUBLISH_INTAKE_URL")
+          printf '%s' "$response" | tee /tmp/publish-response.json
+          python - <<'PY'
           import json
-          p=json.load(open('ops/project2_v3_job.json'))
-          print(json.dumps({'content_id':p['content_id'],'title':p['title'],'description':p['description'],'output_key':p['output_key']},separators=(',',':')))
+          p=json.load(open('/tmp/publish-response.json'))
+          if p.get('status') != 'queued':
+              raise SystemExit('Make intake did not confirm queued status')
+          if int(p.get('routes',0)) != 3:
+              raise SystemExit('Make intake did not confirm 3 durable routes')
+          if not p.get('content_id'):
+              raise SystemExit('Make intake missing content_id')
+          print('durable publish queue accepted: 3 routes')
           PY
-          )
-          curl --fail --show-error --silent \
-            -F "metadata=${meta}" \
-            -F "file=@/tmp/project2-master.mp4;type=video/mp4" \
-            "$FALLBACK_URL"
