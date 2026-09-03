@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from typing import Any, Mapping
+from urllib.parse import urlsplit
 
 from .affiliate_contract import AffiliateContractError, validate_affiliate_payload
 from .quality_contract import MANDATORY_GATES, PRE_RENDER_GATES, QUALITY_STANDARD
@@ -61,6 +63,44 @@ def _required_passed_quality_gates(data: Mapping[str, Any]) -> dict[str, str]:
         if normalized[gate] != "PASS":
             raise RenderContractError(f"{gate} must be PASS before production render")
     return normalized
+
+
+DEFAULT_PROJECT2_R2_PUBLIC_BASE = "https://assets.example.test"
+
+
+def _allowed_r2_origin(allowed_r2_public_base: str | None) -> tuple[str, str]:
+    raw_base = allowed_r2_public_base or os.getenv(
+        "CIMOS_PROJECT2_R2_PUBLIC_BASE", DEFAULT_PROJECT2_R2_PUBLIC_BASE
+    )
+    if not isinstance(raw_base, str) or not raw_base.strip():
+        raise RenderContractError("configured R2 public base is required")
+    parsed = urlsplit(raw_base.strip())
+    if (
+        parsed.scheme != "https"
+        or not parsed.netloc
+        or parsed.username
+        or parsed.password
+        or parsed.query
+        or parsed.fragment
+        or parsed.path not in ("", "/")
+    ):
+        raise RenderContractError("configured R2 public base must be an HTTPS origin")
+    return parsed.scheme, parsed.netloc.lower()
+
+
+def _require_allowed_r2_origin(r2_url: str, allowed_r2_public_base: str | None) -> None:
+    parsed = urlsplit(r2_url)
+    if (
+        parsed.scheme != "https"
+        or not parsed.netloc
+        or parsed.username
+        or parsed.password
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise RenderContractError("r2_url must be a public HTTPS URL")
+    if (parsed.scheme, parsed.netloc.lower()) != _allowed_r2_origin(allowed_r2_public_base):
+        raise RenderContractError("r2_url origin is not the configured public R2 origin")
 
 
 @dataclass(frozen=True)
@@ -328,24 +368,42 @@ class PublicR2VerificationPayload:
 
 @dataclass(frozen=True)
 class RenderCompletionPayload:
-    """Validated terminal render evidence eligible for the R2 completion callback."""
+    """Validated terminal render evidence eligible for the R2 completion callback.
+
+    The completion echoes immutable source and QA metadata from the claimed job so
+    the callback can be correlated without trusting a mutable external ledger row.
+    """
 
     content_id: str
     claim_token: str
+    voice_url: str
+    script: str
+    title: str
+    description: str
+    visual_profile: dict[str, Any]
+    quality_gates: dict[str, str]
     evidence: RenderEvidence
     r2_url: str
     public_r2_verification: PublicR2VerificationPayload
 
     @classmethod
-    def from_dict(cls, data: Mapping[str, Any]) -> "RenderCompletionPayload":
+    def from_dict(
+        cls,
+        data: Mapping[str, Any],
+        *,
+        allowed_r2_public_base: str | None = None,
+    ) -> "RenderCompletionPayload":
         if not isinstance(data, Mapping):
             raise RenderContractError("render completion payload must be an object")
         content_id = _required_text(data, "content_id")
         if _is_canary(content_id):
             raise RenderContractError("canary content cannot complete production render")
+        quality_gates = _required_passed_quality_gates(data)
+        visual_profile = data.get("visual_profile")
+        if not isinstance(visual_profile, dict):
+            raise RenderContractError("visual_profile must be an object")
         r2_url = _required_text(data, "r2_url")
-        if not r2_url.startswith("https://"):
-            raise RenderContractError("r2_url must be a public HTTPS URL")
+        _require_allowed_r2_origin(r2_url, allowed_r2_public_base)
         evidence = _render_evidence_from_dict(data.get("evidence", {}))
         if not evidence.is_project2_master:
             raise RenderContractError("evidence does not satisfy the exact Project 2 master contract")
@@ -357,6 +415,12 @@ class RenderCompletionPayload:
         return cls(
             content_id=content_id,
             claim_token=_required_text(data, "claim_token"),
+            voice_url=_required_text(data, "voice_url"),
+            script=_required_text(data, "script"),
+            title=_required_text(data, "title"),
+            description=_required_text(data, "description"),
+            visual_profile=dict(visual_profile),
+            quality_gates=quality_gates,
             evidence=evidence,
             r2_url=r2_url,
             public_r2_verification=public_r2_verification,
