@@ -37,6 +37,12 @@ def _evidence() -> dict:
     }
 
 
+def _parse_completion(payload: dict) -> RenderCompletionPayload:
+    return RenderCompletionPayload.from_dict(
+        payload, allowed_r2_public_base="https://assets.example.test"
+    )
+
+
 def _completion_payload() -> dict:
     return {
         "content_id": "P2-001",
@@ -83,7 +89,7 @@ def test_claim_payload_accepts_a_fully_qa_approved_job():
 
 
 def test_completion_payload_requires_exact_project2_evidence_and_public_https_r2_url():
-    completion = RenderCompletionPayload.from_dict(_completion_payload())
+    completion = _parse_completion(_completion_payload())
 
     assert completion.evidence.is_project2_master
     assert completion.r2_url == "https://assets.example.test/P2-001.mp4"
@@ -91,7 +97,7 @@ def test_completion_payload_requires_exact_project2_evidence_and_public_https_r2
     invalid = _completion_payload()
     invalid["evidence"]["duration_seconds"] = 59.9
     with pytest.raises(RenderContractError, match="Project 2 master"):
-        RenderCompletionPayload.from_dict(invalid)
+        _parse_completion(invalid)
 
 
 def test_completion_payload_rejects_mismatched_r2_verification_url():
@@ -99,7 +105,7 @@ def test_completion_payload_rejects_mismatched_r2_verification_url():
     payload["public_r2_verification"]["url"] = "https://assets.example.test/other.mp4"
 
     with pytest.raises(RenderContractError, match="must match r2_url"):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
 
 
 @pytest.mark.parametrize("field", ("claim_token", "voice_url", "script", "title", "description"))
@@ -117,7 +123,7 @@ def test_completion_payload_rejects_missing_source_metadata(field: str):
     payload.pop(field)
 
     with pytest.raises(RenderContractError, match=field):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
 
 
 def test_completion_payload_requires_all_quality_gates_to_pass():
@@ -125,7 +131,7 @@ def test_completion_payload_requires_all_quality_gates_to_pass():
     payload["quality_gates"]["RIGHTS_QA"] = "FAIL"
 
     with pytest.raises(RenderContractError, match="RIGHTS_QA"):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
 
 
 @pytest.mark.parametrize("status_code", (403, "200", True))
@@ -134,7 +140,7 @@ def test_completion_payload_rejects_non_200_or_noninteger_public_r2_status(statu
     payload["public_r2_verification"]["status_code"] = status_code
 
     with pytest.raises(RenderContractError, match="status_code|HTTP 200"):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
 
 
 @pytest.mark.parametrize(
@@ -150,7 +156,7 @@ def test_completion_payload_rejects_non_https_or_nonallowed_r2_origin(r2_url: st
     payload["public_r2_verification"]["url"] = r2_url
 
     with pytest.raises(RenderContractError, match=error):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
 
 
 def test_completion_payload_honors_configured_r2_public_origin():
@@ -179,7 +185,7 @@ def test_completion_payload_rejects_wrong_project2_codecs_or_dimensions(field: s
     payload["evidence"][field] = value
 
     with pytest.raises(RenderContractError, match="Project 2 master"):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
 
 
 def test_completion_payload_rejects_canary_content():
@@ -187,4 +193,26 @@ def test_completion_payload_rejects_canary_content():
     payload["content_id"] = "P2-CANARY-002"
 
     with pytest.raises(RenderContractError, match="canary"):
-        RenderCompletionPayload.from_dict(payload)
+        _parse_completion(payload)
+
+
+@pytest.mark.parametrize("configured_base", (None, "", "http://assets.example.test", "https://assets.example.test/not-an-origin"))
+def test_completion_payload_requires_explicit_well_formed_r2_public_base(
+    configured_base: str | None, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.delenv("CIMOS_PROJECT2_R2_PUBLIC_BASE", raising=False)
+
+    with pytest.raises(RenderContractError, match="configured R2 public base"):
+        RenderCompletionPayload.from_dict(
+            _completion_payload(), allowed_r2_public_base=configured_base
+        )
+
+
+def test_completion_payload_uses_configured_r2_public_base_environment(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    monkeypatch.setenv("CIMOS_PROJECT2_R2_PUBLIC_BASE", "https://assets.example.test")
+
+    completion = RenderCompletionPayload.from_dict(_completion_payload())
+
+    assert completion.r2_url == "https://assets.example.test/P2-001.mp4"
