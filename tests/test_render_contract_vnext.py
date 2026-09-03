@@ -35,21 +35,21 @@ def vnext_payload():
     return payload
 
 
-def test_legacy_payload_still_parses():
-    job = RenderJob.from_dict(base_payload())
-    assert job.vnext_required is False
+def test_unverified_payload_is_rejected():
+    with pytest.raises(RenderContractError, match="quality_standard is required"):
+        RenderJob.from_dict(base_payload())
 
 
 def test_new_publish_slots_are_allowed():
     for slot in ("08:30", "10:00", "11:30"):
-        payload = base_payload()
+        payload = vnext_payload()
         payload["publish_slot"] = slot
         assert RenderJob.from_dict(payload).publish_slot == slot
 
 
 def test_old_publish_slots_are_rejected():
     for slot in ("09:15", "13:15", "18:15"):
-        payload = base_payload()
+        payload = vnext_payload()
         payload["publish_slot"] = slot
         with pytest.raises(RenderContractError):
             RenderJob.from_dict(payload)
