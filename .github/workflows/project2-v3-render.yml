@@ -138,7 +138,7 @@ jobs:
           done
           echo 'verified=false' >> "$GITHUB_OUTPUT"
           exit 1
-      - name: Publish verified master through Make and Buffer
+      - name: Enqueue verified master for durable Buffer drain
         id: publish
         if: steps.r2check.outputs.exists != 'true' && steps.publicverify.outputs.verified == 'true'
         shell: bash
@@ -157,15 +157,11 @@ jobs:
           python - <<'PY'
           import json
           p=json.load(open('/tmp/publish-response.json'))
-          missing=[]
-          for key in ('youtube','facebook','tiktok'):
-              try:
-                  post=p[key]['data']['createPost']['post']
-                  if not post.get('id'):
-                      missing.append(key)
-              except Exception:
-                  missing.append(key)
-          if missing:
-              raise SystemExit('missing provider post ids: '+','.join(missing))
-          print('publish fanout verified: youtube, facebook, tiktok')
+          if p.get('status') != 'queued':
+              raise SystemExit('Make intake did not confirm queued status')
+          if int(p.get('routes',0)) != 3:
+              raise SystemExit('Make intake did not confirm 3 durable routes')
+          if not p.get('content_id'):
+              raise SystemExit('Make intake missing content_id')
+          print('durable publish queue accepted: 3 routes')
           PY
