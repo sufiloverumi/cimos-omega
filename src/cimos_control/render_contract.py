@@ -292,6 +292,7 @@ class RenderClaimPayload:
         content_id = _required_text(data, "content_id")
         if _is_canary(content_id):
             raise RenderContractError("canary content cannot be rendered for production")
+        quality_gates = _required_passed_quality_gates(data)
         return cls(
             content_id=content_id,
             claim_token=_required_text(data, "claim_token"),
@@ -299,7 +300,7 @@ class RenderClaimPayload:
             script=_required_text(data, "script"),
             title=_required_text(data, "title"),
             description=_required_text(data, "description"),
-            quality_gates=_required_passed_quality_gates(data),
+            quality_gates=quality_gates,
         )
 
 
