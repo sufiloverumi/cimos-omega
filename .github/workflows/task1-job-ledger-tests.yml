@@ -1,0 +1,27 @@
+name: Task 1 Job Ledger Tests
+
+on:
+  push:
+    branches:
+      - feat/project2-production-control-plane
+    paths:
+      - src/cimos_control/job_ledger.py
+      - src/cimos_control/render_contract.py
+      - tests/test_job_ledger.py
+      - .github/workflows/task1-job-ledger-tests.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[test]"
+      - run: pytest tests/test_job_ledger.py -v
