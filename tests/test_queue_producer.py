@@ -1,6 +1,11 @@
 from pathlib import Path
 
-from cimos_control.queue_producer import build_next_job, queue_depth
+from cimos_control.queue_producer import (
+    build_next_job,
+    queue_depth,
+    select_unused_source,
+    used_topic_ids,
+)
 
 
 def test_queue_depth_counts_only_unrendered_approved_jobs(tmp_path: Path):
@@ -39,3 +44,25 @@ def test_build_next_job_rejects_script_outside_locked_word_range():
         assert '130-150 words' in str(exc)
     else:
         raise AssertionError('expected word-count gate')
+
+
+def test_used_topic_ids_reads_staged_and_approved_jobs(tmp_path: Path):
+    (tmp_path / 'a.json').write_text('{"producer_evidence":{"topic_id":"topic-a"}}')
+    (tmp_path / 'b.staged.json').write_text('{"producer_evidence":{"topic_id":"topic-b"}}')
+    assert used_topic_ids(tmp_path) == {'topic-a', 'topic-b'}
+
+
+def test_select_unused_source_never_reuses_consumed_topic():
+    catalog = [
+        {'topic_id': 'topic-a', 'active': True},
+        {'topic_id': 'topic-b', 'active': True},
+    ]
+    assert select_unused_source(catalog, {'topic-a'})['topic_id'] == 'topic-b'
+    assert select_unused_source(catalog, {'topic-a', 'topic-b'}) is None
+
+
+def test_existing_waiting_job_blocks_replenishment(tmp_path: Path):
+    (tmp_path / 'waiting.json').write_text(
+        '{"qa_approved":true,"output_key":"vnext/VN-010-AUTO.mp4"}'
+    )
+    assert queue_depth(tmp_path) == 1

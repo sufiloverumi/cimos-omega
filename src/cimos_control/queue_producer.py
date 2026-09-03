@@ -7,22 +7,44 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Iterable, Mapping, Sequence
 
 QUALITY = "CIMOS-QUALITY-VNEXT-1.0"
+
+
+def _read_jobs(queue_dir: Path):
+    for path in sorted(queue_dir.glob("*.json")):
+        try:
+            yield json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
 
 
 def queue_depth(queue_dir: Path, rendered_keys: Iterable[str] = ()) -> int:
     rendered = set(rendered_keys)
     count = 0
-    for path in sorted(queue_dir.glob("*.json")):
-        try:
-            job = json.loads(path.read_text())
-        except (OSError, json.JSONDecodeError):
-            continue
+    for job in _read_jobs(queue_dir):
         if job.get("qa_approved") is True and job.get("output_key") not in rendered:
             count += 1
     return count
+
+
+def used_topic_ids(queue_dir: Path) -> set[str]:
+    used: set[str] = set()
+    for job in _read_jobs(queue_dir):
+        topic_id = str(job.get("producer_evidence", {}).get("topic_id", "")).strip()
+        if topic_id:
+            used.add(topic_id)
+    return used
+
+
+def select_unused_source(catalog: Sequence[Mapping[str, object]], used_ids: Iterable[str]):
+    used = set(used_ids)
+    for source in catalog:
+        topic_id = str(source.get("topic_id", "")).strip()
+        if source.get("active") is True and topic_id and topic_id not in used:
+            return source
+    return None
 
 
 def build_next_job(sequence: int, source: Mapping[str, str]) -> dict:
