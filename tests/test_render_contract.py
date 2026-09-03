@@ -41,6 +41,12 @@ def _completion_payload() -> dict:
     return {
         "content_id": "P2-001",
         "claim_token": "claim-001",
+        "voice_url": "https://example.test/voice.mp3",
+        "script": "A valid production script.",
+        "title": "A valid production title",
+        "description": "A valid production description.",
+        "visual_profile": {"theme": "project2"},
+        "quality_gates": _quality_gates(),
         "evidence": _evidence(),
         "r2_url": "https://assets.example.test/P2-001.mp4",
         "public_r2_verification": {
@@ -93,4 +99,92 @@ def test_completion_payload_rejects_mismatched_r2_verification_url():
     payload["public_r2_verification"]["url"] = "https://assets.example.test/other.mp4"
 
     with pytest.raises(RenderContractError, match="must match r2_url"):
+        RenderCompletionPayload.from_dict(payload)
+
+
+@pytest.mark.parametrize("field", ("claim_token", "voice_url", "script", "title", "description"))
+def test_claim_payload_rejects_blank_required_metadata(field: str):
+    payload = _claim_payload()
+    payload[field] = " "
+
+    with pytest.raises(RenderContractError, match=field):
+        RenderClaimPayload.from_dict(payload)
+
+
+@pytest.mark.parametrize("field", ("voice_url", "script", "title", "description"))
+def test_completion_payload_rejects_missing_source_metadata(field: str):
+    payload = _completion_payload()
+    payload.pop(field)
+
+    with pytest.raises(RenderContractError, match=field):
+        RenderCompletionPayload.from_dict(payload)
+
+
+def test_completion_payload_requires_all_quality_gates_to_pass():
+    payload = _completion_payload()
+    payload["quality_gates"]["RIGHTS_QA"] = "FAIL"
+
+    with pytest.raises(RenderContractError, match="RIGHTS_QA"):
+        RenderCompletionPayload.from_dict(payload)
+
+
+@pytest.mark.parametrize("status_code", (403, "200", True))
+def test_completion_payload_rejects_non_200_or_noninteger_public_r2_status(status_code):
+    payload = _completion_payload()
+    payload["public_r2_verification"]["status_code"] = status_code
+
+    with pytest.raises(RenderContractError, match="status_code|HTTP 200"):
+        RenderCompletionPayload.from_dict(payload)
+
+
+@pytest.mark.parametrize(
+    ("r2_url", "error"),
+    (
+        ("http://assets.example.test/P2-001.mp4", "HTTPS"),
+        ("https://outside.example.test/P2-001.mp4", "configured public R2 origin"),
+    ),
+)
+def test_completion_payload_rejects_non_https_or_nonallowed_r2_origin(r2_url: str, error: str):
+    payload = _completion_payload()
+    payload["r2_url"] = r2_url
+    payload["public_r2_verification"]["url"] = r2_url
+
+    with pytest.raises(RenderContractError, match=error):
+        RenderCompletionPayload.from_dict(payload)
+
+
+def test_completion_payload_honors_configured_r2_public_origin():
+    payload = _completion_payload()
+    payload["r2_url"] = "https://project2.r2.example/P2-001.mp4"
+    payload["public_r2_verification"]["url"] = payload["r2_url"]
+
+    completion = RenderCompletionPayload.from_dict(
+        payload, allowed_r2_public_base="https://project2.r2.example"
+    )
+
+    assert completion.r2_url == payload["r2_url"]
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    (
+        ("width", 720),
+        ("height", 1280),
+        ("video_codec", "vp9"),
+        ("audio_codec", "opus"),
+    ),
+)
+def test_completion_payload_rejects_wrong_project2_codecs_or_dimensions(field: str, value):
+    payload = _completion_payload()
+    payload["evidence"][field] = value
+
+    with pytest.raises(RenderContractError, match="Project 2 master"):
+        RenderCompletionPayload.from_dict(payload)
+
+
+def test_completion_payload_rejects_canary_content():
+    payload = _completion_payload()
+    payload["content_id"] = "P2-CANARY-002"
+
+    with pytest.raises(RenderContractError, match="canary"):
         RenderCompletionPayload.from_dict(payload)
