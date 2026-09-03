@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Mapping
 
 from .affiliate_contract import AffiliateContractError, validate_affiliate_payload
-from .quality_contract import PRE_RENDER_GATES, QUALITY_STANDARD
+from .quality_contract import MANDATORY_GATES, PRE_RENDER_GATES, QUALITY_STANDARD
 
 
 ALLOWED_CHANNEL_KEYS = {
@@ -22,11 +22,15 @@ class RenderContractError(ValueError):
     pass
 
 
-def _required_text(data: dict[str, Any], key: str) -> str:
+def _required_text(data: Mapping[str, Any], key: str) -> str:
     value = data.get(key)
     if not isinstance(value, str) or not value.strip():
         raise RenderContractError(f"{key} is required")
     return value.strip()
+
+
+def _is_canary(content_id: str) -> bool:
+    return "CANARY" in content_id.upper()
 
 
 def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
@@ -43,6 +47,20 @@ def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
         str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN")
         for key, value in raw.items()
     }
+
+
+def _required_passed_quality_gates(data: Mapping[str, Any]) -> dict[str, str]:
+    raw = data.get("quality_gates")
+    if not isinstance(raw, Mapping):
+        raise RenderContractError("quality_gates must be an object")
+
+    normalized: dict[str, str] = {}
+    for gate in MANDATORY_GATES:
+        value = raw.get(gate)
+        normalized[gate] = value.strip().upper() if isinstance(value, str) else "UNKNOWN"
+        if normalized[gate] != "PASS":
+            raise RenderContractError(f"{gate} must be PASS before production render")
+    return normalized
 
 
 @dataclass(frozen=True)
@@ -197,4 +215,148 @@ class RenderEvidence:
             and self.audio_codec is not None
             and self.audio_codec.lower() == "aac"
             and self.duration_seconds == 60.0
+        )
+
+
+def _render_evidence_from_dict(data: Mapping[str, Any]) -> RenderEvidence:
+    required_fields = (
+        "width",
+        "height",
+        "video_codec",
+        "audio_codec",
+        "has_audio",
+        "duration_seconds",
+        "file_size",
+        "output_path",
+    )
+    if not isinstance(data, Mapping):
+        raise RenderContractError("evidence must be an object")
+    missing = [field for field in required_fields if field not in data]
+    if missing:
+        raise RenderContractError(f"evidence is missing required fields: {', '.join(missing)}")
+
+    width = data["width"]
+    height = data["height"]
+    file_size = data["file_size"]
+    duration_seconds = data["duration_seconds"]
+    has_audio = data["has_audio"]
+    video_codec = data["video_codec"]
+    audio_codec = data["audio_codec"]
+    output_path = data["output_path"]
+
+    if not isinstance(width, int) or isinstance(width, bool):
+        raise RenderContractError("evidence.width must be an integer")
+    if not isinstance(height, int) or isinstance(height, bool):
+        raise RenderContractError("evidence.height must be an integer")
+    if not isinstance(file_size, int) or isinstance(file_size, bool):
+        raise RenderContractError("evidence.file_size must be an integer")
+    if not isinstance(duration_seconds, (int, float)) or isinstance(duration_seconds, bool):
+        raise RenderContractError("evidence.duration_seconds must be numeric")
+    if not isinstance(has_audio, bool):
+        raise RenderContractError("evidence.has_audio must be a boolean")
+    if not isinstance(video_codec, str) or not video_codec.strip():
+        raise RenderContractError("evidence.video_codec is required")
+    if audio_codec is not None and (not isinstance(audio_codec, str) or not audio_codec.strip()):
+        raise RenderContractError("evidence.audio_codec must be text or null")
+    if not isinstance(output_path, str) or not output_path.strip():
+        raise RenderContractError("evidence.output_path is required")
+
+    return RenderEvidence(
+        width=width,
+        height=height,
+        video_codec=video_codec.strip(),
+        audio_codec=audio_codec.strip() if isinstance(audio_codec, str) else None,
+        has_audio=has_audio,
+        duration_seconds=float(duration_seconds),
+        file_size=file_size,
+        output_path=output_path.strip(),
+    )
+
+
+@dataclass(frozen=True)
+class RenderClaimPayload:
+    """Validated, QA-approved work claimed by the stateless production renderer."""
+
+    content_id: str
+    claim_token: str
+    voice_url: str
+    script: str
+    title: str
+    description: str
+    quality_gates: dict[str, str]
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "RenderClaimPayload":
+        if not isinstance(data, Mapping):
+            raise RenderContractError("render claim payload must be an object")
+        content_id = _required_text(data, "content_id")
+        if _is_canary(content_id):
+            raise RenderContractError("canary content cannot be rendered for production")
+        return cls(
+            content_id=content_id,
+            claim_token=_required_text(data, "claim_token"),
+            voice_url=_required_text(data, "voice_url"),
+            script=_required_text(data, "script"),
+            title=_required_text(data, "title"),
+            description=_required_text(data, "description"),
+            quality_gates=_required_passed_quality_gates(data),
+        )
+
+
+@dataclass(frozen=True)
+class PublicR2VerificationPayload:
+    """Public HTTP evidence bound to one exact R2 object URL."""
+
+    url: str
+    status_code: int
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "PublicR2VerificationPayload":
+        if not isinstance(data, Mapping):
+            raise RenderContractError("public_r2_verification must be an object")
+        url = _required_text(data, "url")
+        if not url.startswith("https://"):
+            raise RenderContractError("public R2 verification URL must use HTTPS")
+        status_code = data.get("status_code")
+        if not isinstance(status_code, int) or isinstance(status_code, bool):
+            raise RenderContractError("public R2 verification status_code must be an integer")
+        if status_code != 200:
+            raise RenderContractError("public R2 verification must record HTTP 200")
+        return cls(url=url, status_code=status_code)
+
+
+@dataclass(frozen=True)
+class RenderCompletionPayload:
+    """Validated terminal render evidence eligible for the R2 completion callback."""
+
+    content_id: str
+    claim_token: str
+    evidence: RenderEvidence
+    r2_url: str
+    public_r2_verification: PublicR2VerificationPayload
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "RenderCompletionPayload":
+        if not isinstance(data, Mapping):
+            raise RenderContractError("render completion payload must be an object")
+        content_id = _required_text(data, "content_id")
+        if _is_canary(content_id):
+            raise RenderContractError("canary content cannot complete production render")
+        r2_url = _required_text(data, "r2_url")
+        if not r2_url.startswith("https://"):
+            raise RenderContractError("r2_url must be a public HTTPS URL")
+        evidence = _render_evidence_from_dict(data.get("evidence", {}))
+        if not evidence.is_project2_master:
+            raise RenderContractError("evidence does not satisfy the exact Project 2 master contract")
+        public_r2_verification = PublicR2VerificationPayload.from_dict(
+            data.get("public_r2_verification", {})
+        )
+        if public_r2_verification.url != r2_url:
+            raise RenderContractError("public R2 verification URL must match r2_url")
+        return cls(
+            content_id=content_id,
+            claim_token=_required_text(data, "claim_token"),
+            evidence=evidence,
+            r2_url=r2_url,
+            public_r2_verification=public_r2_verification,
         )
