@@ -100,17 +100,18 @@ class RenderJob:
             raise RenderContractError("attempt must be a positive integer")
 
         quality_standard = data.get("quality_standard")
+        if quality_standard is None:
+            raise RenderContractError("quality_standard is required")
         quality_evidence: dict[str, str] | None = None
         viewer_intent: str | None = None
         seo_primary_query: str | None = None
         thumbnail_promise: str | None = None
-        if quality_standard is not None:
-            if quality_standard != QUALITY_STANDARD:
-                raise RenderContractError("quality_standard is not supported")
-            quality_evidence = _normalize_quality_evidence(data)
-            viewer_intent = _required_text(data, "viewer_intent")
-            seo_primary_query = _required_text(data, "seo_primary_query")
-            thumbnail_promise = _required_text(data, "thumbnail_promise")
+        if quality_standard != QUALITY_STANDARD:
+            raise RenderContractError("quality_standard is not supported")
+        quality_evidence = _normalize_quality_evidence(data)
+        viewer_intent = _required_text(data, "viewer_intent")
+        seo_primary_query = _required_text(data, "seo_primary_query")
+        thumbnail_promise = _required_text(data, "thumbnail_promise")
 
         raw_monetization_type = data.get("monetization_type")
         monetization_type = (
