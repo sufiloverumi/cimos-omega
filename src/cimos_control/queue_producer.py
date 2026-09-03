@@ -1,0 +1,54 @@
+"""Deterministic, fail-closed queue replenishment for Project 2.
+
+The producer may stage candidates but MUST NOT self-certify QA. A separate QA gate
+promotes staged jobs to qa_approved=true.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Iterable, Mapping
+
+QUALITY = "CIMOS-QUALITY-VNEXT-1.0"
+
+
+def queue_depth(queue_dir: Path, rendered_keys: Iterable[str] = ()) -> int:
+    rendered = set(rendered_keys)
+    count = 0
+    for path in sorted(queue_dir.glob("*.json")):
+        try:
+            job = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if job.get("qa_approved") is True and job.get("output_key") not in rendered:
+            count += 1
+    return count
+
+
+def build_next_job(sequence: int, source: Mapping[str, str]) -> dict:
+    required = ("topic_id", "title", "script", "description", "post_text", "voice_url", "hook")
+    missing = [k for k in required if not str(source.get(k, "")).strip()]
+    if missing:
+        raise ValueError("missing source fields: " + ", ".join(missing))
+    words = str(source["script"]).split()
+    if not 130 <= len(words) <= 150:
+        raise ValueError("script must contain 130-150 words")
+    content_id = f"VN-{sequence:03d}-AUTO"
+    return {
+        "content_id": content_id,
+        "qa_approved": False,
+        "voice_url": source["voice_url"],
+        "script": source["script"].strip(),
+        "hook": source["hook"].strip(),
+        "title": source["title"].strip(),
+        "description": source["description"].strip(),
+        "post_text": source["post_text"].strip(),
+        "output_key": f"vnext/{content_id}.mp4",
+        "visual_profile": {"background": "111827", "foreground": "ffffff", "accent": "38bdf8"},
+        "quality_standard": QUALITY,
+        "producer_evidence": {
+            "source": "deterministic_source_catalog",
+            "topic_id": source["topic_id"],
+            "self_approved": False,
+        },
+    }
