@@ -23,21 +23,33 @@ jobs:
           python-version: '3.12'
       - name: Install control plane
         run: python -m pip install -e .
-      - name: Replenish staged queue when empty
+      - name: Replenish staged queue only when safe
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
           import json
           from pathlib import Path
-          from cimos_control.queue_producer import build_next_job
+          from cimos_control.queue_producer import (
+              build_next_job,
+              queue_depth,
+              select_unused_source,
+              used_topic_ids,
+          )
 
           qdir=Path('ops/project2_queue')
           catalog=json.loads(Path('ops/project2_sources.json').read_text())['sources']
-          active=[x for x in catalog if x.get('active') is True]
-          if not active:
-              print('SYSTEM_FORCE HOLD: no evidence-controlled source available')
+
+          if queue_depth(qdir) > 0:
+              print('SYSTEM_FORCE HOLD: approved queue already contains waiting work')
               raise SystemExit(0)
+
+          used=used_topic_ids(qdir)
+          source=select_unused_source(catalog, used)
+          if source is None:
+              print('SYSTEM_FORCE HOLD: no unused evidence-controlled source available')
+              raise SystemExit(0)
+
           ids=[]
           for p in qdir.glob('*.json'):
               try: ids.append(json.loads(p.read_text()).get('content_id',''))
@@ -48,14 +60,13 @@ jobs:
                   try: nums.append(int(cid.split('-')[1]))
                   except Exception: pass
           sequence=max(nums or [0])+1
-          source=active[(sequence-1) % len(active)]
           job=build_next_job(sequence, source)
           path=qdir / f"{job['content_id']}.staged.json"
           if path.exists():
               print('Idempotent no-op:', path)
               raise SystemExit(0)
           path.write_text(json.dumps(job, indent=2) + '\n')
-          print('STAGED_NOT_APPROVED', path)
+          print('STAGED_NOT_APPROVED', path, source['topic_id'])
           PY
       - name: Deterministic QA promotion
         shell: bash
