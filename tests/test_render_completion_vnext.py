@@ -1,10 +1,12 @@
+import pytest
+
 from cimos_control.quality_contract import QUALITY_STANDARD
 from cimos_control.render_cli import build_completion_metadata
-from cimos_control.render_contract import RenderEvidence, RenderJob
+from cimos_control.render_contract import RenderContractError, RenderEvidence, RenderJob
 
 
-def _legacy_job():
-    return RenderJob.from_dict({
+def _uncertified_job_payload():
+    return {
         "content_id": "CIMOS-TEST-001",
         "channel_key": "DAAS-CLIPS",
         "voice_url": "https://example.com/voice.wav",
@@ -16,7 +18,7 @@ def _legacy_job():
         "publish_slot": "08:30",
         "attempt": 1,
         "claim_token": "claim-1",
-    })
+    }
 
 
 def _evidence():
@@ -32,25 +34,14 @@ def _evidence():
     )
 
 
-def test_legacy_completion_shape_remains_compatible():
-    metadata = build_completion_metadata(_legacy_job(), _evidence())
-    assert metadata["content_id"] == "CIMOS-TEST-001"
-    assert "quality_standard" not in metadata
-    assert "viewer_intent" not in metadata
+def test_uncertified_completion_cannot_be_built():
+    with pytest.raises(RenderContractError, match="quality_standard is required"):
+        RenderJob.from_dict(_uncertified_job_payload())
 
 
 def test_vnext_completion_includes_quality_version_av_gates_and_intent_metadata():
-    payload = {
+    payload = _uncertified_job_payload() | {
         "content_id": "CIMOS-TEST-002",
-        "channel_key": "DAAS-CLIPS",
-        "voice_url": "https://example.com/voice.wav",
-        "script": "A valid script.",
-        "scene_manifest": [],
-        "visual_profile": {},
-        "title": "A valid title #Shorts",
-        "description": "A valid description",
-        "publish_slot": "08:30",
-        "attempt": 1,
         "claim_token": "claim-2",
         "quality_standard": QUALITY_STANDARD,
         "viewer_intent": "Understand the satisfying mechanics of small systems",
@@ -66,7 +57,7 @@ def test_vnext_completion_includes_quality_version_av_gates_and_intent_metadata(
             "METADATA_QA": "PASS",
             "RIGHTS_QA": "PASS",
             "POLICY_QA": "PASS",
-            "ORIGINALITY_QA": "PASS"
+            "ORIGINALITY_QA": "PASS",
         },
     }
     metadata = build_completion_metadata(RenderJob.from_dict(payload), _evidence())
