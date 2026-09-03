@@ -16,6 +16,12 @@ jobs:
   replenish:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      R2_BUCKET: daas-tiktok-media
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +33,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo 'SYSTEM_FORCE HOLD: R2 credentials unavailable for queue-depth proof' >&2
+            exit 1
+          fi
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          : > /tmp/rendered-keys.txt
+          shopt -s nullglob
+          for f in ops/project2_queue/*.json; do
+            key=$(jq -r '.output_key // empty' "$f")
+            if [ -n "$key" ] && aws s3api head-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
+              printf '%s\n' "$key" >> /tmp/rendered-keys.txt
+            fi
+          done
           python - <<'PY'
           import json
           from pathlib import Path
@@ -39,9 +58,12 @@ jobs:
 
           qdir=Path('ops/project2_queue')
           catalog=json.loads(Path('ops/project2_sources.json').read_text())['sources']
+          rendered={x.strip() for x in Path('/tmp/rendered-keys.txt').read_text().splitlines() if x.strip()}
 
-          if queue_depth(qdir) > 0:
-              print('SYSTEM_FORCE HOLD: approved queue already contains waiting work')
+          depth=queue_depth(qdir, rendered)
+          print('UNRENDERED_APPROVED_QUEUE_DEPTH', depth)
+          if depth > 0:
+              print('SYSTEM_FORCE HOLD: approved queue already contains unrendered work')
               raise SystemExit(0)
 
           used=used_topic_ids(qdir)
