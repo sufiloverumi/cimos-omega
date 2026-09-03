@@ -55,6 +55,7 @@ class ProductionJob:
     next_attempt_at: datetime | None = None
     r2_url: str | None = None
     render_evidence: RenderEvidence | None = None
+    r2_public_verification: PublicR2Verification | None = None
     last_error: str | None = None
 
     def __post_init__(self) -> None:
@@ -82,6 +83,24 @@ class ProductionJob:
 
     def with_state(self, state: JobState, *, last_error: str | None = None) -> "ProductionJob":
         return replace(self, state=state, last_error=last_error)
+
+
+@dataclass(frozen=True)
+class PublicR2Verification:
+    """Evidence from an unauthenticated public R2 HTTP verification request."""
+
+    url: str
+    status_code: int
+    checked_at: datetime
+
+    def __post_init__(self) -> None:
+        _required_text(self.url, "verification url")
+        if not self.url.startswith("https://"):
+            raise ValueError("verification url must use HTTPS")
+        if self.status_code != 200:
+            raise ValueError("public R2 verification must record HTTP 200")
+        if self.checked_at.tzinfo is None:
+            raise ValueError("verification time must be timezone-aware")
 
 
 @dataclass(frozen=True)
@@ -134,8 +153,15 @@ def claim_job(job: ProductionJob, token: str, now: datetime) -> ProductionJob:
     )
 
 
-def complete_render(job: ProductionJob, evidence: RenderEvidence, r2_url: str) -> ProductionJob:
-    """Record only a fully verified public render as eligible for route fan-out."""
+def complete_render(
+    job: ProductionJob,
+    evidence: RenderEvidence,
+    r2_url: str,
+    public_verification: PublicR2Verification,
+) -> ProductionJob:
+    """Record only a public-HTTP-200-verified render as eligible for route fan-out."""
+    if _is_canary(job.content_id):
+        raise ValueError("canary content cannot complete production render")
     if job.state is not JobState.RENDERING or not job.claim_token:
         raise ValueError("only an actively claimed RENDERING job can complete")
     if not isinstance(evidence, RenderEvidence) or not evidence.is_project2_master:
@@ -143,17 +169,29 @@ def complete_render(job: ProductionJob, evidence: RenderEvidence, r2_url: str) -
     public_url = _required_text(r2_url, "r2_url")
     if not public_url.startswith("https://"):
         raise ValueError("r2_url must be a public HTTPS URL")
+    if not isinstance(public_verification, PublicR2Verification):
+        raise ValueError("explicit public R2 HTTP-200 verification evidence is required")
+    if public_verification.url != public_url:
+        raise ValueError("public R2 verification URL must match r2_url")
     return replace(
         job,
         state=JobState.R2_VERIFIED,
         r2_url=public_url,
         render_evidence=evidence,
+        r2_public_verification=public_verification,
         last_error=None,
     )
 
 
 def create_route_jobs(job: ProductionJob) -> tuple[RouteJob, RouteJob, RouteJob]:
     """Create the fixed, independent, idempotent Project 2 route set."""
-    if job.state is not JobState.R2_VERIFIED or not job.r2_url or not job.render_evidence:
-        raise ValueError("route jobs require R2_VERIFIED production evidence")
+    if _is_canary(job.content_id):
+        raise ValueError("canary content cannot create production routes")
+    if (
+        job.state is not JobState.R2_VERIFIED
+        or not job.r2_url
+        or not job.render_evidence
+        or not job.r2_public_verification
+    ):
+        raise ValueError("route jobs require R2_VERIFIED public verification evidence")
     return tuple(RouteJob(content_id=job.content_id, channel=channel) for channel in PROJECT2_CHANNELS)  # type: ignore[return-value]
