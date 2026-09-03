@@ -65,13 +65,10 @@ def _required_passed_quality_gates(data: Mapping[str, Any]) -> dict[str, str]:
     return normalized
 
 
-DEFAULT_PROJECT2_R2_PUBLIC_BASE = "https://assets.example.test"
-
-
 def _allowed_r2_origin(allowed_r2_public_base: str | None) -> tuple[str, str]:
-    raw_base = allowed_r2_public_base or os.getenv(
-        "CIMOS_PROJECT2_R2_PUBLIC_BASE", DEFAULT_PROJECT2_R2_PUBLIC_BASE
-    )
+    raw_base = allowed_r2_public_base
+    if raw_base is None:
+        raw_base = os.getenv("CIMOS_PROJECT2_R2_PUBLIC_BASE")
     if not isinstance(raw_base, str) or not raw_base.strip():
         raise RenderContractError("configured R2 public base is required")
     parsed = urlsplit(raw_base.strip())
