@@ -184,3 +184,17 @@ class RenderEvidence:
             and self.duration_seconds > 0
             and self.file_size > 0
         )
+
+    @property
+    def is_project2_master(self) -> bool:
+        """True only for the exact Project 2 delivery format.
+
+        The generic passed property remains compatible with legacy render checks.
+        Production route fan-out uses this stricter gate.
+        """
+        return (
+            self.passed
+            and self.audio_codec is not None
+            and self.audio_codec.lower() == "aac"
+            and self.duration_seconds == 60.0
+        )
