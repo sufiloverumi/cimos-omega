@@ -1,0 +1,178 @@
+from __future__ import annotations
+
+import hashlib
+import math
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw
+
+
+_CHANNEL_BASE = {
+    "DAAS-BUSINESS": (18, 42, 77),
+    "DAAS-LIVE-MEDIA-GROUP": (55, 25, 110),
+    "DAAS-ANIMATIONS": (76, 35, 140),
+    "DAAS-LUXURY": (66, 45, 25),
+    "DAAS-CLIPS": (8, 78, 118),
+    "DAAS-STORIES": (42, 38, 115),
+    "DAAS-VLOGS": (19, 83, 91),
+    "DAAS-TECH": (14, 24, 42),
+    "DAAS-PODCAST": (55, 55, 66),
+    "DAAS-FINANCE": (18, 83, 48),
+    "DAAS-SIDEHUSTLES": (120, 47, 18),
+    "DAAS-REVIEWS": (30, 64, 125),
+    "DAAS-FACTS": (15, 112, 103),
+    "DAAS-LIVE": (116, 30, 30),
+    "DAAS-REACTS": (106, 30, 112),
+}
+
+
+def is_local_generated_uri(value: object) -> bool:
+    return isinstance(value, str) and value.startswith("localgen://")
+
+
+def _clamp(value: int) -> int:
+    return max(0, min(255, value))
+
+
+def scene_palette(channel_key: str, visual_intent: str, index: int) -> tuple[tuple[int, int, int], ...]:
+    base = _CHANNEL_BASE.get(channel_key, (28, 38, 58))
+    digest = hashlib.sha256(f"{channel_key}|{visual_intent}|{index}".encode()).digest()
+    shift = tuple((digest[i] % 55) - 27 for i in range(3))
+    primary = tuple(_clamp(base[i] + shift[i]) for i in range(3))
+    accent = tuple(_clamp(220 - base[i] // 3 + digest[i + 3] % 25) for i in range(3))
+    secondary = tuple(_clamp((base[i] + accent[i]) // 2 + digest[i + 6] % 18) for i in range(3))
+    return primary, accent, secondary
+
+
+def synthesize_bgm_command(output_path: Path, duration_seconds: float, channel_key: str) -> list[str]:
+    digest = hashlib.sha256(channel_key.encode()).digest()
+    root = 82 + digest[0] % 70
+    fifth = int(root * 1.5)
+    return [
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", f"sine=frequency={root}:duration={duration_seconds:.3f}:sample_rate=44100",
+        "-f", "lavfi", "-i", f"sine=frequency={fifth}:duration={duration_seconds:.3f}:sample_rate=44100",
+        "-filter_complex",
+        f"[0:a]volume=0.055,tremolo=f=0.18:d=0.25[a0];[1:a]volume=0.025,tremolo=f=0.11:d=0.18[a1];"
+        f"[a0][a1]amix=inputs=2:duration=longest,lowpass=f=1800,afade=t=in:st=0:d=1.2,afade=t=out:st={max(0.0,duration_seconds-1.5):.3f}:d=1.5[a]",
+        "-map", "[a]", "-c:a", "pcm_s16le", str(output_path),
+    ]
+
+
+def synthesize_sfx_command(output_path: Path, cue: str) -> list[str]:
+    digest = hashlib.sha256(cue.encode()).digest()
+    freq = 280 + digest[0] * 3
+    duration = 0.22 + (digest[1] % 28) / 100.0
+    return [
+        "ffmpeg", "-y", "-f", "lavfi", "-i",
+        f"sine=frequency={freq}:duration={duration:.3f}:sample_rate=44100",
+        "-af", "volume=0.22,afade=t=out:st=0.08:d=0.30",
+        "-c:a", "pcm_s16le", str(output_path),
+    ]
+
+
+def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
+    raw = output_path.with_suffix(".raw.wav")
+    digest = hashlib.sha256(channel_key.encode()).digest()
+    pitch = 43 + digest[0] % 16
+    speed = 142 + digest[1] % 12
+    subprocess.run([
+        "espeak-ng", "-v", "en-us", "-s", str(speed), "-p", str(pitch),
+        "-a", "165", "-w", str(raw), script,
+    ], check=True)
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(raw),
+        "-af", "highpass=f=70,lowpass=f=9000,dynaudnorm=f=180:g=7:p=0.82,alimiter=limit=0.92",
+        "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(output_path),
+    ], check=True)
+
+
+def _gradient_image(size: tuple[int, int], top: tuple[int, int, int], bottom: tuple[int, int, int]) -> Image.Image:
+    width, height = size
+    image = Image.new("RGB", size)
+    draw = ImageDraw.Draw(image)
+    for y in range(height):
+        t = y / max(1, height - 1)
+        color = tuple(int(top[i] * (1 - t) + bottom[i] * t) for i in range(3))
+        draw.line((0, y, width, y), fill=color)
+    return image
+
+
+def _draw_semantic_scene(draw: ImageDraw.ImageDraw, intent: str, palette: tuple[tuple[int, int, int], ...], digest: bytes) -> None:
+    p, a, s = palette
+    text = intent.lower()
+    if any(word in text for word in ("robot", "machine", "device")):
+        cx, cy = 540, 920
+        draw.rounded_rectangle((cx-190, cy-250, cx+190, cy+210), radius=55, fill=s, outline=a, width=16)
+        draw.ellipse((cx-105, cy-105, cx-45, cy-45), fill=a)
+        draw.ellipse((cx+45, cy-105, cx+105, cy-45), fill=a)
+        draw.line((cx-250, cy-40, cx-390, cy+120), fill=a, width=28)
+        draw.line((cx+250, cy-40, cx+390, cy+120), fill=a, width=28)
+    elif any(word in text for word in ("city", "skyline", "street", "building")):
+        for i in range(8):
+            x = 45 + i * 132
+            h = 260 + (digest[i] % 7) * 80
+            draw.rectangle((x, 1500-h, x+92, 1500), fill=s if i % 2 else a)
+            for wy in range(1500-h+35, 1470, 75):
+                draw.rectangle((x+22, wy, x+38, wy+24), fill=p)
+    elif any(word in text for word in ("chart", "profit", "finance", "ratio", "growth", "dashboard")):
+        draw.line((140, 1480, 140, 560), fill=a, width=18)
+        draw.line((140, 1480, 940, 1480), fill=a, width=18)
+        points = []
+        for i in range(6):
+            x = 180 + i * 140
+            y = 1320 - i * 115 - digest[i] % 100
+            points.append((x, y))
+            draw.ellipse((x-18, y-18, x+18, y+18), fill=s)
+        draw.line(points, fill=s, width=26, joint="curve")
+    elif any(word in text for word in ("inbox", "ticket", "support", "request", "queue", "workflow", "task")):
+        for i in range(5):
+            x = 150 + (i % 2) * 410
+            y = 500 + i * 190
+            draw.rounded_rectangle((x, y, x+360, y+130), radius=30, fill=s if i % 2 else a)
+            draw.line((x+55, y+48, x+300, y+48), fill=p, width=16)
+            draw.line((x+55, y+82, x+240, y+82), fill=p, width=12)
+        draw.line((520, 540, 520, 1390), fill=a, width=14)
+    elif any(word in text for word in ("luxury", "premium", "jewelry", "watch", "car", "design")):
+        draw.ellipse((220, 540, 860, 1180), fill=s, outline=a, width=18)
+        draw.polygon([(540, 430), (760, 820), (540, 1270), (320, 820)], fill=p, outline=a)
+        draw.ellipse((340, 1320, 740, 1470), fill=a)
+    elif any(word in text for word in ("network", "circuit", "ai", "data", "tech", "software")):
+        nodes = [(180,700),(520,520),(860,760),(330,1050),(720,1160),(520,1450)]
+        for left, right in zip(nodes, nodes[1:]):
+            draw.line((*left, *right), fill=s, width=18)
+        for x,y in nodes:
+            r = 48 + digest[(x+y) % len(digest)] % 28
+            draw.ellipse((x-r,y-r,x+r,y+r), fill=a, outline=s, width=10)
+    else:
+        for i in range(7):
+            x = 120 + (digest[i] % 760)
+            y = 380 + (digest[i+7] % 1100)
+            r = 55 + digest[i+14] % 150
+            if i % 2:
+                draw.ellipse((x-r,y-r,x+r,y+r), fill=s)
+            else:
+                draw.rounded_rectangle((x-r,y-r,x+r,y+r), radius=max(18,r//3), fill=a)
+        draw.line((100, 1550, 980, 420), fill=s, width=20)
+
+
+def generate_scene_image(channel_key: str, visual_intent: str, index: int, output_path: Path) -> None:
+    palette = scene_palette(channel_key, visual_intent, index)
+    p, a, s = palette
+    bottom = tuple(max(0, c // 3) for c in p)
+    image = _gradient_image((1080, 1920), p, bottom)
+    draw = ImageDraw.Draw(image)
+    digest = hashlib.sha256(f"{channel_key}|{visual_intent}|{index}".encode()).digest()
+    _draw_semantic_scene(draw, visual_intent, palette, digest)
+    # Film-frame accents create motion-friendly depth without becoming a text card.
+    draw.rectangle((55, 100, 1025, 1820), outline=tuple(min(255, c + 25) for c in s), width=5)
+    for i in range(4):
+        x = 85 + i * 265 + digest[i] % 55
+        draw.line((x, 120, x-100, 1800), fill=tuple(max(0, c-35) for c in a), width=3)
+    image.save(output_path, format="PNG", optimize=True)
+
+
+def run_synthesis_command(command: list[str]) -> None:
+    subprocess.run(command, check=True)
