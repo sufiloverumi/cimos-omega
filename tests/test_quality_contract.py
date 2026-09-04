@@ -16,57 +16,30 @@ def _passing_gates():
 def test_exact_quality_standard_and_mandatory_gates():
     assert QUALITY_STANDARD == "CIMOS-QUALITY-VNEXT-1.0"
     assert MANDATORY_GATES == (
-        "INTENT_QA",
-        "SCRIPT_QA",
-        "VOICE_QA",
-        "VISUAL_QA",
-        "FORMAT_QA",
-        "CAPTION_QA",
-        "AUDIO_QA",
-        "SEO_QA",
-        "METADATA_QA",
-        "RIGHTS_QA",
-        "POLICY_QA",
-        "ORIGINALITY_QA",
-        "CHANNEL_DNA_QA",
-        "HOOK_DIVERSITY_QA",
+        "INTENT_QA","SCRIPT_QA","VOICE_QA","VISUAL_QA","FORMAT_QA","CAPTION_QA","AUDIO_QA","SEO_QA","METADATA_QA","RIGHTS_QA","POLICY_QA","ORIGINALITY_QA","CHANNEL_DNA_QA","HOOK_DIVERSITY_QA",
+        "YOUTUBE_AUTHENTICITY_QA","REUSE_TRANSFORMATION_QA","AI_DISCLOSURE_QA","MISLEADING_CONTENT_QA","MASS_PRODUCTION_QA",
+        "HUMAN_VALUE_QA","IP_QA","LIKENESS_QA","COMMERCIAL_DISCLOSURE_QA",
     )
 
 
 def test_certification_requires_every_gate_to_pass():
-    certification = QualityCertification.from_dict(
-        {"quality_standard": QUALITY_STANDARD, "gates": _passing_gates()}
-    )
+    certification = QualityCertification.from_dict({"quality_standard": QUALITY_STANDARD, "gates": _passing_gates()})
     assert certification.is_certified is True
-
-    bad = _passing_gates()
-    bad["VOICE_QA"] = "FAIL"
-    certification = QualityCertification.from_dict(
-        {"quality_standard": QUALITY_STANDARD, "gates": bad}
-    )
+    bad = _passing_gates(); bad["VOICE_QA"] = "FAIL"
+    certification = QualityCertification.from_dict({"quality_standard": QUALITY_STANDARD, "gates": bad})
     assert certification.is_certified is False
 
 
 def test_missing_gate_fails_closed():
-    gates = _passing_gates()
-    gates.pop("HOOK_DIVERSITY_QA")
-    certification = QualityCertification.from_dict(
-        {"quality_standard": QUALITY_STANDARD, "gates": gates}
-    )
+    gates = _passing_gates(); gates.pop("COMMERCIAL_DISCLOSURE_QA")
+    certification = QualityCertification.from_dict({"quality_standard": QUALITY_STANDARD, "gates": gates})
     assert certification.is_certified is False
 
 
 def test_unknown_gate_is_rejected():
-    gates = _passing_gates()
-    gates["UNLISTED_QA"] = "PASS"
-    with pytest.raises(QualityContractError):
-        QualityCertification.from_dict(
-            {"quality_standard": QUALITY_STANDARD, "gates": gates}
-        )
+    gates = _passing_gates(); gates["UNLISTED_QA"] = "PASS"
+    with pytest.raises(QualityContractError): QualityCertification.from_dict({"quality_standard": QUALITY_STANDARD, "gates": gates})
 
 
 def test_wrong_quality_version_is_rejected():
-    with pytest.raises(QualityContractError):
-        validate_quality_payload(
-            {"quality_standard": "CIMOS-QUALITY-VNEXT-0.9", "gates": _passing_gates()}
-        )
+    with pytest.raises(QualityContractError): validate_quality_payload({"quality_standard": "CIMOS-QUALITY-VNEXT-0.9", "gates": _passing_gates()})

@@ -9,11 +9,50 @@ import urllib.request
 from dataclasses import asdict
 from pathlib import Path
 
-from .quality_contract import MANDATORY_GATES
+from .human_value_ip import validate_human_value_ip
+from .quality_contract import MANDATORY_GATES, QUALITY_STANDARD
 from .quality_runtime import build_vnext_completion_quality
 from .render_contract import RenderEvidence, RenderJob
-from .render_worker import render_job
 from .voice_qa import VoiceQAResult, analyze_voice_naturalness
+from .youtube_policy import determine_youtube_ai_disclosure_required, validate_youtube_policy
+
+
+def _truth(value: object) -> str:
+    return "TRUE" if value is True else "FALSE"
+
+
+def _enforce_compliance_payload(payload: dict) -> dict:
+    if payload.get("quality_standard") != QUALITY_STANDARD:
+        return payload
+    policy_raw = payload.get("youtube_policy_evidence")
+    human_raw = payload.get("human_value_ip_evidence")
+    if not isinstance(policy_raw, dict):
+        raise RuntimeError("youtube_policy_evidence is required for VNext jobs")
+    if not isinstance(human_raw, dict):
+        raise RuntimeError("human_value_ip_evidence is required for VNext jobs")
+    raw_quality = payload.get("quality_evidence")
+    if not isinstance(raw_quality, dict):
+        raise RuntimeError("quality_evidence is required for VNext jobs")
+
+    policy_gates = validate_youtube_policy(policy_raw)
+    human_gates = validate_human_value_ip(human_raw)
+    merged = dict(raw_quality)
+    merged.update(policy_gates)
+    merged.update(human_gates)
+    disclosure_required = determine_youtube_ai_disclosure_required(policy_raw)
+    merged.update({
+        "AI_DISCLOSURE_REQUIRED": _truth(disclosure_required),
+        "AI_DISCLOSURE_DECISION": str(policy_raw.get("ai_disclosure_decision", "")).strip().upper(),
+        "REALISTIC_AI_OR_ALTERATION": _truth(bool(policy_raw.get("realistic_ai_or_alteration"))),
+        "PAID_OR_SPONSORED": _truth(bool(human_raw.get("paid_or_sponsored"))),
+        "HUMAN_REVIEW_RECORDED": _truth(bool(human_raw.get("human_review_recorded"))),
+        "EDITING_VARIATION_SCORE": str(human_raw.get("editing_variation_score", "")),
+        "IP_RIGHTS_BASIS": str(human_raw.get("ip_rights_basis", "")).strip().upper(),
+        "LIKENESS_CONSENT": _truth(bool(human_raw.get("likeness_consent"))),
+    })
+    normalized = dict(payload)
+    normalized["quality_evidence"] = merged
+    return normalized
 
 
 def load_job_from_environment() -> RenderJob:
@@ -24,7 +63,9 @@ def load_job_from_environment() -> RenderJob:
         payload = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise RuntimeError("CIMOS_RENDER_JOB_JSON is invalid JSON") from exc
-    return RenderJob.from_dict(payload)
+    if not isinstance(payload, dict):
+        raise RuntimeError("CIMOS_RENDER_JOB_JSON must decode to an object")
+    return RenderJob.from_dict(_enforce_compliance_payload(payload))
 
 
 def _animation_completion_metadata(job: RenderJob) -> dict:
@@ -45,6 +86,30 @@ def _animation_completion_metadata(job: RenderJob) -> dict:
     }
 
 
+def _policy_completion_metadata(job: RenderJob) -> dict:
+    q = job.quality_evidence or {}
+    disclosure_required = q.get("AI_DISCLOSURE_REQUIRED") == "TRUE"
+    return {
+        "youtube_authenticity_qa_status": q.get("YOUTUBE_AUTHENTICITY_QA", "FAIL"),
+        "reuse_transformation_qa_status": q.get("REUSE_TRANSFORMATION_QA", "FAIL"),
+        "ai_disclosure_qa_status": q.get("AI_DISCLOSURE_QA", "FAIL"),
+        "misleading_content_qa_status": q.get("MISLEADING_CONTENT_QA", "FAIL"),
+        "mass_production_qa_status": q.get("MASS_PRODUCTION_QA", "FAIL"),
+        "human_value_qa_status": q.get("HUMAN_VALUE_QA", "FAIL"),
+        "ip_qa_status": q.get("IP_QA", "FAIL"),
+        "likeness_qa_status": q.get("LIKENESS_QA", "FAIL"),
+        "commercial_disclosure_qa_status": q.get("COMMERCIAL_DISCLOSURE_QA", "FAIL"),
+        "contains_synthetic_media": disclosure_required,
+        "realistic_ai_or_alteration": q.get("REALISTIC_AI_OR_ALTERATION", "FALSE"),
+        "ai_disclosure_decision": q.get("AI_DISCLOSURE_DECISION", ""),
+        "paid_or_sponsored": q.get("PAID_OR_SPONSORED", "FALSE"),
+        "human_review_recorded": q.get("HUMAN_REVIEW_RECORDED", "FALSE"),
+        "editing_variation_score": q.get("EDITING_VARIATION_SCORE", ""),
+        "ip_rights_basis": q.get("IP_RIGHTS_BASIS", ""),
+        "likeness_consent": q.get("LIKENESS_CONSENT", "FALSE"),
+    }
+
+
 def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa: VoiceQAResult | None = None) -> dict:
     metadata = {
         "content_id": job.content_id,
@@ -62,6 +127,7 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa
             "seo_primary_query": job.seo_primary_query,
             "thumbnail_promise": job.thumbnail_promise,
         })
+        metadata.update(_policy_completion_metadata(job))
         if job.channel_genre:
             metadata.update({
                 "channel_genre": job.channel_genre,
