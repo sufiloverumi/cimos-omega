@@ -39,6 +39,13 @@ def _required_text(data: dict[str, Any], key: str) -> str:
     return value.strip()
 
 
+def _required_pass(data: dict[str, Any], key: str) -> str:
+    value = _required_text(data, key).upper()
+    if value != "PASS":
+        raise RenderContractError(f"{key} must be PASS")
+    return value
+
+
 def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
     raw = data.get("quality_evidence")
     if not isinstance(raw, dict):
@@ -53,6 +60,49 @@ def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
         str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN")
         for key, value in raw.items()
     }
+
+
+def _validate_animation_scene_manifest(scene_manifest: list[dict[str, Any]]) -> None:
+    if len(scene_manifest) < 6:
+        raise RenderContractError("DAAS-ANIMATIONS requires at least 6 story scenes")
+    previous_end = 0.0
+    sfx_scenes = 0
+    for index, scene in enumerate(scene_manifest, start=1):
+        visual_url = scene.get("visual_url")
+        if not isinstance(visual_url, str) or not visual_url.strip():
+            raise RenderContractError(f"scene {index} visual_url is required")
+        visual_type = str(scene.get("visual_type", "")).strip().lower()
+        if visual_type not in {"video", "image"}:
+            raise RenderContractError(f"scene {index} visual_type must be video or image")
+        caption = scene.get("caption")
+        if not isinstance(caption, str) or not caption.strip():
+            raise RenderContractError(f"scene {index} caption is required")
+        if len(caption.split()) > 8:
+            raise RenderContractError(f"scene {index} caption must be 8 words or fewer")
+        try:
+            start = float(scene.get("start_seconds"))
+            end = float(scene.get("end_seconds"))
+        except (TypeError, ValueError) as exc:
+            raise RenderContractError(f"scene {index} timing is required") from exc
+        if start < 0 or end <= start:
+            raise RenderContractError(f"scene {index} timing is invalid")
+        if index > 1 and abs(start - previous_end) > 0.25:
+            raise RenderContractError(f"scene {index} timing must be contiguous")
+        duration = end - start
+        if duration < 1.0 or duration > 8.0:
+            raise RenderContractError(f"scene {index} duration must be 1-8 seconds")
+        previous_end = end
+        if str(scene.get("visual_match", "")).strip().upper() != "PASS":
+            raise RenderContractError(f"scene {index} visual_match must be PASS")
+        if str(scene.get("motion_status", "")).strip().upper() != "PASS":
+            raise RenderContractError(f"scene {index} motion_status must be PASS")
+        sfx_url = scene.get("sfx_url")
+        if isinstance(sfx_url, str) and sfx_url.strip():
+            sfx_scenes += 1
+    if not 50.0 <= previous_end <= 60.0:
+        raise RenderContractError("animation scene timeline must total 50-60 seconds")
+    if sfx_scenes / len(scene_manifest) < 0.6:
+        raise RenderContractError("at least 60% of animation scenes require matching sfx_url")
 
 
 @dataclass(frozen=True)
@@ -78,10 +128,22 @@ class RenderJob:
     affiliate_url: str | None = None
     cta_variant: str | None = None
     affiliate_disclosure: str | None = None
+    bgm_url: str | None = None
+    bgm_status: str | None = None
+    sfx_status: str | None = None
+    sync_status: str | None = None
+    story_visual_status: str | None = None
+    series_id: str | None = None
+    part_number: int | None = None
+    parts_total: int | None = None
 
     @property
     def vnext_required(self) -> bool:
         return self.quality_standard == QUALITY_STANDARD
+
+    @property
+    def is_animation(self) -> bool:
+        return self.channel_key == "DAAS-ANIMATIONS"
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "RenderJob":
@@ -147,6 +209,33 @@ class RenderJob:
             cta_variant = affiliate.cta_variant
             affiliate_disclosure = affiliate.affiliate_disclosure
 
+        bgm_url: str | None = None
+        bgm_status: str | None = None
+        sfx_status: str | None = None
+        sync_status: str | None = None
+        story_visual_status: str | None = None
+        series_id: str | None = None
+        part_number: int | None = None
+        parts_total: int | None = None
+        if channel_key == "DAAS-ANIMATIONS":
+            if len(script.split()) > 150:
+                raise RenderContractError("animation script is too large; split into multiple parts")
+            _validate_animation_scene_manifest(scene_manifest)
+            bgm_url = _required_text(data, "bgm_url")
+            bgm_status = _required_pass(data, "bgm_status")
+            sfx_status = _required_pass(data, "sfx_status")
+            sync_status = _required_pass(data, "sync_status")
+            story_visual_status = _required_pass(data, "story_visual_status")
+            series_id = _required_text(data, "series_id")
+            part_number = data.get("part_number")
+            parts_total = data.get("parts_total")
+            if not isinstance(part_number, int) or isinstance(part_number, bool) or part_number < 1:
+                raise RenderContractError("part_number must be a positive integer")
+            if not isinstance(parts_total, int) or isinstance(parts_total, bool) or parts_total < 1:
+                raise RenderContractError("parts_total must be a positive integer")
+            if part_number > parts_total:
+                raise RenderContractError("part_number cannot exceed parts_total")
+
         return cls(
             content_id,
             channel_key,
@@ -169,6 +258,14 @@ class RenderJob:
             affiliate_url,
             cta_variant,
             affiliate_disclosure,
+            bgm_url,
+            bgm_status,
+            sfx_status,
+            sync_status,
+            story_visual_status,
+            series_id,
+            part_number,
+            parts_total,
         )
 
 
