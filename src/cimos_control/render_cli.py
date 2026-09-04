@@ -10,9 +10,19 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .human_value_ip import validate_human_value_ip
+from .local_media import (
+    generate_scene_image,
+    is_local_generated_uri,
+    run_synthesis_command,
+    synthesize_bgm_command,
+    synthesize_sfx_command,
+    synthesize_voice,
+)
+from .local_render import render_local_vnext
 from .quality_contract import MANDATORY_GATES, QUALITY_STANDARD
 from .quality_runtime import build_vnext_completion_quality
 from .render_contract import RenderEvidence, RenderJob
+from .render_worker import render_job
 from .voice_qa import VoiceQAResult, analyze_voice_naturalness
 from .youtube_policy import determine_youtube_ai_disclosure_required, validate_youtube_policy
 
@@ -171,22 +181,44 @@ def _download(url: str, destination: Path) -> None:
             handle.write(chunk)
 
 
-def _download_animation_assets(job: RenderJob, work: Path) -> dict[str, Path]:
-    if not job.is_animation:
-        return {}
-    assert job.bgm_url
+def _materialize_voice(job: RenderJob, work: Path) -> Path:
+    path = work / "voice-input.wav"
+    if is_local_generated_uri(job.voice_url):
+        synthesize_voice(job.script, path, job.channel_key)
+    else:
+        _download(job.voice_url, path)
+    return path
+
+
+def _materialize_assets(job: RenderJob, work: Path) -> dict[str, Path]:
     assets: dict[str, Path] = {}
-    bgm_path = work / "bgm-input"
-    _download(job.bgm_url, bgm_path)
+    total_seconds = float(job.scene_manifest[-1].get("end_seconds") or 56.0) if job.scene_manifest else 56.0
+    bgm_path = work / "bgm-input.wav"
+    if job.bgm_url and not is_local_generated_uri(job.bgm_url):
+        _download(job.bgm_url, bgm_path)
+    else:
+        run_synthesis_command(synthesize_bgm_command(bgm_path, total_seconds, job.channel_key))
     assets["bgm"] = bgm_path
+
     for index, scene in enumerate(job.scene_manifest):
-        visual_path = work / f"scene-{index:02d}-visual"
-        _download(str(scene["visual_url"]), visual_path)
-        assets[f"scene_{index}_visual"] = visual_path
+        visual_url = str(scene.get("visual_url", "")).strip()
+        if visual_url:
+            visual_path = work / f"scene-{index:02d}.png"
+            if is_local_generated_uri(visual_url):
+                intent = str(scene.get("visual_intent") or scene.get("caption") or job.hook or job.title)
+                generate_scene_image(job.channel_key, intent, index, visual_path)
+            else:
+                visual_path = work / f"scene-{index:02d}-external"
+                _download(visual_url, visual_path)
+            assets[f"scene_{index}_visual"] = visual_path
         sfx_url = str(scene.get("sfx_url", "")).strip()
         if sfx_url:
-            sfx_path = work / f"scene-{index:02d}-sfx"
-            _download(sfx_url, sfx_path)
+            sfx_path = work / f"scene-{index:02d}-sfx.wav"
+            if is_local_generated_uri(sfx_url):
+                cue = str(scene.get("sfx_cue") or scene.get("caption") or "transition")
+                run_synthesis_command(synthesize_sfx_command(sfx_path, cue))
+            else:
+                _download(sfx_url, sfx_path)
             assets[f"scene_{index}_sfx"] = sfx_path
     return assets
 
@@ -219,12 +251,18 @@ def main() -> int:
         raise RuntimeError("CIMOS_RENDER_SHARED_SECRET is required")
     with tempfile.TemporaryDirectory(prefix="cimos-render-") as tmp:
         work = Path(tmp)
-        voice_path = work / "voice-input.wav"
+        voice_path = _materialize_voice(job, work)
         output_path = work / f"{job.content_id}-attempt-{job.attempt}.mp4"
-        _download(job.voice_url, voice_path)
-        animation_assets = _download_animation_assets(job, work)
+        assets = _materialize_assets(job, work)
         voice_qa = analyze_voice_naturalness(voice_path, min_duration_seconds=35.0)
-        evidence = render_job(job, voice_path, output_path, animation_assets=animation_assets)
+        local_images = bool(job.scene_manifest) and all(
+            str(scene.get("visual_type", "")).lower() == "image" and f"scene_{index}_visual" in assets
+            for index, scene in enumerate(job.scene_manifest)
+        )
+        if job.vnext_required and local_images:
+            evidence = render_local_vnext(job, voice_path, output_path, assets)
+        else:
+            evidence = render_job(job, voice_path, output_path, animation_assets=assets if job.is_animation else None)
         _post_completion(complete_url, shared_secret, build_completion_metadata(job, evidence, voice_qa), output_path)
     return 0
 

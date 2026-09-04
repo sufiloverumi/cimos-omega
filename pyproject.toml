@@ -6,10 +6,11 @@ build-backend = "setuptools.build_meta"
 name = "cimos-control"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2,<3"]
+dependencies = ["numpy>=2,<3", "Pillow>=10,<13"]
 
 [project.scripts]
 cimos-render-worker = "cimos_control.render_cli:main"
+cimos-producer-v1 = "cimos_control.producer_cli:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]

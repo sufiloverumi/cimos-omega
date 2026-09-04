@@ -14,6 +14,7 @@ def base():
         "editing_variation_score": 0.82,
         "audio_layering": True,
         "human_review_recorded": True,
+        "automated_producer": False,
         "third_party_ip_present": False,
         "ip_rights_basis": "OWNED",
         "recognizable_fictional_character_ip": False,
@@ -24,6 +25,8 @@ def base():
         "commercial_disclosure_visual": False,
         "commercial_disclosure_audio": False,
         "commercial_disclosure_early": False,
+        "commercial_disclosure_high_contrast": False,
+        "commercial_disclosure_duration_seconds": 0.0,
     }
 
 
@@ -47,13 +50,19 @@ def test_template_only_or_low_variation_blocks():
         validate_human_value_ip(data)
 
 
-def test_human_value_requires_review_and_original_script():
+def test_human_value_requires_review_for_nonautomated_jobs_and_original_script():
     data=base(); data["human_review_recorded"]=False
     with pytest.raises(ComplianceEvidenceError, match="human review"):
         validate_human_value_ip(data)
     data=base(); data["original_script"]=False
     with pytest.raises(ComplianceEvidenceError, match="original script"):
         validate_human_value_ip(data)
+
+
+def test_automated_producer_can_pass_human_value_without_fake_review():
+    data=base(); data.update({"human_review_recorded":False,"automated_producer":True})
+    result=validate_human_value_ip(data)
+    assert result["HUMAN_VALUE_QA"]=="PASS"
 
 
 def test_unlicensed_ip_or_character_reference_blocks():
@@ -79,9 +88,15 @@ def test_real_person_likeness_requires_consent_under_strict_cimos_rule():
     assert validate_human_value_ip(data)["LIKENESS_QA"]=="PASS"
 
 
-def test_paid_content_requires_early_visual_and_audio_disclosure():
+def test_paid_content_requires_strict_early_high_contrast_three_second_audio_visual_disclosure():
     data=base(); data["paid_or_sponsored"]=True
     with pytest.raises(ComplianceEvidenceError, match="commercial disclosure"):
         validate_human_value_ip(data)
-    data.update({"commercial_disclosure_visual":True,"commercial_disclosure_audio":True,"commercial_disclosure_early":True})
+    data.update({
+        "commercial_disclosure_visual":True,
+        "commercial_disclosure_audio":True,
+        "commercial_disclosure_early":True,
+        "commercial_disclosure_high_contrast":True,
+        "commercial_disclosure_duration_seconds":3.0,
+    })
     assert validate_human_value_ip(data)["COMMERCIAL_DISCLOSURE_QA"]=="PASS"
