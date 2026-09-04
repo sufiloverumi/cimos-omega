@@ -12,7 +12,7 @@ def _scene(i=0, start=0.0, end=5.5):
     return {
         "start_seconds":start,"end_seconds":end,"caption":f"Useful beat {i+1}",
         "visual_intent":f"channel-specific proof scene {i+1}","asset_type":"video","asset":_asset(i+1),
-        "motion_treatment":"camera push with cutaway","sfx_cue":"impact",
+        "motion_treatment":"camera push with cutaway","sfx_cue":"impact","visual_match_score":0.91,
         "visual_url":f"https://example.com/scene-{i+1}.mp4","sfx_url":f"https://example.com/sfx-{i+1}.wav",
     }
 
