@@ -32,6 +32,14 @@ def validate_human_value_ip(data: Mapping[str, Any]) -> dict[str,str]:
     disclosure_visual=_bool(data,"commercial_disclosure_visual")
     disclosure_audio=_bool(data,"commercial_disclosure_audio")
     disclosure_early=_bool(data,"commercial_disclosure_early")
+    disclosure_high_contrast=_bool(data,"commercial_disclosure_high_contrast")
+
+    disclosure_seconds=data.get("commercial_disclosure_seconds")
+    if isinstance(disclosure_seconds,bool) or not isinstance(disclosure_seconds,(int,float)):
+        raise ComplianceEvidenceError("commercial_disclosure_seconds must be numeric")
+    disclosure_seconds=float(disclosure_seconds)
+    if disclosure_seconds < 0:
+        raise ComplianceEvidenceError("commercial_disclosure_seconds cannot be negative")
 
     score=data.get("editing_variation_score")
     if isinstance(score,bool) or not isinstance(score,(int,float)):
@@ -68,8 +76,11 @@ def validate_human_value_ip(data: Mapping[str, Any]) -> dict[str,str]:
     if real_person_likeness and not likeness_consent:
         raise ComplianceEvidenceError("likeness consent is required under strict CIMOS policy")
 
-    if paid_or_sponsored and not (disclosure_visual and disclosure_audio and disclosure_early):
-        raise ComplianceEvidenceError("commercial disclosure must be early, visual, and audio")
+    if paid_or_sponsored:
+        if not (disclosure_visual and disclosure_audio and disclosure_early and disclosure_high_contrast):
+            raise ComplianceEvidenceError("commercial disclosure must be early, visual, audio, and high contrast")
+        if disclosure_seconds < 3.0:
+            raise ComplianceEvidenceError("commercial disclosure must remain visible for at least 3 seconds")
 
     return {
         "HUMAN_VALUE_QA":"PASS",
