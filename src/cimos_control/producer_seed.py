@@ -141,7 +141,7 @@ def build_producer_input_from_seed(seed: dict[str, Any]) -> dict[str, Any]:
         }
         scenes.append(scene)
 
-    voice_style = profile.voice_style
+    voice_style = profile.audio_grammar
     return {
         "demand": {
             "demand_id": demand_id,
