@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -73,17 +74,47 @@ def synthesize_sfx_command(output_path: Path, cue: str) -> list[str]:
     ]
 
 
-def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
-    raw = output_path.with_suffix(".raw.wav")
+def build_voice_segments(script: str, channel_key: str) -> list[tuple[str, int, int]]:
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", script.strip()) if part.strip()]
+    if not sentences:
+        sentences = [script.strip()]
     digest = hashlib.sha256(channel_key.encode()).digest()
-    pitch = 43 + digest[0] % 16
-    speed = 142 + digest[1] % 12
+    base_pitch = 45 + digest[0] % 10
+    base_speed = 145 + digest[1] % 8
+    pitch_pattern = (0, 9, -6, 5, -3, 11, -8)
+    speed_pattern = (0, 10, -7, 6, -4, 12, -9)
+    segments: list[tuple[str, int, int]] = []
+    for index, sentence in enumerate(sentences):
+        punctuation_pitch = 4 if sentence.endswith("?") else (2 if sentence.endswith("!") else 0)
+        punctuation_speed = -4 if sentence.endswith(("?", "!")) else 0
+        pitch = max(30, min(75, base_pitch + pitch_pattern[index % len(pitch_pattern)] + punctuation_pitch))
+        speed = max(125, min(180, base_speed + speed_pattern[index % len(speed_pattern)] + punctuation_speed))
+        segments.append((sentence, pitch, speed))
+    return segments
+
+
+def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
+    segments = build_voice_segments(script, channel_key)
+    work_dir = output_path.parent / f"{output_path.stem}-voice-segments"
+    work_dir.mkdir(parents=True, exist_ok=True)
+    rendered: list[Path] = []
+    for index, (sentence, pitch, speed) in enumerate(segments):
+        segment = work_dir / f"segment-{index:02d}.wav"
+        subprocess.run([
+            "espeak-ng", "-v", "en-us", "-s", str(speed), "-p", str(pitch),
+            "-a", "165", "-g", "2", "-w", str(segment), sentence,
+        ], check=True)
+        rendered.append(segment)
+
+    concat_file = work_dir / "concat.txt"
+    concat_file.write_text("".join(f"file '{path.as_posix()}'\n" for path in rendered), encoding="utf-8")
+    joined = work_dir / "joined.wav"
     subprocess.run([
-        "espeak-ng", "-v", "en-us", "-s", str(speed), "-p", str(pitch),
-        "-a", "165", "-w", str(raw), script,
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+        "-c:a", "pcm_s16le", str(joined),
     ], check=True)
     subprocess.run([
-        "ffmpeg", "-y", "-i", str(raw),
+        "ffmpeg", "-y", "-i", str(joined),
         "-af", "highpass=f=70,lowpass=f=9000,dynaudnorm=f=180:g=7:p=0.82,alimiter=limit=0.92",
         "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(output_path),
     ], check=True)
@@ -166,7 +197,6 @@ def generate_scene_image(channel_key: str, visual_intent: str, index: int, outpu
     draw = ImageDraw.Draw(image)
     digest = hashlib.sha256(f"{channel_key}|{visual_intent}|{index}".encode()).digest()
     _draw_semantic_scene(draw, visual_intent, palette, digest)
-    # Film-frame accents create motion-friendly depth without becoming a text card.
     draw.rectangle((55, 100, 1025, 1820), outline=tuple(min(255, c + 25) for c in s), width=5)
     for i in range(4):
         x = 85 + i * 265 + digest[i] % 55
