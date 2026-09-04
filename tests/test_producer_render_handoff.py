@@ -4,7 +4,7 @@ from cimos_control.render_contract import RenderJob
 
 def _scene(i):
     start=i*5.5; end=(i+1)*5.5
-    return {"start_seconds":start,"end_seconds":end,"caption":f"Miko scene {i+1}","visual_intent":f"Miko performs story action {i+1}","asset_type":"video","asset":{"asset_id":f"anim-{i}","rights_basis":"GENERATED","source":f"generated://anim-{i}","commercial_use":True},"motion_treatment":"character action plus camera motion","sfx_cue":"story_hit","visual_url":f"https://example.com/anim-{i}.mp4","sfx_url":f"https://example.com/sfx-{i}.wav"}
+    return {"start_seconds":start,"end_seconds":end,"caption":f"Miko scene {i+1}","visual_intent":f"Miko performs story action {i+1}","asset_type":"video","asset":{"asset_id":f"anim-{i}","rights_basis":"GENERATED","source":f"generated://anim-{i}","commercial_use":True},"motion_treatment":"character action plus camera motion","sfx_cue":"story_hit","visual_match_score":0.94,"visual_url":f"https://example.com/anim-{i}.mp4","sfx_url":f"https://example.com/sfx-{i}.wav"}
 
 
 def animation_input():
