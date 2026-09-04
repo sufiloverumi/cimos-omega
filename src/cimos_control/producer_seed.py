@@ -55,9 +55,27 @@ def _reject_prompt_risks(seed: dict[str, Any], prompts: list[str]) -> None:
         str(seed.get("topic", "")), str(seed.get("editorial_angle", "")),
         str(seed.get("hook", "")), str(seed.get("script", "")), *prompts,
     ]).lower()
-    if any(cue in combined for cue in _BLOCKED_CUES):
+
+    # Safety instructions such as "no logos" or "without real people" are
+    # evidence of avoidance, not requests to reproduce protected IP/likeness.
+    # Strip only these explicit negated phrases before applying the hard block.
+    risk_text = combined
+    negated_patterns = (
+        r"\bno\s+(?:branded\s+)?logos?\b",
+        r"\bwithout\s+(?:any\s+)?(?:branded\s+)?logos?\b",
+        r"\bno\s+trademarks?\b",
+        r"\bwithout\s+(?:any\s+)?trademarks?\b",
+        r"\bno\s+celebrit(?:y|ies)\b",
+        r"\bno\s+politicians?\b",
+        r"\bno\s+real\s+(?:person|people)\b",
+        r"\bwithout\s+(?:any\s+)?real\s+(?:person|people)\b",
+    )
+    for pattern in negated_patterns:
+        risk_text = re.sub(pattern, " ", risk_text)
+
+    if any(cue in risk_text for cue in _BLOCKED_CUES):
         raise SeedBuildError("real-person or branded/IP cue is prohibited")
-    if re.search(r"https?://|www\.|@[a-z0-9_]", combined):
+    if re.search(r"https?://|www\.|@[a-z0-9_]", risk_text):
         raise SeedBuildError("external brand/person reference is prohibited")
 
 
