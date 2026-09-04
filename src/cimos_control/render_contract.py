@@ -4,25 +4,14 @@ from dataclasses import dataclass
 from typing import Any
 
 from .affiliate_contract import AffiliateContractError, validate_affiliate_payload
+from .channel_dna import CHANNEL_DNA, HookDiversityError, classify_hook_family, validate_channel_dna, validate_hook_diversity
 from .quality_contract import PRE_RENDER_GATES, QUALITY_STANDARD
 
 
 ALLOWED_CHANNEL_KEYS = {
-    "DAAS-CLIPS",
-    "DAAS-BUSINESS",
-    "DAAS-STORIES",
-    "DAAS-LUXURY",
-    "DAAS-VLOGS",
-    "DAAS-TECH",
-    "DAAS-ANIMATIONS",
-    "DAAS-PODCAST",
-    "DAAS-FINANCE",
-    "DAAS-SIDEHUSTLES",
-    "DAAS-REVIEWS",
-    "DAAS-FACTS",
-    "DAAS-LIVE",
-    "DAAS-REACTS",
-    "DAAS-LIVE-MEDIA-GROUP",
+    "DAAS-CLIPS", "DAAS-BUSINESS", "DAAS-STORIES", "DAAS-LUXURY", "DAAS-VLOGS",
+    "DAAS-TECH", "DAAS-ANIMATIONS", "DAAS-PODCAST", "DAAS-FINANCE", "DAAS-SIDEHUSTLES",
+    "DAAS-REVIEWS", "DAAS-FACTS", "DAAS-LIVE", "DAAS-REACTS", "DAAS-LIVE-MEDIA-GROUP",
     "SIGNAL-FILES",
 }
 ALLOWED_PUBLISH_SLOTS = {"08:30", "10:00", "11:30"}
@@ -56,10 +45,7 @@ def _normalize_quality_evidence(data: dict[str, Any]) -> dict[str, str]:
         normalized[gate] = value.strip().upper() if isinstance(value, str) else "UNKNOWN"
         if normalized[gate] != "PASS":
             raise RenderContractError(f"{gate} must be PASS before render")
-    return {
-        str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN")
-        for key, value in raw.items()
-    }
+    return {str(key): (value.strip().upper() if isinstance(value, str) else "UNKNOWN") for key, value in raw.items()}
 
 
 def _validate_animation_scene_manifest(scene_manifest: list[dict[str, Any]]) -> None:
@@ -136,6 +122,12 @@ class RenderJob:
     series_id: str | None = None
     part_number: int | None = None
     parts_total: int | None = None
+    channel_genre: str | None = None
+    hook: str | None = None
+    hook_family: str | None = None
+    hook_diversity_status: str | None = None
+    hook_similarity_max: float | None = None
+    recent_hook_lookback_count: int = 0
 
     @property
     def vnext_required(self) -> bool:
@@ -176,6 +168,12 @@ class RenderJob:
         viewer_intent: str | None = None
         seo_primary_query: str | None = None
         thumbnail_promise: str | None = None
+        channel_genre: str | None = None
+        hook: str | None = None
+        hook_family: str | None = None
+        hook_diversity_status: str | None = None
+        hook_similarity_max: float | None = None
+        recent_hook_lookback_count = 0
         if quality_standard is not None:
             if quality_standard != QUALITY_STANDARD:
                 raise RenderContractError("quality_standard is not supported")
@@ -183,6 +181,28 @@ class RenderJob:
             viewer_intent = _required_text(data, "viewer_intent")
             seo_primary_query = _required_text(data, "seo_primary_query")
             thumbnail_promise = _required_text(data, "thumbnail_promise")
+
+            if channel_key in CHANNEL_DNA:
+                channel_genre = _required_text(data, "channel_genre")
+                hook = _required_text(data, "hook")
+                claimed_hook_family = _required_text(data, "hook_family")
+                actual_hook_family = classify_hook_family(hook)
+                if claimed_hook_family != actual_hook_family:
+                    raise RenderContractError(
+                        f"hook_family mismatch: claimed {claimed_hook_family}, computed {actual_hook_family}"
+                    )
+                recent_hooks = data.get("recent_hooks", [])
+                if not isinstance(recent_hooks, list) or not all(isinstance(item, dict) for item in recent_hooks):
+                    raise RenderContractError("recent_hooks must be a list of objects")
+                try:
+                    validate_channel_dna(channel_key, genre=channel_genre, hook_family=actual_hook_family)
+                    diversity = validate_hook_diversity(channel_key, hook, recent_hooks)
+                except HookDiversityError as exc:
+                    raise RenderContractError(str(exc)) from exc
+                hook_family = actual_hook_family
+                hook_diversity_status = str(diversity["status"])
+                hook_similarity_max = float(diversity["max_recent_similarity"])
+                recent_hook_lookback_count = int(diversity["lookback_count"])
 
         raw_monetization_type = data.get("monetization_type")
         monetization_type = (
@@ -194,10 +214,7 @@ class RenderJob:
         affiliate_url: str | None = None
         cta_variant: str | None = None
         affiliate_disclosure: str | None = None
-        has_affiliate_fields = any(
-            data.get(key) not in (None, "")
-            for key in ("affiliate_provider", "affiliate_url", "cta_variant", "affiliate_disclosure")
-        )
+        has_affiliate_fields = any(data.get(key) not in (None, "") for key in ("affiliate_provider", "affiliate_url", "cta_variant", "affiliate_disclosure"))
         if monetization_type == "AFFILIATE" or has_affiliate_fields:
             try:
                 affiliate = validate_affiliate_payload(data)
@@ -237,35 +254,41 @@ class RenderJob:
                 raise RenderContractError("part_number cannot exceed parts_total")
 
         return cls(
-            content_id,
-            channel_key,
-            voice_url,
-            script,
-            scene_manifest,
-            visual_profile,
-            title,
-            description,
-            publish_slot,
-            attempt,
-            claim_token,
-            quality_standard,
-            quality_evidence,
-            viewer_intent,
-            seo_primary_query,
-            thumbnail_promise,
-            monetization_type,
-            affiliate_provider,
-            affiliate_url,
-            cta_variant,
-            affiliate_disclosure,
-            bgm_url,
-            bgm_status,
-            sfx_status,
-            sync_status,
-            story_visual_status,
-            series_id,
-            part_number,
-            parts_total,
+            content_id=content_id,
+            channel_key=channel_key,
+            voice_url=voice_url,
+            script=script,
+            scene_manifest=scene_manifest,
+            visual_profile=visual_profile,
+            title=title,
+            description=description,
+            publish_slot=publish_slot,
+            attempt=attempt,
+            claim_token=claim_token,
+            quality_standard=quality_standard,
+            quality_evidence=quality_evidence,
+            viewer_intent=viewer_intent,
+            seo_primary_query=seo_primary_query,
+            thumbnail_promise=thumbnail_promise,
+            monetization_type=monetization_type,
+            affiliate_provider=affiliate_provider,
+            affiliate_url=affiliate_url,
+            cta_variant=cta_variant,
+            affiliate_disclosure=affiliate_disclosure,
+            bgm_url=bgm_url,
+            bgm_status=bgm_status,
+            sfx_status=sfx_status,
+            sync_status=sync_status,
+            story_visual_status=story_visual_status,
+            series_id=series_id,
+            part_number=part_number,
+            parts_total=parts_total,
+            channel_genre=channel_genre,
+            hook=hook,
+            hook_family=hook_family,
+            hook_diversity_status=hook_diversity_status,
+            hook_similarity_max=hook_similarity_max,
+            recent_hook_lookback_count=recent_hook_lookback_count,
         )
 
 
