@@ -24,6 +24,8 @@ def base():
         "commercial_disclosure_visual": False,
         "commercial_disclosure_audio": False,
         "commercial_disclosure_early": False,
+        "commercial_disclosure_high_contrast": False,
+        "commercial_disclosure_seconds": 0.0,
     }
 
 
@@ -79,9 +81,18 @@ def test_real_person_likeness_requires_consent_under_strict_cimos_rule():
     assert validate_human_value_ip(data)["LIKENESS_QA"]=="PASS"
 
 
-def test_paid_content_requires_early_visual_and_audio_disclosure():
+def test_paid_content_requires_early_visual_audio_high_contrast_three_seconds():
     data=base(); data["paid_or_sponsored"]=True
     with pytest.raises(ComplianceEvidenceError, match="commercial disclosure"):
         validate_human_value_ip(data)
-    data.update({"commercial_disclosure_visual":True,"commercial_disclosure_audio":True,"commercial_disclosure_early":True})
+    data.update({
+        "commercial_disclosure_visual":True,
+        "commercial_disclosure_audio":True,
+        "commercial_disclosure_early":True,
+        "commercial_disclosure_high_contrast":True,
+        "commercial_disclosure_seconds":2.9,
+    })
+    with pytest.raises(ComplianceEvidenceError, match="3 seconds"):
+        validate_human_value_ip(data)
+    data["commercial_disclosure_seconds"]=3.0
     assert validate_human_value_ip(data)["COMMERCIAL_DISCLOSURE_QA"]=="PASS"
