@@ -6,6 +6,7 @@ from cimos_control.channel_dna import (
     classify_hook_family,
     validate_channel_dna,
     validate_hook_diversity,
+    validate_opening_pattern_diversity,
 )
 
 
@@ -91,6 +92,39 @@ def test_diverse_hook_is_accepted_for_same_channel():
     )
     assert result["status"] == "PASS"
     assert result["hook_family"] not in {"list", "question"}
+
+
+def test_repeated_first_visual_pattern_is_rejected():
+    recent = [{"opening_visual_pattern": "slow_push_in_character", "opening_audio_pattern": "ambient_rise"}]
+    with pytest.raises(HookDiversityError, match="visual opening pattern repeated"):
+        validate_opening_pattern_diversity(
+            "DAAS-ANIMATIONS",
+            opening_visual_pattern="slow_push_in_character",
+            opening_audio_pattern="power_down_hit",
+            recent_openings=recent,
+        )
+
+
+def test_repeated_first_audio_pattern_is_rejected():
+    recent = [{"opening_visual_pattern": "chart_number_punch", "opening_audio_pattern": "single_bass_hit"}]
+    with pytest.raises(HookDiversityError, match="audio opening pattern repeated"):
+        validate_opening_pattern_diversity(
+            "DAAS-FINANCE",
+            opening_visual_pattern="calculator_macro",
+            opening_audio_pattern="single_bass_hit",
+            recent_openings=recent,
+        )
+
+
+def test_distinct_visual_and_audio_opening_patterns_pass():
+    recent = [{"opening_visual_pattern": "dashboard_zoom", "opening_audio_pattern": "ui_click_rise"}]
+    result = validate_opening_pattern_diversity(
+        "DAAS-BUSINESS",
+        opening_visual_pattern="document_red_flag",
+        opening_audio_pattern="paper_snap",
+        recent_openings=recent,
+    )
+    assert result["status"] == "PASS"
 
 
 def test_animation_and_finance_have_different_audio_visual_identity():
