@@ -124,3 +124,39 @@ def validate_hook_diversity(channel_key: str, hook: str, recent_hooks: Iterable[
             raise HookDiversityError(f"hook family repeated back-to-back: {family}")
 
     return {"status": "PASS", "channel_key": channel_key, "hook_family": family, "max_recent_similarity": round(maximum_similarity, 4), "lookback_count": len(recent)}
+
+
+def validate_opening_pattern_diversity(
+    channel_key: str,
+    *,
+    opening_visual_pattern: str,
+    opening_audio_pattern: str,
+    recent_openings: Iterable[Mapping[str, object]],
+    lookback: int = 5,
+) -> dict[str, object]:
+    channel_key = str(channel_key).strip().upper()
+    if channel_key not in CHANNEL_DNA:
+        raise HookDiversityError(f"unknown channel DNA: {channel_key}")
+    visual = str(opening_visual_pattern).strip().lower()
+    audio = str(opening_audio_pattern).strip().lower()
+    if not visual:
+        raise HookDiversityError("opening_visual_pattern is required")
+    if not audio:
+        raise HookDiversityError("opening_audio_pattern is required")
+
+    recent = list(recent_openings)[-max(1, int(lookback)):]
+    if recent:
+        last_visual = str(recent[-1].get("opening_visual_pattern", "")).strip().lower()
+        last_audio = str(recent[-1].get("opening_audio_pattern", "")).strip().lower()
+        if last_visual and last_visual == visual:
+            raise HookDiversityError(f"visual opening pattern repeated back-to-back: {visual}")
+        if last_audio and last_audio == audio:
+            raise HookDiversityError(f"audio opening pattern repeated back-to-back: {audio}")
+
+    return {
+        "status": "PASS",
+        "channel_key": channel_key,
+        "opening_visual_pattern": visual,
+        "opening_audio_pattern": audio,
+        "lookback_count": len(recent),
+    }
