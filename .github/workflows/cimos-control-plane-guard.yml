@@ -1,0 +1,17 @@
+name: CIMOS Control Plane Guard
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'control-plane/**'
+      - '.github/workflows/cimos-control-plane-guard.yml'
+jobs:
+  validate-control-plane:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate canonical registry
+        run: python control-plane/cimos_control_plane_guard.py control-plane/CIMOS_CHANNEL_REGISTRY_CANONICAL_v1.2.json
