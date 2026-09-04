@@ -21,6 +21,7 @@ class ScenePlan:
     provenance: AssetProvenance
     motion_treatment: str
     sfx_cue: str
+    visual_match_score: float
 
 
 @dataclass(frozen=True)
@@ -71,10 +72,18 @@ def build_storyboard(profile: ProducerProfile, raw_scenes: Iterable[dict[str, An
         motion=str(raw.get("motion_treatment", "")).strip()
         if not motion:
             raise StoryboardError(f"scene {index} motion_treatment is required")
+        score=raw.get("visual_match_score")
+        if isinstance(score,bool) or not isinstance(score,(int,float)):
+            raise StoryboardError(f"scene {index} visual match score is required")
+        score=float(score)
+        if not 0.0 <= score <= 1.0:
+            raise StoryboardError(f"scene {index} visual match score must be between 0 and 1")
+        if score < 0.75:
+            raise StoryboardError(f"scene {index} visual match score is too low")
         sfx=str(raw.get("sfx_cue", "")).strip()
         if sfx:
             sfx_count += 1
-        built.append(ScenePlan(start, end, caption, visual_intent, asset_type, provenance, motion, sfx))
+        built.append(ScenePlan(start, end, caption, visual_intent, asset_type, provenance, motion, sfx, score))
 
     sfx_coverage=sfx_count/len(built)
     if profile.channel_key == "DAAS-ANIMATIONS" and sfx_coverage < 0.60:
