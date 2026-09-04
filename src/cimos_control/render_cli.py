@@ -71,6 +71,9 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa
                 "recent_hook_lookback_count": job.recent_hook_lookback_count,
                 "channel_dna_qa_status": "PASS",
                 "hook_diversity_qa_status": job.hook_diversity_status or "FAIL",
+                "opening_visual_pattern": job.opening_visual_pattern,
+                "opening_audio_pattern": job.opening_audio_pattern,
+                "opening_uniqueness_status": job.opening_uniqueness_status or "FAIL",
             })
     if job.monetization_type:
         metadata.update({
