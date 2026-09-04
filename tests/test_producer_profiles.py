@@ -6,19 +6,19 @@ from cimos_control.producer_profiles import CANONICAL_PRODUCER_CHANNELS, resolve
 EXPECTED = {
     "DAAS-CLIPS":"satisfying_visual_clips",
     "DAAS-BUSINESS":"small_business_systems",
-    "DAAS-STORIES":"cinematic_storytelling",
-    "DAAS-LUXURY":"premium_luxury",
+    "DAAS-STORIES":"narrative_storytelling",
+    "DAAS-LUXURY":"premium_luxury_design",
     "DAAS-VLOGS":"first_person_vlog",
-    "DAAS-TECH":"technology_explainers",
+    "DAAS-TECH":"technology_explainer",
     "DAAS-ANIMATIONS":"cinematic_animation",
-    "DAAS-PODCAST":"podcast_insight",
-    "DAAS-FINANCE":"personal_finance_education",
+    "DAAS-PODCAST":"podcast_commentary",
+    "DAAS-FINANCE":"finance_explainer",
     "DAAS-SIDEHUSTLES":"side_hustle_education",
-    "DAAS-REVIEWS":"product_reviews",
-    "DAAS-FACTS":"curiosity_facts",
-    "DAAS-LIVE":"live_event_energy",
+    "DAAS-REVIEWS":"product_review",
+    "DAAS-FACTS":"fact_explainer",
+    "DAAS-LIVE":"live_event_highlights",
     "DAAS-REACTS":"reaction_commentary",
-    "DAAS-LIVE-MEDIA-GROUP":"creator_media_business",
+    "DAAS-LIVE-MEDIA-GROUP":"media_business_authority",
 }
 
 
