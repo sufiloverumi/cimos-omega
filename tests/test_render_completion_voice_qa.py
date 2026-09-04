@@ -13,7 +13,13 @@ def _job() -> RenderJob:
         "claim_token": "claim-voice", "quality_standard": QUALITY_STANDARD,
         "viewer_intent": "Learn something useful", "seo_primary_query": "useful short",
         "thumbnail_promise": "Useful answer",
-        "quality_evidence": {"INTENT_QA":"PASS","SCRIPT_QA":"PASS","VOICE_QA":"PASS","VISUAL_QA":"PASS","CAPTION_QA":"PASS","SEO_QA":"PASS","METADATA_QA":"PASS","RIGHTS_QA":"PASS","POLICY_QA":"PASS","ORIGINALITY_QA":"PASS"},
+        "quality_evidence": {"INTENT_QA":"PASS","SCRIPT_QA":"PASS","VOICE_QA":"PASS","VISUAL_QA":"PASS","CHANNEL_DNA_QA":"PASS","HOOK_DIVERSITY_QA":"PASS","CAPTION_QA":"PASS","SEO_QA":"PASS","METADATA_QA":"PASS","RIGHTS_QA":"PASS","POLICY_QA":"PASS","ORIGINALITY_QA":"PASS"},
+        "channel_genre": "satisfying_visual_clips",
+        "hook": "Watch this tiny mechanism lock into place.",
+        "hook_family": "demonstration",
+        "recent_hooks": [{"hook":"What if one tiny gear controls the whole motion?","hook_family":"question","opening_visual_pattern":"macro_gear_spin","opening_audio_pattern":"metal_tick"}],
+        "opening_visual_pattern": "mechanism_snap_close",
+        "opening_audio_pattern": "precision_click_hit",
     })
 
 
