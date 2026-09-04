@@ -30,6 +30,11 @@ def test_exact_quality_standard_and_mandatory_gates():
         "ORIGINALITY_QA",
         "CHANNEL_DNA_QA",
         "HOOK_DIVERSITY_QA",
+        "YOUTUBE_AUTHENTICITY_QA",
+        "REUSE_TRANSFORMATION_QA",
+        "AI_DISCLOSURE_QA",
+        "MISLEADING_CONTENT_QA",
+        "MASS_PRODUCTION_QA",
     )
 
 
@@ -49,7 +54,7 @@ def test_certification_requires_every_gate_to_pass():
 
 def test_missing_gate_fails_closed():
     gates = _passing_gates()
-    gates.pop("HOOK_DIVERSITY_QA")
+    gates.pop("MASS_PRODUCTION_QA")
     certification = QualityCertification.from_dict(
         {"quality_standard": QUALITY_STANDARD, "gates": gates}
     )
