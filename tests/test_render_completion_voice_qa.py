@@ -5,6 +5,7 @@ from cimos_control.voice_qa import VoiceQAResult
 
 
 def _job() -> RenderJob:
+    quality={"INTENT_QA":"PASS","SCRIPT_QA":"PASS","VOICE_QA":"PASS","VISUAL_QA":"PASS","CHANNEL_DNA_QA":"PASS","HOOK_DIVERSITY_QA":"PASS","CAPTION_QA":"PASS","SEO_QA":"PASS","METADATA_QA":"PASS","RIGHTS_QA":"PASS","POLICY_QA":"PASS","ORIGINALITY_QA":"PASS","YOUTUBE_AUTHENTICITY_QA":"PASS","REUSE_TRANSFORMATION_QA":"PASS","AI_DISCLOSURE_QA":"PASS","MISLEADING_CONTENT_QA":"PASS","MASS_PRODUCTION_QA":"PASS","HUMAN_VALUE_QA":"PASS","IP_QA":"PASS","LIKENESS_QA":"PASS","COMMERCIAL_DISCLOSURE_QA":"PASS"}
     return RenderJob.from_dict({
         "content_id": "CIMOS-VOICE-001", "channel_key": "DAAS-CLIPS",
         "voice_url": "https://example.com/voice.wav", "script": "A valid script.",
@@ -12,8 +13,7 @@ def _job() -> RenderJob:
         "description": "A valid description", "publish_slot": "10:00", "attempt": 1,
         "claim_token": "claim-voice", "quality_standard": QUALITY_STANDARD,
         "viewer_intent": "Learn something useful", "seo_primary_query": "useful short",
-        "thumbnail_promise": "Useful answer",
-        "quality_evidence": {"INTENT_QA":"PASS","SCRIPT_QA":"PASS","VOICE_QA":"PASS","VISUAL_QA":"PASS","CHANNEL_DNA_QA":"PASS","HOOK_DIVERSITY_QA":"PASS","CAPTION_QA":"PASS","SEO_QA":"PASS","METADATA_QA":"PASS","RIGHTS_QA":"PASS","POLICY_QA":"PASS","ORIGINALITY_QA":"PASS"},
+        "thumbnail_promise": "Useful answer", "quality_evidence": quality,
         "channel_genre": "satisfying_visual_clips",
         "hook": "Watch this tiny mechanism lock into place.",
         "hook_family": "demonstration",
