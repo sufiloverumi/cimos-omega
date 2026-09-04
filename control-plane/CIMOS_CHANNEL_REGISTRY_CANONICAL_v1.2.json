@@ -1,0 +1,38 @@
+{
+  "version": "1.2.0",
+  "locked_at": "2026-09-04T15:15:24-07:00",
+  "source_of_truth": "DAAS CIMOS MASTER v1.0 — LIVE CONTROL SYSTEM / CHANNELS",
+  "master_channel_count": 15,
+  "rules": {
+    "buffer_is_subset_not_inventory": true,
+    "no_silent_omission": true,
+    "sent_is_not_public_verified": true,
+    "idempotency_required": true,
+    "bounded_retry_required": true,
+    "recovery_from_last_verified_state": true
+  },
+  "channels": [
+    {"channel_id":"CH-001","name":"DAAS Clips","platform":"YOUTUBE","platform_channel_id":"UCZO0QmplSLCWOkGWvLgR38Q","url":"https://www.youtube.com/@DAAS-Clips","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746334"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-002","name":"DAAS Business","platform":"YOUTUBE","platform_channel_id":"UCRL1MlHlx1OfecFS914N7hQ","url":"https://www.youtube.com/@DAAS-Business","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10596993"},"route_state":"CONNECTED","publishing_block":true,"control_state":"DEGRADED_BLOCKED_BY_FINAL_GATES"},
+    {"channel_id":"CH-003","name":"DAAS Stories","platform":"YOUTUBE","platform_channel_id":"UClnWJ0nu2wPusBpnk4fn-vQ","url":"https://www.youtube.com/@DAAS-Stories","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746413"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-004","name":"DAAS Luxury","platform":"YOUTUBE","platform_channel_id":"UC8ZLJvp0IZEqDSXn4HSnd9A","url":"https://www.youtube.com/@DAAS-Luxury","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10745509"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-005","name":"DAAS Vlogs","platform":"YOUTUBE","platform_channel_id":"UCYKMLsswyUXWOUH1eteilwQ","url":"https://www.youtube.com/@DAAS-Vlogs","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746429"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-006","name":"DAAS Tech","platform":"YOUTUBE","platform_channel_id":"UCUameOFTqAg_kS7bfxrRvVg","url":"https://www.youtube.com/@DAAS-Tech","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746773"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-007","name":"DAAS Animations","platform":"YOUTUBE","platform_channel_id":"UCoHBF3xu0GISVzAd-iF5cuw","url":"https://www.youtube.com/@DAAS-Animations","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10745496"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-008","name":"DAAS Podcast","platform":"YOUTUBE","platform_channel_id":"UCpsYMVvufjF0TxMYxxMMmmA","url":"https://www.youtube.com/@DAAS-Podcast","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746798"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-009","name":"DAAS Finance","platform":"YOUTUBE","platform_channel_id":"UCCb-9QMFOAqTRKA5fT70mYg","url":"https://www.youtube.com/@DAAS-Finance","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746661"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-010","name":"DAAS Side Hustles","platform":"YOUTUBE","platform_channel_id":"UClecgMkZd8gcZwwMfD3fphQ","url":"https://www.youtube.com/@DAAS-SideHustles","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746825"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-011","name":"DAAS Reviews","platform":"YOUTUBE","platform_channel_id":"UCRkdD6Ah_1QkHUV2FyZwYBA","url":"https://www.youtube.com/@DAAS-Reviews","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746693"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-012","name":"DAAS Facts","platform":"YOUTUBE","platform_channel_id":"UCR4q_DkHfNK6GlRFBRmjMgg","url":"https://www.youtube.com/@DAAS-Facts","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746534"},"project2_buffer_route":{"buffer_channel_id":"6a8c9882ccaf649a670b673c"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW_PROJECT2_BUFFER_ACTIVE"},
+    {"channel_id":"CH-013","name":"DAAS Live","platform":"YOUTUBE","platform_channel_id":"UCi6vMs_BPw7mexa3x4wLItQ","url":"https://www.youtube.com/@DAAS-Live","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746722"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-014","name":"DAAS Reacts","platform":"YOUTUBE","platform_channel_id":"UC0Av1A8yGO1kbuC0FIsEpdg","url":"https://www.youtube.com/@DAAS-Reacts","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746840"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"},
+    {"channel_id":"CH-015","name":"DAAS LIVE Media Group LLC","platform":"YOUTUBE","platform_channel_id":"UCeGXroNr7OPtCgjrFjIq7wg","url":"https://www.youtube.com/@DAASLiveMediaGroupLLC","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10664338"},"route_state":"CONNECTED","publishing_block":true,"control_state":"CONNECTED_SHADOW"}
+  ],
+  "noncanonical_routes": [
+    {"name":"THE SIGNAL FILES","platform":"YOUTUBE","publisher":{"type":"MAKE_YOUTUBE_API","connection_id":"10746745"},"route_state":"CONNECTED"}
+  ],
+  "project2_satellite_routes": [
+    {"route_id":"P2-FB-01","name":"Royal7","platform":"FACEBOOK","publisher":"BUFFER","buffer_channel_id":"6a8c952cccaf649a670b374f","health":"LAST_VERIFIED_HEALTHY"},
+    {"route_id":"P2-TT-01","name":"millionluxury9","platform":"TIKTOK","publisher":"BUFFER","buffer_channel_id":"6a8c76c5ccaf649a6709c11d","health":"CAPACITY_RECOVERY_ACTIVE"}
+  ]
+}
