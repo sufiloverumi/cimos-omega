@@ -14,7 +14,7 @@ def _payload():
         "quality_standard":QUALITY_STANDARD,
         "quality_evidence":{"INTENT_QA":"PASS","SCRIPT_QA":"PASS","VOICE_QA":"PASS","VISUAL_QA":"PASS","CAPTION_QA":"PASS","SEO_QA":"PASS","METADATA_QA":"PASS","RIGHTS_QA":"PASS","POLICY_QA":"PASS","ORIGINALITY_QA":"PASS","CHANNEL_DNA_QA":"PASS","HOOK_DIVERSITY_QA":"PASS"},
         "viewer_intent":"Creators evaluating natural AI narration for faceless content","seo_primary_query":"faceless YouTube channel automation tools","thumbnail_promise":"VOICE QA MATTERS",
-        "channel_genre":"small_business_systems","hook":"One bad voice choice can make useful content feel untrustworthy.","hook_family":"result_first",
+        "channel_genre":"small_business_systems","hook":"One bad voice choice can make useful content feel untrustworthy.","hook_family":"direct_statement",
         "recent_hooks":[{"hook":"What if your AI voice is costing you retention?","hook_family":"question","opening_visual_pattern":"waveform_zoom","opening_audio_pattern":"ui_click_rise"}],
         "opening_visual_pattern":"voice_comparison_split","opening_audio_pattern":"voice_switch_hit",
         "monetization_type":"AFFILIATE","affiliate_provider":"ELEVENLABS","affiliate_url":ELEVENLABS_AFFILIATE_URL,
