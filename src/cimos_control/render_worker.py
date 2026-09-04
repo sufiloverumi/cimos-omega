@@ -12,6 +12,16 @@ _CHANNEL_DEFAULTS = {
     "DAAS-ANIMATIONS": {"background": "5b21b6", "foreground": "fffdf5", "accent": "22d3ee", "accent2": "facc15"},
     "DAAS-LUXURY": {"background": "5b3215", "foreground": "fff7d6", "accent": "f59e0b", "accent2": "f5d76e"},
     "DAAS-CLIPS": {"background": "075985", "foreground": "f8fafc", "accent": "22d3ee", "accent2": "fb7185"},
+    "DAAS-STORIES": {"background": "312e81", "foreground": "f8fafc", "accent": "c084fc", "accent2": "38bdf8"},
+    "DAAS-VLOGS": {"background": "164e63", "foreground": "f8fafc", "accent": "22d3ee", "accent2": "fb7185"},
+    "DAAS-TECH": {"background": "0f172a", "foreground": "f8fafc", "accent": "38bdf8", "accent2": "22c55e"},
+    "DAAS-PODCAST": {"background": "3f3f46", "foreground": "fafafa", "accent": "a78bfa", "accent2": "f472b6"},
+    "DAAS-FINANCE": {"background": "14532d", "foreground": "f0fdf4", "accent": "22c55e", "accent2": "facc15"},
+    "DAAS-SIDEHUSTLES": {"background": "7c2d12", "foreground": "fff7ed", "accent": "fb923c", "accent2": "facc15"},
+    "DAAS-REVIEWS": {"background": "1e3a8a", "foreground": "eff6ff", "accent": "60a5fa", "accent2": "fbbf24"},
+    "DAAS-FACTS": {"background": "0f766e", "foreground": "f0fdfa", "accent": "2dd4bf", "accent2": "facc15"},
+    "DAAS-LIVE": {"background": "7f1d1d", "foreground": "fef2f2", "accent": "fb7185", "accent2": "facc15"},
+    "DAAS-REACTS": {"background": "701a75", "foreground": "fdf4ff", "accent": "e879f9", "accent2": "22d3ee"},
     "SIGNAL-FILES": {"background": "3b176b", "foreground": "f8fafc", "accent": "8b5cf6", "accent2": "22d3ee"},
 }
 
