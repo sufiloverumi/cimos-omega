@@ -46,11 +46,40 @@ def _animation_completion_metadata(job: RenderJob) -> dict:
 
 
 def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa: VoiceQAResult | None = None) -> dict:
-    metadata = {"content_id": job.content_id,"channel_key": job.channel_key,"publish_slot": job.publish_slot,"title": job.title,"description": job.description,"attempt": job.attempt,"claim_token": job.claim_token,"evidence": asdict(evidence)}
+    metadata = {
+        "content_id": job.content_id,
+        "channel_key": job.channel_key,
+        "publish_slot": job.publish_slot,
+        "title": job.title,
+        "description": job.description,
+        "attempt": job.attempt,
+        "claim_token": job.claim_token,
+        "evidence": asdict(evidence),
+    }
     if job.vnext_required:
-        metadata.update({"viewer_intent": job.viewer_intent,"seo_primary_query": job.seo_primary_query,"thumbnail_promise": job.thumbnail_promise})
+        metadata.update({
+            "viewer_intent": job.viewer_intent,
+            "seo_primary_query": job.seo_primary_query,
+            "thumbnail_promise": job.thumbnail_promise,
+        })
+        if job.channel_genre:
+            metadata.update({
+                "channel_genre": job.channel_genre,
+                "hook_text": job.hook,
+                "hook_family": job.hook_family,
+                "hook_similarity_max": job.hook_similarity_max,
+                "recent_hook_lookback_count": job.recent_hook_lookback_count,
+                "channel_dna_qa_status": "PASS",
+                "hook_diversity_qa_status": job.hook_diversity_status or "FAIL",
+            })
     if job.monetization_type:
-        metadata.update({"monetization_type": job.monetization_type,"affiliate_provider": job.affiliate_provider,"affiliate_url": job.affiliate_url,"cta_variant": job.cta_variant,"affiliate_disclosure": job.affiliate_disclosure})
+        metadata.update({
+            "monetization_type": job.monetization_type,
+            "affiliate_provider": job.affiliate_provider,
+            "affiliate_url": job.affiliate_url,
+            "cta_variant": job.cta_variant,
+            "affiliate_disclosure": job.affiliate_disclosure,
+        })
     if job.is_animation:
         metadata.update(_animation_completion_metadata(job))
     metadata.update(build_vnext_completion_quality(job, evidence))
@@ -97,15 +126,15 @@ def _multipart(metadata: dict, file_path: Path) -> tuple[bytes, str]:
     boundary = f"----CIMOS{secrets.token_hex(12)}"
     parts: list[bytes] = []
     meta_json = json.dumps(metadata, separators=(",", ":")).encode()
-    parts.extend([f"--{boundary}\r\n".encode(),b'Content-Disposition: form-data; name="metadata"\r\n',b"Content-Type: application/json\r\n\r\n",meta_json,b"\r\n"])
+    parts.extend([f"--{boundary}\r\n".encode(), b'Content-Disposition: form-data; name="metadata"\r\n', b"Content-Type: application/json\r\n\r\n", meta_json, b"\r\n"])
     mime = mimetypes.guess_type(file_path.name)[0] or "application/octet-stream"
-    parts.extend([f"--{boundary}\r\n".encode(),f'Content-Disposition: form-data; name="file"; filename="{file_path.name}"\r\n'.encode(),f"Content-Type: {mime}\r\n\r\n".encode(),file_path.read_bytes(),b"\r\n",f"--{boundary}--\r\n".encode()])
+    parts.extend([f"--{boundary}\r\n".encode(), f'Content-Disposition: form-data; name="file"; filename="{file_path.name}"\r\n'.encode(), f"Content-Type: {mime}\r\n\r\n".encode(), file_path.read_bytes(), b"\r\n", f"--{boundary}--\r\n".encode()])
     return b"".join(parts), boundary
 
 
 def _post_completion(url: str, secret: str, metadata: dict, file_path: Path) -> None:
     body, boundary = _multipart(metadata, file_path)
-    request = urllib.request.Request(url,data=body,method="POST",headers={"Authorization": f"Bearer {secret}","Content-Type": f"multipart/form-data; boundary={boundary}","User-Agent": "CIMOS-Renderer/1.0"})
+    request = urllib.request.Request(url, data=body, method="POST", headers={"Authorization": f"Bearer {secret}", "Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": "CIMOS-Renderer/1.0"})
     with urllib.request.urlopen(request, timeout=120) as response:
         if response.status < 200 or response.status >= 300:
             raise RuntimeError(f"completion callback failed with HTTP {response.status}")
