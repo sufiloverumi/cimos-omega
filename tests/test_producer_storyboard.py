@@ -12,6 +12,7 @@ def _animation_scenes():
             "visual_intent":f"Miko performs story action {i+1}","asset_type":"video",
             "asset":{"asset_id":f"scene-{i+1}","rights_basis":"GENERATED","source":"internal","commercial_use":True},
             "motion_treatment":"camera move + character action","sfx_cue":"servo_hit" if i<7 else "",
+            "visual_match_score":0.92,
         })
     return scenes
 
@@ -21,6 +22,13 @@ def test_animation_storyboard_requires_real_story_scenes_and_provenance():
     assert len(board.scenes)==10
     assert board.scene_asset_coverage==1.0
     assert board.sfx_coverage>=0.6
+    assert all(scene.visual_match_score>=0.75 for scene in board.scenes)
+
+
+def test_low_visual_match_score_is_blocked():
+    scenes=_animation_scenes(); scenes[2]["visual_match_score"]=0.31
+    with pytest.raises(StoryboardError, match="visual match"):
+        build_storyboard(resolve_producer_profile("DAAS-ANIMATIONS"), scenes)
 
 
 def test_text_card_fallback_is_blocked():
