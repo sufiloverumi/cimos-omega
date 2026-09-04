@@ -41,7 +41,7 @@ def test_business_producer_builds_complete_render_job():
 
 def test_finance_producer_builds_complete_render_job_with_evidence():
     data=base_payload("DAAS-FINANCE")
-    data["creative"].update({"topic":"DSCR loan qualification","editorial_angle":"educational ratio example","hook":"One ratio can change whether a rental loan qualifies.","script":"Debt service coverage ratio compares property income with required debt payments. A ratio above one means income exceeds the modeled debt obligation, but lender thresholds and underwriting rules vary. Use the calculation as an educational screening tool, then verify the lender's current requirements before making a financing decision.","source_evidence_count":2})
+    data["creative"].update({"topic":"DSCR loan qualification","editorial_angle":"educational ratio example","hook":"The result: one ratio can change whether a rental loan qualifies.","script":"Debt service coverage ratio compares property income with required debt payments. A ratio above one means income exceeds the modeled debt obligation, but lender thresholds and underwriting rules vary. Use the calculation as an educational screening tool, then verify the lender's current requirements before making a financing decision.","source_evidence_count":2})
     data["packaging"].update({"title":"DSCR Loan Ratio Explained Clearly #Shorts","seo_primary_query":"DSCR ratio explained","thumbnail_promise":"DSCR IN 60 SECONDS"})
     payload=build_autonomous_render_payload(data)
     assert RenderJob.from_dict(payload).channel_key=="DAAS-FINANCE"
