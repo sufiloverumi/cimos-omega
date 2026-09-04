@@ -10,6 +10,7 @@ dependencies = ["numpy>=2,<3"]
 
 [project.scripts]
 cimos-render-worker = "cimos_control.render_cli:main"
+cimos-producer-v1 = "cimos_control.producer_cli:main"
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
