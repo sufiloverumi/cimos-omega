@@ -1,0 +1,40 @@
+name: CIMOS Autonomous Producer v1
+
+on:
+  workflow_dispatch:
+    inputs:
+      producer_json:
+        description: 'Serialized Producer v1 input JSON from Make'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cimos-producer-v1-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  build-one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Producer v1
+        run: python -m pip install -e .
+      - name: Build fail-closed producer job
+        env:
+          CIMOS_PRODUCER_INPUT_JSON: ${{ inputs.producer_json }}
+        run: cimos-producer-v1 --output producer-job.json --telemetry producer-telemetry.json
+      - name: Upload producer handoff artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimos-producer-${{ github.run_id }}
+          path: |
+            producer-job.json
+            producer-telemetry.json
+          retention-days: 7
