@@ -14,6 +14,13 @@ def _bool(data: Mapping[str, Any], key: str) -> bool:
     return value
 
 
+def _optional_bool(data: Mapping[str, Any], key: str) -> bool:
+    value = data.get(key, False)
+    if not isinstance(value, bool):
+        raise PolicyAuthenticityError(f"{key} must be boolean")
+    return value
+
+
 def _similarity(data: Mapping[str, Any]) -> float:
     value = data.get("recent_content_similarity")
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -24,6 +31,15 @@ def _similarity(data: Mapping[str, Any]) -> float:
     return value
 
 
+def determine_youtube_ai_disclosure_required(data: Mapping[str, Any]) -> bool:
+    return any((
+        _bool(data, "realistic_ai_or_alteration"),
+        _optional_bool(data, "ai_generated_music"),
+        _optional_bool(data, "synthetic_real_person_voice_or_action"),
+        _optional_bool(data, "synthetic_real_place_or_event"),
+    ))
+
+
 def validate_youtube_policy(data: Mapping[str, Any]) -> dict[str, str]:
     if not isinstance(data, Mapping):
         raise PolicyAuthenticityError("youtube policy evidence must be an object")
@@ -32,11 +48,11 @@ def validate_youtube_policy(data: Mapping[str, Any]) -> dict[str, str]:
     third_party_material = _bool(data, "third_party_material")
     substantive_transformation = _bool(data, "substantive_transformation")
     mass_produced_template = _bool(data, "mass_produced_template")
-    realistic_ai_or_alteration = _bool(data, "realistic_ai_or_alteration")
     misleading_metadata = _bool(data, "misleading_metadata")
     fabricated_real_person_claim = _bool(data, "fabricated_real_person_claim")
     rights_cleared = _bool(data, "rights_cleared")
     similarity = _similarity(data)
+    disclosure_required = determine_youtube_ai_disclosure_required(data)
 
     disclosure = str(data.get("ai_disclosure_decision", "")).strip().upper()
     if disclosure not in {"YES", "NO", "NOT_REQUIRED"}:
@@ -52,11 +68,8 @@ def validate_youtube_policy(data: Mapping[str, Any]) -> dict[str, str]:
         raise PolicyAuthenticityError("mass-produced template content is blocked")
     if similarity >= 0.80:
         raise PolicyAuthenticityError("recent content similarity is too high")
-    if realistic_ai_or_alteration and disclosure != "YES":
-        raise PolicyAuthenticityError("AI disclosure must be YES for realistic generated or altered content")
-    if not realistic_ai_or_alteration and disclosure == "YES":
-        # Over-disclosure is not a policy violation; keep it allowed.
-        pass
+    if disclosure_required and disclosure != "YES":
+        raise PolicyAuthenticityError("AI disclosure must be YES when YouTube disclosure is required")
     if misleading_metadata:
         raise PolicyAuthenticityError("misleading title/thumbnail/metadata is blocked")
     if fabricated_real_person_claim:
