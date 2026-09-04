@@ -31,15 +31,15 @@ def test_near_duplicate_topic_is_rejected():
 def test_repeated_hook_family_is_rejected():
     with pytest.raises(ScriptPlanError, match="hook family repeated"):
         build_script_plan(profile=_business(), topic="AI permissions", editorial_angle="permissions audit",
-            hook="One bad permission can expose your customer files.", script="Original guidance about permissions and access controls.", recent_topics=(),
-            recent_hooks=({"hook":"One weak password can expose your client records.","hook_family":"result_first"},), source_evidence_count=2)
+            hook="One mistake can expose your customer files.", script="Original guidance about permissions and access controls.", recent_topics=(),
+            recent_hooks=({"hook":"One leaked spreadsheet can expose your client records.","hook_family":"result_first"},), source_evidence_count=2)
 
 
 def test_sensitive_finance_claim_requires_multiple_sources():
     finance=resolve_producer_profile("DAAS-FINANCE")
     with pytest.raises(ScriptPlanError, match="sensitive claim evidence"):
         build_script_plan(profile=finance, topic="DSCR loan qualification", editorial_angle="educational example",
-            hook="One ratio can change whether a rental loan qualifies.", script="Educational explanation of debt service coverage ratio.",
+            hook="What decides whether a rental property covers its debt?", script="Educational explanation of debt service coverage ratio.",
             recent_topics=(), recent_hooks=(), source_evidence_count=1)
 
 
