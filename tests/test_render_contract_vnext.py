@@ -39,6 +39,37 @@ def base_payload():
     }
 
 
+def animation_payload():
+    payload = base_payload()
+    payload["channel_key"] = "DAAS-ANIMATIONS"
+    payload["scene_manifest"] = [
+        {
+            "start_seconds": i * 5.5,
+            "end_seconds": (i + 1) * 5.5,
+            "caption": f"Beat {i + 1}",
+            "visual_url": f"https://example.com/scene-{i + 1}.mp4",
+            "visual_type": "video",
+            "visual_match": "PASS",
+            "motion_status": "PASS",
+            "sfx_url": f"https://example.com/sfx-{i + 1}.wav" if i < 7 else "",
+        }
+        for i in range(10)
+    ]
+    payload.update(
+        {
+            "bgm_url": "https://example.com/bgm.wav",
+            "bgm_status": "PASS",
+            "sfx_status": "PASS",
+            "sync_status": "PASS",
+            "story_visual_status": "PASS",
+            "series_id": "test-series",
+            "part_number": 1,
+            "parts_total": 1,
+        }
+    )
+    return payload
+
+
 def vnext_payload():
     payload = base_payload()
     payload["quality_standard"] = QUALITY_STANDARD
@@ -61,7 +92,7 @@ def test_legacy_payload_still_parses():
 
 def test_all_15_registry_channels_are_allowed_by_render_contract():
     for channel_key in REGISTRY_CHANNEL_KEYS:
-        payload = base_payload()
+        payload = animation_payload() if channel_key == "DAAS-ANIMATIONS" else base_payload()
         payload["channel_key"] = channel_key
         assert RenderJob.from_dict(payload).channel_key == channel_key
 
