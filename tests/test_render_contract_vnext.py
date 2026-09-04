@@ -4,6 +4,25 @@ from cimos_control.quality_contract import QUALITY_STANDARD
 from cimos_control.render_contract import RenderContractError, RenderJob
 
 
+REGISTRY_CHANNEL_KEYS = (
+    "DAAS-CLIPS",
+    "DAAS-BUSINESS",
+    "DAAS-STORIES",
+    "DAAS-LUXURY",
+    "DAAS-VLOGS",
+    "DAAS-TECH",
+    "DAAS-ANIMATIONS",
+    "DAAS-PODCAST",
+    "DAAS-FINANCE",
+    "DAAS-SIDEHUSTLES",
+    "DAAS-REVIEWS",
+    "DAAS-FACTS",
+    "DAAS-LIVE",
+    "DAAS-REACTS",
+    "DAAS-LIVE-MEDIA-GROUP",
+)
+
+
 def base_payload():
     return {
         "content_id": "CIMOS-TEST-001",
@@ -38,6 +57,13 @@ def vnext_payload():
 def test_legacy_payload_still_parses():
     job = RenderJob.from_dict(base_payload())
     assert job.vnext_required is False
+
+
+def test_all_15_registry_channels_are_allowed_by_render_contract():
+    for channel_key in REGISTRY_CHANNEL_KEYS:
+        payload = base_payload()
+        payload["channel_key"] = channel_key
+        assert RenderJob.from_dict(payload).channel_key == channel_key
 
 
 def test_new_publish_slots_are_allowed():
