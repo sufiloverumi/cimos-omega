@@ -5,21 +5,9 @@ from cimos_control.render_contract import RenderContractError, RenderJob
 
 
 REGISTRY_CHANNEL_KEYS = (
-    "DAAS-CLIPS",
-    "DAAS-BUSINESS",
-    "DAAS-STORIES",
-    "DAAS-LUXURY",
-    "DAAS-VLOGS",
-    "DAAS-TECH",
-    "DAAS-ANIMATIONS",
-    "DAAS-PODCAST",
-    "DAAS-FINANCE",
-    "DAAS-SIDEHUSTLES",
-    "DAAS-REVIEWS",
-    "DAAS-FACTS",
-    "DAAS-LIVE",
-    "DAAS-REACTS",
-    "DAAS-LIVE-MEDIA-GROUP",
+    "DAAS-CLIPS", "DAAS-BUSINESS", "DAAS-STORIES", "DAAS-LUXURY", "DAAS-VLOGS",
+    "DAAS-TECH", "DAAS-ANIMATIONS", "DAAS-PODCAST", "DAAS-FINANCE", "DAAS-SIDEHUSTLES",
+    "DAAS-REVIEWS", "DAAS-FACTS", "DAAS-LIVE", "DAAS-REACTS", "DAAS-LIVE-MEDIA-GROUP",
 )
 
 
@@ -55,33 +43,32 @@ def animation_payload():
         }
         for i in range(10)
     ]
-    payload.update(
-        {
-            "bgm_url": "https://example.com/bgm.wav",
-            "bgm_status": "PASS",
-            "sfx_status": "PASS",
-            "sync_status": "PASS",
-            "story_visual_status": "PASS",
-            "series_id": "test-series",
-            "part_number": 1,
-            "parts_total": 1,
-        }
-    )
+    payload.update({
+        "bgm_url": "https://example.com/bgm.wav", "bgm_status": "PASS", "sfx_status": "PASS",
+        "sync_status": "PASS", "story_visual_status": "PASS", "series_id": "test-series",
+        "part_number": 1, "parts_total": 1,
+    })
     return payload
 
 
 def vnext_payload():
     payload = base_payload()
+    payload["channel_key"] = "DAAS-BUSINESS"
     payload["quality_standard"] = QUALITY_STANDARD
     payload["quality_evidence"] = {
-        "INTENT_QA": "PASS",
-        "SCRIPT_QA": "PASS",
-        "VOICE_QA": "PASS",
-        "VISUAL_QA": "PASS",
+        "INTENT_QA": "PASS", "SCRIPT_QA": "PASS", "VOICE_QA": "PASS", "VISUAL_QA": "PASS",
+        "CHANNEL_DNA_QA": "PASS", "HOOK_DIVERSITY_QA": "PASS",
     }
     payload["viewer_intent"] = "Understand why small engineered systems are satisfying to watch"
     payload["seo_primary_query"] = "satisfying engineering systems"
     payload["thumbnail_promise"] = "3 tiny systems working perfectly"
+    payload["channel_genre"] = "small_business_systems"
+    payload["hook"] = "One leaked spreadsheet can cost a small business more than the AI tool saves."
+    payload["hook_family"] = "result_first"
+    payload["recent_hooks"] = [
+        {"hook": "What if your AI assistant is storing client data?", "hook_family": "question"},
+        {"hook": "Stop uploading confidential files into unapproved AI tools.", "hook_family": "warning"},
+    ]
     return payload
 
 
@@ -106,8 +93,7 @@ def test_new_publish_slots_are_allowed():
 
 def test_old_publish_slots_are_rejected():
     for slot in ("09:15", "13:15", "18:15"):
-        payload = base_payload()
-        payload["publish_slot"] = slot
+        payload = base_payload(); payload["publish_slot"] = slot
         with pytest.raises(RenderContractError):
             RenderJob.from_dict(payload)
 
@@ -116,33 +102,58 @@ def test_vnext_requires_exact_standard_pre_render_passes_and_intent_metadata():
     job = RenderJob.from_dict(vnext_payload())
     assert job.vnext_required is True
     assert job.viewer_intent.startswith("Understand why")
-    assert job.seo_primary_query == "satisfying engineering systems"
-    assert job.thumbnail_promise == "3 tiny systems working perfectly"
+    assert job.channel_genre == "small_business_systems"
+    assert job.hook_family == "result_first"
+    assert job.hook_diversity_status == "PASS"
+
+
+def test_vnext_missing_channel_dna_evidence_fails_closed():
+    payload = vnext_payload(); payload.pop("channel_genre")
+    with pytest.raises(RenderContractError, match="channel_genre"):
+        RenderJob.from_dict(payload)
+
+
+def test_vnext_wrong_genre_fails_closed():
+    payload = vnext_payload(); payload["channel_genre"] = "cinematic_animation"
+    with pytest.raises(RenderContractError, match="genre mismatch"):
+        RenderJob.from_dict(payload)
+
+
+def test_vnext_repeated_hook_family_fails_closed():
+    payload = vnext_payload()
+    payload["recent_hooks"][-1] = {"hook": "One bad AI policy can expose customer data.", "hook_family": "result_first"}
+    with pytest.raises(RenderContractError, match="hook family repeated"):
+        RenderJob.from_dict(payload)
+
+
+def test_vnext_near_duplicate_hook_fails_closed():
+    payload = vnext_payload()
+    payload["hook"] = "Here are 3 privacy settings you need to change today."
+    payload["hook_family"] = "list"
+    payload["recent_hooks"] = [{"hook": "Here are three privacy settings you should change today.", "hook_family": "list"}]
+    with pytest.raises(RenderContractError, match="opening too similar"):
+        RenderJob.from_dict(payload)
 
 
 def test_vnext_missing_pre_render_gate_fails_closed():
-    payload = vnext_payload()
-    payload["quality_evidence"] = {"INTENT_QA": "PASS", "SCRIPT_QA": "PASS", "VOICE_QA": "PASS"}
+    payload = vnext_payload(); payload["quality_evidence"].pop("HOOK_DIVERSITY_QA")
     with pytest.raises(RenderContractError):
         RenderJob.from_dict(payload)
 
 
 def test_vnext_missing_viewer_intent_fails_closed():
-    payload = vnext_payload()
-    payload.pop("viewer_intent")
+    payload = vnext_payload(); payload.pop("viewer_intent")
     with pytest.raises(RenderContractError):
         RenderJob.from_dict(payload)
 
 
 def test_vnext_missing_seo_query_fails_closed():
-    payload = vnext_payload()
-    payload.pop("seo_primary_query")
+    payload = vnext_payload(); payload.pop("seo_primary_query")
     with pytest.raises(RenderContractError):
         RenderJob.from_dict(payload)
 
 
 def test_wrong_quality_standard_fails():
-    payload = vnext_payload()
-    payload["quality_standard"] = "WRONG"
+    payload = vnext_payload(); payload["quality_standard"] = "WRONG"
     with pytest.raises(RenderContractError):
         RenderJob.from_dict(payload)
