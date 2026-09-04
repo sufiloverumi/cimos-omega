@@ -1,0 +1,144 @@
+name: CIMOS Media Normalize Repair
+
+on:
+  push:
+    paths:
+      - 'ops/media_repair/**'
+      - '.github/workflows/media-normalize-repair.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cimos-media-normalize-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R2_BUCKET: daas-tiktok-media
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure FFmpeg runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Select repair manifest
+        id: repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(ops/media_repair/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo 'selected=false' >> "$GITHUB_OUTPUT"
+            echo 'No repair manifest present.'
+            exit 0
+          fi
+          manifest="${files[0]}"
+          jq -e '
+            (.content_id | type == "string" and length > 0) and
+            (.source_url | type == "string" and startswith("https://")) and
+            (.output_key | type == "string" and length > 0) and
+            (.target_fps | type == "number" and . >= 24 and . <= 60)
+          ' "$manifest" >/dev/null
+          echo 'selected=true' >> "$GITHUB_OUTPUT"
+          echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
+          echo "content_id=$(jq -r '.content_id' "$manifest")" >> "$GITHUB_OUTPUT"
+          echo "source_url=$(jq -r '.source_url' "$manifest")" >> "$GITHUB_OUTPUT"
+          echo "output_key=$(jq -r '.output_key' "$manifest")" >> "$GITHUB_OUTPUT"
+          echo "target_fps=$(jq -r '.target_fps' "$manifest")" >> "$GITHUB_OUTPUT"
+
+      - name: Download existing verified master
+        if: steps.repair.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --show-error --retry 3 \
+            -A 'CIMOS-Media-Repair/1.0' \
+            '${{ steps.repair.outputs.source_url }}' \
+            -o /tmp/source.mp4
+          test -s /tmp/source.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height,avg_frame_rate -of json /tmp/source.mp4
+
+      - name: Normalize frame rate without changing content
+        if: steps.repair.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          fps='${{ steps.repair.outputs.target_fps }}'
+          ffmpeg -y -i /tmp/source.mp4 \
+            -map 0:v:0 -map 0:a? \
+            -vf "fps=${fps}" \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+            -c:a aac -b:a 192k \
+            -movflags +faststart \
+            /tmp/repaired.mp4
+
+      - name: Validate repaired media contract
+        if: steps.repair.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess
+          p='/tmp/repaired.mp4'
+          raw=subprocess.check_output([
+              'ffprobe','-v','error','-select_streams','v:0',
+              '-show_entries','stream=width,height,avg_frame_rate',
+              '-of','json',p
+          ], text=True)
+          s=json.loads(raw)['streams'][0]
+          num,den=map(int,s['avg_frame_rate'].split('/'))
+          fps=num/den
+          if (s['width'],s['height']) != (1080,1920):
+              raise SystemExit(f"resolution contract failed: {s['width']}x{s['height']}")
+          if fps < 24:
+              raise SystemExit(f'fps contract failed: {fps}')
+          print(json.dumps({'width':s['width'],'height':s['height'],'fps':fps},sort_keys=True))
+          PY
+
+      - name: Upload repaired derivative to R2
+        if: steps.repair.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID"
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp /tmp/repaired.mp4 \
+            "s3://${R2_BUCKET}/${{ steps.repair.outputs.output_key }}" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type video/mp4
+
+      - name: Verify public repaired media
+        if: steps.repair.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="${R2_PUBLIC_BASE}/${{ steps.repair.outputs.output_key }}"
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)
+            if [ "$code" = '200' ]; then
+              echo "REPAIRED_MEDIA_URL=$url"
+              exit 0
+            fi
+            sleep $((attempt*5))
+          done
+          echo "Public verification failed for $url" >&2
+          exit 1
