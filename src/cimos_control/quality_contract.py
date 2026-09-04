@@ -17,8 +17,17 @@ MANDATORY_GATES = (
     "RIGHTS_QA",
     "POLICY_QA",
     "ORIGINALITY_QA",
+    "CHANNEL_DNA_QA",
+    "HOOK_DIVERSITY_QA",
 )
-PRE_RENDER_GATES = ("INTENT_QA", "SCRIPT_QA", "VOICE_QA", "VISUAL_QA")
+PRE_RENDER_GATES = (
+    "INTENT_QA",
+    "SCRIPT_QA",
+    "VOICE_QA",
+    "VISUAL_QA",
+    "CHANNEL_DNA_QA",
+    "HOOK_DIVERSITY_QA",
+)
 
 
 class QualityContractError(ValueError):
