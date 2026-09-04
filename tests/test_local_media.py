@@ -50,5 +50,7 @@ def test_local_voice_uses_sentence_level_pitch_and_rate_variation():
     speeds = {segment[2] for segment in segments}
     assert len(pitches) >= 3
     assert len(speeds) >= 3
+    assert max(pitches) - min(pitches) >= 30
+    assert max(speeds) - min(speeds) >= 18
     assert all(30 <= pitch <= 75 for _, pitch, _ in segments)
     assert all(125 <= speed <= 180 for _, _, speed in segments)
