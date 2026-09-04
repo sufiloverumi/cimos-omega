@@ -79,14 +79,14 @@ def build_voice_segments(script: str, channel_key: str) -> list[tuple[str, int, 
     if not sentences:
         sentences = [script.strip()]
     digest = hashlib.sha256(channel_key.encode()).digest()
-    base_pitch = 45 + digest[0] % 10
-    base_speed = 145 + digest[1] % 8
-    pitch_pattern = (0, 9, -6, 5, -3, 11, -8)
-    speed_pattern = (0, 10, -7, 6, -4, 12, -9)
+    base_pitch = 49 + digest[0] % 5
+    base_speed = 147 + digest[1] % 6
+    pitch_pattern = (0, 18, -18, 13, -12, 22, -20)
+    speed_pattern = (0, 13, -10, 9, -7, 15, -12)
     segments: list[tuple[str, int, int]] = []
     for index, sentence in enumerate(sentences):
-        punctuation_pitch = 4 if sentence.endswith("?") else (2 if sentence.endswith("!") else 0)
-        punctuation_speed = -4 if sentence.endswith(("?", "!")) else 0
+        punctuation_pitch = 5 if sentence.endswith("?") else (3 if sentence.endswith("!") else 0)
+        punctuation_speed = -5 if sentence.endswith(("?", "!")) else 0
         pitch = max(30, min(75, base_pitch + pitch_pattern[index % len(pitch_pattern)] + punctuation_pitch))
         speed = max(125, min(180, base_speed + speed_pattern[index % len(speed_pattern)] + punctuation_speed))
         segments.append((sentence, pitch, speed))
