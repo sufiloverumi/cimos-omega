@@ -59,3 +59,10 @@ def test_v5_renderer_normalizes_ascii_apostrophes_before_drawtext(tmp_path: Path
     filter_complex = cmd[cmd.index("-filter_complex") + 1]
     assert "The robot’s job stays the same" in filter_complex
     assert "The robot\\'s job stays the same" not in filter_complex
+
+
+def test_v5_renderer_has_visual_defaults_for_new_registry_channels(tmp_path: Path):
+    for channel_key in ("DAAS-STORIES", "DAAS-VLOGS", "DAAS-TECH", "DAAS-PODCAST", "DAAS-FINANCE", "DAAS-SIDEHUSTLES", "DAAS-REVIEWS", "DAAS-FACTS", "DAAS-LIVE", "DAAS-REACTS"):
+        job = replace(_job(), channel_key=channel_key)
+        cmd = build_ffmpeg_command(job, tmp_path / "voice.mp3", tmp_path / f"{channel_key}.mp4")
+        assert "1080x1920" in " ".join(cmd)
