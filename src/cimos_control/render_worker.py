@@ -63,7 +63,7 @@ def _scene_texts(job: RenderJob) -> list[str]:
 
 
 def build_ffmpeg_command(job: RenderJob, voice_path: Path, output_path: Path) -> list[str]:
-    """Build the approved V5 full-canvas, multi-scene, zero-credit 60-second Shorts render."""
+    """Build the legacy full-canvas multi-scene render for non-animation channels."""
     visuals = _visuals(job)
     texts = _scene_texts(job)
     count = len(texts)
@@ -113,6 +113,103 @@ def build_ffmpeg_command(job: RenderJob, voice_path: Path, output_path: Path) ->
     return command
 
 
+def build_animation_ffmpeg_command(
+    job: RenderJob,
+    voice_path: Path,
+    output_path: Path,
+    animation_assets: dict[str, Path],
+) -> list[str]:
+    """Render story-matched animation scenes with timed captions, voice, BGM and SFX."""
+    if not job.is_animation:
+        raise ValueError("animation command requires DAAS-ANIMATIONS job")
+    if "bgm" not in animation_assets:
+        raise ValueError("animation BGM asset is required")
+
+    scenes = job.scene_manifest
+    total_seconds = float(scenes[-1]["end_seconds"])
+    command: list[str] = ["ffmpeg", "-y"]
+
+    for index, scene in enumerate(scenes):
+        visual_path = animation_assets.get(f"scene_{index}_visual")
+        if visual_path is None:
+            raise ValueError(f"scene {index + 1} visual asset is required")
+        duration = float(scene["end_seconds"]) - float(scene["start_seconds"])
+        if str(scene["visual_type"]).lower() == "image":
+            command += ["-loop", "1", "-t", f"{duration:.3f}", "-i", str(visual_path)]
+        else:
+            command += ["-stream_loop", "-1", "-t", f"{duration:.3f}", "-i", str(visual_path)]
+
+    voice_index = len(scenes)
+    bgm_index = voice_index + 1
+    command += ["-i", str(voice_path)]
+    command += ["-stream_loop", "-1", "-i", str(animation_assets["bgm"])]
+
+    sfx_inputs: list[tuple[int, int, float]] = []
+    next_input = bgm_index + 1
+    for index, scene in enumerate(scenes):
+        sfx_path = animation_assets.get(f"scene_{index}_sfx")
+        if sfx_path is None:
+            continue
+        command += ["-i", str(sfx_path)]
+        start_ms = int(round(float(scene["start_seconds"]) * 1000))
+        duration = float(scene["end_seconds"]) - float(scene["start_seconds"])
+        sfx_inputs.append((next_input, start_ms, duration))
+        next_input += 1
+
+    filters: list[str] = []
+    video_labels: list[str] = []
+    for index, scene in enumerate(scenes):
+        duration = float(scene["end_seconds"]) - float(scene["start_seconds"])
+        caption = _escape_drawtext(str(scene["caption"]).strip())
+        if str(scene["visual_type"]).lower() == "image":
+            visual_filter = (
+                f"[{index}:v]scale=1200:2134:force_original_aspect_ratio=increase,"
+                "crop=1080:1920,"
+                "zoompan=z='min(zoom+0.0015,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"d=1:s=1080x1920:fps=30,trim=duration={duration:.3f},setpts=PTS-STARTPTS"
+            )
+        else:
+            visual_filter = (
+                f"[{index}:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+                f"crop=1080:1920,fps=30,trim=duration={duration:.3f},setpts=PTS-STARTPTS"
+            )
+        visual_filter += (
+            ",drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
+            f"text='{caption}':fontcolor=white:fontsize=64:"
+            "x=(w-text_w)/2:y=h*0.72:box=1:boxcolor=black@0.58:boxborderw=24"
+            f"[av{index}]"
+        )
+        filters.append(visual_filter)
+        video_labels.append(f"[av{index}]")
+
+    filters.append("".join(video_labels) + f"concat=n={len(scenes)}:v=1:a=0,format=yuv420p[vout]")
+    filters.append(f"[{voice_index}:a]atrim=0:{total_seconds:.3f},asetpts=PTS-STARTPTS,volume=1.0[voice]")
+    filters.append(f"[{bgm_index}:a]atrim=0:{total_seconds:.3f},asetpts=PTS-STARTPTS,volume=0.12[bgm]")
+
+    audio_labels = ["[voice]", "[bgm]"]
+    for sfx_number, (input_index, start_ms, duration) in enumerate(sfx_inputs):
+        label = f"sfx{sfx_number}"
+        filters.append(
+            f"[{input_index}:a]atrim=0:{duration:.3f},asetpts=PTS-STARTPTS,volume=0.30,"
+            f"adelay={start_ms}:all=1[{label}]"
+        )
+        audio_labels.append(f"[{label}]")
+
+    filters.append(
+        "".join(audio_labels)
+        + f"amix=inputs={len(audio_labels)}:duration=longest:normalize=0,"
+        "alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=7[aout]"
+    )
+
+    command += [
+        "-filter_complex", ";".join(filters),
+        "-map", "[vout]", "-map", "[aout]",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19", "-r", "30",
+        "-c:a", "aac", "-b:a", "192k", "-t", f"{total_seconds:.3f}", "-movflags", "+faststart", str(output_path),
+    ]
+    return command
+
+
 def parse_ffprobe_json(raw: str, output_path: Path) -> RenderEvidence:
     payload = json.loads(raw)
     streams = payload.get("streams", [])
@@ -127,9 +224,21 @@ def probe_output(path: Path) -> RenderEvidence:
     return parse_ffprobe_json(completed.stdout, path)
 
 
-def render_job(job: RenderJob, voice_path: Path, output_path: Path) -> RenderEvidence:
-    subprocess.run(build_ffmpeg_command(job, voice_path, output_path), check=True)
+def render_job(
+    job: RenderJob,
+    voice_path: Path,
+    output_path: Path,
+    *,
+    animation_assets: dict[str, Path] | None = None,
+) -> RenderEvidence:
+    if job.is_animation:
+        command = build_animation_ffmpeg_command(job, voice_path, output_path, animation_assets or {})
+    else:
+        command = build_ffmpeg_command(job, voice_path, output_path)
+    subprocess.run(command, check=True)
     evidence = probe_output(output_path)
     if not evidence.passed:
         raise RuntimeError("render output failed ffprobe QA")
+    if job.is_animation and not 50.0 <= evidence.duration_seconds <= 60.0:
+        raise RuntimeError("animation output failed 50-60 second duration QA")
     return evidence
