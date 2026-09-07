@@ -46,6 +46,19 @@ def test_validated_producer_stages_certification_gates_for_runtime_completion():
         assert gates[gate]=="PASS"
 
 
+def test_producer_emits_resumable_ace_execution_manifest():
+    payload=build_autonomous_render_payload(base_payload())
+    manifest=payload["ace_manifest"]
+    assert manifest["MISSION_ID"].startswith("MISSION-")
+    assert manifest["JOB_ID"]=="DEM-001"
+    assert manifest["CONTENT_ID"]==payload["content_id"]
+    assert manifest["STATE"]=="RENDER_PENDING"
+    assert manifest["NEXT_ACTION"]=="RENDER"
+    assert manifest["PROVIDER_ID"]==""
+    assert manifest["EVIDENCE_REF"].startswith("producer:")
+    assert manifest["ATTEMPT_ID"]=="DEM-001:1"
+
+
 def test_finance_producer_builds_complete_render_job_with_evidence():
     data=base_payload("DAAS-FINANCE")
     data["creative"].update({"topic":"DSCR loan qualification","editorial_angle":"educational ratio example","hook":"One mistake in this ratio can change whether a rental loan qualifies.","script":"Debt service coverage ratio compares property income with required debt payments. A ratio above one means income exceeds the modeled debt obligation, but lender thresholds and underwriting rules vary. Use the calculation as an educational screening tool, then verify the lender's current requirements before making a financing decision.","source_evidence_count":2})
