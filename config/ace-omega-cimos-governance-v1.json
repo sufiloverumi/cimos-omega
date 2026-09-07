@@ -1,0 +1,37 @@
+{
+  "version": "ACE-OMEGA-CIMOS-GOVERNANCE-v1.0",
+  "status": "ACTIVE_GOVERNANCE_CONTRACT",
+  "hierarchy": ["HUMAN_AUTHORITY", "ACE", "OMEGA_PRIME", "CIMOS", "PANTHEON_AGENTS", "SPECIALIZED_SUBAGENTS"],
+  "roles": {
+    "ACE": "civilization governance, truth reconciliation, simulation, resource allocation, safety and evolution",
+    "OMEGA_PRIME": "executive mission orchestration and final operational accountability",
+    "CIMOS": "media operating system: discover-create-QA-render-SEO-publish-verify-measure-learn-optimize-replenish-repeat",
+    "CRPRA": "reliability, recovery, idempotency, provider reconciliation, queue continuity and successor generation",
+    "SI": "independent evidence, risk and false-success audit"
+  },
+  "truth_substrate": {
+    "name": "RTC_FACTS",
+    "evidence_precedence": ["PROVIDER_API", "EXECUTION_ARTIFACT", "SYSTEM_STATE", "AGENT_INTERPRETATION", "PREDICTION"],
+    "rule": "Lower-level claims may not override stronger evidence. Automation success is not publication success."
+  },
+  "execution_manifest_required": ["MISSION_ID", "JOB_ID", "CONTENT_ID", "AGENT_RUN_ID", "ATTEMPT_ID", "STATE", "NEXT_ACTION", "PROVIDER_ID", "EVIDENCE_REF", "LAST_VERIFIED_AT"],
+  "terminal_states": ["PUBLISHED_VERIFIED", "BLOCKED_ROOT_CAUSE_VERIFIED"],
+  "forbidden_terminal_states": ["UNKNOWN", "LOST", "STUCK_FOREVER", "FAKE_SUCCESS"],
+  "never_give_up": {
+    "doctrine": "Persist toward the objective, not toward a failed method.",
+    "recovery_loop": ["DETECT", "UNDERSTAND", "ISOLATE", "SIMULATE_ALTERNATIVES", "SELECT_RECOVERY_PATH", "EXECUTE", "VERIFY", "LEARN", "CONTINUE"],
+    "never_weaken": ["QA", "COMPLIANCE", "EVIDENCE_REQUIREMENTS", "DUPLICATE_PROTECTION"]
+  },
+  "publishing_transaction": ["QA_APPROVED", "UPLOAD_PRIVATE", "CAPTURE_PROVIDER_ID", "VERIFY_PROCESSING", "VERIFY_METADATA_SEO", "SCHEDULE", "VERIFY_PROVIDER_STATE", "PUBLISHED", "PUBLISHED_VERIFIED"],
+  "seo_target_gate": ["AUDIENCE", "INTENT", "BUSINESS_GOAL", "TOPIC", "HOOK", "SCRIPT", "VISUAL", "TITLE", "DESCRIPTION_CAPTION", "KEYWORDS_ENTITIES", "HASHTAGS", "CTA", "PUBLISHING_TIME", "PERFORMANCE_MEASUREMENT"],
+  "idempotency": {
+    "rule": "Before upload, reconcile JOB_ID, CONTENT_ID and existing PROVIDER_ID; never blindly re-upload.",
+    "resume": "Resume from last verified state rather than restarting."
+  },
+  "success_levels": {
+    "EXECUTION_SUCCESS": "workflow ran",
+    "PROVIDER_SUCCESS": "external provider confirmed intended state",
+    "BUSINESS_SUCCESS": "measurable objective achieved"
+  },
+  "constraints": ["NO_TRUE_CONSCIOUSNESS_CLAIMS", "NO_PERFECT_PREDICTION", "FINITE_COMPUTE", "NO_ETERNAL_ALIGNMENT_GUARANTEE", "NO_ZERO_ERROR_GUARANTEE", "NO_FABRICATED_CAPABILITIES", "NO_EXECUTION_CLAIM_WITHOUT_EVIDENCE"]
+}
