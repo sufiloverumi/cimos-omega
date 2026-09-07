@@ -1,5 +1,5 @@
 {
-  "version": "ACE-OMEGA-CIMOS-GOVERNANCE-v1.0",
+  "version": "ACE-OMEGA-CIMOS-GOVERNANCE-v1.1",
   "status": "ACTIVE_GOVERNANCE_CONTRACT",
   "hierarchy": ["HUMAN_AUTHORITY", "ACE", "OMEGA_PRIME", "CIMOS", "PANTHEON_AGENTS", "SPECIALIZED_SUBAGENTS"],
   "roles": {
@@ -8,6 +8,24 @@
     "CIMOS": "media operating system: discover-create-QA-render-SEO-publish-verify-measure-learn-optimize-replenish-repeat",
     "CRPRA": "reliability, recovery, idempotency, provider reconciliation, queue continuity and successor generation",
     "SI": "independent evidence, risk and false-success audit"
+  },
+  "enterprise_goal": {
+    "owner": "DAAS_LIVE_MEDIA_GROUP",
+    "north_star": "SUSTAINED_VERIFIED_2M_PLUS_ANNUALIZED_REVENUE_RUN_RATE",
+    "optimization_rule": "Optimize for verified economic value and durable audience growth, not raw posting count."
+  },
+  "publishing_policy": {
+    "timezone": "America/Los_Angeles",
+    "candidate_slots": ["09:15", "15:15", "21:15"],
+    "baseline_posts_per_channel_per_day": 1,
+    "baseline_primary_slot": "09:15",
+    "graduation_levels": [1, 2, 3],
+    "graduation_rule": "Promote a channel to 2/day or 3/day only when provider-verified performance shows incremental value without material quality, retention, compliance, reliability or revenue-efficiency degradation.",
+    "reserved_slots": {"2_per_day": ["09:15", "15:15"], "3_per_day": ["09:15", "15:15", "21:15"]},
+    "rollback_rule": "Reduce frequency when additional slots materially underperform, cannibalize performance, weaken QA, or reduce economic efficiency.",
+    "inventory_rule": "Maintain at least one certified successor ahead; target two to three future certified Shorts when production capacity permits without weakening QA.",
+    "slot_source_of_truth": "INVENTORY_PUBLISH_AT",
+    "measurement_priority": ["VERIFIED_REVENUE", "REVENUE_PER_1000_VIEWS", "SUBSCRIBER_GAIN_PER_POST", "RETENTION", "QUALIFIED_VIEWS", "PRODUCTION_EFFICIENCY"]
   },
   "truth_substrate": {
     "name": "RTC_FACTS",
