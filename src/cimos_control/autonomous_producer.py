@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 from typing import Any
 
+from .ace_governance import load_governance_contract, validate_manifest
 from .producer_audio import AudioPlanError, build_audio_plan
 from .producer_captions import CaptionPlanError, build_caption_plan
 from .producer_compliance import ComplianceBuildError, build_compliance_evidence
@@ -119,6 +121,27 @@ def build_autonomous_render_payload(data: dict[str, Any]) -> dict[str, Any]:
         raise ProducerBuildError("part_number is outside the generated series range")
     selected_script=script_plan.parts[part_number-1]
     content_id=_content_id(demand)
+    claim_token=f"{demand.demand_id}:{demand.attempt}"
+    ace_manifest={
+        "MISSION_ID":f"MISSION-{demand.channel_key}",
+        "JOB_ID":demand.demand_id,
+        "CONTENT_ID":content_id,
+        "AGENT_RUN_ID":f"PRODUCER:{claim_token}",
+        "ATTEMPT_ID":claim_token,
+        "STATE":"RENDER_PENDING",
+        "NEXT_ACTION":"RENDER",
+        "PROVIDER_ID":"",
+        "EVIDENCE_REF":f"producer:{content_id}",
+        "LAST_VERIFIED_AT":datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        governance=load_governance_contract()
+        manifest_errors=validate_manifest(ace_manifest, governance)
+    except (OSError, ValueError) as exc:
+        raise ProducerBuildError(f"ACE governance unavailable: {exc}") from exc
+    if manifest_errors:
+        raise ProducerBuildError(f"ACE manifest invalid: {'; '.join(manifest_errors)}")
+
     scene_manifest=[]
     for raw, scene in zip(raw_scenes, board.scenes):
         visual_url=str(raw.get("visual_url", "")).strip()
@@ -156,7 +179,8 @@ def build_autonomous_render_payload(data: dict[str, Any]) -> dict[str, Any]:
         "description":packaging.description,
         "publish_slot":demand.target_publish_slot,
         "attempt":demand.attempt,
-        "claim_token":f"{demand.demand_id}:{demand.attempt}",
+        "claim_token":claim_token,
+        "ace_manifest":ace_manifest,
         "quality_standard":QUALITY_STANDARD,
         "quality_evidence":quality_evidence,
         "viewer_intent":script_plan.viewer_intent,
