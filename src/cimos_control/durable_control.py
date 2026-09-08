@@ -6,6 +6,7 @@ import shutil
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable
 
 
 @dataclass(frozen=True)
@@ -116,3 +117,23 @@ class DurableOutbox:
                 continue
             items.append(self.load(key))
         return items
+
+
+def replay_pending(
+    outbox: DurableOutbox,
+    deliver: Callable[[dict, Path], None],
+) -> list[str]:
+    """Replay unacknowledged completions without rerendering.
+
+    Delivery is at-least-once. The caller must use the stable durable/content key
+    idempotently downstream. An entry is acknowledged only after ``deliver``
+    returns successfully; a raised exception leaves the entry pending for the
+    next reconciliation pass.
+    """
+
+    acknowledged: list[str] = []
+    for staged in outbox.pending():
+        deliver(staged.metadata, staged.media_path)
+        outbox.acknowledge(staged.key)
+        acknowledged.append(staged.key)
+    return acknowledged
