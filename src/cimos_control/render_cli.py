@@ -9,6 +9,7 @@ import urllib.request
 from dataclasses import asdict
 from pathlib import Path
 
+from .final_av import analyze_final_av
 from .human_value_ip import validate_human_value_ip
 from .local_media import (
     generate_scene_image,
@@ -263,7 +264,13 @@ def main() -> int:
             evidence = render_local_vnext(job, voice_path, output_path, assets)
         else:
             evidence = render_job(job, voice_path, output_path, animation_assets=assets if job.is_animation else None)
-        _post_completion(complete_url, shared_secret, build_completion_metadata(job, evidence, voice_qa), output_path)
+        metadata = build_completion_metadata(job, evidence, voice_qa)
+        metadata.update(analyze_final_av(
+            output_path,
+            evidence,
+            caption_safe_zone=metadata.get("quality_gates", {}).get("CAPTION_QA", "FAIL"),
+        ))
+        _post_completion(complete_url, shared_secret, metadata, output_path)
     return 0
 
 
