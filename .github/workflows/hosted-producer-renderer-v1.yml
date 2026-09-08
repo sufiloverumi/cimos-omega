@@ -5,7 +5,7 @@ on:
     paths:
       - 'ops/producer_trigger.txt'
   schedule:
-    - cron: '20 * * * *'
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: read
@@ -68,9 +68,6 @@ jobs:
           if not body:
               mark_no_job('empty_body')
 
-          # Make returns its default acknowledgement when a filter produces no bundle,
-          # because the explicit Webhook Response module is never reached. That is a
-          # legitimate no-work state, not a renderer failure.
           normalized = body.strip().lower()
           if normalized in {'accepted', 'ok', 'no content', 'no job', 'no_job'}:
               mark_no_job(f'default_ack:{normalized}')
