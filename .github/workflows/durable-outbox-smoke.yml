@@ -1,0 +1,57 @@
+name: CIMOS Durable Outbox Artifact Smoke
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/durable-outbox-smoke.yml'
+      - 'src/cimos_control/durable_control.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  durable-outbox-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CIMOS
+        run: python -m pip install -e .
+      - name: Stage and acknowledge durable completion
+        env:
+          CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from cimos_control.durable_control import DurableOutbox
+
+          root = Path(os.environ['CIMOS_DURABLE_OUTBOX_DIR'])
+          media = Path('durable-smoke.mp4')
+          media.write_bytes(b'CIMOS-DURABLE-SMOKE')
+          outbox = DurableOutbox(root)
+          metadata = {
+              'content_id': 'CIMOS-DURABLE-SMOKE',
+              'attempt': 1,
+              'channel_key': 'DAAS-FACTS',
+          }
+          staged = outbox.stage(metadata, media)
+          assert staged.manifest_path.exists()
+          assert staged.media_path.exists()
+          assert len(outbox.pending()) == 1
+          outbox.acknowledge(staged.key)
+          assert outbox.pending() == []
+          assert (root / f'{staged.key}.ack').exists()
+          print(staged.key)
+          PY
+      - name: Preserve hidden durable outbox
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimos-durable-outbox-smoke-${{ github.run_id }}
+          path: .cimos-outbox/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
