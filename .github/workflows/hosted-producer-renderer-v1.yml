@@ -44,6 +44,12 @@ jobs:
           from cimos_control.autonomous_producer import build_autonomous_render_payload
           from cimos_control.producer_seed import build_producer_input_from_seed
 
+          def mark_no_job(reason):
+              print(f'has_job=false reason={reason}')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                  fh.write('has_job=false\n')
+              raise SystemExit(0)
+
           url = os.environ['CIMOS_RENDER_CLAIM_URL']
           secret = os.environ['CIMOS_RENDER_SHARED_SECRET']
           req = urllib.request.Request(url, method='POST', data=b'{}', headers={
@@ -56,20 +62,24 @@ jobs:
                   body = response.read().decode().strip()
           except urllib.error.HTTPError as exc:
               if exc.code == 204:
-                  body = ''
-              else:
-                  raise
+                  mark_no_job('http_204')
+              raise
+
           if not body:
-              print('has_job=false')
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
-                  fh.write('has_job=false\n')
-              raise SystemExit(0)
+              mark_no_job('empty_body')
+
+          # Make returns its default acknowledgement when a filter produces no bundle,
+          # because the explicit Webhook Response module is never reached. That is a
+          # legitimate no-work state, not a renderer failure.
+          normalized = body.strip().lower()
+          if normalized in {'accepted', 'ok', 'no content', 'no job', 'no_job'}:
+              mark_no_job(f'default_ack:{normalized}')
 
           body = re.sub(r'^```(?:json)?\s*', '', body.strip(), flags=re.I)
           body = re.sub(r'\s*```$', '', body.strip())
           first, last = body.find('{'), body.rfind('}')
           if first < 0 or last <= first:
-              raise RuntimeError('producer claim did not return a JSON object')
+              raise RuntimeError(f'producer claim returned unexpected non-JSON body: {body[:200]!r}')
           seed = json.loads(body[first:last+1])
           source = build_producer_input_from_seed(seed)
           job = build_autonomous_render_payload(source)
