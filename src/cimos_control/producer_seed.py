@@ -56,19 +56,19 @@ def _reject_prompt_risks(seed: dict[str, Any], prompts: list[str]) -> None:
         str(seed.get("hook", "")), str(seed.get("script", "")), *prompts,
     ]).lower()
 
-    # Safety instructions such as "no logos" or "without real people" are
-    # evidence of avoidance, not requests to reproduce protected IP/likeness.
-    # Strip only these explicit negated phrases before applying the hard block.
+    # Avoidance instructions are not requests to reproduce protected IP/likeness.
+    # Permit descriptive modifiers between the negator and protected noun, while
+    # keeping affirmative brand/person references subject to the hard block.
     risk_text = combined
     negated_patterns = (
-        r"\bno\s+(?:branded\s+)?logos?\b",
-        r"\bwithout\s+(?:any\s+)?(?:branded\s+)?logos?\b",
-        r"\bno\s+trademarks?\b",
-        r"\bwithout\s+(?:any\s+)?trademarks?\b",
-        r"\bno\s+celebrit(?:y|ies)\b",
-        r"\bno\s+politicians?\b",
-        r"\bno\s+real\s+(?:person|people)\b",
-        r"\bwithout\s+(?:any\s+)?real\s+(?:person|people)\b",
+        r"\bno\s+(?:[a-z0-9-]+\s+){0,3}logos?\b",
+        r"\bwithout\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}logos?\b",
+        r"\bno\s+(?:[a-z0-9-]+\s+){0,3}trademarks?\b",
+        r"\bwithout\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,3}trademarks?\b",
+        r"\bno\s+(?:[a-z0-9-]+\s+){0,2}celebrit(?:y|ies)\b",
+        r"\bno\s+(?:[a-z0-9-]+\s+){0,2}politicians?\b",
+        r"\bno\s+(?:[a-z0-9-]+\s+){0,2}real\s+(?:person|people)\b",
+        r"\bwithout\s+(?:any\s+)?(?:[a-z0-9-]+\s+){0,2}real\s+(?:person|people)\b",
     )
     for pattern in negated_patterns:
         risk_text = re.sub(pattern, " ", risk_text)
@@ -127,12 +127,7 @@ def build_producer_input_from_seed(seed: dict[str, Any]) -> dict[str, Any]:
             "caption": caption,
             "visual_intent": prompt,
             "asset_type": "image",
-            "asset": {
-                "asset_id": f"LOCAL-{digest}-SCENE-{index + 1}",
-                "rights_basis": "GENERATED",
-                "source": source,
-                "commercial_use": True,
-            },
+            "asset": {"asset_id": f"LOCAL-{digest}-SCENE-{index + 1}", "rights_basis": "GENERATED", "source": source, "commercial_use": True},
             "motion_treatment": _MOTIONS[index % len(_MOTIONS)],
             "sfx_cue": _SFX[index % len(_SFX)],
             "visual_match_score": 0.90,
@@ -143,77 +138,11 @@ def build_producer_input_from_seed(seed: dict[str, Any]) -> dict[str, Any]:
 
     voice_style = profile.audio_grammar
     return {
-        "demand": {
-            "demand_id": demand_id,
-            "channel_key": channel_key,
-            "state": "NEXT_REQUIRED",
-            "target_publish_slot": slot,
-            "attempt": 1,
-        },
-        "context": {
-            "recent_titles": [], "recent_topics": [], "recent_hooks": [],
-            "recent_openings": [], "recent_performance": [],
-        },
-        "creative": {
-            "topic": topic,
-            "editorial_angle": editorial_angle,
-            "hook": hook,
-            "script": script,
-            "source_evidence_count": source_evidence_count,
-            "transcript_rewrite_primary": False,
-            "opening_visual_pattern": opening_visual_pattern,
-            "part_number": 1,
-        },
+        "demand": {"demand_id": demand_id, "channel_key": channel_key, "state": "NEXT_REQUIRED", "target_publish_slot": slot, "attempt": 1},
+        "context": {"recent_titles": [], "recent_topics": [], "recent_hooks": [], "recent_openings": [], "recent_performance": []},
+        "creative": {"topic": topic, "editorial_angle": editorial_angle, "hook": hook, "script": script, "source_evidence_count": source_evidence_count, "transcript_rewrite_primary": False, "opening_visual_pattern": opening_visual_pattern, "part_number": 1},
         "scenes": scenes,
-        "audio": {
-            "voice_url": f"localgen://voice/{digest}",
-            "voice_style": voice_style,
-            "bgm_url": f"localgen://bgm/{digest}",
-            "sfx_cues": list(_SFX),
-            "opening_audio_pattern": opening_audio_pattern,
-            "cloned_or_real_person_voice": False,
-            "voice_consent": False,
-        },
-        "packaging": {
-            "title": title,
-            "description": description,
-            "seo_primary_query": seo_primary_query,
-            "thumbnail_promise": thumbnail_promise,
-            "hashtags": ["#Shorts", f"#{channel_key.replace('DAAS-', '').replace('-', '')}"],
-            "first_frame_matches_content": True,
-        },
-        "compliance": {
-            "original_creation": True,
-            "third_party_material": False,
-            "substantive_transformation": False,
-            "mass_produced_template": False,
-            "realistic_ai_or_alteration": False,
-            "misleading_metadata": False,
-            "fabricated_real_person_claim": False,
-            "rights_cleared": True,
-            "recent_content_similarity": 0.20,
-            "ai_disclosure_decision": "NOT_REQUIRED",
-            "ai_generated_music": False,
-            "synthetic_real_person_voice_or_action": False,
-            "synthetic_real_place_or_event": False,
-            "original_script": True,
-            "distinct_editorial_angle": True,
-            "template_only_editing": False,
-            "editing_variation_score": 0.86,
-            "audio_layering": True,
-            "human_review_recorded": False,
-            "automated_producer": True,
-            "third_party_ip_present": False,
-            "ip_rights_basis": "GENERATED",
-            "recognizable_fictional_character_ip": False,
-            "unlicensed_brand_asset": False,
-            "real_person_likeness": False,
-            "likeness_consent": False,
-            "paid_or_sponsored": False,
-            "commercial_disclosure_visual": False,
-            "commercial_disclosure_audio": False,
-            "commercial_disclosure_early": False,
-            "commercial_disclosure_high_contrast": False,
-            "commercial_disclosure_duration_seconds": 0.0,
-        },
+        "audio": {"voice_url": f"localgen://voice/{digest}", "voice_style": voice_style, "bgm_url": f"localgen://bgm/{digest}", "sfx_cues": list(_SFX), "opening_audio_pattern": opening_audio_pattern, "cloned_or_real_person_voice": False, "voice_consent": False},
+        "packaging": {"title": title, "description": description, "seo_primary_query": seo_primary_query, "thumbnail_promise": thumbnail_promise, "hashtags": ["#Shorts", f"#{channel_key.replace('DAAS-', '').replace('-', '')}"], "first_frame_matches_content": True},
+        "compliance": {"original_creation": True, "third_party_material": False, "substantive_transformation": False, "mass_produced_template": False, "realistic_ai_or_alteration": False, "misleading_metadata": False, "fabricated_real_person_claim": False, "rights_cleared": True, "recent_content_similarity": 0.20, "ai_disclosure_decision": "NOT_REQUIRED", "ai_generated_music": False, "synthetic_real_person_voice_or_action": False, "synthetic_real_place_or_event": False, "original_script": True, "distinct_editorial_angle": True, "template_only_editing": False, "editing_variation_score": 0.86, "audio_layering": True, "human_review_recorded": False, "automated_producer": True, "third_party_ip_present": False, "ip_rights_basis": "GENERATED", "recognizable_fictional_character_ip": False, "unlicensed_brand_asset": False, "real_person_likeness": False, "likeness_consent": False, "paid_or_sponsored": False, "commercial_disclosure_visual": False, "commercial_disclosure_audio": False, "commercial_disclosure_early": False, "commercial_disclosure_high_contrast": False, "commercial_disclosure_duration_seconds": 0.0},
     }
