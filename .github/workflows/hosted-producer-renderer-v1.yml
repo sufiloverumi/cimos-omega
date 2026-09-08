@@ -90,10 +90,19 @@ jobs:
               fh.write(f'job_json<<{delimiter}\n{job_json}\n{delimiter}\n')
           print(f"validated producer seed {seed.get('demand_id')} for {seed.get('channel_key')}")
           PY
-      - name: Render local media and callback
+      - name: Render, durable-stage, and callback
         if: steps.claim.outputs.has_job == 'true'
         env:
           CIMOS_RENDER_JOB_JSON: ${{ steps.claim.outputs.job_json }}
           CIMOS_RENDER_COMPLETE_URL: ${{ secrets.CIMOS_RENDER_COMPLETE_URL }}
           CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
-        run: cimos-render-worker
+          CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
+        run: python -m cimos_control.durable_render_cli
+      - name: Preserve durable completion outbox
+        if: always() && steps.claim.outputs.has_job == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimos-durable-outbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cimos-outbox/
+          if-no-files-found: error
+          retention-days: 7
