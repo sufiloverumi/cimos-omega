@@ -104,5 +104,6 @@ jobs:
         with:
           name: cimos-durable-outbox-${{ github.run_id }}-${{ github.run_attempt }}
           path: .cimos-outbox/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
