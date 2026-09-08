@@ -58,6 +58,15 @@ def test_seed_rejects_real_person_or_brand_prompting():
         build_producer_input_from_seed(data)
 
 
+def test_seed_allows_descriptive_negation_of_branding():
+    data = seed("DAAS-LUXURY")
+    data["script"] += " True elegance requires no flashy logo and no visible trademark."
+    data["scene_prompts"][0] = "Original luxury craftsmanship scene with no flashy logo and no visible trademark"
+    payload = build_producer_input_from_seed(data)
+    assert payload["compliance"]["third_party_ip_present"] is False
+    assert payload["compliance"]["unlicensed_brand_asset"] is False
+
+
 def test_finance_seed_requires_source_evidence():
     data = seed("DAAS-FINANCE")
     data["hook"] = "Warning: one ratio can change a rental loan decision."
