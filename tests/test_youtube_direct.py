@@ -3,7 +3,9 @@ import json
 import pytest
 
 from cimos_control.youtube_direct import (
+    authorization_url,
     build_multipart_upload,
+    certified_metadata,
     content_marker,
     ensure_authorized_channel,
     find_existing_content,
@@ -54,3 +56,30 @@ def test_find_existing_content_returns_provider_video_id_from_uploads_playlist()
 
 def test_find_existing_content_returns_none_when_marker_absent():
     assert find_existing_content({"items": []}, "CIMOS-FACTS-3224125707") is None
+
+
+def test_authorization_url_requests_offline_upload_and_read_access():
+    url = authorization_url("client-123", "http://localhost:8765/callback", state="DAAS-FACTS")
+    assert "access_type=offline" in url
+    assert "prompt=consent" in url
+    assert "youtube.upload" in url
+    assert "youtube.readonly" in url
+    assert "state=DAAS-FACTS" in url
+
+
+def test_certified_metadata_rejects_non_final_av_payload():
+    with pytest.raises(RuntimeError, match="FINAL_AV_QA_PASS"):
+        certified_metadata({"title": "x", "description": "y", "final_av_qa_status": "FAIL"})
+
+
+def test_certified_metadata_returns_approved_title_and_description():
+    title, description = certified_metadata(
+        {
+            "title": "One Simple Change Makes the System Clearer",
+            "description": "Original evergreen short.",
+            "final_av_qa_status": "FINAL_AV_QA_PASS",
+            "vnext_certification_candidate": True,
+        }
+    )
+    assert title == "One Simple Change Makes the System Clearer"
+    assert description == "Original evergreen short."
