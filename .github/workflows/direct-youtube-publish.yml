@@ -1,0 +1,122 @@
+name: CIMOS Direct YouTube Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel_key:
+        description: 'Target one channel or all six'
+        required: true
+        default: 'ALL_6'
+        type: choice
+        options:
+          - ALL_6
+          - DAAS-FACTS
+          - DAAS-LIVE
+          - DAAS-LIVE-MEDIA-GROUP
+          - DAAS-REACTS
+          - DAAS-REVIEWS
+          - DAAS-VLOGS
+      privacy_status:
+        description: 'Requested privacy state; unverified API projects may be forced private by YouTube'
+        required: true
+        default: 'public'
+        type: choice
+        options: [public, unlisted, private]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    strategy:
+      fail-fast: false
+      matrix:
+        channel:
+          - DAAS-FACTS
+          - DAAS-LIVE
+          - DAAS-LIVE-MEDIA-GROUP
+          - DAAS-REACTS
+          - DAAS-REVIEWS
+          - DAAS-VLOGS
+    if: ${{ inputs.channel_key == 'ALL_6' || inputs.channel_key == matrix.channel }}
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_DAAS_FACTS: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
+      YT_REFRESH_DAAS_LIVE: ${{ secrets.YT_REFRESH_DAAS_LIVE }}
+      YT_REFRESH_DAAS_LIVE_MEDIA_GROUP: ${{ secrets.YT_REFRESH_DAAS_LIVE_MEDIA_GROUP }}
+      YT_REFRESH_DAAS_REACTS: ${{ secrets.YT_REFRESH_DAAS_REACTS }}
+      YT_REFRESH_DAAS_REVIEWS: ${{ secrets.YT_REFRESH_DAAS_REVIEWS }}
+      YT_REFRESH_DAAS_VLOGS: ${{ secrets.YT_REFRESH_DAAS_VLOGS }}
+      YT_CHANNEL_DAAS_FACTS: ${{ vars.YT_CHANNEL_DAAS_FACTS }}
+      YT_CHANNEL_DAAS_LIVE: ${{ vars.YT_CHANNEL_DAAS_LIVE }}
+      YT_CHANNEL_DAAS_LIVE_MEDIA_GROUP: ${{ vars.YT_CHANNEL_DAAS_LIVE_MEDIA_GROUP }}
+      YT_CHANNEL_DAAS_REACTS: ${{ vars.YT_CHANNEL_DAAS_REACTS }}
+      YT_CHANNEL_DAAS_REVIEWS: ${{ vars.YT_CHANNEL_DAAS_REVIEWS }}
+      YT_CHANNEL_DAAS_VLOGS: ${{ vars.YT_CHANNEL_DAAS_VLOGS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+
+      - name: Resolve immutable manifest item
+        id: manifest
+        env:
+          CHANNEL_KEY: ${{ matrix.channel }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          doc=json.load(open('ops/makeoff_youtube_publish_manifest_2026-09-09.json'))
+          item=next(x for x in doc['items'] if x['channel_key']==os.environ['CHANNEL_KEY'])
+          assert item['final_av_qa_status']=='FINAL_AV_QA_PASS'
+          assert item['vnext_certified'] is True
+          print('content_id='+item['content_id'])
+          print('media_url='+item['media_url'])
+          print('metadata_url='+item['metadata_url'])
+          PY
+
+      - name: Resolve channel-scoped OAuth credential
+        id: auth
+        env:
+          CHANNEL_KEY: ${{ matrix.channel }}
+        run: |
+          suffix="${CHANNEL_KEY//-/_}"
+          refresh_name="YT_REFRESH_${suffix}"
+          channel_name="YT_CHANNEL_${suffix}"
+          refresh="${!refresh_name:-}"
+          channel_id="${!channel_name:-}"
+          if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ] || [ -z "$refresh" ] || [ -z "$channel_id" ]; then
+            echo "Missing direct YouTube OAuth material for $CHANNEL_KEY" >&2
+            exit 78
+          fi
+          echo "YT_REFRESH_TOKEN=$refresh" >> "$GITHUB_ENV"
+          echo "EXPECTED_CHANNEL_ID=$channel_id" >> "$GITHUB_ENV"
+
+      - name: Upload to YouTube and require provider readback
+        env:
+          CHANNEL_KEY: ${{ matrix.channel }}
+          PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
+          MEDIA_URL: ${{ steps.manifest.outputs.media_url }}
+          METADATA_URL: ${{ steps.manifest.outputs.metadata_url }}
+        run: |
+          python -m cimos_control.youtube_direct_cli \
+            --channel-key "$CHANNEL_KEY" \
+            --expected-channel-id "$EXPECTED_CHANNEL_ID" \
+            --content-id "$CONTENT_ID" \
+            --media-url "$MEDIA_URL" \
+            --metadata-url "$METADATA_URL" \
+            --privacy-status "$PRIVACY_STATUS" \
+            --evidence "youtube-provider-evidence-${CHANNEL_KEY}.json"
+
+      - name: Upload provider evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-provider-evidence-${{ matrix.channel }}-${{ github.run_id }}
+          path: youtube-provider-evidence-${{ matrix.channel }}.json
+          if-no-files-found: ignore
+          retention-days: 30
