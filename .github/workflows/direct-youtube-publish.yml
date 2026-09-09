@@ -29,15 +29,12 @@ permissions:
 jobs:
   publish:
     strategy:
-      fail-fast: false
-      matrix:
-        channel:
-          - DAAS-FACTS
-          - DAAS-LIVE
-          - DAAS-LIVE-MEDIA-GROUP
-          - DAAS-REACTS
-          - DAAS-REVIEWS
-          - DAAS-VLOGS
+
+  fail-fast: false
+
+  matrix:
+
+    channel: ${{ fromJSON(inputs.channel_key == 'ALL_6' && '["DAAS-FACTS","DAAS-LIVE","DAAS-LIVE-MEDIA-GROUP","DAAS-REACTS","DAAS-REVIEWS","DAAS-VLOGS"]' || format('["{0}"]', inputs.channel_key)) }}
     if: ${{ inputs.channel_key == 'ALL_6' || inputs.channel_key == matrix.channel }}
     runs-on: ubuntu-latest
     env:
