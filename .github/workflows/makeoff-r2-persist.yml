@@ -1,0 +1,104 @@
+name: CIMOS Make-OFF R2 Persistence
+
+on:
+  push:
+    paths:
+      - '.github/workflows/makeoff-r2-persist.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  persist-six:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOURCE_ARTIFACT_ID: '10120826314'
+      R2_BUCKET: daas-tiktok-media
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+      R2_PREFIX: cimos/makeoff/2026-09-09
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate provider credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID"
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+
+      - name: Download certified recovery artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cimos-recovery
+          curl --fail --location --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${SOURCE_ARTIFACT_ID}/zip" \
+            -o /tmp/recovery.zip
+          unzip -q /tmp/recovery.zip -d /tmp/cimos-recovery
+          test "$(find /tmp/cimos-recovery/.cimos-outbox -maxdepth 1 -name '*.mp4' | wc -l)" -eq 6
+          test "$(find /tmp/cimos-recovery/.cimos-outbox -maxdepth 1 -name '*.json' | wc -l)" -eq 6
+
+      - name: Upload six certified MP4s and manifests to R2
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          : > /tmp/r2-results.ndjson
+          shopt -s nullglob
+          for mp4 in /tmp/cimos-recovery/.cimos-outbox/*.mp4; do
+            stem="$(basename "$mp4" .mp4)"
+            meta="/tmp/cimos-recovery/.cimos-outbox/${stem}.json"
+            test -f "$meta"
+            content_id="$(jq -r '.metadata.content_id // .content_id // empty' "$meta")"
+            channel_key="$(jq -r '.metadata.channel_key // .channel_key // empty' "$meta")"
+            final_av="$(jq -r '.metadata.final_av_qa_status // .final_av_qa_status // empty' "$meta")"
+            certified="$(jq -r '.metadata.vnext_certification_candidate // .vnext_certification_candidate // false' "$meta")"
+            test -n "$content_id"
+            test -n "$channel_key"
+            test "$final_av" = 'PASS'
+            test "$certified" = 'true'
+
+            mp4_key="${R2_PREFIX}/${stem}.mp4"
+            json_key="${R2_PREFIX}/${stem}.json"
+            aws s3 cp "$mp4" "s3://${R2_BUCKET}/${mp4_key}" --endpoint-url "$ENDPOINT" --content-type video/mp4 --only-show-errors
+            aws s3 cp "$meta" "s3://${R2_BUCKET}/${json_key}" --endpoint-url "$ENDPOINT" --content-type application/json --only-show-errors
+
+            media_url="${R2_PUBLIC_BASE}/${mp4_key}"
+            meta_url="${R2_PUBLIC_BASE}/${json_key}"
+            for attempt in 1 2 3 4 5; do
+              code="$(curl -L -sS -o /dev/null -w '%{http_code}' "$media_url" || true)"
+              [ "$code" = '200' ] && break
+              sleep "$attempt"
+            done
+            test "$code" = '200'
+
+            jq -nc \
+              --arg content_id "$content_id" \
+              --arg channel_key "$channel_key" \
+              --arg media_url "$media_url" \
+              --arg meta_url "$meta_url" \
+              --arg outbox_key "$stem" \
+              '{content_id:$content_id,channel_key:$channel_key,media_url:$media_url,metadata_url:$meta_url,outbox_key:$outbox_key,final_av_qa_status:"PASS",vnext_certified:true}' \
+              >> /tmp/r2-results.ndjson
+          done
+          jq -s 'sort_by(.channel_key)' /tmp/r2-results.ndjson > /tmp/r2-results.json
+          test "$(jq 'length' /tmp/r2-results.json)" -eq 6
+          cat /tmp/r2-results.json
+
+      - name: Upload R2 persistence evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimos-makeoff-r2-persistence-${{ github.run_id }}
+          path: /tmp/r2-results.json
+          retention-days: 7
