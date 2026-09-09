@@ -1,21 +1,51 @@
 from __future__ import annotations
 
 import json
-import mimetypes
-import os
 import urllib.parse
 import urllib.request
 import uuid
-from dataclasses import dataclass
 from typing import Any, Callable
 
 YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
 YOUTUBE_UPLOAD_API = "https://www.googleapis.com/upload/youtube/v3/videos"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
+GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+YOUTUBE_SCOPES = (
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+)
 
 
 def content_marker(content_id: str) -> str:
     return f"CIMOS_CONTENT_ID={content_id}"
+
+
+def authorization_url(client_id: str, redirect_uri: str, *, state: str) -> str:
+    params = urllib.parse.urlencode(
+        {
+            "client_id": client_id,
+            "redirect_uri": redirect_uri,
+            "response_type": "code",
+            "scope": " ".join(YOUTUBE_SCOPES),
+            "access_type": "offline",
+            "prompt": "consent",
+            "include_granted_scopes": "true",
+            "state": state,
+        }
+    )
+    return f"{GOOGLE_AUTH_URL}?{params}"
+
+
+def certified_metadata(payload: dict[str, Any]) -> tuple[str, str]:
+    if payload.get("final_av_qa_status") != "FINAL_AV_QA_PASS":
+        raise RuntimeError("metadata is not FINAL_AV_QA_PASS")
+    if payload.get("vnext_certification_candidate") is not True and payload.get("vnext_certified") is not True:
+        raise RuntimeError("metadata is not VNext certified")
+    title = str(payload.get("title", "")).strip()
+    description = str(payload.get("description", "")).strip()
+    if not title or not description:
+        raise RuntimeError("certified metadata is missing title or description")
+    return title, description
 
 
 def _json_request(
@@ -36,6 +66,35 @@ def _json_request(
     with opener(request) as response:
         payload = response.read()
     return json.loads(payload.decode("utf-8")) if payload else {}
+
+
+def exchange_authorization_code(
+    *,
+    client_id: str,
+    client_secret: str,
+    code: str,
+    redirect_uri: str,
+    opener: Callable[..., Any] = urllib.request.urlopen,
+) -> dict[str, Any]:
+    encoded = urllib.parse.urlencode(
+        {
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "code": code,
+            "redirect_uri": redirect_uri,
+            "grant_type": "authorization_code",
+        }
+    ).encode("utf-8")
+    payload = _json_request(
+        GOOGLE_TOKEN_URL,
+        method="POST",
+        data=encoded,
+        content_type="application/x-www-form-urlencoded",
+        opener=opener,
+    )
+    if not payload.get("refresh_token"):
+        raise RuntimeError(f"Google OAuth did not return a refresh token: {payload}")
+    return payload
 
 
 def refresh_access_token(
@@ -130,9 +189,7 @@ def _authorized_channel(access_token: str, opener=urllib.request.urlopen) -> dic
 
 
 def _playlist_items(access_token: str, playlist_id: str, opener=urllib.request.urlopen) -> dict[str, Any]:
-    params = urllib.parse.urlencode(
-        {"part": "snippet", "playlistId": playlist_id, "maxResults": "50"}
-    )
+    params = urllib.parse.urlencode({"part": "snippet", "playlistId": playlist_id, "maxResults": "50"})
     return _json_request(f"{YOUTUBE_API}/playlistItems?{params}", access_token=access_token, opener=opener)
 
 
@@ -149,6 +206,13 @@ def _download(url: str, opener=urllib.request.urlopen) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "CIMOS/1.0"})
     with opener(request) as response:
         return response.read()
+
+
+def load_certified_metadata(url: str, opener=urllib.request.urlopen) -> tuple[str, str]:
+    raw = _download(url, opener=opener)
+    if not raw:
+        raise RuntimeError("R2 metadata download returned empty content")
+    return certified_metadata(json.loads(raw.decode("utf-8")))
 
 
 def _upload(
@@ -208,8 +272,7 @@ def publish_from_r2(
         raise RuntimeError("authorized channel did not expose an uploads playlist")
 
     existing = find_existing_content(
-        _playlist_items(access_token, str(uploads_playlist), opener=opener),
-        content_id,
+        _playlist_items(access_token, str(uploads_playlist), opener=opener), content_id
     )
     if existing:
         readback = _video_readback(access_token, existing, opener=opener)
