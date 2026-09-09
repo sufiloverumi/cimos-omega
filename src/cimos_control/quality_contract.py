@@ -9,6 +9,7 @@ MANDATORY_GATES = (
     "SCRIPT_QA",
     "VOICE_QA",
     "VISUAL_QA",
+    "TEXT_SAFE_ZONE_QA",
     "FORMAT_QA",
     "CAPTION_QA",
     "AUDIO_QA",
