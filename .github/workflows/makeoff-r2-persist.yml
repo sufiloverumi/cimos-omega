@@ -66,7 +66,7 @@ jobs:
             certified="$(jq -r '.metadata.vnext_certification_candidate // .vnext_certification_candidate // false' "$meta")"
             test -n "$content_id"
             test -n "$channel_key"
-            test "$final_av" = 'PASS'
+            test "$final_av" = 'FINAL_AV_QA_PASS'
             test "$certified" = 'true'
 
             mp4_key="${R2_PREFIX}/${stem}.mp4"
@@ -89,7 +89,7 @@ jobs:
               --arg media_url "$media_url" \
               --arg meta_url "$meta_url" \
               --arg outbox_key "$stem" \
-              '{content_id:$content_id,channel_key:$channel_key,media_url:$media_url,metadata_url:$meta_url,outbox_key:$outbox_key,final_av_qa_status:"PASS",vnext_certified:true}' \
+              '{content_id:$content_id,channel_key:$channel_key,media_url:$media_url,metadata_url:$meta_url,outbox_key:$outbox_key,final_av_qa_status:"FINAL_AV_QA_PASS",vnext_certified:true}' \
               >> /tmp/r2-results.ndjson
           done
           jq -s 'sort_by(.channel_key)' /tmp/r2-results.ndjson > /tmp/r2-results.json
