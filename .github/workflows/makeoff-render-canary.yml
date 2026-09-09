@@ -1,0 +1,78 @@
+name: CIMOS Make-OFF Render Canary
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/makeoff-render-canary.yml'
+      - 'src/cimos_control/**'
+
+permissions:
+  contents: read
+
+jobs:
+  render-quarantined-vlogs-canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install zero-cost local media runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install -e .
+      - name: Build deterministic BOOT-005 render job without Make or external LLM
+        id: job
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from cimos_control.generator_router import build_deterministic_seed
+          from cimos_control.producer_seed import build_producer_input_from_seed
+          from cimos_control.autonomous_producer import build_autonomous_render_payload
+
+          seed = build_deterministic_seed('DAAS-VLOGS', 'BOOT-005')
+          source = build_producer_input_from_seed(seed)
+          source['demand']['attempt'] = 4
+          payload = build_autonomous_render_payload(source)
+          payload['claim_token'] = 'MAKEOFF:BOOT-005:RECOVERY-V1'
+          payload['attempt'] = 4
+          delimiter = 'CIMOS_JOB_EOF'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write(f'job_json<<{delimiter}\n{json.dumps(payload, separators=(",", ":"))}\n{delimiter}\n')
+          print(payload['content_id'])
+          PY
+      - name: Render and durable-stage while Make callback is intentionally unavailable
+        id: render
+        continue-on-error: true
+        env:
+          CIMOS_RENDER_JOB_JSON: ${{ steps.job.outputs.job_json }}
+          CIMOS_RENDER_COMPLETE_URL: http://127.0.0.1:9/make-off-canary
+          CIMOS_RENDER_SHARED_SECRET: make-off-canary
+          CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
+        run: python -m cimos_control.durable_render_cli
+      - name: Verify durable render survives callback outage
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest_count="$(find .cimos-outbox -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')"
+          media_count="$(find .cimos-outbox -maxdepth 1 -type f -name '*.mp4' | wc -l | tr -d ' ')"
+          ack_count="$(find .cimos-outbox -maxdepth 1 -type f -name '*.ack' | wc -l | tr -d ' ')"
+          echo "manifest_count=$manifest_count media_count=$media_count ack_count=$ack_count render_outcome=${{ steps.render.outcome }}"
+          test "$manifest_count" -eq 1
+          test "$media_count" -eq 1
+          test "$ack_count" -eq 0
+          test "${{ steps.render.outcome }}" = "failure"
+      - name: Preserve Make-OFF rendered recovery artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimos-makeoff-render-canary-${{ github.run_id }}
+          path: .cimos-outbox/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
