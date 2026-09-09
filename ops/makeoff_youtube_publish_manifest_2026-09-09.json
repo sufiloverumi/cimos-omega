@@ -1,15 +1,18 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "created_at": "2026-09-09T19:48:00Z",
+  "updated_at": "2026-09-09T20:25:00Z",
   "purpose": "Make-independent YouTube publish manifest for six R2-verified CIMOS assets",
-  "adapter": "post-bridge",
+  "adapter": "youtube-data-api-v3-direct",
+  "adapter_state": "IMPLEMENTED_AWAITING_OAUTH",
   "publish_policy": {
     "require_final_av": "FINAL_AV_QA_PASS",
     "require_vnext_certified": true,
     "require_provider_readback": true,
+    "require_exact_authorized_channel_id": true,
     "idempotency_key": "content_id",
     "publish_state_before_upload": "R2_VERIFIED",
-    "publish_state_after_upload": "YOUTUBE_SCHEDULED_PROVIDER_VERIFIED",
+    "publish_state_after_upload": "YOUTUBE_PROVIDER_VERIFIED",
     "never_mark_published_without_provider_id": true
   },
   "items": [
@@ -21,7 +24,7 @@
       "outbox_key": "CIMOS-FACTS-3224125707--attempt-3",
       "final_av_qa_status": "FINAL_AV_QA_PASS",
       "vnext_certified": true,
-      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+      "publish_status": "AWAITING_DIRECT_YOUTUBE_OAUTH"
     },
     {
       "channel_key": "DAAS-LIVE",
@@ -31,7 +34,7 @@
       "outbox_key": "CIMOS-LIVE-6DAF8750CB--attempt-3",
       "final_av_qa_status": "FINAL_AV_QA_PASS",
       "vnext_certified": true,
-      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+      "publish_status": "AWAITING_DIRECT_YOUTUBE_OAUTH"
     },
     {
       "channel_key": "DAAS-LIVE-MEDIA-GROUP",
@@ -41,7 +44,7 @@
       "outbox_key": "CIMOS-LIVEMEDIAGRO-E54837FCB2--attempt-3",
       "final_av_qa_status": "FINAL_AV_QA_PASS",
       "vnext_certified": true,
-      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+      "publish_status": "AWAITING_DIRECT_YOUTUBE_OAUTH"
     },
     {
       "channel_key": "DAAS-REACTS",
@@ -51,7 +54,7 @@
       "outbox_key": "CIMOS-REACTS-E4DC338ED2--attempt-3",
       "final_av_qa_status": "FINAL_AV_QA_PASS",
       "vnext_certified": true,
-      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+      "publish_status": "AWAITING_DIRECT_YOUTUBE_OAUTH"
     },
     {
       "channel_key": "DAAS-REVIEWS",
@@ -61,7 +64,7 @@
       "outbox_key": "CIMOS-REVIEWS-EE0C91F3EE--attempt-3",
       "final_av_qa_status": "FINAL_AV_QA_PASS",
       "vnext_certified": true,
-      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+      "publish_status": "AWAITING_DIRECT_YOUTUBE_OAUTH"
     },
     {
       "channel_key": "DAAS-VLOGS",
@@ -71,7 +74,7 @@
       "outbox_key": "CIMOS-VLOGS-948BE760D9--attempt-4",
       "final_av_qa_status": "FINAL_AV_QA_PASS",
       "vnext_certified": true,
-      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+      "publish_status": "AWAITING_DIRECT_YOUTUBE_OAUTH"
     }
   ]
 }
