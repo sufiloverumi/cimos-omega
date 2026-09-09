@@ -1,0 +1,116 @@
+name: CIMOS Make-OFF Quarantine Recovery Batch
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/makeoff-quarantine-recovery-batch.yml'
+      - 'src/cimos_control/**'
+
+permissions:
+  contents: read
+
+jobs:
+  recover-six-quarantined-demands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install zero-cost local media runtime once
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install -e .
+      - name: Render and durable-stage six quarantined demands without Make or external LLM
+        env:
+          CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
+          CIMOS_RENDER_COMPLETE_URL: http://127.0.0.1:9/make-off-batch
+          CIMOS_RENDER_SHARED_SECRET: make-off-batch
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from cimos_control.generator_router import build_deterministic_seed
+          from cimos_control.producer_seed import build_producer_input_from_seed
+          from cimos_control.autonomous_producer import build_autonomous_render_payload
+          from cimos_control import durable_render_cli
+
+          demands = [
+              ('BOOT-005', 'DAAS-VLOGS', 4),
+              ('BOOT-011', 'DAAS-REVIEWS', 3),
+              ('BOOT-012', 'DAAS-FACTS', 3),
+              ('BOOT-013', 'DAAS-LIVE', 3),
+              ('BOOT-014', 'DAAS-REACTS', 3),
+              ('BOOT-015', 'DAAS-LIVE-MEDIA-GROUP', 3),
+          ]
+          outbox = Path(os.environ['CIMOS_DURABLE_OUTBOX_DIR'])
+          outbox.mkdir(parents=True, exist_ok=True)
+          results = []
+
+          for demand_id, channel_key, attempt in demands:
+              seed = build_deterministic_seed(channel_key, demand_id)
+              source = build_producer_input_from_seed(seed)
+              source['demand']['attempt'] = attempt
+              payload = build_autonomous_render_payload(source)
+              payload['claim_token'] = f'{demand_id}:MAKEOFF:RECOVERY-V1'
+              payload['attempt'] = attempt
+              os.environ['CIMOS_RENDER_JOB_JSON'] = json.dumps(payload, separators=(',', ':'))
+              before = set(outbox.glob('*.json'))
+              callback_failed = False
+              try:
+                  durable_render_cli.main()
+              except Exception as exc:
+                  callback_failed = True
+                  print(f'EXPECTED callback outage for {demand_id}: {type(exc).__name__}: {exc}')
+              after = set(outbox.glob('*.json'))
+              created = sorted(after - before)
+              if not callback_failed:
+                  raise RuntimeError(f'{demand_id}: callback unexpectedly succeeded during Make-OFF test')
+              if len(created) != 1:
+                  raise RuntimeError(f'{demand_id}: expected exactly one new manifest, got {len(created)}')
+              manifest = json.loads(created[0].read_text())
+              media = outbox / manifest['durable_media_name']
+              ack = outbox / f"{manifest['durable_key']}.ack"
+              if not media.exists() or ack.exists():
+                  raise RuntimeError(f'{demand_id}: durable staging invariant failed')
+              if manifest['claim_token'].split(':', 1)[0] != demand_id:
+                  raise RuntimeError(f'{demand_id}: claim token cannot resolve Make demand row')
+              if manifest.get('final_av_qa_status') != 'FINAL_AV_QA_PASS':
+                  raise RuntimeError(f'{demand_id}: final AV did not pass')
+              if not manifest.get('vnext_certification_candidate'):
+                  raise RuntimeError(f'{demand_id}: VNext certification candidate is false')
+              results.append({
+                  'demand_id': demand_id,
+                  'channel_key': channel_key,
+                  'content_id': manifest['content_id'],
+                  'durable_key': manifest['durable_key'],
+                  'duration_seconds': manifest['evidence']['duration_seconds'],
+                  'width': manifest['evidence']['width'],
+                  'height': manifest['evidence']['height'],
+                  'final_av_qa_status': manifest['final_av_qa_status'],
+              })
+              print('PASS', json.dumps(results[-1], sort_keys=True))
+
+          if len(list(outbox.glob('*.json'))) != len(demands):
+              raise RuntimeError('batch manifest count mismatch')
+          if len(list(outbox.glob('*.mp4'))) != len(demands):
+              raise RuntimeError('batch media count mismatch')
+          if list(outbox.glob('*.ack')):
+              raise RuntimeError('Make-OFF staged items must remain unacknowledged')
+          Path('makeoff-recovery-results.json').write_text(json.dumps(results, indent=2, sort_keys=True))
+          PY
+      - name: Preserve six durable recovery outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cimos-makeoff-quarantine-recovery-${{ github.run_id }}
+          path: |
+            .cimos-outbox/
+            makeoff-recovery-results.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
