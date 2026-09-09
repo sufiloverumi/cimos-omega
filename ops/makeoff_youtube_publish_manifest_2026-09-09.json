@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-09-09T19:48:00Z",
+  "purpose": "Make-independent YouTube publish manifest for six R2-verified CIMOS assets",
+  "adapter": "post-bridge",
+  "publish_policy": {
+    "require_final_av": "FINAL_AV_QA_PASS",
+    "require_vnext_certified": true,
+    "require_provider_readback": true,
+    "idempotency_key": "content_id",
+    "publish_state_before_upload": "R2_VERIFIED",
+    "publish_state_after_upload": "YOUTUBE_SCHEDULED_PROVIDER_VERIFIED",
+    "never_mark_published_without_provider_id": true
+  },
+  "items": [
+    {
+      "channel_key": "DAAS-FACTS",
+      "content_id": "CIMOS-FACTS-3224125707",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-FACTS-3224125707--attempt-3.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-FACTS-3224125707--attempt-3.json",
+      "outbox_key": "CIMOS-FACTS-3224125707--attempt-3",
+      "final_av_qa_status": "FINAL_AV_QA_PASS",
+      "vnext_certified": true,
+      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+    },
+    {
+      "channel_key": "DAAS-LIVE",
+      "content_id": "CIMOS-LIVE-6DAF8750CB",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-LIVE-6DAF8750CB--attempt-3.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-LIVE-6DAF8750CB--attempt-3.json",
+      "outbox_key": "CIMOS-LIVE-6DAF8750CB--attempt-3",
+      "final_av_qa_status": "FINAL_AV_QA_PASS",
+      "vnext_certified": true,
+      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+    },
+    {
+      "channel_key": "DAAS-LIVE-MEDIA-GROUP",
+      "content_id": "CIMOS-LIVEMEDIAGRO-E54837FCB2",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-LIVEMEDIAGRO-E54837FCB2--attempt-3.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-LIVEMEDIAGRO-E54837FCB2--attempt-3.json",
+      "outbox_key": "CIMOS-LIVEMEDIAGRO-E54837FCB2--attempt-3",
+      "final_av_qa_status": "FINAL_AV_QA_PASS",
+      "vnext_certified": true,
+      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+    },
+    {
+      "channel_key": "DAAS-REACTS",
+      "content_id": "CIMOS-REACTS-E4DC338ED2",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-REACTS-E4DC338ED2--attempt-3.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-REACTS-E4DC338ED2--attempt-3.json",
+      "outbox_key": "CIMOS-REACTS-E4DC338ED2--attempt-3",
+      "final_av_qa_status": "FINAL_AV_QA_PASS",
+      "vnext_certified": true,
+      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+    },
+    {
+      "channel_key": "DAAS-REVIEWS",
+      "content_id": "CIMOS-REVIEWS-EE0C91F3EE",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-REVIEWS-EE0C91F3EE--attempt-3.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-REVIEWS-EE0C91F3EE--attempt-3.json",
+      "outbox_key": "CIMOS-REVIEWS-EE0C91F3EE--attempt-3",
+      "final_av_qa_status": "FINAL_AV_QA_PASS",
+      "vnext_certified": true,
+      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+    },
+    {
+      "channel_key": "DAAS-VLOGS",
+      "content_id": "CIMOS-VLOGS-948BE760D9",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-VLOGS-948BE760D9--attempt-4.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/makeoff/2026-09-09/CIMOS-VLOGS-948BE760D9--attempt-4.json",
+      "outbox_key": "CIMOS-VLOGS-948BE760D9--attempt-4",
+      "final_av_qa_status": "FINAL_AV_QA_PASS",
+      "vnext_certified": true,
+      "publish_status": "AWAITING_YOUTUBE_ADAPTER_AUTH"
+    }
+  ]
+}
