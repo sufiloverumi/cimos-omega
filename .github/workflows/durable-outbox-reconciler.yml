@@ -1,0 +1,120 @@
+name: CIMOS Durable Outbox Reconciler
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: cimos-durable-outbox-reconciler
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CIMOS
+        run: python -m pip install -e .
+      - name: Download unreconciled durable outbox artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cimos-outbox .cimos-artifacts
+          touch ops/reconciled_outbox_keys.txt ops/reconciled_artifact_ids.txt
+          mapfile -t artifact_ids < <(
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
+              --jq '.artifacts[] | select(.expired == false and (.name | startswith("cimos-durable-outbox-"))) | .id' \
+              | head -40
+          )
+          : > .cimos-artifact-map
+          for artifact_id in "${artifact_ids[@]:-}"; do
+            if grep -Fxq "$artifact_id" ops/reconciled_artifact_ids.txt; then
+              continue
+            fi
+            work=".cimos-artifacts/$artifact_id"
+            mkdir -p "$work"
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > "$work/artifact.zip"
+            unzip -q "$work/artifact.zip" -d "$work/unpacked"
+            found=0
+            while IFS= read -r manifest; do
+              key="$(basename "$manifest" .json)"
+              printf '%s:%s\n' "$artifact_id" "$key" >> .cimos-artifact-map
+              cp "$manifest" .cimos-outbox/
+              media="$(find "$(dirname "$manifest")" -maxdepth 1 -type f -name "${key}.*" ! -name '*.json' ! -name '*.ack' | head -1 || true)"
+              if [[ -n "$media" ]]; then
+                cp "$media" .cimos-outbox/
+              fi
+              ack="$(dirname "$manifest")/${key}.ack"
+              if [[ -f "$ack" ]]; then
+                cp "$ack" .cimos-outbox/
+              fi
+              found=1
+            done < <(find "$work/unpacked" -type f -name '*.json' | sort)
+            if [[ "$found" -eq 0 ]]; then
+              echo "artifact $artifact_id contained no manifests"
+            fi
+          done
+          while IFS= read -r key; do
+            [[ -z "$key" || "$key" == \#* ]] && continue
+            touch ".cimos-outbox/${key}.ack"
+          done < ops/reconciled_outbox_keys.txt
+      - name: Replay pending completions without rerendering
+        id: replay
+        continue-on-error: true
+        env:
+          CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
+          CIMOS_RENDER_COMPLETE_URL: ${{ secrets.CIMOS_RENDER_COMPLETE_URL }}
+          CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
+        run: python -m cimos_control.durable_reconcile_cli
+      - name: Persist successful ACKs and fully reconciled artifact IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          touch ops/reconciled_outbox_keys.txt ops/reconciled_artifact_ids.txt
+          find .cimos-outbox -maxdepth 1 -type f -name '*.ack' -printf '%f\n' \
+            | sed 's/\.ack$//' >> ops/reconciled_outbox_keys.txt
+          { grep '^#' ops/reconciled_outbox_keys.txt || true; grep -v '^#' ops/reconciled_outbox_keys.txt | sed '/^$/d' | sort -u; } > /tmp/keys
+          mv /tmp/keys ops/reconciled_outbox_keys.txt
+          if [[ -s .cimos-artifact-map ]]; then
+            cut -d: -f1 .cimos-artifact-map | sort -u | while read -r artifact_id; do
+              all_done=true
+              while IFS=: read -r mapped_id key; do
+                [[ "$mapped_id" != "$artifact_id" ]] && continue
+                if ! grep -Fxq "$key" ops/reconciled_outbox_keys.txt; then
+                  all_done=false
+                fi
+              done < .cimos-artifact-map
+              if [[ "$all_done" == true ]]; then
+                echo "$artifact_id" >> ops/reconciled_artifact_ids.txt
+              fi
+            done
+          fi
+          { grep '^#' ops/reconciled_artifact_ids.txt || true; grep -v '^#' ops/reconciled_artifact_ids.txt | sed '/^$/d' | sort -u; } > /tmp/artifacts
+          mv /tmp/artifacts ops/reconciled_artifact_ids.txt
+          if ! git diff --quiet -- ops/reconciled_outbox_keys.txt ops/reconciled_artifact_ids.txt; then
+            git config user.name 'cimos-reconciler'
+            git config user.email 'cimos-reconciler@users.noreply.github.com'
+            git add ops/reconciled_outbox_keys.txt ops/reconciled_artifact_ids.txt
+            git commit -m 'chore: persist durable outbox reconciliation acks [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Fail if callback replay remains unavailable
+        if: steps.replay.outcome == 'failure'
+        run: |
+          echo 'One or more durable completions remain pending; successful ACKs were preserved.'
+          exit 1
