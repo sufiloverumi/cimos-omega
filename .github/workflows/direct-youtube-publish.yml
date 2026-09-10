@@ -3,8 +3,12 @@ name: CIMOS Direct YouTube Publish
 on:
   workflow_dispatch:
     inputs:
+      manifest_path:
+        description: 'Repository path to the fresh VNext DAAS-Facts publish manifest'
+        required: true
+        type: string
       privacy_status:
-        description: 'Privacy status for DAAS-Facts canary'
+        description: 'Privacy status for DAAS-Facts publish'
         required: true
         default: 'private'
         type: choice
@@ -14,11 +18,16 @@ on:
           - public
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: cimos-direct-youtube-daas-facts
+  cancel-in-progress: false
 
 jobs:
   publish-daas-facts:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -30,6 +39,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -40,57 +51,66 @@ jobs:
         run: python -m pip install -e .
 
       - name: Validate OAuth configuration
+        shell: bash
         run: |
+          set -euo pipefail
           if [ -z "$YT_CLIENT_ID" ]; then
             echo "Missing YT_CLIENT_ID"
             exit 1
           fi
-
           if [ -z "$YT_CLIENT_SECRET" ]; then
             echo "Missing YT_CLIENT_SECRET"
             exit 1
           fi
-
           if [ -z "$YT_REFRESH_TOKEN" ]; then
             echo "Missing YT_REFRESH_DAAS_FACTS"
             exit 1
           fi
-
           if [ -z "$EXPECTED_CHANNEL_ID" ]; then
             echo "Missing YT_CHANNEL_DAAS_FACTS"
             exit 1
           fi
-
           echo "OAuth configuration present"
           echo "Expected channel: $EXPECTED_CHANNEL_ID"
 
-      - name: Resolve DAAS-Facts certified media
+      - name: Resolve explicit DAAS-Facts certified media
         id: manifest
+        env:
+          MANIFEST_PATH: ${{ inputs.manifest_path }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
+          import os
+          from pathlib import Path
 
-          with open(
-              "ops/makeoff_youtube_publish_manifest_2026-09-09.json",
-              "r",
-              encoding="utf-8"
-          ) as f:
+          manifest = Path(os.environ["MANIFEST_PATH"])
+          if not manifest.is_file():
+              raise SystemExit(f"Manifest does not exist: {manifest}")
+
+          with manifest.open("r", encoding="utf-8") as f:
               doc = json.load(f)
 
-          item = next(
-              x for x in doc["items"]
-              if x["channel_key"] == "DAAS-FACTS"
-          )
+          matches = [x for x in doc.get("items", []) if x.get("channel_key") == "DAAS-FACTS"]
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one DAAS-FACTS item, found {len(matches)}")
+          item = matches[0]
 
-          assert item["final_av_qa_status"] == "FINAL_AV_QA_PASS"
-          assert item["vnext_certified"] is True
+          if item.get("final_av_qa_status") != "FINAL_AV_QA_PASS":
+              raise SystemExit("DAAS-Facts item is not FINAL_AV_QA_PASS")
+          if item.get("vnext_certified") is not True:
+              raise SystemExit("DAAS-Facts item is not VNext certified")
 
-          print("content_id=" + item["content_id"])
-          print("media_url=" + item["media_url"])
-          print("metadata_url=" + item["metadata_url"])
+          required = ("content_id", "media_url", "metadata_url")
+          missing = [name for name in required if not str(item.get(name, "")).strip()]
+          if missing:
+              raise SystemExit("DAAS-Facts manifest is missing: " + ", ".join(missing))
+
+          for name in required:
+              value = str(item[name]).replace("\n", "").replace("\r", "")
+              print(f"{name}={value}")
           PY
 
-      - name: Upload DAAS-Facts canary to YouTube
+      - name: Upload and provider-verify DAAS-Facts on YouTube
         env:
           PRIVACY_STATUS: ${{ inputs.privacy_status }}
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
@@ -104,7 +124,53 @@ jobs:
             --media-url "$MEDIA_URL" \
             --metadata-url "$METADATA_URL" \
             --privacy-status "$PRIVACY_STATUS" \
-            --evidence "youtube-provider-evidence-DAAS-FACTS.json"
+            --evidence "youtube-provider-evidence-DAAS-FACTS.json" \
+            --ledger-dir "$GITHUB_WORKSPACE/.cimos-provider-ledger"
+
+      - name: Validate provider readback and reconciled ledger
+        env:
+          EXPECTED_PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          evidence_path = Path("youtube-provider-evidence-DAAS-FACTS.json")
+          if not evidence_path.is_file():
+              raise SystemExit("Provider evidence is missing")
+          evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+
+          if evidence.get("state") not in {"PROVIDER_VERIFIED", "ALREADY_PROVIDER_VERIFIED"}:
+              raise SystemExit(f"Provider state is not verified: {evidence.get('state')}")
+          video_id = str(evidence.get("video_id", "")).strip()
+          readback = evidence.get("readback") or {}
+          if not video_id or readback.get("id") != video_id:
+              raise SystemExit("Provider video ID/readback mismatch")
+          actual_channel = str((readback.get("snippet") or {}).get("channelId", "")).strip()
+          if actual_channel != os.environ["EXPECTED_CHANNEL_ID"]:
+              raise SystemExit("Provider readback channel mismatch")
+          privacy = str((readback.get("status") or {}).get("privacyStatus", "")).strip()
+          if privacy != os.environ["EXPECTED_PRIVACY_STATUS"]:
+              raise SystemExit(
+                  f"Provider privacy mismatch: expected {os.environ['EXPECTED_PRIVACY_STATUS']}, got {privacy or '<none>'}"
+              )
+
+          ledger = (
+              Path(".cimos-provider-ledger")
+              / "DAAS-FACTS"
+              / f"{os.environ['CONTENT_ID']}.json"
+          )
+          if not ledger.is_file():
+              raise SystemExit(f"Provider ledger record is missing: {ledger}")
+          record = json.loads(ledger.read_text(encoding="utf-8"))
+          if record.get("video_id") != video_id:
+              raise SystemExit("Provider evidence and ledger video IDs do not match")
+          if record.get("actual_channel_id") != os.environ["EXPECTED_CHANNEL_ID"]:
+              raise SystemExit("Provider ledger channel does not match DAAS-Facts")
+          print(f"DAAS-Facts provider verification reconciled: {video_id}")
+          PY
 
       - name: Save YouTube provider evidence
         if: always()
@@ -113,4 +179,59 @@ jobs:
           name: youtube-provider-evidence-DAAS-FACTS-${{ github.run_id }}
           path: youtube-provider-evidence-DAAS-FACTS.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 90
+
+      - name: Save provider ledger evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-ledger-DAAS-FACTS-${{ github.run_id }}
+          path: .cimos-provider-ledger/DAAS-FACTS/*.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Persist provider verification ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d)"
+          cp -R .cimos-provider-ledger/. "$stage/"
+
+          git fetch origin main
+          git checkout -B cimos-provider-ledger-writeback origin/main
+          mkdir -p ops/provider_ledger
+
+          STAGE="$stage" python - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          stage = Path(os.environ["STAGE"])
+          destination = Path("ops/provider_ledger")
+          for source in sorted(stage.glob("*/*.json")):
+              relative = source.relative_to(stage)
+              target = destination / relative
+              incoming = json.loads(source.read_text(encoding="utf-8"))
+              if target.exists():
+                  current = json.loads(target.read_text(encoding="utf-8"))
+                  if current.get("video_id") != incoming.get("video_id"):
+                      raise SystemExit(
+                          f"Provider ledger collision at {target}: "
+                          f"{current.get('video_id')} != {incoming.get('video_id')}"
+                      )
+                  continue
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+          PY
+
+          if ! git diff --quiet -- ops/provider_ledger; then
+            git config user.name 'cimos-provider-reconciler'
+            git config user.email 'cimos-provider-reconciler@users.noreply.github.com'
+            git add ops/provider_ledger
+            git commit -m 'chore: persist provider verification ledger [skip ci]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+          echo 'DAAS-Facts provider ledger is durable on main.'
