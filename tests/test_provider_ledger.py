@@ -82,6 +82,15 @@ def test_rejects_provider_readback_video_mismatch(tmp_path: Path):
         ledger.record_verified(evidence)
 
 
+def test_rejects_provider_readback_before_processing_succeeds(tmp_path: Path):
+    ledger = ProviderLedger(tmp_path / "provider-ledger")
+    evidence = provider_evidence()
+    evidence["readback"]["processingDetails"]["processingStatus"] = "processing"
+
+    with pytest.raises(RuntimeError, match="processing is not complete"):
+        ledger.record_verified(evidence)
+
+
 def test_rejects_content_id_collision_with_different_video(tmp_path: Path):
     ledger = ProviderLedger(tmp_path / "provider-ledger")
     ledger.record_verified(provider_evidence())
