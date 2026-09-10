@@ -4,11 +4,12 @@ on:
   push:
     paths:
       - 'ops/producer_trigger.txt'
+      - 'ops/production_demand_ledger.json'
   schedule:
     - cron: '*/30 * * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: cimos-producer-v1-hosted
@@ -20,6 +21,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,67 +36,53 @@ jobs:
           espeak-ng --version | head -n 1
       - name: Install CIMOS producer and renderer
         run: python -m pip install -e .
-      - name: Claim and validate one Producer seed
+      - name: Claim one durable demand without Make
         id: claim
-        env:
-          CIMOS_RENDER_CLAIM_URL: ${{ secrets.CIMOS_RENDER_CLAIM_URL }}
-          CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
         run: |
           python - <<'PY'
-          import json, os, re, urllib.error, urllib.request
+          import json, os
+          from pathlib import Path
           from cimos_control.autonomous_producer import build_autonomous_render_payload
+          from cimos_control.durable_demand_claim import claim_next_demand
           from cimos_control.generator_router import build_deterministic_seed
           from cimos_control.producer_seed import build_producer_input_from_seed
 
-          def mark_no_job(reason):
-              print(f'has_job=false reason={reason}')
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
-                  fh.write('has_job=false\n')
-              raise SystemExit(0)
+          ledger_path = Path('ops/production_demand_ledger.json')
+          ledger = json.loads(ledger_path.read_text(encoding='utf-8'))
+          claim = claim_next_demand(ledger)
 
-          url = os.environ['CIMOS_RENDER_CLAIM_URL']
-          secret = os.environ['CIMOS_RENDER_SHARED_SECRET']
-          req = urllib.request.Request(url, method='POST', data=b'{}', headers={
-              'Authorization': f'Bearer {secret}',
-              'Content-Type': 'application/json',
-              'User-Agent': 'CIMOS-Producer-Renderer/1.0',
-          })
-          try:
-              with urllib.request.urlopen(req, timeout=90) as response:
-                  body = response.read().decode().strip()
-          except urllib.error.HTTPError as exc:
-              if exc.code == 204:
-                  mark_no_job('http_204')
-              raise
-
-          if not body:
-              mark_no_job('empty_body')
-
-          normalized = body.strip().lower()
-          if normalized in {'accepted', 'ok', 'no content', 'no job', 'no_job'}:
-              mark_no_job(f'default_ack:{normalized}')
-
-          body = re.sub(r'^```(?:json)?\s*', '', body.strip(), flags=re.I)
-          body = re.sub(r'\s*```$', '', body.strip())
-          first, last = body.find('{'), body.rfind('}')
-          if first < 0 or last <= first:
-              raise RuntimeError(f'producer claim returned unexpected non-JSON body: {body[:200]!r}')
-          seed = json.loads(body[first:last+1])
-          if seed.get('fallback_provider') == 'cimos-deterministic':
-              seed = build_deterministic_seed(seed['channel_key'], seed['demand_id'])
-              print(f"provider failover selected cimos-deterministic for {seed.get('demand_id')}")
-          source = build_producer_input_from_seed(seed)
-          job = build_autonomous_render_payload(source)
-          for raw_scene, manifest in zip(source['scenes'], job['scene_manifest']):
-              manifest['visual_intent'] = raw_scene['visual_intent']
-              manifest['sfx_cue'] = raw_scene.get('sfx_cue', '')
-          job_json = json.dumps(job, separators=(',', ':'))
-          delimiter = 'CIMOS_JOB_EOF'
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              if claim is None:
+                  print('has_job=false reason=durable_ledger:NO_JOB')
+                  fh.write('has_job=false\n')
+                  fh.write('claim_state=NO_JOB\n')
+                  raise SystemExit(0)
+
+              ledger_path.write_text(json.dumps(ledger, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+              seed = build_deterministic_seed(claim['channel_key'], claim['demand_id'])
+              source = build_producer_input_from_seed(seed)
+              job = build_autonomous_render_payload(source)
+              job['claim_token'] = claim['claim_token']
+              job['producer_attempt'] = claim['producer_attempt']
+              for raw_scene, manifest in zip(source['scenes'], job['scene_manifest']):
+                  manifest['visual_intent'] = raw_scene['visual_intent']
+                  manifest['sfx_cue'] = raw_scene.get('sfx_cue', '')
+              delimiter = 'CIMOS_JOB_EOF'
               fh.write('has_job=true\n')
-              fh.write(f'job_json<<{delimiter}\n{job_json}\n{delimiter}\n')
-          print(f"validated producer seed {seed.get('demand_id')} for {seed.get('channel_key')}")
+              fh.write('claim_state=CLAIMED\n')
+              fh.write(f"demand_id={claim['demand_id']}\n")
+              fh.write(f"job_json<<{delimiter}\n{json.dumps(job, separators=(',', ':'))}\n{delimiter}\n")
+              print(f"durably claimed {claim['demand_id']} for {claim['channel_key']}")
           PY
+      - name: Persist claim before render
+        if: steps.claim.outputs.has_job == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name 'cimos-automation'
+          git config user.email 'cimos-automation@users.noreply.github.com'
+          git add ops/production_demand_ledger.json
+          git commit -m "ops: claim ${{ steps.claim.outputs.demand_id }}" || exit 0
+          git push origin HEAD:main
       - name: Render, durable-stage, and callback
         if: steps.claim.outputs.has_job == 'true'
         env:
