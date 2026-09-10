@@ -1,0 +1,84 @@
+name: DAAS-Facts Provider Recovery
+
+on:
+  push:
+    paths:
+      - '.github/workflows/daas-facts-provider-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
+      EXPECTED_CHANNEL_ID: ${{ vars.YT_CHANNEL_DAAS_FACTS }}
+      CONTENT_ID: CIMOS-FACTS-CANARY-E648ABD54811
+      VIDEO_ID: yUbCfcreqK4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - name: Run provider propagation regression tests
+        run: pytest -q tests/test_youtube_direct.py tests/test_provider_ledger.py
+      - name: Recover exact uploaded PRIVATE canary without re-uploading
+        run: |
+          python -m cimos_control.youtube_direct_cli \
+            --channel-key DAAS-FACTS \
+            --expected-channel-id "$EXPECTED_CHANNEL_ID" \
+            --content-id "$CONTENT_ID" \
+            --recover-video-id "$VIDEO_ID" \
+            --privacy-status private \
+            --evidence provider-recovered.json \
+            --ledger-dir .cimos-provider-ledger
+      - name: Verify exact provider identity privacy marker and processing
+        run: |
+          python - <<'PY'
+          import json, os
+          e=json.load(open('provider-recovered.json'))
+          r=e['readback']
+          assert e['video_id']==os.environ['VIDEO_ID']
+          assert e['state']=='ALREADY_PROVIDER_VERIFIED'
+          assert r['snippet']['channelId']==os.environ['EXPECTED_CHANNEL_ID']
+          assert r['status']['privacyStatus']=='private'
+          assert r['processingDetails']['processingStatus']=='succeeded'
+          assert 'CIMOS_CONTENT_ID='+os.environ['CONTENT_ID'] in r['snippet']['description']
+          print('PROVIDER_RECOVERY_PASS')
+          PY
+      - name: Persist recovered provider ledger to main
+        run: |
+          set -euo pipefail
+          source=".cimos-provider-ledger/DAAS-FACTS/${CONTENT_ID}.json"
+          test -f "$source"
+          stage="$(mktemp)"; cp "$source" "$stage"
+          git fetch origin main
+          git checkout -B provider-recovery-writeback origin/main
+          target="ops/provider_ledger/DAAS-FACTS/${CONTENT_ID}.json"
+          mkdir -p "$(dirname "$target")"
+          if [ -f "$target" ]; then
+            test "$(jq -r .video_id "$target")" = "$VIDEO_ID"
+          else
+            cp "$stage" "$target"
+            git config user.name cimos-certification
+            git config user.email cimos-certification@users.noreply.github.com
+            git add "$target"
+            git commit -m "chore: recover ${CONTENT_ID} provider ledger [skip ci]"
+            git push origin HEAD:main
+          fi
+      - name: Save recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daas-facts-provider-recovery-${{ github.run_id }}
+          path: |
+            provider-recovered.json
+            .cimos-provider-ledger/DAAS-FACTS/*.json
+          if-no-files-found: warn
+          retention-days: 90
