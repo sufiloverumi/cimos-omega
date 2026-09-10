@@ -6,6 +6,8 @@ import urllib.request
 import uuid
 from typing import Any, Callable
 
+from .quality_recovery import evaluate_production_quality
+
 YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
 YOUTUBE_UPLOAD_API = "https://www.googleapis.com/upload/youtube/v3/videos"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -41,6 +43,12 @@ def certified_metadata(payload: dict[str, Any]) -> tuple[str, str]:
         raise RuntimeError("metadata is not FINAL_AV_QA_PASS")
     if payload.get("vnext_certification_candidate") is not True and payload.get("vnext_certified") is not True:
         raise RuntimeError("metadata is not VNext certified")
+
+    quality = evaluate_production_quality(payload)
+    if not quality["publish_ready"]:
+        reasons = ",".join(quality["hold_reasons"])
+        raise RuntimeError(f"production quality HOLD: {reasons}")
+
     title = str(payload.get("title", "")).strip()
     description = str(payload.get("description", "")).strip()
     if not title or not description:
