@@ -79,7 +79,8 @@ def find_existing_content(response: dict[str, Any], content_id: str) -> str | No
         snippet = item.get("snippet") or {}
         if marker in str(snippet.get("description", "")):
             video_id = (snippet.get("resourceId") or {}).get("videoId")
-            if video_id: return str(video_id)
+            if video_id:
+                return str(video_id)
     return None
 
 
@@ -89,9 +90,11 @@ def find_existing_content_across_pages(fetch_page: Callable[[str | None], dict[s
     while True:
         response = fetch_page(page_token)
         existing = find_existing_content(response, content_id)
-        if existing: return existing
+        if existing:
+            return existing
         next_token = str(response.get("nextPageToken", "")).strip()
-        if not next_token: return None
+        if not next_token:
+            return None
         if next_token in seen_tokens:
             raise RuntimeError("YouTube uploads playlist pagination loop detected")
         seen_tokens.add(next_token)
@@ -99,29 +102,41 @@ def find_existing_content_across_pages(fetch_page: Callable[[str | None], dict[s
 
 
 def await_processed_readback(fetch_readback: Callable[[], dict[str, Any]], *, expected_channel_id: str, attempts: int = 20, delay_seconds: float = 15.0, sleeper: Callable[[float], None] = time.sleep) -> dict[str, Any]:
-    if attempts < 1: raise ValueError("attempts must be at least 1")
-    last_processing = "<none>"; last_upload = "<none>"
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
+    last_processing = "<not-visible>"
+    last_upload = "<not-visible>"
     for attempt in range(attempts):
         readback = fetch_readback()
+        if not readback:
+            if attempt + 1 < attempts:
+                sleeper(delay_seconds)
+                continue
+            break
         actual_channel = str((readback.get("snippet") or {}).get("channelId", "")).strip()
         if actual_channel != expected_channel_id:
             raise RuntimeError(f"provider readback channel mismatch: expected {expected_channel_id}, got {actual_channel or '<none>'}")
         status = readback.get("status") or {}
         last_upload = str(status.get("uploadStatus", "")).strip() or "<none>"
         last_processing = str((readback.get("processingDetails") or {}).get("processingStatus", "")).strip() or "<none>"
-        if last_processing == "succeeded": return readback
+        if last_processing == "succeeded":
+            return readback
         if last_processing in {"failed", "terminated"} or last_upload in {"failed", "rejected", "deleted"}:
             raise RuntimeError(f"YouTube processing failed: processingStatus={last_processing}, uploadStatus={last_upload}")
-        if attempt + 1 < attempts: sleeper(delay_seconds)
+        if attempt + 1 < attempts:
+            sleeper(delay_seconds)
     raise RuntimeError(f"YouTube processing did not reach succeeded state within bounded verification: processingStatus={last_processing}, uploadStatus={last_upload}")
 
 
 def build_multipart_upload(*, title: str, description: str, content_id: str, video_bytes: bytes, privacy_status: str, publish_at: str | None = None) -> tuple[bytes, str]:
-    if privacy_status not in {"private", "unlisted", "public"}: raise ValueError("privacy_status must be private, unlisted, or public")
+    if privacy_status not in {"private", "unlisted", "public"}:
+        raise ValueError("privacy_status must be private, unlisted, or public")
     marker = content_marker(content_id)
-    if marker not in description: description = f"{description.rstrip()}\n\n{marker}".strip()
+    if marker not in description:
+        description = f"{description.rstrip()}\n\n{marker}".strip()
     status: dict[str, Any] = {"privacyStatus": privacy_status}
-    if publish_at: status = {"privacyStatus": "private", "publishAt": publish_at}
+    if publish_at:
+        status = {"privacyStatus": "private", "publishAt": publish_at}
     metadata = {"snippet": {"title": title, "description": description, "categoryId": "22"}, "status": status}
     boundary = f"cimos-{uuid.uuid4().hex}"
     body = b"".join([f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n".encode(),json.dumps(metadata).encode("utf-8"),f"\r\n--{boundary}\r\nContent-Type: video/mp4\r\n\r\n".encode(),video_bytes,f"\r\n--{boundary}--\r\n".encode()])
@@ -135,7 +150,8 @@ def _authorized_channel(access_token: str, opener=urllib.request.urlopen) -> dic
 
 def _playlist_items(access_token: str, playlist_id: str, *, page_token: str | None = None, opener=urllib.request.urlopen) -> dict[str, Any]:
     query: dict[str, Any] = {"part": "snippet", "playlistId": playlist_id, "maxResults": "50"}
-    if page_token: query["pageToken"] = page_token
+    if page_token:
+        query["pageToken"] = page_token
     return _json_request(f"{YOUTUBE_API}/playlistItems?{urllib.parse.urlencode(query)}", access_token=access_token, opener=opener)
 
 
@@ -143,18 +159,23 @@ def _video_readback(access_token: str, video_id: str, opener=urllib.request.urlo
     params = urllib.parse.urlencode({"part": "id,snippet,status,processingDetails", "id": video_id})
     response = _json_request(f"{YOUTUBE_API}/videos?{params}", access_token=access_token, opener=opener)
     items = response.get("items") or []
-    if len(items) != 1: raise RuntimeError(f"YouTube provider readback failed for {video_id}")
+    if not items:
+        return {}
+    if len(items) != 1:
+        raise RuntimeError(f"YouTube provider returned multiple readbacks for {video_id}")
     return items[0]
 
 
 def _download(url: str, opener=urllib.request.urlopen) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "CIMOS/1.0"})
-    with opener(request) as response: return response.read()
+    with opener(request) as response:
+        return response.read()
 
 
 def load_certified_metadata(url: str, opener=urllib.request.urlopen) -> tuple[str, str]:
     raw = _download(url, opener=opener)
-    if not raw: raise RuntimeError("R2 metadata download returned empty content")
+    if not raw:
+        raise RuntimeError("R2 metadata download returned empty content")
     return certified_metadata(json.loads(raw.decode("utf-8")))
 
 
@@ -164,19 +185,31 @@ def _upload(*, access_token: str, title: str, description: str, content_id: str,
     return _json_request(f"{YOUTUBE_UPLOAD_API}?{params}", method="POST", access_token=access_token, data=body, content_type=content_type, opener=opener)
 
 
+def recover_provider_video(*, client_id: str, client_secret: str, refresh_token: str, expected_channel_id: str, content_id: str, video_id: str, opener=urllib.request.urlopen) -> dict[str, Any]:
+    access_token = refresh_access_token(client_id=client_id, client_secret=client_secret, refresh_token=refresh_token, opener=opener)
+    ensure_authorized_channel(_authorized_channel(access_token, opener=opener), expected_channel_id)
+    readback = await_processed_readback(lambda: _video_readback(access_token, video_id, opener=opener), expected_channel_id=expected_channel_id)
+    if content_marker(content_id) not in str((readback.get("snippet") or {}).get("description", "")):
+        raise RuntimeError("provider recovery marker mismatch")
+    return {"state": "ALREADY_PROVIDER_VERIFIED", "video_id": video_id, "readback": readback}
+
+
 def publish_from_r2(*, client_id: str, client_secret: str, refresh_token: str, expected_channel_id: str, content_id: str, r2_url: str, title: str, description: str, privacy_status: str = "public", publish_at: str | None = None, opener=urllib.request.urlopen) -> dict[str, Any]:
     access_token = refresh_access_token(client_id=client_id, client_secret=client_secret, refresh_token=refresh_token, opener=opener)
     channel = ensure_authorized_channel(_authorized_channel(access_token, opener=opener), expected_channel_id)
     uploads_playlist = (((channel.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads"))
-    if not uploads_playlist: raise RuntimeError("authorized channel did not expose an uploads playlist")
+    if not uploads_playlist:
+        raise RuntimeError("authorized channel did not expose an uploads playlist")
     existing = find_existing_content_across_pages(lambda page_token: _playlist_items(access_token, str(uploads_playlist), page_token=page_token, opener=opener), content_id)
     if existing:
         readback = await_processed_readback(lambda: _video_readback(access_token, existing, opener=opener), expected_channel_id=expected_channel_id)
         return {"state": "ALREADY_PROVIDER_VERIFIED", "video_id": existing, "readback": readback}
     video_bytes = _download(r2_url, opener=opener)
-    if not video_bytes: raise RuntimeError("R2 media download returned empty content")
+    if not video_bytes:
+        raise RuntimeError("R2 media download returned empty content")
     upload = _upload(access_token=access_token, title=title, description=description, content_id=content_id, video_bytes=video_bytes, privacy_status=privacy_status, publish_at=publish_at, opener=opener)
     video_id = str(upload.get("id", ""))
-    if not video_id: raise RuntimeError(f"YouTube upload returned no video id: {upload}")
+    if not video_id:
+        raise RuntimeError(f"YouTube upload returned no video id: {upload}")
     readback = await_processed_readback(lambda: _video_readback(access_token, video_id, opener=opener), expected_channel_id=expected_channel_id)
     return {"state": "PROVIDER_VERIFIED", "video_id": video_id, "readback": readback}
