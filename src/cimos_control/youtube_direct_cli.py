@@ -5,7 +5,14 @@ import json
 import os
 from pathlib import Path
 
+from .provider_ledger import ProviderLedger
 from .youtube_direct import load_certified_metadata, publish_from_r2
+
+
+def _write_json(path: str | Path, payload: dict) -> None:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -18,16 +25,13 @@ def main() -> int:
     parser.add_argument("--privacy-status", choices=["private", "unlisted", "public"], default="public")
     parser.add_argument("--publish-at")
     parser.add_argument("--evidence", default="youtube-provider-evidence.json")
+    parser.add_argument("--ledger-dir", default=".cimos-provider-ledger")
     args = parser.parse_args()
 
     client_id = os.environ.get("YT_CLIENT_ID", "")
     client_secret = os.environ.get("YT_CLIENT_SECRET", "")
     refresh_token = os.environ.get("YT_REFRESH_TOKEN", "")
-    missing = [name for name, value in (
-        ("YT_CLIENT_ID", client_id),
-        ("YT_CLIENT_SECRET", client_secret),
-        ("YT_REFRESH_TOKEN", refresh_token),
-    ) if not value]
+    missing = [name for name, value in (("YT_CLIENT_ID", client_id),("YT_CLIENT_SECRET", client_secret),("YT_REFRESH_TOKEN", refresh_token)) if not value]
     if missing:
         raise RuntimeError(f"missing required OAuth environment variables: {', '.join(missing)}")
 
@@ -52,7 +56,10 @@ def main() -> int:
         "metadata_url": args.metadata_url,
         **result,
     }
-    Path(args.evidence).write_text(json.dumps(evidence, indent=2, sort_keys=True), encoding="utf-8")
+    _write_json(args.evidence, evidence)
+    ledger_path = ProviderLedger(args.ledger_dir).record_verified(evidence)
+    evidence["ledger_record"] = str(ledger_path)
+    _write_json(args.evidence, evidence)
     print(json.dumps(evidence, sort_keys=True))
     return 0
 

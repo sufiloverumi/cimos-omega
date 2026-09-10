@@ -5,17 +5,25 @@ on:
     paths:
       - 'src/cimos_control/youtube_direct.py'
       - 'src/cimos_control/youtube_direct_cli.py'
+      - 'src/cimos_control/provider_ledger.py'
+      - 'src/cimos_control/quality_recovery.py'
       - 'tests/test_youtube_direct.py'
+      - 'tests/test_provider_ledger.py'
       - '.github/workflows/direct-youtube-*.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -e '.[test]'
-      - run: pytest -q tests/test_youtube_direct.py
+      - name: Run direct YouTube publishing-backbone tests
+        run: pytest -q tests/test_youtube_direct.py tests/test_provider_ledger.py
