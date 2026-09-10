@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 
 _APPROVED_NEURAL_ENGINES = {
@@ -16,6 +16,14 @@ _DISALLOWED_PRODUCTION_ENGINES = {
     "espeak-ng",
 }
 
+_GENERIC_VISUAL_TERMS = {
+    "generic",
+    "abstract background",
+    "stock background",
+    "looping background",
+    "placeholder",
+}
+
 
 def _norm(value: Any) -> str:
     return str(value or "").strip().lower()
@@ -25,14 +33,34 @@ def _is_pass(value: Any) -> bool:
     return str(value or "").strip().upper() == "PASS"
 
 
-def evaluate_production_quality(package: Mapping[str, Any]) -> dict[str, Any]:
-    """Return a deterministic, fail-closed publication decision.
+def evaluate_scene_manifest(scene_manifest: Sequence[Mapping[str, Any]]) -> dict[str, str]:
+    intents = [_norm(scene.get("visual_intent")) for scene in scene_manifest]
+    asset_ids = [_norm(scene.get("asset_id")) for scene in scene_manifest]
 
-    A technically valid render is not sufficient for production. Voice engine,
-    voice naturalness, visual relevance/variety, captions, audio mix and final
-    AV evidence all have to pass before a package can enter the YouTube upload
-    path.
-    """
+    has_enough_scenes = len(intents) >= 3
+    has_missing_intent = any(not intent for intent in intents)
+    has_generic_intent = any(
+        any(term in intent for term in _GENERIC_VISUAL_TERMS)
+        for intent in intents
+    )
+
+    distinct_intents = len(set(intents))
+    distinct_assets = len({asset_id for asset_id in asset_ids if asset_id})
+    enough_variety = (
+        has_enough_scenes
+        and distinct_intents >= max(3, len(intents) // 2)
+        and distinct_assets >= 2
+    )
+    relevance_pass = has_enough_scenes and not has_missing_intent and not has_generic_intent
+
+    return {
+        "visual_relevance_status": "PASS" if relevance_pass else "FAIL",
+        "scene_variety_status": "PASS" if relevance_pass and enough_variety else "FAIL",
+    }
+
+
+def evaluate_production_quality(package: Mapping[str, Any]) -> dict[str, Any]:
+    """Return a deterministic, fail-closed publication decision."""
 
     hold_reasons: list[str] = []
     engine = _norm(package.get("tts_engine"))
@@ -55,7 +83,4 @@ def evaluate_production_quality(package: Mapping[str, Any]) -> dict[str, Any]:
     if str(package.get("final_av_qa_status") or "").strip().upper() != "FINAL_AV_QA_PASS":
         hold_reasons.append("FINAL_AV_QA_NOT_PASS")
 
-    return {
-        "publish_ready": not hold_reasons,
-        "hold_reasons": hold_reasons,
-    }
+    return {"publish_ready": not hold_reasons, "hold_reasons": hold_reasons}
