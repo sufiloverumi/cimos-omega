@@ -4,11 +4,13 @@ import pytest
 
 from cimos_control.youtube_direct import (
     authorization_url,
+    await_processed_readback,
     build_multipart_upload,
     certified_metadata,
     content_marker,
     ensure_authorized_channel,
     find_existing_content,
+    find_existing_content_across_pages,
 )
 
 
@@ -56,6 +58,90 @@ def test_find_existing_content_returns_provider_video_id_from_uploads_playlist()
 
 def test_find_existing_content_returns_none_when_marker_absent():
     assert find_existing_content({"items": []}, "CIMOS-FACTS-3224125707") is None
+
+
+def test_find_existing_content_across_pages_scans_all_upload_pages():
+    marker = content_marker("CIMOS-FACTS-3224125707")
+    pages = {
+        None: {"items": [], "nextPageToken": "page-2"},
+        "page-2": {
+            "items": [
+                {
+                    "snippet": {
+                        "description": f"Evidence\n\n{marker}",
+                        "resourceId": {"videoId": "yt-provider-page-2"},
+                    }
+                }
+            ]
+        },
+    }
+    visited = []
+
+    def fetch_page(page_token):
+        visited.append(page_token)
+        return pages[page_token]
+
+    assert (
+        find_existing_content_across_pages(fetch_page, "CIMOS-FACTS-3224125707")
+        == "yt-provider-page-2"
+    )
+    assert visited == [None, "page-2"]
+
+
+def test_find_existing_content_across_pages_rejects_pagination_loop():
+    def fetch_page(page_token):
+        return {"items": [], "nextPageToken": "same-token"}
+
+    with pytest.raises(RuntimeError, match="pagination loop"):
+        find_existing_content_across_pages(fetch_page, "CIMOS-FACTS-3224125707")
+
+
+def readback(processing_status="succeeded", channel_id="UC_EXPECTED"):
+    return {
+        "id": "yt-provider-123",
+        "snippet": {"channelId": channel_id},
+        "status": {"privacyStatus": "private", "uploadStatus": "uploaded"},
+        "processingDetails": {"processingStatus": processing_status},
+    }
+
+
+def test_await_processed_readback_waits_until_youtube_processing_succeeds():
+    responses = iter([readback("processing"), readback("succeeded")])
+    sleeps = []
+
+    result = await_processed_readback(
+        lambda: next(responses),
+        expected_channel_id="UC_EXPECTED",
+        attempts=3,
+        delay_seconds=0,
+        sleeper=lambda seconds: sleeps.append(seconds),
+    )
+
+    assert result["id"] == "yt-provider-123"
+    assert result["processingDetails"]["processingStatus"] == "succeeded"
+    assert sleeps == [0]
+
+
+def test_await_processed_readback_fails_closed_on_wrong_channel():
+    with pytest.raises(RuntimeError, match="provider readback channel mismatch"):
+        await_processed_readback(
+            lambda: readback("succeeded", channel_id="UC_WRONG"),
+            expected_channel_id="UC_EXPECTED",
+            attempts=1,
+            delay_seconds=0,
+            sleeper=lambda seconds: None,
+        )
+
+
+def test_await_processed_readback_fails_closed_on_processing_failure():
+    with pytest.raises(RuntimeError, match="YouTube processing failed"):
+        await_processed_readback(
+            lambda: readback("failed"),
+            expected_channel_id="UC_EXPECTED",
+            attempts=1,
+            delay_seconds=0,
+            sleeper=lambda seconds: None,
+        )
 
 
 def test_authorization_url_requests_offline_upload_and_read_access():
