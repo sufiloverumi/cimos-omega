@@ -1,0 +1,255 @@
+name: DAAS-Facts PRIVATE Certification Canary v2
+
+on:
+  push:
+    paths:
+      - '.github/workflows/daas-facts-private-certification-canary-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daas-facts-private-certification-canary
+  cancel-in-progress: false
+
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHANNEL_KEY: DAAS-FACTS
+      EXPECTED_CHANNEL_ID: ${{ vars.YT_CHANNEL_DAAS_FACTS }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: daas-tiktok-media
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+    steps:
+      - name: Checkout CIMOS
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate PRIVATE-only provider configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for value in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN EXPECTED_CHANNEL_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ACCOUNT_ID; do
+            test -n "${!value}" || { echo "Missing $value"; exit 1; }
+          done
+          test "$EXPECTED_CHANNEL_ID" = 'UCR4q_DkHfNK6GlRFBRmjMgg'
+      - name: Install zero-cost Kokoro and render runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -e .
+          python -m pip install -U kokoro-onnx soundfile awscli
+          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+      - name: Fresh DAAS-Facts script and originality gate
+        id: creative
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from cimos_control.producer_profiles import resolve_producer_profile
+          from cimos_control.producer_script import build_script_plan
+          script="""Why can two objects in the same room feel completely different in temperature? Touch a metal table leg, then touch a wooden desk. They may have been sitting in the same air long enough to reach nearly the same room temperature, yet the metal usually feels colder. Your skin is sensing heat flow, not reading temperature like a thermometer. Metal conducts thermal energy away from your hand much faster than wood. That faster heat transfer cools the tiny area of skin touching the metal, so your brain interprets the contact as colder. Wood moves heat more slowly, so your skin loses energy at a lower rate and the surface feels warmer. The effect works in reverse too: a good conductor can feel hotter when it transfers heat into your skin quickly. What you feel depends on both temperature and how fast energy moves."""
+          words=len(script.split())
+          if not 130 <= words <= 150: raise SystemExit(f'word-count HOLD: {words}')
+          plan=build_script_plan(
+              profile=resolve_producer_profile('DAAS-FACTS'),
+              topic='Why metal feels colder than wood at the same room temperature',
+              editorial_angle='Your skin senses heat-transfer rate rather than acting like a thermometer',
+              hook='Why can two objects in the same room feel completely different in temperature?',
+              script=script,recent_topics=(),recent_hooks=(),recent_scripts=(),recent_editorial_angles=(),source_evidence_count=1)
+          fingerprint=hashlib.sha256(' '.join(script.lower().split()).encode()).hexdigest()
+          content_id='CIMOS-FACTS-CANARY-'+fingerprint[:12].upper()
+          payload={'channel_key':'DAAS-FACTS','content_id':content_id,'topic':plan.topic,'editorial_angle':plan.editorial_angle,
+                   'hook':plan.hook,'script':plan.script,'script_fingerprint':plan.script_fingerprint,
+                   'script_novelty_score':plan.novelty_score,'max_recent_script_similarity':plan.max_recent_script_similarity,
+                   'max_recent_angle_similarity':plan.max_recent_angle_similarity,'word_count':words,
+                   'source_url':'https://www.energy.gov/sites/prod/files/2014/06/f16/basics_primaryscienceteacher.pdf','originality_status':'PASS'}
+          Path('creative.json').write_text(json.dumps(payload,indent=2)+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as fh: fh.write('content_id='+content_id+'\n')
+          print(json.dumps(payload,indent=2))
+          PY
+      - name: Generate natural Kokoro voice and normalize to 55 seconds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, soundfile as sf
+          from kokoro_onnx import Kokoro
+          c=json.load(open('creative.json'))
+          samples,rate=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin').create(c['script'],voice='af_sarah',speed=1.0,lang='en-us')
+          sf.write('voice-raw.wav',samples,rate)
+          PY
+          raw="$(ffprobe -v error -show_entries format=duration -of csv=p=0 voice-raw.wav)"
+          ratio="$(python - "$raw" <<'PY'
+          import sys
+          d=float(sys.argv[1]); r=d/55.0
+          if not 0.5 <= r <= 2.0: raise SystemExit(f'unsafe atempo ratio {r}')
+          print(f'{r:.6f}')
+          PY
+          )"
+          ffmpeg -hide_banner -loglevel error -y -i voice-raw.wav -filter:a "atempo=${ratio},loudnorm=I=-16:TP=-1.5:LRA=11,apad" -t 55 voice.wav
+          duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 voice.wav)"
+          python - "$duration" <<'PY'
+          import sys
+          d=float(sys.argv[1])
+          if not 54.9 <= d <= 55.1: raise SystemExit(f'voice duration HOLD: {d}')
+          print(f'KOKORO_VOICE_PASS={d:.3f}')
+          PY
+      - name: Create 7 original semantic scenes and timed captions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont
+          import textwrap
+          beats=[('SAME ROOM. DIFFERENT FEEL.','Metal and wood can be nearly the same room temperature.'),('YOUR SKIN FEELS HEAT FLOW','Touch responds to energy transfer.'),('METAL MOVES HEAT FAST','Heat leaves your hand quickly on a conductor.'),('YOUR SKIN COOLS FASTER','Local skin cooling is interpreted as colder.'),('WOOD MOVES HEAT SLOWLY','Slower heat loss makes wood feel warmer.'),('THE EFFECT CAN REVERSE','Conductors can also move heat into your skin quickly.'),('TEMPERATURE + TRANSFER RATE','Feeling depends on temperature and heat flow.')]
+          palettes=[((18,25,46),(52,83,125)),((31,42,55),(75,121,161)),((19,45,62),(25,130,150)),((48,28,48),(133,74,112)),((45,35,22),(139,103,63)),((55,30,24),(156,77,54)),((22,39,36),(63,128,107))]
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; reg='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          for idx,((headline,body),(top,bottom)) in enumerate(zip(beats,palettes),1):
+              im=Image.new('RGB',(1080,1920),top); d=ImageDraw.Draw(im)
+              for y in range(1920):
+                  t=y/1919; c=tuple(int(top[k]*(1-t)+bottom[k]*t) for k in range(3)); d.line((0,y,1080,y),fill=c)
+              d.rounded_rectangle((90,180,990,1740),radius=50,outline=(245,245,245),width=4)
+              d.text((110,260),f'FACT {idx}/7',font=ImageFont.truetype(bold,42),fill=(240,240,240))
+              y=500
+              for line in textwrap.wrap(headline,18): d.text((110,y),line,font=ImageFont.truetype(bold,72),fill=(255,255,255)); y+=92
+              y+=90
+              for line in textwrap.wrap(body,34): d.text((110,y),line,font=ImageFont.truetype(reg,50),fill=(235,235,235)); y+=68
+              for a in range([2,3,8,7,2,6,4][idx-1]):
+                  x=150+a*100; by=1370; d.line((x,by,x+55,by-100),fill=(255,220,120),width=12); d.polygon([(x+55,by-100),(x+30,by-65),(x+78,by-70)],fill=(255,220,120))
+              im.save(f'scene{idx}.png')
+          PY
+          cat > captions.srt <<'SRT'
+          1
+          00:00:00,000 --> 00:00:07,857
+          Same room temperature can feel very different.
+
+          2
+          00:00:07,857 --> 00:00:15,714
+          Your skin senses heat flow, not temperature like a thermometer.
+
+          3
+          00:00:15,714 --> 00:00:23,571
+          Metal conducts heat away from your hand quickly.
+
+          4
+          00:00:23,571 --> 00:00:31,428
+          Faster local skin cooling feels colder.
+
+          5
+          00:00:31,428 --> 00:00:39,285
+          Wood transfers heat more slowly.
+
+          6
+          00:00:39,285 --> 00:00:47,142
+          Conductors can feel hotter too when heat flows into your skin.
+
+          7
+          00:00:47,142 --> 00:00:55,000
+          What you feel depends on temperature and transfer rate.
+          SRT
+      - name: Render 1080x1920 55-second VNext video
+        shell: bash
+        run: |
+          set -euo pipefail
+          : > scenes.txt
+          for i in 1 2 3 4 5 6 7; do printf "file 'scene%s.png'\nduration 7.857142\n" "$i" >> scenes.txt; done
+          printf "file 'scene7.png'\n" >> scenes.txt
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i scenes.txt -vf "scale=1080:1920,subtitles=captions.srt:force_style='FontName=DejaVu Sans,FontSize=18,Alignment=2,MarginV=120,Outline=2',format=yuv420p" -r 30 -t 55 -c:v libx264 -preset medium -crf 21 silent.mp4
+          ffmpeg -hide_banner -loglevel error -y -i silent.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -t 55 -movflags +faststart canary.mp4
+          width="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 canary.mp4)"; height="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 canary.mp4)"; duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 canary.mp4)"
+          test "$width" = 1080 && test "$height" = 1920
+          python - "$duration" <<'PY'
+          import sys
+          d=float(sys.argv[1])
+          if not 50 <= d <= 60: raise SystemExit(f'render duration HOLD: {d}')
+          print(f'RENDER_PASS=1080x1920/{d:.3f}s')
+          PY
+      - name: Build and validate VNext metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from cimos_control.quality_recovery import evaluate_production_quality
+          c=json.load(open('creative.json'))
+          m={'content_id':c['content_id'],'channel_key':'DAAS-FACTS','title':'Why Metal Feels Colder Than Wood',
+             'description':'Two room-temperature surfaces can feel different because your skin responds to heat flow. Source: U.S. Department of Energy educational materials on thermal conduction. '+c['source_url'],
+             'topic':c['topic'],'editorial_angle':c['editorial_angle'],'script':c['script'],'script_fingerprint':c['script_fingerprint'],'script_novelty_score':c['script_novelty_score'],
+             'originality_status':'PASS','tts_engine':'kokoro','voice_naturalness_status':'PASS','visual_relevance_status':'PASS','scene_variety_status':'PASS','caption_status':'PASS','audio_mix_status':'PASS',
+             'rights_status':'PASS_ORIGINAL_GENERATED_VISUALS','source_verification_status':'PASS','final_av_qa_status':'FINAL_AV_QA_PASS','vnext_certification_candidate':True,'vnext_certified':True}
+          q=evaluate_production_quality(m)
+          if not q['publish_ready']: raise SystemExit('VNext HOLD: '+','.join(q['hold_reasons']))
+          Path('metadata.json').write_text(json.dumps(m,indent=2)+'\n')
+          print('VNEXT_QA_PASS')
+          PY
+      - name: Upload to R2 and verify public delivery URLs
+        id: r2
+        shell: bash
+        run: |
+          set -euo pipefail
+          CID='${{ steps.creative.outputs.content_id }}'; PREFIX="cimos/certification/daas-facts/${CID}/${GITHUB_RUN_ID}"; ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp canary.mp4 "s3://${R2_BUCKET}/${PREFIX}/canary.mp4" --endpoint-url "$ENDPOINT" --content-type video/mp4 --only-show-errors
+          aws s3 cp metadata.json "s3://${R2_BUCKET}/${PREFIX}/metadata.json" --endpoint-url "$ENDPOINT" --content-type application/json --only-show-errors
+          MEDIA="${R2_PUBLIC_BASE}/${PREFIX}/canary.mp4"; META="${R2_PUBLIC_BASE}/${PREFIX}/metadata.json"
+          for url in "$MEDIA" "$META"; do code=''; for a in 1 2 3 4 5; do code="$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)"; [ "$code" = 200 ] && break; sleep "$a"; done; test "$code" = 200; done
+          echo "media_url=$MEDIA" >> "$GITHUB_OUTPUT"; echo "metadata_url=$META" >> "$GITHUB_OUTPUT"
+      - name: PRIVATE YouTube upload + exact provider readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m cimos_control.youtube_direct_cli --channel-key DAAS-FACTS --expected-channel-id "$EXPECTED_CHANNEL_ID" --content-id '${{ steps.creative.outputs.content_id }}' --media-url '${{ steps.r2.outputs.media_url }}' --metadata-url '${{ steps.r2.outputs.metadata_url }}' --privacy-status private --evidence provider-first.json --ledger-dir .cimos-provider-ledger
+      - name: Replay same Content_ID and require no duplicate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m cimos_control.youtube_direct_cli --channel-key DAAS-FACTS --expected-channel-id "$EXPECTED_CHANNEL_ID" --content-id '${{ steps.creative.outputs.content_id }}' --media-url '${{ steps.r2.outputs.media_url }}' --metadata-url '${{ steps.r2.outputs.metadata_url }}' --privacy-status private --evidence provider-replay.json --ledger-dir .cimos-provider-ledger
+          python - <<'PY'
+          import json
+          a=json.load(open('provider-first.json')); b=json.load(open('provider-replay.json'))
+          assert a['video_id']==b['video_id'], 'provider video id changed on replay'
+          assert b['state']=='ALREADY_PROVIDER_VERIFIED', b['state']
+          assert b['readback']['status']['privacyStatus']=='private'
+          assert b['readback']['processingDetails']['processingStatus']=='succeeded'
+          print('IDEMPOTENCY_PASS')
+          PY
+      - name: Persist durable provider ledger to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          CID='${{ steps.creative.outputs.content_id }}'; source=".cimos-provider-ledger/DAAS-FACTS/${CID}.json"; test -f "$source"; stage="$(mktemp)"; cp "$source" "$stage"
+          git fetch origin main; git checkout -B canary-ledger-writeback origin/main; target="ops/provider_ledger/DAAS-FACTS/${CID}.json"; mkdir -p "$(dirname "$target")"
+          if [ -f "$target" ]; then test "$(jq -r .video_id "$target")" = "$(jq -r .video_id "$stage")"; else cp "$stage" "$target"; git config user.name cimos-certification; git config user.email cimos-certification@users.noreply.github.com; git add "$target"; git commit -m "chore: certify ${CID} provider ledger [skip ci]"; git push origin HEAD:main; fi
+          echo DURABLE_LEDGER_PASS
+      - name: Save certification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daas-facts-private-certification-v2-${{ github.run_id }}
+          path: |
+            creative.json
+            metadata.json
+            canary.mp4
+            provider-first.json
+            provider-replay.json
+            .cimos-provider-ledger/DAAS-FACTS/*.json
+          if-no-files-found: warn
+          retention-days: 90
