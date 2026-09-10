@@ -1,0 +1,62 @@
+name: DAAS-Facts Idempotency Replay
+
+on:
+  push:
+    paths:
+      - '.github/workflows/daas-facts-idempotency-replay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
+      EXPECTED_CHANNEL_ID: ${{ vars.YT_CHANNEL_DAAS_FACTS }}
+      CONTENT_ID: CIMOS-FACTS-CANARY-E648ABD54811
+      EXPECTED_VIDEO_ID: yUbCfcreqK4
+      MEDIA_URL: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/certification/daas-facts/CIMOS-FACTS-CANARY-E648ABD54811/34516320394/canary.mp4
+      METADATA_URL: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/certification/daas-facts/CIMOS-FACTS-CANARY-E648ABD54811/34516320394/metadata.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - name: Replay exact same Content_ID through normal publisher
+        run: |
+          python -m cimos_control.youtube_direct_cli \
+            --channel-key DAAS-FACTS \
+            --expected-channel-id "$EXPECTED_CHANNEL_ID" \
+            --content-id "$CONTENT_ID" \
+            --media-url "$MEDIA_URL" \
+            --metadata-url "$METADATA_URL" \
+            --privacy-status private \
+            --evidence replay.json \
+            --ledger-dir .cimos-provider-ledger
+      - name: Require same provider video and no new upload
+        run: |
+          python - <<'PY'
+          import json, os
+          e=json.load(open('replay.json'))
+          assert e['state']=='ALREADY_PROVIDER_VERIFIED', e['state']
+          assert e['video_id']==os.environ['EXPECTED_VIDEO_ID'], (e['video_id'], os.environ['EXPECTED_VIDEO_ID'])
+          r=e['readback']
+          assert r['snippet']['channelId']==os.environ['EXPECTED_CHANNEL_ID']
+          assert r['status']['privacyStatus']=='private'
+          assert r['processingDetails']['processingStatus']=='succeeded'
+          assert 'CIMOS_CONTENT_ID='+os.environ['CONTENT_ID'] in r['snippet']['description']
+          print('IDEMPOTENCY_REPLAY_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daas-facts-idempotency-replay-${{ github.run_id }}
+          path: replay.json
+          if-no-files-found: warn
+          retention-days: 90
