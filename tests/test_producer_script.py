@@ -35,6 +35,23 @@ def test_repeated_hook_family_is_rejected():
             recent_hooks=({"hook":"One leaked spreadsheet can expose your client records.","hook_family":"result_first"},), source_evidence_count=2)
 
 
+def test_repeated_script_body_is_rejected_even_when_topic_and_hook_change():
+    repeated="Small teams should classify customer data before uploading anything. Restrict which AI tools staff can use, document what each tool retains, and review access monthly. These controls make the workflow accountable and reduce accidental exposure without banning useful automation."
+    with pytest.raises(ScriptPlanError, match="script too similar"):
+        build_script_plan(profile=_business(), topic="AI vendor onboarding", editorial_angle="vendor setup checklist",
+            hook="Your next AI vendor should pass this three-step check.", script=repeated,
+            recent_topics=("meeting automation",), recent_hooks=(), source_evidence_count=2,
+            recent_scripts=(repeated,))
+
+
+def test_repeated_editorial_angle_is_rejected_when_wording_is_near_duplicate():
+    with pytest.raises(ScriptPlanError, match="editorial angle too similar"):
+        build_script_plan(profile=_business(), topic="AI access review", editorial_angle="three operational controls small teams can implement today",
+            hook="A monthly access review closes hidden AI risk.", script="Review tool access, ownership, and retention every month, then document the result for the team.",
+            recent_topics=("invoice automation",), recent_hooks=(), source_evidence_count=2,
+            recent_editorial_angles=("three operational controls for small teams to implement today",))
+
+
 def test_sensitive_finance_claim_requires_multiple_sources():
     finance=resolve_producer_profile("DAAS-FINANCE")
     with pytest.raises(ScriptPlanError, match="sensitive claim evidence"):
