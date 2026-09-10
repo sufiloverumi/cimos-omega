@@ -79,6 +79,12 @@ def test_certified_metadata_returns_approved_title_and_description():
             "description": "Original evergreen short.",
             "final_av_qa_status": "FINAL_AV_QA_PASS",
             "vnext_certification_candidate": True,
+            "tts_engine": "kokoro",
+            "voice_naturalness_status": "PASS",
+            "visual_relevance_status": "PASS",
+            "scene_variety_status": "PASS",
+            "caption_status": "PASS",
+            "audio_mix_status": "PASS",
         }
     )
     assert title == "One Simple Change Makes the System Clearer"
