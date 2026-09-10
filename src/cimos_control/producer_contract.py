@@ -53,6 +53,8 @@ class ProducerDemand:
 class ProducerContext:
     recent_titles: tuple[str, ...] = ()
     recent_topics: tuple[str, ...] = ()
+    recent_scripts: tuple[str, ...] = ()
+    recent_editorial_angles: tuple[str, ...] = ()
     recent_hooks: tuple[dict[str, object], ...] = ()
     recent_openings: tuple[dict[str, object], ...] = ()
     recent_performance: tuple[dict[str, object], ...] = ()
