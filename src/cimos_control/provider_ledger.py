@@ -98,6 +98,10 @@ class ProviderLedger:
         processing_status = str(processing.get("processingStatus", "")).strip()
         if not processing_status:
             raise RuntimeError("provider readback is missing processing status")
+        if processing_status != "succeeded":
+            raise RuntimeError(
+                f"provider processing is not complete: processingStatus={processing_status}"
+            )
 
         path = self.record_path(channel_key, content_id)
         if path.exists():
