@@ -9,5 +9,10 @@ def test_live_daas_facts_renderer_uses_typography_v2_contract():
     assert 'FontSize=20' not in workflow
     assert 'MarginV=150' not in workflow
     assert "d.text((90,1740),'DAAS FACTS'" not in workflow
+    assert 'CAPTION_FONT_SIZE' in workflow
+    assert 'CAPTION_MARGIN_V' in workflow
+    assert 'BorderStyle=3' in workflow
     assert 'typography-evidence.json' in workflow
+    assert 'typography-frames' in workflow
+    assert "typography_status" in workflow
     assert 'TYPOGRAPHY_QA_PASS' in workflow
