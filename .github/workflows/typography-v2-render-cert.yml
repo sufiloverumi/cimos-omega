@@ -1,0 +1,108 @@
+name: CIMOS Typography V2 Render Certification
+
+on:
+  push:
+    paths:
+      - '.github/workflows/typography-v2-render-cert.yml'
+      - 'src/cimos_control/av_render_v2.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install render runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -e .
+      - name: Build Typography V2 certification assets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          from cimos_control.av_render_v2 import fit_headline_layout, caption_style_v2, chunk_caption
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          headlines=[
+            'WHY CLOUDS CAN WEIGH MILLIONS OF POUNDS',
+            'WHY THE OCEAN IS SALTY BUT RAIN IS FRESH',
+            'WHAT REALLY MAKES AUTUMN LEAVES CHANGE COLOR',
+            'WHY AIR PRESSURE CHANGES WITH ALTITUDE',
+            'WHY YOU SEE LIGHTNING BEFORE YOU HEAR THUNDER',
+            'WHY ICE FLOATS EVEN THOUGH IT IS SOLID WATER',
+            'HOW A SMALL CHANGE IN LIGHT CREATES A BIG VISUAL EFFECT',
+          ]
+          evidence=[]
+          for i,h in enumerate(headlines,1):
+              im=Image.new('RGB',(1080,1920),(10+i*4,28+i*3,48+i*5)); d=ImageDraw.Draw(im)
+              d.rounded_rectangle((55,70,1025,1850),radius=48,outline=(220,240,248),width=4)
+              d.text((90,112),f'{i}/7',font=ImageFont.truetype(bold,32),fill=(190,225,240))
+              brand_font=ImageFont.truetype(bold,24); brand='DAAS FACTS'; bb=d.textbbox((0,0),brand,font=brand_font); d.text((970-(bb[2]-bb[0]),116),brand,font=brand_font,fill=(175,215,225))
+              layout=fit_headline_layout(h); f=ImageFont.truetype(bold,int(layout['font_size'])); yy=205; boxes=[]
+              for line in layout['lines']:
+                  box=d.textbbox((90,yy),line,font=f,stroke_width=1); boxes.append(box)
+                  d.text((90,yy),line,font=f,fill='white',stroke_width=1,stroke_fill='black'); yy+=int(layout['font_size']*1.18)
+              d.ellipse((290,690,790,1190),outline=(120,220,230),width=14)
+              d.line((240,1330,840,1330),fill=(255,218,100),width=12)
+              path=f'cert-{i:02}.png'; im.save(path)
+              evidence.append({'headline':h,'lines':layout['lines'],'font_size':layout['font_size'],'boxes':boxes,'safe':len(layout['lines'])<=2 and all(b[0]>=80 and b[2]<=1000 and b[1]>=190 and b[3]<=420 for b in boxes)})
+          style=caption_style_v2(); script='Typography must remain readable on every frame without covering the headline or falling into platform controls. Short captions stay centered, consistent, and safely above the bottom interface while adaptive headlines remain inside their dedicated top region.'
+          chunks=chunk_caption(script,words_per_chunk=style['max_words_per_chunk'])
+          def ts(sec):
+              ms=round(sec*1000); h=ms//3600000; ms%=3600000; m=ms//60000; ms%=60000; s=ms//1000; z=ms%1000
+              return f'{h:02}:{m:02}:{s:02},{z:03}'
+          step=55/len(chunks)
+          with open('cert-captions.srt','w') as f:
+              for j,text in enumerate(chunks,1): f.write(f'{j}\n{ts((j-1)*step)} --> {ts(j*step)}\n{text}\n\n')
+          Path('cert-style.env').write_text(f"CAPTION_FONT_SIZE={style['font_size']}\nCAPTION_MARGIN_V={style['margin_v']}\nCAPTION_OUTLINE={style['outline']}\n")
+          payload={'profile':'CIMOS_TYPOGRAPHY_V2','headlines':evidence,'headline_safe':all(x['safe'] for x in evidence),'caption_style':style,'caption_events':len(chunks),'caption_max_words':max(len(x.split()) for x in chunks)}
+          Path('typography-cert.json').write_text(json.dumps(payload,indent=2)+'\n')
+          assert payload['headline_safe']; assert payload['caption_max_words']<=4
+          PY
+      - name: Render actual certification MP4
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f cert-list.txt
+          for i in $(seq -w 1 7); do
+            ffmpeg -hide_banner -loglevel error -y -loop 1 -i "cert-${i}.png" -t 7.857143 -vf "scale=1240:2204,zoompan=z='1.045+0.025*sin(on/12)':x='iw/2-(iw/zoom/2)+35*sin(on/18)':y='ih/2-(ih/zoom/2)+45*cos(on/21)':d=236:s=1080x1920:fps=30,format=yuv420p" -c:v libx264 -preset fast -crf 19 "cert-${i}.mp4"
+            printf "file 'cert-%s.mp4'\n" "$i" >> cert-list.txt
+          done
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i cert-list.txt -c copy cert-silent.mp4
+          source cert-style.env
+          ffmpeg -hide_banner -loglevel error -y -i cert-silent.mp4 -f lavfi -i anullsrc=r=44100:cl=mono -vf "subtitles=cert-captions.srt:force_style='FontName=DejaVu Sans,FontSize=${CAPTION_FONT_SIZE},Alignment=2,MarginV=${CAPTION_MARGIN_V},Outline=${CAPTION_OUTLINE},BorderStyle=3,BackColour=&H70000000,Shadow=0'" -c:v libx264 -preset medium -crf 19 -c:a aac -b:a 128k -shortest -t 55 -movflags +faststart typography-cert.mp4
+      - name: Inspect rendered MP4 and sample frames
+        run: |
+          set -euo pipefail
+          mkdir -p cert-frames
+          for t in 2 10 18 26 34 42 50; do ffmpeg -hide_banner -loglevel error -y -ss "$t" -i typography-cert.mp4 -frames:v 1 "cert-frames/frame-${t}.png"; done
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from PIL import Image
+          p=json.loads(Path('typography-cert.json').read_text())
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json','typography-cert.mp4'],text=True))
+          v=next(x for x in probe['streams'] if x['codec_type']=='video'); frames=list(Path('cert-frames').glob('*.png')); dims=[Image.open(x).size for x in frames]
+          p['video_width']=int(v['width']); p['video_height']=int(v['height']); p['duration']=float(probe['format']['duration']); p['sample_count']=len(frames); p['sample_dimensions']=dims
+          p['passed']=p['headline_safe'] and p['caption_style']=={'font_size':30,'margin_v':260,'outline':4,'max_words_per_chunk':4} and p['video_width']==1080 and p['video_height']==1920 and 54.9<=p['duration']<=55.1 and len(frames)==7 and all(d==(1080,1920) for d in dims)
+          p['status']='TYPOGRAPHY_RENDER_CERT_PASS' if p['passed'] else 'TYPOGRAPHY_RENDER_CERT_FAIL'
+          Path('typography-cert.json').write_text(json.dumps(p,indent=2)+'\n'); print(json.dumps(p,indent=2)); assert p['passed']
+          PY
+      - name: Preserve certification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: typography-v2-render-cert-${{ github.run_id }}
+          path: |
+            typography-cert.mp4
+            typography-cert.json
+            cert-frames/*.png
+          retention-days: 30
