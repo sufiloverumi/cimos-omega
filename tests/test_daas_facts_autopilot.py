@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -35,6 +36,15 @@ def test_select_next_job_skips_published_and_is_stable():
     state = {"published": {"A": {"video_id": "vid-a"}}}
     assert select_next_job(queue, state)["job_id"] == "B"
     assert select_next_job(queue, state)["job_id"] == "B"
+
+
+def test_select_next_job_respects_not_before():
+    a = _job("A")
+    a["not_before"] = "2026-09-11T15:00:00-07:00"
+    before = datetime(2026, 9, 11, 21, 59, tzinfo=timezone.utc)
+    due = datetime(2026, 9, 11, 22, 0, tzinfo=timezone.utc)
+    assert select_next_job([a], {"published": {}}, now=before) is None
+    assert select_next_job([a], {"published": {}}, now=due)["job_id"] == "A"
 
 
 def test_validate_job_enforces_vnext_content_contract():
