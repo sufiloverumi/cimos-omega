@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,14 @@ def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
     for key in ("topic", "editorial_angle", "title", "description"):
         if not str(job.get(key, "")).strip():
             raise AutopilotError(f"{key} is required")
+    not_before = str(job.get("not_before", "")).strip()
+    if not_before:
+        try:
+            parsed = datetime.fromisoformat(not_before.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise AutopilotError("not_before must be ISO 8601") from exc
+        if parsed.tzinfo is None:
+            raise AutopilotError("not_before must include a timezone")
     job["channel_key"] = "DAAS-FACTS"
     job["word_count"] = word_count
     job["content_id"] = _content_id(job)
@@ -74,14 +83,28 @@ def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
     return job
 
 
-def select_next_job(queue: list[dict[str, Any]], state: dict[str, Any]) -> dict[str, Any] | None:
+def select_next_job(
+    queue: list[dict[str, Any]],
+    state: dict[str, Any],
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any] | None:
     published = state.get("published", {}) if isinstance(state, dict) else {}
     if not isinstance(published, dict):
         raise AutopilotError("state.published must be an object")
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
     for raw in queue:
         job = validate_job(raw)
-        if job["job_id"] not in published:
-            return job
+        if job["job_id"] in published:
+            continue
+        not_before = str(job.get("not_before", "")).strip()
+        if not_before:
+            due = datetime.fromisoformat(not_before.replace("Z", "+00:00"))
+            if current.astimezone(timezone.utc) < due.astimezone(timezone.utc):
+                continue
+        return job
     return None
 
 
