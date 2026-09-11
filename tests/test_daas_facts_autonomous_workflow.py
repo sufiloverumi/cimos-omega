@@ -18,3 +18,6 @@ def test_autonomous_cell_is_make_independent_and_fail_closed():
     assert 'ops/provider_ledger/DAAS-FACTS' in text
     assert 'aws s3 cp' in text
     assert 'R2_PUBLIC_BASE' in text
+    assert "cron: '15 16 * * *'" in text
+    assert "cron: '0 22 * * *'" in text
+    assert "cron: '0 4 * * *'" in text
