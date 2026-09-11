@@ -34,7 +34,7 @@ _FORBIDDEN_SIGNATURES = (
 _REQUIRED_WORKFLOW_SIGNATURES = (
     ("MISSING_MEASURED_AV_EVIDENCE", "av-evidence.json"),
     ("MISSING_MEASURED_AV_EVALUATOR", "evaluate_av_evidence"),
-    ("MISSING_BOUNDED_TEMPO", "0.90 <= r <= 1.10"),
+    ("MISSING_BOUNDED_TEMPO_VALIDATOR", "validate_voice_tempo_ratio"),
 )
 
 
