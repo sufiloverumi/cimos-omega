@@ -28,6 +28,15 @@ def _job(job_id: str, script: str | None = None) -> dict:
             {"headline": f"Beat {i}", "body": f"Visual explanation {i}", "caption": f"Caption {i}"}
             for i in range(1, 8)
         ],
+        "monetization_evidence": {
+            "demand": 90,
+            "hook": 90,
+            "utility": 90,
+            "novelty": 90,
+            "source_authority": 90,
+            "visual_potential": 90,
+            "channel_fit": 90,
+        },
     }
 
 
@@ -54,6 +63,30 @@ def test_validate_job_enforces_vnext_content_contract():
     assert len(validated["beats"]) == 7
     assert len(validated["sources"]) >= 2
     assert validated["content_id"].startswith("CIMOS-FACTS-AUTO-")
+    assert validated["monetization_decision"] == "PRODUCE"
+    assert validated["monetization_score"] >= 85
+
+
+def test_validate_job_rejects_missing_monetization_evidence():
+    job = _job("A")
+    job.pop("monetization_evidence")
+    with pytest.raises(AutopilotError, match="monetization_evidence"):
+        validate_job(job)
+
+
+def test_validate_job_rejects_below_produce_threshold():
+    job = _job("A")
+    job["monetization_evidence"]["demand"] = 0
+    with pytest.raises(AutopilotError, match="MONETIZATION_GATE"):
+        validate_job(job)
+
+
+def test_explicit_certification_fixture_can_bypass_monetization_gate():
+    job = _job("FACTS-STRESS-CERT-001")
+    job.pop("monetization_evidence")
+    job["test_fixture"] = True
+    validated = validate_job(job)
+    assert validated["monetization_decision"] == "TEST_FIXTURE"
 
 
 def test_validate_job_rejects_short_script():
