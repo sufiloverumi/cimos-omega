@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "test_date": "2026-09-11",
+  "timezone": "America/Los_Angeles",
+  "av_profile": "CIMOS_AV_QA_V2",
+  "jobs": [
+    {
+      "job_id": "FACTS-STRESS-20260911-1130",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T11:30:00-07:00",
+      "topic": "Why clouds stay in the sky",
+      "editorial_angle": "Explain slow droplet settling versus rising air currents",
+      "hook": "Why don't clouds just fall out of the sky?",
+      "title": "Why Clouds Don’t Fall Out of the Sky",
+      "description": "An evergreen explanation of cloud droplets, gravity, and rising air. Sources: NOAA SciJinks and NWS education.",
+      "sources": ["https://scijinks.gov/clouds/", "https://www.weather.gov/jetstream/clouds"],
+      "script": "Why do clouds stay in the sky instead of falling straight down? A cloud is made of countless tiny water droplets or ice crystals, but each particle is extremely small. Gravity pulls them downward, yet their fall speed through air can be very slow. At the same time, rising air currents inside and around clouds can keep carrying those particles upward. Warm air near Earth’s surface rises, cools as it expands, and water vapor can condense into droplets. When droplets remain tiny, the upward motion of air can balance or exceed their slow settling speed. As droplets collide and grow larger, gravity becomes more effective. Eventually some become heavy enough to fall as rain, snow, or other precipitation. So a cloud is not weightless. It stays aloft because very small particles are continually supported and moved by the surrounding atmosphere.",
+      "beats": [
+        {"headline":"WHY DON’T CLOUDS FALL?","body":"Open on a large cloud suspended over a landscape with downward gravity arrows.","caption":"Clouds are heavy, so why do they stay up?"},
+        {"headline":"TINY DROPLETS","body":"Zoom into microscopic water droplets and ice crystals inside the cloud.","caption":"Cloud particles are extremely small."},
+        {"headline":"GRAVITY STILL PULLS","body":"Show tiny droplets settling slowly through surrounding air.","caption":"Gravity pulls them down very slowly."},
+        {"headline":"AIR RISES","body":"Animate warm air currents moving upward through the cloud.","caption":"Rising air can carry droplets upward."},
+        {"headline":"CONDENSATION BUILDS CLOUDS","body":"Show rising air cooling and vapor condensing into droplets.","caption":"Cooling air turns vapor into cloud droplets."},
+        {"headline":"DROPLETS GROW","body":"Show small droplets colliding and merging into larger drops.","caption":"Growing droplets settle faster."},
+        {"headline":"THEN COMES RAIN","body":"Finish as larger drops overcome the updraft and fall as precipitation.","caption":"Large enough drops finally fall as rain."}
+      ]
+    },
+    {
+      "job_id": "FACTS-STRESS-20260911-1200",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T12:00:00-07:00",
+      "topic": "Why the ocean is salty",
+      "editorial_angle": "Trace dissolved ions from rock weathering, rivers, seafloor sources, and evaporation",
+      "hook": "Why is the ocean salty if rain is fresh?",
+      "title": "Why the Ocean Is Salty",
+      "description": "An evergreen explanation of ocean salinity. Sources: NOAA Ocean Service and USGS Water Science School.",
+      "sources": ["https://oceanservice.noaa.gov/facts/whysalty.html", "https://www.usgs.gov/special-topics/water-science-school/science/saline-water-and-salinity"],
+      "script": "Why is the ocean salty even though most rainwater is fresh? Rain absorbs a small amount of carbon dioxide from the air, making it slightly acidic. As that water moves across rocks and through soil, it slowly dissolves minerals and carries charged particles, called ions, into rivers. Rivers deliver many of those ions to the ocean. Underwater volcanic activity and hydrothermal vents also add dissolved material from Earth’s crust. Water then leaves the ocean mainly through evaporation, but the dissolved salts do not evaporate with it. Over very long periods, this process helps concentrate salts in seawater. Sodium and chloride are the two most abundant dissolved ions, which is why ordinary table salt resembles the ocean’s dominant chemistry. Ocean salinity is not identical everywhere, because rainfall, evaporation, ice, rivers, and circulation continually change the local balance.",
+      "beats": [
+        {"headline":"FRESH RAIN, SALTY OCEAN","body":"Contrast rainfall over land with a salty ocean basin.","caption":"Rain is fresh, but oceans are salty."},
+        {"headline":"RAIN WEATHERS ROCK","body":"Animate rainwater moving over rock and dissolving tiny mineral ions.","caption":"Water slowly dissolves minerals from rock."},
+        {"headline":"RIVERS CARRY IONS","body":"Show dissolved ions traveling downstream into the sea.","caption":"Rivers deliver dissolved ions to the ocean."},
+        {"headline":"THE SEAFLOOR ADDS MORE","body":"Visualize hydrothermal vents releasing dissolved material underwater.","caption":"Seafloor processes add dissolved material too."},
+        {"headline":"WATER EVAPORATES","body":"Show ocean water evaporating while salt remains behind.","caption":"Evaporation removes water, not dissolved salt."},
+        {"headline":"SODIUM + CHLORIDE","body":"Highlight sodium and chloride as the dominant dissolved ions.","caption":"Sodium and chloride dominate seawater chemistry."},
+        {"headline":"SALINITY KEEPS CHANGING","body":"End with rainfall, ice, rivers, and evaporation shifting local salinity.","caption":"Local salinity changes with the water cycle."}
+      ]
+    },
+    {
+      "job_id": "FACTS-STRESS-20260911-1230",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T12:30:00-07:00",
+      "topic": "Why leaves change color in autumn",
+      "editorial_angle": "Show chlorophyll breakdown revealing carotenoids and sometimes anthocyanins",
+      "hook": "What actually makes green leaves turn red and gold?",
+      "title": "Why Leaves Change Color in Fall",
+      "description": "An evergreen explanation of autumn leaf color. Sources: USDA Forest Service and U.S. National Arboretum.",
+      "sources": ["https://www.fs.usda.gov/visit/fall-colors/science-of-fall-colors", "https://www.usna.usda.gov/education/science/fall-colors/"],
+      "script": "Why do leaves change color in autumn? During spring and summer, leaves contain lots of chlorophyll, the green pigment that helps plants capture light for photosynthesis. As days become shorter and temperatures change, many deciduous trees begin preparing for winter. Chlorophyll production slows and the existing chlorophyll breaks down. When that strong green color fades, pigments that were already present become easier to see. Carotenoids can reveal yellow and orange colors, while some trees also produce red and purple anthocyanins under certain conditions. Weather influences how vivid the display becomes, but the basic trigger is the seasonal change in light and temperature. The tree is also recovering useful nutrients from the leaf before it falls. Autumn color is therefore not paint added to a green leaf. It is the result of green chlorophyll disappearing and other pigments becoming visible.",
+      "beats": [
+        {"headline":"GREEN ALL SUMMER","body":"Open on a dense green canopy in bright summer light.","caption":"Chlorophyll makes growing leaves look green."},
+        {"headline":"DAYS GET SHORTER","body":"Animate daylight hours shrinking as the season advances.","caption":"Shorter days help trigger seasonal changes."},
+        {"headline":"CHLOROPHYLL BREAKS DOWN","body":"Show green pigment fading inside a leaf cross-section.","caption":"Green chlorophyll begins to disappear."},
+        {"headline":"YELLOW WAS ALREADY THERE","body":"Reveal yellow and orange carotenoid pigments beneath the fading green.","caption":"Carotenoids become easier to see."},
+        {"headline":"SOME LEAVES TURN RED","body":"Show red anthocyanin pigments developing in selected leaves.","caption":"Some trees also produce red pigments."},
+        {"headline":"WEATHER CHANGES INTENSITY","body":"Compare vivid and muted fall colors under different weather conditions.","caption":"Weather can change how vivid colors become."},
+        {"headline":"THE TREE RECYCLES","body":"Finish with nutrients moving back into the branch before the leaf drops.","caption":"Trees recover nutrients before leaves fall."}
+      ]
+    },
+    {
+      "job_id": "FACTS-STRESS-20260911-1300",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T13:00:00-07:00",
+      "topic": "Why air pressure decreases with altitude",
+      "editorial_angle": "Explain pressure as the weight of atmosphere above and decreasing molecular density",
+      "hook": "Why does air pressure drop when you climb higher?",
+      "title": "Why Air Pressure Drops with Altitude",
+      "description": "An evergreen explanation of atmospheric pressure and altitude. Sources: NOAA/NWS JetStream and NASA Glenn.",
+      "sources": ["https://www.weather.gov/jetstream/pressure", "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"],
+      "script": "Why does air pressure decrease as you climb higher? Air has mass, and gravity pulls that mass toward Earth. Near sea level, the air around you is supporting the weight of a very tall column of atmosphere above it. That produces relatively high pressure. As you move upward, there is less atmosphere remaining above you, so the weight pressing down becomes smaller. Air also becomes less dense with altitude, meaning fewer molecules occupy the same volume. That is why airplanes need pressurized cabins and why mountain climbers can struggle to get enough oxygen even though oxygen still makes up roughly the same fraction of the air. The molecules are simply more spread out, so each breath contains fewer of them. Atmospheric pressure falls with height because gravity concentrates most of the atmosphere closer to Earth’s surface.",
+      "beats": [
+        {"headline":"AIR HAS WEIGHT","body":"Show a vertical column of atmosphere pressing down on Earth’s surface.","caption":"Air has mass, so gravity gives it weight."},
+        {"headline":"MORE AIR ABOVE YOU","body":"Highlight the tall atmospheric column above a sea-level observer.","caption":"Sea level has lots of atmosphere overhead."},
+        {"headline":"CLIMB HIGHER","body":"Move the observer up a mountain while the overhead column shrinks.","caption":"Higher up, less atmosphere remains above you."},
+        {"headline":"PRESSURE FALLS","body":"Animate a pressure gauge decreasing with altitude.","caption":"Less overhead weight means lower pressure."},
+        {"headline":"AIR GETS THINNER","body":"Show molecules spreading farther apart at higher altitude.","caption":"Air density also decreases with altitude."},
+        {"headline":"FEWER MOLECULES PER BREATH","body":"Compare equal-volume breaths at sea level and high altitude.","caption":"Each high-altitude breath contains fewer molecules."},
+        {"headline":"GRAVITY SHAPES THE ATMOSPHERE","body":"End with most atmospheric mass concentrated near Earth.","caption":"Gravity packs most air near the surface."}
+      ]
+    },
+    {
+      "job_id": "FACTS-STRESS-20260911-1330",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T13:30:00-07:00",
+      "topic": "Why lightning is seen before thunder is heard",
+      "editorial_angle": "Compare light and sound travel speeds and explain thunder as rapid air expansion",
+      "hook": "Why do you see lightning before you hear thunder?",
+      "title": "Why Lightning Arrives Before Thunder",
+      "description": "An evergreen explanation of lightning and thunder timing. Sources: NOAA/NSSL and National Weather Service.",
+      "sources": ["https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/", "https://www.weather.gov/safety/lightning-science-thunder"],
+      "script": "Why do we see lightning before we hear thunder? Lightning and thunder are created almost at the same moment, but light and sound travel at dramatically different speeds. Light moves so quickly through the atmosphere that the flash reaches your eyes almost instantly over ordinary storm distances. Thunder is a sound wave produced when lightning rapidly heats the surrounding air. That air expands suddenly, creating a pressure wave that travels outward as sound. Sound in air moves only about a third of a kilometer per second, so it takes noticeably longer to reach you. That delay can even give a rough estimate of distance: about five seconds between flash and thunder corresponds to roughly one mile. The storm did not make the flash first and the thunder later. Your senses receive them at different times because light outruns sound by an enormous margin.",
+      "beats": [
+        {"headline":"FLASH FIRST?","body":"Open on a lightning strike followed by a delayed thunder waveform.","caption":"The flash and thunder begin almost together."},
+        {"headline":"LIGHT IS EXTREMELY FAST","body":"Show a light pulse racing from the storm to an observer.","caption":"Light reaches your eyes almost instantly."},
+        {"headline":"LIGHTNING HEATS AIR","body":"Visualize the lightning channel rapidly heating surrounding air.","caption":"Lightning heats the air extremely quickly."},
+        {"headline":"AIR EXPANDS","body":"Animate the hot air expanding outward from the channel.","caption":"Rapid expansion creates a pressure wave."},
+        {"headline":"THUNDER IS SOUND","body":"Show the pressure wave traveling through air toward the observer.","caption":"That pressure wave is thunder."},
+        {"headline":"SOUND IS MUCH SLOWER","body":"Compare light and sound on the same distance track.","caption":"Sound takes much longer to cover the distance."},
+        {"headline":"COUNT THE SECONDS","body":"Finish with a five-second timer translating delay into rough distance.","caption":"About five seconds is roughly one mile."}
+      ]
+    },
+    {
+      "job_id": "FACTS-STRESS-20260911-1400",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T14:00:00-07:00",
+      "topic": "Why ice floats on liquid water",
+      "editorial_angle": "Explain hydrogen-bond crystal structure, density, buoyancy, and ecological consequences",
+      "hook": "Why does solid ice float instead of sink?",
+      "title": "Why Ice Floats on Water",
+      "description": "An evergreen explanation of water density and floating ice. Sources: USGS Water Science School and NOAA education.",
+      "sources": ["https://www.usgs.gov/special-topics/water-science-school/science/water-density", "https://oceanservice.noaa.gov/facts/ice.html"],
+      "script": "Why does ice float instead of sinking in liquid water? Most substances become denser when they freeze, but water behaves differently. In liquid water, molecules move around and can pack relatively close together. As water freezes, hydrogen bonds organize the molecules into a more open crystal structure. That structure takes up more space than the same mass of liquid water. Because density is mass divided by volume, the larger volume makes ice less dense than liquid water. A less-dense object experiences enough buoyant force to float, so ice rises to the surface. This unusual property has major consequences in nature. Lakes and ponds typically freeze from the top downward, while liquid water can remain underneath. The floating ice also forms an insulating layer. Water’s molecular structure therefore helps explain both the ice cube in your glass and the survival of aquatic ecosystems through cold winters.",
+      "beats": [
+        {"headline":"WHY DOES ICE FLOAT?","body":"Open on an ice cube floating above the waterline in a clear glass.","caption":"Solid ice is less dense than liquid water."},
+        {"headline":"LIQUID MOLECULES MOVE","body":"Show liquid water molecules moving and packing relatively close.","caption":"Liquid molecules can pack fairly close together."},
+        {"headline":"FREEZING BUILDS A LATTICE","body":"Animate hydrogen bonds locking molecules into an open crystal network.","caption":"Freezing creates a more open molecular structure."},
+        {"headline":"SAME MASS, MORE VOLUME","body":"Compare equal masses of liquid water and ice occupying different volumes.","caption":"Ice takes up more space for the same mass."},
+        {"headline":"LOWER DENSITY","body":"Display density as mass divided by volume with ice lower than water.","caption":"More volume means lower density."},
+        {"headline":"BUOYANCY WINS","body":"Show upward buoyant force balancing the floating ice.","caption":"Lower-density ice is supported by buoyancy."},
+        {"headline":"LAKES FREEZE FROM THE TOP","body":"Finish on a winter lake with liquid water protected beneath surface ice.","caption":"Floating ice helps insulate water below."}
+      ]
+    }
+  ]
+}
