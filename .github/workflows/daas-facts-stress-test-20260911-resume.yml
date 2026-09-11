@@ -1,0 +1,83 @@
+name: DAAS-Facts Typography-Certified Stress Test — 2026-09-11
+
+on:
+  schedule:
+    - cron: '0 19 11 9 *'   # 12:00 PDT
+    - cron: '30 19 11 9 *'  # 12:30 PDT
+    - cron: '0 20 11 9 *'   # 13:00 PDT
+    - cron: '30 20 11 9 *'  # 13:30 PDT
+    - cron: '0 21 11 9 *'   # 14:00 PDT
+    - cron: '30 21 11 9 *'  # 14:30 PDT; releases held 11:30 cloud job
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Manual fallback: 1200,1230,1300,1330,1400,1430'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daas-facts-typography-certified-stress
+  cancel-in-progress: false
+
+jobs:
+  inject-one-certified-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Date lock and inject exactly one job
+        id: inject
+        env:
+          SCHEDULE_EXPR: ${{ github.event.schedule }}
+          MANUAL_SLOT: ${{ inputs.slot }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          now=datetime.now(ZoneInfo('America/Los_Angeles'))
+          if now.date().isoformat()!='2026-09-11':
+              print('DATE_LOCK: no action'); open(os.environ['GITHUB_OUTPUT'],'a').write('changed=false\n'); raise SystemExit(0)
+          cron_map={'0 19 11 9 *':'1200','30 19 11 9 *':'1230','0 20 11 9 *':'1300','30 20 11 9 *':'1330','0 21 11 9 *':'1400','30 21 11 9 *':'1430'}
+          slot=(os.environ.get('MANUAL_SLOT') or '').strip() or cron_map.get((os.environ.get('SCHEDULE_EXPR') or '').strip(),'')
+          job_slot={'1200':'1200','1230':'1230','1300':'1300','1330':'1330','1400':'1400','1430':'1130'}.get(slot)
+          if not job_slot: raise SystemExit(f'INVALID_SLOT:{slot}')
+          stress=json.loads(Path('ops/daas_facts_stress_test_20260911.json').read_text())
+          qpath=Path('ops/daas_facts_autopilot_queue.json'); q=json.loads(qpath.read_text())
+          job_id=f'FACTS-STRESS-20260911-{job_slot}'
+          jobs={j['job_id']:j for j in stress['jobs']}; job=jobs[job_id]
+          if job_id in {j['job_id'] for j in q['queue']}:
+              print('IDEMPOTENT',job_id); open(os.environ['GITHUB_OUTPUT'],'a').write(f'changed=false\njob_id={job_id}\n'); raise SystemExit(0)
+          release={'1200':'2026-09-11T12:00:00-07:00','1230':'2026-09-11T12:30:00-07:00','1300':'2026-09-11T13:00:00-07:00','1330':'2026-09-11T13:30:00-07:00','1400':'2026-09-11T14:00:00-07:00','1430':'2026-09-11T14:30:00-07:00'}[slot]
+          if now < datetime.fromisoformat(release): raise SystemExit(f'EARLY_RELEASE_BLOCKED:{now.isoformat()}<{release}')
+          job=dict(job); job['not_before']=release; job['stress_release_slot']=slot; job['typography_profile']='CIMOS_TYPOGRAPHY_V2_ASS'; q['queue'].append(job)
+          qpath.write_text(json.dumps(q,indent=2,ensure_ascii=False)+'\n'); open(os.environ['GITHUB_OUTPUT'],'a').write(f'changed=true\njob_id={job_id}\nslot={slot}\n')
+          print('INJECTED',job_id,'slot',slot,'CIMOS_TYPOGRAPHY_V2_ASS')
+          PY
+      - name: Commit queue injection to main
+        if: steps.inject.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name 'Ω PRIME CIMOS'
+          git config user.email 'actions@users.noreply.github.com'
+          git add ops/daas_facts_autopilot_queue.json
+          git commit -m "ops: inject DAAS-Facts stress ${{ steps.inject.outputs.slot }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Confirm fail-closed production contract
+        if: steps.inject.outputs.changed == 'true'
+        run: |
+          echo 'Queue mutation triggers the canonical DAAS-Facts production cell.'
+          echo 'Publishing requires CIMOS_TYPOGRAPHY_V2_ASS + TYPOGRAPHY_QA_PASS + FINAL_AV_QA_PASS + provider verification.'
