@@ -1,4 +1,9 @@
-from cimos_control.av_render_v2 import chunk_caption, validate_voice_tempo_ratio, music_note_plan
+from cimos_control.av_render_v2 import (
+    build_ass_captions_v2,
+    chunk_caption,
+    music_note_plan,
+    validate_voice_tempo_ratio,
+)
 
 
 def test_caption_chunks_are_short_dynamic_phrases():
@@ -8,6 +13,15 @@ def test_caption_chunks_are_short_dynamic_phrases():
         "differently every moment",
     ]
     assert max(len(chunk.split()) for chunk in chunks) <= 4
+
+
+def test_ass_captions_use_native_vertical_video_coordinates_and_safe_zone():
+    ass = build_ass_captions_v2([("0:00:00.00", "0:00:01.50", "Readable caption")])
+    assert "PlayResX: 1080" in ass
+    assert "PlayResY: 1920" in ass
+    assert "Style: Caption,DejaVu Sans,54" in ass
+    assert ",2,90,90,300," in ass
+    assert "Dialogue: 0,0:00:00.00,0:00:01.50,Caption,,0,0,0,,Readable caption" in ass
 
 
 def test_voice_tempo_ratio_rejects_more_than_ten_percent_stretch():
