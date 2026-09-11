@@ -576,6 +576,60 @@
       ],
       "stress_release_slot": "1230",
       "typography_profile": "CIMOS_TYPOGRAPHY_V2_ASS"
+    },
+    {
+      "job_id": "FACTS-STRESS-20260911-1300",
+      "channel_key": "DAAS-FACTS",
+      "not_before": "2026-09-11T13:00:00-07:00",
+      "topic": "Why air pressure decreases with altitude",
+      "editorial_angle": "Explain pressure as the weight of atmosphere above and decreasing molecular density",
+      "hook": "Why does air pressure drop when you climb higher?",
+      "title": "Why Air Pressure Drops with Altitude",
+      "description": "An evergreen explanation of atmospheric pressure and altitude. Sources: NOAA/NWS JetStream and NASA Glenn.",
+      "sources": [
+        "https://www.weather.gov/jetstream/pressure",
+        "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+      ],
+      "script": "Why does air pressure decrease as you climb higher? Air has mass, and gravity pulls that mass toward Earth. Near sea level, the air around you is supporting the weight of a very tall column of atmosphere above it. That produces relatively high pressure. As you move upward, there is less atmosphere remaining above you, so the weight pressing down becomes smaller. Air also becomes less dense with altitude, meaning fewer molecules occupy the same volume. That is why airplanes need pressurized cabins and why mountain climbers can struggle to get enough oxygen even though oxygen still makes up roughly the same fraction of the air. The molecules are simply more spread out, so each breath contains fewer of them. Atmospheric pressure falls with height because gravity concentrates most of the atmosphere closer to Earth’s surface.",
+      "beats": [
+        {
+          "headline": "AIR HAS WEIGHT",
+          "body": "Show a vertical column of atmosphere pressing down on Earth’s surface.",
+          "caption": "Air has mass, so gravity gives it weight."
+        },
+        {
+          "headline": "MORE AIR ABOVE YOU",
+          "body": "Highlight the tall atmospheric column above a sea-level observer.",
+          "caption": "Sea level has lots of atmosphere overhead."
+        },
+        {
+          "headline": "CLIMB HIGHER",
+          "body": "Move the observer up a mountain while the overhead column shrinks.",
+          "caption": "Higher up, less atmosphere remains above you."
+        },
+        {
+          "headline": "PRESSURE FALLS",
+          "body": "Animate a pressure gauge decreasing with altitude.",
+          "caption": "Less overhead weight means lower pressure."
+        },
+        {
+          "headline": "AIR GETS THINNER",
+          "body": "Show molecules spreading farther apart at higher altitude.",
+          "caption": "Air density also decreases with altitude."
+        },
+        {
+          "headline": "FEWER MOLECULES PER BREATH",
+          "body": "Compare equal-volume breaths at sea level and high altitude.",
+          "caption": "Each high-altitude breath contains fewer molecules."
+        },
+        {
+          "headline": "GRAVITY SHAPES THE ATMOSPHERE",
+          "body": "End with most atmospheric mass concentrated near Earth.",
+          "caption": "Gravity packs most air near the surface."
+        }
+      ],
+      "stress_release_slot": "1300",
+      "typography_profile": "CIMOS_TYPOGRAPHY_V2_ASS"
     }
   ]
 }
