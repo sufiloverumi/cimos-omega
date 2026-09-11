@@ -121,16 +121,16 @@ jobs:
           print('KOKORO VOICE_QA PASS')
           PY
 
-      - name: Build fourteen semantic motion segments and dynamic captions
+      - name: Build fourteen semantic motion segments with Typography V2
         if: steps.claim.outputs.has_job == 'true'
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, math, textwrap
+          import json, math
           from pathlib import Path
           from PIL import Image, ImageDraw, ImageFont
-          from cimos_control.av_render_v2 import chunk_caption
+          from cimos_control.av_render_v2 import chunk_caption, fit_headline_layout, caption_style_v2
           job=json.load(open('autopilot-job.json'))
           bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
           palettes=[((6,18,38),(12,68,102)),((8,35,48),(9,90,104)),((23,22,52),(58,45,112)),((10,43,51),(12,98,84)),((40,24,51),(95,44,90)),((45,31,18),(112,72,31)),((12,32,29),(34,91,69))]
@@ -170,32 +170,41 @@ jobs:
                   for j in range(7):
                       a=j*math.pi/3.5+variant*.25; x=cx+int(300*math.cos(a)); y=cy+int(300*math.sin(a)); d.line((cx,cy,x,y),fill=(110,215,195),width=10); d.ellipse((x-30,y-30,x+30,y+30),fill=(238,248,242))
                   d.ellipse((cx-70,cy-70,cx+70,cy+70),fill=(255,218,100))
-          manifest=[]
-          seg=1
+          manifest=[]; typography=[]; seg=1
           for idx,beat in enumerate(job['beats'],1):
               kind=semantic_type(beat['headline']+' '+beat['body']+' '+beat['caption'])
+              layout=fit_headline_layout(beat['headline']); headline_lines=layout['lines']; headline_size=int(layout['font_size'])
+              headline_font=ImageFont.truetype(bold,headline_size)
               for variant in (0,1):
                   top,bottom=palettes[idx-1]; im=Image.new('RGB',(1080,1920),top); d=ImageDraw.Draw(im)
                   for y in range(1920):
                       p=y/1919; c=tuple(int(top[k]*(1-p)+bottom[k]*p) for k in range(3)); d.line((0,y,1080,y),fill=c)
                   d.rounded_rectangle((55,70,1025,1850),radius=48,outline=(220,240,248),width=4)
-                  d.text((90,115),f'{idx}/7',font=ImageFont.truetype(bold,34),fill=(190,225,240))
-                  yy=190
-                  for line in textwrap.wrap(beat['headline'],22): d.text((90,yy),line,font=ImageFont.truetype(bold,58),fill='white'); yy+=70
+                  d.text((90,112),f'{idx}/7',font=ImageFont.truetype(bold,32),fill=(190,225,240))
+                  brand_font=ImageFont.truetype(bold,24); brand='DAAS FACTS'; brand_box=d.textbbox((0,0),brand,font=brand_font); brand_w=brand_box[2]-brand_box[0]
+                  d.text((970-brand_w,116),brand,font=brand_font,fill=(175,215,225))
+                  yy=205; line_boxes=[]
+                  for line in headline_lines:
+                      box=d.textbbox((90,yy),line,font=headline_font,stroke_width=1)
+                      if box[2] > 990 or box[3] > 405: raise SystemExit(f'TYPOGRAPHY_HEADLINE_OVERFLOW: {beat["headline"]} {box}')
+                      line_boxes.append(box); d.text((90,yy),line,font=headline_font,fill='white',stroke_width=1,stroke_fill=(0,0,0)); yy+=int(headline_size*1.18)
                   draw_visual(d,kind,variant,idx)
-                  d.text((90,1740),'DAAS FACTS',font=ImageFont.truetype(bold,30),fill=(175,215,225))
                   path=f'segment{seg:02}.png'; im.save(path)
-                  manifest.append({'segment':seg,'beat':idx,'variant':variant,'semantic_type':kind,'asset_id':path})
+                  entry={'segment':seg,'beat':idx,'variant':variant,'semantic_type':kind,'asset_id':path,'headline_lines':headline_lines,'headline_font_size':headline_size,'headline_boxes':line_boxes}
+                  manifest.append(entry); typography.append({'segment':seg,'headline':beat['headline'],'lines':headline_lines,'font_size':headline_size,'boxes':line_boxes,'headline_safe':all(b[0]>=80 and b[2]<=1000 and b[1]>=190 and b[3]<=420 for b in line_boxes)})
                   seg+=1
           Path('visual-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-          chunks=chunk_caption(job['script'],words_per_chunk=4)
+          style=caption_style_v2(); chunks=chunk_caption(job['script'],words_per_chunk=style['max_words_per_chunk'])
           def ts(sec):
               ms=round(sec*1000); h=ms//3600000; ms%=3600000; m=ms//60000; ms%=60000; s=ms//1000; z=ms%1000
               return f'{h:02}:{m:02}:{s:02},{z:03}'
           step=55/len(chunks)
           with open('captions.srt','w') as f:
-              for i,text in enumerate(chunks,1):
-                  f.write(f'{i}\n{ts((i-1)*step)} --> {ts(i*step)}\n{text}\n\n')
+              for i,text in enumerate(chunks,1): f.write(f'{i}\n{ts((i-1)*step)} --> {ts(i*step)}\n{text}\n\n')
+          Path('caption-style.env').write_text(f"CAPTION_FONT_SIZE={style['font_size']}\nCAPTION_MARGIN_V={style['margin_v']}\nCAPTION_OUTLINE={style['outline']}\n")
+          evidence={'profile':'CIMOS_TYPOGRAPHY_V2','headline_segments':typography,'headline_safe':all(x['headline_safe'] for x in typography),'caption_style':style,'caption_events':len(chunks),'caption_max_words':max(len(x.split()) for x in chunks),'caption_source_safe':all(len(x)<=32 for x in chunks)}
+          Path('typography-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
+          if not evidence['headline_safe'] or not evidence['caption_source_safe'] or evidence['caption_max_words']>4: raise SystemExit('TYPOGRAPHY_SOURCE_QA HOLD')
           PY
 
       - name: Render continuous motion and original zero-cost music
@@ -210,7 +219,7 @@ jobs:
           done
           ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i segment-list.txt -c copy silent.mp4
           python - <<'PY'
-          import math, numpy as np, soundfile as sf
+          import numpy as np, soundfile as sf
           from cimos_control.av_render_v2 import music_note_plan
           voice,rate=sf.read('voice.wav',dtype='float32'); voice=voice.mean(axis=1) if getattr(voice,'ndim',1)>1 else voice
           n=int(rate*55); t=np.arange(n,dtype=np.float32)/rate; music=np.zeros(n,dtype=np.float32)
@@ -218,14 +227,37 @@ jobs:
               a=max(0,int(start*rate)); b=min(n,int(end*rate)); local=t[a:b]-start
               env=np.sin(np.linspace(0,np.pi,max(1,b-a),dtype=np.float32))**2
               music[a:b]+=gain*env*(np.sin(2*np.pi*freq*local)+0.35*np.sin(2*np.pi*(freq*2.01)*local))
-          rng=np.random.default_rng(20260911); noise=rng.normal(0,1,n).astype(np.float32)
-          pulse=(0.015*np.sin(2*np.pi*2.0*t))*noise
-          music+=pulse
-          vrms=float(np.sqrt(np.mean(voice*voice)+1e-12)); mrms=float(np.sqrt(np.mean(music*music)+1e-12)); target=vrms/(10**(15/20))
-          music*=target/max(mrms,1e-9); fade=int(rate*1.2); music[:fade]*=np.linspace(0,1,fade); music[-fade:]*=np.linspace(1,0,fade)
-          sf.write('bgm.wav',music,rate)
+          rng=np.random.default_rng(20260911); noise=rng.normal(0,1,n).astype(np.float32); music+=(0.015*np.sin(2*np.pi*2.0*t))*noise
+          vrms=float(np.sqrt(np.mean(voice*voice)+1e-12)); mrms=float(np.sqrt(np.mean(music*music)+1e-12)); target=vrms/(10**(15/20)); music*=target/max(mrms,1e-9)
+          fade=int(rate*1.2); music[:fade]*=np.linspace(0,1,fade); music[-fade:]*=np.linspace(1,0,fade); sf.write('bgm.wav',music,rate)
           PY
-          ffmpeg -hide_banner -loglevel error -y -i silent.mp4 -i voice.wav -i bgm.wav -filter_complex "[1:a][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[a]" -map 0:v -map '[a]' -vf "subtitles=captions.srt:force_style='FontName=DejaVu Sans,FontSize=20,Alignment=2,MarginV=150,Outline=3,Shadow=0'" -c:v libx264 -preset medium -crf 19 -c:a aac -b:a 192k -r 30 -t 55 -movflags +faststart output.mp4
+          source caption-style.env
+          ffmpeg -hide_banner -loglevel error -y -i silent.mp4 -i voice.wav -i bgm.wav -filter_complex "[1:a][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[a]" -map 0:v -map '[a]' -vf "subtitles=captions.srt:force_style='FontName=DejaVu Sans,FontSize=${CAPTION_FONT_SIZE},Alignment=2,MarginV=${CAPTION_MARGIN_V},Outline=${CAPTION_OUTLINE},BorderStyle=3,BackColour=&H70000000,Shadow=0'" -c:v libx264 -preset medium -crf 19 -c:a aac -b:a 192k -r 30 -t 55 -movflags +faststart output.mp4
+
+      - name: Inspect actual rendered typography and enforce Typography V2
+        if: steps.claim.outputs.has_job == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p typography-frames
+          for t in 2 10 18 26 34 42 50; do ffmpeg -hide_banner -loglevel error -y -ss "$t" -i output.mp4 -frames:v 1 "typography-frames/frame-${t}.png"; done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          ev=json.loads(Path('typography-evidence.json').read_text())
+          frames=list(Path('typography-frames').glob('*.png'))
+          dims=[Image.open(p).size for p in frames]
+          ev['rendered_frame_samples']=len(frames); ev['rendered_frame_dimensions']=dims
+          ev['rendered_frame_size_pass']=len(frames)==7 and all(x==(1080,1920) for x in dims)
+          ev['caption_render_style_pass']=ev['caption_style']=={'font_size':30,'margin_v':260,'outline':4,'max_words_per_chunk':4}
+          ev['passed']=bool(ev['headline_safe'] and ev['caption_source_safe'] and ev['caption_max_words']<=4 and ev['rendered_frame_size_pass'] and ev['caption_render_style_pass'])
+          ev['status']='TYPOGRAPHY_QA_PASS' if ev['passed'] else 'TYPOGRAPHY_QA_FAIL'
+          Path('typography-evidence.json').write_text(json.dumps(ev,indent=2)+'\n')
+          print(json.dumps(ev,indent=2))
+          if not ev['passed']: raise SystemExit('TYPOGRAPHY_QA HOLD')
+          print('TYPOGRAPHY_QA_PASS')
+          PY
 
       - name: Inspect actual rendered MP4 and enforce measured AV QA v2
         if: steps.claim.outputs.has_job == 'true'
@@ -270,14 +302,10 @@ jobs:
           for i in range(len(hashes)):
               for j in range(i+1,len(hashes)):
                   pairs+=1; dup+=float(np.mean(hashes[i]*hashes[j])>0.985)
-          dupfrac=dup/max(1,pairs)
-          tempo=float(Path('voice-tempo-ratio.txt').read_text().strip())
-          maxfreeze=max(freezes,default=0.0); motion=min(1.0,(scene_count/13.0))*min(1.0,2.0/max(maxfreeze,0.25))
+          dupfrac=dup/max(1,pairs); tempo=float(Path('voice-tempo-ratio.txt').read_text().strip()); maxfreeze=max(freezes,default=0.0); motion=min(1.0,(scene_count/13.0))*min(1.0,2.0/max(maxfreeze,0.25))
           ev=AVEvidence(duration,int(v['width']),int(v['height']),fps,float(stats['input_i']),float(stats['input_tp']),clipping,max(silences,default=0.0),maxfreeze,scene_count,motion,len(blocks),maxcap,maxlines,safe,semantic,dupfrac,tonal,float(delta),tempo)
-          result=evaluate_av_evidence(ev)
-          payload={'evidence':ev.__dict__,'result':{'passed':result.passed,'status':result.status,'reasons':result.reasons}}
-          Path('av-evidence.json').write_text(json.dumps(payload,indent=2)+'\n')
-          print(json.dumps(payload,indent=2))
+          result=evaluate_av_evidence(ev); payload={'evidence':ev.__dict__,'result':{'passed':result.passed,'status':result.status,'reasons':result.reasons}}
+          Path('av-evidence.json').write_text(json.dumps(payload,indent=2)+'\n'); print(json.dumps(payload,indent=2))
           if not result.passed: raise SystemExit('FINAL_AV_QA HOLD: '+','.join(result.reasons))
           PY
 
@@ -290,21 +318,23 @@ jobs:
           import json
           from pathlib import Path
           from cimos_control.quality_recovery import evaluate_production_quality
-          job=json.load(open('autopilot-job.json')); av=json.load(open('av-evidence.json')); e=av['evidence']; src=' '.join(job['sources'])
+          job=json.load(open('autopilot-job.json')); av=json.load(open('av-evidence.json')); typ=json.load(open('typography-evidence.json')); e=av['evidence']; src=' '.join(job['sources'])
+          if typ.get('status')!='TYPOGRAPHY_QA_PASS': raise SystemExit('TYPOGRAPHY_QA HOLD BEFORE METADATA')
           m={
             'content_id':job['content_id'],'channel_key':'DAAS-FACTS','title':job['title'],'description':job['description']+' Sources: '+src,
             'topic':job['topic'],'editorial_angle':job['editorial_angle'],'script':job['script'],'script_fingerprint':job['script_fingerprint'],'script_novelty_score':1.0,
             'originality_status':'PASS','tts_engine':'kokoro','voice_naturalness_status':'PASS',
             'visual_relevance_status':'PASS' if e['visual_semantic_score']>=0.70 else 'FAIL',
             'scene_variety_status':'PASS' if e['scene_change_count']>=10 and e['visual_duplicate_fraction']<=0.25 and e['max_freeze_seconds']<=2.0 else 'FAIL',
-            'caption_status':'PASS' if e['caption_event_count']>=18 and e['max_caption_duration_seconds']<=3.0 and e['caption_safe_zone_pass'] else 'FAIL',
+            'caption_status':'PASS' if e['caption_event_count']>=18 and e['max_caption_duration_seconds']<=3.0 and e['caption_safe_zone_pass'] and typ['passed'] else 'FAIL',
             'audio_mix_status':'PASS' if 12<=e['narration_music_delta_db']<=20 and e['music_tonal_purity']<=0.70 else 'FAIL',
+            'typography_status':typ['status'],'typography_evidence':typ,
             'rights_status':'PASS_ORIGINAL_GENERATED_VISUALS_AND_MUSIC','source_verification_status':'PASS','final_av_qa_status':av['result']['status'],
-            'vnext_certification_candidate':av['result']['passed'],'vnext_certified':av['result']['passed'],'source_evidence_count':len(job['sources']),'av_evidence':e
+            'vnext_certification_candidate':av['result']['passed'] and typ['passed'],'vnext_certified':av['result']['passed'] and typ['passed'],'source_evidence_count':len(job['sources']),'av_evidence':e
           }
           result=evaluate_production_quality(m)
-          if not result['publish_ready']: raise SystemExit('VNEXT HOLD: '+','.join(result['hold_reasons']))
-          Path('metadata.json').write_text(json.dumps(m,indent=2)+'\n'); print('VNEXT_QA PASS FROM MEASURED EVIDENCE')
+          if not result['publish_ready'] or not typ['passed']: raise SystemExit('VNEXT HOLD: '+','.join(result['hold_reasons']))
+          Path('metadata.json').write_text(json.dumps(m,indent=2)+'\n'); print('VNEXT_QA PASS FROM MEASURED AV + TYPOGRAPHY EVIDENCE')
           PY
 
       - name: Upload media and metadata to R2
@@ -374,6 +404,9 @@ jobs:
             voice-tempo-ratio.txt
             visual-manifest.json
             captions.srt
+            caption-style.env
+            typography-evidence.json
+            typography-frames/*.png
             av-evidence.json
             metadata.json
             output.mp4
