@@ -1,10 +1,13 @@
 from pathlib import Path
 
+import pytest
+
 from cimos_control.av_policy_lock import (
     CANONICAL_AV_PROFILE,
     REQUIRED_EVIDENCE_FIELDS,
     validate_production_workflow_text,
 )
+from cimos_control.autonomous_channel_cell import CellError, validate_cell_config
 
 
 def test_canonical_profile_is_v2_and_fail_closed():
@@ -40,4 +43,30 @@ def test_active_daas_facts_workflow_is_v2_compliant():
     assert result.passed, result.hold_reasons
     assert "av-evidence.json" in workflow
     assert "evaluate_av_evidence" in workflow
-    assert "0.90 <= r <= 1.10" in workflow
+    assert "validate_voice_tempo_ratio" in workflow
+
+
+def _minimal_cell_config(**overrides):
+    config = {
+        "channel_key": "TEST-CHANNEL",
+        "provider": "youtube",
+        "expected_channel_id": "channel-id",
+        "timezone": "America/Los_Angeles",
+        "cadence_local": ["09:15"],
+        "quality": {
+            "min_score": 90,
+            "required_passes": ["final_av_qa_status"],
+        },
+    }
+    config.update(overrides)
+    return config
+
+
+def test_channel_cells_inherit_canonical_v2_when_profile_is_omitted():
+    config = validate_cell_config(_minimal_cell_config())
+    assert config["av_profile"] == CANONICAL_AV_PROFILE
+
+
+def test_channel_cells_reject_legacy_or_unknown_av_profiles():
+    with pytest.raises(CellError, match="unsupported AV profile"):
+        validate_cell_config(_minimal_cell_config(av_profile="CIMOS_AV_QA_V1"))
