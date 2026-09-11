@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from .av_policy_lock import CANONICAL_AV_PROFILE, normalize_av_profile
+
 
 class CellError(RuntimeError):
     pass
@@ -34,6 +36,12 @@ def validate_cell_config(raw: dict[str, Any]) -> dict[str, Any]:
     for key in ("channel_key", "provider", "expected_channel_id", "timezone"):
         if not str(cfg.get(key, "")).strip():
             raise CellError(f"{key} is required")
+    try:
+        cfg["av_profile"] = normalize_av_profile(cfg.get("av_profile"))
+    except ValueError as exc:
+        raise CellError(str(exc)) from exc
+    if cfg["av_profile"] != CANONICAL_AV_PROFILE:
+        raise CellError("non-canonical AV profile is forbidden")
     try: ZoneInfo(str(cfg["timezone"]))
     except ZoneInfoNotFoundError as exc: raise CellError("invalid timezone") from exc
     cadence = cfg.get("cadence_local")
