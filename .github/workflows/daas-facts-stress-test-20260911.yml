@@ -1,0 +1,125 @@
+name: DAAS-Facts AV V2 Stress Test — 2026-09-11
+
+on:
+  schedule:
+    - cron: '30 18 11 9 *' # 11:30 PDT
+    - cron: '0 19 11 9 *'  # 12:00 PDT
+    - cron: '30 19 11 9 *' # 12:30 PDT
+    - cron: '0 20 11 9 *'  # 13:00 PDT
+    - cron: '30 20 11 9 *' # 13:30 PDT
+    - cron: '0 21 11 9 *'  # 14:00 PDT
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Manual fallback slot: 1130,1200,1230,1300,1330,1400'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daas-facts-av-v2-stress-injector
+  cancel-in-progress: false
+
+jobs:
+  inject-one-due-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Date lock and inject exactly one stress-test job
+        id: inject
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_EXPR: ${{ github.event.schedule }}
+          MANUAL_SLOT: ${{ inputs.slot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          target_date = '2026-09-11'
+          now = datetime.now(ZoneInfo('America/Los_Angeles'))
+          if now.date().isoformat() != target_date:
+              print(f'DATE_LOCK: {now.isoformat()} is outside {target_date}; no action')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                  fh.write('changed=false\n')
+              raise SystemExit(0)
+
+          cron_to_slot = {
+              '30 18 11 9 *': '1130',
+              '0 19 11 9 *': '1200',
+              '30 19 11 9 *': '1230',
+              '0 20 11 9 *': '1300',
+              '30 20 11 9 *': '1330',
+              '0 21 11 9 *': '1400',
+          }
+          slot = (os.environ.get('MANUAL_SLOT') or '').strip()
+          if not slot:
+              slot = cron_to_slot.get((os.environ.get('SCHEDULE_EXPR') or '').strip(), '')
+          if slot not in {'1130','1200','1230','1300','1330','1400'}:
+              raise SystemExit(f'INVALID_OR_UNKNOWN_SLOT: {slot!r}')
+
+          stress_path = Path('ops/daas_facts_stress_test_20260911.json')
+          queue_path = Path('ops/daas_facts_autopilot_queue.json')
+          stress = json.loads(stress_path.read_text(encoding='utf-8'))
+          queue_doc = json.loads(queue_path.read_text(encoding='utf-8'))
+          job_id = f'FACTS-STRESS-20260911-{slot}'
+          jobs = {job['job_id']: job for job in stress['jobs']}
+          if job_id not in jobs:
+              raise SystemExit(f'MISSING_STRESS_JOB: {job_id}')
+
+          existing = {job['job_id'] for job in queue_doc['queue']}
+          if job_id in existing:
+              print(f'IDEMPOTENT: {job_id} already present')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+                  fh.write('changed=false\n')
+                  fh.write(f'job_id={job_id}\n')
+              raise SystemExit(0)
+
+          job = jobs[job_id]
+          not_before = datetime.fromisoformat(job['not_before'])
+          if now < not_before:
+              raise SystemExit(f'EARLY_RELEASE_BLOCKED: now={now.isoformat()} not_before={not_before.isoformat()}')
+
+          queue_doc['queue'].append(job)
+          queue_path.write_text(json.dumps(queue_doc, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write('changed=true\n')
+              fh.write(f'job_id={job_id}\n')
+          print(f'INJECTED {job_id} at {now.isoformat()} with profile={stress["av_profile"]}')
+          PY
+
+      - name: Commit queue injection to main
+        if: steps.inject.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Ω PRIME CIMOS'
+          git config user.email 'actions@users.noreply.github.com'
+          git add ops/daas_facts_autopilot_queue.json
+          git commit -m "ops: inject ${{ steps.inject.outputs.job_id }}"
+          git push origin HEAD:main
+
+      - name: Confirm production trigger contract
+        if: steps.inject.outputs.changed == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Queued ${{ steps.inject.outputs.job_id }}."
+          echo "The queue commit changes ops/daas_facts_autopilot_queue.json, which triggers the canonical DAAS-Facts Autonomous Production Cell."
+          echo "CIMOS_AV_QA_V2 remains mandatory and publish stays fail-closed."
