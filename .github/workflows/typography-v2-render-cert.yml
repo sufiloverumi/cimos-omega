@@ -73,9 +73,10 @@ jobs:
         run: |
           set -euo pipefail
           rm -f cert-list.txt
-          for i in $(seq -w 1 7); do
-            ffmpeg -hide_banner -loglevel error -y -loop 1 -i "cert-${i}.png" -t 7.857143 -vf "scale=1240:2204,zoompan=z='1.045+0.025*sin(on/12)':x='iw/2-(iw/zoom/2)+35*sin(on/18)':y='ih/2-(ih/zoom/2)+45*cos(on/21)':d=236:s=1080x1920:fps=30,format=yuv420p" -c:v libx264 -preset fast -crf 19 "cert-${i}.mp4"
-            printf "file 'cert-%s.mp4'\n" "$i" >> cert-list.txt
+          for i in $(seq 1 7); do
+            idx="$(printf '%02d' "$i")"
+            ffmpeg -hide_banner -loglevel error -y -loop 1 -i "cert-${idx}.png" -t 7.857143 -vf "scale=1240:2204,zoompan=z='1.045+0.025*sin(on/12)':x='iw/2-(iw/zoom/2)+35*sin(on/18)':y='ih/2-(ih/zoom/2)+45*cos(on/21)':d=236:s=1080x1920:fps=30,format=yuv420p" -c:v libx264 -preset fast -crf 19 "cert-${idx}.mp4"
+            printf "file 'cert-%s.mp4'\n" "$idx" >> cert-list.txt
           done
           ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i cert-list.txt -c copy cert-silent.mp4
           source cert-style.env
