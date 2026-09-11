@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from cimos_control.monetization_gate import OpportunityEvidence, score_opportunity
+
 
 class AutopilotError(RuntimeError):
     pass
@@ -28,6 +30,38 @@ def _content_id(job: dict[str, Any]) -> str:
     )
     digest = hashlib.sha256(material.encode("utf-8")).hexdigest()[:12].upper()
     return f"CIMOS-FACTS-AUTO-{digest}"
+
+
+def _apply_monetization_gate(job: dict[str, Any]) -> None:
+    if job.get("test_fixture") is True:
+        job["monetization_score"] = None
+        job["monetization_decision"] = "TEST_FIXTURE"
+        return
+    raw = job.get("monetization_evidence")
+    if not isinstance(raw, dict):
+        raise AutopilotError("monetization_evidence is required for production jobs")
+    required = (
+        "demand",
+        "hook",
+        "utility",
+        "novelty",
+        "source_authority",
+        "visual_potential",
+        "channel_fit",
+    )
+    missing = [key for key in required if key not in raw]
+    if missing:
+        raise AutopilotError("monetization_evidence missing: " + ",".join(missing))
+    try:
+        decision = score_opportunity(OpportunityEvidence(**{key: raw[key] for key in required}))
+    except (TypeError, ValueError) as exc:
+        raise AutopilotError(f"invalid monetization_evidence: {exc}") from exc
+    job["monetization_score"] = decision.score
+    job["monetization_decision"] = decision.decision
+    if decision.decision != "PRODUCE":
+        raise AutopilotError(
+            f"MONETIZATION_GATE HOLD: score={decision.score:.2f} decision={decision.decision}"
+        )
 
 
 def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
@@ -76,6 +110,7 @@ def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
             raise AutopilotError("not_before must be ISO 8601") from exc
         if parsed.tzinfo is None:
             raise AutopilotError("not_before must include a timezone")
+    _apply_monetization_gate(job)
     job["channel_key"] = "DAAS-FACTS"
     job["word_count"] = word_count
     job["content_id"] = _content_id(job)
@@ -96,7 +131,12 @@ def select_next_job(
     if current.tzinfo is None:
         current = current.replace(tzinfo=timezone.utc)
     for raw in queue:
-        job = validate_job(raw)
+        try:
+            job = validate_job(raw)
+        except AutopilotError as exc:
+            if "MONETIZATION_GATE HOLD" in str(exc) or "monetization_evidence" in str(exc):
+                continue
+            raise
         if job["job_id"] in published:
             continue
         not_before = str(job.get("not_before", "")).strip()
