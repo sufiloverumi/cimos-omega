@@ -1,0 +1,83 @@
+name: CIMOS Typography V2 ASS Pixel Certification
+
+on:
+  push:
+    paths:
+      - '.github/workflows/typography-v2-ass-pixel-cert.yml'
+      - 'src/cimos_control/av_render_v2.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pixel-certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install render runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -e .
+      - name: Build native 1080x1920 typography fixture
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          from cimos_control.av_render_v2 import build_ass_captions_v2, fit_headline_layout
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          im=Image.new('RGB',(1080,1920),(10,31,56)); d=ImageDraw.Draw(im)
+          d.rounded_rectangle((55,70,1025,1850),radius=48,outline=(220,240,248),width=4)
+          d.text((90,112),'1/7',font=ImageFont.truetype(bold,32),fill=(190,225,240))
+          brand='DAAS FACTS'; bf=ImageFont.truetype(bold,24); bb=d.textbbox((0,0),brand,font=bf); d.text((970-(bb[2]-bb[0]),116),brand,font=bf,fill=(175,215,225))
+          layout=fit_headline_layout('WHY CLOUDS CAN WEIGH MILLIONS OF POUNDS'); f=ImageFont.truetype(bold,int(layout['font_size'])); y=205
+          for line in layout['lines']:
+              d.text((90,y),line,font=f,fill='white',stroke_width=1,stroke_fill='black'); y+=int(layout['font_size']*1.18)
+          d.ellipse((290,690,790,1190),outline=(120,220,230),width=14); d.line((240,1330,840,1330),fill=(255,218,100),width=12)
+          im.save('base.png')
+          Path('captions.ass').write_text(build_ass_captions_v2([('0:00:00.00','0:00:05.00','CAPTION SAFE ZONE')]),encoding='utf-8')
+          PY
+      - name: Render actual ASS caption
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -loop 1 -i base.png -f lavfi -i anullsrc=r=44100:cl=mono -vf "subtitles=captions.ass" -c:v libx264 -preset fast -crf 10 -pix_fmt yuv420p -c:a aac -shortest -t 5 cert.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 2 -i cert.mp4 -frames:v 1 rendered.png
+      - name: Measure rendered caption pixel bounds
+        run: |
+          python - <<'PY'
+          import json
+          import numpy as np
+          from PIL import Image
+          base=np.asarray(Image.open('base.png').convert('RGB'),dtype=np.int16)
+          out=np.asarray(Image.open('rendered.png').convert('RGB'),dtype=np.int16)
+          delta=np.max(np.abs(out-base),axis=2)
+          mask=delta>80
+          ys,xs=np.where(mask)
+          if not len(xs): raise SystemExit('NO_CAPTION_PIXELS_DETECTED')
+          # Ignore codec edge noise by keeping rows/columns with meaningful changed-pixel mass.
+          row_counts=np.bincount(ys,minlength=1920); col_counts=np.bincount(xs,minlength=1080)
+          good_y=np.where(row_counts>20)[0]; good_x=np.where(col_counts>10)[0]
+          if not len(good_y) or not len(good_x): raise SystemExit('NO_STABLE_CAPTION_BOUNDS')
+          box=[int(good_x.min()),int(good_y.min()),int(good_x.max()+1),int(good_y.max()+1)]
+          x1,y1,x2,y2=box; w=x2-x1; h=y2-y1
+          headline_overlap=int(mask[:500].sum())
+          pass_zone=(1200<=y1<=1650 and y2<=1750 and 100<=w<=950 and 35<=h<=180 and headline_overlap<150)
+          payload={'profile':'CIMOS_TYPOGRAPHY_V2_ASS','caption_bbox':box,'caption_width':w,'caption_height':h,'headline_zone_changed_pixels':headline_overlap,'video_size':[1080,1920],'passed':pass_zone,'status':'TYPOGRAPHY_PIXEL_CERT_PASS' if pass_zone else 'TYPOGRAPHY_PIXEL_CERT_FAIL'}
+          open('pixel-cert.json','w').write(json.dumps(payload,indent=2)+'\n'); print(json.dumps(payload,indent=2))
+          if not pass_zone: raise SystemExit('TYPOGRAPHY_PIXEL_CERT_FAIL')
+          PY
+      - name: Preserve pixel certification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: typography-v2-ass-pixel-cert-${{ github.run_id }}
+          path: |
+            base.png
+            rendered.png
+            cert.mp4
+            captions.ass
+            pixel-cert.json
+          retention-days: 30
