@@ -1,0 +1,133 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import tempfile
+from pathlib import Path
+from typing import Any
+
+
+class AutopilotError(RuntimeError):
+    pass
+
+
+def _normalized(text: object) -> str:
+    return " ".join(str(text or "").strip().lower().split())
+
+
+def _content_id(job: dict[str, Any]) -> str:
+    material = "|".join(
+        [
+            _normalized(job.get("job_id")),
+            _normalized(job.get("topic")),
+            _normalized(job.get("editorial_angle")),
+            _normalized(job.get("script")),
+        ]
+    )
+    digest = hashlib.sha256(material.encode("utf-8")).hexdigest()[:12].upper()
+    return f"CIMOS-FACTS-AUTO-{digest}"
+
+
+def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(raw, dict):
+        raise AutopilotError("job must be an object")
+    job = dict(raw)
+    if str(job.get("channel_key", "")).strip().upper() != "DAAS-FACTS":
+        raise AutopilotError("job channel must be DAAS-FACTS")
+    job_id = str(job.get("job_id", "")).strip()
+    if not job_id:
+        raise AutopilotError("job_id is required")
+    script = str(job.get("script", "")).strip()
+    word_count = len(script.split())
+    if not 130 <= word_count <= 150:
+        raise AutopilotError(f"script must contain 130-150 words; got {word_count}")
+    hook = str(job.get("hook", "")).strip()
+    if not hook:
+        raise AutopilotError("hook is required")
+    if len(hook.split()) > 14:
+        raise AutopilotError("hook must stay concise")
+    sources = job.get("sources")
+    if not isinstance(sources, list) or len([x for x in sources if str(x).strip()]) < 2:
+        raise AutopilotError("at least two source references are required")
+    beats = job.get("beats")
+    if not isinstance(beats, list) or len(beats) != 7:
+        raise AutopilotError("exactly seven semantic beats are required")
+    signatures: set[str] = set()
+    for index, beat in enumerate(beats, start=1):
+        if not isinstance(beat, dict):
+            raise AutopilotError(f"beat {index} must be an object")
+        for key in ("headline", "body", "caption"):
+            if not str(beat.get(key, "")).strip():
+                raise AutopilotError(f"beat {index} missing {key}")
+        signature = _normalized(f"{beat['headline']} {beat['body']} {beat['caption']}")
+        if signature in signatures:
+            raise AutopilotError("scene beat collision")
+        signatures.add(signature)
+    for key in ("topic", "editorial_angle", "title", "description"):
+        if not str(job.get(key, "")).strip():
+            raise AutopilotError(f"{key} is required")
+    job["channel_key"] = "DAAS-FACTS"
+    job["word_count"] = word_count
+    job["content_id"] = _content_id(job)
+    job["script_fingerprint"] = hashlib.sha256(_normalized(script).encode("utf-8")).hexdigest()
+    return job
+
+
+def select_next_job(queue: list[dict[str, Any]], state: dict[str, Any]) -> dict[str, Any] | None:
+    published = state.get("published", {}) if isinstance(state, dict) else {}
+    if not isinstance(published, dict):
+        raise AutopilotError("state.published must be an object")
+    for raw in queue:
+        job = validate_job(raw)
+        if job["job_id"] not in published:
+            return job
+    return None
+
+
+def _atomic_write(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, indent=2, sort_keys=True)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, path)
+    finally:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+
+
+def mark_published(state_path: Path, job_id: str, video_id: str, content_id: str) -> dict[str, Any]:
+    try:
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        state = {"published": {}}
+    if not isinstance(state, dict):
+        raise AutopilotError("state must be an object")
+    published = state.setdefault("published", {})
+    if not isinstance(published, dict):
+        raise AutopilotError("state.published must be an object")
+    job_id = str(job_id).strip()
+    video_id = str(video_id).strip()
+    content_id = str(content_id).strip()
+    if not job_id or not video_id or not content_id:
+        raise AutopilotError("job_id, video_id and content_id are required")
+    existing = published.get(job_id)
+    record = {"video_id": video_id, "content_id": content_id}
+    if existing is not None:
+        if existing != record:
+            raise AutopilotError("published state collision")
+        return existing
+    for other_job, other in published.items():
+        if isinstance(other, dict) and (
+            other.get("video_id") == video_id or other.get("content_id") == content_id
+        ):
+            raise AutopilotError(f"published state collision with {other_job}")
+    published[job_id] = record
+    _atomic_write(state_path, state)
+    return record

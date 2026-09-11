@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "queue": [
+    {
+      "job_id": "FACTS-PILOT-20260911-0915",
+      "channel_key": "DAAS-FACTS",
+      "topic": "Why stars twinkle while planets usually look steadier",
+      "editorial_angle": "Explain atmospheric scintillation by contrasting point-like stars with the apparent disks of planets",
+      "hook": "Why do stars twinkle while planets usually shine more steadily?",
+      "title": "Why Stars Twinkle but Planets Usually Don’t",
+      "description": "An evergreen explanation of atmospheric scintillation. Sources: NASA GSFC educational astronomy resources.",
+      "sources": [
+        "https://imagine.gsfc.nasa.gov/ask_astro/night_sky.html",
+        "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question26.html"
+      ],
+      "script": "Why do stars twinkle while planets usually shine more steadily? Starlight travels an enormous distance, but a star still appears to us as a tiny point of light. As that narrow beam crosses Earth’s atmosphere, moving layers of air with different temperatures and densities bend the light by slightly different amounts. Those rapid changes make the star seem to shift in brightness and position, creating the familiar twinkle. Planets are much closer and appear as tiny disks rather than perfect points. Light from different parts of that disk passes through slightly different patches of atmosphere. The distortions partly average one another out, so a planet usually looks steadier. Near the horizon, both can shimmer more because their light travels through more atmosphere. The sky is not flickering the stars; our moving atmosphere is reshaping the light before it reaches your eyes.",
+      "beats": [
+        {"headline":"STAR OR PLANET?","body":"Open on two bright objects in a clean night sky: one visibly flickering, one steady.","caption":"Stars often twinkle more than planets."},
+        {"headline":"A TINY POINT OF LIGHT","body":"Show distant starlight narrowing into a point as it approaches Earth.","caption":"A distant star appears almost point-like."},
+        {"headline":"MOVING AIR LAYERS","body":"Visualize stacked atmospheric layers with subtle temperature-driven motion.","caption":"Moving air layers bend incoming light."},
+        {"headline":"RAPID BENDING","body":"Animate a narrow light path shifting slightly through the atmosphere.","caption":"Small changes make brightness and position fluctuate."},
+        {"headline":"PLANETS LOOK LIKE DISKS","body":"Contrast a tiny apparent planetary disk with a point-like star.","caption":"A planet contributes light across a tiny disk."},
+        {"headline":"DISTORTIONS AVERAGE OUT","body":"Show several nearby light paths combining into a steadier signal.","caption":"Different paths partly average the distortion."},
+        {"headline":"MORE AIR, MORE SHIMMER","body":"End with a horizon view showing a longer atmospheric path.","caption":"Near the horizon, light crosses more atmosphere."}
+      ]
+    },
+    {
+      "job_id": "FACTS-PILOT-20260911-1500",
+      "channel_key": "DAAS-FACTS",
+      "topic": "Why sound travels faster through water than air",
+      "editorial_angle": "Use particle spacing and compressibility to explain how material properties change sound speed",
+      "hook": "Why does sound travel faster through water than through air?",
+      "title": "Why Sound Travels Faster Underwater",
+      "description": "An evergreen explanation of sound propagation in water and air. Sources: NOAA Ocean Service and NOAA Fisheries.",
+      "sources": [
+        "https://www.fisheries.noaa.gov/insight/understanding-sound-ocean",
+        "https://oceanservice.noaa.gov/facts/sound.html"
+      ],
+      "script": "Why does sound travel faster through water than through air? Sound is a mechanical wave, so it moves by passing vibrations from particle to particle. In air, molecules are relatively far apart and the material is easy to compress. In water, molecules are packed much closer together and the liquid is far less compressible. That lets pressure disturbances transfer through the material more quickly. At ordinary conditions, sound travels roughly four times faster in seawater than in air, although the exact speed changes with temperature, pressure, and salinity. Faster travel does not mean underwater sound always seems clearer to humans. Our ears evolved mainly for air, and sound can reflect, bend, and spread in complicated ways underwater. Whales and sonar systems exploit this efficient transmission over long distances. The key idea is simple: sound speed depends on the physical properties of the material carrying the vibration.",
+      "beats": [
+        {"headline":"AIR VS WATER","body":"Split-screen air and underwater environments with one pulse starting at the same time.","caption":"The same sound wave moves differently in different materials."},
+        {"headline":"SOUND NEEDS A MEDIUM","body":"Show a vibration passing from particle to particle as a pressure wave.","caption":"Sound is a mechanical wave."},
+        {"headline":"AIR IS COMPRESSIBLE","body":"Depict widely spaced air molecules compressing and expanding.","caption":"Air molecules are relatively far apart."},
+        {"headline":"WATER IS DENSER","body":"Show closely packed water molecules transferring a pressure pulse.","caption":"Water transfers pressure disturbances more quickly."},
+        {"headline":"ABOUT FOUR TIMES FASTER","body":"Animate two timing tracks with the water pulse arriving first.","caption":"Sound is roughly four times faster in seawater than air."},
+        {"headline":"CONDITIONS STILL MATTER","body":"Show temperature, pressure, and salinity controls affecting a wave path.","caption":"Temperature, pressure, and salinity change the exact speed."},
+        {"headline":"MATERIAL PROPERTIES WIN","body":"Finish with a clean comparison of the two media and wave speeds.","caption":"Sound speed depends on the medium carrying the vibration."}
+      ]
+    },
+    {
+      "job_id": "FACTS-PILOT-20260911-2100",
+      "channel_key": "DAAS-FACTS",
+      "topic": "Why Earth’s axial tilt causes the seasons",
+      "editorial_angle": "Correct the common distance misconception by visualizing sunlight angle and daylight duration",
+      "hook": "Why is summer not caused by Earth being closest to the Sun?",
+      "title": "What Really Causes Earth’s Seasons",
+      "description": "An evergreen explanation of Earth’s axial tilt and the seasons. Sources: NASA Space Place and NASA Glenn educational resources.",
+      "sources": [
+        "https://spaceplace.nasa.gov/seasons/en/",
+        "https://www.grc.nasa.gov/www/k-12/Aero2000/studweb/glossary/aphelion.html"
+      ],
+      "script": "Why is summer not caused by Earth being closest to the Sun? Earth’s seasons come mainly from the planet’s axial tilt, about twenty-three and a half degrees. As Earth travels around the Sun, that tilted axis keeps nearly the same orientation in space. During part of the orbit, the Northern Hemisphere tilts toward the Sun. Sunlight then strikes it more directly, and the days are longer, producing more daily heating. Six months later, that hemisphere tilts away, sunlight arrives at a lower angle, and days are shorter. Meanwhile, the Southern Hemisphere experiences the opposite season. Earth’s orbit is slightly elliptical, but the distance change is not the main driver. In fact, Earth reaches perihelion, its closest point to the Sun, during Northern Hemisphere winter. Seasons are therefore a geometry story: tilt changes both the angle of sunlight and the length of daylight across the year.",
+      "beats": [
+        {"headline":"NOT JUST DISTANCE","body":"Open with Earth orbiting the Sun and a large question mark over the distance idea.","caption":"Seasons are not mainly caused by Earth-Sun distance."},
+        {"headline":"EARTH IS TILTED","body":"Show Earth’s axis leaning about 23.5 degrees relative to its orbit.","caption":"Earth’s axis is tilted about 23.5 degrees."},
+        {"headline":"THE AXIS KEEPS ITS DIRECTION","body":"Animate Earth at several orbital positions with the axis pointing the same way.","caption":"The tilted axis keeps nearly the same orientation in space."},
+        {"headline":"MORE DIRECT SUNLIGHT","body":"Show Northern Hemisphere sunlight arriving at a steeper angle during its summer.","caption":"More direct sunlight delivers more energy per area."},
+        {"headline":"LONGER DAYS","body":"Visualize a longer daylight arc across a northern latitude.","caption":"Summer also brings longer daylight."},
+        {"headline":"HEMISPHERES SWITCH","body":"Move Earth six months around its orbit and highlight the opposite hemisphere.","caption":"Six months later, the hemispheres trade seasons."},
+        {"headline":"SEASONS ARE GEOMETRY","body":"Close on tilt, sunlight angle, and day length together in one diagram.","caption":"Tilt changes both sunlight angle and daylight duration."}
+      ]
+    }
+  ]
+}
