@@ -61,6 +61,16 @@ jobs:
           else:
               raise SystemExit('TIKTOK_NO_PRIVACY_OPTIONS')
 
+          try:
+              with urllib.request.urlopen(media,timeout=180) as r:
+                  video=r.read()
+          except urllib.error.HTTPError as e:
+              payload=e.read().decode(errors='replace')
+              raise SystemExit(f'MEDIA_DOWNLOAD_HTTP_{e.code}: {payload[:1000]}')
+          size=len(video)
+          if size <= 0:
+              raise SystemExit('TIKTOK_MEDIA_EMPTY')
+
           init=api_post('https://open.tiktokapis.com/v2/post/publish/video/init/', {
               'post_info': {
                   'title': title,
@@ -69,14 +79,40 @@ jobs:
                   'disable_comment': False,
                   'disable_stitch': False,
               },
-              'source_info': {'source':'PULL_FROM_URL','video_url':media},
+              'source_info': {
+                  'source':'FILE_UPLOAD',
+                  'video_size': size,
+                  'chunk_size': size,
+                  'total_chunk_count': 1,
+              },
           })
           err=init.get('error') or {}
           if err.get('code') not in (None,'ok'):
               raise SystemExit('TIKTOK_INIT_FAILED '+json.dumps(err))
-          publish_id=str((init.get('data') or {}).get('publish_id') or '')
-          if not publish_id:
-              raise SystemExit('TIKTOK_PUBLISH_ID_MISSING')
+          init_data=init.get('data') or {}
+          publish_id=str(init_data.get('publish_id') or '')
+          upload_url=str(init_data.get('upload_url') or '')
+          if not publish_id or not upload_url:
+              raise SystemExit('TIKTOK_PUBLISH_ID_OR_UPLOAD_URL_MISSING')
+
+          put=urllib.request.Request(
+              upload_url,
+              data=video,
+              headers={
+                  'Content-Type':'video/mp4',
+                  'Content-Length':str(size),
+                  'Content-Range':f'bytes 0-{size-1}/{size}',
+              },
+              method='PUT',
+          )
+          try:
+              with urllib.request.urlopen(put,timeout=300) as r:
+                  upload_status=r.status
+          except urllib.error.HTTPError as e:
+              payload=e.read().decode(errors='replace')
+              raise SystemExit(f'TIKTOK_UPLOAD_HTTP_{e.code}: {payload[:2000]}')
+          if upload_status not in (200,201,204):
+              raise SystemExit(f'TIKTOK_UPLOAD_UNEXPECTED_STATUS {upload_status}')
 
           final=None
           for _ in range(20):
@@ -93,7 +129,7 @@ jobs:
           if state != 'PUBLISH_COMPLETE':
               raise SystemExit('TIKTOK_PROVIDER_NOT_VERIFIED '+json.dumps(final or {}))
 
-          evidence={'provider':'tiktok','channel_key':'MILLIONLUXURY9_TIKTOK','creator_info':creator,'publish_id':publish_id,'status':final,'privacy_level':privacy_level,'media_url':media}
+          evidence={'provider':'tiktok','channel_key':'MILLIONLUXURY9_TIKTOK','creator_info':creator,'publish_id':publish_id,'upload_http_status':upload_status,'status':final,'privacy_level':privacy_level,'media_url':media}
           with open('native-tiktok-evidence.json','w') as f: json.dump(evidence,f,indent=2)
           print('TIKTOK_PROVIDER_VERIFIED', publish_id)
           PY
