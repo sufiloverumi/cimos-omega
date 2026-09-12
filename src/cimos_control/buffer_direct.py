@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Mapping
 
 
 BUFFER_API_URL = "https://api.buffer.com"
@@ -18,6 +20,46 @@ class BufferPostEvidence:
     post_id: str
     status: str
     external_link: str | None
+
+
+@dataclass(frozen=True)
+class BufferRateLimitInfo:
+    window: str | None
+    retry_after_seconds: int | None
+    remaining: int | None
+    raw_rate_limit: str | None
+
+
+def parse_rate_limit_error(body: str, headers: Mapping[str, str]) -> BufferRateLimitInfo:
+    window = None
+    try:
+        payload = json.loads(body or "{}")
+        errors = payload.get("errors") or []
+        if errors:
+            window = ((errors[0].get("extensions") or {}).get("window"))
+    except (ValueError, TypeError, AttributeError):
+        pass
+
+    retry_raw = headers.get("Retry-After") or headers.get("retry-after")
+    retry_after = int(retry_raw) if str(retry_raw or "").isdigit() else None
+    raw_rate_limit = headers.get("RateLimit") or headers.get("ratelimit")
+    remaining = None
+    if raw_rate_limit:
+        match = re.search(r"(?:^|;)\s*r=(\d+)", raw_rate_limit)
+        if match:
+            remaining = int(match.group(1))
+    return BufferRateLimitInfo(
+        window=window,
+        retry_after_seconds=retry_after,
+        remaining=remaining,
+        raw_rate_limit=raw_rate_limit,
+    )
+
+
+def should_retry_rate_limit(window: str | None, retry_after_seconds: int | None, *, max_wait_seconds: int = 900) -> bool:
+    if window != "15m" or retry_after_seconds is None:
+        return False
+    return 0 < retry_after_seconds <= max_wait_seconds
 
 
 def build_create_post_query(channel_key: str, text: str, media_url: str) -> str:
