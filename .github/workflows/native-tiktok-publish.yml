@@ -1,0 +1,103 @@
+name: Native TikTok Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      media_url:
+        description: Public HTTPS MP4 URL
+        required: true
+        type: string
+      title:
+        description: TikTok caption
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-tiktok-millionluxury9
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+      MEDIA_URL: ${{ inputs.media_url }}
+      TITLE: ${{ inputs.title }}
+    steps:
+      - name: Validate authorization and media
+        run: |
+          test -n "$TIKTOK_ACCESS_TOKEN" || { echo 'TIKTOK_ACCESS_TOKEN_MISSING'; exit 2; }
+          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 3;; esac
+      - name: Direct post using TikTok Content Posting API
+        run: |
+          python - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+
+          token=os.environ['TIKTOK_ACCESS_TOKEN']; media=os.environ['MEDIA_URL']; title=os.environ['TITLE']
+          headers={'Authorization':f'Bearer {token}','Content-Type':'application/json; charset=UTF-8'}
+
+          def api_post(url, body):
+              req=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers,method='POST')
+              try:
+                  with urllib.request.urlopen(req,timeout=90) as r:
+                      return json.loads(r.read().decode())
+              except urllib.error.HTTPError as e:
+                  payload=e.read().decode(errors='replace')
+                  raise SystemExit(f'TIKTOK_HTTP_{e.code}: {payload[:2000]}')
+
+          creator=api_post('https://open.tiktokapis.com/v2/post/publish/creator_info/query/', {})
+          err=creator.get('error') or {}
+          if err.get('code') not in (None,'ok'):
+              raise SystemExit('TIKTOK_CREATOR_INFO_FAILED '+json.dumps(err))
+          data=creator.get('data') or {}
+          privacy=list(data.get('privacy_level_options') or [])
+          if 'PUBLIC_TO_EVERYONE' in privacy:
+              privacy_level='PUBLIC_TO_EVERYONE'
+          elif privacy:
+              privacy_level=privacy[0]
+          else:
+              raise SystemExit('TIKTOK_NO_PRIVACY_OPTIONS')
+
+          init=api_post('https://open.tiktokapis.com/v2/post/publish/video/init/', {
+              'post_info': {
+                  'title': title,
+                  'privacy_level': privacy_level,
+                  'disable_duet': False,
+                  'disable_comment': False,
+                  'disable_stitch': False,
+              },
+              'source_info': {'source':'PULL_FROM_URL','video_url':media},
+          })
+          err=init.get('error') or {}
+          if err.get('code') not in (None,'ok'):
+              raise SystemExit('TIKTOK_INIT_FAILED '+json.dumps(err))
+          publish_id=str((init.get('data') or {}).get('publish_id') or '')
+          if not publish_id:
+              raise SystemExit('TIKTOK_PUBLISH_ID_MISSING')
+
+          final=None
+          for _ in range(20):
+              time.sleep(6)
+              status=api_post('https://open.tiktokapis.com/v2/post/publish/status/fetch/', {'publish_id':publish_id})
+              err=status.get('error') or {}
+              if err.get('code') not in (None,'ok'):
+                  raise SystemExit('TIKTOK_STATUS_FAILED '+json.dumps(err))
+              final=status
+              state=str((status.get('data') or {}).get('status') or '')
+              if state in {'PUBLISH_COMPLETE','FAILED'}:
+                  break
+          state=str(((final or {}).get('data') or {}).get('status') or '')
+          if state != 'PUBLISH_COMPLETE':
+              raise SystemExit('TIKTOK_PROVIDER_NOT_VERIFIED '+json.dumps(final or {}))
+
+          evidence={'provider':'tiktok','channel_key':'MILLIONLUXURY9_TIKTOK','creator_info':creator,'publish_id':publish_id,'status':final,'privacy_level':privacy_level,'media_url':media}
+          with open('native-tiktok-evidence.json','w') as f: json.dump(evidence,f,indent=2)
+          print('TIKTOK_PROVIDER_VERIFIED', publish_id)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-tiktok-evidence
+          path: native-tiktok-evidence.json
