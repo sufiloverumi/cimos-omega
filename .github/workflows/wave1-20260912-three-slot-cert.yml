@@ -1,0 +1,127 @@
+name: Wave 1 Three-Slot Certification 2026-09-12
+
+on:
+  schedule:
+    - cron: '15 22 12 9 *'
+    - cron: '30 22 12 9 *'
+    - cron: '45 22 12 9 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wave1-three-slot-cert-20260912
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 22 12 9 *' || github.event.schedule == '30 22 12 9 *' || github.event.schedule == '45 22 12 9 *'
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      MEDIA_URL: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/autopilot/daas-facts/CIMOS-FACTS-AUTO-AF6A8BADBFE0/34621816026/video.mp4
+    steps:
+      - name: Resolve slot
+        id: slot
+        shell: bash
+        run: |
+          case "${{ github.event.schedule }}" in
+            '15 22 12 9 *'|'')
+              echo 'channel=DAAS_FACTS_YOUTUBE' >> "$GITHUB_OUTPUT"
+              echo 'channel_id=6a8c9882ccaf649a670b673c' >> "$GITHUB_OUTPUT"
+              echo 'platform=youtube' >> "$GITHUB_OUTPUT"
+              echo 'label=3:15 PM PT' >> "$GITHUB_OUTPUT"
+              ;;
+            '30 22 12 9 *')
+              echo 'channel=ROYAL7_FACEBOOK' >> "$GITHUB_OUTPUT"
+              echo 'channel_id=6a8c952cccaf649a670b374f' >> "$GITHUB_OUTPUT"
+              echo 'platform=facebook' >> "$GITHUB_OUTPUT"
+              echo 'label=3:30 PM PT' >> "$GITHUB_OUTPUT"
+              ;;
+            '45 22 12 9 *')
+              echo 'channel=MILLIONLUXURY9_TIKTOK' >> "$GITHUB_OUTPUT"
+              echo 'channel_id=6a8c76c5ccaf649a6709c11d' >> "$GITHUB_OUTPUT"
+              echo 'platform=tiktok' >> "$GITHUB_OUTPUT"
+              echo 'label=3:45 PM PT' >> "$GITHUB_OUTPUT"
+              ;;
+            *) echo 'UNKNOWN_SLOT'; exit 2;;
+          esac
+      - name: Verify credential and media
+        run: |
+          test -n "$BUFFER_API_KEY" || { echo 'BUFFER_API_KEY_MISSING'; exit 3; }
+          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_INVALID'; exit 4;; esac
+      - name: Publish exact Wave 1 slot via Buffer
+        env:
+          CHANNEL: ${{ steps.slot.outputs.channel }}
+          CHANNEL_ID: ${{ steps.slot.outputs.channel_id }}
+          PLATFORM: ${{ steps.slot.outputs.platform }}
+          SLOT_LABEL: ${{ steps.slot.outputs.label }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+
+          api_key = os.environ['BUFFER_API_KEY']
+          media = os.environ['MEDIA_URL']
+          channel = os.environ['CHANNEL']
+          channel_id = os.environ['CHANNEL_ID']
+          platform = os.environ['PLATFORM']
+          slot = os.environ['SLOT_LABEL']
+          text = 'Why stars twinkle but planets usually do not. NASA-sourced explainer. Wave 1 certification test.'
+
+          esc_text = text.replace('\\','\\\\').replace('"','\\"')
+          esc_media = media.replace('\\','\\\\').replace('"','\\"')
+          if platform == 'youtube':
+              metadata = 'metadata: { youtube: { title: "Why Stars Twinkle but Planets Usually Do Not" categoryId: "27" isAiGenerated: true madeForKids: false privacy: public } }'
+          elif platform == 'facebook':
+              metadata = 'metadata: { facebook: { type: reel } }'
+          elif platform == 'tiktok':
+              metadata = 'metadata: { tiktok: { isAiGenerated: true } }'
+          else:
+              raise SystemExit('UNSUPPORTED_PLATFORM')
+
+          query = (
+              'mutation CreateVideoPost { createPost(input: { '
+              f'text: "{esc_text}" channelId: "{channel_id}" '
+              'schedulingType: automatic mode: shareNow aiAssisted: true '
+              f'{metadata} assets: [{{ video: {{ url: "{esc_media}" }} }}] '
+              '}) { ... on PostActionSuccess { post { id text dueAt status externalLink channelId } } '
+              '... on MutationError { message } } }'
+          )
+          req = urllib.request.Request(
+              'https://api.buffer.com',
+              data=json.dumps({'query': query}).encode(),
+              headers={'Authorization': f'Bearer {api_key}', 'Content-Type': 'application/json'},
+              method='POST',
+          )
+          with urllib.request.urlopen(req, timeout=60) as r:
+              payload = json.loads(r.read().decode())
+          if payload.get('errors'):
+              raise SystemExit(f'BUFFER_GRAPHQL_ERROR: {payload["errors"]}')
+          result = ((payload.get('data') or {}).get('createPost') or {})
+          if result.get('message') and not result.get('post'):
+              raise SystemExit(f'BUFFER_MUTATION_ERROR: {result["message"]}')
+          post = result.get('post') or {}
+          if str(post.get('channelId')) != channel_id:
+              raise SystemExit(f'CHANNEL_MISMATCH expected={channel_id} actual={post.get("channelId")}')
+          if not post.get('id'):
+              raise SystemExit('BUFFER_POST_ID_MISSING')
+          evidence = {
+              'slot': slot,
+              'channel_key': channel,
+              'platform': platform,
+              'channel_id': channel_id,
+              'post_id': post.get('id'),
+              'status': post.get('status'),
+              'external_link': post.get('externalLink'),
+              'media_url': media,
+          }
+          with open('wave1-slot-evidence.json','w') as f:
+              json.dump(evidence,f,indent=2)
+          print(json.dumps(evidence,indent=2))
+          PY
+      - name: Upload provider evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave1-three-slot-${{ steps.slot.outputs.channel }}
+          path: wave1-slot-evidence.json
