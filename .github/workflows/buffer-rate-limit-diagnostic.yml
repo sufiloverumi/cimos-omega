@@ -1,0 +1,42 @@
+name: Buffer Rate Limit Diagnostic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/buffer-rate-limit-diagnostic.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - name: Safe read-only Buffer limit probe
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key=os.environ['BUFFER_API_KEY']
+          query='query Limits { dailyPostingLimits(input: { channelIds: ["6a8c952cccaf649a670b374f","6a8c76c5ccaf649a6709c11d","6a8c9882ccaf649a670b673c"] }) { channelId isAtLimit limit scheduled } }'
+          req=urllib.request.Request('https://api.buffer.com',data=json.dumps({'query':query}).encode(),headers={'Authorization':f'Bearer {key}','Content-Type':'application/json'},method='POST')
+          try:
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  body=r.read().decode(errors='replace')
+                  print('HTTP_STATUS',r.status)
+                  print('RETRY_AFTER',r.headers.get('Retry-After'))
+                  print('RATELIMIT',r.headers.get_all('RateLimit'))
+                  print('RATELIMIT_POLICY',r.headers.get_all('RateLimit-Policy'))
+                  print('BODY',body[:4000])
+          except urllib.error.HTTPError as e:
+              body=e.read().decode(errors='replace')
+              print('HTTP_STATUS',e.code)
+              print('RETRY_AFTER',e.headers.get('Retry-After'))
+              print('RATELIMIT',e.headers.get_all('RateLimit'))
+              print('RATELIMIT_POLICY',e.headers.get_all('RateLimit-Policy'))
+              print('BODY',body[:4000])
+              raise
+          PY
