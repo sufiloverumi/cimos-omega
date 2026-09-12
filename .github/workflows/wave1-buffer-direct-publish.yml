@@ -1,0 +1,79 @@
+name: Wave 1 Buffer Direct Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: Post text
+        required: true
+        type: string
+      media_url:
+        description: Public HTTPS video URL
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wave1-buffer-direct-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-wave1:
+    runs-on: ubuntu-latest
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      POST_TEXT: ${{ inputs.text }}
+      MEDIA_URL: ${{ inputs.media_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify credential and input
+        run: |
+          test -n "$BUFFER_API_KEY" || { echo 'BUFFER_API_KEY_MISSING'; exit 2; }
+          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 3;; esac
+      - name: Publish Royal7 and millionluxury9 through Buffer GraphQL
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from cimos_control.buffer_direct import build_create_post_query, verify_create_post_response
+
+          api_key = os.environ['BUFFER_API_KEY']
+          text = os.environ['POST_TEXT']
+          media_url = os.environ['MEDIA_URL']
+          evidence = []
+          for channel_key in ('ROYAL7_FACEBOOK', 'MILLIONLUXURY9_TIKTOK'):
+              query = build_create_post_query(channel_key, text, media_url)
+              req = urllib.request.Request(
+                  'https://api.buffer.com',
+                  data=json.dumps({'query': query}).encode('utf-8'),
+                  headers={
+                      'Authorization': f'Bearer {api_key}',
+                      'Content-Type': 'application/json',
+                  },
+                  method='POST',
+              )
+              with urllib.request.urlopen(req, timeout=45) as response:
+                  payload = json.loads(response.read().decode('utf-8'))
+              if payload.get('errors'):
+                  raise SystemExit(f'BUFFER_GRAPHQL_ERROR {channel_key}: {payload["errors"]}')
+              ev = verify_create_post_response(channel_key, payload)
+              evidence.append({
+                  'channel_key': ev.channel_key,
+                  'channel_id': ev.channel_id,
+                  'post_id': ev.post_id,
+                  'status': ev.status,
+                  'external_link': ev.external_link,
+              })
+          with open('wave1-buffer-evidence.json', 'w', encoding='utf-8') as f:
+              json.dump(evidence, f, indent=2)
+          print(json.dumps(evidence, indent=2))
+          PY
+      - name: Upload provider evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave1-buffer-evidence
+          path: wave1-buffer-evidence.json
