@@ -39,3 +39,19 @@ def test_content_id_collision_fails_closed(tmp_path: Path):
     other=evidence(video_id="yt-video-999"); other["readback"]["id"]="yt-video-999"
     with pytest.raises(RuntimeError, match="ledger collision"):
         ledger.record_verified(other)
+
+
+def test_route_binding_requires_content_channel_provider_and_identity_match():
+    route={"content_id":"C1","channel_key":"ROYAL7_FACEBOOK","provider":"facebook","expected_provider_id":"PAGE123"}
+    ProviderLedger.verify_route_binding(route,{"content_id":"C1","channel_key":"ROYAL7_FACEBOOK","provider":"facebook","actual_provider_id":"PAGE123"})
+    with pytest.raises(RuntimeError,match="route provider identity mismatch"):
+        ProviderLedger.verify_route_binding(route,{"content_id":"C1","channel_key":"ROYAL7_FACEBOOK","provider":"facebook","actual_provider_id":"WRONG"})
+
+
+def test_route_binding_rejects_wrong_content_channel_or_provider():
+    route={"content_id":"C1","channel_key":"MILLIONLUXURY9_TIKTOK","provider":"tiktok","expected_provider_id":"millionluxury9"}
+    for field,bad in (("content_id","C2"),("channel_key","OTHER"),("provider","facebook")):
+        ev={"content_id":"C1","channel_key":"MILLIONLUXURY9_TIKTOK","provider":"tiktok","actual_provider_id":"millionluxury9"}
+        ev[field]=bad
+        with pytest.raises(RuntimeError,match="route .* mismatch"):
+            ProviderLedger.verify_route_binding(route,ev)
