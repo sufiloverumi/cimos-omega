@@ -41,5 +41,10 @@ jobs:
           python -m cimos_control.monetization_lab_runner
           rc=$?
           set -e
+          echo '--- status ---'
           cat ops/monetization_lab/DAAS-FACTS/status.json
+          echo '--- analytics evidence ---'
+          find ops/monetization_lab/DAAS-FACTS/analytics -type f -name '*.json' -maxdepth 1 -print -exec cat {} \; 2>/dev/null || true
+          echo '--- learning evidence ---'
+          find ops/monetization_lab/DAAS-FACTS/learning -type f -name '*.json' -maxdepth 1 -print -exec cat {} \; 2>/dev/null || true
           exit "$rc"
