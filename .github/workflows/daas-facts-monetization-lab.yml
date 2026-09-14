@@ -1,6 +1,10 @@
 name: DAAS-Facts Monetization Lab
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daas-facts-monetization-lab.yml'
   schedule:
     - cron: '20 */6 * * *'
   workflow_dispatch:
