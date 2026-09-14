@@ -1,22 +1,69 @@
 {
+  "av_evidence": {
+    "evidence": {
+      "caption_event_count": 35,
+      "caption_safe_zone_pass": true,
+      "clipping_fraction": 0.0,
+      "duration_seconds": 55.0,
+      "fps": 30.0,
+      "height": 1920,
+      "integrated_lufs": -16.01,
+      "max_caption_duration_seconds": 1.5720000000000027,
+      "max_caption_lines": 2,
+      "max_freeze_seconds": 0.0,
+      "max_silence_seconds": 0.0,
+      "motion_score": 0.8461538461538461,
+      "music_tonal_purity": 0.02319234050810337,
+      "narration_music_delta_db": 15.064799542912164,
+      "scene_change_count": 11,
+      "true_peak_dbfs": -1.4,
+      "visual_duplicate_fraction": 0.03296703296703297,
+      "visual_semantic_score": 1.0,
+      "voice_tempo_ratio": 1.080582,
+      "width": 1080
+    },
+    "result": {
+      "passed": true,
+      "reasons": [],
+      "status": "FINAL_AV_QA_PASS"
+    }
+  },
   "content_id": "VN-004-AUTO",
+  "final_av_qa_status": "FINAL_AV_QA_PASS",
   "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/vnext/VN-004-AUTO.mp4",
   "output_key": "vnext/VN-004-AUTO.mp4",
   "publish_eligible": false,
-  "publish_hold_reason": "FINAL_AV_QA_V2_NOT_VERIFIED",
+  "publish_hold_reason": "PLATFORM_ROUTE_PROVIDER_NOT_VERIFIED",
   "qa_approved": true,
   "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
   "r2_verified": true,
-  "render_evidence": {
-    "audio_codec": "aac",
-    "duration_seconds": 60.0,
-    "file_size": 1101938,
-    "has_audio": true,
-    "height": 1920,
-    "output_path": "/tmp/project2-master.mp4",
-    "video_codec": "h264",
-    "width": 1080
+  "render_profile": "PROJECT2_AV_V2",
+  "rights_status": "PASS_ORIGINAL_GENERATED_VISUALS_AND_MUSIC",
+  "source_evidence": {
+    "references": [
+      "https://legacy.sba.gov/article/2026/08/20/sba-proposes-overhaul-simplify-small-business-classification-expand-access-federal-programs",
+      "https://legacy.sba.gov/article/2026/09/11/sba-consider-public-testimony-proposed-size-standards-rules"
+    ],
+    "status": "PASS",
+    "topic_id": "sba-size-standards-2026"
   },
-  "verified_at": "2026-09-14T19:37:40.198683+00:00",
-  "workflow_run_id": "34887933387"
+  "typography_evidence": {
+    "caption_canvas": [
+      1080,
+      1920
+    ],
+    "caption_events": 35,
+    "caption_max_words": 4,
+    "caption_style": {
+      "font_size": 54,
+      "margin_v": 300,
+      "max_words_per_chunk": 4,
+      "outline": 4
+    },
+    "passed": true,
+    "scene_count": 14,
+    "status": "TYPOGRAPHY_QA_PASS"
+  },
+  "verified_at": "2026-09-14T20:18:43.798785+00:00",
+  "workflow_run_id": "34889949990"
 }
