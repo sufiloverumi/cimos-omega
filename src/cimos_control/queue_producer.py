@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 QUALITY = "CIMOS-QUALITY-VNEXT-1.0"
+_REQUIRED_SOURCE_FIELDS = ("topic_id", "title", "script", "description", "post_text", "voice_url", "hook")
 
 
 def _read_jobs(queue_dir: Path):
@@ -38,18 +39,28 @@ def used_topic_ids(queue_dir: Path) -> set[str]:
     return used
 
 
+def _source_contract_valid(source: Mapping[str, object]) -> bool:
+    if any(not str(source.get(key, "")).strip() for key in _REQUIRED_SOURCE_FIELDS):
+        return False
+    return 130 <= len(str(source.get("script", "")).split()) <= 150
+
+
 def select_unused_source(catalog: Sequence[Mapping[str, object]], used_ids: Iterable[str]):
     used = set(used_ids)
     for source in catalog:
         topic_id = str(source.get("topic_id", "")).strip()
-        if source.get("active") is True and topic_id and topic_id not in used:
+        if (
+            source.get("active") is True
+            and topic_id
+            and topic_id not in used
+            and _source_contract_valid(source)
+        ):
             return source
     return None
 
 
 def build_next_job(sequence: int, source: Mapping[str, str]) -> dict:
-    required = ("topic_id", "title", "script", "description", "post_text", "voice_url", "hook")
-    missing = [k for k in required if not str(source.get(k, "")).strip()]
+    missing = [k for k in _REQUIRED_SOURCE_FIELDS if not str(source.get(k, "")).strip()]
     if missing:
         raise ValueError("missing source fields: " + ", ".join(missing))
     words = str(source["script"]).split()

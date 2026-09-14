@@ -8,6 +8,19 @@ from cimos_control.queue_producer import (
 )
 
 
+def _valid_source(topic_id: str) -> dict:
+    return {
+        'topic_id': topic_id,
+        'active': True,
+        'title': f'Title {topic_id}',
+        'script': 'word ' * 135,
+        'description': 'Evidence-backed update.',
+        'post_text': 'Post text.',
+        'voice_url': 'https://example.invalid/voice.wav',
+        'hook': 'Hook.'
+    }
+
+
 def test_queue_depth_counts_only_unrendered_approved_jobs(tmp_path: Path):
     (tmp_path / 'a.json').write_text('{"qa_approved": true, "output_key": "a.mp4"}')
     (tmp_path / 'b.json').write_text('{"qa_approved": false, "output_key": "b.mp4"}')
@@ -53,12 +66,16 @@ def test_used_topic_ids_reads_staged_and_approved_jobs(tmp_path: Path):
 
 
 def test_select_unused_source_never_reuses_consumed_topic():
-    catalog = [
-        {'topic_id': 'topic-a', 'active': True},
-        {'topic_id': 'topic-b', 'active': True},
-    ]
+    catalog = [_valid_source('topic-a'), _valid_source('topic-b')]
     assert select_unused_source(catalog, {'topic-a'})['topic_id'] == 'topic-b'
     assert select_unused_source(catalog, {'topic-a', 'topic-b'}) is None
+
+
+def test_select_unused_source_skips_active_source_that_cannot_build():
+    invalid = _valid_source('too-long')
+    invalid['script'] = 'word ' * 170
+    valid = _valid_source('valid')
+    assert select_unused_source([invalid, valid], set())['topic_id'] == 'valid'
 
 
 def test_existing_waiting_job_blocks_replenishment(tmp_path: Path):
