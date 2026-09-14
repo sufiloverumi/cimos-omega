@@ -124,6 +124,8 @@ jobs:
               'route_decision':decision,
               'provider_identity':auth.get('provider_identity'),
               'provider_verified':auth.get('provider_verified') is True,
+              'media_url':render.get('media_url'),
+              'output_key':render.get('output_key'),
               'render_verified_at':render.get('verified_at'),
               'evaluated_at':datetime.now(timezone.utc).isoformat(),
           }
