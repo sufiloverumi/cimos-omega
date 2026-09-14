@@ -58,3 +58,17 @@ def test_missing_metrics_remain_insufficient_data():
     )
     assert record["classification"] == "INSUFFICIENT_DATA"
     assert record["disposition"] == "HOLD"
+
+
+def test_legacy_item_without_opportunity_provenance_is_measured_but_not_promoted():
+    snap = AnalyticsSnapshot("vid1", 72, 1000, 45.0, 20)
+    record = build_learning_record(
+        content_id="cid1",
+        snapshot=snap,
+        duration_seconds=55.0,
+        opportunity_score=None,
+        novelty_score=None,
+    )
+    assert record["classification"] == "WINNER"
+    assert record["disposition"] == "HOLD"
+    assert record["reason"] == "missing opportunity provenance"
