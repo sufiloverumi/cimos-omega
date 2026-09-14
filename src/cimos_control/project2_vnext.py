@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from typing import Any
+
+from .av_render_v2 import chunk_caption
+
+
+def _balanced_chunks(words: list[str], count: int) -> list[str]:
+    if count <= 0:
+        raise ValueError("count must be positive")
+    if len(words) < count:
+        raise ValueError("not enough words for distinct scenes")
+    base, extra = divmod(len(words), count)
+    chunks: list[str] = []
+    start = 0
+    for index in range(count):
+        size = base + (1 if index < extra else 0)
+        chunk = " ".join(words[start : start + size]).strip()
+        chunks.append(chunk)
+        start += size
+    return chunks
+
+
+def build_project2_vnext_plan(job: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(job, dict):
+        raise ValueError("job must be an object")
+    if job.get("qa_approved") is not True:
+        raise ValueError("qa_approved must be true")
+    if job.get("quality_standard") != "CIMOS-QUALITY-VNEXT-1.0":
+        raise ValueError("quality_standard must be CIMOS-QUALITY-VNEXT-1.0")
+
+    script = str(job.get("script", "")).strip()
+    words = script.split()
+    if not 130 <= len(words) <= 150:
+        raise ValueError("script must contain 130-150 words")
+
+    content_id = str(job.get("content_id", "")).strip()
+    title = str(job.get("title", "")).strip()
+    hook = str(job.get("hook", "")).strip()
+    if not content_id or not title or not hook:
+        raise ValueError("content_id, title and hook are required")
+
+    scenes = _balanced_chunks(words, 14)
+    captions = chunk_caption(script, words_per_chunk=4)
+    if len(captions) < 18:
+        raise ValueError("VNext requires at least 18 caption events")
+
+    return {
+        "content_id": content_id,
+        "title": title,
+        "hook": hook,
+        "scenes": scenes,
+        "captions": captions,
+        "scene_count": len(scenes),
+        "caption_event_count": len(captions),
+        "words_per_caption_max": max(len(chunk.split()) for chunk in captions),
+        "target_duration_seconds": 55.0,
+        "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
+        "render_profile": "PROJECT2_AV_V2",
+    }
