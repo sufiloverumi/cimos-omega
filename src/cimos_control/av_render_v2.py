@@ -48,7 +48,7 @@ def build_ass_captions_v2(events: list[tuple[str, str, str]]) -> str:
     )
     lines=[]
     for start,end,text in events:
-        clean=str(text).replace("\n"," ").replace("{","(").replace("}",")")
+        clean=str(text).replace("{","(").replace("}",")").replace("\n","\\N")
         lines.append(f"Dialogue: 0,{start},{end},Caption,,0,0,0,,{clean}")
     return header+"\n".join(lines)+"\n"
 
