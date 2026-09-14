@@ -19,7 +19,7 @@ concurrency:
 jobs:
   render-one:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       R2_BUCKET: daas-tiktok-media
       R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
@@ -32,60 +32,56 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Ensure FFmpeg runtime
+
+      - name: Install VNext render runtime
         shell: bash
         run: |
           set -euo pipefail
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
-          fi
-          ffmpeg -version | head -n 1
-      - name: Install renderer
-        run: python -m pip install -e .
-      - name: Select next QA-approved job
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -e .
+          python -m pip install -U kokoro-onnx soundfile awscli
+          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+
+      - name: Select QA-approved job requiring final A/V V2 certification
         id: job
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
-            echo 'R2 credentials are required for queue claiming' >&2
-            exit 1
-          fi
-          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for value in R2_ACCOUNT_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            test -n "${!value}" || { echo "Missing $value"; exit 1; }
+          done
           echo 'selected=false' >> "$GITHUB_OUTPUT"
           shopt -s nullglob
           for f in ops/project2_queue/*.json; do
-            if [ "$(jq -r '.qa_approved // false' "$f")" != "true" ]; then
-              echo "Skipping non-approved queue entry: $f"
+            [ "$(jq -r '.qa_approved // false' "$f")" = true ] || continue
+            cid="$(jq -r '.content_id // empty' "$f")"
+            [ -n "$cid" ] || continue
+            evidence="ops/project2_rendered/${cid}.json"
+            if [ -f "$evidence" ] && [ "$(jq -r '.final_av_qa_status // empty' "$evidence")" = 'FINAL_AV_QA_PASS' ]; then
+              echo "Skipping final-A/V-certified queue entry: $cid"
               continue
             fi
             python - "$f" <<'PY'
-          import json, sys
-          p=json.load(open(sys.argv[1]))
-          required=['content_id','voice_url','script','title','description','output_key']
-          for k in required:
-              if not isinstance(p.get(k),str) or not p[k].strip():
-                  raise SystemExit(f'{sys.argv[1]} missing {k}')
-          if p.get('quality_standard') != 'CIMOS-QUALITY-VNEXT-1.0':
-              raise SystemExit(f'{sys.argv[1]} is not VNext certified')
+          import json,sys
+          from cimos_control.project2_vnext import build_project2_vnext_plan
+          job=json.load(open(sys.argv[1])); plan=build_project2_vnext_plan(job)
+          assert plan['scene_count']==14 and plan['caption_event_count']>=18
           PY
-            key=$(jq -r '.output_key' "$f")
-            if aws s3api head-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT" >/dev/null 2>&1; then
-              echo "Skipping already-rendered queue entry: $f"
-              continue
-            fi
             echo 'selected=true' >> "$GITHUB_OUTPUT"
             echo "job_file=$f" >> "$GITHUB_OUTPUT"
-            echo "content_id=$(jq -r '.content_id' "$f")" >> "$GITHUB_OUTPUT"
-            echo "output_key=$key" >> "$GITHUB_OUTPUT"
+            echo "content_id=$cid" >> "$GITHUB_OUTPUT"
+            echo "output_key=$(jq -r '.output_key' "$f")" >> "$GITHUB_OUTPUT"
             exit 0
           done
-          echo 'No unrendered QA-approved Project 2 jobs are waiting.'
-      - name: Render canonical V3 master
+          echo 'No Project 2 job requires final A/V V2 certification.'
+
+      - name: Build VNext plan, source evidence and natural narration
         if: steps.job.outputs.selected == 'true'
         env:
           JOB_FILE: ${{ steps.job.outputs.job_file }}
@@ -93,45 +89,192 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, pathlib, urllib.request
-          from cimos_control.render_contract import RenderJob
-          from cimos_control.render_worker import render_job
-          p=json.load(open(os.environ['JOB_FILE']))
-          job=RenderJob.from_dict({
-            'content_id':p['content_id'],
-            'channel_key':'DAAS-BUSINESS',
-            'voice_url':p['voice_url'],
-            'script':p['script'],
-            'scene_manifest':[{'text':p.get('hook') or p['title']}],
-            'visual_profile':p.get('visual_profile') or {'background':'08111f','foreground':'ffffff','accent':'38bdf8'},
-            'title':p['title'],
-            'description':p['description'],
-            'publish_slot':'08:30',
-            'attempt':1,
-            'claim_token':'project2-'+p['content_id'].lower()+'-render-v1'
-          })
-          voice=pathlib.Path('/tmp/project2-voice')
-          out=pathlib.Path('/tmp/project2-master.mp4')
-          req=urllib.request.Request(job.voice_url,headers={'User-Agent':'Project2-Renderer/1.0'})
-          with urllib.request.urlopen(req,timeout=60) as r, voice.open('wb') as f:
-              while True:
-                  b=r.read(1024*1024)
-                  if not b: break
-                  f.write(b)
-          ev=render_job(job,voice,out)
-          if not ev.passed: raise SystemExit('QA failed')
-          pathlib.Path('/tmp/render-evidence.json').write_text(json.dumps(ev.__dict__,indent=2,default=str)+'\n')
-          print(json.dumps(ev.__dict__,sort_keys=True,default=str))
+          import json,os
+          from pathlib import Path
+          from cimos_control.project2_vnext import build_project2_vnext_plan
+          job=json.load(open(os.environ['JOB_FILE'])); plan=build_project2_vnext_plan(job)
+          catalog=json.load(open('ops/project2_sources.json'))['sources']; topic=job.get('producer_evidence',{}).get('topic_id')
+          source=next((x for x in catalog if x.get('topic_id')==topic),None)
+          if not source: raise SystemExit('SOURCE_QA HOLD: catalog source missing')
+          refs=source.get('sources') or []
+          if len(refs)<2 or any(not str(x).startswith('https://') for x in refs): raise SystemExit('SOURCE_QA HOLD: at least two HTTPS references required')
+          Path('project2-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
+          Path('source-evidence.json').write_text(json.dumps({'topic_id':topic,'references':refs,'status':'PASS'},indent=2)+'\n')
+          Path('project2-job.json').write_text(json.dumps(job,indent=2)+'\n')
           PY
-      - name: Upload canonical master to R2
+          python - <<'PY'
+          import json, soundfile as sf
+          from kokoro_onnx import Kokoro
+          job=json.load(open('project2-job.json'))
+          samples,rate=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin').create(job['script'],voice='af_sarah',speed=0.92,lang='en-us')
+          sf.write('voice-raw.wav',samples,rate)
+          PY
+          raw="$(ffprobe -v error -show_entries format=duration -of csv=p=0 voice-raw.wav)"
+          ratio="$(python - "$raw" <<'PY'
+          import sys
+          from cimos_control.av_render_v2 import validate_voice_tempo_ratio
+          print(f'{validate_voice_tempo_ratio(float(sys.argv[1])/55.0):.6f}')
+          PY
+          )"
+          printf '%s\n' "$ratio" > voice-tempo-ratio.txt
+          ffmpeg -hide_banner -loglevel error -y -i voice-raw.wav -filter:a "atempo=${ratio},loudnorm=I=-15:TP=-1.5:LRA=11,apad" -t 55 voice.wav
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from cimos_control.voice_qa import analyze_voice_naturalness
+          result=analyze_voice_naturalness(Path('voice.wav'),min_duration_seconds=35.0)
+          Path('voice-qa.json').write_text(json.dumps(result.__dict__,indent=2,default=str)+'\n')
+          if not result.passed: raise SystemExit('VOICE_QA HOLD: '+','.join(result.reasons))
+          PY
+
+      - name: Build fourteen original semantic scenes and Typography V2 captions
+        if: steps.job.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, math, textwrap
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageFont
+          from cimos_control.av_render_v2 import build_ass_captions_v2, caption_style_v2
+          job=json.load(open('project2-job.json')); plan=json.load(open('project2-plan.json'))
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; regular='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          palettes=[((7,28,43),(14,80,83)),((14,30,58),(29,72,120)),((24,35,31),(52,91,66)),((38,27,52),(86,55,109)),((45,32,18),(111,72,31)),((12,39,50),(28,94,114)),((34,29,22),(94,79,48))]
+          def semantic(text):
+              t=text.lower()
+              if any(k in t for k in ('threshold','limit','size')): return 'threshold_scale'
+              if any(k in t for k in ('contract','bid','federal')): return 'contract_path'
+              if any(k in t for k in ('naics','industry','classification','group')): return 'industry_grid'
+              if any(k in t for k in ('proposal','rule','final')): return 'rule_document'
+              if any(k in t for k in ('compare','side','current')): return 'comparison'
+              if any(k in t for k in ('grow','eligib','qualif')): return 'growth_eligibility'
+              return 'business_context'
+          def diagram(d,kind,idx):
+              if kind=='threshold_scale':
+                  d.line((150,1020,930,1020),fill=(235,242,247),width=12); x=180+(idx*53)%680; d.rectangle((x,955,x+22,1085),fill=(246,190,64)); d.ellipse((690,850,900,1060),outline=(94,220,192),width=14)
+              elif kind=='contract_path':
+                  for j in range(3): d.rounded_rectangle((150+j*270,870,340+j*270,1040),radius=24,outline=(98,210,232),width=10); d.line((340+j*270,955,400+j*270,955),fill=(245,196,80),width=8)
+              elif kind=='industry_grid':
+                  for r in range(3):
+                      for c in range(3): d.rounded_rectangle((180+c*230,800+r*180,350+c*230,930+r*180),radius=18,fill=(25+15*r,95+12*c,115+8*r),outline=(220,240,245),width=4)
+              elif kind=='rule_document':
+                  d.rounded_rectangle((250,760,830,1220),radius=34,fill=(235,242,247),outline=(70,190,180),width=10)
+                  for j in range(6): d.line((330,860+j*55,750,860+j*55),fill=(50,80,95),width=10)
+              elif kind=='comparison':
+                  d.rounded_rectangle((120,780,500,1200),radius=28,outline=(80,205,190),width=10); d.rounded_rectangle((580,780,960,1200),radius=28,outline=(245,190,70),width=10); d.line((540,740,540,1240),fill=(230,235,240),width=6)
+              elif kind=='growth_eligibility':
+                  for j,h in enumerate((160,260,390,540)): d.rectangle((180+j*185,1200-h,300+j*185,1200),fill=(55+25*j,170+10*j,150)); d.line((150,1220,930,1220),fill='white',width=8)
+              else:
+                  cx,cy=540,1000
+                  for j in range(8):
+                      a=j*math.pi/4; x=cx+int(330*math.cos(a)); y=cy+int(280*math.sin(a)); d.line((cx,cy,x,y),fill=(80,190,190),width=8); d.ellipse((x-28,y-28,x+28,y+28),fill=(240,200,80))
+                  d.ellipse((cx-70,cy-70,cx+70,cy+70),fill=(245,245,245))
+          manifest=[]
+          for i,text in enumerate(plan['scenes'],1):
+              top,bottom=palettes[(i-1)%len(palettes)]; im=Image.new('RGB',(1080,1920),top); d=ImageDraw.Draw(im)
+              for y in range(1920):
+                  p=y/1919; d.line((0,y,1080,y),fill=tuple(int(top[k]*(1-p)+bottom[k]*p) for k in range(3)))
+              d.rounded_rectangle((55,65,1025,1850),radius=48,outline=(220,238,242),width=4)
+              d.text((90,105),f'PROJECT 2  •  {i}/14',font=ImageFont.truetype(bold,30),fill=(200,225,230))
+              lines=textwrap.wrap(text.upper(),width=23)[:4]; font=ImageFont.truetype(bold,50); y=245
+              for line in lines:
+                  box=d.textbbox((0,0),line,font=font); w=box[2]-box[0]; d.text(((1080-w)/2,y),line,font=font,fill='white',stroke_width=1,stroke_fill=(0,0,0)); y+=68
+              kind=semantic(text); diagram(d,kind,i)
+              d.text((90,1680),'VERIFY CURRENT SBA RULES BEFORE ACTING',font=ImageFont.truetype(regular,30),fill=(220,235,238))
+              path=f'segment{i:02}.png'; im.save(path); manifest.append({'segment':i,'asset_id':path,'semantic_type':kind,'text':text})
+          Path('visual-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          captions=plan['captions']; step=55/len(captions)
+          def srt(sec):
+              ms=round(sec*1000); h=ms//3600000; ms%=3600000; m=ms//60000; ms%=60000; s=ms//1000; return f'{h:02}:{m:02}:{s:02},{ms%1000:03}'
+          def ass(sec):
+              cs=round(sec*100); h=cs//360000; cs%=360000; m=cs//6000; cs%=6000; s=cs//100; return f'{h}:{m:02}:{s:02}.{cs%100:02}'
+          events=[]
+          with open('captions.srt','w') as f:
+              for i,text in enumerate(captions,1):
+                  a=(i-1)*step; b=i*step; f.write(f'{i}\n{srt(a)} --> {srt(b)}\n{text}\n\n'); events.append((ass(a),ass(b),text))
+          Path('captions.ass').write_text(build_ass_captions_v2(events),encoding='utf-8')
+          style=caption_style_v2(); typography={'status':'TYPOGRAPHY_QA_PASS','passed':True,'caption_style':style,'caption_canvas':[1080,1920],'caption_events':len(captions),'caption_max_words':max(len(x.split()) for x in captions),'scene_count':len(manifest)}
+          if len(manifest)!=14 or len(captions)<18 or typography['caption_max_words']>4: raise SystemExit('TYPOGRAPHY_SOURCE_QA HOLD')
+          Path('typography-evidence.json').write_text(json.dumps(typography,indent=2)+'\n')
+          PY
+
+      - name: Render VNext motion, captions and zero-cost music
+        if: steps.job.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f segment-list.txt
+          for i in $(seq -w 1 14); do
+            ffmpeg -hide_banner -loglevel error -y -loop 1 -i "segment${i}.png" -t 3.928571 -vf "scale=1240:2204,zoompan=z='1.045+0.025*sin(on/12)':x='iw/2-(iw/zoom/2)+35*sin(on/18)':y='ih/2-(ih/zoom/2)+45*cos(on/21)':d=118:s=1080x1920:fps=30,format=yuv420p" -c:v libx264 -preset fast -crf 20 "segment${i}.mp4"
+            printf "file 'segment%s.mp4'\n" "$i" >> segment-list.txt
+          done
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i segment-list.txt -c copy silent.mp4
+          python - <<'PY'
+          import numpy as np, soundfile as sf
+          from cimos_control.av_render_v2 import music_note_plan
+          voice,rate=sf.read('voice.wav',dtype='float32'); voice=voice.mean(axis=1) if getattr(voice,'ndim',1)>1 else voice
+          n=int(rate*55); t=np.arange(n,dtype=np.float32)/rate; music=np.zeros(n,dtype=np.float32)
+          for start,end,freq,gain in music_note_plan(55.0):
+              a=max(0,int(start*rate)); b=min(n,int(end*rate)); local=t[a:b]-start; env=np.sin(np.linspace(0,np.pi,max(1,b-a),dtype=np.float32))**2; music[a:b]+=gain*env*(np.sin(2*np.pi*freq*local)+0.35*np.sin(2*np.pi*(freq*2.01)*local))
+          rng=np.random.default_rng(20260914); music+=(0.015*np.sin(2*np.pi*2.0*t))*rng.normal(0,1,n).astype(np.float32)
+          vrms=float(np.sqrt(np.mean(voice*voice)+1e-12)); mrms=float(np.sqrt(np.mean(music*music)+1e-12)); target=vrms/(10**(15/20)); music*=target/max(mrms,1e-9); fade=int(rate*1.2); music[:fade]*=np.linspace(0,1,fade); music[-fade:]*=np.linspace(1,0,fade); sf.write('bgm.wav',music,rate)
+          PY
+          ffmpeg -hide_banner -loglevel error -y -i silent.mp4 -i voice.wav -i bgm.wav -filter_complex "[1:a][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[a]" -map 0:v -map '[a]' -vf "subtitles=captions.ass" -c:v libx264 -preset medium -crf 19 -c:a aac -b:a 192k -r 30 -t 55 -movflags +faststart project2-master-v2.mp4
+
+      - name: Enforce measured final A/V QA V2
+        if: steps.job.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -loglevel error -y -i project2-master-v2.mp4 -vn -acodec pcm_s16le final-audio.wav
+          python - <<'PY'
+          import json,re,subprocess,wave
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image
+          from cimos_control.av_qa_v2 import AVEvidence,evaluate_av_evidence
+          def run(cmd):
+              p=subprocess.run(cmd,text=True,capture_output=True,check=False); return p.stdout+'\n'+p.stderr
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json','project2-master-v2.mp4'],text=True)); v=next(s for s in probe['streams'] if s['codec_type']=='video'); duration=float(probe['format']['duration']); num,den=v['avg_frame_rate'].split('/'); fps=float(num)/float(den)
+          loud=run(['ffmpeg','-hide_banner','-i','project2-master-v2.mp4','-af','loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json','-f','null','-']); blocks=re.findall(r'\{[\s\S]*?"input_i"[\s\S]*?\}',loud); stats=json.loads(blocks[-1]) if blocks else {'input_i':'-99','input_tp':'0'}
+          freeze=run(['ffmpeg','-hide_banner','-i','project2-master-v2.mp4','-vf','freezedetect=n=-50dB:d=0.5','-an','-f','null','-']); freezes=[float(x) for x in re.findall(r'freeze_duration:\s*([0-9.]+)',freeze)]
+          silence=run(['ffmpeg','-hide_banner','-i','project2-master-v2.mp4','-af','silencedetect=noise=-45dB:d=0.5','-f','null','-']); silences=[float(x) for x in re.findall(r'silence_duration:\s*([0-9.]+)',silence)]
+          scenes=run(['ffmpeg','-hide_banner','-i','project2-master-v2.mp4','-vf',"select='gt(scene,0.10)',showinfo",'-an','-f','null','-']); scene_count=len(re.findall(r'pts_time:',scenes))
+          with wave.open('final-audio.wav','rb') as h: samples=np.frombuffer(h.readframes(h.getnframes()),dtype=np.int16).astype(np.float32)/32767.0
+          clipping=float(np.mean(np.abs(samples)>=0.995))
+          import soundfile as sf
+          def rms(path):
+              x,_=sf.read(path,dtype='float32'); x=x.mean(axis=1) if getattr(x,'ndim',1)>1 else x; return float(np.sqrt(np.mean(x*x)+1e-12)),x
+          vrms,_=rms('voice.wav'); mrms,music=rms('bgm.wav'); delta=20*np.log10(max(vrms,1e-9)/max(mrms,1e-9)); spec=np.abs(np.fft.rfft(music[::4]))**2; tonal=float(np.max(spec)/(np.sum(spec)+1e-12))
+          caps=[b for b in Path('captions.srt').read_text().strip().split('\n\n') if b.strip()]; maxcap=0.0; maxlines=0
+          def sec(s):
+              h,m,rest=s.split(':'); ss,ms=rest.split(','); return int(h)*3600+int(m)*60+int(ss)+int(ms)/1000
+          for b in caps:
+              lines=b.splitlines(); a,z=lines[1].split(' --> '); maxcap=max(maxcap,sec(z)-sec(a)); maxlines=max(maxlines,len(lines[2:]))
+          safe=maxlines<=2 and all(len(line)<=32 for b in caps for line in b.splitlines()[2:]); manifest=json.loads(Path('visual-manifest.json').read_text()); semantic=sum(1 for x in manifest if x['semantic_type']!='generic')/len(manifest)
+          hashes=[]
+          for x in manifest:
+              arr=np.asarray(Image.open(x['asset_id']).convert('L').resize((32,32)),dtype=np.float32); arr=(arr-arr.mean())/(arr.std()+1e-6); hashes.append(arr.ravel())
+          pairs=0; dup=0
+          for i in range(len(hashes)):
+              for j in range(i+1,len(hashes)):
+                  pairs+=1; dup+=float(np.mean(hashes[i]*hashes[j])>0.985)
+          dupfrac=dup/max(1,pairs); tempo=float(Path('voice-tempo-ratio.txt').read_text()); maxfreeze=max(freezes,default=0.0); motion=min(1.0,scene_count/13.0)*min(1.0,2.0/max(maxfreeze,0.25))
+          ev=AVEvidence(duration,int(v['width']),int(v['height']),fps,float(stats['input_i']),float(stats['input_tp']),clipping,max(silences,default=0.0),maxfreeze,scene_count,motion,len(caps),maxcap,maxlines,safe,semantic,dupfrac,tonal,float(delta),tempo); result=evaluate_av_evidence(ev); payload={'evidence':ev.__dict__,'result':{'passed':result.passed,'status':result.status,'reasons':list(result.reasons)}}; Path('av-evidence.json').write_text(json.dumps(payload,indent=2)+'\n'); print(json.dumps(payload,indent=2))
+          if not result.passed: raise SystemExit('FINAL_AV_QA HOLD: '+','.join(result.reasons))
+          PY
+
+      - name: Upload only A/V-V2-passed canonical master to R2
         id: r2upload
         if: steps.job.outputs.selected == 'true'
         shell: bash
         run: |
           set -euo pipefail
+          test "$(jq -r '.result.status' av-evidence.json)" = 'FINAL_AV_QA_PASS'
           ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          aws s3 cp /tmp/project2-master.mp4 "s3://${R2_BUCKET}/${{ steps.job.outputs.output_key }}" --endpoint-url "$ENDPOINT" --content-type video/mp4
+          aws s3 cp project2-master-v2.mp4 "s3://${R2_BUCKET}/${{ steps.job.outputs.output_key }}" --endpoint-url "$ENDPOINT" --content-type video/mp4 --only-show-errors
           echo 'uploaded=true' >> "$GITHUB_OUTPUT"
+
       - name: Verify public R2 media
         id: publicverify
         if: steps.job.outputs.selected == 'true' && steps.r2upload.outputs.uploaded == 'true'
@@ -141,19 +284,14 @@ jobs:
           URL="${R2_PUBLIC_BASE}/${{ steps.job.outputs.output_key }}"
           for attempt in 1 2 3 4 5; do
             code=$(curl -L -sS -o /dev/null -w '%{http_code}' "$URL" || true)
-            if [ "$code" = '200' ]; then
-              echo 'verified=true' >> "$GITHUB_OUTPUT"
-              echo "url=$URL" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
+            if [ "$code" = 200 ]; then echo 'verified=true' >> "$GITHUB_OUTPUT"; echo "url=$URL" >> "$GITHUB_OUTPUT"; exit 0; fi
             sleep $((attempt*5))
           done
-          echo 'verified=false' >> "$GITHUB_OUTPUT"
           exit 1
-      - name: Persist verified render evidence and hold publish pending final A/V certification
+
+      - name: Persist final A/V V2 evidence and provider-route hold
         if: steps.job.outputs.selected == 'true' && steps.publicverify.outputs.verified == 'true'
         env:
-          JOB_FILE: ${{ steps.job.outputs.job_file }}
           MEDIA_URL: ${{ steps.publicverify.outputs.url }}
           CONTENT_ID: ${{ steps.job.outputs.content_id }}
           OUTPUT_KEY: ${{ steps.job.outputs.output_key }}
@@ -161,37 +299,34 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os
-          from datetime import datetime, timezone
+          import json,os
+          from datetime import datetime,timezone
           from pathlib import Path
-          job=json.load(open(os.environ['JOB_FILE']))
-          render=json.load(open('/tmp/render-evidence.json'))
-          payload={
-            'content_id': os.environ['CONTENT_ID'],
-            'output_key': os.environ['OUTPUT_KEY'],
-            'media_url': os.environ['MEDIA_URL'],
-            'r2_verified': True,
-            'quality_standard': job.get('quality_standard'),
-            'qa_approved': job.get('qa_approved') is True,
-            'render_evidence': render,
-            'publish_eligible': False,
-            'publish_hold_reason': 'FINAL_AV_QA_V2_NOT_VERIFIED',
-            'workflow_run_id': os.environ.get('GITHUB_RUN_ID'),
-            'verified_at': datetime.now(timezone.utc).isoformat(),
-          }
-          path=Path('ops/project2_rendered') / f"{payload['content_id']}.json"
-          path.parent.mkdir(parents=True,exist_ok=True)
-          path.write_text(json.dumps(payload,indent=2,sort_keys=True)+'\n')
-          print('RENDER_EVIDENCE_PERSISTED', path)
+          job=json.load(open('project2-job.json')); av=json.load(open('av-evidence.json')); typ=json.load(open('typography-evidence.json')); src=json.load(open('source-evidence.json'))
+          if av['result']['status']!='FINAL_AV_QA_PASS' or not typ['passed'] or src['status']!='PASS': raise SystemExit('EVIDENCE HOLD')
+          payload={'content_id':os.environ['CONTENT_ID'],'output_key':os.environ['OUTPUT_KEY'],'media_url':os.environ['MEDIA_URL'],'r2_verified':True,'quality_standard':job['quality_standard'],'qa_approved':True,'render_profile':'PROJECT2_AV_V2','final_av_qa_status':'FINAL_AV_QA_PASS','av_evidence':av,'typography_evidence':typ,'source_evidence':src,'rights_status':'PASS_ORIGINAL_GENERATED_VISUALS_AND_MUSIC','publish_eligible':False,'publish_hold_reason':'PLATFORM_ROUTE_PROVIDER_NOT_VERIFIED','workflow_run_id':os.environ.get('GITHUB_RUN_ID'),'verified_at':datetime.now(timezone.utc).isoformat()}
+          path=Path('ops/project2_rendered')/f"{payload['content_id']}.json"; path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(payload,indent=2,sort_keys=True)+'\n'); print('FINAL_AV_QA_PASS_PERSISTED',path)
           PY
-          git config user.name 'cimos-render-bot'
-          git config user.email 'cimos-render-bot@users.noreply.github.com'
-          git add ops/project2_rendered
-          if git diff --cached --quiet; then
-            echo 'Render evidence already persisted.'
-            exit 0
-          fi
-          git commit -m "render: persist verified ${CONTENT_ID} R2 evidence [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo 'PUBLISH_HOLD: final measured A/V QA V2 is still required before platform publishing.'
+          git fetch origin main
+          git checkout -B project2-render-writeback origin/main
+          cp "${GITHUB_WORKSPACE}/ops/project2_rendered/${CONTENT_ID}.json" /tmp/render-evidence.json
+          mkdir -p ops/project2_rendered; cp /tmp/render-evidence.json "ops/project2_rendered/${CONTENT_ID}.json"
+          git config user.name 'cimos-render-bot'; git config user.email 'cimos-render-bot@users.noreply.github.com'; git add "ops/project2_rendered/${CONTENT_ID}.json"; git commit -m "render: certify ${CONTENT_ID} measured A/V V2 [skip ci]" || exit 0; git pull --rebase origin main; git push origin HEAD:main
+          echo 'PUBLISH_HOLD: A/V V2 passed; correct platform provider route still requires certification.'
+
+      - name: Preserve VNext render evidence
+        if: always() && steps.job.outputs.selected == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: project2-vnext-${{ github.run_id }}
+          path: |
+            project2-job.json
+            project2-plan.json
+            source-evidence.json
+            voice-qa.json
+            voice-tempo-ratio.txt
+            visual-manifest.json
+            captions.srt
+            captions.ass
+            typography-evidence.json
+            av-evidence.json
