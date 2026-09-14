@@ -126,7 +126,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- ops/project2_queue; then
+          if [ -z "$(git status --porcelain -- ops/project2_queue)" ]; then
             echo 'No queue change.'
             exit 0
           fi
