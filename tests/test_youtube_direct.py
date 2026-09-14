@@ -55,9 +55,12 @@ def test_await_processed_readback_rejects_wrong_channel():
         await_processed_readback(lambda: {"id":"v1","snippet":{"channelId":"UC_WRONG"},"status":{"uploadStatus":"uploaded"},"processingDetails":{"processingStatus":"succeeded"}}, expected_channel_id="UC_EXPECTED", attempts=1)
 
 
-def test_authorization_url_requests_offline_upload_and_read_access():
+def test_authorization_url_requests_offline_upload_read_and_analytics_access():
     url=authorization_url("client-123","http://localhost:8765/callback",state="DAAS-FACTS")
-    assert "access_type=offline" in url and "youtube.upload" in url and "youtube.readonly" in url
+    assert "access_type=offline" in url
+    assert "youtube.upload" in url
+    assert "youtube.readonly" in url
+    assert "yt-analytics.readonly" in url
 
 
 def test_certified_metadata_rejects_non_final_av_payload():

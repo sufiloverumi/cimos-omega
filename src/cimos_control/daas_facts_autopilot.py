@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from cimos_control.monetization_feedback_gate import should_suppress_candidate
 from cimos_control.monetization_gate import OpportunityEvidence, score_opportunity
 
 
@@ -118,15 +119,33 @@ def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
     return job
 
 
+def _load_persisted_learning(root: Path | None = None) -> list[dict[str, Any]]:
+    base = (root or Path.cwd()) / "ops/monetization_lab/DAAS-FACTS/learning"
+    if not base.is_dir():
+        return []
+    records: list[dict[str, Any]] = []
+    for path in sorted(base.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise AutopilotError(f"invalid Monetization Lab learning record {path}: {exc}") from exc
+        if not isinstance(payload, dict):
+            raise AutopilotError(f"invalid Monetization Lab learning record {path}: expected object")
+        records.append(payload)
+    return records
+
+
 def select_next_job(
     queue: list[dict[str, Any]],
     state: dict[str, Any],
     *,
     now: datetime | None = None,
+    learning_records: list[dict[str, Any]] | tuple[dict[str, Any], ...] | None = None,
 ) -> dict[str, Any] | None:
     published = state.get("published", {}) if isinstance(state, dict) else {}
     if not isinstance(published, dict):
         raise AutopilotError("state.published must be an object")
+    learning = list(learning_records) if learning_records is not None else _load_persisted_learning()
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
         current = current.replace(tzinfo=timezone.utc)
@@ -138,6 +157,11 @@ def select_next_job(
                 continue
             raise
         if job["job_id"] in published:
+            continue
+        feedback = should_suppress_candidate(
+            job.get("topic", ""), job.get("editorial_angle", ""), learning
+        )
+        if feedback.suppress:
             continue
         not_before = str(job.get("not_before", "")).strip()
         if not_before:
