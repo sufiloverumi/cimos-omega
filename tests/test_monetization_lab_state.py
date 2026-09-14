@@ -72,3 +72,19 @@ def test_legacy_item_without_opportunity_provenance_is_measured_but_not_promoted
     assert record["classification"] == "WINNER"
     assert record["disposition"] == "HOLD"
     assert record["reason"] == "missing opportunity provenance"
+
+
+def test_legacy_loser_without_opportunity_provenance_still_suppresses_similar():
+    snap = AnalyticsSnapshot("vid1", 72, 7, 8.0, 0)
+    record = build_learning_record(
+        content_id="cid1",
+        snapshot=snap,
+        duration_seconds=55.0,
+        opportunity_score=None,
+        novelty_score=None,
+        topic="why stars twinkle",
+        editorial_angle="atmospheric scintillation",
+    )
+    assert record["classification"] == "LOSER"
+    assert record["performance_action"] == "SUPPRESS_SIMILAR"
+    assert record["disposition"] == "SUPPRESS_SIMILAR"
