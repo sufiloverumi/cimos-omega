@@ -3,6 +3,10 @@ name: Native Facebook Reel Publish
 on:
   workflow_dispatch:
     inputs:
+      content_id:
+        description: CIMOS content ID with certified render evidence and an authorized route
+        required: true
+        type: string
       media_url:
         description: Public HTTPS MP4 URL
         required: true
@@ -25,72 +29,83 @@ jobs:
     env:
       META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
       META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      CONTENT_ID: ${{ inputs.content_id }}
       MEDIA_URL: ${{ inputs.media_url }}
       DESCRIPTION: ${{ inputs.description }}
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Fail-closed CIMOS route and quality preflight
+        run: |
+          set -euo pipefail
+          test -n "$CONTENT_ID" || { echo 'CONTENT_ID_MISSING'; exit 2; }
+          test -f "ops/project2_rendered/${CONTENT_ID}.json" || { echo 'CERTIFIED_RENDER_EVIDENCE_MISSING'; exit 3; }
+          PYTHONPATH=src python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from cimos_control.route_certification import load_route_manifest, get_route_for_content, evaluate_route_eligibility, verify_provider_identity
+
+          cid=os.environ['CONTENT_ID']
+          manifest=load_route_manifest('ops/routes/publish_routes.json')
+          route=get_route_for_content(manifest,cid)
+          if route is None: raise SystemExit('ROUTE_HOLD: missing explicit content route')
+          if route.get('channel_key')!='ROYAL7_FACEBOOK' or route.get('provider')!='facebook' or route.get('transport')!='META_NATIVE':
+              raise SystemExit('ROUTE_HOLD: content is not authorized for Royal7 Meta native')
+          record=json.loads(Path(f'ops/project2_rendered/{cid}.json').read_text())
+          evidence={
+              'final_av_qa_status':record.get('final_av_qa_status'),
+              'typography_status':(record.get('typography_evidence') or {}).get('status'),
+              'source_status':(record.get('source_evidence') or {}).get('status'),
+              'rights_status':record.get('rights_status'),
+          }
+          result=evaluate_route_eligibility(route,evidence)
+          if not result.passed: raise SystemExit('ROUTE_HOLD: '+','.join(result.reasons))
+          verify_provider_identity(route,os.environ.get('META_PAGE_ID',''))
+          print('CIMOS_ROUTE_PREFLIGHT_PASS',cid)
+          PY
+
       - name: Validate authorization and media
         run: |
-          test -n "$META_PAGE_ID" || { echo 'META_PAGE_ID_MISSING'; exit 2; }
-          test -n "$META_PAGE_ACCESS_TOKEN" || { echo 'META_PAGE_ACCESS_TOKEN_MISSING'; exit 3; }
-          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 4;; esac
+          test -n "$META_PAGE_ID" || { echo 'META_PAGE_ID_MISSING'; exit 4; }
+          test -n "$META_PAGE_ACCESS_TOKEN" || { echo 'META_PAGE_ACCESS_TOKEN_MISSING'; exit 5; }
+          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 6;; esac
+
       - name: Publish Reel through Meta Graph API and verify provider object
         run: |
           python - <<'PY'
           import json, os, time, urllib.parse, urllib.request, urllib.error
-
-          page=os.environ['META_PAGE_ID']; token=os.environ['META_PAGE_ACCESS_TOKEN']; media=os.environ['MEDIA_URL']; desc=os.environ['DESCRIPTION']
+          page=os.environ['META_PAGE_ID']; token=os.environ['META_PAGE_ACCESS_TOKEN']; media=os.environ['MEDIA_URL']; desc=os.environ['DESCRIPTION']; cid=os.environ['CONTENT_ID']
           base='https://graph.facebook.com/v24.0'
-
           def post_form(url, data, headers=None):
-              body=urllib.parse.urlencode(data).encode()
-              req=urllib.request.Request(url,data=body,headers=headers or {},method='POST')
+              body=urllib.parse.urlencode(data).encode(); req=urllib.request.Request(url,data=body,headers=headers or {},method='POST')
               try:
-                  with urllib.request.urlopen(req,timeout=90) as r:
-                      return json.loads(r.read().decode())
+                  with urllib.request.urlopen(req,timeout=90) as r: return json.loads(r.read().decode())
               except urllib.error.HTTPError as e:
-                  payload=e.read().decode(errors='replace')
-                  raise SystemExit(f'META_HTTP_{e.code}: {payload[:2000]}')
-
+                  raise SystemExit(f'META_HTTP_{e.code}: {e.read().decode(errors="replace")[:2000]}')
           start=post_form(f'{base}/{urllib.parse.quote(page)}/video_reels', {'upload_phase':'start','access_token':token})
-          video_id=str(start.get('video_id') or '')
-          upload_url=start.get('upload_url')
-          if not video_id or not upload_url:
-              raise SystemExit('META_REEL_START_MISSING_VIDEO_ID_OR_UPLOAD_URL '+json.dumps(start))
-
+          video_id=str(start.get('video_id') or ''); upload_url=start.get('upload_url')
+          if not video_id or not upload_url: raise SystemExit('META_REEL_START_MISSING_VIDEO_ID_OR_UPLOAD_URL '+json.dumps(start))
           req=urllib.request.Request(upload_url,data=b'',headers={'Authorization':f'OAuth {token}','file_url':media},method='POST')
           try:
-              with urllib.request.urlopen(req,timeout=180) as r:
-                  upload=json.loads(r.read().decode())
+              with urllib.request.urlopen(req,timeout=180) as r: upload=json.loads(r.read().decode())
           except urllib.error.HTTPError as e:
-              payload=e.read().decode(errors='replace')
-              raise SystemExit(f'META_UPLOAD_HTTP_{e.code}: {payload[:2000]}')
-          if upload.get('success') is False:
-              raise SystemExit('META_UPLOAD_FAILED '+json.dumps(upload))
-
-          finish=post_form(f'{base}/{urllib.parse.quote(page)}/video_reels', {
-              'upload_phase':'finish','video_state':'PUBLISHED','video_id':video_id,'description':desc,'access_token':token,
-          })
-          if finish.get('success') is False:
-              raise SystemExit('META_FINISH_FAILED '+json.dumps(finish))
-
+              raise SystemExit(f'META_UPLOAD_HTTP_{e.code}: {e.read().decode(errors="replace")[:2000]}')
+          if upload.get('success') is False: raise SystemExit('META_UPLOAD_FAILED '+json.dumps(upload))
+          finish=post_form(f'{base}/{urllib.parse.quote(page)}/video_reels', {'upload_phase':'finish','video_state':'PUBLISHED','video_id':video_id,'description':desc,'access_token':token})
+          if finish.get('success') is False: raise SystemExit('META_FINISH_FAILED '+json.dumps(finish))
           verified=None
           for _ in range(12):
-              time.sleep(5)
-              q=urllib.parse.urlencode({'fields':'id,status','access_token':token})
+              time.sleep(5); q=urllib.parse.urlencode({'fields':'id,status','access_token':token})
               try:
-                  with urllib.request.urlopen(f'{base}/{urllib.parse.quote(video_id)}?{q}',timeout=30) as r:
-                      verified=json.loads(r.read().decode())
-                  if str(verified.get('id') or '') == video_id:
-                      break
-              except urllib.error.HTTPError:
-                  pass
-          if not verified or str(verified.get('id') or '') != video_id:
-              raise SystemExit('META_PROVIDER_READBACK_NOT_VERIFIED')
-
-          evidence={'provider':'facebook','channel_key':'ROYAL7_FACEBOOK','page_id':page,'video_id':video_id,'start':start,'upload':upload,'finish':finish,'readback':verified,'media_url':media}
+                  with urllib.request.urlopen(f'{base}/{urllib.parse.quote(video_id)}?{q}',timeout=30) as r: verified=json.loads(r.read().decode())
+                  if str(verified.get('id') or '')==video_id: break
+              except urllib.error.HTTPError: pass
+          if not verified or str(verified.get('id') or '')!=video_id: raise SystemExit('META_PROVIDER_READBACK_NOT_VERIFIED')
+          evidence={'provider':'facebook','channel_key':'ROYAL7_FACEBOOK','content_id':cid,'actual_provider_id':page,'page_id':page,'video_id':video_id,'start':start,'upload':upload,'finish':finish,'readback':verified,'media_url':media}
           with open('native-facebook-evidence.json','w') as f: json.dump(evidence,f,indent=2)
-          print('META_PROVIDER_VERIFIED', video_id)
+          print('META_PROVIDER_VERIFIED',video_id)
           PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: native-facebook-evidence
