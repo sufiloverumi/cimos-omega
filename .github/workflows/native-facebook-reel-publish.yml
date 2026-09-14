@@ -3,6 +3,10 @@ name: Native Facebook Reel Publish
 on:
   workflow_dispatch:
     inputs:
+      content_id:
+        description: Certified Project 2 content ID
+        required: true
+        type: string
       media_url:
         description: Public HTTPS MP4 URL
         required: true
@@ -13,7 +17,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: native-facebook-royal7
@@ -25,14 +29,50 @@ jobs:
     env:
       META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
       META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      CONTENT_ID: ${{ inputs.content_id }}
       MEDIA_URL: ${{ inputs.media_url }}
       DESCRIPTION: ${{ inputs.description }}
     steps:
-      - name: Validate authorization and media
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install provider ledger runtime
+        run: python -m pip install -e .
+
+      - name: Require exact Project 2 route certification
+        shell: bash
         run: |
-          test -n "$META_PAGE_ID" || { echo 'META_PAGE_ID_MISSING'; exit 2; }
-          test -n "$META_PAGE_ACCESS_TOKEN" || { echo 'META_PAGE_ACCESS_TOKEN_MISSING'; exit 3; }
-          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 4;; esac
+          set -euo pipefail
+          test -n "$CONTENT_ID" || { echo 'CONTENT_ID_MISSING'; exit 2; }
+          test -n "$META_PAGE_ID" || { echo 'META_PAGE_ID_MISSING'; exit 3; }
+          test -n "$META_PAGE_ACCESS_TOKEN" || { echo 'META_PAGE_ACCESS_TOKEN_MISSING'; exit 4; }
+          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 5;; esac
+          CERT="ops/project2_route_certification/${CONTENT_ID}.json"
+          test -f "$CERT" || { echo 'ROUTE_CERTIFICATION_MISSING'; exit 6; }
+          python - <<'PY'
+          import json, os
+          cert=json.load(open(f"ops/project2_route_certification/{os.environ['CONTENT_ID']}.json"))
+          checks={
+              'content_id': cert.get('content_id') == os.environ['CONTENT_ID'],
+              'route_certification': cert.get('route_certification') == 'PUBLISH_ELIGIBLE',
+              'publish_eligible': cert.get('publish_eligible') is True,
+              'route_id': cert.get('route_id') == 'project2-royal7-facebook',
+              'channel_key': cert.get('channel_key') == 'ROYAL7_FACEBOOK',
+              'platform': cert.get('platform') == 'facebook',
+              'provider_identity': str(cert.get('provider_identity') or '') == os.environ['META_PAGE_ID'],
+              'media_url': cert.get('media_url') == os.environ['MEDIA_URL'],
+          }
+          failed=[k for k,v in checks.items() if not v]
+          if failed: raise SystemExit('ROUTE_CERTIFICATION_MISMATCH '+','.join(failed))
+          print('PUBLISH_ELIGIBLE exact Royal7 route certification verified')
+          PY
+
       - name: Publish Reel through Meta Graph API and verify provider object
         run: |
           python - <<'PY'
@@ -87,11 +127,42 @@ jobs:
           if not verified or str(verified.get('id') or '') != video_id:
               raise SystemExit('META_PROVIDER_READBACK_NOT_VERIFIED')
 
-          evidence={'provider':'facebook','channel_key':'ROYAL7_FACEBOOK','page_id':page,'video_id':video_id,'start':start,'upload':upload,'finish':finish,'readback':verified,'media_url':media}
+          evidence={'provider':'facebook','channel_key':'ROYAL7_FACEBOOK','content_id':os.environ['CONTENT_ID'],'page_id':page,'video_id':video_id,'start':start,'upload':upload,'finish':finish,'readback':verified,'media_url':media}
           with open('native-facebook-evidence.json','w') as f: json.dump(evidence,f,indent=2)
           print('META_PROVIDER_VERIFIED', video_id)
           PY
+
+      - name: Persist provider-verified idempotency ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from cimos_control.project2_provider_ledger import ProviderPublishEvidence, write_provider_evidence
+          raw=json.load(open('native-facebook-evidence.json'))
+          ev=ProviderPublishEvidence(
+              content_id=os.environ['CONTENT_ID'],
+              route_id='project2-royal7-facebook',
+              provider='facebook',
+              provider_identity=os.environ['META_PAGE_ID'],
+              provider_post_id=str(raw['video_id']),
+              visibility='PUBLIC',
+              provider_state='PROVIDER_VERIFIED',
+              verified_at=datetime.now(timezone.utc).isoformat(),
+              idempotent=True,
+          )
+          print(write_provider_evidence(Path('ops/project2_provider_ledger'),ev))
+          PY
+          git config user.name 'cimos-provider-ledger-bot'
+          git config user.email 'cimos-provider-ledger-bot@users.noreply.github.com'
+          git add "ops/project2_provider_ledger/project2-royal7-facebook/${CONTENT_ID}.json"
+          git commit -m "provider: verify Royal7 ${CONTENT_ID} [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - uses: actions/upload-artifact@v4
         with:
-          name: native-facebook-evidence
+          name: native-facebook-evidence-${{ inputs.content_id }}
           path: native-facebook-evidence.json
