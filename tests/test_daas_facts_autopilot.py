@@ -56,6 +56,25 @@ def test_select_next_job_respects_not_before():
     assert select_next_job([a], {"published": {}}, now=due)["job_id"] == "A"
 
 
+def test_select_next_job_skips_candidate_matching_mature_loser():
+    loser = _job("LOSER")
+    loser["topic"] = "Why ocean tides rise and fall"
+    loser["editorial_angle"] = "Explain gravity gradients and Earth rotation"
+    winner = _job("KEEP")
+    winner["topic"] = "Why leaves change color"
+    winner["editorial_angle"] = "Explain pigments and daylight"
+    learning = [
+        {
+            "classification": "LOSER",
+            "disposition": "SUPPRESS_SIMILAR",
+            "topic": "Why ocean tides rise and fall every day",
+            "editorial_angle": "Explain gravity gradients with Earth rotation and the Moon",
+        }
+    ]
+    selected = select_next_job([loser, winner], {"published": {}}, learning_records=learning)
+    assert selected["job_id"] == "KEEP"
+
+
 def test_validate_job_enforces_vnext_content_contract():
     validated = validate_job(_job("A"))
     assert validated["channel_key"] == "DAAS-FACTS"
