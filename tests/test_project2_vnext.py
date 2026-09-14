@@ -1,11 +1,14 @@
 import pytest
 
-from cimos_control.project2_vnext import build_project2_vnext_plan
+from cimos_control.project2_vnext import (
+    build_project2_vnext_plan,
+    select_certifiable_project2_job,
+)
 
 
-def _job(script_words=144):
+def _job(script_words=144, content_id="VN-004-AUTO"):
     return {
-        "content_id": "VN-004-AUTO",
+        "content_id": content_id,
         "qa_approved": True,
         "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
         "title": "SBA Size Standards 2026 — Verify Before You Bid",
@@ -37,3 +40,15 @@ def test_vnext_plan_rejects_non_approved_or_wrong_quality_jobs():
 def test_vnext_plan_preserves_locked_script_word_range():
     with pytest.raises(ValueError, match="130-150"):
         build_project2_vnext_plan(_job(120))
+
+
+def test_selector_skips_invalid_legacy_job_and_selects_valid_vnext_job():
+    legacy = _job(170, content_id="VN-002-E2E")
+    valid = _job(144, content_id="VN-004-AUTO")
+    selected = select_certifiable_project2_job([legacy, valid], final_pass_ids=set())
+    assert selected["content_id"] == "VN-004-AUTO"
+
+
+def test_selector_skips_already_certified_job():
+    valid = _job(144, content_id="VN-004-AUTO")
+    assert select_certifiable_project2_job([valid], final_pass_ids={"VN-004-AUTO"}) is None
