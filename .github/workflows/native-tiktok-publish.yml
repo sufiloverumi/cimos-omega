@@ -3,6 +3,10 @@ name: Native TikTok Publish
 on:
   workflow_dispatch:
     inputs:
+      content_id:
+        description: Certified Project 2 content ID
+        required: true
+        type: string
       media_url:
         description: Public HTTPS MP4 URL
         required: true
@@ -13,7 +17,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: native-tiktok-millionluxury9
@@ -24,14 +28,50 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+      CONTENT_ID: ${{ inputs.content_id }}
       MEDIA_URL: ${{ inputs.media_url }}
       TITLE: ${{ inputs.title }}
     steps:
-      - name: Validate authorization and media
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install provider ledger runtime
+        run: python -m pip install -e .
+
+      - name: Require exact Project 2 route certification
+        shell: bash
         run: |
-          test -n "$TIKTOK_ACCESS_TOKEN" || { echo 'TIKTOK_ACCESS_TOKEN_MISSING'; exit 2; }
-          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 3;; esac
-      - name: Direct post using TikTok Content Posting API
+          set -euo pipefail
+          test -n "$CONTENT_ID" || { echo 'CONTENT_ID_MISSING'; exit 2; }
+          test -n "$TIKTOK_ACCESS_TOKEN" || { echo 'TIKTOK_ACCESS_TOKEN_MISSING'; exit 3; }
+          case "$MEDIA_URL" in https://*) ;; *) echo 'MEDIA_URL_MUST_BE_HTTPS'; exit 4;; esac
+          CERT="ops/project2_route_certification/${CONTENT_ID}.json"
+          test -f "$CERT" || { echo 'ROUTE_CERTIFICATION_MISSING'; exit 5; }
+          python - <<'PY'
+          import json, os
+          cert=json.load(open(f"ops/project2_route_certification/{os.environ['CONTENT_ID']}.json"))
+          checks={
+              'content_id': cert.get('content_id') == os.environ['CONTENT_ID'],
+              'route_certification': cert.get('route_certification') == 'PUBLISH_ELIGIBLE',
+              'publish_eligible': cert.get('publish_eligible') is True,
+              'route_id': cert.get('route_id') == 'project2-millionluxury9-tiktok',
+              'channel_key': cert.get('channel_key') == 'MILLIONLUXURY9_TIKTOK',
+              'platform': cert.get('platform') == 'tiktok',
+              'provider_identity': str(cert.get('provider_identity') or '').lstrip('@').lower() == 'millionluxury9',
+              'media_url': cert.get('media_url') == os.environ['MEDIA_URL'],
+          }
+          failed=[k for k,v in checks.items() if not v]
+          if failed: raise SystemExit('ROUTE_CERTIFICATION_MISMATCH '+','.join(failed))
+          print('PUBLISH_ELIGIBLE exact millionluxury9 route certification verified')
+          PY
+
+      - name: Direct public post using TikTok Content Posting API
         run: |
           python - <<'PY'
           import json, os, time, urllib.request, urllib.error
@@ -53,13 +93,13 @@ jobs:
           if err.get('code') not in (None,'ok'):
               raise SystemExit('TIKTOK_CREATOR_INFO_FAILED '+json.dumps(err))
           data=creator.get('data') or {}
+          creator_username=str(data.get('creator_username') or '').lstrip('@').lower()
+          if creator_username != 'millionluxury9':
+              raise SystemExit(f'TIKTOK_CREATOR_IDENTITY_MISMATCH {creator_username!r}')
           privacy=list(data.get('privacy_level_options') or [])
-          if 'PUBLIC_TO_EVERYONE' in privacy:
-              privacy_level='PUBLIC_TO_EVERYONE'
-          elif privacy:
-              privacy_level=privacy[0]
-          else:
-              raise SystemExit('TIKTOK_NO_PRIVACY_OPTIONS')
+          if 'PUBLIC_TO_EVERYONE' not in privacy:
+              raise SystemExit('TIKTOK_PUBLIC_POSTING_NOT_AUTHORIZED')
+          privacy_level='PUBLIC_TO_EVERYONE'
 
           try:
               with urllib.request.urlopen(media,timeout=180) as r:
@@ -115,25 +155,61 @@ jobs:
               raise SystemExit(f'TIKTOK_UPLOAD_UNEXPECTED_STATUS {upload_status}')
 
           final=None
-          for _ in range(20):
+          public_ids=[]
+          for _ in range(30):
               time.sleep(6)
               status=api_post('https://open.tiktokapis.com/v2/post/publish/status/fetch/', {'publish_id':publish_id})
               err=status.get('error') or {}
               if err.get('code') not in (None,'ok'):
                   raise SystemExit('TIKTOK_STATUS_FAILED '+json.dumps(err))
               final=status
-              state=str((status.get('data') or {}).get('status') or '')
-              if state in {'PUBLISH_COMPLETE','FAILED'}:
+              status_data=status.get('data') or {}
+              state=str(status_data.get('status') or '')
+              public_ids=list(status_data.get('publicaly_available_post_id') or [])
+              if state == 'FAILED':
+                  raise SystemExit('TIKTOK_PROVIDER_FAILED '+json.dumps(status))
+              if state == 'PUBLISH_COMPLETE' and public_ids:
                   break
           state=str(((final or {}).get('data') or {}).get('status') or '')
-          if state != 'PUBLISH_COMPLETE':
-              raise SystemExit('TIKTOK_PROVIDER_NOT_VERIFIED '+json.dumps(final or {}))
+          if state != 'PUBLISH_COMPLETE' or not public_ids:
+              raise SystemExit('TIKTOK_PUBLIC_PROVIDER_NOT_VERIFIED '+json.dumps(final or {}))
 
-          evidence={'provider':'tiktok','channel_key':'MILLIONLUXURY9_TIKTOK','creator_info':creator,'publish_id':publish_id,'upload_http_status':upload_status,'status':final,'privacy_level':privacy_level,'media_url':media}
+          evidence={'provider':'tiktok','channel_key':'MILLIONLUXURY9_TIKTOK','content_id':os.environ['CONTENT_ID'],'creator_username':creator_username,'creator_info':creator,'publish_id':publish_id,'public_post_ids':[str(x) for x in public_ids],'upload_http_status':upload_status,'status':final,'privacy_level':privacy_level,'media_url':media}
           with open('native-tiktok-evidence.json','w') as f: json.dump(evidence,f,indent=2)
-          print('TIKTOK_PROVIDER_VERIFIED', publish_id)
+          print('TIKTOK_PROVIDER_VERIFIED', public_ids[0])
           PY
+
+      - name: Persist provider-verified idempotency ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from cimos_control.project2_provider_ledger import ProviderPublishEvidence, write_provider_evidence
+          raw=json.load(open('native-tiktok-evidence.json'))
+          ev=ProviderPublishEvidence(
+              content_id=os.environ['CONTENT_ID'],
+              route_id='project2-millionluxury9-tiktok',
+              provider='tiktok',
+              provider_identity='millionluxury9',
+              provider_post_id=str(raw['public_post_ids'][0]),
+              visibility='PUBLIC',
+              provider_state='PROVIDER_VERIFIED',
+              verified_at=datetime.now(timezone.utc).isoformat(),
+              idempotent=True,
+          )
+          print(write_provider_evidence(Path('ops/project2_provider_ledger'),ev))
+          PY
+          git config user.name 'cimos-provider-ledger-bot'
+          git config user.email 'cimos-provider-ledger-bot@users.noreply.github.com'
+          git add "ops/project2_provider_ledger/project2-millionluxury9-tiktok/${CONTENT_ID}.json"
+          git commit -m "provider: verify millionluxury9 ${CONTENT_ID} [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - uses: actions/upload-artifact@v4
         with:
-          name: native-tiktok-evidence
+          name: native-tiktok-evidence-${{ inputs.content_id }}
           path: native-tiktok-evidence.json
