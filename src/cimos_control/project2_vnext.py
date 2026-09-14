@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Iterable
 
 from .av_render_v2 import chunk_caption
 
@@ -58,3 +58,23 @@ def build_project2_vnext_plan(job: dict[str, Any]) -> dict[str, Any]:
         "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
         "render_profile": "PROJECT2_AV_V2",
     }
+
+
+def select_certifiable_project2_job(
+    jobs: Iterable[dict[str, Any]],
+    *,
+    final_pass_ids: set[str] | frozenset[str] | None = None,
+) -> dict[str, Any] | None:
+    certified = set(final_pass_ids or ())
+    for job in jobs:
+        if not isinstance(job, dict):
+            continue
+        content_id = str(job.get("content_id", "")).strip()
+        if not content_id or content_id in certified:
+            continue
+        try:
+            build_project2_vnext_plan(job)
+        except (TypeError, ValueError):
+            continue
+        return job
+    return None

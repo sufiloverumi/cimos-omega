@@ -1,6 +1,6 @@
 {
   "content_id": "VN-002-E2E",
-  "qa_approved": true,
+  "qa_approved": false,
   "voice_url": "https://drive.google.com/uc?export=download&id=1MMlg3u6M5Xxa_QZQsDtb4CMy5afBqoNY",
   "script": "A rule change proposed by the SBA could change which growing companies still count as small businesses, but it is not final yet. The SBA announced on August 20, 2026 that it wants to overhaul size standards by simplifying many industry classifications and raising applicable thresholds. SBA says the proposal could add more than 110,000 employer firms to small-business eligibility if adopted. Your SBA size status can affect access to certain federal contracting opportunities, loan programs and other support. The biggest mistake is assuming your old NAICS threshold still tells the whole story. The proposal would move many industries toward broader four-digit groupings and reduce the number of similar size-standard categories to 338. But this is still a proposed rule, so do not claim new eligibility until the final rule and your exact industry threshold support it. If your company is growing near a size limit, check your current NAICS code, current SBA threshold and the proposed change side by side. Save this before your next bid or financing conversation.",
   "hook": "A rule change proposed by the SBA could change which growing companies still count as small businesses, but it is not final yet.",
@@ -13,5 +13,10 @@
     "foreground": "ffffff",
     "accent": "38bdf8"
   },
-  "quality_standard": "CIMOS-QUALITY-VNEXT-1.0"
+  "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
+  "legacy_quarantine": {
+    "status": "HOLD",
+    "reason": "PRE_VNEXT_SCRIPT_CONTRACT_OUTSIDE_LOCKED_130_150_WORD_RANGE",
+    "superseded_by": "VN-004-AUTO"
+  }
 }
