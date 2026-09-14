@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from cimos_control.monetization_feedback_gate import should_suppress_candidate
 from cimos_control.monetization_gate import OpportunityEvidence, score_opportunity
 
 
@@ -123,6 +124,7 @@ def select_next_job(
     state: dict[str, Any],
     *,
     now: datetime | None = None,
+    learning_records: list[dict[str, Any]] | tuple[dict[str, Any], ...] = (),
 ) -> dict[str, Any] | None:
     published = state.get("published", {}) if isinstance(state, dict) else {}
     if not isinstance(published, dict):
@@ -138,6 +140,11 @@ def select_next_job(
                 continue
             raise
         if job["job_id"] in published:
+            continue
+        feedback = should_suppress_candidate(
+            job.get("topic", ""), job.get("editorial_angle", ""), learning_records
+        )
+        if feedback.suppress:
             continue
         not_before = str(job.get("not_before", "")).strip()
         if not_before:
