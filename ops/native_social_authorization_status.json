@@ -1,14 +1,16 @@
 {
-  "as_of": "2026-09-12T22:34:45Z",
+  "as_of": "2026-09-14T20:21:44Z",
   "wave": "WAVE1",
   "buffer_primary_disabled": true,
+  "route_policy": "FAIL_CLOSED_NATIVE_ROUTE_CERTIFICATION",
   "facebook": {
     "channel_key": "ROYAL7_FACEBOOK",
     "transport": "META_NATIVE",
     "implementation_status": "READY_FOR_AUTH",
     "required_github_secrets": ["META_PAGE_ID", "META_PAGE_ACCESS_TOKEN"],
     "credential_probe": "META_NATIVE_CREDENTIALS_MISSING",
-    "provider_verified": false
+    "provider_verified": false,
+    "route_certification_required": true
   },
   "tiktok": {
     "channel_key": "MILLIONLUXURY9_TIKTOK",
@@ -17,12 +19,15 @@
     "required_github_secrets": ["TIKTOK_ACCESS_TOKEN"],
     "credential_probe": "TIKTOK_NATIVE_CREDENTIALS_MISSING",
     "upload_mode": "FILE_UPLOAD",
-    "provider_verified": false
+    "provider_verified": false,
+    "route_certification_required": true
   },
   "youtube": {
     "channel_key": "DAAS-FACTS",
     "transport": "YOUTUBE_NATIVE",
     "provider_verified": true
   },
-  "completion_rule": "Wave 1 is complete only after fresh provider IDs/readback for Facebook and TikTok."
+  "completion_rule": "Wave 1 is complete only after fresh provider IDs/readback for Facebook and TikTok.",
+  "latest_probe_run_id": 34723118497,
+  "latest_probe_job_id": 104138106419
 }
