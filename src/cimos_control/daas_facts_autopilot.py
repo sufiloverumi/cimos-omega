@@ -119,8 +119,7 @@ def validate_job(raw: dict[str, Any]) -> dict[str, Any]:
     return job
 
 
-def _load_persisted_learning(root: Path | None = None) -> list[dict[str, Any]]:
-    base = (root or Path.cwd()) / "ops/monetization_lab/DAAS-FACTS/learning"
+def _load_json_objects(base: Path, kind: str) -> list[dict[str, Any]]:
     if not base.is_dir():
         return []
     records: list[dict[str, Any]] = []
@@ -128,11 +127,21 @@ def _load_persisted_learning(root: Path | None = None) -> list[dict[str, Any]]:
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
-            raise AutopilotError(f"invalid Monetization Lab learning record {path}: {exc}") from exc
+            raise AutopilotError(f"invalid Monetization Lab {kind} record {path}: {exc}") from exc
         if not isinstance(payload, dict):
-            raise AutopilotError(f"invalid Monetization Lab learning record {path}: expected object")
+            raise AutopilotError(f"invalid Monetization Lab {kind} record {path}: expected object")
         records.append(payload)
     return records
+
+
+def _load_persisted_learning(root: Path | None = None) -> list[dict[str, Any]]:
+    base = (root or Path.cwd()) / "ops/monetization_lab/DAAS-FACTS/learning"
+    return _load_json_objects(base, "learning")
+
+
+def _load_persisted_candidates(root: Path | None = None) -> list[dict[str, Any]]:
+    base = (root or Path.cwd()) / "ops/monetization_lab/DAAS-FACTS/candidates"
+    return _load_json_objects(base, "candidate")
 
 
 def select_next_job(
@@ -146,10 +155,17 @@ def select_next_job(
     if not isinstance(published, dict):
         raise AutopilotError("state.published must be an object")
     learning = list(learning_records) if learning_records is not None else _load_persisted_learning()
+    candidates = list(queue) + _load_persisted_candidates()
+    seen_job_ids: set[str] = set()
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
         current = current.replace(tzinfo=timezone.utc)
-    for raw in queue:
+    for raw in candidates:
+        raw_job_id = str(raw.get("job_id", "")).strip() if isinstance(raw, dict) else ""
+        if raw_job_id and raw_job_id in seen_job_ids:
+            continue
+        if raw_job_id:
+            seen_job_ids.add(raw_job_id)
         try:
             job = validate_job(raw)
         except AutopilotError as exc:
