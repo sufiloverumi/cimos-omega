@@ -4,6 +4,7 @@ from pathlib import Path
 from cimos_control.monetization_lab_runner import (
     PublishedItem,
     measure_published_item,
+    closed_loop_evidence_exists,
 )
 from cimos_control.youtube_analytics import AnalyticsSnapshot
 
@@ -59,3 +60,14 @@ def test_measure_published_item_does_not_repeat_same_checkpoint(tmp_path: Path):
     assert measure_published_item(item, root=tmp_path, now=now, fetcher=fetcher)["status"] == "MEASURED"
     assert measure_published_item(item, root=tmp_path, now=now, fetcher=fetcher)["status"] == "NO_DUE_CHECKPOINT"
     assert calls == [72]
+
+
+def test_closed_loop_evidence_requires_matching_analytics_and_learning(tmp_path: Path):
+    root = tmp_path / "lab"
+    assert closed_loop_evidence_exists(root) is False
+    (root / "analytics").mkdir(parents=True)
+    (root / "analytics" / "cid1.json").write_text('{"content_id":"cid1","video_id":"vid1","checkpoints":{"72":{"views":7}}}\n')
+    assert closed_loop_evidence_exists(root) is False
+    (root / "learning").mkdir(parents=True)
+    (root / "learning" / "cid1.json").write_text('{"content_id":"cid1","video_id":"vid1","classification":"LOSER","disposition":"SUPPRESS_SIMILAR","checkpoint_hours":72}\n')
+    assert closed_loop_evidence_exists(root) is True
