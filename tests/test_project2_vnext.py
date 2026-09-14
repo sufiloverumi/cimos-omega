@@ -3,6 +3,7 @@ import pytest
 from cimos_control.project2_vnext import (
     build_project2_vnext_plan,
     select_certifiable_project2_job,
+    wrap_caption_safe,
 )
 
 
@@ -23,6 +24,18 @@ def test_vnext_plan_has_fourteen_distinct_scenes_and_dynamic_captions():
     assert len(set(plan["scenes"])) == 14
     assert len(plan["captions"]) >= 18
     assert all(1 <= len(chunk.split()) <= 4 for chunk in plan["captions"])
+
+
+def test_wrap_caption_safe_keeps_long_four_word_caption_inside_two_32_char_lines():
+    lines = wrap_caption_safe("small-business eligibility if adopted.", width=32, max_lines=2)
+    assert 1 <= len(lines) <= 2
+    assert all(len(line) <= 32 for line in lines)
+    assert " ".join(lines).replace("  ", " ") == "small-business eligibility if adopted."
+
+
+def test_wrap_caption_safe_rejects_single_token_wider_than_safe_zone():
+    with pytest.raises(ValueError, match="safe zone"):
+        wrap_caption_safe("x" * 33, width=32, max_lines=2)
 
 
 def test_vnext_plan_rejects_non_approved_or_wrong_quality_jobs():
