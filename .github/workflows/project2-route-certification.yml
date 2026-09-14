@@ -1,0 +1,154 @@
+name: Project 2 Route Certification
+
+on:
+  workflow_run:
+    workflows: ["Project 2 V3 Hosted Renderer"]
+    types: [completed]
+  push:
+    paths:
+      - 'config/project2-routes.json'
+      - 'ops/project2_route_decisions/**'
+      - 'ops/project2_route_auth_state.json'
+      - '.github/workflows/project2-route-certification.yml'
+  workflow_dispatch:
+    inputs:
+      content_id:
+        description: Optional exact Project 2 content ID to certify
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project2-route-certification
+  cancel-in-progress: false
+
+jobs:
+  route-certification:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install route certification runtime
+        run: python -m pip install -e .
+
+      - name: Select exact rendered content with an explicit route decision
+        id: select
+        env:
+          REQUESTED_CONTENT_ID: ${{ inputs.content_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          requested=(os.environ.get('REQUESTED_CONTENT_ID') or '').strip()
+          candidates=[]
+          if requested:
+              candidates=[requested]
+          else:
+              for decision_path in Path('ops/project2_route_decisions').glob('*.json'):
+                  try:
+                      decision=json.loads(decision_path.read_text())
+                      cid=str(decision.get('content_id') or '').strip()
+                      render_path=Path('ops/project2_rendered')/f'{cid}.json'
+                      if cid and render_path.exists():
+                          render=json.loads(render_path.read_text())
+                          candidates.append((str(render.get('verified_at') or ''),cid))
+                  except (OSError,ValueError,TypeError):
+                      continue
+              candidates=[cid for _,cid in sorted(candidates,reverse=True)]
+          if not candidates:
+              print('No rendered content with explicit route decision; clean hold/no-op.')
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('selected=false\n')
+              raise SystemExit(0)
+          cid=candidates[0]
+          required=[
+              Path('ops/project2_rendered')/f'{cid}.json',
+              Path('ops/project2_route_decisions')/f'{cid}.json',
+              Path('config/project2-routes.json'),
+              Path('ops/project2_route_auth_state.json'),
+          ]
+          missing=[str(p) for p in required if not p.exists()]
+          if missing:
+              raise SystemExit('ROUTE_CERTIFICATION_HOLD missing files: '+','.join(missing))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('selected=true\n')
+              f.write(f'content_id={cid}\n')
+          print('ROUTE_CERTIFICATION_SELECTED',cid)
+          PY
+
+      - name: Evaluate fail-closed route certification
+        if: steps.select.outputs.selected == 'true'
+        env:
+          CONTENT_ID: ${{ steps.select.outputs.content_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "ops/project2_route_decisions/${CONTENT_ID}.json"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from cimos_control.project2_route_certification import load_route_manifest, evaluate_publish_eligibility
+
+          cid=os.environ['CONTENT_ID']
+          render=json.loads((Path('ops/project2_rendered')/f'{cid}.json').read_text())
+          decision=json.loads((Path('ops/project2_route_decisions')/f'{cid}.json').read_text())
+          manifest=load_route_manifest(json.loads(Path('config/project2-routes.json').read_text()))
+          auth_all=json.loads(Path('ops/project2_route_auth_state.json').read_text())
+          auth=(auth_all.get('routes') or {}).get(str(decision.get('route_id') or ''),{})
+          job={'content_id':cid,'quality_standard':render.get('quality_standard'),'qa_approved':render.get('qa_approved')}
+          result=evaluate_publish_eligibility(job,render,manifest,decision,auth)
+          payload={
+              'schema_version':1,
+              'content_id':cid,
+              'route_id':result.route_id,
+              'channel_key':result.channel_key,
+              'platform':result.platform,
+              'primary_transport':result.primary_transport,
+              'route_certification':result.status,
+              'publish_eligible':result.eligible,
+              'reasons':list(result.reasons),
+              'route_decision':decision,
+              'provider_identity':auth.get('provider_identity'),
+              'provider_verified':auth.get('provider_verified') is True,
+              'render_verified_at':render.get('verified_at'),
+              'evaluated_at':datetime.now(timezone.utc).isoformat(),
+          }
+          out=Path('ops/project2_route_certification')/f'{cid}.json'
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(payload,indent=2,sort_keys=True)+'\n')
+          print(json.dumps(payload,indent=2,sort_keys=True))
+          print('PUBLISH_ELIGIBLE' if result.status=='PUBLISH_ELIGIBLE' else 'PUBLISH_HOLD')
+          PY
+
+      - name: Persist certification evidence
+        if: steps.select.outputs.selected == 'true'
+        env:
+          CONTENT_ID: ${{ steps.select.outputs.content_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "ops/project2_route_certification/${CONTENT_ID}.json" /tmp/route-certification.json
+          git fetch origin main
+          git checkout -B project2-route-cert-writeback origin/main
+          mkdir -p ops/project2_route_certification
+          cp /tmp/route-certification.json "ops/project2_route_certification/${CONTENT_ID}.json"
+          git config user.name 'cimos-route-cert-bot'
+          git config user.email 'cimos-route-cert-bot@users.noreply.github.com'
+          git add "ops/project2_route_certification/${CONTENT_ID}.json"
+          git commit -m "route: certify ${CONTENT_ID} publish eligibility [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
