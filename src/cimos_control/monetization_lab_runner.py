@@ -55,6 +55,33 @@ def _measured_hours(path: Path) -> set[int]:
     return result
 
 
+def closed_loop_evidence_exists(root: Path) -> bool:
+    analytics_dir = root / "analytics"
+    learning_dir = root / "learning"
+    if not analytics_dir.is_dir() or not learning_dir.is_dir():
+        return False
+    for analytics_path in analytics_dir.glob("*.json"):
+        analytics = _read_json(analytics_path, {}) or {}
+        if not isinstance(analytics, dict):
+            continue
+        content_id = str(analytics.get("content_id", "")).strip()
+        video_id = str(analytics.get("video_id", "")).strip()
+        checkpoints = analytics.get("checkpoints")
+        if not content_id or not video_id or not isinstance(checkpoints, dict) or not checkpoints:
+            continue
+        learning = _read_json(learning_dir / f"{content_id}.json", {}) or {}
+        if not isinstance(learning, dict):
+            continue
+        if (
+            str(learning.get("content_id", "")).strip() == content_id
+            and str(learning.get("video_id", "")).strip() == video_id
+            and learning.get("classification")
+            and learning.get("disposition")
+        ):
+            return True
+    return False
+
+
 def measure_published_item(
     item: PublishedItem,
     *,
@@ -171,6 +198,7 @@ def run_repository_once(repo_root: Path, *, now: datetime | None = None) -> dict
             "state": "CONFIGURATION_BLOCKED",
             "blocker": "missing YouTube OAuth configuration",
             "checked_at": current.isoformat(),
+            "closed_loop_verified": closed_loop_evidence_exists(root),
         }
         _write_json(status_path, status)
         return status
@@ -199,6 +227,7 @@ def run_repository_once(repo_root: Path, *, now: datetime | None = None) -> dict
             "required_scope": "https://www.googleapis.com/auth/yt-analytics.readonly",
             "checked_at": current.isoformat(),
             "measured_count": len(measured),
+            "closed_loop_verified": closed_loop_evidence_exists(root),
         }
         _write_json(status_path, status)
         return status
@@ -208,6 +237,7 @@ def run_repository_once(repo_root: Path, *, now: datetime | None = None) -> dict
         "checked_at": current.isoformat(),
         "measured_count": len(measured),
         "measurements": measured,
+        "closed_loop_verified": closed_loop_evidence_exists(root),
     }
     _write_json(status_path, status)
     return status
