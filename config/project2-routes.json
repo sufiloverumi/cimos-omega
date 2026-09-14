@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "route_id": "project2-royal7-facebook",
+      "channel_key": "ROYAL7_FACEBOOK",
+      "platform": "facebook",
+      "expected_provider_identity": "ROYAL7_PAGE_ID",
+      "content_domains": ["small_business"],
+      "primary_transport": "META_NATIVE",
+      "fallback_transport": "BUFFER",
+      "required_credentials": ["META_PAGE_ID", "META_PAGE_ACCESS_TOKEN"],
+      "provider_verified": false,
+      "enabled": true
+    },
+    {
+      "route_id": "project2-millionluxury9-tiktok",
+      "channel_key": "MILLIONLUXURY9_TIKTOK",
+      "platform": "tiktok",
+      "expected_provider_identity": "millionluxury9",
+      "content_domains": ["luxury", "money_systems"],
+      "primary_transport": "TIKTOK_CONTENT_POSTING_API",
+      "fallback_transport": "BUFFER",
+      "required_credentials": ["TIKTOK_ACCESS_TOKEN"],
+      "provider_verified": false,
+      "enabled": true
+    },
+    {
+      "route_id": "project2-daas-facts-youtube",
+      "channel_key": "DAAS-FACTS",
+      "platform": "youtube",
+      "expected_provider_identity": "UCR4q_DkHfNK6GlRFBRmjMgg",
+      "content_domains": ["facts", "science"],
+      "primary_transport": "YOUTUBE_NATIVE",
+      "fallback_transport": "BUFFER",
+      "required_credentials": ["YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"],
+      "provider_verified": true,
+      "enabled": true
+    }
+  ]
+}
