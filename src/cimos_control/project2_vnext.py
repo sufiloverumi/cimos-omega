@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import textwrap
 from typing import Any, Iterable
 
 from .av_render_v2 import chunk_caption
@@ -19,6 +20,27 @@ def _balanced_chunks(words: list[str], count: int) -> list[str]:
         chunks.append(chunk)
         start += size
     return chunks
+
+
+def wrap_caption_safe(text: str, *, width: int = 32, max_lines: int = 2) -> list[str]:
+    value = " ".join(str(text or "").split())
+    if not value:
+        raise ValueError("caption is required")
+    if width <= 0 or max_lines <= 0:
+        raise ValueError("caption safe zone dimensions must be positive")
+    if any(len(token) > width for token in value.split()):
+        raise ValueError("caption token exceeds safe zone width")
+    lines = textwrap.wrap(
+        value,
+        width=width,
+        break_long_words=False,
+        break_on_hyphens=False,
+        replace_whitespace=True,
+        drop_whitespace=True,
+    )
+    if len(lines) > max_lines or any(len(line) > width for line in lines):
+        raise ValueError("caption exceeds safe zone")
+    return lines
 
 
 def build_project2_vnext_plan(job: dict[str, Any]) -> dict[str, Any]:
@@ -41,9 +63,10 @@ def build_project2_vnext_plan(job: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("content_id, title and hook are required")
 
     scenes = _balanced_chunks(words, 14)
-    captions = chunk_caption(script, words_per_chunk=4)
-    if len(captions) < 18:
+    raw_captions = chunk_caption(script, words_per_chunk=4)
+    if len(raw_captions) < 18:
         raise ValueError("VNext requires at least 18 caption events")
+    captions = ["\n".join(wrap_caption_safe(caption)) for caption in raw_captions]
 
     return {
         "content_id": content_id,

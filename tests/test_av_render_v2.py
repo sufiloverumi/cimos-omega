@@ -24,6 +24,13 @@ def test_ass_captions_use_native_vertical_video_coordinates_and_safe_zone():
     assert "Dialogue: 0,0:00:00.00,0:00:01.50,Caption,,0,0,0,,Readable caption" in ass
 
 
+def test_ass_captions_preserve_safe_explicit_two_line_break():
+    ass = build_ass_captions_v2([
+        ("0:00:00.00", "0:00:01.50", "small-business eligibility\nif adopted.")
+    ])
+    assert "small-business eligibility\\Nif adopted." in ass
+
+
 def test_voice_tempo_ratio_rejects_more_than_ten_percent_stretch():
     assert validate_voice_tempo_ratio(1.08) == 1.08
     try:
