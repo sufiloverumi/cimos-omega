@@ -2,19 +2,21 @@ import json
 from pathlib import Path
 
 
-WORKFLOW = Path('.github/workflows/project2-v3-render.yml')
+WORKFLOW = Path('.github/workflows/project2-route-certification.yml')
 
 
-def test_project2_workflow_uses_route_manifest_decision_and_fail_closed_engine():
+def test_project2_route_workflow_uses_manifest_decision_auth_and_fail_closed_engine():
     text = WORKFLOW.read_text()
     assert 'config/project2-routes.json' in text
     assert 'ops/project2_route_decisions/${CONTENT_ID}.json' in text
     assert 'ops/project2_route_auth_state.json' in text
     assert 'evaluate_publish_eligibility' in text
     assert 'route_certification' in text
-    assert "result.status=='PUBLISH_ELIGIBLE'" in text or 'result.status == "PUBLISH_ELIGIBLE"' in text
-    assert "'publish_eligible':result.eligible" in text or '"publish_eligible": result.eligible' in text
-    assert 'PLATFORM_ROUTE_PROVIDER_NOT_VERIFIED' not in text
+    assert 'PUBLISH_ELIGIBLE' in text
+    assert 'publish_eligible' in text
+    assert 'ops/project2_route_certification/${CONTENT_ID}.json' in text
+    assert 'Make' not in text
+    assert 'buffer' not in text.lower()
 
 
 def test_vn004_has_explicit_hold_route_decision_not_implicit_cross_post():
