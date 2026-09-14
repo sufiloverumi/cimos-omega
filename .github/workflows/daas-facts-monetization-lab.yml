@@ -1,6 +1,16 @@
 name: DAAS-Facts Monetization Lab
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daas-facts-monetization-lab.yml'
+      - 'src/cimos_control/youtube_analytics.py'
+      - 'src/cimos_control/monetization_lab_state.py'
+      - 'src/cimos_control/monetization_lab_runner.py'
+      - 'src/cimos_control/monetization_feedback_gate.py'
+      - 'src/cimos_control/daas_facts_autopilot.py'
+      - 'src/cimos_control/youtube_direct.py'
   schedule:
     - cron: '20 */6 * * *'
   workflow_dispatch:
