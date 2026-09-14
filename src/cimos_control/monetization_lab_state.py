@@ -24,7 +24,11 @@ def checkpoint_due_hours(
         raise ValueError("published_at and now must be timezone-aware")
     age_hours = max(0.0, (now - published_at).total_seconds() / 3600.0)
     measured = set(measured_hours or set())
-    return [hour for hour in CHECKPOINT_HOURS if age_hours >= hour and hour not in measured]
+    eligible = [hour for hour in CHECKPOINT_HOURS if age_hours >= hour]
+    if not eligible:
+        return []
+    latest = eligible[-1]
+    return [] if latest in measured else [latest]
 
 
 def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
