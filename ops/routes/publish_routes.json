@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "policy": "FAIL_CLOSED_NATIVE_ROUTE_CERTIFICATION",
+  "routes": [
+    {
+      "content_id": "CIMOS-FACTS-CANARY-E648ABD54811",
+      "channel_key": "DAAS-FACTS",
+      "provider": "youtube",
+      "transport": "YOUTUBE_NATIVE",
+      "expected_provider_id": "UCR4q_DkHfNK6GlRFBRmjMgg",
+      "expected_provider_name": "DAAS-Facts",
+      "route_fit": "PASS",
+      "enabled": true,
+      "required_gates": [
+        "final_av_qa_status",
+        "typography_status",
+        "source_status",
+        "rights_status"
+      ]
+    }
+  ]
+}
