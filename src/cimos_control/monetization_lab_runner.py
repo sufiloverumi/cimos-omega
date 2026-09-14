@@ -111,11 +111,39 @@ def _score_from_job(job: dict[str, Any]) -> tuple[float | None, float | None]:
     return decision.score, novelty
 
 
+def _load_candidate_jobs(repo_root: Path) -> dict[str, dict[str, Any]]:
+    base = repo_root / "ops/monetization_lab/DAAS-FACTS/candidates"
+    jobs: dict[str, dict[str, Any]] = {}
+    if not base.is_dir():
+        return jobs
+    for path in sorted(base.glob("*.json")):
+        payload = _read_json(path)
+        if not isinstance(payload, dict):
+            raise ValueError(f"candidate record must be an object: {path}")
+        job_id = str(payload.get("job_id", "")).strip()
+        if not job_id:
+            raise ValueError(f"candidate record missing job_id: {path}")
+        existing = jobs.get(job_id)
+        if existing is not None and existing != payload:
+            raise ValueError(f"candidate job collision for {job_id}")
+        jobs[job_id] = payload
+    return jobs
+
+
 def discover_published_items(repo_root: Path) -> list[PublishedItem]:
     state = _read_json(repo_root / "ops/daas_facts_autopilot_state.json", {}) or {}
     queue_doc = _read_json(repo_root / "ops/daas_facts_autopilot_queue.json", {}) or {}
     queue = queue_doc.get("queue") if isinstance(queue_doc, dict) else []
-    jobs = {str(job.get("job_id")): job for job in queue or [] if isinstance(job, dict) and job.get("job_id")}
+    jobs: dict[str, dict[str, Any]] = {
+        str(job.get("job_id")): job
+        for job in queue or []
+        if isinstance(job, dict) and job.get("job_id")
+    }
+    for job_id, candidate in _load_candidate_jobs(repo_root).items():
+        existing = jobs.get(job_id)
+        if existing is not None and existing != candidate:
+            raise ValueError(f"published job provenance collision for {job_id}")
+        jobs[job_id] = candidate
     published = state.get("published") if isinstance(state, dict) else {}
     if not isinstance(published, dict):
         raise ValueError("autopilot state published must be an object")
