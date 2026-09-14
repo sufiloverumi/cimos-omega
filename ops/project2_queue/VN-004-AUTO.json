@@ -1,0 +1,31 @@
+{
+  "content_id": "VN-004-AUTO",
+  "qa_approved": true,
+  "voice_url": "https://drive.google.com/uc?export=download&id=1MMlg3u6M5Xxa_QZQsDtb4CMy5afBqoNY",
+  "script": "A proposed SBA rule could change which growing companies still count as small businesses, but it is not final. On August 20, 2026, the SBA said it wants to simplify size standards and raise some thresholds. SBA estimates the proposal could add more than 110,000 employer firms to small-business eligibility if adopted. Size status can affect access to federal contracting opportunities, loan programs, and other support. The biggest mistake is assuming your old NAICS threshold still tells the whole story. The proposal would move many industries toward broader four-digit groupings and reduce similar size-standard categories to 338. But do not claim new eligibility until a final rule and your exact industry threshold support it. If your company is near a size limit, compare your current NAICS code, current SBA threshold, and the proposed change side by side before your next bid or financing conversation.",
+  "hook": "A proposed SBA rule could change eligibility, but verify the final rule before acting.",
+  "title": "SBA Size Standards 2026 \u2014 Verify Before You Bid",
+  "description": "Evidence-controlled Project 2 source catalog entry. Verify current SBA rules before acting.",
+  "post_text": "SBA proposed major size-standard changes in 2026. Verify the current rule and your NAICS threshold before assuming eligibility. #SmallBusiness #SBA",
+  "output_key": "vnext/VN-004-AUTO.mp4",
+  "visual_profile": {
+    "background": "111827",
+    "foreground": "ffffff",
+    "accent": "38bdf8"
+  },
+  "quality_standard": "CIMOS-QUALITY-VNEXT-1.0",
+  "producer_evidence": {
+    "source": "deterministic_source_catalog",
+    "topic_id": "sba-size-standards-2026",
+    "self_approved": false
+  },
+  "qa_evidence": {
+    "source": "deterministic_github_gate",
+    "gates": {
+      "quality_standard": true,
+      "word_count": true,
+      "required_fields": true,
+      "producer_not_self_approved": true
+    }
+  }
+}
