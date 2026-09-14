@@ -103,7 +103,11 @@ def build_learning_record(
         ),
         duration_seconds,
     )
-    if opportunity_score is None or novelty_score is None:
+    if performance.classification == "LOSER":
+        learning = decide_learning("LOSER", float(opportunity_score or 0.0), float(novelty_score or 0.0))
+        disposition = learning.disposition
+        reason = learning.reason
+    elif opportunity_score is None or novelty_score is None:
         disposition = "HOLD"
         reason = "missing opportunity provenance"
     else:
