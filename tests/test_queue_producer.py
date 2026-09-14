@@ -61,6 +61,30 @@ def test_select_unused_source_never_reuses_consumed_topic():
     assert select_unused_source(catalog, {'topic-a', 'topic-b'}) is None
 
 
+def test_select_unused_source_skips_active_source_that_cannot_build():
+    invalid = {
+        'topic_id': 'too-long',
+        'active': True,
+        'title': 'Too long',
+        'script': 'word ' * 170,
+        'description': 'Evidence-backed update.',
+        'post_text': 'Post text.',
+        'voice_url': 'https://example.invalid/voice.wav',
+        'hook': 'Hook.'
+    }
+    valid = {
+        'topic_id': 'valid',
+        'active': True,
+        'title': 'Valid',
+        'script': 'word ' * 135,
+        'description': 'Evidence-backed update.',
+        'post_text': 'Post text.',
+        'voice_url': 'https://example.invalid/voice.wav',
+        'hook': 'Hook.'
+    }
+    assert select_unused_source([invalid, valid], set())['topic_id'] == 'valid'
+
+
 def test_existing_waiting_job_blocks_replenishment(tmp_path: Path):
     (tmp_path / 'waiting.json').write_text(
         '{"qa_approved":true,"output_key":"vnext/VN-010-AUTO.mp4"}'
