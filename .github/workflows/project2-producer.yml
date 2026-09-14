@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: project2-autonomous-producer
@@ -55,29 +56,21 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          from cimos_control.queue_producer import (
-              build_next_job,
-              queue_depth,
-              select_unused_source,
-              used_topic_ids,
-          )
+          from cimos_control.queue_producer import build_next_job, queue_depth, select_unused_source, used_topic_ids
 
           qdir=Path('ops/project2_queue')
           catalog=json.loads(Path('ops/project2_sources.json').read_text())['sources']
           rendered={x.strip() for x in Path('/tmp/rendered-keys.txt').read_text().splitlines() if x.strip()}
-
           depth=queue_depth(qdir, rendered)
           print('UNRENDERED_APPROVED_QUEUE_DEPTH', depth)
           if depth > 0:
               print('SYSTEM_FORCE HOLD: approved queue already contains unrendered work')
               raise SystemExit(0)
-
           used=used_topic_ids(qdir)
           source=select_unused_source(catalog, used)
           if source is None:
               print('SYSTEM_FORCE HOLD: no unused evidence-controlled source available')
               raise SystemExit(0)
-
           ids=[]
           for p in qdir.glob('*.json'):
               try: ids.append(json.loads(p.read_text()).get('content_id',''))
@@ -122,7 +115,9 @@ jobs:
               path.unlink()
               print('QA_PROMOTED', final)
           PY
-      - name: Commit replenished queue
+      - name: Commit replenished queue and dispatch renderer
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -135,3 +130,5 @@ jobs:
           git add ops/project2_queue
           git commit -m 'factory: autonomously replenish QA-approved queue'
           git push
+          gh workflow run project2-v3-render.yml --ref main
+          echo 'Renderer dispatch requested after durable queue persistence.'

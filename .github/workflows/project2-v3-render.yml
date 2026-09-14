@@ -7,9 +7,10 @@ on:
       - '.github/workflows/project2-v3-render.yml'
   schedule:
     - cron: '20 * * * *'
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: project2-v3-hosted-renderer
@@ -26,9 +27,11 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      PUBLISH_INTAKE_URL: https://hook.us2.make.com/4qv4vxwk33gmb68kkvxutjpamrl4juug
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -117,7 +120,8 @@ jobs:
                   f.write(b)
           ev=render_job(job,voice,out)
           if not ev.passed: raise SystemExit('QA failed')
-          print(json.dumps(ev.__dict__,sort_keys=True))
+          pathlib.Path('/tmp/render-evidence.json').write_text(json.dumps(ev.__dict__,indent=2,default=str)+'\n')
+          print(json.dumps(ev.__dict__,sort_keys=True,default=str))
           PY
       - name: Upload canonical master to R2
         id: r2upload
@@ -146,32 +150,48 @@ jobs:
           done
           echo 'verified=false' >> "$GITHUB_OUTPUT"
           exit 1
-      - name: Enqueue verified master for durable Buffer drain
-        id: publish
+      - name: Persist verified render evidence and hold publish pending final A/V certification
         if: steps.job.outputs.selected == 'true' && steps.publicverify.outputs.verified == 'true'
         env:
           JOB_FILE: ${{ steps.job.outputs.job_file }}
+          MEDIA_URL: ${{ steps.publicverify.outputs.url }}
+          CONTENT_ID: ${{ steps.job.outputs.content_id }}
+          OUTPUT_KEY: ${{ steps.job.outputs.output_key }}
         shell: bash
         run: |
           set -euo pipefail
-          title=$(jq -r '.title' "$JOB_FILE")
-          text=$(jq -r '.post_text // .description' "$JOB_FILE")
-          media_url='${{ steps.publicverify.outputs.url }}'
-          response=$(curl --fail --show-error --silent \
-            --form-string "content_id=${{ steps.job.outputs.content_id }}" \
-            --form-string "title=$title" \
-            --form-string "text=$text" \
-            --form-string "media_url=$media_url" \
-            "$PUBLISH_INTAKE_URL")
-          printf '%s' "$response" | tee /tmp/publish-response.json
           python - <<'PY'
-          import json
-          p=json.load(open('/tmp/publish-response.json'))
-          if p.get('status') != 'queued':
-              raise SystemExit('Make intake did not confirm queued status')
-          if int(p.get('routes',0)) != 3:
-              raise SystemExit('Make intake did not confirm 3 durable routes')
-          if not p.get('content_id'):
-              raise SystemExit('Make intake missing content_id')
-          print('durable publish queue accepted: 3 routes')
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          job=json.load(open(os.environ['JOB_FILE']))
+          render=json.load(open('/tmp/render-evidence.json'))
+          payload={
+            'content_id': os.environ['CONTENT_ID'],
+            'output_key': os.environ['OUTPUT_KEY'],
+            'media_url': os.environ['MEDIA_URL'],
+            'r2_verified': True,
+            'quality_standard': job.get('quality_standard'),
+            'qa_approved': job.get('qa_approved') is True,
+            'render_evidence': render,
+            'publish_eligible': False,
+            'publish_hold_reason': 'FINAL_AV_QA_V2_NOT_VERIFIED',
+            'workflow_run_id': os.environ.get('GITHUB_RUN_ID'),
+            'verified_at': datetime.now(timezone.utc).isoformat(),
+          }
+          path=Path('ops/project2_rendered') / f"{payload['content_id']}.json"
+          path.parent.mkdir(parents=True,exist_ok=True)
+          path.write_text(json.dumps(payload,indent=2,sort_keys=True)+'\n')
+          print('RENDER_EVIDENCE_PERSISTED', path)
           PY
+          git config user.name 'cimos-render-bot'
+          git config user.email 'cimos-render-bot@users.noreply.github.com'
+          git add ops/project2_rendered
+          if git diff --cached --quiet; then
+            echo 'Render evidence already persisted.'
+            exit 0
+          fi
+          git commit -m "render: persist verified ${CONTENT_ID} R2 evidence [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo 'PUBLISH_HOLD: final measured A/V QA V2 is still required before platform publishing.'
