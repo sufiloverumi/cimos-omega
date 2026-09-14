@@ -63,11 +63,10 @@ def build_project2_vnext_plan(job: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("content_id, title and hook are required")
 
     scenes = _balanced_chunks(words, 14)
-    captions = chunk_caption(script, words_per_chunk=4)
-    if len(captions) < 18:
+    raw_captions = chunk_caption(script, words_per_chunk=4)
+    if len(raw_captions) < 18:
         raise ValueError("VNext requires at least 18 caption events")
-    for caption in captions:
-        wrap_caption_safe(caption)
+    captions = ["\n".join(wrap_caption_safe(caption)) for caption in raw_captions]
 
     return {
         "content_id": content_id,
