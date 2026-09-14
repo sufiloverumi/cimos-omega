@@ -21,6 +21,25 @@ class ProviderLedger:
         self.root.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
+    def verify_route_binding(route: dict[str, Any], evidence: dict[str, Any]) -> None:
+        expected_content = _safe_fragment(route.get("content_id"), field="content_id")
+        expected_channel = _safe_fragment(route.get("channel_key"), field="channel_key")
+        expected_provider = _safe_fragment(route.get("provider"), field="provider").lower()
+        expected_provider_id = _safe_fragment(route.get("expected_provider_id"), field="expected_provider_id")
+        actual_content = _safe_fragment(evidence.get("content_id"), field="content_id")
+        actual_channel = _safe_fragment(evidence.get("channel_key"), field="channel_key")
+        actual_provider = _safe_fragment(evidence.get("provider"), field="provider").lower()
+        actual_provider_id = _safe_fragment(evidence.get("actual_provider_id"), field="actual_provider_id")
+        if actual_content != expected_content:
+            raise RuntimeError("route content mismatch")
+        if actual_channel != expected_channel:
+            raise RuntimeError("route channel mismatch")
+        if actual_provider != expected_provider:
+            raise RuntimeError("route provider mismatch")
+        if actual_provider_id != expected_provider_id:
+            raise RuntimeError("route provider identity mismatch")
+
+    @staticmethod
     def _atomic_json(path: Path, payload: dict[str, Any]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
