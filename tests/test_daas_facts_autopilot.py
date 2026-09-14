@@ -75,6 +75,25 @@ def test_select_next_job_skips_candidate_matching_mature_loser():
     assert selected["job_id"] == "KEEP"
 
 
+def test_select_next_job_auto_loads_persisted_learning(tmp_path: Path, monkeypatch):
+    learning_dir = tmp_path / "ops/monetization_lab/DAAS-FACTS/learning"
+    learning_dir.mkdir(parents=True)
+    (learning_dir / "cid.json").write_text(json.dumps({
+        "classification": "LOSER",
+        "disposition": "SUPPRESS_SIMILAR",
+        "topic": "Why ocean tides rise and fall every day",
+        "editorial_angle": "Explain gravity gradients with Earth rotation and the Moon",
+    }), encoding="utf-8")
+    loser = _job("LOSER")
+    loser["topic"] = "Why ocean tides rise and fall"
+    loser["editorial_angle"] = "Explain gravity gradients and Earth rotation"
+    keep = _job("KEEP")
+    keep["topic"] = "Why leaves change color"
+    keep["editorial_angle"] = "Explain pigments and daylight"
+    monkeypatch.chdir(tmp_path)
+    assert select_next_job([loser, keep], {"published": {}})["job_id"] == "KEEP"
+
+
 def test_validate_job_enforces_vnext_content_contract():
     validated = validate_job(_job("A"))
     assert validated["channel_key"] == "DAAS-FACTS"
