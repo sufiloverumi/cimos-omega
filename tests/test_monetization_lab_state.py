@@ -18,6 +18,12 @@ def test_checkpoint_scheduler_returns_only_due_unmeasured_windows():
     assert due == [72]
 
 
+def test_checkpoint_scheduler_never_backfills_missed_windows_with_later_data():
+    published = datetime(2026, 9, 11, 16, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 9, 14, 17, 0, tzinfo=timezone.utc)
+    assert checkpoint_due_hours(published, now, measured_hours=set()) == [72]
+
+
 def test_persist_checkpoint_is_idempotent_and_collision_safe(tmp_path: Path):
     snap = AnalyticsSnapshot("vid1", 24, 100, 35.0, 2)
     path = tmp_path / "analytics.json"
