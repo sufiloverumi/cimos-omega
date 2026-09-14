@@ -89,8 +89,8 @@ def build_learning_record(
     content_id: str,
     snapshot: AnalyticsSnapshot,
     duration_seconds: float,
-    opportunity_score: float,
-    novelty_score: float,
+    opportunity_score: float | None,
+    novelty_score: float | None,
     topic: str = "",
     editorial_angle: str = "",
 ) -> dict[str, Any]:
@@ -103,7 +103,13 @@ def build_learning_record(
         ),
         duration_seconds,
     )
-    learning = decide_learning(performance.classification, opportunity_score, novelty_score)
+    if opportunity_score is None or novelty_score is None:
+        disposition = "HOLD"
+        reason = "missing opportunity provenance"
+    else:
+        learning = decide_learning(performance.classification, float(opportunity_score), float(novelty_score))
+        disposition = learning.disposition
+        reason = learning.reason
     return {
         "content_id": str(content_id).strip(),
         "video_id": snapshot.video_id,
@@ -113,10 +119,10 @@ def build_learning_record(
         "subscribers_gained": snapshot.subscribers_gained,
         "classification": performance.classification,
         "performance_action": performance.action,
-        "disposition": learning.disposition,
-        "reason": learning.reason,
-        "opportunity_score": float(opportunity_score),
-        "novelty_score": float(novelty_score),
+        "disposition": disposition,
+        "reason": reason,
+        "opportunity_score": None if opportunity_score is None else float(opportunity_score),
+        "novelty_score": None if novelty_score is None else float(novelty_score),
         "topic": str(topic).strip(),
         "editorial_angle": str(editorial_angle).strip(),
     }
