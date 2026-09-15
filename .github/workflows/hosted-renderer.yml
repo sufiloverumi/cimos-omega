@@ -6,6 +6,7 @@ on:
       - 'ops/render_trigger.txt'
   schedule:
     - cron: '10 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,13 +34,8 @@ jobs:
           fi
           for attempt in 1 2 3; do
             echo "FFmpeg install attempt ${attempt}/3"
-            if sudo apt-get update && sudo apt-get install -y ffmpeg; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "FFmpeg installation failed after 3 attempts" >&2
-              exit 1
-            fi
+            if sudo apt-get update && sudo apt-get install -y ffmpeg; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
             sleep $((attempt * 10))
           done
       - name: Verify FFmpeg runtime
@@ -53,32 +49,38 @@ jobs:
           CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
         run: |
           python - <<'PY'
-          import json, os, urllib.error, urllib.request
-          url = os.environ['CIMOS_RENDER_CLAIM_URL']
-          secret = os.environ['CIMOS_RENDER_SHARED_SECRET']
-          req = urllib.request.Request(url, method='POST', data=b'{}', headers={
-              'Authorization': f'Bearer {secret}',
-              'Content-Type': 'application/json',
-              'User-Agent': 'CIMOS-Renderer/1.0',
-          })
-          try:
-              with urllib.request.urlopen(req, timeout=60) as response:
-                  body = response.read().decode().strip()
-          except urllib.error.HTTPError as exc:
-              if exc.code == 204:
-                  body = ''
-              else:
+          import json, os, time, urllib.error, urllib.request
+          url=os.environ['CIMOS_RENDER_CLAIM_URL']; secret=os.environ['CIMOS_RENDER_SHARED_SECRET']
+          body=''
+          for attempt in range(1,4):
+              req=urllib.request.Request(url,method='POST',data=b'{}',headers={'Authorization':f'Bearer {secret}','Content-Type':'application/json','Accept':'application/json','User-Agent':'CIMOS-Renderer/1.1'})
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as r:
+                      ctype=r.headers.get('Content-Type',''); body=r.read().decode(errors='replace').strip()
+                      if r.status==204 or not body: body=''; break
+                      if 'json' not in ctype.lower():
+                          print(f'claim attempt {attempt}: non-JSON content-type {ctype!r}; treating as transient/no-job')
+                          body=''
+                          if attempt<3: time.sleep(attempt*5); continue
+                          break
+                      try: json.loads(body); break
+                      except json.JSONDecodeError:
+                          print(f'claim attempt {attempt}: invalid JSON; retrying')
+                          body=''
+                          if attempt<3: time.sleep(attempt*5); continue
+                          break
+              except urllib.error.HTTPError as exc:
+                  if exc.code in (204,404): body=''; break
+                  if exc.code in (429,500,502,503,504) and attempt<3:
+                      time.sleep(attempt*10); continue
                   raise
+          out=os.environ['GITHUB_OUTPUT']
           if not body:
-              print('has_job=false')
-              with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
-                  fh.write('has_job=false\n')
+              with open(out,'a') as fh: fh.write('has_job=false\n')
               raise SystemExit(0)
-          json.loads(body)
-          delimiter = 'CIMOS_JOB_EOF'
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
-              fh.write('has_job=true\n')
-              fh.write(f'job_json<<{delimiter}\n{body}\n{delimiter}\n')
+          delimiter='CIMOS_JOB_EOF'
+          with open(out,'a') as fh:
+              fh.write('has_job=true\n'); fh.write(f'job_json<<{delimiter}\n{body}\n{delimiter}\n')
           PY
       - name: Render and callback
         if: steps.claim.outputs.has_job == 'true'
