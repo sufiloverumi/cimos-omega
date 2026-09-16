@@ -1,0 +1,16 @@
+{
+  "channel_key": "SIGNAL-FILES",
+  "provider": "youtube",
+  "channel_name": "THE SIGNAL FILES",
+  "handle": "@SignalFilesTV",
+  "expected_channel_id_env": "YT_CHANNEL_SIGNAL_FILES",
+  "refresh_token_secret": "YT_REFRESH_SIGNAL_FILES",
+  "provider_ledger": ".cimos-provider-ledger-signal-files",
+  "state_file": "ops/signal_files_autopilot_state.json",
+  "timezone": "America/Los_Angeles",
+  "cadence_local": ["09:15", "15:00", "21:00"],
+  "quality": {"min_score": 90, "script_words_min": 130, "script_words_max": 150, "duration_min": 50, "duration_max": 60, "scene_count": 7, "source_evidence_min": 2},
+  "retry": {"max_attempts": 3, "dead_letter": true},
+  "idempotency": {"provider_ledger_required": true, "content_id_required": true},
+  "activation_state": "AUTH_UNVERIFIED"
+}
