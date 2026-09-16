@@ -9,10 +9,22 @@ from cimos_control.av_render_v2 import (
 def test_caption_chunks_are_short_dynamic_phrases():
     chunks = chunk_caption("Atmospheric turbulence bends starlight differently every moment", words_per_chunk=4)
     assert chunks == [
-        "Atmospheric turbulence bends starlight",
-        "differently every moment",
+        "Atmospheric turbulence bends",
+        "starlight differently every",
+        "moment",
     ]
     assert max(len(chunk.split()) for chunk in chunks) <= 4
+    assert max(len(chunk) for chunk in chunks) <= 32
+
+
+def test_caption_chunks_split_long_four_word_phrase_before_safe_zone_overflow():
+    chunks = chunk_caption(
+        "microgravity makes astronauts appear weightless while orbit continues",
+        words_per_chunk=4,
+    )
+    assert all(len(chunk.split()) <= 4 for chunk in chunks)
+    assert all(len(chunk) <= 32 for chunk in chunks)
+    assert " ".join(chunks) == "microgravity makes astronauts appear weightless while orbit continues"
 
 
 def test_ass_captions_use_native_vertical_video_coordinates_and_safe_zone():
