@@ -133,18 +133,18 @@
       "producer_stage": "R2_VERIFIED"
     },
     {
-      "blocked_reason": "",
+      "blocked_reason": "STALE_CLAIM_RECOVERED",
       "channel_key": "DAAS-FACTS",
-      "claim_token": "AUTO-FACTS-20260916-001:2026-09-16T15:41:11.586012Z",
-      "claimed_at": "2026-09-16T15:41:11.586012Z",
+      "claim_token": "AUTO-FACTS-20260916-001:2026-09-16T17:09:43.282463Z",
+      "claimed_at": "2026-09-16T17:09:43.282463Z",
       "demand_id": "AUTO-FACTS-20260916-001",
       "detected_at": "2026-09-16T15:36:00Z",
       "generation_state": "CLAIMED",
       "notes": "Recovery demand created after durable ledger exhausted all claimable DAAS-Facts work; must pass normal producer/render/publish verification gates.",
       "priority": "CRITICAL",
-      "producer_attempt": 1,
+      "producer_attempt": 2,
       "producer_stage": "CLAIMED",
-      "producer_updated_at": "2026-09-16T15:41:11.586012Z",
+      "producer_updated_at": "2026-09-16T17:09:43.282463Z",
       "trigger_source": "FACTORY_RECOVERY_REPLENISHMENT"
     }
   ],
