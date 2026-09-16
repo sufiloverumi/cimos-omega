@@ -1,0 +1,33 @@
+from pathlib import Path
+
+
+WORKFLOW = Path('.github/workflows/direct-youtube-publish.yml')
+
+CHANNELS = {
+    'DAAS-FACTS': ('YT_CHANNEL_DAAS_FACTS', 'YT_REFRESH_DAAS_FACTS'),
+    'SIGNAL-FILES': ('YT_CHANNEL_SIGNAL_FILES', 'YT_REFRESH_SIGNAL_FILES'),
+    'MONEY-SYSTEMS': ('YT_CHANNEL_MONEY_SYSTEMS', 'YT_REFRESH_MONEY_SYSTEMS'),
+    'DAAS-BUSINESS': ('YT_CHANNEL_DAAS_BUSINESS', 'YT_REFRESH_DAAS_BUSINESS'),
+    'DAAS-FINANCE': ('YT_CHANNEL_DAAS_FINANCE', 'YT_REFRESH_DAAS_FINANCE'),
+    'DAAS-SIDEHUSTLES': ('YT_CHANNEL_DAAS_SIDE_HUSTLES', 'YT_REFRESH_DAAS_SIDE_HUSTLES'),
+    'DAAS-REVIEWS': ('YT_CHANNEL_DAAS_REVIEWS', 'YT_REFRESH_DAAS_REVIEWS'),
+    'DAAS-LIVE': ('YT_CHANNEL_DAAS_LIVE', 'YT_REFRESH_DAAS_LIVE'),
+    'DAAS-REACTS': ('YT_CHANNEL_DAAS_REACTS', 'YT_REFRESH_DAAS_REACTS'),
+    'DAAS-PODCAST': ('YT_CHANNEL_DAAS_PODCAST', 'YT_REFRESH_DAAS_PODCAST'),
+    'DAAS-LIVE-MEDIA-GROUP': ('YT_CHANNEL_DAAS_LIVE_MEDIA_GROUP', 'YT_REFRESH_DAAS_LIVE_MEDIA_GROUP'),
+}
+
+
+def test_direct_publisher_is_fleet_aware_and_fail_closed():
+    text = WORKFLOW.read_text()
+    assert 'channel_key:' in text, 'workflow_dispatch must require an explicit channel_key'
+    assert 'Validate OAuth channel identity before upload' in text
+    assert 'channels?part=id&mine=true' in text
+    assert "final_av_qa_status')!='FINAL_AV_QA_PASS" in text
+    assert "vnext_certified') is not True" in text
+    assert 'Provider readback channel mismatch' in text
+    assert 'processingStatus' in text
+    for channel_key, (channel_var, refresh_secret) in CHANNELS.items():
+        assert channel_key in text
+        assert channel_var in text
+        assert refresh_secret in text
