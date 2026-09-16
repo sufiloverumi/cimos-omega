@@ -1,39 +1,73 @@
-name: CIMOS Direct YouTube Publish
+name: CIMOS Direct YouTube Fleet Publish
 
 on:
   workflow_dispatch:
     inputs:
+      channel_key:
+        description: 'Exact registered YouTube channel key'
+        required: true
+        type: choice
+        options:
+          - DAAS-FACTS
+          - SIGNAL-FILES
+          - MONEY-SYSTEMS
+          - DAAS-BUSINESS
+          - DAAS-FINANCE
+          - DAAS-SIDE-HUSTLES
+          - DAAS-REVIEWS
+          - DAAS-LIVE
+          - DAAS-REACTS
+          - DAAS-PODCAST
+          - DAAS-LIVE-MEDIA-GROUP
       manifest_path:
-        description: 'Repository path to the fresh VNext DAAS-Facts publish manifest'
+        description: 'Repository path to the fresh VNext publish manifest'
         required: true
         type: string
       privacy_status:
-        description: 'Privacy status for DAAS-Facts publish'
+        description: 'YouTube privacy status'
         required: true
         default: 'private'
         type: choice
-        options:
-          - private
-          - unlisted
-          - public
+        options: [private, unlisted, public]
 
 permissions:
   contents: write
 
 concurrency:
-  group: cimos-direct-youtube-daas-facts
+  group: cimos-direct-youtube-${{ inputs.channel_key }}
   cancel-in-progress: false
 
 jobs:
-  publish-daas-facts:
+  publish-fleet-channel:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
-      EXPECTED_CHANNEL_ID: ${{ vars.YT_CHANNEL_DAAS_FACTS }}
-      CHANNEL_KEY: DAAS-FACTS
+      CHANNEL_KEY: ${{ inputs.channel_key }}
+      # Explicit maps are intentional: never construct a secret/variable name from user input.
+      REFRESH_DAAS_FACTS: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
+      REFRESH_SIGNAL_FILES: ${{ secrets.YT_REFRESH_SIGNAL_FILES }}
+      REFRESH_MONEY_SYSTEMS: ${{ secrets.YT_REFRESH_MONEY_SYSTEMS }}
+      REFRESH_DAAS_BUSINESS: ${{ secrets.YT_REFRESH_DAAS_BUSINESS }}
+      REFRESH_DAAS_FINANCE: ${{ secrets.YT_REFRESH_DAAS_FINANCE }}
+      REFRESH_DAAS_SIDE_HUSTLES: ${{ secrets.YT_REFRESH_DAAS_SIDE_HUSTLES }}
+      REFRESH_DAAS_REVIEWS: ${{ secrets.YT_REFRESH_DAAS_REVIEWS }}
+      REFRESH_DAAS_LIVE: ${{ secrets.YT_REFRESH_DAAS_LIVE }}
+      REFRESH_DAAS_REACTS: ${{ secrets.YT_REFRESH_DAAS_REACTS }}
+      REFRESH_DAAS_PODCAST: ${{ secrets.YT_REFRESH_DAAS_PODCAST }}
+      REFRESH_DAAS_LIVE_MEDIA_GROUP: ${{ secrets.YT_REFRESH_DAAS_LIVE_MEDIA_GROUP }}
+      CHANNEL_DAAS_FACTS: ${{ vars.YT_CHANNEL_DAAS_FACTS }}
+      CHANNEL_SIGNAL_FILES: ${{ vars.YT_CHANNEL_SIGNAL_FILES }}
+      CHANNEL_MONEY_SYSTEMS: ${{ vars.YT_CHANNEL_MONEY_SYSTEMS }}
+      CHANNEL_DAAS_BUSINESS: ${{ vars.YT_CHANNEL_DAAS_BUSINESS }}
+      CHANNEL_DAAS_FINANCE: ${{ vars.YT_CHANNEL_DAAS_FINANCE }}
+      CHANNEL_DAAS_SIDE_HUSTLES: ${{ vars.YT_CHANNEL_DAAS_SIDE_HUSTLES }}
+      CHANNEL_DAAS_REVIEWS: ${{ vars.YT_CHANNEL_DAAS_REVIEWS }}
+      CHANNEL_DAAS_LIVE: ${{ vars.YT_CHANNEL_DAAS_LIVE }}
+      CHANNEL_DAAS_REACTS: ${{ vars.YT_CHANNEL_DAAS_REACTS }}
+      CHANNEL_DAAS_PODCAST: ${{ vars.YT_CHANNEL_DAAS_PODCAST }}
+      CHANNEL_DAAS_LIVE_MEDIA_GROUP: ${{ vars.YT_CHANNEL_DAAS_LIVE_MEDIA_GROUP }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -45,15 +79,46 @@ jobs:
           python-version: '3.12'
       - name: Install CIMOS
         run: python -m pip install -e .
-      - name: Validate OAuth configuration
+      - name: Resolve isolated fleet credentials
         shell: bash
         run: |
           set -euo pipefail
+          case "$CHANNEL_KEY" in
+            DAAS-FACTS) refresh="$REFRESH_DAAS_FACTS"; expected="$CHANNEL_DAAS_FACTS" ;;
+            SIGNAL-FILES) refresh="$REFRESH_SIGNAL_FILES"; expected="$CHANNEL_SIGNAL_FILES" ;;
+            MONEY-SYSTEMS) refresh="$REFRESH_MONEY_SYSTEMS"; expected="$CHANNEL_MONEY_SYSTEMS" ;;
+            DAAS-BUSINESS) refresh="$REFRESH_DAAS_BUSINESS"; expected="$CHANNEL_DAAS_BUSINESS" ;;
+            DAAS-FINANCE) refresh="$REFRESH_DAAS_FINANCE"; expected="$CHANNEL_DAAS_FINANCE" ;;
+            DAAS-SIDE-HUSTLES) refresh="$REFRESH_DAAS_SIDE_HUSTLES"; expected="$CHANNEL_DAAS_SIDE_HUSTLES" ;;
+            DAAS-REVIEWS) refresh="$REFRESH_DAAS_REVIEWS"; expected="$CHANNEL_DAAS_REVIEWS" ;;
+            DAAS-LIVE) refresh="$REFRESH_DAAS_LIVE"; expected="$CHANNEL_DAAS_LIVE" ;;
+            DAAS-REACTS) refresh="$REFRESH_DAAS_REACTS"; expected="$CHANNEL_DAAS_REACTS" ;;
+            DAAS-PODCAST) refresh="$REFRESH_DAAS_PODCAST"; expected="$CHANNEL_DAAS_PODCAST" ;;
+            DAAS-LIVE-MEDIA-GROUP) refresh="$REFRESH_DAAS_LIVE_MEDIA_GROUP"; expected="$CHANNEL_DAAS_LIVE_MEDIA_GROUP" ;;
+            *) echo "Unsupported channel key: $CHANNEL_KEY"; exit 1 ;;
+          esac
           test -n "$YT_CLIENT_ID" || { echo 'Missing YT_CLIENT_ID'; exit 1; }
           test -n "$YT_CLIENT_SECRET" || { echo 'Missing YT_CLIENT_SECRET'; exit 1; }
-          test -n "$YT_REFRESH_TOKEN" || { echo 'Missing YT_REFRESH_DAAS_FACTS'; exit 1; }
-          test -n "$EXPECTED_CHANNEL_ID" || { echo 'Missing YT_CHANNEL_DAAS_FACTS'; exit 1; }
-      - name: Resolve explicit DAAS-Facts certified media
+          test -n "$refresh" || { echo "Missing refresh token for $CHANNEL_KEY"; exit 1; }
+          test -n "$expected" || { echo "Missing expected channel ID for $CHANNEL_KEY"; exit 1; }
+          echo "YT_REFRESH_TOKEN=$refresh" >> "$GITHUB_ENV"
+          echo "EXPECTED_CHANNEL_ID=$expected" >> "$GITHUB_ENV"
+      - name: Validate OAuth channel identity before upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          token_data=urllib.parse.urlencode({'client_id':os.environ['YT_CLIENT_ID'],'client_secret':os.environ['YT_CLIENT_SECRET'],'refresh_token':os.environ['YT_REFRESH_TOKEN'],'grant_type':'refresh_token'}).encode()
+          req=urllib.request.Request('https://oauth2.googleapis.com/token',data=token_data,headers={'Content-Type':'application/x-www-form-urlencoded'},method='POST')
+          with urllib.request.urlopen(req) as r: access=json.loads(r.read().decode())['access_token']
+          req=urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',headers={'Authorization':f'Bearer {access}'})
+          with urllib.request.urlopen(req) as r: doc=json.loads(r.read().decode())
+          ids=[str(x.get('id','')).strip() for x in doc.get('items',[]) if str(x.get('id','')).strip()]
+          if ids != [os.environ['EXPECTED_CHANNEL_ID']]: raise SystemExit(f"OAuth channel identity mismatch: expected {os.environ['EXPECTED_CHANNEL_ID']}, got {ids}")
+          print(f"OAuth channel identity verified for {os.environ['CHANNEL_KEY']}: {ids[0]}")
+          PY
+      - name: Resolve explicit certified fleet media
         id: manifest
         env:
           MANIFEST_PATH: ${{ inputs.manifest_path }}
@@ -64,17 +129,18 @@ jobs:
           manifest=Path(os.environ['MANIFEST_PATH'])
           if not manifest.is_file(): raise SystemExit(f'Manifest does not exist: {manifest}')
           doc=json.loads(manifest.read_text(encoding='utf-8'))
-          matches=[x for x in doc.get('items',[]) if x.get('channel_key')=='DAAS-FACTS']
-          if len(matches)!=1: raise SystemExit(f'Expected exactly one DAAS-FACTS item, found {len(matches)}')
+          key=os.environ['CHANNEL_KEY']
+          matches=[x for x in doc.get('items',[]) if x.get('channel_key')==key]
+          if len(matches)!=1: raise SystemExit(f'Expected exactly one {key} item, found {len(matches)}')
           item=matches[0]
-          if item.get('final_av_qa_status')!='FINAL_AV_QA_PASS': raise SystemExit('DAAS-Facts item is not FINAL_AV_QA_PASS')
-          if item.get('vnext_certified') is not True: raise SystemExit('DAAS-Facts item is not VNext certified')
+          if item.get('final_av_qa_status')!='FINAL_AV_QA_PASS': raise SystemExit(f'{key} item is not FINAL_AV_QA_PASS')
+          if item.get('vnext_certified') is not True: raise SystemExit(f'{key} item is not VNext certified')
           for name in ('content_id','media_url','metadata_url'):
               value=str(item.get(name,'')).strip()
-              if not value: raise SystemExit(f'DAAS-Facts manifest is missing: {name}')
+              if not value: raise SystemExit(f'{key} manifest is missing: {name}')
               print(f'{name}='+value.replace('\n','').replace('\r',''))
           PY
-      - name: Upload and provider-verify DAAS-Facts on YouTube
+      - name: Upload and provider-verify selected YouTube channel
         env:
           PRIVACY_STATUS: ${{ inputs.privacy_status }}
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
@@ -88,7 +154,7 @@ jobs:
             --media-url "$MEDIA_URL" \
             --metadata-url "$METADATA_URL" \
             --privacy-status "$PRIVACY_STATUS" \
-            --evidence youtube-provider-evidence-DAAS-FACTS.json \
+            --evidence "youtube-provider-evidence-$CHANNEL_KEY.json" \
             --ledger-dir "$GITHUB_WORKSPACE/.cimos-provider-ledger"
       - name: Validate provider readback and reconciled ledger
         env:
@@ -98,32 +164,33 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          evidence=json.loads(Path('youtube-provider-evidence-DAAS-FACTS.json').read_text())
+          evidence=json.loads(Path(f"youtube-provider-evidence-{os.environ['CHANNEL_KEY']}.json").read_text())
           if evidence.get('state') not in {'PROVIDER_VERIFIED','ALREADY_PROVIDER_VERIFIED'}: raise SystemExit('Provider state not verified')
           video_id=str(evidence.get('video_id','')).strip(); readback=evidence.get('readback') or {}
           if not video_id or readback.get('id')!=video_id: raise SystemExit('Provider video ID/readback mismatch')
           if str((readback.get('snippet') or {}).get('channelId','')).strip()!=os.environ['EXPECTED_CHANNEL_ID']: raise SystemExit('Provider readback channel mismatch')
           if str((readback.get('status') or {}).get('privacyStatus','')).strip()!=os.environ['EXPECTED_PRIVACY_STATUS']: raise SystemExit('Provider privacy mismatch')
-          ledger=Path('.cimos-provider-ledger')/'DAAS-FACTS'/f"{os.environ['CONTENT_ID']}.json"
+          if str((readback.get('processingDetails') or {}).get('processingStatus','')).strip()!='succeeded': raise SystemExit('Provider processingStatus is not succeeded')
+          ledger=Path('.cimos-provider-ledger')/os.environ['CHANNEL_KEY']/f"{os.environ['CONTENT_ID']}.json"
           if not ledger.is_file(): raise SystemExit(f'Provider ledger record missing: {ledger}')
           record=json.loads(ledger.read_text())
           if record.get('video_id')!=video_id: raise SystemExit('Provider evidence and ledger video IDs do not match')
-          print(f'DAAS-Facts provider verification reconciled: {video_id}')
+          print(f"{os.environ['CHANNEL_KEY']} provider verification reconciled: {video_id}")
           PY
       - name: Save provider evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-provider-evidence-DAAS-FACTS-${{ github.run_id }}
-          path: youtube-provider-evidence-DAAS-FACTS.json
+          name: youtube-provider-evidence-${{ inputs.channel_key }}-${{ github.run_id }}
+          path: youtube-provider-evidence-${{ inputs.channel_key }}.json
           if-no-files-found: ignore
           retention-days: 90
       - name: Save provider ledger evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: provider-ledger-DAAS-FACTS-${{ github.run_id }}
-          path: .cimos-provider-ledger/DAAS-FACTS/*.json
+          name: provider-ledger-${{ inputs.channel_key }}-${{ github.run_id }}
+          path: .cimos-provider-ledger/${{ inputs.channel_key }}/*.json
           if-no-files-found: ignore
           retention-days: 90
       - name: Persist provider verification ledger
