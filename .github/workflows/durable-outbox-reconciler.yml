@@ -35,20 +35,38 @@ jobs:
           set -euo pipefail
           mkdir -p .cimos-outbox .cimos-artifacts
           touch ops/reconciled_outbox_keys.txt ops/reconciled_artifact_ids.txt
+          : > .cimos-artifact-map
+
+          # Query repository artifacts with explicit API version. A stale/deleted
+          # artifact must never abort reconciliation of the remaining outbox.
           mapfile -t artifact_ids < <(
-            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
+            gh api \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
               --jq '.artifacts[] | select(.expired == false and (.name | startswith("cimos-durable-outbox-"))) | .id' \
               | head -40
           )
-          : > .cimos-artifact-map
+
           for artifact_id in "${artifact_ids[@]:-}"; do
+            [[ -z "$artifact_id" ]] && continue
             if grep -Fxq "$artifact_id" ops/reconciled_artifact_ids.txt; then
               continue
             fi
             work=".cimos-artifacts/$artifact_id"
             mkdir -p "$work"
-            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > "$work/artifact.zip"
-            unzip -q "$work/artifact.zip" -d "$work/unpacked"
+            if ! gh api \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > "$work/artifact.zip"; then
+              echo "STALE_OR_UNAVAILABLE_ARTIFACT artifact_id=$artifact_id; continuing" >&2
+              rm -f "$work/artifact.zip"
+              continue
+            fi
+            if ! unzip -q "$work/artifact.zip" -d "$work/unpacked"; then
+              echo "INVALID_ARTIFACT_ZIP artifact_id=$artifact_id; continuing" >&2
+              continue
+            fi
             found=0
             while IFS= read -r manifest; do
               key="$(basename "$manifest" .json)"
