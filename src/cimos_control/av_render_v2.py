@@ -1,9 +1,21 @@
 from __future__ import annotations
 
 
-def chunk_caption(text: str, *, words_per_chunk: int = 4) -> list[str]:
+def chunk_caption(text: str, *, words_per_chunk: int = 4, max_chars: int = 32) -> list[str]:
+    """Chunk captions by both word count and source safe-zone width."""
     words = text.split()
-    return [" ".join(words[i : i + words_per_chunk]) for i in range(0, len(words), words_per_chunk)]
+    chunks: list[str] = []
+    current: list[str] = []
+    for word in words:
+        candidate = " ".join([*current, word])
+        if current and (len(current) >= words_per_chunk or len(candidate) > max_chars):
+            chunks.append(" ".join(current))
+            current = [word]
+        else:
+            current.append(word)
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
 
 
 def fit_headline_layout(text: str) -> dict[str, object]:
