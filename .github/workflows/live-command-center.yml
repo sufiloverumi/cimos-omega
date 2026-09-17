@@ -1,0 +1,32 @@
+name: CIMOS Live Command Center
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'config/channels/**'
+      - 'state/**'
+      - 'src/cimos_control/live_command_center.py'
+      - 'dashboard/**'
+  schedule:
+    - cron: '*/15 * * * *'
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pytest tests/test_live_command_center.py -q
+      - run: PYTHONPATH=src python -m cimos_control.live_command_center
+      - name: Persist status snapshot
+        run: |
+          git config user.name cimos-dashboard
+          git config user.email cimos-dashboard@users.noreply.github.com
+          git add dashboard/status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore: refresh CIMOS dashboard status [skip ci]'
+          git push
