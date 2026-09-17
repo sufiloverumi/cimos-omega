@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from cimos_control.producer_profiles import resolve_producer_profile
+from cimos_control.render_contract import ALLOWED_CHANNEL_KEYS
+
+
+EXPECTED_CREATIVE_PROFILES = {
+    "SIGNAL-FILES": "DAAS-STORIES",
+    "MONEY-SYSTEMS": "DAAS-FINANCE",
+    "DAAS-SIDE-HUSTLES": "DAAS-SIDEHUSTLES",
+}
+
+
+def _registered_channel_keys():
+    configs = sorted(Path("config/channels").glob("*.json"))
+    assert configs, "expected registered channel configs"
+    return [json.loads(path.read_text(encoding="utf-8"))["channel_key"] for path in configs]
+
+
+def test_every_registered_youtube_fleet_channel_has_a_producer_profile():
+    missing = []
+    for channel_key in _registered_channel_keys():
+        try:
+            resolve_producer_profile(channel_key)
+        except ValueError:
+            missing.append(channel_key)
+    assert missing == [], f"registered fleet channels missing producer profiles: {missing}"
+
+
+def test_new_fleet_routes_inherit_explicit_creative_profiles_without_becoming_canonical_profiles():
+    for route_key, creative_key in EXPECTED_CREATIVE_PROFILES.items():
+        profile = resolve_producer_profile(route_key)
+        assert profile.channel_key == creative_key
+
+
+def test_every_registered_route_is_accepted_by_render_contract():
+    missing = sorted(set(_registered_channel_keys()) - ALLOWED_CHANNEL_KEYS)
+    assert missing == [], f"registered fleet routes missing from render contract: {missing}"
+
+
+def test_unknown_producer_route_still_fails_closed():
+    with pytest.raises(ValueError, match="unknown producer channel"):
+        resolve_producer_profile("UNREGISTERED-CHANNEL")

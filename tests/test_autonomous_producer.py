@@ -67,6 +67,14 @@ def test_finance_producer_builds_complete_render_job_with_evidence():
     assert RenderJob.from_dict(payload).channel_key=="DAAS-FINANCE"
 
 
+
+@pytest.mark.parametrize("route_key", ["SIGNAL-FILES", "MONEY-SYSTEMS", "DAAS-SIDE-HUSTLES"])
+def test_fleet_alias_preserves_exact_provider_route_through_render_contract(route_key):
+    data=base_payload(route_key)
+    payload=build_autonomous_render_payload(data)
+    assert payload["channel_key"] == route_key
+    assert RenderJob.from_dict(payload).channel_key == route_key
+
 def test_unknown_rights_stops_before_render():
     data=base_payload(); data["compliance"].update({"third_party_ip_present":True,"ip_rights_basis":"UNKNOWN"})
     with pytest.raises(ProducerBuildError, match="rights basis"):

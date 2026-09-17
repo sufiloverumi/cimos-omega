@@ -12,6 +12,7 @@ from .channel_dna import (
     validate_hook_diversity,
     validate_opening_pattern_diversity,
 )
+from .producer_profiles import canonical_producer_channel
 from .quality_contract import PRE_RENDER_GATES, QUALITY_STANDARD
 
 
@@ -19,7 +20,7 @@ ALLOWED_CHANNEL_KEYS = {
     "DAAS-CLIPS", "DAAS-BUSINESS", "DAAS-STORIES", "DAAS-LUXURY", "DAAS-VLOGS",
     "DAAS-TECH", "DAAS-ANIMATIONS", "DAAS-PODCAST", "DAAS-FINANCE", "DAAS-SIDEHUSTLES",
     "DAAS-REVIEWS", "DAAS-FACTS", "DAAS-LIVE", "DAAS-REACTS", "DAAS-LIVE-MEDIA-GROUP",
-    "SIGNAL-FILES",
+    "SIGNAL-FILES", "MONEY-SYSTEMS", "DAAS-SIDE-HUSTLES",
 }
 ALLOWED_PUBLISH_SLOTS = {"08:30", "10:00", "11:30"}
 
@@ -155,6 +156,7 @@ class RenderJob:
         channel_key = _required_text(data, "channel_key")
         if channel_key not in ALLOWED_CHANNEL_KEYS:
             raise RenderContractError("channel_key is not allowed")
+        creative_channel_key = canonical_producer_channel(channel_key)
         voice_url = _required_text(data, "voice_url")
         script = _required_text(data, "script")
         title = _required_text(data, "title")
@@ -195,7 +197,7 @@ class RenderJob:
             seo_primary_query = _required_text(data, "seo_primary_query")
             thumbnail_promise = _required_text(data, "thumbnail_promise")
 
-            if channel_key in CHANNEL_DNA:
+            if creative_channel_key in CHANNEL_DNA:
                 channel_genre = _required_text(data, "channel_genre")
                 hook = _required_text(data, "hook")
                 claimed_hook_family = _required_text(data, "hook_family")
@@ -213,10 +215,10 @@ class RenderJob:
                 if not isinstance(recent_openings, list) or not all(isinstance(item, dict) for item in recent_openings):
                     raise RenderContractError("recent_openings must be a list of objects")
                 try:
-                    validate_channel_dna(channel_key, genre=channel_genre, hook_family=actual_hook_family)
-                    diversity = validate_hook_diversity(channel_key, hook, recent_hooks)
+                    validate_channel_dna(creative_channel_key, genre=channel_genre, hook_family=actual_hook_family)
+                    diversity = validate_hook_diversity(creative_channel_key, hook, recent_hooks)
                     opening = validate_opening_pattern_diversity(
-                        channel_key,
+                        creative_channel_key,
                         opening_visual_pattern=opening_visual_pattern,
                         opening_audio_pattern=opening_audio_pattern,
                         recent_openings=recent_openings,

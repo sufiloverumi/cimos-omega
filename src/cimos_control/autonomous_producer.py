@@ -174,7 +174,7 @@ def build_autonomous_render_payload(data: dict[str, Any]) -> dict[str, Any]:
 
     payload={
         "content_id":content_id,
-        "channel_key":profile.channel_key,
+        "channel_key":demand.channel_key,
         "voice_url":str(audio_raw.get("voice_url", "")).strip(),
         "script":selected_script,
         "script_fingerprint":script_plan.script_fingerprint,
