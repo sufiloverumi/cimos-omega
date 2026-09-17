@@ -36,7 +36,18 @@ _PROFILE_EXTRAS = {
     "DAAS-LIVE-MEDIA-GROUP": ("executive hook -> system/case -> evidence -> strategic takeaway", "creator-business systems + analytics + case studies", "executive conversational voice + branded restraint", "authority/key-metric captions", "creator-business insight + strategic payoff", 2),
 }
 
+ROUTE_PROFILE_BINDINGS = {
+    "SIGNAL-FILES": "DAAS-STORIES",
+    "MONEY-SYSTEMS": "DAAS-FINANCE",
+    "DAAS-SIDE-HUSTLES": "DAAS-SIDEHUSTLES",
+}
+
 CANONICAL_PRODUCER_CHANNELS = tuple(CHANNEL_DNA.keys())
+
+
+def canonical_producer_channel(channel_key: str) -> str:
+    key = str(channel_key).strip().upper()
+    return ROUTE_PROFILE_BINDINGS.get(key, key)
 
 
 def _build_profile(channel_key: str) -> ProducerProfile:
@@ -59,7 +70,7 @@ PRODUCER_PROFILES = {key: _build_profile(key) for key in CANONICAL_PRODUCER_CHAN
 
 
 def resolve_producer_profile(channel_key: str) -> ProducerProfile:
-    key = str(channel_key).strip().upper()
+    key = canonical_producer_channel(channel_key)
     try:
         return PRODUCER_PROFILES[key]
     except KeyError as exc:
