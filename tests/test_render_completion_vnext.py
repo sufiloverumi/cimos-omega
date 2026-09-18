@@ -51,3 +51,16 @@ def test_completion_metadata_promotes_fully_passing_candidate_to_ready(monkeypat
     m=render_cli.build_completion_metadata(job,evidence)
     assert m["vnext_certified"] is True
     assert m["status"] == "READY"
+
+
+def test_final_certification_requires_final_av_pass(monkeypatch):
+    from cimos_control import render_cli
+    from cimos_control.quality_contract import MANDATORY_GATES, QUALITY_STANDARD
+    metadata={"quality_standard":QUALITY_STANDARD,"quality_gates":{g:"PASS" for g in MANDATORY_GATES},"final_av_qa_status":"FINAL_AV_QA_FAIL"}
+    m=render_cli.certify_completion_metadata(metadata)
+    assert m["vnext_certified"] is False
+    assert m["status"] == "HOLD_QUALITY"
+    metadata["final_av_qa_status"]="FINAL_AV_QA_PASS"
+    m=render_cli.certify_completion_metadata(metadata)
+    assert m["vnext_certified"] is True
+    assert m["status"] == "READY"
