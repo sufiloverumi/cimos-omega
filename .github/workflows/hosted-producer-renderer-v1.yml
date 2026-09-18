@@ -5,6 +5,8 @@ on:
     paths:
       - 'ops/producer_trigger.txt'
       - 'ops/production_demand_ledger.json'
+      - 'src/cimos_control/durable_demand_claim.py'
+      - 'tests/test_durable_demand_claim.py'
   schedule:
     - cron: '*/30 * * * *'
 
