@@ -68,3 +68,13 @@ def test_permanent_fleet_architecture_has_single_registry_and_full_chain_contrac
     assert "Validate OAuth channel identity before upload" in publisher
     assert "Validate provider readback and reconciled ledger" in publisher
     assert "Replenish successor demand after provider verification" in publisher
+
+
+def test_producer_dispatches_only_certified_ready_completion_to_publisher():
+    workflow=Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
+    assert "Dispatch certified READY completion to fleet publisher" in workflow
+    assert "final_av_qa_status" in workflow
+    assert "FINAL_AV_QA_PASS" in workflow
+    assert "vnext_certified" in workflow
+    assert "workflow_dispatch" in workflow
+    assert "direct-youtube-publish.yml" in workflow
