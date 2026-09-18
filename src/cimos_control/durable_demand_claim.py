@@ -26,6 +26,7 @@ def claim_next_demand(
     *,
     now: datetime | None = None,
     lease_seconds: int = 3600,
+    max_attempts: int = 3,
 ) -> dict[str, Any] | None:
     """Claim exactly one durable demand in-place.
 
