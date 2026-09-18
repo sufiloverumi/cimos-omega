@@ -120,10 +120,12 @@ def ensure_inventory(
 ) -> list[dict[str, Any]]:
     """Idempotently maintain minimum actionable inventory for active channels."""
     actionable={"NEXT_REQUIRED","CLAIMED","RENDERED_READY","READY","PUBLISHING"}
+    aliases={"DAAS-SIDEHUSTLES":"DAAS-SIDE-HUSTLES","DAAS-STORIES":"SIGNAL-FILES","DAAS-FINANCE":"DAAS-FINANCE"}
+    def canonical(value: str) -> str: return aliases.get(value, value)
     demands=ledger.setdefault("demands", [])
     created=[]
     for channel_key in channel_keys:
-        count=sum(1 for x in demands if x.get("channel_key")==channel_key and x.get("generation_state") in actionable)
+        count=sum(1 for x in demands if canonical(str(x.get("channel_key","")))==canonical(channel_key) and x.get("generation_state") in actionable)
         for slot in range(count, minimum):
             digest=hashlib.sha256(f"{channel_key}:AUTO_FILLER:{slot}".encode("utf-8")).hexdigest()[:10].upper()
             demand_id=f"AUTOFILL-{channel_key.replace('DAAS-','')}-{digest}"
