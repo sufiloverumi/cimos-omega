@@ -109,3 +109,34 @@ def ensure_successor(
     }
     demands.append(item)
     return item
+
+
+def ensure_inventory(
+    ledger: dict[str, Any],
+    *,
+    channel_keys: list[str],
+    detected_at: str,
+    minimum: int = 1,
+) -> list[dict[str, Any]]:
+    """Idempotently maintain minimum actionable inventory for active channels."""
+    actionable={"NEXT_REQUIRED","CLAIMED","RENDERED_READY","READY","PUBLISHING"}
+    demands=ledger.setdefault("demands", [])
+    created=[]
+    for channel_key in channel_keys:
+        count=sum(1 for x in demands if x.get("channel_key")==channel_key and x.get("generation_state") in actionable)
+        for slot in range(count, minimum):
+            digest=hashlib.sha256(f"{channel_key}:AUTO_FILLER:{slot}".encode("utf-8")).hexdigest()[:10].upper()
+            demand_id=f"AUTOFILL-{channel_key.replace('DAAS-','')}-{digest}"
+            existing=next((x for x in demands if x.get("demand_id")==demand_id),None)
+            if existing:
+                if existing.get("generation_state") not in actionable:
+                    existing["generation_state"]="NEXT_REQUIRED"
+                    existing["producer_stage"]="PENDING"
+                    existing["blocked_reason"]=""
+                    existing["detected_at"]=detected_at
+                    existing["producer_attempt"]=0
+                    created.append(existing)
+                continue
+            item={"demand_id":demand_id,"channel_key":channel_key,"trigger_source":"AUTO_FILLER_INVENTORY","detected_at":detected_at,"generation_state":"NEXT_REQUIRED","priority":"HIGH","notes":"Autonomous minimum-inventory bootstrap/recovery","producer_attempt":0,"producer_stage":"PENDING","blocked_reason":""}
+            demands.append(item); created.append(item)
+    return created
