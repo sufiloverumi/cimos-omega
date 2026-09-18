@@ -47,7 +47,12 @@ jobs:
           from cimos_control.durable_demand_claim import ensure_inventory
           path=Path('ops/production_demand_ledger.json')
           ledger=json.loads(path.read_text(encoding='utf-8'))
-          channels=['DAAS-FACTS','SIGNAL-FILES','MONEY-SYSTEMS','DAAS-BUSINESS','DAAS-FINANCE','DAAS-SIDE-HUSTLES','DAAS-REVIEWS','DAAS-LIVE','DAAS-REACTS','DAAS-PODCAST','DAAS-LIVE-MEDIA-GROUP']
+          channels=[]
+          for config in sorted(Path('config/channels').glob('*.json')):
+              doc=json.loads(config.read_text(encoding='utf-8'))
+              key=str(doc.get('channel_key','')).strip()
+              if key: channels.append(key)
+          if not channels: raise SystemExit('No registered channels found under config/channels')
           created=ensure_inventory(ledger,channel_keys=channels,detected_at=datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),minimum=1)
           if created:
               path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+'\n',encoding='utf-8')
