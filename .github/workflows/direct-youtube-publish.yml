@@ -233,7 +233,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-provider-evidence-${{ env.CHANNEL_KEY }}-${{ github.run_id }}
+          name: youtube-provider-evidence-${{ github.run_id }}
           path: youtube-provider-evidence-${{ env.CHANNEL_KEY }}.json
           if-no-files-found: ignore
           retention-days: 90
@@ -241,7 +241,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: provider-ledger-${{ env.CHANNEL_KEY }}-${{ github.run_id }}
+          name: provider-ledger-${{ github.run_id }}
           path: .cimos-provider-ledger/${{ env.CHANNEL_KEY }}/*.json
           if-no-files-found: ignore
           retention-days: 90
