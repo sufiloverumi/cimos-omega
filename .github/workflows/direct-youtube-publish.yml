@@ -47,7 +47,6 @@ jobs:
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      CHANNEL_KEY: ${{ env.CHANNEL_KEY }}
       # Explicit maps are intentional: never construct a secret/variable name from user input.
       REFRESH_DAAS_FACTS: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
       REFRESH_SIGNAL_FILES: ${{ secrets.YT_REFRESH_SIGNAL_FILES }}
@@ -101,7 +100,7 @@ jobs:
             echo "MANIFEST_PATH=${{ steps.auto.outputs.manifest_path }}" >> "$GITHUB_ENV"
             echo "PRIVACY_STATUS=${{ steps.auto.outputs.privacy_status }}" >> "$GITHUB_ENV"
           else
-            echo "CHANNEL_KEY=${{ env.CHANNEL_KEY }}" >> "$GITHUB_ENV"
+            echo "CHANNEL_KEY=${{ inputs.channel_key }}" >> "$GITHUB_ENV"
             echo "MANIFEST_PATH=${{ inputs.manifest_path }}" >> "$GITHUB_ENV"
             echo "PRIVACY_STATUS=${{ inputs.privacy_status }}" >> "$GITHUB_ENV"
           fi
