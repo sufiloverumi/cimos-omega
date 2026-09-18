@@ -10,6 +10,7 @@ from cimos_control.youtube_direct import (
     ensure_authorized_channel,
     find_existing_content,
     ensure_public_privacy,
+    exchange_authorization_code,
 )
 
 
@@ -63,6 +64,21 @@ def test_authorization_url_requests_offline_upload_read_and_analytics_access():
     assert "youtube.upload" in url
     assert "youtube.readonly" in url
     assert "yt-analytics.readonly" in url
+
+
+def test_authorization_code_exchange_requires_offline_refresh_token():
+    requests=[]
+    def opener(request):
+        requests.append(request)
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self,*args): pass
+            def read(self): return b'{"access_token":"access","refresh_token":"refresh"}'
+        return Response()
+    result=exchange_authorization_code(client_id="client",client_secret="secret",code="code",redirect_uri="http://localhost:8765/callback",opener=opener)
+    assert result["refresh_token"]=="refresh"
+    assert b"grant_type=authorization_code" in requests[0].data
+    assert b"redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Fcallback" in requests[0].data
 
 
 def test_certified_metadata_rejects_non_final_av_payload():
