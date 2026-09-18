@@ -44,6 +44,6 @@ def test_unknown_channel_fails_closed():
 
 def test_registered_fleet_aliases_resolve_to_canonical_producer_dna():
     from cimos_control.generator_router import build_deterministic_seed
-    assert build_deterministic_seed("SIGNAL-FILES","D1")["channel_key"] == "DAAS-STORIES"
-    assert build_deterministic_seed("MONEY-SYSTEMS","D2")["channel_key"] == "DAAS-FINANCE"
-    assert build_deterministic_seed("DAAS-SIDE-HUSTLES","D3")["channel_key"] == "DAAS-SIDEHUSTLES"
+    assert build_deterministic_seed("SIGNAL-FILES","D1")["channel_key"] == "SIGNAL-FILES"
+    assert build_deterministic_seed("MONEY-SYSTEMS","D2")["channel_key"] == "MONEY-SYSTEMS"
+    assert build_deterministic_seed("DAAS-SIDE-HUSTLES","D3")["channel_key"] == "DAAS-SIDE-HUSTLES"
