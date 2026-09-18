@@ -93,6 +93,36 @@ jobs:
           CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
           CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
         run: python -m cimos_control.durable_render_cli
+      - name: Reconcile successful render state into durable demand ledger
+        if: success() && steps.claim.outputs.has_job == 'true'
+        env:
+          DEMAND_ID: ${{ steps.claim.outputs.demand_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path=Path('ops/production_demand_ledger.json')
+          ledger=json.loads(path.read_text(encoding='utf-8'))
+          matches=[x for x in ledger.get('demands',[]) if x.get('demand_id')==os.environ['DEMAND_ID']]
+          if len(matches)!=1:
+              raise SystemExit(f"Expected exactly one demand {os.environ['DEMAND_ID']}, found {len(matches)}")
+          item=matches[0]
+          if item.get('generation_state')!='CLAIMED':
+              raise SystemExit(f"Refusing render reconciliation from state {item.get('generation_state')}")
+          item['generation_state']='RENDERED_READY'
+          item['producer_stage']='RENDERED_READY'
+          item['blocked_reason']=''
+          item['producer_updated_at']=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+          path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+          PY
+          git config user.name 'cimos-automation'
+          git config user.email 'cimos-automation@users.noreply.github.com'
+          git add ops/production_demand_ledger.json
+          git commit -m "ops: reconcile rendered demand ${DEMAND_ID}" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
       - name: Preserve durable completion outbox
         if: always() && steps.claim.outputs.has_job == 'true'
         uses: actions/upload-artifact@v4
