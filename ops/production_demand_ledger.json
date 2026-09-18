@@ -165,13 +165,16 @@
     {
       "blocked_reason": "",
       "channel_key": "SIGNAL-FILES",
+      "claim_token": "AUTOFILL-SIGNAL-FILES-BOOT-20260918:2026-09-18T19:36:55.966481Z",
+      "claimed_at": "2026-09-18T19:36:55.966481Z",
       "demand_id": "AUTOFILL-SIGNAL-FILES-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
-      "generation_state": "NEXT_REQUIRED",
+      "generation_state": "CLAIMED",
       "notes": "Autonomous fleet bootstrap after inventory audit",
       "priority": "HIGH",
-      "producer_attempt": 0,
-      "producer_stage": "PENDING",
+      "producer_attempt": 1,
+      "producer_stage": "CLAIMED",
+      "producer_updated_at": "2026-09-18T19:36:55.966481Z",
       "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
