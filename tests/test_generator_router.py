@@ -40,3 +40,10 @@ def test_deterministic_seed_meets_core_creative_contract():
 def test_unknown_channel_fails_closed():
     with pytest.raises(ValueError, match="unknown channel"):
         build_deterministic_seed("DAAS-NOT-REAL", "TEST-4")
+
+
+def test_registered_fleet_aliases_resolve_to_canonical_producer_dna():
+    from cimos_control.generator_router import build_deterministic_seed
+    assert build_deterministic_seed("SIGNAL-FILES","D1")["channel_key"] == "DAAS-STORIES"
+    assert build_deterministic_seed("MONEY-SYSTEMS","D2")["channel_key"] == "DAAS-FINANCE"
+    assert build_deterministic_seed("DAAS-SIDE-HUSTLES","D3")["channel_key"] == "DAAS-SIDEHUSTLES"
