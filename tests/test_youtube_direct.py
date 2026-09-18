@@ -8,6 +8,7 @@ from cimos_control.youtube_direct import (
     content_marker,
     ensure_authorized_channel,
     find_existing_content,
+    ensure_public_privacy,
 )
 
 
@@ -72,3 +73,20 @@ def test_certified_metadata_returns_approved_title_and_description():
     title,description=certified_metadata({"title":"One Simple Change Makes the System Clearer","description":"Original evergreen short.","final_av_qa_status":"FINAL_AV_QA_PASS","vnext_certification_candidate":True,"tts_engine":"kokoro","voice_naturalness_status":"PASS","visual_relevance_status":"PASS","scene_variety_status":"PASS","caption_status":"PASS","audio_mix_status":"PASS"})
     assert title=="One Simple Change Makes the System Clearer"
     assert description=="Original evergreen short."
+
+
+def test_ensure_public_privacy_updates_private_existing_video_and_verifies_readback():
+    calls=[]
+    def opener(request):
+        calls.append((request.full_url, request.get_method(), request.data))
+        class R:
+            def __enter__(self): return self
+            def __exit__(self,*a): pass
+            def read(self):
+                if request.get_method()=="PUT":
+                    return b'{"id":"v1","status":{"privacyStatus":"public"}}'
+                return b'{"items":[{"id":"v1","snippet":{"channelId":"UC_EXPECTED"},"status":{"privacyStatus":"public","uploadStatus":"processed"},"processingDetails":{"processingStatus":"succeeded"}}]}'
+        return R()
+    result=ensure_public_privacy("token","v1",expected_channel_id="UC_EXPECTED",opener=opener)
+    assert result["status"]["privacyStatus"]=="public"
+    assert any(method=="PUT" and b'"privacyStatus": "public"' in data for _,method,data in calls)
