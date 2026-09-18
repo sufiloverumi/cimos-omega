@@ -1,6 +1,9 @@
 name: CIMOS Direct YouTube Fleet Publish
 
 on:
+  push:
+    paths:
+      - 'ops/publish_trigger.json'
   workflow_dispatch:
     inputs:
       channel_key:
@@ -34,7 +37,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cimos-direct-youtube-${{ inputs.channel_key }}
+  group: cimos-direct-youtube-${{ inputs.channel_key || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -44,7 +47,7 @@ jobs:
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      CHANNEL_KEY: ${{ inputs.channel_key }}
+      CHANNEL_KEY: ${{ env.CHANNEL_KEY }}
       # Explicit maps are intentional: never construct a secret/variable name from user input.
       REFRESH_DAAS_FACTS: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
       REFRESH_SIGNAL_FILES: ${{ secrets.YT_REFRESH_SIGNAL_FILES }}
@@ -79,6 +82,29 @@ jobs:
           python-version: '3.12'
       - name: Install CIMOS
         run: python -m pip install -e .
+      - name: Resolve automatic publish trigger
+        if: github.event_name == 'push'
+        id: auto
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          doc=json.loads(Path('ops/publish_trigger.json').read_text(encoding='utf-8'))
+          for key in ('channel_key','manifest_path','privacy_status'):
+              if not str(doc.get(key,'')).strip(): raise SystemExit(f'Missing automatic publish trigger field: {key}')
+              print(f"{key}={str(doc[key]).strip()}")
+          PY
+      - name: Normalize publish inputs
+        run: |
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            echo "CHANNEL_KEY=${{ steps.auto.outputs.channel_key }}" >> "$GITHUB_ENV"
+            echo "MANIFEST_PATH=${{ steps.auto.outputs.manifest_path }}" >> "$GITHUB_ENV"
+            echo "PRIVACY_STATUS=${{ steps.auto.outputs.privacy_status }}" >> "$GITHUB_ENV"
+          else
+            echo "CHANNEL_KEY=${{ env.CHANNEL_KEY }}" >> "$GITHUB_ENV"
+            echo "MANIFEST_PATH=${{ inputs.manifest_path }}" >> "$GITHUB_ENV"
+            echo "PRIVACY_STATUS=${{ inputs.privacy_status }}" >> "$GITHUB_ENV"
+          fi
       - name: Resolve isolated fleet credentials
         shell: bash
         run: |
@@ -121,7 +147,6 @@ jobs:
       - name: Resolve explicit certified fleet media
         id: manifest
         env:
-          MANIFEST_PATH: ${{ inputs.manifest_path }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -142,7 +167,6 @@ jobs:
           PY
       - name: Upload and provider-verify selected YouTube channel
         env:
-          PRIVACY_STATUS: ${{ inputs.privacy_status }}
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
           MEDIA_URL: ${{ steps.manifest.outputs.media_url }}
           METADATA_URL: ${{ steps.manifest.outputs.metadata_url }}
@@ -158,7 +182,7 @@ jobs:
             --ledger-dir "$GITHUB_WORKSPACE/.cimos-provider-ledger"
       - name: Validate provider readback and reconciled ledger
         env:
-          EXPECTED_PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          EXPECTED_PRIVACY_STATUS: ${{ env.PRIVACY_STATUS }}
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
         run: |
           python - <<'PY'
@@ -209,16 +233,16 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: youtube-provider-evidence-${{ inputs.channel_key }}-${{ github.run_id }}
-          path: youtube-provider-evidence-${{ inputs.channel_key }}.json
+          name: youtube-provider-evidence-${{ env.CHANNEL_KEY }}-${{ github.run_id }}
+          path: youtube-provider-evidence-${{ env.CHANNEL_KEY }}.json
           if-no-files-found: ignore
           retention-days: 90
       - name: Save provider ledger evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: provider-ledger-${{ inputs.channel_key }}-${{ github.run_id }}
-          path: .cimos-provider-ledger/${{ inputs.channel_key }}/*.json
+          name: provider-ledger-${{ env.CHANNEL_KEY }}-${{ github.run_id }}
+          path: .cimos-provider-ledger/${{ env.CHANNEL_KEY }}/*.json
           if-no-files-found: ignore
           retention-days: 90
       - name: Persist provider verification ledger
