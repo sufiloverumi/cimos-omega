@@ -148,16 +148,19 @@
       "trigger_source": "FACTORY_RECOVERY_REPLENISHMENT"
     },
     {
-      "demand_id": "AUTO-FACTS-REPAIR-20260918-001",
+      "blocked_reason": "",
       "channel_key": "DAAS-FACTS",
-      "trigger_source": "STALE_CLAIM_REPAIR",
+      "claim_token": "AUTO-FACTS-REPAIR-20260918-001:2026-09-18T15:43:35.029046Z",
+      "claimed_at": "2026-09-18T15:43:35.029046Z",
+      "demand_id": "AUTO-FACTS-REPAIR-20260918-001",
       "detected_at": "2026-09-18T15:40:00Z",
-      "generation_state": "NEXT_REQUIRED",
-      "priority": "CRITICAL",
+      "generation_state": "CLAIMED",
       "notes": "Fresh replacement after quarantining exhausted stale claim; normal QA/render/provider gates required.",
-      "producer_attempt": 0,
-      "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "priority": "CRITICAL",
+      "producer_attempt": 1,
+      "producer_stage": "CLAIMED",
+      "producer_updated_at": "2026-09-18T15:43:35.029046Z",
+      "trigger_source": "STALE_CLAIM_REPAIR"
     }
   ],
   "migrated_from": "ProductionDemand sheet snapshot 2026-09-10T02:57Z",
