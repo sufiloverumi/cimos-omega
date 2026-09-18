@@ -1,3 +1,4 @@
+import json
 import pytest
 
 from cimos_control.youtube_direct import (
@@ -85,7 +86,9 @@ def test_ensure_public_privacy_updates_private_existing_video_and_verifies_readb
             def read(self):
                 if request.get_method()=="PUT":
                     return b'{"id":"v1","status":{"privacyStatus":"public"}}'
-                return b'{"items":[{"id":"v1","snippet":{"channelId":"UC_EXPECTED"},"status":{"privacyStatus":"public","uploadStatus":"processed"},"processingDetails":{"processingStatus":"succeeded"}}]}'
+                get_count=sum(1 for _,method,_ in calls if method=="GET")
+                privacy="private" if get_count == 1 else "public"
+                return json.dumps({"items":[{"id":"v1","snippet":{"channelId":"UC_EXPECTED"},"status":{"privacyStatus":privacy,"uploadStatus":"processed"},"processingDetails":{"processingStatus":"succeeded"}}]}).encode("utf-8")
         return R()
     result=ensure_public_privacy("token","v1",expected_channel_id="UC_EXPECTED",opener=opener)
     assert result["status"]["privacyStatus"]=="public"
