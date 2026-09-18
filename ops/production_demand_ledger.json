@@ -163,88 +163,91 @@
       "trigger_source": "STALE_CLAIM_REPAIR"
     },
     {
-      "demand_id": "AUTOFILL-SIGNAL-FILES-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "SIGNAL-FILES",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "demand_id": "AUTOFILL-SIGNAL-FILES-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
       "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
       "notes": "Autonomous fleet bootstrap after inventory audit",
+      "priority": "HIGH",
       "producer_attempt": 0,
       "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
-      "demand_id": "AUTOFILL-MONEY-SYSTEMS-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "MONEY-SYSTEMS",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "demand_id": "AUTOFILL-MONEY-SYSTEMS-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
       "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
       "notes": "Autonomous fleet bootstrap after inventory audit",
+      "priority": "HIGH",
       "producer_attempt": 0,
       "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
-      "demand_id": "AUTOFILL-SIDE-HUSTLES-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "DAAS-SIDE-HUSTLES",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "demand_id": "AUTOFILL-SIDE-HUSTLES-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
       "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
       "notes": "Autonomous fleet bootstrap after inventory audit",
+      "priority": "HIGH",
       "producer_attempt": 0,
       "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
-      "demand_id": "AUTOFILL-REVIEWS-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "DAAS-REVIEWS",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "demand_id": "AUTOFILL-REVIEWS-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
       "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
       "notes": "Autonomous fleet bootstrap after inventory audit",
+      "priority": "HIGH",
       "producer_attempt": 0,
       "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
-      "demand_id": "AUTOFILL-LIVE-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "DAAS-LIVE",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "claim_token": "AUTOFILL-LIVE-BOOT-20260918:2026-09-18T16:56:05.329830Z",
+      "claimed_at": "2026-09-18T16:56:05.329830Z",
+      "demand_id": "AUTOFILL-LIVE-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
-      "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
+      "generation_state": "CLAIMED",
       "notes": "Autonomous fleet bootstrap after inventory audit",
-      "producer_attempt": 0,
-      "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "priority": "HIGH",
+      "producer_attempt": 1,
+      "producer_stage": "CLAIMED",
+      "producer_updated_at": "2026-09-18T16:56:05.329830Z",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
-      "demand_id": "AUTOFILL-REACTS-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "DAAS-REACTS",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "demand_id": "AUTOFILL-REACTS-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
       "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
       "notes": "Autonomous fleet bootstrap after inventory audit",
+      "priority": "HIGH",
       "producer_attempt": 0,
       "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
-      "demand_id": "AUTOFILL-LIVE-MEDIA-GROUP-BOOT-20260918",
+      "blocked_reason": "",
       "channel_key": "DAAS-LIVE-MEDIA-GROUP",
-      "trigger_source": "AUTO_FILLER_INVENTORY",
+      "demand_id": "AUTOFILL-LIVE-MEDIA-GROUP-BOOT-20260918",
       "detected_at": "2026-09-18T17:00:00Z",
       "generation_state": "NEXT_REQUIRED",
-      "priority": "HIGH",
       "notes": "Autonomous fleet bootstrap after inventory audit",
+      "priority": "HIGH",
       "producer_attempt": 0,
       "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "trigger_source": "AUTO_FILLER_INVENTORY"
     }
   ],
   "migrated_from": "ProductionDemand sheet snapshot 2026-09-10T02:57Z",
