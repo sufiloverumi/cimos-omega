@@ -44,6 +44,13 @@ def claim_next_demand(
             continue
         age = (current.astimezone(timezone.utc) - _parse_time(claimed_at)).total_seconds()
         if age >= lease_seconds:
+            attempts = int(item.get("producer_attempt") or 0)
+            if attempts >= max_attempts:
+                item["generation_state"] = "QUARANTINED"
+                item["producer_stage"] = "QUARANTINED"
+                item["blocked_reason"] = "PRODUCER_ATTEMPTS_EXHAUSTED"
+                item["producer_updated_at"] = _iso(current)
+                continue
             item["generation_state"] = "NEXT_REQUIRED"
             item["producer_stage"] = "RECOVERED"
             item["blocked_reason"] = "STALE_CLAIM_RECOVERED"
