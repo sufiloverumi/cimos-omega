@@ -31,3 +31,10 @@ def test_direct_publisher_is_fleet_aware_and_fail_closed():
         assert channel_key in text
         assert channel_var in text
         assert refresh_secret in text
+
+
+def test_provider_verified_publish_replenishes_durable_demand():
+    workflow = Path(".github/workflows/direct-youtube-publish.yml").read_text(encoding="utf-8")
+    assert "ensure_successor" in workflow
+    assert "ops/production_demand_ledger.json" in workflow
+    assert "Replenish successor demand after provider verification" in workflow
