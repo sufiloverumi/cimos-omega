@@ -177,6 +177,34 @@ jobs:
           if record.get('video_id')!=video_id: raise SystemExit('Provider evidence and ledger video IDs do not match')
           print(f"{os.environ['CHANNEL_KEY']} provider verification reconciled: {video_id}")
           PY
+      - name: Replenish successor demand after provider verification
+        env:
+          CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from cimos_control.durable_demand_claim import ensure_successor
+
+          evidence_path=Path(f"youtube-provider-evidence-{os.environ['CHANNEL_KEY']}.json")
+          evidence=json.loads(evidence_path.read_text(encoding='utf-8'))
+          if evidence.get('state') not in {'PROVIDER_VERIFIED','ALREADY_PROVIDER_VERIFIED'}:
+              raise SystemExit('Refusing replenishment without provider verification')
+          video_id=str(evidence.get('video_id','')).strip()
+          if not video_id:
+              raise SystemExit('Refusing replenishment without provider video ID')
+          ledger_path=Path('ops/production_demand_ledger.json')
+          ledger=json.loads(ledger_path.read_text(encoding='utf-8'))
+          successor=ensure_successor(
+              ledger,
+              channel_key=os.environ['CHANNEL_KEY'],
+              trigger_video_id=video_id,
+              detected_at=datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),
+          )
+          ledger_path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+          print(f"Successor ready: {successor['demand_id']} for {os.environ['CHANNEL_KEY']}")
+          PY
       - name: Save provider evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -202,10 +230,13 @@ jobs:
           git fetch origin main
           git checkout -B cimos-provider-ledger-writeback origin/main
           mkdir -p ops/provider_ledger
+          cp ops/production_demand_ledger.json "$stage/production_demand_ledger.json"
           STAGE="$stage" python - <<'PY'
           import json, os, shutil
           from pathlib import Path
           stage=Path(os.environ['STAGE']); destination=Path('ops/provider_ledger')
+          demand_source=stage/'production_demand_ledger.json'
+          if demand_source.exists(): shutil.copy2(demand_source, Path('ops/production_demand_ledger.json'))
           for source in sorted(stage.glob('*/*.json')):
               target=destination/source.relative_to(stage); incoming=json.loads(source.read_text())
               if target.exists():
@@ -214,10 +245,10 @@ jobs:
                   continue
               target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,target)
           PY
-          if ! git diff --quiet -- ops/provider_ledger; then
+          if ! git diff --quiet -- ops/provider_ledger ops/production_demand_ledger.json; then
             git config user.name 'cimos-provider-reconciler'
             git config user.email 'cimos-provider-reconciler@users.noreply.github.com'
-            git add ops/provider_ledger
+            git add ops/provider_ledger ops/production_demand_ledger.json
             git commit -m 'chore: persist provider verification ledger [skip ci]'
             git pull --rebase origin main
             git push origin HEAD:main
