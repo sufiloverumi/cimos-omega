@@ -66,5 +66,5 @@ def test_permanent_fleet_architecture_has_single_registry_and_full_chain_contrac
     assert "ensure_inventory" in workflow
     assert "vnext_certified" in render and '"READY"' in render and '"HOLD_QUALITY"' in render
     assert "Validate OAuth channel identity before upload" in publisher
-    assert "Validate provider readback and durable ledger" in publisher
-    assert "Replenish successor only after provider verification" in publisher
+    assert "Validate provider readback and reconciled ledger" in publisher
+    assert "Replenish successor demand after provider verification" in publisher
