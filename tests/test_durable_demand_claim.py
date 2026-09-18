@@ -113,3 +113,25 @@ def test_exhausted_stale_claim_is_quarantined_instead_of_reclaimed_forever():
     assert stale["generation_state"] == "QUARANTINED"
     assert stale["producer_stage"] == "QUARANTINED"
     assert stale["blocked_reason"] == "PRODUCER_ATTEMPTS_EXHAUSTED"
+
+
+def test_ensure_inventory_bootstraps_empty_active_channels_idempotently():
+    from cimos_control.durable_demand_claim import ensure_inventory
+    ledger={"demands":[]}
+    channels=["SIGNAL-FILES","MONEY-SYSTEMS","DAAS-SIDE-HUSTLES"]
+    created=ensure_inventory(ledger, channel_keys=channels, detected_at="2026-09-18T17:00:00Z", minimum=1)
+    assert len(created)==3
+    assert {x["channel_key"] for x in created}==set(channels)
+    assert all(x["generation_state"]=="NEXT_REQUIRED" for x in created)
+    again=ensure_inventory(ledger, channel_keys=channels, detected_at="2026-09-18T17:01:00Z", minimum=1)
+    assert again==[]
+    assert len(ledger["demands"])==3
+
+
+def test_ensure_inventory_replenishes_when_only_terminal_work_exists():
+    from cimos_control.durable_demand_claim import ensure_inventory
+    ledger={"demands":[{"demand_id":"OLD","channel_key":"DAAS-FACTS","generation_state":"QUARANTINED"}]}
+    created=ensure_inventory(ledger, channel_keys=["DAAS-FACTS"], detected_at="2026-09-18T17:00:00Z", minimum=1)
+    assert len(created)==1
+    assert created[0]["channel_key"]=="DAAS-FACTS"
+    assert created[0]["trigger_source"]=="AUTO_FILLER_INVENTORY"
