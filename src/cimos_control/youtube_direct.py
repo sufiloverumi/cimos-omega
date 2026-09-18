@@ -186,10 +186,28 @@ def _upload(*, access_token: str, title: str, description: str, content_id: str,
     return _json_request(f"{YOUTUBE_UPLOAD_API}?{params}", method="POST", access_token=access_token, data=body, content_type=content_type, opener=opener)
 
 
+
+def ensure_public_privacy(access_token: str, video_id: str, *, expected_channel_id: str, opener=urllib.request.urlopen) -> dict[str, Any]:
+    current = _video_readback(access_token, video_id, opener=opener)
+    if not current:
+        raise RuntimeError(f"YouTube provider did not expose existing video {video_id}")
+    actual_channel = str((current.get("snippet") or {}).get("channelId", "")).strip()
+    if actual_channel != expected_channel_id:
+        raise RuntimeError(f"provider readback channel mismatch: expected {expected_channel_id}, got {actual_channel or '<none>'}")
+    if str((current.get("status") or {}).get("privacyStatus", "")).strip() != "public":
+        body = json.dumps({"id": video_id, "status": {"privacyStatus": "public"}}).encode("utf-8")
+        params = urllib.parse.urlencode({"part": "status"})
+        _json_request(f"{YOUTUBE_API}/videos?{params}", method="PUT", access_token=access_token, data=body, content_type="application/json; charset=UTF-8", opener=opener)
+    readback = await_processed_readback(lambda: _video_readback(access_token, video_id, opener=opener), expected_channel_id=expected_channel_id)
+    privacy = str((readback.get("status") or {}).get("privacyStatus", "")).strip()
+    if privacy != "public":
+        raise RuntimeError(f"YouTube privacy reconciliation failed: expected public, got {privacy or '<none>'}")
+    return readback
+
 def recover_provider_video(*, client_id: str, client_secret: str, refresh_token: str, expected_channel_id: str, content_id: str, video_id: str, opener=urllib.request.urlopen) -> dict[str, Any]:
     access_token = refresh_access_token(client_id=client_id, client_secret=client_secret, refresh_token=refresh_token, opener=opener)
     ensure_authorized_channel(_authorized_channel(access_token, opener=opener), expected_channel_id)
-    readback = await_processed_readback(lambda: _video_readback(access_token, video_id, opener=opener), expected_channel_id=expected_channel_id)
+    readback = ensure_public_privacy(access_token, video_id, expected_channel_id=expected_channel_id, opener=opener)
     if content_marker(content_id) not in str((readback.get("snippet") or {}).get("description", "")):
         raise RuntimeError("provider recovery marker mismatch")
     return {"state": "ALREADY_PROVIDER_VERIFIED", "video_id": video_id, "readback": readback}
@@ -203,7 +221,7 @@ def publish_from_r2(*, client_id: str, client_secret: str, refresh_token: str, e
         raise RuntimeError("authorized channel did not expose an uploads playlist")
     existing = find_existing_content_across_pages(lambda page_token: _playlist_items(access_token, str(uploads_playlist), page_token=page_token, opener=opener), content_id)
     if existing:
-        readback = await_processed_readback(lambda: _video_readback(access_token, existing, opener=opener), expected_channel_id=expected_channel_id)
+        readback = ensure_public_privacy(access_token, existing, expected_channel_id=expected_channel_id, opener=opener) if privacy_status == "public" else await_processed_readback(lambda: _video_readback(access_token, existing, opener=opener), expected_channel_id=expected_channel_id)
         return {"state": "ALREADY_PROVIDER_VERIFIED", "video_id": existing, "readback": readback}
     video_bytes = _download(r2_url, opener=opener)
     if not video_bytes:
