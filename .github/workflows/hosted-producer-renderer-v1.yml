@@ -38,6 +38,23 @@ jobs:
           espeak-ng --version | head -n 1
       - name: Install CIMOS producer and renderer
         run: python -m pip install -e .
+      - name: Auto-fill fleet inventory before claim
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from cimos_control.durable_demand_claim import ensure_inventory
+          path=Path('ops/production_demand_ledger.json')
+          ledger=json.loads(path.read_text(encoding='utf-8'))
+          channels=['DAAS-FACTS','SIGNAL-FILES','MONEY-SYSTEMS','DAAS-BUSINESS','DAAS-FINANCE','DAAS-SIDE-HUSTLES','DAAS-REVIEWS','DAAS-LIVE','DAAS-REACTS','DAAS-PODCAST','DAAS-LIVE-MEDIA-GROUP']
+          created=ensure_inventory(ledger,channel_keys=channels,detected_at=datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),minimum=1)
+          if created:
+              path.write_text(json.dumps(ledger,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+              print('AUTOFILL_CREATED='+','.join(x['demand_id'] for x in created))
+          else:
+              print('AUTOFILL_HEALTHY')
+          PY
       - name: Claim one durable demand without Make
         id: claim
         run: |
