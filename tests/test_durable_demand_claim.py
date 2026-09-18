@@ -79,3 +79,37 @@ def test_ensure_successor_is_idempotent_per_trigger_video():
     assert first["demand_id"] == second["demand_id"]
     assert len(ledger["demands"]) == 1
     assert first["generation_state"] == "NEXT_REQUIRED"
+
+
+def test_exhausted_stale_claim_is_quarantined_instead_of_reclaimed_forever():
+    ledger = {
+        "demands": [
+            {
+                "demand_id": "STALE-LOOP",
+                "channel_key": "DAAS-FACTS",
+                "generation_state": "CLAIMED",
+                "producer_attempt": 3,
+                "claimed_at": "2026-09-10T00:00:00Z",
+            },
+            {
+                "demand_id": "NEXT-HEALTHY",
+                "channel_key": "DAAS-BUSINESS",
+                "generation_state": "NEXT_REQUIRED",
+                "producer_attempt": 0,
+            },
+        ]
+    }
+
+    claim = claim_next_demand(
+        ledger,
+        now=datetime(2026, 9, 10, 3, 0, tzinfo=timezone.utc),
+        lease_seconds=3600,
+        max_attempts=3,
+    )
+
+    assert claim is not None
+    assert claim["demand_id"] == "NEXT-HEALTHY"
+    stale = ledger["demands"][0]
+    assert stale["generation_state"] == "QUARANTINED"
+    assert stale["producer_stage"] == "QUARANTINED"
+    assert stale["blocked_reason"] == "PRODUCER_ATTEMPTS_EXHAUSTED"
