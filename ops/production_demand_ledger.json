@@ -133,19 +133,31 @@
       "producer_stage": "R2_VERIFIED"
     },
     {
-      "blocked_reason": "STALE_CLAIM_RECOVERED",
+      "blocked_reason": "PRODUCER_ATTEMPTS_EXHAUSTED",
       "channel_key": "DAAS-FACTS",
       "claim_token": "AUTO-FACTS-20260916-001:2026-09-18T15:39:57.257998Z",
       "claimed_at": "2026-09-18T15:39:57.257998Z",
       "demand_id": "AUTO-FACTS-20260916-001",
       "detected_at": "2026-09-16T15:36:00Z",
-      "generation_state": "CLAIMED",
-      "notes": "Recovered stale DAAS-Facts demand after production NO_JOB audit; must pass normal producer/render/publish verification gates.",
+      "generation_state": "QUARANTINED",
+      "notes": "Quarantined after repeated stale-claim recycling; replacement demand created for normal bounded producer path.",
       "priority": "CRITICAL",
       "producer_attempt": 38,
-      "producer_stage": "CLAIMED",
+      "producer_stage": "QUARANTINED",
       "producer_updated_at": "2026-09-18T15:39:57.257998Z",
       "trigger_source": "FACTORY_RECOVERY_REPLENISHMENT"
+    },
+    {
+      "demand_id": "AUTO-FACTS-REPAIR-20260918-001",
+      "channel_key": "DAAS-FACTS",
+      "trigger_source": "STALE_CLAIM_REPAIR",
+      "detected_at": "2026-09-18T15:40:00Z",
+      "generation_state": "NEXT_REQUIRED",
+      "priority": "CRITICAL",
+      "notes": "Fresh replacement after quarantining exhausted stale claim; normal QA/render/provider gates required.",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "blocked_reason": ""
     }
   ],
   "migrated_from": "ProductionDemand sheet snapshot 2026-09-10T02:57Z",
