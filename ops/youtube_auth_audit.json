@@ -1,83 +1,94 @@
 {
-  "checked_at": "2026-09-18T20:41:30.690522Z",
+  "checked_at": "2026-09-18T20:43:14.159797Z",
   "results": [
     {
       "channel_key": "DAAS-BUSINESS",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCRL1MlHlx1OfecFS914N7hQ",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-FACTS",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCR4q_DkHfNK6GlRFBRmjMgg",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-FINANCE",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCCb-9QMFOAqTRKA5fT70mYg",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-LIVE-MEDIA-GROUP",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCeGXroNr7OPtCgjrFjIq7wg",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-LIVE",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCi6vMs_BPw7mexa3x4wLItQ",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-PODCAST",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCpsYMVvufjF0TxMYxxMMmmA",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-REACTS",
-      "error_type": "HTTPError",
       "expected_channel_id": "UC0Av1A8yGO1kbuC0FIsEpdg",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-REVIEWS",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCRkdD6Ah_1QkHUV2FyZwYBA",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "DAAS-SIDE-HUSTLES",
-      "error_type": "HTTPError",
       "expected_channel_id": "UClecgMkZd8gcZwwMfD3fphQ",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "MONEY-SYSTEMS",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCy6ThXcWIpCXTcTlEuqKhbQ",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     },
     {
       "channel_key": "SIGNAL-FILES",
-      "error_type": "HTTPError",
       "expected_channel_id": "UCQUskbhneoAOHWMAMW4lKEQ",
-      "reason": "TOKEN_OR_CHANNEL_READBACK_FAILED",
-      "state": "HUMAN_OAUTH_REQUIRED"
+      "http_status": 400,
+      "phase": "TOKEN_REFRESH",
+      "provider_error": "invalid_grant",
+      "state": "AUTH_PROBE_FAILED"
     }
   ],
-  "source_commit": "f1ec4db321784b0a20ea9dcfb995659e40579f66"
+  "source_commit": "a855ba37e93a2d61c2e42eac5fa7e4f4d0eeb02f"
 }
