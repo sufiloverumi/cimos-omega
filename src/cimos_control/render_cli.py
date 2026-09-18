@@ -170,11 +170,22 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa
             gates["VOICE_QA"] = "PASS" if voice_qa.passed else "FAIL"
             metadata["vnext_certification_candidate"] = all(gates.get(gate) == "PASS" for gate in MANDATORY_GATES)
     if job.vnext_required:
-        gates = metadata.get("quality_gates", {})
-        certified = metadata.get("quality_standard") == QUALITY_STANDARD and all(gates.get(gate) == "PASS" for gate in MANDATORY_GATES)
-        metadata["vnext_certified"] = certified
-        metadata["status"] = "READY" if certified else "HOLD_QUALITY"
+        metadata["vnext_certified"] = False
+        metadata["status"] = "HOLD_QUALITY"
     return metadata
+
+
+def certify_completion_metadata(metadata: dict) -> dict:
+    result = dict(metadata)
+    gates = result.get("quality_gates", {})
+    certified = (
+        result.get("quality_standard") == QUALITY_STANDARD
+        and all(gates.get(gate) == "PASS" for gate in MANDATORY_GATES)
+        and result.get("final_av_qa_status") == "FINAL_AV_QA_PASS"
+    )
+    result["vnext_certified"] = certified
+    result["status"] = "READY" if certified else "HOLD_QUALITY"
+    return result
 
 
 def _download(url: str, destination: Path) -> None:
@@ -275,6 +286,8 @@ def main() -> int:
             evidence,
             caption_safe_zone=metadata.get("quality_gates", {}).get("CAPTION_QA", "FAIL"),
         ))
+        if job.vnext_required:
+            metadata = certify_completion_metadata(metadata)
         _post_completion(complete_url, shared_secret, metadata, output_path)
     return 0
 
