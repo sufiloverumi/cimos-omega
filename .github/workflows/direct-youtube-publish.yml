@@ -227,10 +227,10 @@ jobs:
           set -euo pipefail
           stage="$(mktemp -d)"
           cp -R .cimos-provider-ledger/. "$stage/"
+          cp ops/production_demand_ledger.json "$stage/production_demand_ledger.json"
           git fetch origin main
           git checkout -B cimos-provider-ledger-writeback origin/main
           mkdir -p ops/provider_ledger
-          cp ops/production_demand_ledger.json "$stage/production_demand_ledger.json"
           STAGE="$stage" python - <<'PY'
           import json, os, shutil
           from pathlib import Path
