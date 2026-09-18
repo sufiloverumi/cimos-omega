@@ -115,6 +115,21 @@ jobs:
           CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
           CIMOS_DURABLE_OUTBOX_DIR: ${{ github.workspace }}/.cimos-outbox
         run: python -m cimos_control.durable_render_cli
+      - name: Require certified READY before ledger reconciliation
+        if: steps.claim.outputs.has_job == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifests=list(Path('.cimos-outbox').glob('*.json'))
+          if len(manifests)!=1: raise SystemExit(f'Expected one durable completion, found {len(manifests)}')
+          doc=json.loads(manifests[0].read_text(encoding='utf-8'))
+          if (doc.get('status'),doc.get('final_av_qa_status'),doc.get('vnext_certified'))!=('READY','FINAL_AV_QA_PASS',True):
+              raise SystemExit('Render completion is not certified READY; refusing RENDERED_READY')
+          from cimos_control.youtube_direct import certified_metadata
+          certified_metadata(doc)
+          print(f"Certified READY for {doc['channel_key']} content={doc['content_id']}")
+          PY
       - name: Reconcile successful render state into durable demand ledger
         if: success() && steps.claim.outputs.has_job == 'true'
         env:

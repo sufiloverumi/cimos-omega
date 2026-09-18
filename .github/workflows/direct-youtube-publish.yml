@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'ops/publish_trigger.json'
+  workflow_run:
+    workflows: ['CIMOS Producer v1 Hosted Renderer']
+    types: [completed]
   workflow_dispatch:
     inputs:
       channel_key:
@@ -34,6 +37,7 @@ on:
         options: [private, unlisted, public]
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -42,6 +46,7 @@ concurrency:
 
 jobs:
   publish-fleet-channel:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -93,12 +98,39 @@ jobs:
               if not str(doc.get(key,'')).strip(): raise SystemExit(f'Missing automatic publish trigger field: {key}')
               print(f"{key}={str(doc[key]).strip()}")
           PY
+      - name: Download certified renderer artifact
+        if: github.event_name == 'workflow_run'
+        id: rendered
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRODUCER_RUN_ID: ${{ github.event.workflow_run.id }}
+          PRODUCER_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifact_name="cimos-durable-outbox-${PRODUCER_RUN_ID}-${PRODUCER_RUN_ATTEMPT}"
+          artifact_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${PRODUCER_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${artifact_name}\" and .expired == false) | .id")"
+          test -n "$artifact_id" || { echo "No durable artifact for producer run $PRODUCER_RUN_ID"; exit 1; }
+          mkdir -p .cimos-rendered/outbox
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > .cimos-rendered/outbox.zip
+          unzip -q .cimos-rendered/outbox.zip -d .cimos-rendered/outbox
+          python -m cimos_control.render_publish_bridge \
+            --outbox .cimos-rendered/outbox \
+            --ledger ops/production_demand_ledger.json \
+            --manifest .cimos-rendered/publish-manifest.json \
+            --github-output "$GITHUB_OUTPUT"
       - name: Normalize publish inputs
         run: |
           if [[ "${{ github.event_name }}" == "push" ]]; then
             echo "CHANNEL_KEY=${{ steps.auto.outputs.channel_key }}" >> "$GITHUB_ENV"
             echo "MANIFEST_PATH=${{ steps.auto.outputs.manifest_path }}" >> "$GITHUB_ENV"
             echo "PRIVACY_STATUS=${{ steps.auto.outputs.privacy_status }}" >> "$GITHUB_ENV"
+          elif [[ "${{ github.event_name }}" == "workflow_run" ]]; then
+            echo "CHANNEL_KEY=${{ steps.rendered.outputs.channel_key }}" >> "$GITHUB_ENV"
+            echo "MANIFEST_PATH=${{ steps.rendered.outputs.manifest_path }}" >> "$GITHUB_ENV"
+            echo "PRIVACY_STATUS=public" >> "$GITHUB_ENV"
+            echo "RENDER_CLAIM_TOKEN=${{ steps.rendered.outputs.claim_token }}" >> "$GITHUB_ENV"
+            echo "PRODUCER_RUN_ID=${{ github.event.workflow_run.id }}" >> "$GITHUB_ENV"
           else
             echo "CHANNEL_KEY=${{ inputs.channel_key }}" >> "$GITHUB_ENV"
             echo "MANIFEST_PATH=${{ inputs.manifest_path }}" >> "$GITHUB_ENV"
@@ -197,6 +229,8 @@ jobs:
           if not ledger.is_file(): raise SystemExit(f'Provider ledger record missing: {ledger}')
           record=json.loads(ledger.read_text())
           if record.get('video_id')!=video_id: raise SystemExit('Provider evidence and ledger video IDs do not match')
+          if os.environ['EXPECTED_PRIVACY_STATUS']=='public' and (readback.get('status') or {}).get('uploadStatus')!='processed':
+              raise SystemExit('Provider uploadStatus is not processed')
           print(f"{os.environ['CHANNEL_KEY']} provider verification reconciled: {video_id}")
           PY
       - name: Replenish successor demand after provider verification
@@ -218,6 +252,13 @@ jobs:
               raise SystemExit('Refusing replenishment without provider video ID')
           ledger_path=Path('ops/production_demand_ledger.json')
           ledger=json.loads(ledger_path.read_text(encoding='utf-8'))
+          if os.environ.get('RENDER_CLAIM_TOKEN'):
+              matches=[d for d in ledger.get('demands',[]) if d.get('claim_token')==os.environ['RENDER_CLAIM_TOKEN'] and d.get('channel_key')==os.environ['CHANNEL_KEY'] and d.get('generation_state')=='RENDERED_READY']
+              if len(matches)!=1: raise SystemExit('Cannot reconcile a unique rendered demand to public provider readback')
+              readback=evidence.get('readback') or {}
+              if (readback.get('status') or {}).get('privacyStatus')!='public' or (readback.get('processingDetails') or {}).get('processingStatus')!='succeeded':
+                  raise SystemExit('Refusing PUBLIC_VERIFIED without public processed provider readback')
+              matches[0].update(generation_state='PUBLIC_VERIFIED',producer_stage='PUBLIC_VERIFIED',provider_video_id=video_id,provider_channel_id=os.environ['EXPECTED_CHANNEL_ID'],producer_run_id=os.environ['PRODUCER_RUN_ID'],producer_updated_at=datetime.now(timezone.utc).isoformat().replace('+00:00','Z'))
           successor=ensure_successor(
               ledger,
               channel_key=os.environ['CHANNEL_KEY'],
