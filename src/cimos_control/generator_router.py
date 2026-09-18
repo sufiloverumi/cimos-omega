@@ -58,6 +58,7 @@ _SCENE_BEATS = (
 
 def build_deterministic_seed(channel_key: str, demand_id: str) -> dict[str, Any]:
     channel_key = str(channel_key).strip().upper()
+    channel_key = {"SIGNAL-FILES":"DAAS-STORIES","MONEY-SYSTEMS":"DAAS-FINANCE","DAAS-SIDE-HUSTLES":"DAAS-SIDEHUSTLES"}.get(channel_key, channel_key)
     if channel_key not in CHANNEL_DNA:
         raise ValueError(f"unknown channel: {channel_key}")
     dna = CHANNEL_DNA[channel_key]
