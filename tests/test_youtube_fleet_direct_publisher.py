@@ -38,3 +38,14 @@ def test_provider_verified_publish_replenishes_durable_demand():
     assert "ensure_successor" in workflow
     assert "ops/production_demand_ledger.json" in workflow
     assert "Replenish successor demand after provider verification" in workflow
+
+
+def test_successor_ledger_is_staged_before_checkout_to_main():
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    stage = 'cp ops/production_demand_ledger.json "$stage/production_demand_ledger.json"'
+    checkout = 'git checkout -B cimos-provider-ledger-writeback origin/main'
+    assert stage in workflow
+    assert checkout in workflow
+    assert workflow.index(stage) < workflow.index(checkout), (
+        "provider-verified successor ledger must be staged before checkout/rebase can replace the working tree"
+    )
