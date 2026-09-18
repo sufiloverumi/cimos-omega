@@ -1,0 +1,77 @@
+name: CIMOS YouTube Fleet Authorization Audit
+
+on:
+  push:
+    paths: ['ops/youtube_auth_probe.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      REFRESH_DAAS_FACTS: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
+      REFRESH_SIGNAL_FILES: ${{ secrets.YT_REFRESH_SIGNAL_FILES }}
+      REFRESH_MONEY_SYSTEMS: ${{ secrets.YT_REFRESH_MONEY_SYSTEMS }}
+      REFRESH_DAAS_BUSINESS: ${{ secrets.YT_REFRESH_DAAS_BUSINESS }}
+      REFRESH_DAAS_FINANCE: ${{ secrets.YT_REFRESH_DAAS_FINANCE }}
+      REFRESH_DAAS_SIDE_HUSTLES: ${{ secrets.YT_REFRESH_DAAS_SIDE_HUSTLES }}
+      REFRESH_DAAS_REVIEWS: ${{ secrets.YT_REFRESH_DAAS_REVIEWS }}
+      REFRESH_DAAS_LIVE: ${{ secrets.YT_REFRESH_DAAS_LIVE }}
+      REFRESH_DAAS_REACTS: ${{ secrets.YT_REFRESH_DAAS_REACTS }}
+      REFRESH_DAAS_PODCAST: ${{ secrets.YT_REFRESH_DAAS_PODCAST }}
+      REFRESH_DAAS_LIVE_MEDIA_GROUP: ${{ secrets.YT_REFRESH_DAAS_LIVE_MEDIA_GROUP }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Probe channel OAuth identities without uploading
+        run: |
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+          results=[]
+          for config in sorted(Path('config/channels').glob('*.json')):
+              doc=json.loads(config.read_text(encoding='utf-8'))
+              key=doc['channel_key']
+              expected=str(doc.get('expected_channel_id','')).strip()
+              refresh=os.environ.get('REFRESH_'+key.replace('-','_'),'')
+              result={'channel_key':key,'expected_channel_id':expected}
+              if not expected or not refresh or not os.environ.get('YT_CLIENT_ID') or not os.environ.get('YT_CLIENT_SECRET'):
+                  result['state']='HUMAN_OAUTH_REQUIRED'
+                  result['reason']='MISSING_CHANNEL_ID_OR_OAUTH_CREDENTIAL'
+              else:
+                  try:
+                      body=urllib.parse.urlencode({'client_id':os.environ['YT_CLIENT_ID'],'client_secret':os.environ['YT_CLIENT_SECRET'],'refresh_token':refresh,'grant_type':'refresh_token'}).encode()
+                      request=urllib.request.Request('https://oauth2.googleapis.com/token',data=body,method='POST')
+                      with urllib.request.urlopen(request,timeout=20) as response:
+                          token=json.loads(response.read().decode())['access_token']
+                      request=urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',headers={'Authorization':f'Bearer {token}'})
+                      with urllib.request.urlopen(request,timeout=20) as response:
+                          ids=[x['id'] for x in json.loads(response.read().decode()).get('items',[])]
+                      result['actual_channel_ids']=ids
+                      result['state']='AUTHORIZED' if ids==[expected] else 'HUMAN_OAUTH_REQUIRED'
+                      if ids!=[expected]: result['reason']='CHANNEL_ID_MISMATCH'
+                  except Exception as exc:
+                      result['state']='HUMAN_OAUTH_REQUIRED'
+                      result['reason']='TOKEN_OR_CHANNEL_READBACK_FAILED'
+                      result['error_type']=type(exc).__name__
+              results.append(result)
+          report={'checked_at':datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),'source_commit':os.environ['GITHUB_SHA'],'results':results}
+          Path('ops/youtube_auth_audit.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+          print(json.dumps({'authorized':sum(x['state']=='AUTHORIZED' for x in results),'human_oauth_required':sum(x['state']=='HUMAN_OAUTH_REQUIRED' for x in results)}))
+          PY
+      - name: Persist non-secret audit result
+        run: |
+          git config user.name 'cimos-auth-auditor'
+          git config user.email 'cimos-auth-auditor@users.noreply.github.com'
+          git add ops/youtube_auth_audit.json
+          git commit -m 'ops: persist YouTube fleet OAuth readiness [skip ci]' || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
