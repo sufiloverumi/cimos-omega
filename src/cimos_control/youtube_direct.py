@@ -63,6 +63,20 @@ def refresh_access_token(*, client_id: str, client_secret: str, refresh_token: s
     return str(token)
 
 
+def exchange_authorization_code(*, client_id: str, client_secret: str, code: str, redirect_uri: str, opener: Callable[..., Any] = urllib.request.urlopen) -> dict[str, Any]:
+    encoded = urllib.parse.urlencode({
+        "client_id": client_id,
+        "client_secret": client_secret,
+        "code": code,
+        "redirect_uri": redirect_uri,
+        "grant_type": "authorization_code",
+    }).encode("utf-8")
+    payload = _json_request(GOOGLE_TOKEN_URL, method="POST", data=encoded, content_type="application/x-www-form-urlencoded", opener=opener)
+    if not payload.get("access_token") or not payload.get("refresh_token"):
+        raise RuntimeError("Google OAuth exchange did not return an offline refresh token")
+    return payload
+
+
 def ensure_authorized_channel(response: dict[str, Any], expected_channel_id: str) -> dict[str, Any]:
     items = response.get("items") or []
     if len(items) != 1:
