@@ -41,7 +41,7 @@ def test_vnext_completion_includes_quality_version_av_gates_and_creative_evidenc
     assert metadata["hook_family"]=="demonstration"
 
 
-def test_completion_metadata_promotes_fully_passing_candidate_to_ready(monkeypatch):
+def test_completion_metadata_stays_on_hold_until_final_av(monkeypatch):
     from cimos_control import render_cli
     from cimos_control.quality_contract import MANDATORY_GATES, QUALITY_STANDARD
     monkeypatch.setattr(render_cli,"build_vnext_completion_quality",lambda job,evidence:{"quality_standard":QUALITY_STANDARD,"quality_gates":{g:"PASS" for g in MANDATORY_GATES},"vnext_certification_candidate":True})
@@ -49,8 +49,8 @@ def test_completion_metadata_promotes_fully_passing_candidate_to_ready(monkeypat
     evidence=type("E",(),{"passed":True})()
     monkeypatch.setattr(render_cli,"asdict",lambda x:{"passed":True})
     m=render_cli.build_completion_metadata(job,evidence)
-    assert m["vnext_certified"] is True
-    assert m["status"] == "READY"
+    assert m["vnext_certified"] is False
+    assert m["status"] == "HOLD_QUALITY"
 
 
 def test_final_certification_requires_final_av_pass(monkeypatch):
