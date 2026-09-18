@@ -56,3 +56,15 @@ def test_workflow_does_not_hardcode_active_fleet_registry():
     workflow=Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
     assert "channels=['DAAS-FACTS'" not in workflow
     assert "config/channels" in workflow
+
+
+def test_permanent_fleet_architecture_has_single_registry_and_full_chain_contracts():
+    workflow=Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
+    publisher=Path(".github/workflows/direct-youtube-publish.yml").read_text(encoding="utf-8")
+    render=Path("src/cimos_control/render_cli.py").read_text(encoding="utf-8")
+    assert "config/channels" in workflow
+    assert "ensure_inventory" in workflow
+    assert "vnext_certified" in render and '"READY"' in render and '"HOLD_QUALITY"' in render
+    assert "Validate OAuth channel identity before upload" in publisher
+    assert "Validate provider readback and durable ledger" in publisher
+    assert "Replenish successor only after provider verification" in publisher
