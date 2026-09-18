@@ -135,3 +135,10 @@ def test_ensure_inventory_replenishes_when_only_terminal_work_exists():
     assert len(created)==1
     assert created[0]["channel_key"]=="DAAS-FACTS"
     assert created[0]["trigger_source"]=="AUTO_FILLER_INVENTORY"
+
+
+def test_ensure_inventory_counts_legacy_alias_as_same_route():
+    from cimos_control.durable_demand_claim import ensure_inventory
+    ledger={"demands":[{"demand_id":"OLD","channel_key":"DAAS-SIDEHUSTLES","generation_state":"RENDERED_READY"}]}
+    created=ensure_inventory(ledger,channel_keys=["DAAS-SIDE-HUSTLES"],detected_at="2026-09-18T18:00:00Z",minimum=1)
+    assert created==[]
