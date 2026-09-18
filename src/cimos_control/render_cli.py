@@ -169,6 +169,11 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa
             gates = metadata["quality_gates"]
             gates["VOICE_QA"] = "PASS" if voice_qa.passed else "FAIL"
             metadata["vnext_certification_candidate"] = all(gates.get(gate) == "PASS" for gate in MANDATORY_GATES)
+    if job.vnext_required:
+        gates = metadata.get("quality_gates", {})
+        certified = metadata.get("quality_standard") == QUALITY_STANDARD and all(gates.get(gate) == "PASS" for gate in MANDATORY_GATES)
+        metadata["vnext_certified"] = certified
+        metadata["status"] = "READY" if certified else "HOLD_QUALITY"
     return metadata
 
 
