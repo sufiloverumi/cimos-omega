@@ -44,3 +44,15 @@ def test_every_registered_route_is_accepted_by_render_contract():
 def test_unknown_producer_route_still_fails_closed():
     with pytest.raises(ValueError, match="unknown producer channel"):
         resolve_producer_profile("UNREGISTERED-CHANNEL")
+
+
+def test_generator_seed_accepts_every_registered_route():
+    from cimos_control.generator_router import build_deterministic_seed
+    for channel_key in _registered_channel_keys():
+        seed=build_deterministic_seed(channel_key,"ALIGNMENT-TEST")
+        assert seed["channel_key"]
+
+def test_workflow_does_not_hardcode_active_fleet_registry():
+    workflow=Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
+    assert "channels=['DAAS-FACTS'" not in workflow
+    assert "config/channels" in workflow
