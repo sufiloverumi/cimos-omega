@@ -145,7 +145,6 @@ jobs:
           PY
       - name: Resolve explicit certified fleet media
         id: manifest
-        env:
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
