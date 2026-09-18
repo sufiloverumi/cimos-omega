@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-09-18T21:53:13.851152Z",
+  "checked_at": "2026-09-18T21:58:20.954310Z",
   "results": [
     {
       "channel_key": "DAAS-BUSINESS",
@@ -10,12 +10,12 @@
       "state": "AUTH_PROBE_FAILED"
     },
     {
+      "actual_channel_ids": [
+        "UCR4q_DkHfNK6GlRFBRmjMgg"
+      ],
       "channel_key": "DAAS-FACTS",
       "expected_channel_id": "UCR4q_DkHfNK6GlRFBRmjMgg",
-      "http_status": 400,
-      "phase": "TOKEN_REFRESH",
-      "provider_error": "invalid_grant",
-      "state": "AUTH_PROBE_FAILED"
+      "state": "AUTHORIZED"
     },
     {
       "channel_key": "DAAS-FINANCE",
@@ -90,5 +90,5 @@
       "state": "AUTH_PROBE_FAILED"
     }
   ],
-  "source_commit": "c23838a142c60df52dc11ebbe4aa7a1ab43a3b3e"
+  "source_commit": "bfa5397d851f36d53d8cc304dcbb60cfecccf020"
 }
