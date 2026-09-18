@@ -39,3 +39,15 @@ def test_vnext_completion_includes_quality_version_av_gates_and_creative_evidenc
     assert metadata["vnext_certification_candidate"] is True
     assert metadata["channel_genre"]=="satisfying_visual_clips"
     assert metadata["hook_family"]=="demonstration"
+
+
+def test_completion_metadata_promotes_fully_passing_candidate_to_ready(monkeypatch):
+    from cimos_control import render_cli
+    from cimos_control.quality_contract import MANDATORY_GATES, QUALITY_STANDARD
+    monkeypatch.setattr(render_cli,"build_vnext_completion_quality",lambda job,evidence:{"quality_standard":QUALITY_STANDARD,"quality_gates":{g:"PASS" for g in MANDATORY_GATES},"vnext_certification_candidate":True})
+    job=type("J",(),dict(content_id="C",channel_key="DAAS-FACTS",publish_slot="",title="T",description="D",attempt=1,claim_token="X",vnext_required=True,viewer_intent="V",seo_primary_query="Q",thumbnail_promise="P",channel_genre="",monetization_type="",is_animation=False))()
+    evidence=type("E",(),{"passed":True})()
+    monkeypatch.setattr(render_cli,"asdict",lambda x:{"passed":True})
+    m=render_cli.build_completion_metadata(job,evidence)
+    assert m["vnext_certified"] is True
+    assert m["status"] == "READY"
