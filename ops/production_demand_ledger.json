@@ -9,13 +9,13 @@
       "producer_attempt": 1
     },
     {
+      "blocked_reason": "",
       "channel_key": "DAAS-BUSINESS",
       "demand_id": "BOOT-002",
       "generated_content_id": "CIMOS-BUSINESS-4D2E62594E",
       "generation_state": "PENDING",
       "priority": "HIGH",
-      "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "producer_stage": "PENDING"
     },
     {
       "channel_key": "DAAS-STORIES",
@@ -60,22 +60,22 @@
       "producer_attempt": 1
     },
     {
+      "blocked_reason": "",
       "channel_key": "DAAS-PODCAST",
       "demand_id": "BOOT-008",
       "generated_content_id": "CIMOS-PODCAST-B3B076CF33",
       "generation_state": "PENDING",
       "priority": "HIGH",
-      "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "producer_stage": "PENDING"
     },
     {
+      "blocked_reason": "",
       "channel_key": "DAAS-FINANCE",
       "demand_id": "BOOT-009",
       "generated_content_id": "CIMOS-FINANCE-BA47A7E2C8",
       "generation_state": "PENDING",
       "priority": "HIGH",
-      "producer_stage": "PENDING",
-      "blocked_reason": ""
+      "producer_stage": "PENDING"
     },
     {
       "channel_key": "DAAS-SIDEHUSTLES",
@@ -243,6 +243,117 @@
       "generation_state": "PENDING",
       "notes": "Autonomous fleet bootstrap after inventory audit",
       "priority": "HIGH",
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-BUSINESS",
+      "claim_token": "AUTOFILL-BUSINESS-EABF977571:2026-09-21T15:27:51.629233Z",
+      "claimed_at": "2026-09-21T15:27:51.629233Z",
+      "demand_id": "AUTOFILL-BUSINESS-EABF977571",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "CLAIMED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 1,
+      "producer_stage": "CLAIMED",
+      "producer_updated_at": "2026-09-21T15:27:51.629233Z",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-FACTS",
+      "demand_id": "AUTOFILL-FACTS-02813C5CDF",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-FINANCE",
+      "demand_id": "AUTOFILL-FINANCE-C107F64588",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-LIVE-MEDIA-GROUP",
+      "demand_id": "AUTOFILL-LIVE-MEDIA-GROUP-CD2C5FD279",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-LIVE",
+      "demand_id": "AUTOFILL-LIVE-D5F5729769",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-PODCAST",
+      "demand_id": "AUTOFILL-PODCAST-C15594D2BE",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-REACTS",
+      "demand_id": "AUTOFILL-REACTS-8D6304564E",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "DAAS-REVIEWS",
+      "demand_id": "AUTOFILL-REVIEWS-E11C5000AA",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
+      "producer_stage": "PENDING",
+      "trigger_source": "AUTO_FILLER_INVENTORY"
+    },
+    {
+      "blocked_reason": "",
+      "channel_key": "MONEY-SYSTEMS",
+      "demand_id": "AUTOFILL-MONEY-SYSTEMS-41B546ABD0",
+      "detected_at": "2026-09-21T15:27:51.548865Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Autonomous minimum-inventory bootstrap/recovery",
+      "priority": "HIGH",
+      "producer_attempt": 0,
       "producer_stage": "PENDING",
       "trigger_source": "AUTO_FILLER_INVENTORY"
     }
