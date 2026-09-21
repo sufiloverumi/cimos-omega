@@ -64,9 +64,16 @@ def evaluate_production_quality(package: Mapping[str, Any]) -> dict[str, Any]:
 
     hold_reasons: list[str] = []
     engine = _norm(package.get("tts_engine"))
+    # Local deterministic synthesis is currently espeak-ng and is intentionally not publishable.
+    # Do not infer production quality from pre-render claims; require measured completion evidence.
 
     if engine in _DISALLOWED_PRODUCTION_ENGINES or engine not in _APPROVED_NEURAL_ENGINES:
         hold_reasons.append("VOICE_ENGINE_NOT_PRODUCTION_APPROVED")
+
+    scene_quality = evaluate_scene_manifest(package.get("scene_manifest") or [])
+    derived = dict(package)
+    for key, value in scene_quality.items():
+        derived.setdefault(key, value)
 
     required_pass_fields = {
         "voice_naturalness_status": "VOICE_NATURALNESS_NOT_PASS",
@@ -77,7 +84,7 @@ def evaluate_production_quality(package: Mapping[str, Any]) -> dict[str, Any]:
     }
 
     for field, reason in required_pass_fields.items():
-        if not _is_pass(package.get(field)):
+        if not _is_pass(derived.get(field)):
             hold_reasons.append(reason)
 
     if str(package.get("final_av_qa_status") or "").strip().upper() != "FINAL_AV_QA_PASS":
