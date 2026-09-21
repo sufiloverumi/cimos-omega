@@ -155,12 +155,13 @@
       "channel_key": "DAAS-FACTS",
       "claimed_at": "2026-09-18T15:43:35.029046Z",
       "demand_id": "AUTO-FACTS-REPAIR-20260918-001",
-      "detected_at": "2026-09-18T15:40:00Z",
-      "generation_state": "PENDING",
-      "notes": "Fresh replacement after quarantining exhausted stale claim; normal QA/render/provider gates required. Reconciled from successful producer run 35364084051 / durable outbox artifact 10556265359 after callback success; workflow persistence defect repaired in 4381bba9.",
+      "detected_at": "2026-09-21T17:30:00Z",
+      "generation_state": "NEXT_REQUIRED",
+      "notes": "Priority-controlled DAAS-Facts provider-readback canary after Kokoro production repair; public/provider verification required.",
       "priority": "CRITICAL",
       "producer_stage": "PENDING",
-      "trigger_source": "STALE_CLAIM_REPAIR"
+      "trigger_source": "STALE_CLAIM_REPAIR",
+      "producer_attempt": 0
     },
     {
       "blocked_reason": "",
