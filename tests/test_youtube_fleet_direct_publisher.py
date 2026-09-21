@@ -57,3 +57,10 @@ def test_workflow_run_no_job_is_a_clean_noop_not_a_publish_failure():
     assert 'has_publish_job=false' in workflow
     assert "steps.rendered.outputs.has_publish_job == 'true'" in workflow
     assert 'branches: [main]' in workflow
+
+
+def test_publisher_uses_registry_channel_id_fallback_and_oauth_preflight():
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    assert "config/channels" in workflow
+    assert "registry fallback" in workflow
+    assert "OAUTH_REFRESH_REAUTH_REQUIRED" in workflow

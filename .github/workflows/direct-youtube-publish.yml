@@ -167,6 +167,23 @@ jobs:
           test -n "$YT_CLIENT_ID" || { echo 'Missing YT_CLIENT_ID'; exit 1; }
           test -n "$YT_CLIENT_SECRET" || { echo 'Missing YT_CLIENT_SECRET'; exit 1; }
           test -n "$refresh" || { echo "Missing refresh token for $CHANNEL_KEY"; exit 1; }
+          if [[ -z "$expected" ]]; then
+            # registry fallback: channel identity is versioned in config/channels.
+            expected="$(CHANNEL_KEY="$CHANNEL_KEY" python - <<'PY'
+          import json, os
+          from pathlib import Path
+          key=os.environ["CHANNEL_KEY"]
+          matches=[]
+          for path in Path("config/channels").glob("*.json"):
+              doc=json.loads(path.read_text(encoding="utf-8"))
+              if doc.get("channel_key")==key:
+                  matches.append(str(doc.get("expected_channel_id","")).strip())
+          if len(matches)!=1 or not matches[0]:
+              raise SystemExit(f"Missing registry channel ID for {key}")
+          print(matches[0])
+          PY
+            )"
+          fi
           test -n "$expected" || { echo "Missing expected channel ID for $CHANNEL_KEY"; exit 1; }
           echo "YT_REFRESH_TOKEN=$refresh" >> "$GITHUB_ENV"
           echo "EXPECTED_CHANNEL_ID=$expected" >> "$GITHUB_ENV"
@@ -176,10 +193,20 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, urllib.parse, urllib.request
+          import json, os, urllib.error, urllib.parse, urllib.request
           token_data=urllib.parse.urlencode({'client_id':os.environ['YT_CLIENT_ID'],'client_secret':os.environ['YT_CLIENT_SECRET'],'refresh_token':os.environ['YT_REFRESH_TOKEN'],'grant_type':'refresh_token'}).encode()
           req=urllib.request.Request('https://oauth2.googleapis.com/token',data=token_data,headers={'Content-Type':'application/x-www-form-urlencoded'},method='POST')
-          with urllib.request.urlopen(req) as r: access=json.loads(r.read().decode())['access_token']
+          try:
+              with urllib.request.urlopen(req) as r: access=json.loads(r.read().decode())['access_token']
+          except urllib.error.HTTPError as exc:
+              provider_error=""
+              try:
+                  payload=json.loads(exc.read().decode())
+                  error=payload.get("error",{})
+                  provider_error=str(error.get("status") or error.get("code") or error) if isinstance(error,dict) else str(error)
+              except (ValueError, UnicodeError):
+                  pass
+              raise SystemExit(f"OAUTH_REFRESH_REAUTH_REQUIRED channel={os.environ['CHANNEL_KEY']} http_status={exc.code} provider_error={provider_error or 'UNKNOWN'}")
           req=urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',headers={'Authorization':f'Bearer {access}'})
           with urllib.request.urlopen(req) as r: doc=json.loads(r.read().decode())
           ids=[str(x.get('id','')).strip() for x in doc.get('items',[]) if str(x.get('id','')).strip()]
