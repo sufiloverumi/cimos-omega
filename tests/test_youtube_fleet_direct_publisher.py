@@ -49,3 +49,11 @@ def test_successor_ledger_is_staged_before_checkout_to_main():
     assert workflow.index(stage) < workflow.index(checkout), (
         "provider-verified successor ledger must be staged before checkout/rebase can replace the working tree"
     )
+
+
+def test_workflow_run_no_job_is_a_clean_noop_not_a_publish_failure():
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    assert 'PUBLISH_SKIPPED_NO_JOB' in workflow
+    assert 'has_publish_job=false' in workflow
+    assert "steps.rendered.outputs.has_publish_job == 'true'" in workflow
+    assert 'branches: [main]' in workflow
