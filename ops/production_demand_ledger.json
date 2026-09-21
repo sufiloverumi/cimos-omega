@@ -279,13 +279,16 @@
     {
       "blocked_reason": "",
       "channel_key": "DAAS-FINANCE",
+      "claim_token": "AUTOFILL-FINANCE-C107F64588:2026-09-21T16:10:11.750510Z",
+      "claimed_at": "2026-09-21T16:10:11.750510Z",
       "demand_id": "AUTOFILL-FINANCE-C107F64588",
       "detected_at": "2026-09-21T15:27:51.548865Z",
-      "generation_state": "NEXT_REQUIRED",
+      "generation_state": "CLAIMED",
       "notes": "Autonomous minimum-inventory bootstrap/recovery",
       "priority": "HIGH",
-      "producer_attempt": 0,
-      "producer_stage": "PENDING",
+      "producer_attempt": 1,
+      "producer_stage": "CLAIMED",
+      "producer_updated_at": "2026-09-21T16:10:11.750510Z",
       "trigger_source": "AUTO_FILLER_INVENTORY"
     },
     {
