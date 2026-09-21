@@ -150,16 +150,13 @@
     {
       "blocked_reason": "",
       "channel_key": "DAAS-FACTS",
-      "claim_token": "AUTO-FACTS-REPAIR-20260918-001:2026-09-18T15:43:35.029046Z",
       "claimed_at": "2026-09-18T15:43:35.029046Z",
       "demand_id": "AUTO-FACTS-REPAIR-20260918-001",
       "detected_at": "2026-09-18T15:40:00Z",
-      "generation_state": "RENDERED_READY",
+      "generation_state": "PENDING",
       "notes": "Fresh replacement after quarantining exhausted stale claim; normal QA/render/provider gates required. Reconciled from successful producer run 35364084051 / durable outbox artifact 10556265359 after callback success; workflow persistence defect repaired in 4381bba9.",
       "priority": "CRITICAL",
-      "producer_attempt": 1,
-      "producer_stage": "RENDERED_READY",
-      "producer_updated_at": "2026-09-18T16:12:00Z",
+      "producer_stage": "PENDING",
       "trigger_source": "STALE_CLAIM_REPAIR"
     },
     {
