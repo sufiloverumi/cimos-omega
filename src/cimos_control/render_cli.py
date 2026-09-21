@@ -290,8 +290,8 @@ def main() -> int:
         ))
         if job.vnext_required:
             # Production publication evidence must describe the media that was actually rendered.
-            # The local fallback voice is espeak-ng, which remains fail-closed for publishing.
-            metadata["tts_engine"] = "espeak-ng" if is_local_generated_uri(job.voice_url) else "external-neural"
+            # Local generation is Kokoro-only and fails before rendering if its approved runtime is absent.
+            metadata["tts_engine"] = "kokoro" if is_local_generated_uri(job.voice_url) else "external-neural"
             metadata["caption_status"] = str(metadata.get("caption_safe_zone", "FAIL")).upper()
             metadata["audio_mix_status"] = "PASS" if (
                 metadata.get("final_av_qa_status") == "FINAL_AV_QA_PASS"
