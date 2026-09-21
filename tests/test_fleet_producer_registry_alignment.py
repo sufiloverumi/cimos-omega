@@ -104,3 +104,16 @@ def test_fleet_scene_prompts_are_concrete_and_do_not_trigger_generic_visual_hold
         "visual_relevance_status": "PASS",
         "scene_variety_status": "PASS",
     }
+
+
+def test_every_local_render_workflow_provisions_kokoro_without_espeak_fallback():
+    for path in (
+        ".github/workflows/hosted-producer-renderer-v1.yml",
+        ".github/workflows/makeoff-render-canary.yml",
+        ".github/workflows/makeoff-quarantine-recovery-batch.yml",
+    ):
+        workflow=Path(path).read_text(encoding="utf-8")
+        assert "kokoro-onnx" in workflow
+        assert "kokoro-v1.0.onnx" in workflow
+        assert "voices-v1.0.bin" in workflow
+        assert "espeak-ng" not in workflow
