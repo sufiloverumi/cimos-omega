@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -94,31 +95,34 @@ def build_voice_segments(script: str, channel_key: str) -> list[tuple[str, int, 
 
 
 def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
-    segments = build_voice_segments(script, channel_key)
-    work_dir = output_path.parent / f"{output_path.stem}-voice-segments"
-    work_dir.mkdir(parents=True, exist_ok=True)
-    rendered: list[Path] = []
-    for index, (sentence, pitch, speed) in enumerate(segments):
-        segment = work_dir / f"segment-{index:02d}.wav"
-        subprocess.run([
-            "espeak-ng", "-v", "en-us", "-s", str(speed), "-p", str(pitch),
-            "-a", "165", "-g", "2", "-w", str(segment), sentence,
-        ], check=True)
-        rendered.append(segment)
+    """Synthesize local production narration with Kokoro only.
 
-    concat_file = work_dir / "concat.txt"
-    concat_file.write_text("".join(f"file '{path.as_posix()}'\n" for path in rendered), encoding="utf-8")
-    joined = work_dir / "joined.wav"
+    This path intentionally has no eSpeak fallback: an unavailable neural runtime
+    must fail the producer before an uncertifiable asset is rendered.
+    """
+    model_path = Path(os.environ.get("CIMOS_KOKORO_MODEL_PATH", "kokoro-v1.0.onnx"))
+    voices_path = Path(os.environ.get("CIMOS_KOKORO_VOICES_PATH", "voices-v1.0.bin"))
+    if not model_path.is_file() or not voices_path.is_file():
+        raise RuntimeError("approved Kokoro model assets are required for local production voice")
+
+    try:
+        import soundfile as sf
+        from kokoro_onnx import Kokoro
+    except ImportError as exc:
+        raise RuntimeError("approved Kokoro runtime is required for local production voice") from exc
+
+    voices = ("af_sarah", "af_nicole", "af_sky", "am_adam")
+    voice = voices[hashlib.sha256(channel_key.encode()).digest()[0] % len(voices)]
+    samples, rate = Kokoro(str(model_path), str(voices_path)).create(
+        script, voice=voice, speed=0.92, lang="en-us"
+    )
+    raw = output_path.parent / f"{output_path.stem}-kokoro-raw.wav"
+    sf.write(raw, samples, rate)
     subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-c:a", "pcm_s16le", str(joined),
-    ], check=True)
-    subprocess.run([
-        "ffmpeg", "-y", "-i", str(joined),
+        "ffmpeg", "-y", "-i", str(raw),
         "-af", "highpass=f=70,lowpass=f=9000,dynaudnorm=f=180:g=7:p=0.82,alimiter=limit=0.92",
         "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(output_path),
     ], check=True)
-
 
 def _gradient_image(size: tuple[int, int], top: tuple[int, int, int], bottom: tuple[int, int, int]) -> Image.Image:
     width, height = size

@@ -48,7 +48,7 @@ _SCRIPT = (
 _SCENE_BEATS = (
     "vertical 9:16 cold open showing the problem clearly with immediate motion and no logos",
     "vertical 9:16 close view establishing the input or starting condition with clean visual hierarchy",
-    "vertical 9:16 demonstration of the first simplifying step using generic objects or interfaces",
+    "vertical 9:16 demonstration of the first simplifying step using labeled workflow cards, handoff markers, and a clear action button",
     "vertical 9:16 second beat showing unnecessary complexity being removed",
     "vertical 9:16 verification beat showing a clear before-versus-after result without unsupported claims",
     "vertical 9:16 payoff beat showing the process flowing cleanly from one stage to the next",
