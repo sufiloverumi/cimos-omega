@@ -137,6 +137,7 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa
             "viewer_intent": job.viewer_intent,
             "seo_primary_query": job.seo_primary_query,
             "thumbnail_promise": job.thumbnail_promise,
+            "scene_manifest": job.scene_manifest,
         })
         metadata.update(_policy_completion_metadata(job))
         if job.channel_genre:
@@ -165,6 +166,7 @@ def build_completion_metadata(job: RenderJob, evidence: RenderEvidence, voice_qa
     metadata.update(build_vnext_completion_quality(job, evidence))
     if voice_qa is not None:
         metadata["acoustic_voice_qa"] = asdict(voice_qa)
+        metadata["voice_naturalness_status"] = "PASS" if voice_qa.passed else "FAIL"
         if job.vnext_required:
             gates = metadata["quality_gates"]
             gates["VOICE_QA"] = "PASS" if voice_qa.passed else "FAIL"
@@ -287,6 +289,18 @@ def main() -> int:
             caption_safe_zone=metadata.get("quality_gates", {}).get("CAPTION_QA", "FAIL"),
         ))
         if job.vnext_required:
+            # Production publication evidence must describe the media that was actually rendered.
+            # The local fallback voice is espeak-ng, which remains fail-closed for publishing.
+            metadata["tts_engine"] = "espeak-ng" if is_local_generated_uri(job.voice_url) else "external-neural"
+            metadata["caption_status"] = str(metadata.get("caption_safe_zone", "FAIL")).upper()
+            metadata["audio_mix_status"] = "PASS" if (
+                metadata.get("final_av_qa_status") == "FINAL_AV_QA_PASS"
+                and bool(evidence.has_audio)
+                and float(metadata.get("clipping_fraction", 1.0)) <= 0.001
+                and -24.0 <= float(metadata.get("integrated_lufs", -99.0)) <= -8.0
+            ) else "FAIL"
+            from .quality_recovery import evaluate_scene_manifest
+            metadata.update(evaluate_scene_manifest(job.scene_manifest))
             metadata = certify_completion_metadata(metadata)
         _post_completion(complete_url, shared_secret, metadata, output_path)
     return 0
