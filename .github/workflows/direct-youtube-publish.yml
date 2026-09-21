@@ -7,6 +7,7 @@ on:
   workflow_run:
     workflows: ['CIMOS Producer v1 Hosted Renderer']
     types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       channel_key:
@@ -46,6 +47,8 @@ concurrency:
 
 jobs:
   publish-fleet-channel:
+    # A successful producer run can legitimately be NO_JOB. Only enter the
+    # publisher when that exact run produced a durable outbox artifact.
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -109,8 +112,13 @@ jobs:
         run: |
           set -euo pipefail
           artifact_name="cimos-durable-outbox-${PRODUCER_RUN_ID}-${PRODUCER_RUN_ATTEMPT}"
-          artifact_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${PRODUCER_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${artifact_name}\" and .expired == false) | .id")"
-          test -n "$artifact_id" || { echo "No durable artifact for producer run $PRODUCER_RUN_ID"; exit 1; }
+          artifact_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${PRODUCER_RUN_ID}/artifacts" --jq ".artifacts[] | select(.name == \"${artifact_name}\" and .expired == false) | .id" | head -1)"
+          if [[ -z "$artifact_id" ]]; then
+            echo "PUBLISH_SKIPPED_NO_JOB producer_run_id=$PRODUCER_RUN_ID artifact=$artifact_name"
+            echo "has_publish_job=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "has_publish_job=true" >> "$GITHUB_OUTPUT"
           mkdir -p .cimos-rendered/outbox
           gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}/zip" > .cimos-rendered/outbox.zip
           unzip -q .cimos-rendered/outbox.zip -d .cimos-rendered/outbox
@@ -120,6 +128,7 @@ jobs:
             --manifest .cimos-rendered/publish-manifest.json \
             --github-output "$GITHUB_OUTPUT"
       - name: Normalize publish inputs
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         run: |
           if [[ "${{ github.event_name }}" == "push" ]]; then
             echo "CHANNEL_KEY=${{ steps.auto.outputs.channel_key }}" >> "$GITHUB_ENV"
@@ -137,6 +146,7 @@ jobs:
             echo "PRIVACY_STATUS=${{ inputs.privacy_status }}" >> "$GITHUB_ENV"
           fi
       - name: Resolve isolated fleet credentials
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -161,6 +171,7 @@ jobs:
           echo "YT_REFRESH_TOKEN=$refresh" >> "$GITHUB_ENV"
           echo "EXPECTED_CHANNEL_ID=$expected" >> "$GITHUB_ENV"
       - name: Validate OAuth channel identity before upload
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -176,6 +187,7 @@ jobs:
           print(f"OAuth channel identity verified for {os.environ['CHANNEL_KEY']}: {ids[0]}")
           PY
       - name: Resolve explicit certified fleet media
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         id: manifest
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
@@ -196,6 +208,7 @@ jobs:
               print(f'{name}='+value.replace('\n','').replace('\r',''))
           PY
       - name: Upload and provider-verify selected YouTube channel
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         env:
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
           MEDIA_URL: ${{ steps.manifest.outputs.media_url }}
@@ -211,6 +224,7 @@ jobs:
             --evidence "youtube-provider-evidence-$CHANNEL_KEY.json" \
             --ledger-dir "$GITHUB_WORKSPACE/.cimos-provider-ledger"
       - name: Validate provider readback and reconciled ledger
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         env:
           EXPECTED_PRIVACY_STATUS: ${{ env.PRIVACY_STATUS }}
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
@@ -234,6 +248,7 @@ jobs:
           print(f"{os.environ['CHANNEL_KEY']} provider verification reconciled: {video_id}")
           PY
       - name: Replenish successor demand after provider verification
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         env:
           CONTENT_ID: ${{ steps.manifest.outputs.content_id }}
         run: |
@@ -285,6 +300,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
       - name: Persist provider verification ledger
+        if: github.event_name != 'workflow_run' || steps.rendered.outputs.has_publish_job == 'true'
         shell: bash
         run: |
           set -euo pipefail
