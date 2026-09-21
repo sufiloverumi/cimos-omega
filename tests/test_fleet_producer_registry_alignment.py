@@ -81,3 +81,26 @@ def test_producer_dispatches_only_certified_ready_completion_to_publisher():
     assert "Download certified renderer artifact" in publisher
     assert "render_publish_bridge" in publisher
     assert "github.event.workflow_run.head_branch == 'main'" in publisher
+
+
+def test_fleet_producer_requires_kokoro_and_never_installs_espeak_fallback():
+    workflow=Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
+    assert "kokoro-onnx" in workflow
+    assert "kokoro-v1.0.onnx" in workflow
+    assert "voices-v1.0.bin" in workflow
+    assert "espeak-ng" not in workflow
+
+
+def test_fleet_scene_prompts_are_concrete_and_do_not_trigger_generic_visual_hold():
+    from cimos_control.generator_router import build_deterministic_seed
+    from cimos_control.quality_recovery import evaluate_scene_manifest
+
+    seed=build_deterministic_seed("DAAS-BUSINESS","KOKORO-CERTIFICATION-TEST")
+    manifest=[
+        {"visual_intent": prompt, "asset_id": f"asset-{index}"}
+        for index,prompt in enumerate(seed["scene_prompts"])
+    ]
+    assert evaluate_scene_manifest(manifest)=={
+        "visual_relevance_status": "PASS",
+        "scene_variety_status": "PASS",
+    }
