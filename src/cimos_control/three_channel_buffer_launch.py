@@ -116,7 +116,11 @@ def find_certified_renders() -> dict[str, dict]:
                             "doc": doc,
                             "media": archive.read(members[0]),
                         }
-            except (urllib.error.HTTPError, zipfile.BadZipFile):
+            except (urllib.error.HTTPError, zipfile.BadZipFile) as exc:
+                if pinned:
+                    raise RuntimeError(
+                        f"CERTIFIED_ARTIFACT_READ_FAILED artifact_id={artifact.get('id')} error={exc}"
+                    ) from exc
                 continue
     missing = sorted(set(TARGETS) - set(found))
     if missing:
