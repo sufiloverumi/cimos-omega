@@ -17,6 +17,7 @@ jobs:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
     steps:
       - name: Discover connected Buffer channels
+        continue-on-error: true
         run: |
           python - <<'PY'
           import json, os, urllib.request
