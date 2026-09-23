@@ -1,6 +1,7 @@
 import io
 import json
 import zipfile
+from pathlib import Path
 
 from cimos_control import three_channel_buffer_launch as launch
 
@@ -59,3 +60,9 @@ def test_find_certified_renders_uses_only_pinned_artifact_ids(monkeypatch):
         "DAAS-FACTS": "102",
         "MONEY-SYSTEMS": "103",
     }
+
+
+def test_launch_workflow_pins_the_three_approved_certified_artifacts():
+    workflow = Path(".github/workflows/three-channel-buffer-launch.yml").read_text(encoding="utf-8")
+
+    assert "CERTIFIED_ARTIFACT_IDS: 10655978704,10657449554,10731054108" in workflow
