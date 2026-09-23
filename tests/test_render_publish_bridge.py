@@ -37,3 +37,31 @@ def test_certified_ready_artifact_resolves_only_matching_rendered_claim(tmp_path
     (outbox / "CONTENT-1--attempt-1.json").write_text(json.dumps(metadata))
     with pytest.raises(ValueError, match="certified READY"):
         prepare(outbox, ledger, target)
+
+
+def test_certified_ready_artifact_uses_verified_public_r2_urls(tmp_path: Path):
+    outbox = tmp_path / "outbox"
+    outbox.mkdir()
+    metadata = {
+        "status": "READY", "final_av_qa_status": "FINAL_AV_QA_PASS",
+        "vnext_certified": True, "content_id": "CONTENT-2",
+        "channel_key": "MONEY-SYSTEMS", "claim_token": "CLAIM-2",
+        "durable_key": "CONTENT-2--attempt-1",
+        "durable_media_name": "CONTENT-2--attempt-1.mp4",
+        "media_url": "https://media.example/cimos/CONTENT-2/video.mp4",
+        "metadata_url": "https://media.example/cimos/CONTENT-2/metadata.json",
+        "r2_verified": True,
+    }
+    (outbox / "CONTENT-2--attempt-1.json").write_text(json.dumps(metadata))
+    (outbox / metadata["durable_media_name"]).write_bytes(b"video")
+    ledger = tmp_path / "ledger.json"
+    ledger.write_text(json.dumps({"demands": [
+        {"claim_token": "CLAIM-2", "channel_key": "MONEY-SYSTEMS", "generation_state": "RENDERED_READY"}
+    ]}))
+    target = tmp_path / "publish.json"
+
+    prepare(outbox, ledger, target)
+
+    item = json.loads(target.read_text())["items"][0]
+    assert item["media_url"] == metadata["media_url"]
+    assert item["metadata_url"] == metadata["metadata_url"]
