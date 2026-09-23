@@ -77,7 +77,7 @@ def build_deterministic_seed(channel_key: str, demand_id: str) -> dict[str, Any]
         "opening_visual_pattern": "problem-first visual cold open",
         "opening_audio_pattern": "natural conversational question with restrained background bed",
         "scene_prompts": list(_SCENE_BEATS),
-        "source_evidence_count": 2 if channel_key == "DAAS-FINANCE" else 0,
+        "source_evidence_count": 2 if creative_key == "DAAS-FINANCE" else 0,
     }
 
 
