@@ -1,0 +1,61 @@
+import io
+import json
+import zipfile
+
+from cimos_control import three_channel_buffer_launch as launch
+
+
+def _certified_zip(channel_key: str, content_id: str) -> bytes:
+    media_name = f"{content_id}.mp4"
+    manifest = {
+        "channel_key": channel_key,
+        "content_id": content_id,
+        "status": "READY",
+        "final_av_qa_status": "FINAL_AV_QA_PASS",
+        "vnext_certified": True,
+        "durable_media_name": media_name,
+    }
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr(f"{content_id}.json", json.dumps(manifest))
+        archive.writestr(media_name, b"certified-video")
+    return buffer.getvalue()
+
+
+def test_find_certified_renders_uses_only_pinned_artifact_ids(monkeypatch):
+    pins = {
+        "101": ("DAAS-BUSINESS", "BUSINESS-1"),
+        "102": ("DAAS-FACTS", "FACTS-1"),
+        "103": ("MONEY-SYSTEMS", "MONEY-1"),
+    }
+    calls = []
+
+    def fake_github_json(path: str) -> dict:
+        calls.append(path)
+        assert path.startswith("actions/artifacts/"), "broad artifact scans are not allowed for a certified launch"
+        artifact_id = path.rsplit("/", 1)[-1]
+        return {
+            "id": int(artifact_id),
+            "expired": False,
+            "archive_download_url": f"https://artifacts.example/{artifact_id}.zip",
+            "workflow_run": {"id": int(artifact_id) + 1000},
+        }
+
+    def fake_github_bytes(url: str) -> bytes:
+        artifact_id = url.rsplit("/", 1)[-1].split(".", 1)[0]
+        channel_key, content_id = pins[artifact_id]
+        return _certified_zip(channel_key, content_id)
+
+    monkeypatch.setenv("CERTIFIED_ARTIFACT_IDS", ",".join(pins))
+    monkeypatch.setattr(launch, "github_json", fake_github_json)
+    monkeypatch.setattr(launch, "github_bytes", fake_github_bytes)
+
+    found = launch.find_certified_renders()
+
+    assert set(found) == set(launch.TARGETS)
+    assert calls == [f"actions/artifacts/{artifact_id}" for artifact_id in pins]
+    assert {key: value["artifact_id"] for key, value in found.items()} == {
+        "DAAS-BUSINESS": "101",
+        "DAAS-FACTS": "102",
+        "MONEY-SYSTEMS": "103",
+    }
