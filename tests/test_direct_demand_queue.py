@@ -60,3 +60,12 @@ def test_hosted_renderer_has_no_make_claim_dependency():
     assert "CIMOS_RENDER_CLAIM_URL" not in workflow
     assert "default_ack:accepted" not in workflow
     assert "durable_ledger:NO_JOB" in workflow
+
+
+def test_hosted_renderer_uploads_certified_outbox_to_verified_r2_urls():
+    workflow = Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
+
+    assert "Upload certified durable outbox to R2" in workflow
+    assert "R2_PUBLIC_BASE" in workflow
+    assert 'aws s3 cp "$media"' in workflow
+    assert "r2_verified" in workflow
