@@ -16,6 +16,25 @@ jobs:
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
     steps:
+      - name: Discover connected Buffer channels
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          key=os.environ['BUFFER_API_KEY']
+          def call(query):
+              req=urllib.request.Request('https://api.buffer.com',data=json.dumps({'query':query}).encode(),headers={'Authorization':f'Bearer {key}','Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=60) as response:
+                  payload=json.loads(response.read().decode())
+              if payload.get('errors'): raise SystemExit(payload['errors'])
+              return payload['data']
+          orgs=call('query GetOrganizations { account { organizations { id name } } }')['account']['organizations']
+          discovered=[]
+          for org in orgs:
+              query='query GetChannels { channels(input: { organizationId: "'+org['id']+'" }) { id name displayName service isQueuePaused } }'
+              for channel in call(query)['channels']:
+                  discovered.append({'organization':org['name'],**channel})
+          print('BUFFER_CHANNELS='+json.dumps(discovered,sort_keys=True))
+          PY
       - name: Safe read-only Buffer limit probe
         run: |
           python - <<'PY'
