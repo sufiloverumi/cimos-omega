@@ -1,0 +1,92 @@
+name: Recover Certified R2 Manifests for Buffer YouTube
+
+on:
+  push:
+    branches: [main]
+    paths: ['ops/buffer_youtube_recovery_trigger.txt']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: cimos-buffer-youtube-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover-and-launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Recover exact certified R2 manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cimos-recovery/artifacts
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate             --jq '.artifacts[] | select(.expired == false and (.name | startswith("cimos-durable-outbox-"))) | .id'             | head -50 > .cimos-recovery/artifact_ids.txt
+          while IFS= read -r artifact_id; do
+            [[ -z "$artifact_id" ]] && continue
+            work=".cimos-recovery/artifacts/$artifact_id"
+            mkdir -p "$work"
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$artifact_id/zip" > "$work/artifact.zip" || continue
+            unzip -q "$work/artifact.zip" -d "$work/unpacked" || continue
+          done < .cimos-recovery/artifact_ids.txt
+          R2_PUBLIC_BASE="$R2_PUBLIC_BASE" python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          expected = {
+              "DAAS-FACTS": "DAAS-Facts",
+              "DAAS-BUSINESS": "DAAS-Business",
+              "MONEY-SYSTEMS": "The Money Systems",
+          }
+          root=Path(".cimos-recovery/artifacts")
+          candidates={}
+          for manifest in sorted(root.glob("*/unpacked/**/*.json"), reverse=True):
+              try: doc=json.loads(manifest.read_text(encoding="utf-8"))
+              except (OSError, ValueError): continue
+              key=str(doc.get("channel_key","")).strip()
+              if key not in expected or key in candidates: continue
+              if (doc.get("status"),doc.get("final_av_qa_status"),doc.get("vnext_certified"),doc.get("r2_verified")) != ("READY","FINAL_AV_QA_PASS",True,True): continue
+              media_url=str(doc.get("media_url","")).strip()
+              metadata_url=str(doc.get("metadata_url","")).strip()
+              if not media_url.startswith(os.environ["R2_PUBLIC_BASE"]+"/cimos/durable/"): continue
+              if not metadata_url.startswith(os.environ["R2_PUBLIC_BASE"]+"/cimos/durable/"): continue
+              text=str(doc.get("description") or doc.get("title") or doc.get("caption") or "").strip()
+              if not text: continue
+              candidates[key]={
+                  "content_id":str(doc.get("content_id","")).strip(),
+                  "channel_key":key,
+                  "display_name":expected[key],
+                  "text":text,
+                  "media_url":media_url,
+                  "metadata_url":metadata_url,
+              }
+          if set(candidates) != set(expected):
+              missing=sorted(set(expected)-set(candidates))
+              raise SystemExit(f"RECOVERY_MISSING_CERTIFIED_R2_MANIFESTS {missing}")
+          if any(not item["content_id"] for item in candidates.values()):
+              raise SystemExit("RECOVERY_MISSING_CONTENT_ID")
+          Path("ops/buffer_youtube_publish_queue.json").write_text(
+              json.dumps({"items":[candidates[key] for key in expected]},indent=2,sort_keys=True)+"\n",
+              encoding="utf-8",
+          )
+          PY
+      - name: Commit exact recovered queue
+        run: |
+          set -euo pipefail
+          git config user.name 'cimos-buffer-recovery'
+          git config user.email 'cimos-buffer-recovery@users.noreply.github.com'
+          git add ops/buffer_youtube_publish_queue.json
+          git commit -m 'ops: recover certified R2 queue for three YouTube channels'
+          git pull --rebase origin main
+          git push origin HEAD:main
