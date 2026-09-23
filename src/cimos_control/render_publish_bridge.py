@@ -1,10 +1,18 @@
-"""Turn a certified renderer artifact into a local direct-publisher manifest."""
+"""Turn a certified renderer artifact into a publish manifest."""
 
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
+
+
+def _publish_urls(doc: dict, source: Path, media: Path) -> tuple[str, str]:
+    media_url = str(doc.get("media_url", "")).strip()
+    metadata_url = str(doc.get("metadata_url", "")).strip()
+    if doc.get("r2_verified") is True and media_url.startswith("https://") and metadata_url.startswith("https://"):
+        return media_url, metadata_url
+    return media.resolve().as_uri(), source.resolve().as_uri()
 
 
 def prepare(outbox: Path, ledger_path: Path, target: Path) -> dict[str, str]:
@@ -35,12 +43,13 @@ def prepare(outbox: Path, ledger_path: Path, target: Path) -> dict[str, str]:
     ]
     if len(matches) != 1:
         raise ValueError("No unique RENDERED_READY demand matches artifact claim")
+    media_url, metadata_url = _publish_urls(doc, source, media)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"items": [{
         "channel_key": channel_key,
         "content_id": content_id,
-        "media_url": media.resolve().as_uri(),
-        "metadata_url": source.resolve().as_uri(),
+        "media_url": media_url,
+        "metadata_url": metadata_url,
         "final_av_qa_status": "FINAL_AV_QA_PASS",
         "vnext_certified": True,
     }]}) + "\n", encoding="utf-8")
