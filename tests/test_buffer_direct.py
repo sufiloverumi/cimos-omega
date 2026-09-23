@@ -43,3 +43,18 @@ def test_governor_retries_only_short_windows_within_cap():
     assert should_retry_rate_limit("24h", 3600, max_wait_seconds=900) is False
     assert should_retry_rate_limit("30d", 86400, max_wait_seconds=900) is False
     assert should_retry_rate_limit("15m", 901, max_wait_seconds=900) is False
+
+
+def test_youtube_route_uses_discovered_exact_channel_id():
+    from cimos_control.buffer_direct import build_youtube_create_post_query
+
+    query = build_youtube_create_post_query(
+        "DAAS-FACTS",
+        "buffer-channel-daas-facts",
+        "A verified fact. #shorts",
+        "https://media.example/cimos/facts/video.mp4",
+    )
+
+    assert 'channelId: "buffer-channel-daas-facts"' in query
+    assert "youtube:" in query
+    assert "shareNow" not in query
