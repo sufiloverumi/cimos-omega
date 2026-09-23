@@ -69,15 +69,27 @@ def certified(doc: dict) -> bool:
 
 def find_certified_renders() -> dict[str, dict]:
     found: dict[str, dict] = {}
-    for page in range(1, 8):
-        data = github_json(f"actions/artifacts?per_page=100&page={page}")
-        artifacts = [
-            item for item in data.get("artifacts", [])
-            if not item.get("expired") and str(item.get("name", "")).startswith("cimos-durable-outbox-")
-        ]
-        if not artifacts:
-            break
+    pinned = [part.strip() for part in os.environ.get("CERTIFIED_ARTIFACT_IDS", "").split(",") if part.strip()]
+    if pinned:
+        if len(pinned) != len(set(pinned)) or any(not artifact_id.isdigit() for artifact_id in pinned):
+            raise RuntimeError("CERTIFIED_ARTIFACT_IDS_INVALID")
+        artifact_batches = [[github_json(f"actions/artifacts/{artifact_id}") for artifact_id in pinned]]
+    else:
+        artifact_batches = []
+        for page in range(1, 8):
+            data = github_json(f"actions/artifacts?per_page=100&page={page}")
+            artifacts = [
+                item for item in data.get("artifacts", [])
+                if not item.get("expired") and str(item.get("name", "")).startswith("cimos-durable-outbox-")
+            ]
+            if not artifacts:
+                break
+            artifact_batches.append(artifacts)
+
+    for artifacts in artifact_batches:
         for artifact in artifacts:
+            if artifact.get("expired"):
+                continue
             if len(found) == len(TARGETS):
                 return found
             try:
@@ -110,7 +122,6 @@ def find_certified_renders() -> dict[str, dict]:
     if missing:
         raise RuntimeError(f"CERTIFIED_ARTIFACT_NOT_FOUND channels={','.join(missing)}")
     return found
-
 
 def upload_r2(channel: str, item: dict, work: Path) -> tuple[str, str]:
     doc = item["doc"]
