@@ -52,7 +52,7 @@ def test_find_certified_renders_uses_only_pinned_artifact_ids(monkeypatch):
 
     monkeypatch.setenv("CERTIFIED_ARTIFACT_IDS", ",".join(pins))
     monkeypatch.setattr(launch, "github_json", fake_github_json)
-    monkeypatch.setattr(launch, "github_bytes", fake_github_bytes)
+    monkeypatch.setattr(launch, "github_artifact_bytes", lambda artifact_id: fake_github_bytes(f"https://artifacts.example/{artifact_id}.zip"))
 
     found = launch.find_certified_renders()
 
@@ -87,7 +87,26 @@ def test_pinned_artifact_download_error_names_the_exact_artifact(monkeypatch):
     def fail_download(url: str) -> bytes:
         raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
 
-    monkeypatch.setattr(launch, "github_bytes", fail_download)
+    monkeypatch.setattr(launch, "github_artifact_bytes", lambda artifact_id: fail_download(f"https://artifacts.example/{artifact_id}.zip"))
 
     with pytest.raises(RuntimeError, match="CERTIFIED_ARTIFACT_READ_FAILED artifact_id=101"):
         launch.find_certified_renders()
+
+
+def test_github_artifact_bytes_uses_gh_api_without_redirected_auth(monkeypatch):
+    calls = []
+
+    def fake_run(command, *, capture_output, check):
+        calls.append((command, capture_output, check))
+        return type("Result", (), {"stdout": b"artifact-zip"})()
+
+    monkeypatch.setattr(launch.subprocess, "run", fake_run)
+
+    assert launch.github_artifact_bytes("101") == b"artifact-zip"
+    assert calls == [
+        (
+            ["gh", "api", "repos/sufiloverumi/cimos-omega/actions/artifacts/101/zip"],
+            True,
+            True,
+        )
+    ]
