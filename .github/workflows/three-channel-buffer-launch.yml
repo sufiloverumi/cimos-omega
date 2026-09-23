@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+      CERTIFIED_ARTIFACT_IDS: 10655978704,10657449554,10731054108
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
