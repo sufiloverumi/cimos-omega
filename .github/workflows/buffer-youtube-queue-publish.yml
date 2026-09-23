@@ -1,0 +1,122 @@
+name: CIMOS Buffer YouTube Queue Publish
+
+on:
+  push:
+    branches: [main]
+    paths: ['ops/buffer_youtube_publish_queue.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cimos-buffer-youtube-queue
+  cancel-in-progress: false
+
+jobs:
+  queue-verified-youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install publisher
+        run: python -m pip install -e .
+      - name: Preflight certified R2 queue
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          expected = {
+              'DAAS-FACTS': 'DAAS-Facts',
+              'DAAS-BUSINESS': 'DAAS-Business',
+              'MONEY-SYSTEMS': 'The Money Systems',
+          }
+          path=Path('ops/buffer_youtube_publish_queue.json')
+          if not path.is_file(): raise SystemExit('Queue manifest is missing')
+          items=json.loads(path.read_text(encoding='utf-8')).get('items',[])
+          if len(items)!=3: raise SystemExit('Exactly three selected YouTube items are required')
+          seen=set()
+          for item in items:
+              key=str(item.get('channel_key','')).strip()
+              if key not in expected or key in seen: raise SystemExit(f'Invalid or duplicate channel key: {key}')
+              seen.add(key)
+              if item.get('display_name')!=expected[key]: raise SystemExit(f'Display-name mismatch for {key}')
+              for field in ('content_id','text','media_url','metadata_url'):
+                  if not str(item.get(field,'')).strip(): raise SystemExit(f'Missing {field} for {key}')
+              for field in ('media_url','metadata_url'):
+                  url=str(item[field])
+                  if not url.startswith(os.environ['R2_PUBLIC_BASE']+'/cimos/durable/'): raise SystemExit(f'Unverified R2 URL for {key}')
+                  with urllib.request.urlopen(urllib.request.Request(url,method='HEAD'),timeout=30) as response:
+                      if response.status!=200: raise SystemExit(f'R2 not available for {key}: {response.status}')
+          if seen != set(expected): raise SystemExit('Queue does not contain all selected channels')
+          PY
+      - name: Discover exact Buffer YouTube channels and queue posts
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          from cimos_control.buffer_direct import build_youtube_create_post_query, verify_buffer_post_response
+
+          key=os.environ['BUFFER_API_KEY']
+          if not key: raise SystemExit('BUFFER_API_KEY_MISSING')
+          items=json.loads(Path('ops/buffer_youtube_publish_queue.json').read_text())['items']
+          wanted={item['display_name']:item for item in items}
+          def call(query):
+              req=urllib.request.Request('https://api.buffer.com',data=json.dumps({'query':query}).encode(),headers={'Authorization':f'Bearer {key}','Content-Type':'application/json'},method='POST')
+              with urllib.request.urlopen(req,timeout=60) as response: payload=json.loads(response.read().decode())
+              if payload.get('errors'): raise SystemExit(f'BUFFER_GRAPHQL_ERROR {payload["errors"]}')
+              return payload['data']
+          discovered=[]
+          for org in call('query { account { organizations { id name } } }')['account']['organizations']:
+              q='query { channels(input: { organizationId: "'+org['id']+'" }) { id name displayName service isQueuePaused } }'
+              discovered.extend(call(q)['channels'])
+          evidence=[]
+          for display_name,item in wanted.items():
+              matches=[x for x in discovered if x.get('service')=='youtube' and x.get('displayName')==display_name and not x.get('isQueuePaused')]
+              if len(matches)!=1: raise SystemExit(f'Expected exactly one active Buffer YouTube channel for {display_name}, got {len(matches)}')
+              channel=matches[0]
+              ack=Path('ops/buffer_youtube_acks')/(item['content_id']+'.json')
+              if ack.exists():
+                  prior=json.loads(ack.read_text())
+                  if prior.get('channel_id')!=channel['id']: raise SystemExit('Idempotency ledger channel mismatch')
+                  evidence.append(prior); continue
+              payload=call(build_youtube_create_post_query(item['channel_key'],channel['id'],item['text'],item['media_url']))
+              posted=verify_buffer_post_response(item['channel_key'],channel['id'],payload)
+              evidence.append({'content_id':item['content_id'],'channel_key':posted.channel_key,'channel_id':posted.channel_id,'post_id':posted.post_id,'status':posted.status,'external_link':posted.external_link})
+          Path('buffer-youtube-evidence.json').write_text(json.dumps(evidence,indent=2)+'\\n')
+          PY
+      - name: Persist idempotency and provider evidence
+        run: |
+          set -euo pipefail
+          mkdir -p ops/buffer_youtube_acks
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for item in json.loads(Path('buffer-youtube-evidence.json').read_text()):
+              path=Path('ops/buffer_youtube_acks')/(item['content_id']+'.json')
+              if path.exists():
+                  prior=json.loads(path.read_text())
+                  if prior.get('post_id')!=item['post_id']: raise SystemExit('Idempotency collision')
+                  continue
+              path.write_text(json.dumps(item,indent=2,sort_keys=True)+'\\n')
+          PY
+          git config user.name 'cimos-buffer-reconciler'
+          git config user.email 'cimos-buffer-reconciler@users.noreply.github.com'
+          git add ops/buffer_youtube_acks
+          git commit -m 'chore: persist Buffer YouTube queue evidence [skip ci]' || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buffer-youtube-evidence-${{ github.run_id }}
+          path: buffer-youtube-evidence.json
+          retention-days: 90
