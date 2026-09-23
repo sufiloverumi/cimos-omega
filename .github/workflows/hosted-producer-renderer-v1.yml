@@ -21,6 +21,13 @@ jobs:
   produce-render-one:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: daas-tiktok-media
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install -e .
-          python -m pip install -U kokoro-onnx soundfile
+          python -m pip install -U kokoro-onnx soundfile awscli
           curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
           curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
           test -s kokoro-v1.0.onnx
@@ -140,6 +147,46 @@ jobs:
           certified_metadata(doc)
           print(f"Certified READY for {doc['channel_key']} content={doc['content_id']}")
           PY
+      - name: Upload certified durable outbox to R2
+        if: steps.claim.outputs.has_job == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ACCOUNT_ID"
+          manifest="$(find .cimos-outbox -name '*.json' -print -quit)"
+          media="$(python - "$manifest" <<'PY'
+          import json, sys
+          from pathlib import Path
+          doc=json.loads(Path(sys.argv[1]).read_text())
+          print(Path(sys.argv[1]).with_name(doc["durable_media_name"]))
+          PY
+          )"
+          content_id="$(python - "$manifest" <<'PY'
+          import json, sys
+          print(json.loads(open(sys.argv[1]).read())["content_id"])
+          PY
+          )"
+          prefix="cimos/durable/${content_id}/${GITHUB_RUN_ID}"
+          endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp "$media" "s3://${R2_BUCKET}/${prefix}/video.mp4" --endpoint-url "$endpoint" --content-type video/mp4 --only-show-errors
+          aws s3 cp "$manifest" "s3://${R2_BUCKET}/${prefix}/metadata.json" --endpoint-url "$endpoint" --content-type application/json --only-show-errors
+          media_url="${R2_PUBLIC_BASE}/${prefix}/video.mp4"
+          metadata_url="${R2_PUBLIC_BASE}/${prefix}/metadata.json"
+          for url in "$media_url" "$metadata_url"; do
+            code="$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)"
+            test "$code" = 200 || { echo "R2 verification failed: $url / $code"; exit 1; }
+          done
+          MANIFEST="$manifest" MEDIA_URL="$media_url" METADATA_URL="$metadata_url" python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path=Path(os.environ["MANIFEST"])
+          doc=json.loads(path.read_text())
+          doc["media_url"]=os.environ["MEDIA_URL"]
+          doc["metadata_url"]=os.environ["METADATA_URL"]
+          doc["r2_verified"]=True
+          path.write_text(json.dumps(doc, indent=2, sort_keys=True)+"\n")
+          PY
+
       - name: Reconcile successful render state into durable demand ledger
         if: success() && steps.claim.outputs.has_job == 'true'
         env:
