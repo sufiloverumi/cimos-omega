@@ -30,6 +30,10 @@ class BufferRateLimitInfo:
     raw_rate_limit: str | None
 
 
+def _safe_graphql(value: str) -> str:
+    return value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
+
+
 def parse_rate_limit_error(body: str, headers: Mapping[str, str]) -> BufferRateLimitInfo:
     window = None
     try:
@@ -68,8 +72,8 @@ def build_create_post_query(channel_key: str, text: str, media_url: str) -> str:
     if not media_url.startswith("https://"):
         raise ValueError("media_url must be HTTPS")
     channel = SUPPORTED_CHANNELS[channel_key]
-    safe_text = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
-    safe_url = media_url.replace("\\", "\\\\").replace('"', '\\"')
+    safe_text = _safe_graphql(text)
+    safe_url = _safe_graphql(media_url)
     if channel["platform"] == "facebook":
         metadata = "metadata: { facebook: { type: reel } }"
     else:
@@ -84,15 +88,46 @@ def build_create_post_query(channel_key: str, text: str, media_url: str) -> str:
     )
 
 
+def build_youtube_create_post_query(
+    channel_key: str, channel_id: str, text: str, media_url: str
+) -> str:
+    """Build a fail-closed queued YouTube upload for an exact discovered Buffer channel."""
+    if channel_key not in {"DAAS-FACTS", "DAAS-BUSINESS", "MONEY-SYSTEMS"}:
+        raise ValueError(f"unsupported Buffer YouTube channel: {channel_key}")
+    if not channel_id.strip():
+        raise ValueError("channel_id is required")
+    if not media_url.startswith("https://"):
+        raise ValueError("media_url must be HTTPS")
+    safe_text = _safe_graphql(text)
+    safe_url = _safe_graphql(media_url)
+    safe_title = _safe_graphql(text.strip().splitlines()[0][:100] or channel_key)
+    return (
+        "mutation CreateYouTubeVideoPost { createPost(input: { "
+        f'text: "{safe_text}" channelId: "{_safe_graphql(channel_id)}" '
+        "schedulingType: automatic mode: addToQueue aiAssisted: true "
+        f'metadata: {{ youtube: {{ title: "{safe_title}" categoryId: "27" privacy: public '
+        "isAiGenerated: true madeForKids: false embeddable: true } } "
+        f"assets: [{{ video: {{ url: \"{safe_url}\" }} }}] "
+        "}) { ... on PostActionSuccess { post { id text dueAt status externalLink channelId } } "
+        "... on MutationError { message } } }"
+    )
+
+
 def verify_create_post_response(channel_key: str, payload: dict[str, Any]) -> BufferPostEvidence:
     channel = SUPPORTED_CHANNELS[channel_key]
+    return verify_buffer_post_response(channel_key, channel["channel_id"], payload)
+
+
+def verify_buffer_post_response(
+    channel_key: str, expected_channel_id: str, payload: dict[str, Any]
+) -> BufferPostEvidence:
     create_post = ((payload.get("data") or {}).get("createPost") or {})
     if create_post.get("message") and not create_post.get("post"):
         raise ValueError(f"Buffer mutation failed: {create_post['message']}")
     post = create_post.get("post") or {}
     if not post.get("id"):
         raise ValueError("Buffer response missing post id")
-    if post.get("channelId") != channel["channel_id"]:
+    if post.get("channelId") != expected_channel_id:
         raise ValueError("Buffer channel mismatch")
     status = str(post.get("status") or "")
     if not status:
