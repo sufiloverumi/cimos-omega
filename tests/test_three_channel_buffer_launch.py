@@ -1,6 +1,9 @@
 import io
 import json
 import zipfile
+import urllib.error
+
+import pytest
 from pathlib import Path
 
 from cimos_control import three_channel_buffer_launch as launch
@@ -66,3 +69,25 @@ def test_launch_workflow_pins_the_three_approved_certified_artifacts():
     workflow = Path(".github/workflows/three-channel-buffer-launch.yml").read_text(encoding="utf-8")
 
     assert "CERTIFIED_ARTIFACT_IDS: 10655978704,10657449554,10731054108" in workflow
+
+
+def test_pinned_artifact_download_error_names_the_exact_artifact(monkeypatch):
+    monkeypatch.setenv("CERTIFIED_ARTIFACT_IDS", "101,102,103")
+    monkeypatch.setattr(
+        launch,
+        "github_json",
+        lambda path: {
+            "id": int(path.rsplit("/", 1)[-1]),
+            "expired": False,
+            "archive_download_url": f"https://artifacts.example/{path.rsplit('/', 1)[-1]}.zip",
+            "workflow_run": {"id": 1},
+        },
+    )
+
+    def fail_download(url: str) -> bytes:
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+
+    monkeypatch.setattr(launch, "github_bytes", fail_download)
+
+    with pytest.raises(RuntimeError, match="CERTIFIED_ARTIFACT_READ_FAILED artifact_id=101"):
+        launch.find_certified_renders()
