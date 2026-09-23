@@ -56,6 +56,15 @@ def github_bytes(url: str) -> bytes:
         return response.read()
 
 
+def github_artifact_bytes(artifact_id: str) -> bytes:
+    result = subprocess.run(
+        ["gh", "api", f"repos/{REPO}/actions/artifacts/{artifact_id}/zip"],
+        capture_output=True,
+        check=True,
+    )
+    return result.stdout
+
+
 def certified(doc: dict) -> bool:
     return (
         doc.get("channel_key") in TARGETS
@@ -93,7 +102,11 @@ def find_certified_renders() -> dict[str, dict]:
             if len(found) == len(TARGETS):
                 return found
             try:
-                raw = github_bytes(artifact["archive_download_url"])
+                raw = (
+                    github_artifact_bytes(str(artifact["id"]))
+                    if pinned
+                    else github_bytes(artifact["archive_download_url"])
+                )
                 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                     names = archive.namelist()
                     for name in names:
@@ -116,7 +129,7 @@ def find_certified_renders() -> dict[str, dict]:
                             "doc": doc,
                             "media": archive.read(members[0]),
                         }
-            except (urllib.error.HTTPError, zipfile.BadZipFile) as exc:
+            except (urllib.error.HTTPError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
                 if pinned:
                     raise RuntimeError(
                         f"CERTIFIED_ARTIFACT_READ_FAILED artifact_id={artifact.get('id')} error={exc}"
