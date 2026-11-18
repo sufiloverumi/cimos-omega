@@ -1,0 +1,35 @@
+name: DAAS Delivery Preflight
+on:
+  push:
+    branches: [daas-production-prep-20261118]
+    paths: [ops/daas-delivery-preflight.trigger]
+permissions:
+  contents: read
+concurrency:
+  group: daas-delivery-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - name: Verify isolated R2 delivery
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ACCOUNT_ID"
+          endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          key="daas/preflight/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
+          uri="s3://daas-tiktok-media/$key"
+          printf 'DAAS delivery preflight %s\n' "$GITHUB_RUN_ID" > probe.txt
+          trap 'aws s3 rm "$uri" --endpoint-url "$endpoint" --only-show-errors || true' EXIT
+          aws s3 cp probe.txt "$uri" --endpoint-url "$endpoint" --content-type text/plain --only-show-errors
+          curl -fsSL --max-time 20 "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/$key" -o received.txt
+          cmp probe.txt received.txt
+          echo "R2_PUBLIC_DELIVERY_PASS"
