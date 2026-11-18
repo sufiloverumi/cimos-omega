@@ -1,0 +1,138 @@
+name: DAAS Integrated MP4 Canary
+on:
+  push:
+    branches: [daas-production-prep-20261118]
+    paths: [ops/daas-mp4-canary.trigger]
+permissions:
+  contents: read
+concurrency:
+  group: daas-mp4-canary
+  cancel-in-progress: false
+jobs:
+  canary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Render original illustrated science explainer
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/daas-venv
+          source /tmp/daas-venv/bin/activate
+          pip install kokoro-onnx==0.6.1 soundfile==0.14.0 pillow
+          curl -fL --retry 2 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 2 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          python - <<'PY'
+          from kokoro_onnx import Kokoro
+          from PIL import Image, ImageDraw, ImageFont
+          import soundfile as sf
+          import subprocess, json, textwrap
+          from pathlib import Path
+          k=Kokoro("kokoro-v1.0.onnx","voices-v1.0.bin")
+          scenes=[
+            ("WHY DOES ICE FLOAT?", "Drop an ordinary ice cube into water. Why does it float when most familiar solids sink?", "Buoyancy depends on relative density."),
+            ("SAME MASS. MORE SPACE.", "As water freezes, its molecules arrange into an open crystal structure, leaving more space between them.", "Illustrative molecular spacing"),
+            ("ABOUT 9% LESS DENSE", "Ordinary ice is less dense than liquid water. For pure water near freezing, that difference is about nine percent.", "Density = mass / volume"),
+            ("A LAKE FROM ABOVE", "This is why ice forms a floating layer on a lake, rather than sinking as soon as it forms.", "Illustrative lake cross-section"),
+            ("WHY IT MATTERS", "Water can remain liquid beneath the surface ice, helping aquatic life survive winter. A tiny change in molecular arrangement has ecosystem-scale consequences.", "Science source: USGS Water Density")
+          ]
+          def font(size,bold=False):
+              return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf",size)
+          def linewrap(draw,s,f,maxw):
+              lines=[]; cur=""
+              for word in s.split():
+                  cand=(cur+" "+word).strip()
+                  if draw.textlength(cand,font=f)>maxw and cur:
+                      lines.append(cur);cur=word
+                  else: cur=cand
+              if cur: lines.append(cur)
+              return "\n".join(lines)
+          def centered(draw,s,y,f,fill):
+              draw.multiline_text((540,y),s,anchor="ma",align="center",font=f,fill=fill,spacing=12)
+          clips=[]
+          durations=[]
+          for i,(title,script,caption) in enumerate(scenes):
+              a,sr=k.create(script,voice="af_heart",speed=0.93,lang="en-us")
+              sf.write(f"voice{i}.wav",a,sr)
+              dur=len(a)/sr
+              durations.append(dur)
+              im=Image.new("RGB",(1080,1920),"#102039")
+              d=ImageDraw.Draw(im)
+              centered(d,"DAAS FACTS",250,font(46,True),"#80DEEA")
+              centered(d,linewrap(d,title,font(62,True),800),350,font(62,True),"white")
+              d.rounded_rectangle((160,530,920,1100),radius=36,fill="#173650")
+              if i in (0,3,4):
+                  d.rectangle((190,830,890,1060),fill="#237CAC")
+                  d.rounded_rectangle((390,670,690,970),radius=20,fill="#B7E9F3",outline="white",width=5)
+                  d.line((190,830,890,830),fill="#81D4FA",width=5)
+                  if i in (3,4):
+                      d.rectangle((200,800,880,840),fill="#B7E9F3")
+              elif i==1:
+                  for x in (260,335,410):
+                      for y in (690,765,840,915):
+                          d.ellipse((x-19,y-19,x+19,y+19),fill="#65C8EF")
+                  for x in (600,760):
+                      for y in (680,840,1000):
+                          d.ellipse((x-24,y-24,x+24,y+24),fill="#B7E9F3")
+                  d.text((275,580),"LIQUID",font=font(33,True),fill="white")
+                  d.text((620,580),"ICE",font=font(33,True),fill="white")
+              else:
+                  d.rounded_rectangle((245,680,805,765),radius=16,fill="#65C8EF")
+                  d.rounded_rectangle((245,850,755,935),radius=16,fill="#B7E9F3")
+                  d.text((250,620),"Liquid: 100%",font=font(35,True),fill="white")
+                  d.text((250,790),"Ice: ~91%",font=font(35,True),fill="white")
+              centered(d,linewrap(d,caption,font(35),760),1130,font(35),"#B7E9F3")
+              centered(d,linewrap(d,script,font(42),780),1280,font(42),"white")
+              centered(d,f"{i+1} / {len(scenes)}",1630,font(30),"#80DEEA")
+              im.save(f"scene{i}.png")
+              clip=f"clip{i}.mp4"
+              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","30","-i",f"scene{i}.png","-i",f"voice{i}.wav","-c:v","libx264","-threads","2","-preset","fast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-b:a","128k","-shortest",clip],check=True)
+              clips.append(clip)
+          Path("concat.txt").write_text("".join("file '"+c+"'\n" for c in clips))
+          subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i","concat.txt","-c","copy","-movflags","+faststart","video.mp4"],check=True)
+          probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","video.mp4"]))
+          video=next(s for s in probe["streams"] if s["codec_type"]=="video")
+          audio=next(s for s in probe["streams"] if s["codec_type"]=="audio")
+          duration=float(probe["format"]["duration"])
+          assert video["width"]==1080 and video["height"]==1920
+          assert video["codec_name"]=="h264" and audio["codec_name"]=="aac"
+          assert 30<=duration<=120 and abs(duration-sum(durations))<3
+          assert Path("video.mp4").stat().st_size>50000
+          subprocess.run(["ffmpeg","-v","error","-xerror","-i","video.mp4","-f","null","-"],check=True)
+          Path("metadata.json").write_text(json.dumps({"content_id":"daas-facts-ice-density-canary-v1","channel":"DAAS-Facts","title":"Why Ice Floats Instead of Sinking","description":"Why does ordinary ice float? Explore density, molecular spacing and frozen lakes. Source: https://www.usgs.gov/water-science-school/science/water-density #Science #Water #DAASFacts","source":"https://www.usgs.gov/water-science-school/science/water-density","duration_seconds":duration,"technical_qa":"PASS","editorial_visual_review":"REQUIRED","publish_authorized":False},indent=2))
+          print("MP4_TECHNICAL_QA_PASS",duration)
+          PY
+      - name: Verify public MP4 delivery
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: 'true'
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ACCOUNT_ID"
+          endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          key="daas/canary/daas-facts-ice-density-v1/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/video.mp4"
+          uri="s3://daas-tiktok-media/$key"
+          url="https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/$key"
+          aws s3 cp video.mp4 "$uri" --endpoint-url "$endpoint" --content-type video/mp4 --only-show-errors
+          curl -fsSL --max-time 90 "$url" -o downloaded.mp4
+          cmp video.mp4 downloaded.mp4
+          ffmpeg -v error -xerror -i downloaded.mp4 -f null -
+          printf '%s\n' "$url" > delivery-url.txt
+          sha256sum video.mp4 > sha256.txt
+          echo "R2_MP4_DELIVERY_PASS"
+          echo "$url"
+      - name: Preserve evidence for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: daas-facts-mp4-canary
+          path: |
+            video.mp4
+            metadata.json
+            delivery-url.txt
+            sha256.txt
+          retention-days: 2
+          if-no-files-found: error
