@@ -25,10 +25,14 @@ jobs:
           command -v ffprobe
           python3 -m venv /tmp/daas-venv
           source /tmp/daas-venv/bin/activate
+          echo "STAGE: installing narration dependencies"
           pip install kokoro-onnx==0.6.1 soundfile==0.14.0 pillow
+          echo "STAGE: downloading model"
           curl -fL --retry 2 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
           curl -fL --retry 2 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
-          python - <<'PY'
+          echo "STAGE: narration and encoding"
+          export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+          python -u - <<'PY'
           from kokoro_onnx import Kokoro
           from PIL import Image, ImageDraw, ImageFont
           import soundfile as sf
@@ -58,6 +62,7 @@ jobs:
           clips=[]
           durations=[]
           for i,(title,script,caption) in enumerate(scenes):
+              print("SCENE",i,"TTS START",flush=True)
               a,sr=k.create(script,voice="af_heart",speed=0.93,lang="en-us")
               sf.write(f"voice{i}.wav",a,sr)
               dur=len(a)/sr
@@ -91,9 +96,11 @@ jobs:
               centered(d,linewrap(d,script,font(42),780),1280,font(42),"white")
               centered(d,f"{i+1} / {len(scenes)}",1630,font(30),"#80DEEA")
               im.save(f"scene{i}.png")
+              print("SCENE",i,"ENCODE START",dur,flush=True)
               clip=f"clip{i}.mp4"
-              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","30","-i",f"scene{i}.png","-i",f"voice{i}.wav","-c:v","libx264","-threads","2","-preset","fast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-b:a","128k","-shortest",clip],check=True)
+              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","30","-i",f"scene{i}.png","-i",f"voice{i}.wav","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-b:a","128k","-shortest",clip],check=True)
               clips.append(clip)
+              print("SCENE",i,"COMPLETE",flush=True)
           Path("concat.txt").write_text("".join("file '"+c+"'\n" for c in clips))
           subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i","concat.txt","-c","copy","-movflags","+faststart","video.mp4"],check=True)
           probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","video.mp4"]))
