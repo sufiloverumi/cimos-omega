@@ -74,7 +74,7 @@ jobs:
               d.rounded_rectangle((160,530,920,1100),radius=36,fill="#173650")
               if i == 0:
                   d.rectangle((190,830,890,1060),fill="#237CAC")
-                  d.rounded_rectangle((390,803,690,1100),radius=20,fill="#B7E9F3",outline="white",width=5)
+                  d.rounded_rectangle((390,810,690,1032),radius=20,fill="#B7E9F3",outline="white",width=5)
                   d.line((190,830,890,830),fill="#81D4FA",width=5)
                   d.text((220,580),"~91% submerged",font=font(35,True),fill="white")
               elif i in (3,4):
@@ -157,5 +157,5 @@ jobs:
             scene*.png
             voice*.wav
             review-audio.txt
-          retention-days: 2
+          retention-days: 7
           if-no-files-found: error
