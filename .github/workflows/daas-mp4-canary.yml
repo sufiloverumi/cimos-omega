@@ -41,9 +41,9 @@ jobs:
           k=Kokoro("kokoro-v1.0.onnx","voices-v1.0.bin")
           scenes=[
             ("WHY DOES ICE FLOAT?", "Drop an ordinary ice cube into water. Why does it float when most familiar solids sink?", "Buoyancy depends on relative density."),
-            ("SAME MASS. MORE SPACE.", "As water freezes, its molecules arrange into an open crystal structure, leaving more space between them.", "Illustrative molecular spacing"),
+            ("SAME MASS. MORE SPACE.", "As water freezes, its molecules arrange into an open crystal structure, leaving more space between them.", "Equal molecule counts; schematic, not to scale"),
             ("ABOUT 9% LESS DENSE", "Ordinary ice is less dense than liquid water. For pure water near freezing, that difference is about nine percent.", "Density = mass / volume"),
-            ("A LAKE FROM ABOVE", "This is why ice forms a floating layer on a lake, rather than sinking as soon as it forms.", "Illustrative lake cross-section"),
+            ("BENEATH A FROZEN LAKE", "This is why ice forms a floating layer on a lake, rather than sinking as soon as it forms.", "Illustrative lake cross-section"),
             ("WHY IT MATTERS", "Water can remain liquid beneath the surface ice, helping aquatic life survive winter. A tiny change in molecular arrangement has ecosystem-scale consequences.", "Science source: USGS Water Density")
           ]
           def font(size,bold=False):
@@ -72,18 +72,22 @@ jobs:
               centered(d,"DAAS FACTS",250,font(46,True),"#80DEEA")
               centered(d,linewrap(d,title,font(62,True),800),350,font(62,True),"white")
               d.rounded_rectangle((160,530,920,1100),radius=36,fill="#173650")
-              if i in (0,3,4):
+              if i == 0:
                   d.rectangle((190,830,890,1060),fill="#237CAC")
-                  d.rounded_rectangle((390,670,690,970),radius=20,fill="#B7E9F3",outline="white",width=5)
+                  d.rounded_rectangle((390,803,690,1100),radius=20,fill="#B7E9F3",outline="white",width=5)
                   d.line((190,830,890,830),fill="#81D4FA",width=5)
-                  if i in (3,4):
-                      d.rectangle((200,800,880,840),fill="#B7E9F3")
+                  d.text((220,580),"~91% submerged",font=font(35,True),fill="white")
+              elif i in (3,4):
+                  d.rectangle((190,780,890,1060),fill="#237CAC")
+                  d.rectangle((190,765,890,830),fill="#B7E9F3")
+                  d.text((220,690),"SURFACE ICE",font=font(35,True),fill="white")
+                  d.text((220,900),"LIQUID WATER",font=font(35,True),fill="white")
               elif i==1:
                   for x in (260,335,410):
                       for y in (690,765,840,915):
                           d.ellipse((x-19,y-19,x+19,y+19),fill="#65C8EF")
-                  for x in (600,760):
-                      for y in (680,840,1000):
+                  for x in (560,700,840):
+                      for y in (650,780,910,1040):
                           d.ellipse((x-24,y-24,x+24,y+24),fill="#B7E9F3")
                   d.text((275,580),"LIQUID",font=font(33,True),fill="white")
                   d.text((620,580),"ICE",font=font(33,True),fill="white")
@@ -98,7 +102,7 @@ jobs:
               im.save(f"scene{i}.png")
               print("SCENE",i,"ENCODE START",dur,flush=True)
               clip=f"clip{i}.mp4"
-              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","30","-i",f"scene{i}.png","-i",f"voice{i}.wav","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-b:a","128k","-shortest",clip],check=True)
+              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","30","-i",f"scene{i}.png","-i",f"voice{i}.wav","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-vf","setsar=1","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-b:a","128k","-shortest",clip],check=True)
               clips.append(clip)
               print("SCENE",i,"COMPLETE",flush=True)
           Path("concat.txt").write_text("".join("file '"+c+"'\n" for c in clips))
@@ -108,11 +112,14 @@ jobs:
           audio=next(s for s in probe["streams"] if s["codec_type"]=="audio")
           duration=float(probe["format"]["duration"])
           assert video["width"]==1080 and video["height"]==1920
+          assert video["sample_aspect_ratio"]=="1:1" and video["avg_frame_rate"]=="30/1"
           assert video["codec_name"]=="h264" and audio["codec_name"]=="aac"
           assert 30<=duration<=120 and abs(duration-sum(durations))<3
           assert Path("video.mp4").stat().st_size>50000
           subprocess.run(["ffmpeg","-v","error","-xerror","-i","video.mp4","-f","null","-"],check=True)
-          Path("metadata.json").write_text(json.dumps({"content_id":"daas-facts-ice-density-canary-v1","channel":"DAAS-Facts","title":"Why Ice Floats Instead of Sinking","description":"Why does ordinary ice float? Explore density, molecular spacing and frozen lakes. Source: https://www.usgs.gov/water-science-school/science/water-density #Science #Water #DAASFacts","source":"https://www.usgs.gov/water-science-school/science/water-density","duration_seconds":duration,"technical_qa":"PASS","editorial_visual_review":"REQUIRED","publish_authorized":False},indent=2))
+          Path("metadata.json").write_text(json.dumps({"content_id":"daas-facts-ice-density-canary-v2","channel":"DAAS-Facts","title":"Why Ice Floats Instead of Sinking","description":"Why does ordinary ice float? Explore density, molecular spacing and frozen lakes. Source: https://www.usgs.gov/water-science-school/science/water-density #Science #Water #DAASFacts","source":"https://www.usgs.gov/water-science-school/science/water-density","duration_seconds":duration,"technical_qa":"PASS","editorial_visual_review":"REQUIRED","publish_authorized":False},indent=2))
+          review=subprocess.run(["ffmpeg","-hide_banner","-i","video.mp4","-af","ebur128=peak=true","-f","null","-"],capture_output=True,text=True,check=True)
+          Path("review-audio.txt").write_text(review.stderr.split("Summary:")[-1])
           print("MP4_TECHNICAL_QA_PASS",duration)
           PY
       - name: Verify public MP4 delivery
@@ -127,7 +134,7 @@ jobs:
           set -euo pipefail
           test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ACCOUNT_ID"
           endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          key="daas/canary/daas-facts-ice-density-v1/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/video.mp4"
+          key="daas/canary/daas-facts-ice-density-v2/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/video.mp4"
           uri="s3://daas-tiktok-media/$key"
           url="https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/$key"
           aws s3 cp video.mp4 "$uri" --endpoint-url "$endpoint" --content-type video/mp4 --only-show-errors
@@ -147,5 +154,8 @@ jobs:
             metadata.json
             delivery-url.txt
             sha256.txt
+            scene*.png
+            voice*.wav
+            review-audio.txt
           retention-days: 2
           if-no-files-found: error
