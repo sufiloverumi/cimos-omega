@@ -106,13 +106,13 @@ jobs:
               clips.append(clip)
               print("SCENE",i,"COMPLETE",flush=True)
           Path("concat.txt").write_text("".join("file '"+c+"'\n" for c in clips))
-          subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i","concat.txt","-c","copy","-movflags","+faststart","video.mp4"],check=True)
+          subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i","concat.txt","-vf","fps=30,setsar=1","-c:v","libx264","-threads","2","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-b:a","128k","-movflags","+faststart","video.mp4"],check=True)
           probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json","video.mp4"]))
           video=next(s for s in probe["streams"] if s["codec_type"]=="video")
           audio=next(s for s in probe["streams"] if s["codec_type"]=="audio")
           duration=float(probe["format"]["duration"])
           assert video["width"]==1080 and video["height"]==1920
-          assert video["sample_aspect_ratio"]=="1:1" and video["avg_frame_rate"]=="30/1"
+          assert video["sample_aspect_ratio"]=="1:1" and video["avg_frame_rate"]=="30/1", (video.get("sample_aspect_ratio"),video.get("avg_frame_rate"),video.get("r_frame_rate"))
           assert video["codec_name"]=="h264" and audio["codec_name"]=="aac"
           assert 30<=duration<=120 and abs(duration-sum(durations))<3
           assert Path("video.mp4").stat().st_size>50000
