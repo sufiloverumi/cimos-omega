@@ -156,6 +156,7 @@ jobs:
           echo "R2_MP4_DELIVERY_PASS"
           echo "$url"
       - name: Preserve evidence for review
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: daas-facts-mp4-canary
@@ -167,5 +168,6 @@ jobs:
             scene*.png
             voice*.wav
             review-audio.txt
+            concat.txt
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn
