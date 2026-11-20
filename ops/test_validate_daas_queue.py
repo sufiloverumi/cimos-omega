@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Offline unit tests for DAAS queue admission; no network, media or billing."""
+import copy
+import importlib.util
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("validator", ROOT / "validate_daas_queue.py")
+validator = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(validator)
+
+def fixture():
+    return {"items": [
+        {"content_id": f"{channel.lower().replace(' ', '-')}-{n}",
+         "channel": channel, "sequence": n, "topic": "test topic",
+         "status": "RESEARCH_PENDING", "publish_authorized": False}
+        for channel in validator.CHANNELS for n in range(1, 8)
+    ]}
+
+class QueueAdmissionTests(unittest.TestCase):
+    def test_baseline(self):
+        self.assertEqual(validator.validate(fixture())[0], [])
+
+    def test_duplicate_identity(self):
+        data = fixture()
+        data["items"][1]["content_id"] = data["items"][0]["content_id"]
+        self.assertIn("duplicate content_id", validator.validate(data)[0])
+
+    def test_unauthorized_publish(self):
+        data = fixture()
+        data["items"][0]["publish_authorized"] = True
+        self.assertTrue(any("before editorial approval" in e for e in validator.validate(data)[0]))
+
+    def test_approved_requires_media(self):
+        data = fixture()
+        data["items"][0]["status"] = "EDITORIAL_APPROVED"
+        self.assertTrue(any("verified media hash" in e for e in validator.validate(data)[0]))
+
+    def test_scheduled_requires_provider(self):
+        data = fixture()
+        data["items"][0].update(status="SCHEDULED", media_sha256="a"*64,
+                                 public_mp4_url="https://example.org/verified.mp4")
+        self.assertTrue(any("provider confirmation" in e for e in validator.validate(data)[0]))
+
+    def test_published_requires_provider_and_url(self):
+        data = fixture()
+        data["items"][0].update(status="PUBLISHED", media_sha256="a"*64,
+                                 public_mp4_url="https://example.org/verified.mp4")
+        self.assertTrue(any("publication URL" in e for e in validator.validate(data)[0]))
+
+    def test_21_cap(self):
+        data = fixture()
+        for item in data["items"][:22]:
+            item["status"] = "RENDERED_REVIEW_REQUIRED"
+        self.assertIn("21-item concurrent inventory cap exceeded", validator.validate(data)[0])
+
+    def test_published_not_counted_as_outstanding(self):
+        data = fixture()
+        data["items"][0].update(status="PUBLISHED", media_sha256="a"*64,
+                                 public_mp4_url="https://example.org/verified.mp4",
+                                 provider_post_id="provider-1",
+                                 publication_url="https://youtube.com/shorts/test")
+        self.assertEqual(len(validator.validate(data)[2]), 0)
+
+if __name__ == "__main__":
+    unittest.main()
