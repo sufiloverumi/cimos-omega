@@ -35,9 +35,9 @@ def validate(manifest):
             errors.append(f"{cid}: approved/scheduled without verified media hash and URL")
         if status == "SCHEDULED" and not (i.get("provider_post_id") and i.get("scheduled_at")):
             errors.append(f"{cid}: scheduled without provider confirmation")
-        if status == "PUBLISHED" and not i.get("publication_url"):
+        if status == "PUBLISHED" and not (i.get("publication_url") and i.get("provider_post_id")):
             errors.append(f"{cid}: published without publication URL")
-    active = [i for i in items if i.get("status") in READY or i.get("status") == "RENDERED_REVIEW_REQUIRED"]
+    active = [i for i in items if i.get("status") in {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED"}]
     if len(active) > 21: errors.append("21-item concurrent inventory cap exceeded")
     for channel in CHANNELS:
         n = sum(i.get("channel") == channel for i in active)
