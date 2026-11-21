@@ -136,5 +136,30 @@ class QueueAdmissionTests(unittest.TestCase):
         self.assertTrue(any("duplicate media hash" in e
                             for e in validator.validate(data)[0]))
 
+    def test_planner_fails_closed_without_external_job_reconciliation(self):
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "plan_next_render.py")
+        planner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(planner)
+        result = planner.plan(fixture(), verified_budget=True, verified_storage=True)
+        self.assertFalse(result["admitted"])
+        self.assertEqual(result["reason"], "github_inflight_jobs_not_reconciled")
+
+    def test_planner_rejects_unverified_live_resources(self):
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "plan_next_render.py")
+        planner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(planner)
+        result = planner.plan(fixture(), external_jobs_reconciled=True)
+        self.assertFalse(result["admitted"])
+        self.assertEqual(result["reason"], "live_compute_and_storage_verification_required")
+
+    def test_planner_rejects_active_external_render(self):
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "plan_next_render.py")
+        planner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(planner)
+        result = planner.plan(fixture(), verified_budget=True, verified_storage=True,
+                              external_jobs_reconciled=True, external_render_active=True)
+        self.assertFalse(result["admitted"])
+        self.assertEqual(result["reason"], "external_render_already_in_flight")
+
 if __name__ == "__main__":
     unittest.main()
