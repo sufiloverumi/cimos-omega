@@ -8,6 +8,7 @@ are separate mandatory gates and are NEVER inferred from this result.
 """
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
@@ -53,7 +54,7 @@ def inspect(path):
         duration = float(info.get("format", {}).get("duration", 0))
     except (ValueError, TypeError):
         duration = 0
-    if not 1 <= duration <= 180: errors.append("duration_outside_1_to_180_seconds")
+    if not math.isfinite(duration) or not 1 <= duration <= 180: errors.append("duration_outside_1_to_180_seconds")
     # EBU R128 measurement is performed on the actual decoded audio, not metadata.
     loud = run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(path),
                 "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json",
@@ -69,6 +70,8 @@ def inspect(path):
             try:
                 raw = json.loads(match.group(0))
                 measurement = {k: float(raw[k]) for k in ("input_i", "input_tp")}
+                if not all(math.isfinite(value) for value in measurement.values()):
+                    errors.append("audio_loudness_measurement_nonfinite")
                 if not -18 <= measurement["input_i"] <= -12:
                     errors.append("integrated_loudness_outside_minus18_to_minus12_lufs")
                 if measurement["input_tp"] > -1:
