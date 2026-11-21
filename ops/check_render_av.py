@@ -67,7 +67,7 @@ def inspect(path):
         duration = float(info.get("format", {}).get("duration", 0))
     except (ValueError, TypeError):
         duration = 0
-    if not math.isfinite(duration) or not 1 <= duration <= 180: errors.append("duration_outside_1_to_180_seconds")
+    if not math.isfinite(duration) or not 1 <= duration <= 120: errors.append("duration_outside_1_to_120_seconds")
     # EBU R128 measurement is performed on the actual decoded audio, not metadata.
     loud = run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(path),
                 "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json",
