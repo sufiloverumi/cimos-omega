@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Read-only technical AV admission gate. Never grants editorial or publishing approval.
+
+Usage: python ops/check_render_av.py /path/to/video.mp4
+Requires ffprobe and ffmpeg on PATH. Prints JSON; exit 0 only for passing media.
+Captions, mobile-safe-zone preview, sourcing, and human editorial/listening approval
+are separate mandatory gates and are NEVER inferred from this result.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+def run(command):
+    return subprocess.run(command, capture_output=True, text=True, check=False)
+
+def inspect(path):
+    errors = []
+    if not path.is_file() or path.stat().st_size == 0:
+        return {"technical_pass": False, "errors": ["missing_or_empty_file"],
+                "editorial_approved": False, "publish_authorized": False}
+    probe = run(["ffprobe", "-v", "error", "-show_streams", "-show_format",
+                 "-of", "json", str(path)])
+    if probe.returncode:
+        return {"technical_pass": False, "errors": ["ffprobe_failed"],
+                "editorial_approved": False, "publish_authorized": False}
+    try:
+        info = json.loads(probe.stdout)
+    except ValueError:
+        return {"technical_pass": False, "errors": ["invalid_ffprobe_json"],
+                "editorial_approved": False, "publish_authorized": False}
+    videos = [s for s in info.get("streams", []) if s.get("codec_type") == "video"]
+    audios = [s for s in info.get("streams", []) if s.get("codec_type") == "audio"]
+    if len(videos) != 1: errors.append("expected_one_video_stream")
+    if len(audios) != 1: errors.append("expected_one_audio_stream")
+    if videos:
+        v = videos[0]
+        if v.get("codec_name") != "h264": errors.append("video_must_be_h264")
+        if (v.get("width"), v.get("height")) != (1080, 1920):
+            errors.append("video_must_be_1080x1920")
+        if v.get("sample_aspect_ratio") not in ("1:1", "1/1"):
+            errors.append("sar_must_be_1_to_1")
+        if v.get("avg_frame_rate") not in ("30/1", "30"):
+            errors.append("average_fps_must_be_30")
+        if v.get("pix_fmt") != "yuv420p": errors.append("pixel_format_must_be_yuv420p")
+    if audios and audios[0].get("codec_name") != "aac":
+        errors.append("audio_must_be_aac")
+    if "mp4" not in info.get("format", {}).get("format_name", "").split(","):
+        errors.append("container_must_be_mp4")
+    try:
+        duration = float(info.get("format", {}).get("duration", 0))
+    except (ValueError, TypeError):
+        duration = 0
+    if not 1 <= duration <= 180: errors.append("duration_outside_1_to_180_seconds")
+    # EBU R128 measurement is performed on the actual decoded audio, not metadata.
+    loud = run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(path),
+                "-vn", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json",
+                "-f", "null", "-"])
+    measurement = {}
+    if loud.returncode:
+        errors.append("audio_loudness_measurement_failed")
+    else:
+        match = re.search(r'\{\s*"input_i".*?\}', loud.stderr, re.S)
+        if not match:
+            errors.append("audio_loudness_measurement_missing")
+        else:
+            try:
+                raw = json.loads(match.group(0))
+                measurement = {k: float(raw[k]) for k in ("input_i", "input_tp")}
+                if not -18 <= measurement["input_i"] <= -12:
+                    errors.append("integrated_loudness_outside_minus18_to_minus12_lufs")
+                if measurement["input_tp"] > -1:
+                    errors.append("true_peak_above_minus1_dbtp")
+            except (ValueError, KeyError, OverflowError):
+                errors.append("audio_loudness_measurement_invalid")
+    return {"technical_pass": not errors, "errors": errors,
+            "duration_seconds": duration, "loudness": measurement,
+            "captions_verified": False, "safe_zones_verified": False,
+            "mobile_preview_verified": False, "editorial_approved": False,
+            "publish_authorized": False}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mp4", type=Path)
+    args = parser.parse_args()
+    try:
+        result = inspect(args.mp4)
+    except FileNotFoundError:
+        result = {"technical_pass": False, "errors": ["ffmpeg_or_ffprobe_missing"],
+                  "editorial_approved": False, "publish_authorized": False}
+    print(json.dumps(result, indent=2))
+    return 0 if result["technical_pass"] else 2
+
+if __name__ == "__main__":
+    sys.exit(main())
