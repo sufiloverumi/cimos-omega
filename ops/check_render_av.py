@@ -50,6 +50,12 @@ def inspect(path):
             errors.append("sar_must_be_1_to_1")
         if v.get("avg_frame_rate") not in ("30/1", "30"):
             errors.append("average_fps_must_be_30")
+        # Reject streams whose nominal rate contradicts the measured average.
+        # Such files may be variable-frame-rate despite reporting 30 fps on average.
+        if v.get("r_frame_rate") not in ("30/1", "30"):
+            errors.append("nominal_fps_must_be_30")
+        if v.get("field_order", "progressive") not in ("progressive", "unknown"):
+            errors.append("video_must_be_progressive")
         if v.get("pix_fmt") != "yuv420p": errors.append("pixel_format_must_be_yuv420p")
         # Rotation metadata can make nominally portrait pixels display sideways.
         rotations = [v.get("tags", {}).get("rotate", "0")]
