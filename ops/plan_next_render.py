@@ -33,6 +33,8 @@ def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None
         return {"admitted": False, "reason": "outstanding_inventory_cap"}
     if not verified_budget or not verified_storage:
         return {"admitted": False, "reason": "live_compute_and_storage_verification_required"}
+    # Never allow a candidate to skip a predecessor still under editorial review,
+    # even when the predecessor has technically completed rendering.
     candidates = []
     for channel in CHANNELS:
         ordered = sorted((i for i in items if i["channel"] == channel), key=lambda i: i["sequence"])
@@ -62,6 +64,15 @@ def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None
             break
     if not candidates:
         return {"admitted": False, "reason": "no_fifo_ready_sourced_licensed_candidate"}
+    # A repository file existing is insufficient evidence that it is a usable script.
+    # Require non-placeholder text with enough substance for a narrated Short.
+    def substantive_script(item):
+        script = (root / item["script_path"]).read_text(encoding="utf-8", errors="replace").strip()
+        words = script.split()
+        return len(words) >= 60 and len(set(w.lower() for w in words)) >= 25
+    candidates = [item for item in candidates if substantive_script(item)]
+    if not candidates:
+        return {"admitted": False, "reason": "fifo_script_not_substantive"}
     # Empty channels first; then lowest outstanding stock, then stable channel/sequence.
     stock = {c: sum(i["channel"] == c and i["status"] in OUTSTANDING for i in items) for c in CHANNELS}
     candidates.sort(key=lambda i: (stock[i["channel"]] != 0, stock[i["channel"]],
