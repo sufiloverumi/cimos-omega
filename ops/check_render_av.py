@@ -7,6 +7,7 @@ Captions, mobile-safe-zone preview, sourcing, and human editorial/listening appr
 are separate mandatory gates and are NEVER inferred from this result.
 """
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -27,16 +28,23 @@ def inspect(path):
     if not path.is_file() or path.stat().st_size == 0:
         return {"technical_pass": False, "errors": ["missing_or_empty_file"],
                 "editorial_approved": False, "publish_authorized": False}
+    # Record byte identity for reconciliation across R2, Buffer and the durable ledger.
+    # A hash identifies bytes; it does not imply source, editorial or publishing approval.
+    digest = hashlib.sha256()
+    with path.open("rb") as media:
+        for chunk in iter(lambda: media.read(1024 * 1024), b""):
+            digest.update(chunk)
+    media_sha256 = digest.hexdigest()
     probe = run(["ffprobe", "-v", "error", "-show_streams", "-show_format",
                  "-of", "json", str(path)])
     if probe.returncode:
         return {"technical_pass": False, "errors": ["ffprobe_failed"],
-                "editorial_approved": False, "publish_authorized": False}
+                "editorial_approved": False, "publish_authorized": False, "media_sha256": media_sha256}
     try:
         info = json.loads(probe.stdout)
     except ValueError:
         return {"technical_pass": False, "errors": ["invalid_ffprobe_json"],
-                "editorial_approved": False, "publish_authorized": False}
+                "editorial_approved": False, "publish_authorized": False, "media_sha256": media_sha256}
     videos = [s for s in info.get("streams", []) if s.get("codec_type") == "video"]
     audios = [s for s in info.get("streams", []) if s.get("codec_type") == "audio"]
     if len(videos) != 1: errors.append("expected_one_video_stream")
@@ -98,7 +106,7 @@ def inspect(path):
             except (ValueError, KeyError, OverflowError):
                 errors.append("audio_loudness_measurement_invalid")
     return {"technical_pass": not errors, "errors": errors,
-            "duration_seconds": duration, "loudness": measurement,
+            "duration_seconds": duration, "loudness": measurement, "media_sha256": media_sha256,
             "captions_verified": False, "safe_zones_verified": False,
             "mobile_preview_verified": False, "editorial_approved": False,
             "publish_authorized": False}
