@@ -61,6 +61,20 @@ def validate(manifest):
             errors.append(f"{cid}: published without publication URL")
     active = [i for i in items if i.get("status") in {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED"}]
     if len(active) > 21: errors.append("21-item concurrent inventory cap exceeded")
+    # Enforce FIFO admission: later entries cannot become approved or scheduled
+    # while an earlier entry remains in research, rendering or editorial review.
+    # Published predecessors are allowed because they have completed the queue.
+    admitted = {"EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"}
+    for channel in CHANNELS:
+        ordered = sorted((i for i in items if i.get("channel") == channel),
+                         key=lambda i: i["sequence"])
+        blocked_predecessors = []
+        for item in ordered:
+            if item.get("status") in admitted and blocked_predecessors:
+                errors.append(f"{item.get('content_id')}: FIFO admission blocked by "
+                              + ", ".join(blocked_predecessors))
+            if item.get("status") not in admitted:
+                blocked_predecessors.append(item.get("content_id"))
     for channel in CHANNELS:
         n = sum(i.get("channel") == channel for i in active)
         if n > LIMITS[channel]:
