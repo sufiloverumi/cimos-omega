@@ -13,7 +13,9 @@ PENDING = {"RESEARCH_PENDING", "SCRIPT_READY", "RENDER_READY"}
 IN_FLIGHT = {"RENDERING"}
 OUTSTANDING = {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED", "RENDERING"}
 
-def plan(manifest, verified_budget=False, verified_storage=False):
+def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None):
+    # Never admit a render from fabricated or missing source/script paths.
+    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent
     errors, _, _ = validate(manifest)
     if errors:
         return {"admitted": False, "reason": "manifest_invalid", "errors": errors}
@@ -37,6 +39,9 @@ def plan(manifest, verified_budget=False, verified_storage=False):
                 if not item.get("script_path") or not item.get("source_evidence_path"):
                     break
                 if not item.get("render_assets_verified") or not item.get("commercial_rights_verified"):
+                    break
+                paths = [Path(item["script_path"]), Path(item["source_evidence_path"])]
+                if any(p.is_absolute() or ".." in p.parts or not (root / p).is_file() for p in paths):
                     break
                 candidates.append(item)
             # Earlier unfinished item blocks later FIFO items, even if later are ready.
