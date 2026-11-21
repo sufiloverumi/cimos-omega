@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Read-only Buffer/manifest reconciliation. Never approves or publishes media.
+
+Input: JSON with "posts" array of provider records (id, channel, status,
+content_id, media_sha256, scheduled_at, publication_url). Missing identity
+is reported as unverified, never inferred from title or media URL.
+"""
+import argparse
+import json
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+CHANNELS = ("DAAS-Luxury", "DAAS-Tech", "DAAS-Finance",
+            "DAAS-Business", "The Money Systems", "DAAS-Facts")
+PACIFIC = ZoneInfo("America/Los_Angeles")
+ACTIVE = {"scheduled", "sending"}
+OUTSTANDING = {"RENDERING", "RENDERED_REVIEW_REQUIRED", "EDITORIAL_APPROVED", "SCHEDULED"}
+
+def reconcile(manifest, posts, now):
+    ids = {item["content_id"] for item in manifest["items"]}
+    errors, warnings = [], []
+    future = defaultdict(list)
+    seen_provider = set()
+    seen_content = defaultdict(list)
+    seen_hash = defaultdict(list)
+    for post in posts:
+        pid = post.get("id")
+        if not pid or pid in seen_provider:
+            errors.append("missing_or_duplicate_provider_id")
+            continue
+        seen_provider.add(pid)
+        channel = post.get("channel")
+        if channel not in CHANNELS:
+            warnings.append({"post_id": pid, "reason": "unknown_channel"})
+            continue
+        cid, digest = post.get("content_id"), post.get("media_sha256")
+        if not cid or cid not in ids:
+            warnings.append({"post_id": pid, "reason": "backlog_identity_unverified"})
+        else:
+            seen_content[cid].append(pid)
+        if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            warnings.append({"post_id": pid, "reason": "media_hash_unverified"})
+        else:
+            seen_hash[digest].append(pid)
+        if post.get("status") in ACTIVE:
+            try:
+                scheduled = datetime.fromisoformat(post["scheduled_at"].replace("Z", "+00:00")).astimezone(PACIFIC)
+                if scheduled > now:
+                    future[channel].append((scheduled, pid))
+            except (KeyError, ValueError, AttributeError):
+                warnings.append({"post_id": pid, "reason": "invalid_schedule"})
+        if post.get("status") == "sent" and not post.get("publication_url"):
+            warnings.append({"post_id": pid, "reason": "youtube_url_unverified"})
+    for cid, pids in seen_content.items():
+        if len(pids) > 1:
+            warnings.append({"content_id": cid, "post_ids": pids, "reason": "duplicate_content_id"})
+    for digest, pids in seen_hash.items():
+        if len(pids) > 1:
+            warnings.append({"sha256": digest, "post_ids": pids, "reason": "duplicate_media_bytes"})
+    slots = {}
+    for channel in CHANNELS:
+        occupied = {dt.date().isoformat() for dt, _ in future[channel] if dt.hour == 9 and dt.minute == 0}
+        days = [(now + timedelta(days=n)).date().isoformat() for n in range(1, 8)]
+        slots[channel] = {"nine_am_filled": sum(d in occupied for d in days),
+                          "missing_dates": [d for d in days if d not in occupied],
+                          "future_scheduled": len(future[channel])}
+    outstanding = sum(item.get("status") in OUTSTANDING for item in manifest["items"])
+    return {"read_only": True, "publish_authorized": False,
+            "inventory_cap": 21, "manifest_outstanding": outstanding,
+            "inventory_cap_exceeded": outstanding > 21,
+            "provider_posts_checked": len(seen_provider),
+            "slots": slots, "errors": errors, "warnings": warnings}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest", default="ops/daas-production-queue-v1.json")
+    parser.add_argument("--provider-snapshot", required=True)
+    parser.add_argument("--now", required=True, help="ISO8601 timestamp with offset")
+    args = parser.parse_args()
+    now = datetime.fromisoformat(args.now)
+    if now.tzinfo is None:
+        parser.error("--now must have timezone offset")
+    result = reconcile(json.loads(Path(args.manifest).read_text()),
+                       json.loads(Path(args.provider_snapshot).read_text())["posts"],
+                       now.astimezone(PACIFIC))
+    print(json.dumps(result, indent=2))
+    return 2 if result["errors"] or result["inventory_cap_exceeded"] else 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
