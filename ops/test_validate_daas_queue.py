@@ -106,5 +106,14 @@ class QueueAdmissionTests(unittest.TestCase):
                       publish_authorized=True)
         self.assertFalse(any("FIFO admission blocked" in e for e in validator.validate(data)[0]))
 
+    def test_rendering_counts_toward_inventory_cap(self):
+        data = fixture()
+        for item in data["items"][:21]:
+            item["status"] = "RENDERED_REVIEW_REQUIRED"
+        data["items"][21]["status"] = "RENDERING"
+        errors, _, active = validator.validate(data)
+        self.assertIn("21-item concurrent inventory cap exceeded", errors)
+        self.assertEqual(len(active), 22)
+
 if __name__ == "__main__":
     unittest.main()
