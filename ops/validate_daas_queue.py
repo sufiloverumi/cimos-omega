@@ -35,7 +35,7 @@ def validate(manifest):
             errors.append(f"{cid}: missing identity, topic or status")
         if i.get("publish_authorized") and status not in READY:
             errors.append(f"{cid}: publishing authorized before editorial approval")
-        if status in {"EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"} and not (i.get("media_sha256") and i.get("public_mp4_url")):
+        if status in REQUIRES_MEDIA and not (i.get("media_sha256") and i.get("public_mp4_url")):
             errors.append(f"{cid}: approved/scheduled without verified media hash and URL")
         if status in REQUIRES_MEDIA:
             digest = i.get("media_sha256")
