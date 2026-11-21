@@ -15,7 +15,7 @@ OUTSTANDING = {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED", "R
 
 def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None):
     # Never admit a render from fabricated or missing source/script paths.
-    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent
+    root = (Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent).resolve()
     errors, _, _ = validate(manifest)
     if errors:
         return {"admitted": False, "reason": "manifest_invalid", "errors": errors}
@@ -41,7 +41,15 @@ def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None
                 if not item.get("render_assets_verified") or not item.get("commercial_rights_verified"):
                     break
                 paths = [Path(item["script_path"]), Path(item["source_evidence_path"])]
-                if any(p.is_absolute() or ".." in p.parts or not (root / p).is_file() for p in paths):
+                # Resolve symlinks and reject paths escaping the checked-out repository.
+                # Empty placeholder files are not valid production evidence.
+                def usable(p):
+                    if p.is_absolute() or ".." in p.parts:
+                        return False
+                    resolved = (root / p).resolve()
+                    return (resolved.is_relative_to(root) and resolved.is_file()
+                            and resolved.stat().st_size > 0)
+                if not all(usable(p) for p in paths):
                     break
                 candidates.append(item)
             # Earlier unfinished item blocks later FIFO items, even if later are ready.
