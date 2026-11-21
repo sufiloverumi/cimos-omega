@@ -13,13 +13,19 @@ PENDING = {"RESEARCH_PENDING", "SCRIPT_READY", "RENDER_READY"}
 IN_FLIGHT = {"RENDERING"}
 OUTSTANDING = {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED", "RENDERING"}
 
-def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None):
+def plan(manifest, verified_budget=False, verified_storage=False, repo_root=None,
+         external_jobs_reconciled=False, external_render_active=False):
     # Never admit a render from fabricated or missing source/script paths.
     root = (Path(repo_root) if repo_root is not None else Path(__file__).resolve().parent.parent).resolve()
     errors, _, _ = validate(manifest)
     if errors:
         return {"admitted": False, "reason": "manifest_invalid", "errors": errors}
     items = manifest["items"]
+    # Manifest alone cannot reveal running GitHub jobs. Refuse until independently reconciled.
+    if not external_jobs_reconciled:
+        return {"admitted": False, "reason": "github_inflight_jobs_not_reconciled"}
+    if external_render_active:
+        return {"admitted": False, "reason": "external_render_already_in_flight"}
     if any(i.get("status") in IN_FLIGHT for i in items):
         return {"admitted": False, "reason": "render_already_in_flight"}
     outstanding = [i for i in items if i.get("status") in OUTSTANDING]
@@ -71,9 +77,13 @@ def main():
     parser.add_argument("manifest", nargs="?", default="ops/daas-production-queue-v1.json")
     parser.add_argument("--budget-verified", action="store_true")
     parser.add_argument("--storage-verified", action="store_true")
+    parser.add_argument("--github-jobs-reconciled", action="store_true")
+    parser.add_argument("--external-render-active", action="store_true")
     args = parser.parse_args()
     data = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    result = plan(data, args.budget_verified, args.storage_verified)
+    result = plan(data, args.budget_verified, args.storage_verified,
+                  external_jobs_reconciled=args.github_jobs_reconciled,
+                  external_render_active=args.external_render_active)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["admitted"] else 2)
 
