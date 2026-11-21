@@ -63,5 +63,28 @@ class QueueAdmissionTests(unittest.TestCase):
                                  publication_url="https://youtube.com/shorts/test")
         self.assertEqual(len(validator.validate(data)[2]), 0)
 
+    def test_duplicate_media_hash(self):
+        data = fixture()
+        for item in data["items"][:2]:
+            item.update(status="EDITORIAL_APPROVED", media_sha256="a"*64,
+                        public_mp4_url="https://example.org/verified.mp4")
+        self.assertTrue(any("duplicate media hash" in e for e in validator.validate(data)[0]))
+
+    def test_duplicate_provider_id(self):
+        data = fixture()
+        for item in data["items"][:2]:
+            item.update(status="SCHEDULED", media_sha256=item["content_id"].encode().hex().ljust(64, "0")[:64],
+                        public_mp4_url="https://example.org/verified.mp4",
+                        provider_post_id="same-id", scheduled_at="2026-11-21T17:00:00Z",
+                        publish_authorized=True)
+        self.assertTrue(any("duplicate provider post ID" in e for e in validator.validate(data)[0]))
+
+    def test_scheduled_requires_editorial_authorization(self):
+        data = fixture()
+        data["items"][0].update(status="SCHEDULED", media_sha256="a"*64,
+                                 public_mp4_url="https://example.org/verified.mp4",
+                                 provider_post_id="provider-1", scheduled_at="2026-11-21T17:00:00Z")
+        self.assertTrue(any("without editorial publish authorization" in e for e in validator.validate(data)[0]))
+
 if __name__ == "__main__":
     unittest.main()
