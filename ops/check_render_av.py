@@ -46,6 +46,14 @@ def inspect(path):
         if v.get("avg_frame_rate") not in ("30/1", "30"):
             errors.append("average_fps_must_be_30")
         if v.get("pix_fmt") != "yuv420p": errors.append("pixel_format_must_be_yuv420p")
+        # Rotation metadata can make nominally portrait pixels display sideways.
+        rotations = [v.get("tags", {}).get("rotate", "0")]
+        rotations += [side.get("rotation", 0) for side in v.get("side_data_list", []) if "rotation" in side]
+        try:
+            if any(not math.isfinite(float(angle)) or float(angle) % 360 != 0 for angle in rotations):
+                errors.append("video_rotation_must_be_zero")
+        except (TypeError, ValueError, OverflowError):
+            errors.append("video_rotation_invalid")
     if audios and audios[0].get("codec_name") != "aac":
         errors.append("audio_must_be_aac")
     if "mp4" not in info.get("format", {}).get("format_name", "").split(","):
