@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
+      - name: Check out production safety gates
+        uses: actions/checkout@v4
       - name: Render original illustrated science explainer
         shell: bash
         run: |
@@ -132,6 +134,12 @@ jobs:
           Path("metadata.json").write_text(json.dumps(meta,indent=2))
           print("MP4_TECHNICAL_QA_PASS",duration)
           PY
+      - name: Enforce repository AV gate before public delivery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ops/check_video_av.py video.mp4 --json-out av-gate-report.json
+          echo 'REPOSITORY_AV_GATE_PASS'
       - name: Verify public MP4 delivery
         shell: bash
         env:
@@ -168,6 +176,7 @@ jobs:
             scene*.png
             voice*.wav
             review-audio.txt
+            av-gate-report.json
             concat.txt
           retention-days: 7
           if-no-files-found: warn
