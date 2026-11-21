@@ -59,7 +59,7 @@ def validate(manifest):
             errors.append(f"{cid}: scheduled without provider confirmation")
         if status == "PUBLISHED" and not (i.get("publication_url") and i.get("provider_post_id")):
             errors.append(f"{cid}: published without publication URL")
-    active = [i for i in items if i.get("status") in {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED"}]
+    active = [i for i in items if i.get("status") in {"EDITORIAL_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED", "RENDERING"}]
     if len(active) > 21: errors.append("21-item concurrent inventory cap exceeded")
     # Enforce FIFO admission: later entries cannot become approved or scheduled
     # while an earlier entry remains in research, rendering or editorial review.
