@@ -19,7 +19,8 @@ ACTIVE = {"scheduled", "sending"}
 OUTSTANDING = {"RENDERING", "RENDERED_REVIEW_REQUIRED", "EDITORIAL_APPROVED", "SCHEDULED"}
 
 def reconcile(manifest, posts, now):
-    ids = {item["content_id"] for item in manifest["items"]}
+    items_by_id = {item["content_id"]: item for item in manifest["items"]}
+    ids = set(items_by_id)
     errors, warnings = [], []
     future = defaultdict(list)
     seen_provider = set()
@@ -40,6 +41,8 @@ def reconcile(manifest, posts, now):
             warnings.append({"post_id": pid, "reason": "backlog_identity_unverified"})
         else:
             seen_content[cid].append(pid)
+            if items_by_id[cid].get("channel") != channel:
+                errors.append({"post_id": pid, "content_id": cid, "reason": "manifest_channel_mismatch"})
         if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             warnings.append({"post_id": pid, "reason": "media_hash_unverified"})
         else:
@@ -61,15 +64,31 @@ def reconcile(manifest, posts, now):
             warnings.append({"sha256": digest, "post_ids": pids, "reason": "duplicate_media_bytes"})
     slots = {}
     for channel in CHANNELS:
+        times = defaultdict(list)
+        for dt, pid in future[channel]:
+            times[dt.isoformat()].append(pid)
+        for timestamp, pids in times.items():
+            if len(pids) > 1:
+                warnings.append({"channel": channel, "scheduled_at": timestamp,
+                                 "post_ids": pids, "reason": "same_channel_slot_collision"})
         occupied = {dt.date().isoformat() for dt, _ in future[channel] if dt.hour == 9 and dt.minute == 0}
         days = [(now + timedelta(days=n)).date().isoformat() for n in range(1, 8)]
         slots[channel] = {"nine_am_filled": sum(d in occupied for d in days),
                           "missing_dates": [d for d in days if d not in occupied],
                           "future_scheduled": len(future[channel])}
     outstanding = sum(item.get("status") in OUTSTANDING for item in manifest["items"])
+    # Provider-scheduled records without an approved manifest identity cannot be
+    # counted as approved inventory; flag them rather than inventing approval.
+    unverified_active = [p.get("id") for p in posts
+                         if p.get("status") in ACTIVE and
+                         p.get("content_id") not in ids]
+    if unverified_active:
+        warnings.append({"post_ids": unverified_active,
+                         "reason": "active_provider_identity_unverified"})
     return {"read_only": True, "publish_authorized": False,
             "inventory_cap": 21, "manifest_outstanding": outstanding,
             "inventory_cap_exceeded": outstanding > 21,
+            "active_provider_identity_unverified_count": len(unverified_active),
             "provider_posts_checked": len(seen_provider),
             "slots": slots, "errors": errors, "warnings": warnings}
 
