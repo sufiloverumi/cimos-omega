@@ -15,7 +15,12 @@ import sys
 from pathlib import Path
 
 def run(command):
-    return subprocess.run(command, capture_output=True, text=True, check=False)
+    # Bound external probes: corrupted media must never hang an automated QA worker.
+    try:
+        return subprocess.run(command, capture_output=True, text=True,
+                              check=False, timeout=120)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(command, 124, stdout="", stderr="probe_timeout")
 
 def inspect(path):
     errors = []
