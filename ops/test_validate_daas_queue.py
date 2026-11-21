@@ -86,5 +86,25 @@ class QueueAdmissionTests(unittest.TestCase):
                                  provider_post_id="provider-1", scheduled_at="2026-11-21T17:00:00Z")
         self.assertTrue(any("without editorial publish authorization" in e for e in validator.validate(data)[0]))
 
+    def test_fifo_blocks_later_approved_before_first(self):
+        data = fixture()
+        later = data["items"][1]
+        later.update(status="EDITORIAL_APPROVED", media_sha256="b"*64,
+                     public_mp4_url="https://example.org/second.mp4",
+                     publish_authorized=True)
+        self.assertTrue(any("FIFO admission blocked" in e for e in validator.validate(data)[0]))
+
+    def test_fifo_allows_later_after_predecessor_published(self):
+        data = fixture()
+        first, second = data["items"][:2]
+        first.update(status="PUBLISHED", media_sha256="a"*64,
+                     public_mp4_url="https://example.org/first.mp4",
+                     publish_authorized=True, provider_post_id="post-1",
+                     publication_url="https://youtube.com/shorts/first")
+        second.update(status="EDITORIAL_APPROVED", media_sha256="b"*64,
+                      public_mp4_url="https://example.org/second.mp4",
+                      publish_authorized=True)
+        self.assertFalse(any("FIFO admission blocked" in e for e in validator.validate(data)[0]))
+
 if __name__ == "__main__":
     unittest.main()
