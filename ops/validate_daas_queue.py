@@ -12,7 +12,7 @@ CHANNELS = ("DAAS-Luxury", "DAAS-Tech", "DAAS-Finance",
 LIMITS = {"DAAS-Luxury": 5, "DAAS-Tech": 5, "DAAS-Finance": 5,
           "DAAS-Business": 2, "The Money Systems": 2, "DAAS-Facts": 2}
 READY = {"EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"}
-REQUIRES_MEDIA = {"EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"}
+REQUIRES_MEDIA = {"RENDERED_REVIEW_REQUIRED", "EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"}
 
 def validate(manifest):
     errors = []
@@ -35,7 +35,7 @@ def validate(manifest):
             errors.append(f"{cid}: missing identity, topic or status")
         if i.get("publish_authorized") and status not in READY:
             errors.append(f"{cid}: publishing authorized before editorial approval")
-        if status in REQUIRES_MEDIA and not (i.get("media_sha256") and i.get("public_mp4_url")):
+        if status in {"EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"} and not (i.get("media_sha256") and i.get("public_mp4_url")):
             errors.append(f"{cid}: approved/scheduled without verified media hash and URL")
         if status in REQUIRES_MEDIA:
             digest = i.get("media_sha256")
@@ -53,7 +53,7 @@ def validate(manifest):
             prior = provider_owners.setdefault(str(provider_id), cid)
             if prior != cid:
                 errors.append(f"{cid}: duplicate provider post ID already assigned to {prior}")
-        if status in {"SCHEDULED", "PUBLISHED"} and not i.get("publish_authorized"):
+        if status in {"EDITORIAL_APPROVED", "SCHEDULED", "PUBLISHED"} and not i.get("publish_authorized"):
             errors.append(f"{cid}: provider state without editorial publish authorization")
         if status == "SCHEDULED" and not (i.get("provider_post_id") and i.get("scheduled_at")):
             errors.append(f"{cid}: scheduled without provider confirmation")
