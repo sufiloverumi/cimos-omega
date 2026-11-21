@@ -161,5 +161,51 @@ class QueueAdmissionTests(unittest.TestCase):
         self.assertFalse(result["admitted"])
         self.assertEqual(result["reason"], "external_render_already_in_flight")
 
+    def test_planner_rejects_placeholder_script_even_with_verified_paths(self):
+        import tempfile
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "plan_next_render.py")
+        planner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(planner)
+        data = fixture()
+        item = data["items"][0]
+        item.update(status="RENDER_READY", script_path="script.txt",
+                    source_evidence_path="sources.txt", render_assets_verified=True,
+                    commercial_rights_verified=True)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "script.txt").write_text("This is a placeholder script.", encoding="utf-8")
+            (root / "sources.txt").write_text("https://example.org/source", encoding="utf-8")
+            result = planner.plan(data, verified_budget=True, verified_storage=True,
+                                  repo_root=root, external_jobs_reconciled=True)
+        self.assertEqual(result["reason"], "fifo_script_not_substantive")
+        self.assertFalse(result["admitted"])
+
+    def test_planner_admits_substantive_script_only_after_all_gates(self):
+        import tempfile
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "plan_next_render.py")
+        planner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(planner)
+        data = fixture()
+        item = data["items"][0]
+        item.update(status="RENDER_READY", script_path="script.txt",
+                    source_evidence_path="sources.txt", render_assets_verified=True,
+                    commercial_rights_verified=True)
+        narration = ("Watch movements store energy in a mainspring and release it "
+                     "through an escapement that regulates oscillations. Different "
+                     "components influence accuracy, service intervals, materials, "
+                     "water resistance, maintenance, reliability, wear, friction, "
+                     "temperature, balance, amplitude, jewels, lubrication, gears, "
+                     "hands, dial, crown, case, rotor, power reserve, precision, "
+                     "craftsmanship, assembly, calibration, testing, and repair. ")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "script.txt").write_text(narration * 2, encoding="utf-8")
+            (root / "sources.txt").write_text("https://example.org/source", encoding="utf-8")
+            result = planner.plan(data, verified_budget=True, verified_storage=True,
+                                  repo_root=root, external_jobs_reconciled=True)
+        self.assertTrue(result["admitted"], result)
+        self.assertEqual(result["content_id"], item["content_id"])
+        self.assertFalse(result["render_triggered"])
+
 if __name__ == "__main__":
     unittest.main()
