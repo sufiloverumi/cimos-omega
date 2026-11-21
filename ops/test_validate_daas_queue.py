@@ -115,5 +115,20 @@ class QueueAdmissionTests(unittest.TestCase):
         self.assertIn("21-item concurrent inventory cap exceeded", errors)
         self.assertEqual(len(active), 22)
 
+    def test_editorial_approved_requires_authorization(self):
+        data = fixture()
+        data["items"][0].update(status="EDITORIAL_APPROVED", media_sha256="a"*64,
+                                public_mp4_url="https://example.org/first.mp4")
+        self.assertTrue(any("without editorial publish authorization" in e
+                            for e in validator.validate(data)[0]))
+
+    def test_duplicate_rendered_media_hash(self):
+        data = fixture()
+        for item in (data["items"][0], data["items"][7]):
+            item.update(status="RENDERED_REVIEW_REQUIRED", media_sha256="a"*64,
+                        public_mp4_url="https://example.org/first.mp4")
+        self.assertTrue(any("duplicate media hash" in e
+                            for e in validator.validate(data)[0]))
+
 if __name__ == "__main__":
     unittest.main()
