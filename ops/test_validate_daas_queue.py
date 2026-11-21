@@ -49,6 +49,12 @@ class QueueAdmissionTests(unittest.TestCase):
                                  public_mp4_url="https://example.org/verified.mp4")
         self.assertTrue(any("publication URL" in e for e in validator.validate(data)[0]))
 
+    def test_rendered_candidate_requires_media_evidence(self):
+        data = fixture()
+        data["items"][0]["status"] = "RENDERED_REVIEW_REQUIRED"
+        errors, _, _ = validator.validate(data)
+        self.assertTrue(any("verified media hash and URL" in e for e in errors))
+
     def test_21_cap(self):
         data = fixture()
         for item in data["items"][:22]:
