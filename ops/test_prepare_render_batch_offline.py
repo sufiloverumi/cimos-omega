@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline fail-closed tests for bounded DAAS dispatch; no cloud calls."""
 import unittest
+from datetime import datetime, timezone, timedelta
 from unittest.mock import patch
 from ops import prepare_render_batch_offline as prep
 
@@ -12,7 +13,7 @@ ITEM = {
     "render_attempts": 0
 }
 RESOURCES = {
-    "verified_at": "2026-11-22T18:00:00Z", "billing_month": "2026-11",
+    "verified_at": datetime.now(timezone.utc).isoformat(), "billing_month": datetime.now(timezone.utc).strftime("%Y-%m"),
     "net_billable_usd": 0, "remaining_included_compute_usd": 1,
     "remaining_storage_bytes": 10000000, "enforced_spending_limit_usd": 10,
     "next_job_estimated_compute_usd": 0.2, "next_job_estimated_storage_bytes": 2000000
@@ -43,7 +44,9 @@ class PrepareRenderTests(unittest.TestCase):
 
     def test_unverified_resources_block(self):
         for key, value in (
-            ("verified_at", None), ("billing_month", "2026-10"),
+            ("verified_at", None), ("verified_at", (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat()),
+            ("verified_at", (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat()),
+            ("billing_month", "2026-10"),
             ("net_billable_usd", 0.01), ("remaining_included_compute_usd", 0),
             ("remaining_storage_bytes", 0), ("enforced_spending_limit_usd", 11),
             ("next_job_estimated_compute_usd", None),
