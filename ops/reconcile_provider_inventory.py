@@ -34,7 +34,7 @@ def reconcile(manifest, posts, now):
         seen_provider.add(pid)
         channel = post.get("channel")
         if channel not in CHANNELS:
-            warnings.append({"post_id": pid, "reason": "unknown_channel"})
+            errors.append({"post_id": pid, "reason": "active_unknown_channel"}) if post.get("status") in ACTIVE else warnings.append({"post_id": pid, "reason": "unknown_channel"})
             continue
         cid, digest = post.get("content_id"), post.get("media_sha256")
         if not cid or cid not in ids:
@@ -51,7 +51,10 @@ def reconcile(manifest, posts, now):
             seen_hash[digest].append(pid)
         if post.get("status") in ACTIVE:
             try:
-                scheduled = datetime.fromisoformat(post["scheduled_at"].replace("Z", "+00:00")).astimezone(PACIFIC)
+                scheduled_raw = datetime.fromisoformat(post["scheduled_at"].replace("Z", "+00:00"))
+                if scheduled_raw.tzinfo is None or scheduled_raw.utcoffset() is None:
+                    raise ValueError("schedule lacks timezone")
+                scheduled = scheduled_raw.astimezone(PACIFIC)
                 if scheduled > now:
                     future[channel].append((scheduled, pid))
             except (KeyError, ValueError, AttributeError):
