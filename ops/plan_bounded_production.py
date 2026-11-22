@@ -8,7 +8,7 @@ from pathlib import Path
 QUOTAS = {"DAAS-Tech": 5, "DAAS-Luxury": 5, "DAAS-Finance": 5,
           "DAAS-Business": 2, "The Money Systems": 2, "DAAS-Facts": 2}
 OUTSTANDING = {"RENDERING", "RENDERED_REVIEW_REQUIRED", "EDITORIAL_APPROVED", "SCHEDULED"}
-READY = {"SCRIPT_APPROVED", "RENDER_READY", "EDITORIAL_APPROVED"}
+READY = {"SCRIPT_APPROVED", "RENDER_READY"}
 
 def plan(manifest, provider_posts):
     items = manifest["items"]
@@ -32,9 +32,16 @@ def plan(manifest, provider_posts):
         raise ValueError("Active provider post not mapped to backlog")
     if any(p.get("channel") != next(x["channel"] for x in items if x["content_id"] == p["content_id"]) for p in active):
         raise ValueError("Provider channel mismatch")
+    by_id = {x["content_id"]: x for x in items}
+    for p in active:
+        item = by_id[p["content_id"]]
+        if item["status"] not in OUTSTANDING or item.get("publish_authorized") is not True:
+            raise ValueError("Active provider post lacks manifest publication approval")
+        if item.get("media_sha256") != p["media_sha256"]:
+            raise ValueError("Active provider media fingerprint mismatch")
     remaining = 21 - outstanding
     selected = []
-    for channel, quota in QUOTAS.items():
+    for channel, quota in sorted(QUOTAS.items(), key=lambda entry: (counts[entry[0]], -entry[1], entry[0])):
         for item in sorted((x for x in items if x["channel"] == channel), key=lambda x: x["sequence"]):
             if len(selected) >= remaining or counts[channel] >= quota:
                 break
@@ -43,7 +50,7 @@ def plan(manifest, provider_posts):
             if item.get("publish_authorized") is True and item["status"] != "EDITORIAL_APPROVED":
                 raise ValueError("Contradictory publication authorization")
             selected.append({"content_id": item["content_id"], "channel": channel,
-                             "status": item["status"], "action": "REVIEW_ONLY" if item["status"] == "EDITORIAL_APPROVED" else "PREPARE_ONLY"})
+                             "status": item["status"], "action": "PREPARE_ONLY"})
             counts[channel] += 1
     return {"dry_run": True, "render_triggered": False, "publish_triggered": False,
             "inventory_cap": 21, "existing_outstanding": outstanding,
