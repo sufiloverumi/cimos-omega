@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline technical AV preflight. Never grants editorial or publishing approval."""
 import argparse
+import hashlib
 import json
 import math
 import subprocess
@@ -12,6 +13,13 @@ def command(args):
     if p.returncode:
         raise RuntimeError((p.stderr or p.stdout)[-1200:])
     return p
+
+def fingerprint(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 def inspect(path):
     probe = json.loads(command(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(path)]).stdout)
@@ -64,7 +72,8 @@ def inspect(path):
         except (ValueError,KeyError,TypeError):
             problems.append("invalid loudness measurements")
     else: problems.append("missing loudness measurements")
-    return {"file":str(path),"technical_pass":not problems,"problems":problems,
+    return {"file":str(path),"sha256":fingerprint(path),"bytes":Path(path).stat().st_size,
+            "technical_pass":not problems,"problems":problems,
             "measurements":measurements,"editorial_approved":False,
             "mobile_preview_approved":False,"caption_safe_zone_approved":False,
             "publish_authorized":False}
