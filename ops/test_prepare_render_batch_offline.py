@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Offline fail-closed tests for bounded DAAS dispatch; no cloud calls."""
+import unittest
+from unittest.mock import patch
+from ops import prepare_render_batch_offline as prep
+
+ITEM = {
+    "content_id": "daas-tech-20261120-01", "channel": "DAAS-Tech",
+    "script_path": "scripts/daas-tech-20261120-01.md",
+    "source_urls": ["https://example.org/reference"],
+    "script_editorial_approved": True, "visual_rights_verified": True,
+    "render_attempts": 0
+}
+RESOURCES = {
+    "verified_at": "2026-11-22T18:00:00Z", "billing_month": "2026-11",
+    "net_billable_usd": 0, "remaining_included_compute_usd": 1,
+    "remaining_storage_bytes": 10000000, "enforced_spending_limit_usd": 10
+}
+def selected():
+    return {"selected": [{"content_id": ITEM["content_id"]}]}
+
+class PrepareRenderTests(unittest.TestCase):
+    def call(self, item=None, jobs=None, resources=None):
+        manifest = {"items": [ITEM if item is None else item]}
+        with patch.object(prep, "plan", return_value=selected()):
+            return prep.prepare(manifest, [], [] if jobs is None else jobs,
+                                RESOURCES if resources is None else resources)
+
+    def test_dry_run_never_dispatches_or_publishes(self):
+        result = self.call()
+        self.assertTrue(result["dry_run"])
+        self.assertFalse(result["cloud_job_triggered"])
+        self.assertFalse(result["publishing_authorized"])
+        self.assertEqual(result["inventory_cap"], 21)
+        self.assertEqual(len(result["candidates"]), 1)
+        self.assertEqual(result["candidates"][0]["action"], "MANUAL_DISPATCH_REVIEW")
+
+    def test_active_jobs_block(self):
+        for status in ("queued", "in_progress", "waiting", "pending", "requested"):
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                self.call(jobs=[{"status": status}])
+
+    def test_unverified_resources_block(self):
+        for key, value in (
+            ("verified_at", None), ("billing_month", "2026-10"),
+            ("net_billable_usd", 0.01), ("remaining_included_compute_usd", 0),
+            ("remaining_storage_bytes", 0), ("enforced_spending_limit_usd", 11)
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.call(resources={**RESOURCES, key: value})
+
+    def test_editorial_and_rights_block(self):
+        for key in ("script_editorial_approved", "visual_rights_verified"):
+            with self.subTest(key=key):
+                result = self.call(item={**ITEM, key: False})
+                self.assertEqual(result["candidates"], [])
+
+    def test_missing_sources_and_script_block(self):
+        for key, value in (("source_urls", []), ("script_path", "")):
+            with self.subTest(key=key):
+                self.assertEqual(self.call(item={**ITEM, key: value})["candidates"], [])
+
+    def test_retry_limit_blocks(self):
+        self.assertEqual(self.call(item={**ITEM, "render_attempts": 2})["candidates"], [])
+
+if __name__ == "__main__":
+    unittest.main()
