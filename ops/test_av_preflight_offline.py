@@ -56,6 +56,13 @@ class AVPreflightTests(unittest.TestCase):
         metadata["format"]["duration"] = "181"
         self.assertFalse(self.inspect(metadata)["technical_pass"])
 
+    def test_nonfinite_duration_fails(self):
+        for value in ("nan", "inf", "-inf"):
+            with self.subTest(value=value):
+                metadata = probe()
+                metadata["format"]["duration"] = value
+                self.assertFalse(self.inspect(metadata)["technical_pass"])
+
     def test_no_audio_fails(self):
         metadata = probe()
         metadata["streams"] = metadata["streams"][:1]
