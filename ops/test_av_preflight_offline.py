@@ -22,12 +22,16 @@ def ffmpeg_result(i="-16.0", tp="-2.0"):
 class AVPreflightTests(unittest.TestCase):
     def inspect(self, metadata, audio=None):
         with patch.object(av, "command", return_value=SimpleNamespace(stdout=json.dumps(metadata))), \
-             patch.object(av.subprocess, "run", return_value=audio or ffmpeg_result()):
+             patch.object(av.subprocess, "run", return_value=audio or ffmpeg_result()), \
+             patch.object(av, "fingerprint", return_value="a" * 64), \
+             patch.object(av.Path, "stat", return_value=SimpleNamespace(st_size=1234)) :
             return av.inspect("fixture.mp4")
 
     def test_technical_pass_never_grants_editorial_approval(self):
         result = self.inspect(probe())
         self.assertTrue(result["technical_pass"])
+        self.assertEqual(result["sha256"], "a" * 64)
+        self.assertEqual(result["bytes"], 1234)
         for gate in ("editorial_approved", "mobile_preview_approved",
                      "caption_safe_zone_approved", "publish_authorized"):
             self.assertFalse(result[gate])
