@@ -35,8 +35,18 @@ class ReconcileTests(unittest.TestCase):
 
     def test_verified_future_nine_am_slot(self):
         r = reconcile(manifest(), [post()], NOW)
-        self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 1)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 0)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["provider_nine_am_present"], 1)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["approved_future_scheduled"], 0)
         self.assertEqual(r["slots"]["DAAS-Tech"]["future_scheduled"], 1)
+
+    def test_approved_hashed_slot_counts(self):
+        m = manifest()
+        m["items"][0]["status"] = "SCHEDULED"
+        m["items"][0]["publish_authorized"] = True
+        r = reconcile(m, [post()], NOW)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 1)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["approved_future_scheduled"], 1)
 
     def test_wrong_channel_is_error(self):
         r = reconcile(manifest(), [post(channel="DAAS-Luxury")], NOW)
