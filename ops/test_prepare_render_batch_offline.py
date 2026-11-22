@@ -16,7 +16,7 @@ RESOURCES = {
     "verified_at": datetime.now(timezone.utc).isoformat(), "billing_month": datetime.now(timezone.utc).strftime("%Y-%m"),
     "net_billable_usd": 0, "remaining_included_compute_usd": 1,
     "remaining_storage_bytes": 10000000, "enforced_spending_limit_usd": 10,
-    "next_job_estimated_compute_usd": 0.2, "next_job_estimated_storage_bytes": 2000000
+    "next_job_estimated_compute_usd": 0.2, "next_job_estimated_storage_bytes": 2000000,\n    "repository_jobs_reconciled": True
 }
 def selected():
     return {"selected": [{"content_id": ITEM["content_id"]}]}
@@ -37,7 +37,7 @@ class PrepareRenderTests(unittest.TestCase):
         self.assertEqual(len(result["candidates"]), 1)
         self.assertEqual(result["candidates"][0]["action"], "MANUAL_DISPATCH_REVIEW")
 
-    def test_active_jobs_block(self):
+    def test_unverified_repository_job_listing_blocks(self):\n        with self.assertRaisesRegex(ValueError, "repository-wide"):\n            self.call(resources={**RESOURCES, "repository_jobs_reconciled": False})\n        with self.assertRaisesRegex(ValueError, "repository-wide"):\n            self.call(resources={k: v for k, v in RESOURCES.items() if k != "repository_jobs_reconciled"})\n\n    def test_malformed_job_snapshot_blocks(self):\n        with self.assertRaisesRegex(ValueError, "Malformed"):\n            self.call(jobs=[{"id": 123}])\n\n    def test_active_jobs_block(self):
         for status in ("queued", "in_progress", "waiting", "pending", "requested"):
             with self.subTest(status=status), self.assertRaises(ValueError):
                 self.call(jobs=[{"status": status}])
