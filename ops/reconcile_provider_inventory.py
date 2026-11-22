@@ -84,9 +84,12 @@ def reconcile(manifest, posts, now):
             if post.get("status") in ACTIVE and (post.get("content_id") in duplicated_content
                                                   or post.get("media_sha256") in duplicated_hashes):
                 errors.append({"post_id": post.get("id"), "reason": "duplicate_active_inventory_identity"})
-        approved_future.clear()
-        # Fail closed for this snapshot: duplicates need explicit reconciliation
-        # before any scheduled post may be counted as approved inventory.
+        # Isolate conflicting identities: unrelated approved slots remain valid.
+        for channel in CHANNELS:
+            approved_future[channel] = [(dt, pid) for dt, pid in approved_future[channel]
+                if not any(p.get("id") == pid and
+                    (p.get("content_id") in duplicated_content or p.get("media_sha256") in duplicated_hashes)
+                    for p in posts)]
     slots = {}
     for channel in CHANNELS:
         times = defaultdict(list)
