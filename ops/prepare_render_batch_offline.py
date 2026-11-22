@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Fail-closed manifest render dispatch preparation; never starts compute."""
+import argparse
+import json
+from pathlib import Path
+from plan_bounded_production import plan
+
+def prepare(manifest, posts, jobs, resources):
+    if any(j.get("status") in ("queued", "in_progress", "waiting", "pending", "requested") for j in jobs):
+        raise ValueError("Active render job exists; do not start another batch")
+    if not resources.get("verified_at") or resources.get("billing_month") != "2026-11":
+        raise ValueError("Current-month live billing verification required")
+    if resources.get("net_billable_usd") is None or resources["net_billable_usd"] != 0:
+        raise ValueError("Zero paid spend not verified")
+    if resources.get("remaining_included_compute_usd") is None or resources["remaining_included_compute_usd"] <= 0:
+        raise ValueError("Included compute headroom not verified")
+    if resources.get("remaining_storage_bytes") is None or resources["remaining_storage_bytes"] <= 0:
+        raise ValueError("Storage byte headroom not verified")
+    if resources.get("enforced_spending_limit_usd") is None or resources["enforced_spending_limit_usd"] > 10:
+        raise ValueError("GitHub spending ceiling not verified")
+    result = plan(manifest, posts)
+    by_id = {x["content_id"]: x for x in manifest["items"]}
+    candidates = []
+    for candidate in result["selected"]:
+        item = by_id[candidate["content_id"]]
+        if not item.get("script_path") or not item.get("source_urls"):
+            continue
+        if item.get("script_editorial_approved") is not True or item.get("visual_rights_verified") is not True:
+            continue
+        if item.get("render_attempts", 0) > 1:
+            continue
+        candidates.append({"content_id": item["content_id"], "channel": item["channel"],
+                           "script_path": item["script_path"], "action": "MANUAL_DISPATCH_REVIEW"})
+    return {"dry_run": True, "cloud_job_triggered": False, "publishing_authorized": False,
+            "candidates": candidates[:1], "inventory_cap": 21,
+            "blocked_without_approval": len(result["selected"]) - len(candidates)}
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--provider-snapshot", required=True)
+    ap.add_argument("--jobs-snapshot", required=True)
+    ap.add_argument("--resource-snapshot", required=True)
+    args = ap.parse_args()
+    read = lambda p: json.loads(Path(p).read_text())
+    print(json.dumps(prepare(read(args.manifest), read(args.provider_snapshot)["posts"],
+                             read(args.jobs_snapshot)["jobs"], read(args.resource_snapshot)), indent=2))
+
+if __name__ == "__main__":
+    main()
