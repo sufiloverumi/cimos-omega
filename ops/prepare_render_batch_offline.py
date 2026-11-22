@@ -3,12 +3,22 @@
 import argparse
 import json
 from pathlib import Path
-from plan_bounded_production import plan
+try:
+    from .plan_bounded_production import plan
+except ImportError:  # Support direct invocation: python ops/prepare_render_batch_offline.py
+    from plan_bounded_production import plan
 
 def prepare(manifest, posts, jobs, resources):
     if any(j.get("status") in ("queued", "in_progress", "waiting", "pending", "requested") for j in jobs):
         raise ValueError("Active render job exists; do not start another batch")
-    if not resources.get("verified_at") or resources.get("billing_month") != "2026-11":
+    from datetime import datetime, timezone
+    try:
+        checked = datetime.fromisoformat(resources["verified_at"].replace("Z", "+00:00"))
+        now = datetime.now(timezone.utc)
+        fresh = checked.tzinfo is not None and 0 <= (now - checked).total_seconds() <= 3600
+    except (KeyError, AttributeError, TypeError, ValueError):
+        fresh = False
+    if not fresh or resources.get("billing_month") != now.strftime("%Y-%m"):
         raise ValueError("Current-month live billing verification required")
     if resources.get("net_billable_usd") is None or resources["net_billable_usd"] != 0:
         raise ValueError("Zero paid spend not verified")
