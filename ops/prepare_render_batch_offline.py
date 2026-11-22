@@ -45,7 +45,14 @@ def prepare(manifest, posts, jobs, resources):
             continue
         if item.get("script_editorial_approved") is not True or item.get("visual_rights_verified") is not True:
             continue
-        if item.get("render_attempts", 0) > 1:
+        # Do not rerender delivered candidates, including the successful Facts canary.
+        # Missing or malformed attempt counters cannot be treated as a fresh attempt.
+        attempts = item.get("render_attempts")
+        if type(attempts) is not int or attempts < 0 or attempts > 1:
+            continue
+        if item.get("status") not in ("SCRIPT_APPROVED", "RENDER_READY"):
+            continue
+        if item.get("render_artifact_id") or item.get("media_sha256") or item.get("r2_public_url"):
             continue
         candidates.append({"content_id": item["content_id"], "channel": item["channel"],
                            "script_path": item["script_path"], "action": "MANUAL_DISPATCH_REVIEW"})
