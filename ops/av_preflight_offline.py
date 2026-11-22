@@ -37,7 +37,7 @@ def inspect(path):
             problems.append("video pixel format must be yuv420p for mobile compatibility")
     try:
         duration = float(probe.get("format", {}).get("duration", 0))
-        if not (0 < duration <= 180):
+        if not (math.isfinite(duration) and 0 < duration <= 180):
             problems.append("video duration must be greater than zero and at most 180 seconds")
     except (ValueError, TypeError):
         problems.append("invalid video duration")
