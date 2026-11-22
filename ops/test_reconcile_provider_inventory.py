@@ -44,9 +44,25 @@ class ReconcileTests(unittest.TestCase):
         m = manifest()
         m["items"][0]["status"] = "SCHEDULED"
         m["items"][0]["publish_authorized"] = True
+        m["items"][0]["media_sha256"] = "a" * 64
         r = reconcile(m, [post()], NOW)
         self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 1)
         self.assertEqual(r["slots"]["DAAS-Tech"]["approved_future_scheduled"], 1)
+
+    def test_missing_manifest_hash_does_not_fill_slot(self):
+        m = manifest()
+        m["items"][0].update(status="SCHEDULED", publish_authorized=True)
+        r = reconcile(m, [post()], NOW)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 0)
+        self.assertIn("manifest_media_hash_missing_or_mismatch",
+                      [e.get("reason") for e in r["errors"] if isinstance(e, dict)])
+
+    def test_mismatched_manifest_hash_does_not_fill_slot(self):
+        m = manifest()
+        m["items"][0].update(status="SCHEDULED", publish_authorized=True,
+                             media_sha256="b" * 64)
+        r = reconcile(m, [post()], NOW)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 0)
 
     def test_wrong_channel_is_error(self):
         r = reconcile(manifest(), [post(channel="DAAS-Luxury")], NOW)
