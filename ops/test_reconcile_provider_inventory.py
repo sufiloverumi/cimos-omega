@@ -74,6 +74,15 @@ class ReconcileTests(unittest.TestCase):
         self.assertIn("duplicate_content_id", reasons)
         self.assertIn("duplicate_media_bytes", reasons)
 
+    def test_duplicate_approved_posts_fail_closed(self):
+        m = manifest()
+        m["items"][0].update(status="SCHEDULED", publish_authorized=True,
+                             media_sha256="a" * 64)
+        r = reconcile(m, [post(), post("p2", scheduled_at="2026-11-23T17:00:00Z")], NOW)
+        self.assertEqual(r["slots"]["DAAS-Tech"]["nine_am_filled"], 0)
+        self.assertIn("duplicate_active_inventory_identity",
+                      [e.get("reason") for e in r["errors"] if isinstance(e, dict)])
+
     def test_same_channel_time_collision(self):
         r = reconcile(manifest(), [post(), post("p2")], NOW)
         self.assertIn("same_channel_slot_collision",
