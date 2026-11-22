@@ -62,7 +62,8 @@ def reconcile(manifest, posts, now):
                             and items_by_id[cid].get("status") == "SCHEDULED"
                             and items_by_id[cid].get("publish_authorized") is True
                             and isinstance(digest, str) and len(digest) == 64
-                            and all(c in "0123456789abcdef" for c in digest)):
+                            and all(c in "0123456789abcdef" for c in digest)
+                            and items_by_id[cid].get("media_sha256") == digest):
                         approved_future[channel].append((scheduled, pid))
             except (KeyError, ValueError, AttributeError):
                 warnings.append({"post_id": pid, "reason": "invalid_schedule"})
@@ -91,6 +92,14 @@ def reconcile(manifest, posts, now):
                           "future_scheduled": len(future[channel]),
                           "provider_nine_am_present": len(provider_occupied),
                           "approved_future_scheduled": len(approved_future[channel])}
+    # A provider-supplied digest alone is not trusted: it must match the
+    # independently recorded manifest fingerprint before a slot counts.
+    for post in posts:
+        cid = post.get("content_id")
+        if post.get("status") in ACTIVE and cid in ids and items_by_id[cid].get("publish_authorized") is True:
+            if not items_by_id[cid].get("media_sha256") or items_by_id[cid].get("media_sha256") != post.get("media_sha256"):
+                errors.append({"post_id": post.get("id"), "content_id": cid,
+                               "reason": "manifest_media_hash_missing_or_mismatch"})
     manifest_ids = [item.get("content_id") for item in manifest["items"]]
     if len(manifest_ids) != len(set(manifest_ids)):
         errors.append("duplicate_manifest_content_ids")
