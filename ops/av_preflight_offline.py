@@ -23,7 +23,7 @@ def inspect(path):
         v=video[0]
         for key,expected in (("codec_name","h264"),("width",1080),("height",1920)):
             if v.get(key)!=expected: problems.append(f"{key}: expected {expected}, got {v.get(key)}")
-        if v.get("sample_aspect_ratio") not in ("1:1",None):
+        if v.get("sample_aspect_ratio") != "1:1":
             problems.append("sample aspect ratio must be 1:1")
         rate=v.get("avg_frame_rate","0/1")
         try:
