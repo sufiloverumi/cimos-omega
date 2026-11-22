@@ -23,6 +23,7 @@ def reconcile(manifest, posts, now):
     ids = set(items_by_id)
     errors, warnings = [], []
     future = defaultdict(list)
+    approved_future = defaultdict(list)
     seen_provider = set()
     seen_content = defaultdict(list)
     seen_hash = defaultdict(list)
@@ -57,6 +58,12 @@ def reconcile(manifest, posts, now):
                 scheduled = scheduled_raw.astimezone(PACIFIC)
                 if scheduled > now:
                     future[channel].append((scheduled, pid))
+                    if (cid in ids and items_by_id[cid].get("channel") == channel
+                            and items_by_id[cid].get("status") == "SCHEDULED"
+                            and items_by_id[cid].get("publish_authorized") is True
+                            and isinstance(digest, str) and len(digest) == 64
+                            and all(c in "0123456789abcdef" for c in digest)):
+                        approved_future[channel].append((scheduled, pid))
             except (KeyError, ValueError, AttributeError):
                 warnings.append({"post_id": pid, "reason": "invalid_schedule"})
         if post.get("status") == "sent" and not post.get("publication_url"):
@@ -76,11 +83,14 @@ def reconcile(manifest, posts, now):
             if len(pids) > 1:
                 warnings.append({"channel": channel, "scheduled_at": timestamp,
                                  "post_ids": pids, "reason": "same_channel_slot_collision"})
-        occupied = {dt.date().isoformat() for dt, _ in future[channel] if dt.hour == 9 and dt.minute == 0}
+        occupied = {dt.date().isoformat() for dt, _ in approved_future[channel] if dt.hour == 9 and dt.minute == 0}
+        provider_occupied = {dt.date().isoformat() for dt, _ in future[channel] if dt.hour == 9 and dt.minute == 0}
         days = [(now + timedelta(days=n)).date().isoformat() for n in range(1, 8)]
         slots[channel] = {"nine_am_filled": sum(d in occupied for d in days),
                           "missing_dates": [d for d in days if d not in occupied],
-                          "future_scheduled": len(future[channel])}
+                          "future_scheduled": len(future[channel]),
+                          "provider_nine_am_present": len(provider_occupied),
+                          "approved_future_scheduled": len(approved_future[channel])}
     manifest_ids = [item.get("content_id") for item in manifest["items"]]
     if len(manifest_ids) != len(set(manifest_ids)):
         errors.append("duplicate_manifest_content_ids")
