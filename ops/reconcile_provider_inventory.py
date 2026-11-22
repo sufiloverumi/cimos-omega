@@ -43,6 +43,8 @@ def reconcile(manifest, posts, now):
             seen_content[cid].append(pid)
             if items_by_id[cid].get("channel") != channel:
                 errors.append({"post_id": pid, "content_id": cid, "reason": "manifest_channel_mismatch"})
+            if post.get("status") in ACTIVE and (items_by_id[cid].get("status") != "SCHEDULED" or not items_by_id[cid].get("publish_authorized", False)):
+                errors.append({"post_id": pid, "content_id": cid, "reason": "active_post_without_manifest_publish_approval"})
         if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             warnings.append({"post_id": pid, "reason": "media_hash_unverified"})
         else:
@@ -76,6 +78,11 @@ def reconcile(manifest, posts, now):
         slots[channel] = {"nine_am_filled": sum(d in occupied for d in days),
                           "missing_dates": [d for d in days if d not in occupied],
                           "future_scheduled": len(future[channel])}
+    manifest_ids = [item.get("content_id") for item in manifest["items"]]
+    if len(manifest_ids) != len(set(manifest_ids)):
+        errors.append("duplicate_manifest_content_ids")
+    if any(item.get("channel") not in CHANNELS for item in manifest["items"]):
+        errors.append("unknown_manifest_channel")
     outstanding = sum(item.get("status") in OUTSTANDING for item in manifest["items"])
     # Provider-scheduled records without an approved manifest identity cannot be
     # counted as approved inventory; flag them rather than inventing approval.
