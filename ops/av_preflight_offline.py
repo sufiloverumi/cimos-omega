@@ -31,6 +31,15 @@ def inspect(path):
             if d==0 or abs(n/d-30)>0.01: problems.append("frame rate must be 30fps")
         except (ValueError,ZeroDivisionError):
             problems.append("invalid frame rate")
+    if video:
+        if video[0].get("pix_fmt") not in ("yuv420p",):
+            problems.append("video pixel format must be yuv420p for mobile compatibility")
+    try:
+        duration = float(probe.get("format", {}).get("duration", 0))
+        if not (0 < duration <= 180):
+            problems.append("video duration must be greater than zero and at most 180 seconds")
+    except (ValueError, TypeError):
+        problems.append("invalid video duration")
     if audio and audio[0].get("codec_name")!="aac":
         problems.append("audio must be AAC")
     # loudnorm analysis uses a full decode; do not treat absence of measurements as success.
