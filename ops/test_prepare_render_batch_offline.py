@@ -10,7 +10,7 @@ ITEM = {
     "script_path": "scripts/daas-tech-20261120-01.md",
     "source_urls": ["https://example.org/reference"],
     "script_editorial_approved": True, "visual_rights_verified": True,
-    "render_attempts": 0
+    "render_attempts": 0, "status": "SCRIPT_APPROVED"
 }
 RESOURCES = {
     "verified_at": datetime.now(timezone.utc).isoformat(), "billing_month": datetime.now(timezone.utc).strftime("%Y-%m"),
@@ -66,6 +66,15 @@ class PrepareRenderTests(unittest.TestCase):
     def test_missing_sources_and_script_block(self):
         for key, value in (("source_urls", []), ("script_path", "")):
             with self.subTest(key=key):
+                self.assertEqual(self.call(item={**ITEM, key: value})["candidates"], [])
+
+    def test_delivered_media_and_invalid_attempts_block(self):
+        for key, value in (("render_artifact_id", "14610328278"),
+                           ("media_sha256", "a" * 64),
+                           ("r2_public_url", "https://example.org/video.mp4"),
+                           ("render_attempts", None), ("render_attempts", -1),
+                           ("render_attempts", True), ("status", "RENDERED_REVIEW_REQUIRED")):
+            with self.subTest(key=key, value=value):
                 self.assertEqual(self.call(item={**ITEM, key: value})["candidates"], [])
 
     def test_retry_limit_blocks(self):
