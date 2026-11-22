@@ -9,7 +9,7 @@ except ImportError:  # Support direct invocation: python ops/prepare_render_batc
     from plan_bounded_production import plan
 
 def prepare(manifest, posts, jobs, resources):
-    if any(j.get("status") in ("queued", "in_progress", "waiting", "pending", "requested") for j in jobs):
+    # An empty jobs list is not proof that all repository runs were inspected.\n    if resources.get("repository_jobs_reconciled") is not True:\n        raise ValueError("Complete repository-wide in-flight jobs reconciliation required")\n    if not isinstance(jobs, list) or any(not isinstance(j, dict) or "status" not in j for j in jobs):\n        raise ValueError("Malformed or incomplete jobs snapshot")\n    if any(j.get("status") in ("queued", "in_progress", "waiting", "pending", "requested") for j in jobs):
         raise ValueError("Active render job exists; do not start another batch")
     from datetime import datetime, timezone
     try:
