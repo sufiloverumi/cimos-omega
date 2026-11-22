@@ -75,6 +75,18 @@ def reconcile(manifest, posts, now):
     for digest, pids in seen_hash.items():
         if len(pids) > 1:
             warnings.append({"sha256": digest, "post_ids": pids, "reason": "duplicate_media_bytes"})
+    # A repeated content identity or byte-identical video must never fill
+    # multiple approved slots, even if Buffer reports separate post IDs.
+    duplicated_content = {cid for cid, pids in seen_content.items() if len(pids) > 1}
+    duplicated_hashes = {digest for digest, pids in seen_hash.items() if len(pids) > 1}
+    if duplicated_content or duplicated_hashes:
+        for post in posts:
+            if post.get("status") in ACTIVE and (post.get("content_id") in duplicated_content
+                                                  or post.get("media_sha256") in duplicated_hashes):
+                errors.append({"post_id": post.get("id"), "reason": "duplicate_active_inventory_identity"})
+        approved_future.clear()
+        # Fail closed for this snapshot: duplicates need explicit reconciliation
+        # before any scheduled post may be counted as approved inventory.
     slots = {}
     for channel in CHANNELS:
         times = defaultdict(list)
