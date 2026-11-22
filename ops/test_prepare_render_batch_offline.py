@@ -14,7 +14,8 @@ ITEM = {
 RESOURCES = {
     "verified_at": "2026-11-22T18:00:00Z", "billing_month": "2026-11",
     "net_billable_usd": 0, "remaining_included_compute_usd": 1,
-    "remaining_storage_bytes": 10000000, "enforced_spending_limit_usd": 10
+    "remaining_storage_bytes": 10000000, "enforced_spending_limit_usd": 10,
+    "next_job_estimated_compute_usd": 0.2, "next_job_estimated_storage_bytes": 2000000
 }
 def selected():
     return {"selected": [{"content_id": ITEM["content_id"]}]}
@@ -44,7 +45,11 @@ class PrepareRenderTests(unittest.TestCase):
         for key, value in (
             ("verified_at", None), ("billing_month", "2026-10"),
             ("net_billable_usd", 0.01), ("remaining_included_compute_usd", 0),
-            ("remaining_storage_bytes", 0), ("enforced_spending_limit_usd", 11)
+            ("remaining_storage_bytes", 0), ("enforced_spending_limit_usd", 11),
+            ("next_job_estimated_compute_usd", None),
+            ("next_job_estimated_compute_usd", 2),
+            ("next_job_estimated_storage_bytes", None),
+            ("next_job_estimated_storage_bytes", 20000000)
         ):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 self.call(resources={**RESOURCES, key: value})
