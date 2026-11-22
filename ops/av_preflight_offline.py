@@ -2,6 +2,7 @@
 """Offline technical AV preflight. Never grants editorial or publishing approval."""
 import argparse
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -55,8 +56,11 @@ def inspect(path):
             measurements=json.loads(matches[-1])
             integrated=float(measurements["input_i"])
             peak=float(measurements["input_tp"])
-            if not (-19<=integrated<=-12): problems.append("integrated loudness outside -19 to -12 LUFS")
-            if peak > -1: problems.append("true peak exceeds -1 dBTP")
+            if not math.isfinite(integrated) or not math.isfinite(peak):
+                problems.append("non-finite loudness measurements")
+            else:
+                if not (-19<=integrated<=-12): problems.append("integrated loudness outside -19 to -12 LUFS")
+                if peak > -1: problems.append("true peak exceeds -1 dBTP")
         except (ValueError,KeyError,TypeError):
             problems.append("invalid loudness measurements")
     else: problems.append("missing loudness measurements")
