@@ -16,7 +16,8 @@ class AVGateTests(unittest.TestCase):
             {"codec_type": "video", "codec_name": "h264", "pix_fmt": "yuv420p",
              "width": 1080, "height": 1920, "sample_aspect_ratio": "1:1",
              "avg_frame_rate": "30/1"},
-            {"codec_type": "audio", "codec_name": "aac"}]}
+            {"codec_type": "audio", "codec_name": "aac", "sample_rate": "48000", "channels": 2}],
+                      "format": {"duration": "72.0"}}
         self.loudness = {"input_i": "-15.0", "input_tp": "-2.0"}
 
     def test_valid_metadata_passes_technical_gate_only(self):
@@ -39,6 +40,18 @@ class AVGateTests(unittest.TestCase):
         del self.probe["streams"][0]["sample_aspect_ratio"]
         self.assertIn("invalid_sample_aspect_ratio",
                       verify(self.media, self.probe, self.loudness)["errors"])
+
+    def test_missing_duration_fails(self):
+        del self.probe["format"]["duration"]
+        self.assertIn("missing_media_duration", verify(self.media, self.probe, self.loudness)["errors"])
+
+    def test_nonfinite_duration_fails(self):
+        self.probe["format"]["duration"] = "nan"
+        self.assertIn("invalid_media_duration", verify(self.media, self.probe, self.loudness)["errors"])
+
+    def test_missing_audio_channels_fails(self):
+        del self.probe["streams"][1]["channels"]
+        self.assertIn("missing_audio_stream_parameters", verify(self.media, self.probe, self.loudness)["errors"])
 
     def test_missing_media_fails(self):
         self.media.unlink()
