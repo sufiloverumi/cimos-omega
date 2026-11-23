@@ -28,6 +28,12 @@ def reconcile(manifest, content_id, probe, *, media_sha256=None):
             issues.append("manifest_media_hash_missing")
         elif item["media_sha256"] != media_sha256:
             issues.append("manifest_media_hash_mismatch")
+        if isinstance(media_sha256, str) and re.fullmatch(r"[0-9a-f]{64}", media_sha256):
+            collisions = [other for other in items if isinstance(other, dict)
+                          and other.get("content_id") != content_id
+                          and other.get("media_sha256") == media_sha256]
+            if collisions:
+                issues.append("media_hash_reused_by_other_content_id")
     result["issues"] = issues
     result["technical_pass"] = not issues
     result["publication_authorized"] = False
