@@ -17,7 +17,7 @@ EXPECTED_CHANNELS = frozenset((
 
 def _rate(value):
     try:
-        numerator, denominator = str(value).split("/")
+        numerator, denominator = str(value).replace(":", "/").split("/")
         a, b = int(numerator), int(denominator)
         return a / b if b else None
     except (TypeError, ValueError):
