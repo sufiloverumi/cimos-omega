@@ -12,7 +12,7 @@ CHANNEL_CAPS = {
     "DAAS-Tech": 5, "DAAS-Luxury": 5, "DAAS-Finance": 5,
     "DAAS-Business": 2, "The Money Systems": 2, "DAAS-Facts": 2,
 }
-READY = {"RENDER_APPROVED", "READY_TO_RENDER"}
+READY = {"SCRIPT_APPROVED", "RENDER_READY"}
 
 def plan(backlog, provider, jobs, resources):
     items = backlog["items"]
@@ -32,7 +32,7 @@ def plan(backlog, provider, jobs, resources):
         return {"dispatch_allowed": False, "reason": "duplicate_active_content_ids"}
     outstanding = set(active)
     for item in items:
-        if item["status"] in {"RENDERED_REVIEW_REQUIRED", "RENDER_APPROVED", "READY_TO_RENDER", "RENDERING", "READY_TO_SCHEDULE"}:
+        if item["status"] in {"RENDERED_REVIEW_REQUIRED", "SCRIPT_APPROVED", "RENDER_READY", "RENDERING", "READY_TO_SCHEDULE", "SCHEDULED"}:
             outstanding.add(item["content_id"])
     if len(outstanding) >= 21:
         return {"dispatch_allowed": False, "reason": "inventory_cap_reached"}
@@ -50,7 +50,7 @@ def plan(backlog, provider, jobs, resources):
             continue
         if not item.get("script_path") or not item.get("source_urls"):
             continue
-        if item.get("render_attempts", 0) > 1 or item.get("publish_authorized") is True:
+        if type(item.get("render_attempts")) is not int or not 0 <= item["render_attempts"] <= 1 or item.get("publish_authorized") is True:\n            continue\n        if any(item.get(k) for k in ("media_url", "r2_public_url", "render_artifact_id", "media_sha256")):
             continue
         eligible.append(item)
     if not eligible:
