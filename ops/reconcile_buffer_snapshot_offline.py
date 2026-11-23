@@ -39,6 +39,8 @@ def reconcile(backlog, snapshot, now):
     if len(post_ids) != len(set(post_ids)):
         raise ValueError("duplicate Buffer post ID")
     by_id = {x["content_id"]: x for x in backlog["items"]}
+    active_content_ids = defaultdict(list)
+    missing_identity = []
     issues, occupied, hashes, sources, sent_ids = [], defaultdict(list), defaultdict(list), defaultdict(list), []
     for p in posts:
         channel = channel_map.get(p.get("channelId"))
@@ -48,6 +50,11 @@ def reconcile(backlog, snapshot, now):
         cid = p.get("content_id")
         if cid and (cid not in by_id or by_id[cid]["channel"] != channel):
             issues.append({"post_id":p["id"],"reason":"unknown or wrong-channel content ID"})
+        if status in ACTIVE:
+            if not cid:
+                missing_identity.append(p["id"])
+            else:
+                active_content_ids[cid].append(p["id"])
         h = p.get("media_sha256")
         if h: hashes[h].append(p["id"])
         for a in p.get("assets", []):
@@ -60,6 +67,11 @@ def reconcile(backlog, snapshot, now):
             due = dt.datetime.fromisoformat(p["dueAt"].replace("Z","+00:00"))
             if due.tzinfo is None: raise ValueError("naive dueAt")
             occupied[(channel,due.astimezone(PACIFIC).isoformat())].append(p["id"])
+    for post_id in missing_identity:
+        issues.append({"post_id":post_id,"reason":"active post missing authoritative content ID"})
+    for cid, post_ids_for_cid in active_content_ids.items():
+        if len(post_ids_for_cid)>1:
+            issues.append({"reason":"duplicate active content ID","content_id":cid,"post_ids":post_ids_for_cid})
     for kind, grouping in (("hash",hashes),("source",sources)):
         for key, value in grouping.items():
             if len(value)>1:
