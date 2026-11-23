@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from urllib.parse import urlsplit
 from pathlib import Path
 try:
     from .plan_bounded_production import plan
@@ -47,7 +48,11 @@ def prepare(manifest, posts, jobs, resources):
     candidates = []
     for candidate in result["selected"]:
         item = by_id[candidate["content_id"]]
-        if not item.get("script_path") or not item.get("source_urls"):
+        script_path = item.get("script_path")
+        source_urls = item.get("source_urls")
+        if not isinstance(script_path, str) or not script_path.startswith("scripts/") or not script_path.endswith(".md") or ".." in Path(script_path).parts:
+            continue
+        if not isinstance(source_urls, list) or not source_urls or any(not isinstance(url, str) or urlsplit(url).scheme != "https" or not urlsplit(url).hostname for url in source_urls):
             continue
         if item.get("script_editorial_approved") is not True or item.get("visual_rights_verified") is not True:
             continue
