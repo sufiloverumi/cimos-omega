@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Read-only DAAS FIFO inventory planner. Never schedules, renders or approves media."""
+import argparse
+import datetime as dt
+import json
+from collections import Counter
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+CHANNELS = ("DAAS-Tech", "DAAS-Luxury", "DAAS-Finance",
+            "DAAS-Business", "The Money Systems", "DAAS-Facts")
+CAP = dict(zip(CHANNELS, (5, 5, 5, 2, 2, 2)))
+READY = {"APPROVED", "QA_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED"}
+
+def plan(queue, now=None):
+    items = queue["items"]
+    ids = [x["content_id"] for x in items]
+    if len(items) != 42 or len(set(ids)) != 42:
+        raise ValueError("authoritative backlog must contain 42 unique IDs")
+    if Counter(x["channel"] for x in items) != Counter({c: 7 for c in CHANNELS}):
+        raise ValueError("backlog channel distribution changed")
+    if any(x.get("publish_authorized") and x.get("status") not in {"APPROVED", "QA_APPROVED", "SCHEDULED"} for x in items):
+        raise ValueError("publication flag contradicts editorial state")
+    selected = []
+    for channel in CHANNELS:
+        fifo = sorted((x for x in items if x["channel"] == channel), key=lambda x: x["sequence"])
+        if [x["sequence"] for x in fifo] != list(range(1, 8)):
+            raise ValueError("invalid FIFO sequence: " + channel)
+        selected.extend(fifo[:CAP[channel]])
+    if len(selected) != 21:
+        raise ValueError("inventory cap mismatch")
+    now = now or dt.datetime.now(ZoneInfo("America/Los_Angeles"))
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone aware")
+    local = now.astimezone(ZoneInfo("America/Los_Angeles"))
+    slots = []
+    for day in range(7):
+        date = local.date() + dt.timedelta(days=day)
+        at = dt.datetime.combine(date, dt.time(9), ZoneInfo("America/Los_Angeles"))
+        if at <= local:
+            continue
+        for channel in CHANNELS:
+            slots.append({"channel": channel, "at": at.isoformat(), "content_id": None,
+                          "provider_confirmed": False})
+    return {"inventory_cap": 21, "selected_ids": [x["content_id"] for x in selected],
+            "review_required": [x["content_id"] for x in selected if x["status"] == "RENDERED_REVIEW_REQUIRED"],
+            "authorized_for_publication": [x["content_id"] for x in selected if x.get("publish_authorized") is True],
+            "slots_unverified": slots,
+            "warning": "Proposed reference slots only. Reconcile both Buffer organizations, sent IDs, media hashes, active GitHub jobs and billing before dispatch."}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--queue", default="ops/daas-production-queue-v1.json")
+    args = parser.parse_args()
+    print(json.dumps(plan(json.loads(Path(args.queue).read_text())), indent=2))
+
+if __name__ == "__main__":
+    main()
