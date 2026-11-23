@@ -50,7 +50,9 @@ def plan(backlog, provider, jobs, resources):
             continue
         if not item.get("script_path") or not item.get("source_urls"):
             continue
-        if type(item.get("render_attempts")) is not int or not 0 <= item["render_attempts"] <= 1 or item.get("publish_authorized") is True:\n            continue\n        if any(item.get(k) for k in ("media_url", "r2_public_url", "render_artifact_id", "media_sha256")):
+        if type(item.get("render_attempts")) is not int or not 0 <= item["render_attempts"] <= 1 or item.get("publish_authorized") is True:
+            continue
+        if any(item.get(k) for k in ("media_url", "r2_public_url", "render_artifact_id", "media_sha256")):
             continue
         eligible.append(item)
     if not eligible:
