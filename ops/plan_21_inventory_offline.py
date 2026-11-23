@@ -21,6 +21,9 @@ def plan(queue, now=None):
         raise ValueError("backlog channel distribution changed")
     if any(x.get("publish_authorized") and x.get("status") not in {"APPROVED", "QA_APPROVED", "SCHEDULED"} for x in items):
         raise ValueError("publication flag contradicts editorial state")
+    hashes = [x.get("media_sha256") for x in items if x.get("media_sha256")]
+    if len(hashes) != len(set(hashes)):
+        raise ValueError("duplicate media SHA-256 across backlog identities")
     selected = []
     for channel in CHANNELS:
         fifo = sorted((x for x in items if x["channel"] == channel), key=lambda x: x["sequence"])
@@ -34,8 +37,10 @@ def plan(queue, now=None):
         raise ValueError("now must be timezone aware")
     local = now.astimezone(ZoneInfo("America/Los_Angeles"))
     slots = []
-    for day in range(7):
+    day = 0
+    while len(slots) < 7 * len(CHANNELS):
         date = local.date() + dt.timedelta(days=day)
+        day += 1
         at = dt.datetime.combine(date, dt.time(9), ZoneInfo("America/Los_Angeles"))
         if at <= local:
             continue
