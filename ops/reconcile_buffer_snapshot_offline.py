@@ -66,7 +66,8 @@ def reconcile(backlog, snapshot, now):
                 continue
             due = dt.datetime.fromisoformat(p["dueAt"].replace("Z","+00:00"))
             if due.tzinfo is None: raise ValueError("naive dueAt")
-            occupied[(channel,due.astimezone(PACIFIC).isoformat())].append(p["id"])
+            if status == "scheduled":
+                occupied[(channel,due.astimezone(PACIFIC).isoformat())].append(p["id"])
     for post_id in missing_identity:
         issues.append({"post_id":post_id,"reason":"active post missing authoritative content ID"})
     for cid, post_ids_for_cid in active_content_ids.items():
@@ -95,7 +96,7 @@ def reconcile(backlog, snapshot, now):
             "confirmed_slots":sum(s["confirmed"] for slots in coverage.values() for s in slots),
             "total_reference_slots":42,
             "safe_to_dispatch":False,
-            "note":"No render or publish approval; hashes/identity absent from provider data remain unverified."}
+            "note":"Coverage counts scheduled provider posts only, not sending or needs_approval. No render or publish approval; hashes/identity absent from provider data remain unverified."}
 
 def main():
     ap=argparse.ArgumentParser()
