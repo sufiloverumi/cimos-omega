@@ -97,6 +97,16 @@ class PrepareRenderTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(self.call(item={**ITEM, key: value})["candidates"], [])
 
+    def test_untrusted_source_urls_and_script_paths_block(self):
+        for key, value in (("source_urls", "https://example.org"),
+                           ("source_urls", ["http://example.org"]),
+                           ("source_urls", ["https:///missing-host"]),
+                           ("script_path", "../scripts/unsafe.md"),
+                           ("script_path", "scripts/../unsafe.md"),
+                           ("script_path", "scripts/not-markdown.txt")):
+            with self.subTest(key=key, value=value):
+                self.assertEqual(self.call(item={**ITEM, key: value})["candidates"], [])
+
     def test_delivered_media_and_invalid_attempts_block(self):
         for key, value in (("render_artifact_id", "14610328278"),
                            ("media_sha256", "a" * 64),
