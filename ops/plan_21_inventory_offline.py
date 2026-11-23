@@ -47,7 +47,17 @@ def plan(queue, now=None):
         for channel in CHANNELS:
             slots.append({"channel": channel, "at": at.isoformat(), "content_id": None,
                           "provider_confirmed": False})
+    # Selection is a planning ceiling, not 21 produced or approved videos.
+    # Fail closed: only explicit editorial authorization counts as publish-ready.
+    approved = [x["content_id"] for x in selected
+                if x.get("publish_authorized") is True and x["status"] in {"APPROVED", "QA_APPROVED"}]
+    outstanding = [x["content_id"] for x in selected
+                   if x["status"] in {"APPROVED", "QA_APPROVED", "SCHEDULED", "RENDERED_REVIEW_REQUIRED"}]
     return {"inventory_cap": 21, "selected_ids": [x["content_id"] for x in selected],
+            "planned_not_produced_count": len(selected) - len(outstanding),
+            "outstanding_candidate_count": len(outstanding),
+            "editorially_authorized_count": len(approved),
+            "editorially_authorized_ids": approved,
             "review_required": [x["content_id"] for x in selected if x["status"] == "RENDERED_REVIEW_REQUIRED"],
             "authorized_for_publication": [x["content_id"] for x in selected if x.get("publish_authorized") is True],
             "slots_unverified": slots,
