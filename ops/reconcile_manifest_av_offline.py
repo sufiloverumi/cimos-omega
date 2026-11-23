@@ -24,7 +24,9 @@ def reconcile(manifest, content_id, probe, *, media_sha256=None):
         import re
         if not isinstance(media_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", media_sha256):
             issues.append("invalid_media_sha256")
-        elif item.get("media_sha256") and item["media_sha256"] != media_sha256:
+        elif not item.get("media_sha256"):
+            issues.append("manifest_media_hash_missing")
+        elif item["media_sha256"] != media_sha256:
             issues.append("manifest_media_hash_mismatch")
     result["issues"] = issues
     result["technical_pass"] = not issues
