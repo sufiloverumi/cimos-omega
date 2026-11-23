@@ -2,6 +2,7 @@
 """Fail-closed manifest render dispatch preparation; never starts compute."""
 import argparse
 import json
+import math
 from pathlib import Path
 try:
     from .plan_bounded_production import plan
@@ -25,21 +26,21 @@ def prepare(manifest, posts, jobs, resources):
         fresh = False
     if not fresh or resources.get("billing_month") != now.strftime("%Y-%m"):
         raise ValueError("Current-month live billing verification required")
-    if resources.get("net_billable_usd") is None or resources["net_billable_usd"] != 0:
+    if type(resources.get("net_billable_usd")) not in (int, float) or not math.isfinite(resources["net_billable_usd"]) or resources["net_billable_usd"] != 0:
         raise ValueError("Zero paid spend not verified")
-    if resources.get("remaining_included_compute_usd") is None or resources["remaining_included_compute_usd"] <= 0:
+    if type(resources.get("remaining_included_compute_usd")) not in (int, float) or not math.isfinite(resources["remaining_included_compute_usd"]) or resources["remaining_included_compute_usd"] <= 0:
         raise ValueError("Included compute headroom not verified")
-    if resources.get("remaining_storage_bytes") is None or resources["remaining_storage_bytes"] <= 0:
+    if type(resources.get("remaining_storage_bytes")) is not int or resources["remaining_storage_bytes"] <= 0:
         raise ValueError("Storage byte headroom not verified")
-    if resources.get("enforced_spending_limit_usd") is None or resources["enforced_spending_limit_usd"] > 10:
+    if type(resources.get("enforced_spending_limit_usd")) not in (int, float) or not math.isfinite(resources["enforced_spending_limit_usd"]) or not 0 <= resources["enforced_spending_limit_usd"] <= 10:
         raise ValueError("GitHub spending ceiling not verified")
     # Remaining free capacity must cover the *estimated next job*, not merely be positive.
     # Unknown estimates fail closed; no paid overage is permitted.
     estimate_compute = resources.get("next_job_estimated_compute_usd")
     estimate_storage = resources.get("next_job_estimated_storage_bytes")
-    if not isinstance(estimate_compute, (int, float)) or not 0 < estimate_compute <= resources["remaining_included_compute_usd"]:
+    if type(estimate_compute) not in (int, float) or not math.isfinite(estimate_compute) or not 0 < estimate_compute <= resources["remaining_included_compute_usd"]:
         raise ValueError("Next render compute estimate missing or exceeds free headroom")
-    if not isinstance(estimate_storage, int) or not 0 < estimate_storage <= resources["remaining_storage_bytes"]:
+    if type(estimate_storage) is not int or not 0 < estimate_storage <= resources["remaining_storage_bytes"]:
         raise ValueError("Next render storage estimate missing or exceeds free headroom")
     result = plan(manifest, posts)
     by_id = {x["content_id"]: x for x in manifest["items"]}
