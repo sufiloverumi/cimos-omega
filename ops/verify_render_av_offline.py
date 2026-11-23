@@ -35,6 +35,21 @@ def verify(media, probe, loudness):
             failures.append("invalid_video_rational")
     if audio and audio[0].get("codec_name") != "aac":
         failures.append("invalid_audio_codec")
+    # A codec-valid file may still be silent, truncated, or lack a usable timeline.
+    try:
+        duration = float(probe.get("format", {}).get("duration"))
+        if not math.isfinite(duration) or duration <= 0:
+            failures.append("invalid_media_duration")
+    except (TypeError, ValueError):
+        failures.append("missing_media_duration")
+    if audio:
+        try:
+            sample_rate = int(audio[0].get("sample_rate"))
+            channels = int(audio[0].get("channels"))
+            if sample_rate < 16000 or channels < 1:
+                failures.append("invalid_audio_stream_parameters")
+        except (TypeError, ValueError):
+            failures.append("missing_audio_stream_parameters")
     if not media.is_file() or media.stat().st_size == 0:
         failures.append("missing_or_empty_media")
         digest = None
