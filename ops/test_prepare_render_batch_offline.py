@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline fail-closed tests for bounded DAAS dispatch; no cloud calls."""
 import unittest
+import math
 from datetime import datetime, timezone, timedelta
 from unittest.mock import patch
 from ops import prepare_render_batch_offline as prep
@@ -16,7 +17,8 @@ RESOURCES = {
     "verified_at": datetime.now(timezone.utc).isoformat(), "billing_month": datetime.now(timezone.utc).strftime("%Y-%m"),
     "net_billable_usd": 0, "remaining_included_compute_usd": 1,
     "remaining_storage_bytes": 10000000, "enforced_spending_limit_usd": 10,
-    "next_job_estimated_compute_usd": 0.2, "next_job_estimated_storage_bytes": 2000000,\n    "repository_jobs_reconciled": True
+    "next_job_estimated_compute_usd": 0.2, "next_job_estimated_storage_bytes": 2000000,
+    "repository_jobs_reconciled": True
 }
 def selected():
     return {"selected": [{"content_id": ITEM["content_id"]}]}
@@ -37,7 +39,17 @@ class PrepareRenderTests(unittest.TestCase):
         self.assertEqual(len(result["candidates"]), 1)
         self.assertEqual(result["candidates"][0]["action"], "MANUAL_DISPATCH_REVIEW")
 
-    def test_unverified_repository_job_listing_blocks(self):\n        with self.assertRaisesRegex(ValueError, "repository-wide"):\n            self.call(resources={**RESOURCES, "repository_jobs_reconciled": False})\n        with self.assertRaisesRegex(ValueError, "repository-wide"):\n            self.call(resources={k: v for k, v in RESOURCES.items() if k != "repository_jobs_reconciled"})\n\n    def test_malformed_job_snapshot_blocks(self):\n        with self.assertRaisesRegex(ValueError, "Malformed"):\n            self.call(jobs=[{"id": 123}])\n\n    def test_active_jobs_block(self):
+    def test_unverified_repository_job_listing_blocks(self):
+        with self.assertRaisesRegex(ValueError, "repository-wide"):
+            self.call(resources={**RESOURCES, "repository_jobs_reconciled": False})
+        with self.assertRaisesRegex(ValueError, "repository-wide"):
+            self.call(resources={k: v for k, v in RESOURCES.items() if k != "repository_jobs_reconciled"})
+
+    def test_malformed_job_snapshot_blocks(self):
+        with self.assertRaisesRegex(ValueError, "Malformed"):
+            self.call(jobs=[{"id": 123}])
+
+    def test_active_jobs_block(self):
         for status in ("queued", "in_progress", "waiting", "pending", "requested"):
             with self.subTest(status=status), self.assertRaises(ValueError):
                 self.call(jobs=[{"status": status}])
@@ -55,6 +67,23 @@ class PrepareRenderTests(unittest.TestCase):
             ("next_job_estimated_storage_bytes", 20000000)
         ):
             with self.subTest(key=key), self.assertRaises(ValueError):
+                self.call(resources={**RESOURCES, key: value})
+
+    def test_nonfinite_and_boolean_resource_values_block(self):
+        for key, value in (
+            ("net_billable_usd", False),
+            ("net_billable_usd", float("nan")),
+            ("remaining_included_compute_usd", float("inf")),
+            ("remaining_included_compute_usd", True),
+            ("remaining_storage_bytes", True),
+            ("enforced_spending_limit_usd", float("nan")),
+            ("enforced_spending_limit_usd", -1),
+            ("next_job_estimated_compute_usd", float("nan")),
+            ("next_job_estimated_compute_usd", float("inf")),
+            ("next_job_estimated_compute_usd", True),
+            ("next_job_estimated_storage_bytes", True),
+        ):
+            with self.subTest(key=key, value=str(value)), self.assertRaises(ValueError):
                 self.call(resources={**RESOURCES, key: value})
 
     def test_editorial_and_rights_block(self):
