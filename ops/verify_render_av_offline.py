@@ -9,6 +9,7 @@ This script does not substitute for editorial, mobile-preview or human listening
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from fractions import Fraction
 
@@ -26,7 +27,7 @@ def verify(media, probe, loudness):
         if v.get("codec_name") != "h264" or v.get("pix_fmt") != "yuv420p":
             failures.append("invalid_video_codec_or_pixel_format")
         try:
-            if Fraction(v.get("sample_aspect_ratio", "0:1").replace(":", "/")) != 1:
+            if Fraction(str(v.get("sample_aspect_ratio") or "0:1").replace(":", "/")) != 1:
                 failures.append("invalid_sample_aspect_ratio")
             if Fraction(v.get("avg_frame_rate", "0/1")) != 30:
                 failures.append("invalid_frame_rate")
@@ -46,9 +47,9 @@ def verify(media, probe, loudness):
     try:
         integrated = float(loudness["input_i"])
         true_peak = float(loudness["input_tp"])
-        if not (-18 <= integrated <= -12):
+        if not math.isfinite(integrated) or not (-18 <= integrated <= -12):
             failures.append("integrated_loudness_out_of_policy")
-        if true_peak > -1:
+        if not math.isfinite(true_peak) or true_peak > -1:
             failures.append("true_peak_out_of_policy")
     except (KeyError, TypeError, ValueError):
         failures.append("missing_measured_loudness")
