@@ -44,7 +44,7 @@ def plan(backlog, provider, jobs, resources):
     for item in items:
         if item["status"] not in READY or item["content_id"] in active:
             continue
-        if counts[item["channel"]] > CHANNEL_CAPS[item["channel"]]:
+        if counts[item["channel"]] >= CHANNEL_CAPS[item["channel"]]:
             continue
         if not (item.get("script_editorial_approved") is True and item.get("visual_rights_verified") is True):
             continue
