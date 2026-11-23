@@ -57,7 +57,7 @@ def plan(backlog, provider, jobs, resources):
         eligible.append(item)
     if not eligible:
         return {"dispatch_allowed": False, "reason": "no_approved_unique_render_candidate", "outstanding": len(outstanding)}
-    eligible.sort(key=lambda i: (counts[i["channel"]], i["sequence"], i["content_id"]))
+    # FIFO is a hard gate: a later item cannot overtake an earlier unpublished identity.\n    # Previously published items are excluded from the outstanding production backlog.\n    eligible = [item for item in eligible if not any(\n        earlier["channel"] == item["channel"]\n        and earlier["sequence"] < item["sequence"]\n        and earlier["status"] not in {"PUBLISHED", "CANCELLED"}\n        for earlier in items\n    )]\n    if not eligible:\n        return {"dispatch_allowed": False, "reason": "fifo_predecessor_not_complete", "outstanding": len(outstanding)}\n    eligible.sort(key=lambda i: (counts[i["channel"]], i["sequence"], i["content_id"]))
     chosen = eligible[0]
     return {"dispatch_allowed": False, "reason": "offline_candidate_only_requires_atomic_lease_and_fresh_provider_check",
             "candidate_content_id": chosen["content_id"], "channel": chosen["channel"], "outstanding": len(outstanding)}
