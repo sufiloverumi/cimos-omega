@@ -1,9 +1,9 @@
 {
-  "schema": 2,
+  "schema": 3,
   "generated": "2026-11-27",
   "publishes": false,
   "r2_base_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/",
-  "evidence_basis": "Channel mapping and R2 base URL supplied by the user as verified historical Buffer evidence (HISTORICAL, not re-verified this session). Filenames occur nowhere in the repo (0 hits on main and 113 branches).",
+  "evidence_basis": "Channel mapping and R2 base URL supplied by the user as verified historical Buffer evidence (HISTORICAL, not re-verified this session). Filenames occur nowhere in the repo (0 hits on main and 113 branches). Buffer post IDs supplied by the user on 2026-11-27 (HISTORICAL, unverified against Buffer).",
   "global_rules": [
     "No publish, no regeneration before retrieval options 1-5 fail.",
     "Reject any file whose sha256 equals another entry's.",
@@ -21,7 +21,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c4b3d8c751bfd0e9baf",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     },
     {
       "filename": "002_government_contracts_for_beginners.mp4",
@@ -34,7 +36,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c77cb4c7286fd0d6ffa",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     },
     {
       "filename": "004_how_to_register_on_sam_gov.mp4",
@@ -47,7 +51,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c792f7f0a6952e8870f",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     },
     {
       "filename": "006_best_password_manager_for_business.mp4",
@@ -60,7 +66,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c7b2f7f0a6952e88805",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     },
     {
       "filename": "003_how_to_calculate_cap_rate.mp4",
@@ -73,7 +81,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c80bc9f3773a1b851ef",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     },
     {
       "filename": "005_business_bank_account_requirements.mp4",
@@ -86,7 +96,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c822f7f0a6952e888bc",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     },
     {
       "filename": "008_dscr_loan_explained.mp4",
@@ -99,7 +111,9 @@
       "reachability": "UNKNOWN",
       "sha256": "UNKNOWN",
       "bytes": "UNKNOWN",
-      "status": "UNKNOWN"
+      "status": "UNKNOWN",
+      "buffer_post_id": "6af52c84bfa789f62104833e",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     }
   ],
   "held_duplicates": [
@@ -109,7 +123,9 @@
       "reason": "Duplicate Money Systems draft of the DAAS-Business video",
       "status": "HOLD_DUPLICATE_PENDING_RECONCILIATION",
       "reconcile_by": "Compare sha256 and Buffer post IDs of both entries; keep the DAAS-Business copy unless the human decides otherwise; never publish both; never redirect to the other channel.",
-      "counts_toward_quota": false
+      "counts_toward_quota": false,
+      "buffer_post_id": "6af52c7dcb4c7286fd0d715f",
+      "buffer_state": "UNKNOWN (not yet read from Buffer)"
     }
   ]
 }

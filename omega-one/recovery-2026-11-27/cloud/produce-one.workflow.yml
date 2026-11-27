@@ -1,0 +1,111 @@
+# PROPOSED, NOT REGISTERED: this file lives outside .github/workflows, so GitHub does not run it.
+# To use it a human copies it to .github/workflows/produce-one.yml in a reviewed PR. Manual dispatch only.
+name: OMEGA Produce One (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "produce (no secrets) or deliver (needs a reviewed produce run)"
+        type: choice
+        options: [produce, deliver]
+        required: true
+      jobs_dir:
+        description: "produce: repo directory of job JSON files (all are produced in ONE job to share setup)"
+        required: false
+        default: "ops/produce_jobs"
+      produce_run_id:
+        description: "deliver: run id of the produce run whose artifact you reviewed"
+        required: false
+      approved_by:
+        description: "deliver: name of the human who watched the video(s)"
+        required: false
+      approval_notes:
+        description: "deliver: what was reviewed"
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: omega-produce-one
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: inputs.phase == 'produce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      JOBS_DIR: ${{ inputs.jobs_dir }}
+      CIMOS_KOKORO_MODEL_PATH: kokoro-v1.0.onnx
+      CIMOS_KOKORO_VOICES_PATH: voices-v1.0.bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install runtime (same sources as daas-cloud-pilot)
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          python -m pip install -e . kokoro-onnx soundfile
+          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+      - name: Produce each job (narrate, render, QA, editorial HOLD)
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          for job in "$JOBS_DIR"/*.json; do
+            [ -e "$job" ] || { echo "NO_JOBS_FOUND in $JOBS_DIR"; exit 1; }
+            id="$(basename "$job" .json)"
+            python -m cimos_control.produce_one produce --job "$job" --out "produced/$id" || rc=1
+          done
+          exit $rc
+      - name: Preserve for editorial review (short retention keeps artifact storage small)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: produced-${{ github.run_id }}
+          path: |
+            produced/*/record.json
+            produced/*/video.mp4
+            produced/*/checkpoint.json
+          retention-days: 2
+          if-no-files-found: warn
+  deliver:
+    if: inputs.phase == 'deliver'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRODUCE_RUN_ID: ${{ inputs.produce_run_id }}
+      APPROVED_BY: ${{ inputs.approved_by }}
+      APPROVAL_NOTES: ${{ inputs.approval_notes }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install and fetch the reviewed artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          gh run download "$PRODUCE_RUN_ID" -n "produced-$PRODUCE_RUN_ID" -D produced
+      - name: Approve (named human, recorded) and deliver with byte read-back
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$APPROVED_BY" && test -n "$APPROVAL_NOTES"
+          for rec in produced/*/record.json; do
+            python -m cimos_control.produce_one approve --record "$rec" --human "$APPROVED_BY" --notes "$APPROVAL_NOTES"
+            python -m cimos_control.produce_one deliver --record "$rec" --execute
+          done
