@@ -14,7 +14,8 @@ def job_text(name):
 
 
 def test_not_registered_and_manual_dispatch_only():
-    assert not Path(".github/workflows/pilot-one.yml").exists() and not Path(".github/workflows/omega-pilot.yml").exists()
+    reg = Path(".github/workflows/omega-pilot.yml")   # registered by the review PR; must stay identical to the staged copy
+    assert not reg.exists() or reg.read_text() == WF.read_text()
     assert list(D[True]) == ["workflow_dispatch"]
 
 

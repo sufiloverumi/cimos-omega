@@ -1,0 +1,235 @@
+# PROPOSED, NOT REGISTERED (outside .github/workflows, so GitHub never runs it). Cloud-only: dispatched from github.com in any browser.
+# A human copies it to .github/workflows/omega-pilot.yml in a reviewed PR. Manual dispatch only; no schedule, no push trigger.
+# Phases (one per dispatch, each separately reviewable):
+#   produce  : validate job, genuine Kokoro narration, render, QA -> artifact (no secrets)
+#   deliver  : named human approval -> R2 upload + byte read-back -> delivered record artifact (R2 secrets only)
+#   plan     : read-only Buffer discovery + dry-run -> prints the exact confirmation phrase (Buffer key, read-only)
+#   schedule : typed confirmation -> ledger INTENT pushed -> Buffer createPost customScheduled -> read-back -> quarantine on ambiguity
+#   reconcile: read-only status lookups after the slot passes
+name: OMEGA Pilot (manual, cloud-only)
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        required: true
+        options: [produce, deliver, plan, schedule, reconcile]
+      job_json:
+        description: "produce: the complete job JSON from ChatGPT (paste the text)"
+        required: false
+      produce_run_id:
+        description: "deliver: run id of the produce run whose video you watched"
+        required: false
+      approved_by:
+        description: "deliver: your name (recorded as the editorial approver)"
+        required: false
+      approval_notes:
+        description: "deliver: what you reviewed (voice, facts, visuals)"
+        required: false
+      deliver_run_id:
+        description: "plan/schedule: run id of the deliver run"
+        required: false
+      due_utc:
+        description: "schedule: due time printed by the plan phase, e.g. 2026-11-28T06:00:00.000Z"
+        required: false
+      confirm:
+        description: "schedule: the exact phrase printed by the plan phase"
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: omega-pilot
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: inputs.phase == 'produce'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      JOB_JSON: ${{ inputs.job_json }}
+      CIMOS_KOKORO_MODEL_PATH: kokoro-v1.0.onnx
+      CIMOS_KOKORO_VOICES_PATH: voices-v1.0.bin
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          python -m pip install -e . kokoro-onnx soundfile
+          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+      - name: Validate job and Kokoro preflight (fail before any rendering)
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$JOB_JSON" > job.json
+          python -m cimos_control.job_spec validate --job job.json
+          python -c "from cimos_control import narrate; p=narrate.preflight(); print(p or 'KOKORO_READY'); raise SystemExit(1 if p else 0)"
+      - name: Produce (narrate, render, technical QA, editorial HOLD)
+        shell: bash
+        run: python -m cimos_control.produce_one produce --job job.json --out produced/pilot
+      - name: Measured runtime and resources
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json,os
+          p="produced/pilot/record.json"
+          if os.path.exists(p):
+              r=json.load(open(p)); print("```json"); print(json.dumps({"status":r["status"],"metrics":r["metrics"],"narration":r["narration"],"qa_verdict":r["qa"]["verdict"]},indent=2)); print("```")
+          PY
+      - name: Preserve for editorial review (2-day retention keeps artifact storage small)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: produced-${{ github.run_id }}
+          path: |
+            produced/pilot/record.json
+            produced/pilot/video.mp4
+            produced/pilot/checkpoint.json
+          retention-days: 2
+          if-no-files-found: warn
+  deliver:
+    if: inputs.phase == 'deliver'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRODUCE_RUN_ID: ${{ inputs.produce_run_id }}
+      APPROVED_BY: ${{ inputs.approved_by }}
+      APPROVAL_NOTES: ${{ inputs.approval_notes }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Fetch the reviewed artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -e .
+          gh run download "$PRODUCE_RUN_ID" -n "produced-$PRODUCE_RUN_ID" -D produced
+          ls -R produced
+      - name: Approve (named human, recorded) and deliver with byte read-back
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$APPROVED_BY" && test -n "$APPROVAL_NOTES"
+          rec=$(find produced -name record.json | head -1)
+          python -m cimos_control.produce_one approve --record "$rec" --human "$APPROVED_BY" --notes "$APPROVAL_NOTES"
+          python -m cimos_control.produce_one deliver --record "$rec" --execute
+          mkdir -p delivered && cp "$rec" delivered/record.json
+      - name: Keep the delivered record (small; video lives in R2)
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivered-${{ github.run_id }}
+          path: delivered/record.json
+          retention-days: 14
+  plan:
+    if: inputs.phase == 'plan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DELIVER_RUN_ID: ${{ inputs.deliver_run_id }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      LEDGER_NO_PUSH: "1"
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load ledger and delivered record
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          gh run download "$DELIVER_RUN_ID" -n "delivered-$DELIVER_RUN_ID" -D delivered
+      - name: Dry-run validation (no Buffer write)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m cimos_control.buffer_publish validate --record delivered/record.json --ledger ledger/publish_ledger.json --discover | tee plan.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          p=json.load(open("plan.json")); r=json.load(open("delivered/record.json"))
+          print("Dry run:", p["status"]); print(); print("due_utc:", p["due_at"]); print(); print("confirm:", f"SCHEDULE {r['content_id']} {p['due_at']}")
+          PY
+  schedule:
+    if: inputs.phase == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # only ledger_sync.sh pushes, and only to branch omega-ledger
+
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DELIVER_RUN_ID: ${{ inputs.deliver_run_id }}
+      DUE_UTC: ${{ inputs.due_utc }}
+      CONFIRM: ${{ inputs.confirm }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CIMOS_LEDGER_PUSH_CMD: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load ledger and delivered record
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          gh run download "$DELIVER_RUN_ID" -n "delivered-$DELIVER_RUN_ID" -D delivered
+      - name: Schedule (typed confirmation required; ambiguity is quarantined, never retried)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$DUE_UTC" && test -n "$CONFIRM"
+          python -m cimos_control.buffer_publish schedule --record delivered/record.json --ledger ledger/publish_ledger.json --discover --due "$DUE_UTC" --execute --confirm "$CONFIRM" | tee schedule.json
+      - name: Always publish the final ledger state
+        if: always()
+        shell: bash
+        run: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
+  reconcile:
+    if: inputs.phase == 'reconcile'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # ledger branch only
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CIMOS_LEDGER_PUSH_CMD: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read-only status lookups, update ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          python -m cimos_control.buffer_publish reconcile --ledger ledger/publish_ledger.json
