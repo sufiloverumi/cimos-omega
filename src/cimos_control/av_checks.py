@@ -1,0 +1,44 @@
+"""One automated audiovisual gate: technical conformity (media_verify) + production AV QA (final_av)."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import subprocess
+
+from .final_av import _measure_clipping_fraction, _measure_fps, analyze_final_av, final_av_gate, parse_integrated_lufs
+from .local_render import probe_output
+from .media_verify import verify
+
+
+def fast_final_av(path: Path, evidence, *, caption_safe_zone: str) -> dict:
+    """Same result as final_av.analyze_final_av, but black/freeze/loudness come from ONE decode pass."""
+    scan = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vf",
+                           "blackdetect=d=0.50:pix_th=0.10,freezedetect=n=-60dB:d=2", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                          check=True, capture_output=True, text=True).stderr
+    fps, lufs, clip = _measure_fps(path), parse_integrated_lufs(scan), _measure_clipping_fraction(path)
+    black = "FAIL" if "black_start:" in scan else "PASS"
+    motion = "FAIL" if "freeze_start:" in scan else "PASS"
+    integrity = "PASS" if evidence.passed else "FAIL"
+    caption = "PASS" if str(caption_safe_zone).upper() == "PASS" else "FAIL"
+    status = final_av_gate(fps=fps, integrated_lufs=lufs, clipping_fraction=clip, black_frame_status=black, visual_motion_status=motion,
+                           caption_safe_zone=caption, media_integrity_status=integrity, duration_seconds=evidence.duration_seconds,
+                           width=evidence.width, height=evidence.height)
+    return {"final_av_qa_status": status, "fps": round(fps, 3), "integrated_lufs": round(lufs, 2), "clipping_fraction": round(clip, 8),
+            "caption_safe_zone": caption, "visual_motion_status": motion, "black_frame_status": black, "media_integrity_status": integrity}
+
+
+def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True) -> dict:
+    """caption_safe_zone must come from the renderer that placed captions; default PASS only for renderers that guarantee it."""
+    tech = verify(path)
+    out = {"file": path.name, "technical": tech, "final_av": None, "verdict": "HOLD"}
+    if not tech["ok"]:
+        out["verdict"] = "FAIL_TECHNICAL"
+        return out
+    ev = probe_output(path)
+    gate = fast_final_av if fast else analyze_final_av
+    out["final_av"] = gate(path, ev, caption_safe_zone=caption_safe_zone)
+    out["duration_s"] = round(ev.duration_seconds, 2)
+    ok = out["final_av"]["final_av_qa_status"] == "FINAL_AV_QA_PASS"
+    # Automated PASS never replaces editorial review: it only makes a file eligible for it.
+    out["verdict"] = "ELIGIBLE_FOR_EDITORIAL_REVIEW" if ok else "FAIL_FINAL_AV"
+    return out
