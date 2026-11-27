@@ -1,0 +1,87 @@
+{
+  "source": "GET /repos/sufiloverumi/cimos-omega/actions/artifacts?per_page=100 (REST, read-only)",
+  "queried": "2026-11-27",
+  "total_count": 7,
+  "all_unexpired": true,
+  "total_bytes": 1881313,
+  "content_downloaded": false,
+  "artifacts": [
+    {
+      "artifact_id": "10367640700",
+      "name": "project2-vnext-34889949990",
+      "size_bytes": 6863,
+      "created_at": "2026-09-14T20:18:46Z",
+      "expires_at": "2026-12-13T20:13:43Z",
+      "workflow_run_id": "34889949990",
+      "workflow": "Project 2 V3 Hosted Renderer",
+      "run_conclusion": "success",
+      "head_branch": "main"
+    },
+    {
+      "artifact_id": "10366755902",
+      "name": "project2-vnext-34889575229",
+      "size_bytes": 2576,
+      "created_at": "2026-09-14T19:57:00Z",
+      "expires_at": "2026-12-13T19:53:02Z",
+      "workflow_run_id": "34889575229",
+      "workflow": "Project 2 V3 Hosted Renderer",
+      "run_conclusion": "failure",
+      "head_branch": "main"
+    },
+    {
+      "artifact_id": "10366750511",
+      "name": "project2-vnext-34889501442",
+      "size_bytes": 2576,
+      "created_at": "2026-09-14T19:54:19Z",
+      "expires_at": "2026-12-13T19:52:18Z",
+      "workflow_run_id": "34889501442",
+      "workflow": "Project 2 V3 Hosted Renderer",
+      "run_conclusion": "failure",
+      "head_branch": "fix/project2-queue-source-drift"
+    },
+    {
+      "artifact_id": "10365714305",
+      "name": "project2-vnext-34889949990",
+      "size_bytes": 6865,
+      "created_at": "2026-09-14T20:02:00Z",
+      "expires_at": "2026-12-13T19:56:56Z",
+      "workflow_run_id": "34889949990",
+      "workflow": "Project 2 V3 Hosted Renderer",
+      "run_conclusion": "success",
+      "head_branch": "main"
+    },
+    {
+      "artifact_id": "10168043419",
+      "name": "daas-facts-idempotency-replay-34516918715",
+      "size_bytes": 1304,
+      "created_at": "2026-09-10T18:52:02Z",
+      "expires_at": "2026-12-09T18:51:45Z",
+      "workflow_run_id": "34516918715",
+      "workflow": "DAAS-Facts Idempotency Replay",
+      "run_conclusion": "success",
+      "head_branch": "feat/daas-facts-private-certification-canary"
+    },
+    {
+      "artifact_id": "10168018290",
+      "name": "daas-facts-provider-recovery-34516843315",
+      "size_bytes": 2609,
+      "created_at": "2026-09-10T18:51:25Z",
+      "expires_at": "2026-12-09T18:51:00Z",
+      "workflow_run_id": "34516843315",
+      "workflow": "DAAS-Facts Provider Recovery",
+      "run_conclusion": "success",
+      "head_branch": "feat/daas-facts-private-certification-canary"
+    },
+    {
+      "artifact_id": "10167877264",
+      "name": "daas-facts-private-certification-v2-34516320394",
+      "size_bytes": 1858520,
+      "created_at": "2026-09-10T18:47:50Z",
+      "expires_at": "2026-12-09T18:45:51Z",
+      "workflow_run_id": "34516320394",
+      "workflow": "DAAS-Facts PRIVATE Certification Canary v2",
+      "run_conclusion": "failure",
+      "head_branch": "feat/daas-facts-private-certification-canary"
+    }
+  ]
+}

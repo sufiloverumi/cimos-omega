@@ -1,0 +1,91 @@
+From 111768aa7bd6d5379c3c9f40d1f220e5331e057a Mon Sep 17 00:00:00 2001
+From: claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 14:17:06 -0800
+Subject: [PATCH 3/3] fix: hosted producer v1 must persist claims and verify R2
+ bytes
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SdfFiWcSpotSq3w6oHPqNB
+---
+ .../workflows/hosted-producer-renderer-v1.yml | 19 +++++++++++----
+ tests/test_hosted_producer_error_handling.py  | 24 +++++++++++++++++++
+ 2 files changed, 38 insertions(+), 5 deletions(-)
+ create mode 100644 tests/test_hosted_producer_error_handling.py
+
+diff --git a/.github/workflows/hosted-producer-renderer-v1.yml b/.github/workflows/hosted-producer-renderer-v1.yml
+index a10086e..7a68578 100644
+--- a/.github/workflows/hosted-producer-renderer-v1.yml
++++ b/.github/workflows/hosted-producer-renderer-v1.yml
+@@ -118,7 +118,11 @@ jobs:
+           git config user.name 'cimos-automation'
+           git config user.email 'cimos-automation@users.noreply.github.com'
+           git add ops/production_demand_ledger.json
+-          git commit -m "ops: claim ${{ steps.claim.outputs.demand_id }}" || exit 0
++          if git diff --cached --quiet; then
++            echo "CLAIM_NOT_PERSISTED: ledger unchanged after claim; refusing to render"
++            exit 1
++          fi
++          git commit -m "ops: claim ${{ steps.claim.outputs.demand_id }}"
+           git pull --rebase origin main
+           git push origin HEAD:main
+       - name: Render, durable-stage, and callback
+@@ -172,9 +176,10 @@ jobs:
+           aws s3 cp "$manifest" "s3://${R2_BUCKET}/${prefix}/metadata.json" --endpoint-url "$endpoint" --content-type application/json --only-show-errors
+           media_url="${R2_PUBLIC_BASE}/${prefix}/video.mp4"
+           metadata_url="${R2_PUBLIC_BASE}/${prefix}/metadata.json"
+-          for url in "$media_url" "$metadata_url"; do
+-            code="$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)"
+-            test "$code" = 200 || { echo "R2 verification failed: $url / $code"; exit 1; }
++          for pair in "${media_url}|${media}" "${metadata_url}|${manifest}"; do
++            url="${pair%%|*}"; local_file="${pair#*|}"
++            curl -fL -sS -o "${RUNNER_TEMP}/r2check" "$url" || { echo "R2 verification failed: $url"; exit 1; }
++            test "$(sha256sum < "${RUNNER_TEMP}/r2check")" = "$(sha256sum < "$local_file")" || { echo "R2 byte mismatch: $url"; exit 1; }
+           done
+           MANIFEST="$manifest" MEDIA_URL="$media_url" METADATA_URL="$metadata_url" python - <<'PY'
+           import json, os
+@@ -214,7 +219,11 @@ jobs:
+           git config user.name 'cimos-automation'
+           git config user.email 'cimos-automation@users.noreply.github.com'
+           git add ops/production_demand_ledger.json
+-          git commit -m "ops: reconcile rendered demand ${DEMAND_ID}" || exit 0
++          if git diff --cached --quiet; then
++            echo "reconcile: ledger already current for ${DEMAND_ID}"
++            exit 0
++          fi
++          git commit -m "ops: reconcile rendered demand ${DEMAND_ID}"
+           git pull --rebase origin main
+           git push origin HEAD:main
+       - name: Preserve durable completion outbox
+diff --git a/tests/test_hosted_producer_error_handling.py b/tests/test_hosted_producer_error_handling.py
+new file mode 100644
+index 0000000..f92790a
+--- /dev/null
++++ b/tests/test_hosted_producer_error_handling.py
+@@ -0,0 +1,24 @@
++from pathlib import Path
++
++WF = Path(".github/workflows/hosted-producer-renderer-v1.yml").read_text(encoding="utf-8")
++
++
++def test_git_commit_failures_are_never_swallowed():
++    assert "|| exit 0" not in WF
++
++
++def test_claim_must_be_persisted_before_render():
++    assert "CLAIM_NOT_PERSISTED" in WF
++    claim = WF.index("Persist claim before render")
++    assert WF.index("CLAIM_NOT_PERSISTED") > claim
++    assert WF.index("CLAIM_NOT_PERSISTED") < WF.index("Render, durable-stage, and callback")
++
++
++def test_r2_verification_compares_bytes_not_only_status():
++    assert "R2 byte mismatch" in WF
++    assert "sha256sum" in WF
++    assert "|| true" not in WF[WF.index("R2 verification failed") - 400: WF.index("R2 byte mismatch") + 200]
++
++
++def test_workflow_still_has_no_make_claim_dependency():
++    assert "CIMOS_RENDER_CLAIM_URL" not in WF
+-- 
+2.43.0
+
