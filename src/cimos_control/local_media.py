@@ -94,6 +94,19 @@ def build_voice_segments(script: str, channel_key: str) -> list[tuple[str, int, 
     return segments
 
 
+_KOKORO_CACHE: dict = {}
+
+
+def _kokoro(model_path: Path, voices_path: Path):
+    """Load the ~300 MB model once per process (a 12-video batch used to reload it for every video)."""
+    from kokoro_onnx import Kokoro
+    key = (str(model_path), str(voices_path))
+    if key not in _KOKORO_CACHE:
+        _KOKORO_CACHE.clear()
+        _KOKORO_CACHE[key] = Kokoro(*key)
+    return _KOKORO_CACHE[key]
+
+
 def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
     """Synthesize local production narration with Kokoro only.
 
@@ -113,8 +126,11 @@ def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
 
     voices = ("af_sarah", "af_nicole", "af_sky", "am_adam")
     voice = voices[hashlib.sha256(channel_key.encode()).digest()[0] % len(voices)]
-    samples, rate = Kokoro(str(model_path), str(voices_path)).create(
-        script, voice=voice, speed=0.92, lang="en-us"
+    speed = float(os.environ.get("CIMOS_KOKORO_SPEED", "0.92"))   # default unchanged; raise toward 1.0 if narration overruns the 60 s gate
+    if not 0.8 <= speed <= 1.1:
+        raise RuntimeError("CIMOS_KOKORO_SPEED must be between 0.8 and 1.1")
+    samples, rate = _kokoro(model_path, voices_path).create(
+        script, voice=voice, speed=speed, lang="en-us"
     )
     raw = output_path.parent / f"{output_path.stem}-kokoro-raw.wav"
     sf.write(raw, samples, rate)

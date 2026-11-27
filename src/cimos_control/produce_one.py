@@ -22,7 +22,8 @@ from pathlib import Path
 from typing import Callable
 
 from .av_checks import run_checks
-from .fallback_render import render
+from .fallback_render import audio_duration, render
+from .scene_timing import scene_durations
 from .media_verify import sha256_file
 from .narrate import narrate
 from .recovery_controller import Step, atomic_write_json, run
@@ -75,10 +76,14 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
         vq = deps.voice_qa(wav)
         if not vq.passed:
             raise RuntimeError(f"VOICE_QA_FAILED {vq}")
+        if not 50.0 <= vq.duration_seconds <= 59.0:   # fail before spending render time on a video that cannot pass the 50-60 s gate
+            raise RuntimeError(f"VOICE_DURATION_{vq.duration_seconds:.1f}s_OUTSIDE_50_59: shorten/lengthen the script or set CIMOS_KOKORO_SPEED (default 0.92)")
         return {**info, "voice_duration_s": round(vq.duration_seconds, 2)}
 
     def s_render(ctx):
-        return render(job["scenes"], wav, out / "video.mp4", channel_key=job["channel_key"], work=out / "work")
+        total = audio_duration(wav)
+        durs = scene_durations(job["script"], len(job["scenes"]), wav, total)   # captions follow the narration, not equal slices
+        return render(job["scenes"], wav, out / "video.mp4", channel_key=job["channel_key"], work=out / "work", durations=durs)
 
     def s_qa(ctx):
         qa = run_checks(out / "video.mp4")

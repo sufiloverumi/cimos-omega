@@ -124,6 +124,9 @@ def validate(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
     for other in ledger.get("items", {}).values():
         if other["media_sha256"] == record.get("sha256") and other["state"] != pl.RELEASED:
             p.append(f"MEDIA_ALREADY_USED channel={other['channel_key']}")
+        # a recovered file whose Buffer DRAFT already exists (seeded by file name) must not become a second post
+        if record.get("source_filename") and other.get("content_id") == record["source_filename"] and other["state"] != pl.RELEASED:
+            p.append(f"BUFFER_DRAFT_ALREADY_EXISTS_FOR_FILE state={other['state']} (delete/replace it in Buffer, let reconcile quarantine it, then a named human releases it)")
     taken = {i.get("due_at") for i in ledger.get("items", {}).values() if i.get("channel_key") == key and i["state"] != pl.RELEASED}
     if iso(due_at) in taken:
         p.append("SLOT_ALREADY_TAKEN_ON_CHANNEL")
@@ -148,6 +151,10 @@ def schedule(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
     try:
         res = (deps.call(query) or {}).get("createPost") or {}
     except Exception as exc:                           # timeout / network / HTTP: outcome unknown
+        if re.search(r"BUFFER_HTTP_ERROR status=(401|403)", str(exc)):   # request refused before processing: nothing was created
+            ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = "CREDENTIAL_REJECTED"
+            save(ledger)
+            return {"status": "CREDENTIAL_REJECTED", "key": k, "action": "Replace BUFFER_API_KEY, then re-run plan; no post was created"}
         ledger["items"][k]["state"] = pl.QUARANTINED; ledger["items"][k]["reason"] = f"AMBIGUOUS_CALL {type(exc).__name__}"
         save(ledger)
         return {"status": "QUARANTINED", "reason": ledger["items"][k]["reason"], "key": k}
@@ -194,7 +201,9 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) 
             continue
         try:
             got = deps.get_post(it["provider_post_id"]) or {}
-        except Exception:
+        except Exception as exc:
+            if re.search(r"BUFFER_HTTP_ERROR status=(401|403)", str(exc)):
+                out["credential_problem"] = True
             out["unknown"].append(k); continue
         st = str(got.get("status", "")).upper()
         if st in SENT_OK and got.get("externalLink"):
@@ -229,6 +238,29 @@ def resolve_channel_id(registry: dict, channel_key: str, channels: list[dict]) -
     if len(hits) != 1:
         raise RuntimeError(f"BUFFER_CHANNEL_RESOLUTION_{'NONE' if not hits else 'AMBIGUOUS'} {hits}")
     return hits[0]
+
+
+def fifo_plan(records: list[dict], registry: dict, ledger: dict, now: datetime) -> dict:
+    """Oldest approved+delivered record first, per channel, each into the earliest free registry slot. One channel's problem never blocks another."""
+    taken: dict[str, set[str]] = {}
+    for it in ledger.get("items", {}).values():
+        if it["state"] != pl.RELEASED and it.get("due_at"):
+            taken.setdefault(it["channel_key"], set()).add(it["due_at"])
+    plan, skipped = [], []
+    for r in sorted(records, key=lambda r: (r.get("created_at", ""), r.get("content_id", ""))):
+        if r.get("status") != "DELIVERED" or not r.get("editorial", {}).get("approved"):
+            skipped.append({"content_id": r.get("content_id"), "reason": "NOT_APPROVED_AND_DELIVERED"}); continue
+        key = r["channel_key"]
+        if key not in {c["channel_key"] for c in registry["channels"]}:
+            skipped.append({"content_id": r.get("content_id"), "reason": "UNKNOWN_CHANNEL"}); continue
+        if pl.key_for(key, r["content_id"]) in ledger.get("items", {}):
+            skipped.append({"content_id": r["content_id"], "reason": "ALREADY_IN_LEDGER"}); continue
+        try:
+            due = next_slot(registry, key, now, taken.setdefault(key, set()))
+        except RuntimeError:
+            skipped.append({"content_id": r["content_id"], "reason": "NO_FREE_SLOT_IN_7_DAYS"}); continue
+        taken[key].add(iso(due)); plan.append({"content_id": r["content_id"], "channel_key": key, "due_at": iso(due)})
+    return {"plan": plan, "skipped": skipped}
 
 
 def _live_deps() -> Deps:
