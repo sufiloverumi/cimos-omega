@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "activation": "HOLD",
+  "tasks": [
+    {
+      "id": "COLLAB-001",
+      "owner": "CLAUDE",
+      "state": "OPEN",
+      "scope": "read-only review of staging protocol and renderer; propose minimal patch on separate branch",
+      "cost_usd": 0,
+      "evidence": [],
+      "next": "verify access and review coordination protocol"
+    },
+    {
+      "id": "COLLAB-002",
+      "owner": "CHATGPT",
+      "state": "OPEN",
+      "scope": "review Claude evidence and test claim contention",
+      "cost_usd": 0,
+      "evidence": [],
+      "next": "wait for onboarding evidence"
+    }
+  ]
+}
