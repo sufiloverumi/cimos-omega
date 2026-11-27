@@ -1,0 +1,2 @@
+# Shared budget
+Maximum USD 10 per calendar month Pacific across all OMEGA operations, not per agent. No new paid services or paid overage. Current actual spend UNKNOWN. Before metered work verify provider billing and outstanding reservations, reserve estimated maximum in canonical task ledger via CAS; if unknown or insufficient HOLD. Reconcile actual charges and release unused reservation only with evidence. No secrets or billing credentials in repository. Collaboration pilot must be zero incremental cost.
