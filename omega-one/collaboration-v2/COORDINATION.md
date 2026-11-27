@@ -1,4 +1,4 @@
-# Coordination protocol v2
+# Coordination protocol v2 (revision 2)
 
 Status: STAGING. Activation: HOLD. Nothing here has been runtime-tested except the offline validator unit tests.
 
@@ -19,6 +19,14 @@ Status: STAGING. Activation: HOLD. Nothing here has been runtime-tested except t
 | agent/<agent>/<task-id> | engineering work | one branch per task; reviewed by the other agent |
 
 Do not create omega-one/ledger or omega-one/test until gate S10 (workflow trigger audit) passes.
+
+Canonical file locations (verified for the V1 files; the others are PROPOSED):
+| File | Path | Branch |
+|---|---|---|
+| V1 MASTER_DIRECTIVE.md and the other six V1 files | `omega-one/collaboration/` (for example `omega-one/collaboration/MASTER_DIRECTIVE.md`) | omega-one/dual-ai-staging |
+| V2 package (this directory) | `omega-one/collaboration-v2/` | agent/claude/collab-006-v2-package until reviewed |
+| Canonical ledger (future) | `ledger/TASK_LEDGER.json` | omega-one/ledger (not yet created) |
+| Disposable test ledger (future) | `test/TEST_LEDGER.json` | omega-one/test (not yet created) |
 
 ## 3. Writing the ledger (compare-and-swap)
 Contents API path (preferred):
@@ -43,7 +51,8 @@ Never force-push, rebase, merge or hand-edit the ledger outside this procedure. 
 
 ## 5. Lifecycle and review
 `OPEN -> CLAIMED -> IN_PROGRESS -> IN_REVIEW -> APPROVED -> DONE`, with `BLOCKED`, `QUARANTINED`, `CANCELLED` as exceptions. The validator encodes who may make each move.
-- The reviewer is assigned in advance, differs from the owner, and (unless the human) uses a different authenticated principal (see IDENTITY_POLICY.md).
+- The reviewer is assigned in advance and differs from the owner.
+- **While the agents share one GitHub identity (`identity_mode` L1_SHARED, the current state, or UNKNOWN), the reviewer of every task and every gate must be the HUMAN.** Agent review is then useful supporting evidence but is never an approval. The validator rejects agent reviewers and agent review records in these modes. Only the human can change `identity_mode`, and L2_DISTINCT requires gate S11 to PASS.
 - Review records list `verified_refs`, the evidence the reviewer personally re-retrieved.
 - Evidence is append-only and frozen while in review. A rejection needs a FAIL review record.
 - Production work needs a human-recorded `approval_ref` before it leaves CLAIMED.
@@ -58,18 +67,26 @@ Ledger states: `INTENT -> SUBMITTED -> CONFIRMED`, with `QUARANTINED` for anythi
 
 Limit: none of this guarantees exactly-once publishing. Providers may not expose idempotency keys or complete visibility; hashes and content IDs only help reconciliation.
 
-## 7. What the validator cannot enforce
-`validate_ledger.py` checks the content of a proposed ledger. It does not control who may write.
-| Rule | Enforced by | Status |
-|---|---|---|
-| Nobody pushes to main or production branches | branch protection or rulesets | UNKNOWN (plan unverified; private repo) |
-| Agents write the ledger only through the validator | an execution gateway script that runs the validator and refuses on failure | PROPOSED; procedural until built |
-| Actor identity is real | distinct authenticated principals (IDENTITY_POLICY.md) | PROPOSED |
-| A token holder cannot bypass the procedure | token scope, branch protection, human review | UNKNOWN |
-| Workflows cannot be edited by agents | withhold workflow-edit permission from agent tokens | PROPOSED |
-| No stray workflow runs from agent branches | trigger audit (S10) | PENDING |
-| Provider effects happen once | single publisher plus reconciliation | PROPOSED |
-Until these are verified, treat the validator as a safety net for honest mistakes, not as a security control.
+## 7. Data versus enforcement
+**A ledger that validates is only data that is consistent. It is not a permission.** Every field in the ledger (owner, reviewer, approval, identity, authorization, gate result, even `activation: HOLD`) is text a writer typed. Passing `validate_ledger.py` proves the text follows the rules. It does not prove who wrote it, that the stated review happened, or that anyone was stopped from ignoring the rules.
+
+What the repository does enforce today, from the S1 evidence (VERIFIED in `S1_EVIDENCE_REPORT.md`):
+- Nothing prevents a push to main or any other branch. Branch protection and rulesets are unavailable on this plan (HTTP 403).
+- The Claude session, the ChatGPT connector and the human appear to act through one GitHub account (`sufiloverumi`) with admin rights. Any of them can edit any file, change any setting and bypass the validator, the ledger and this protocol.
+- Therefore every control in this protocol is currently procedural (a rule we follow), not technical (a rule that cannot be broken).
+
+| Rule | What the validator checks (data) | What actually enforces it (permission) | Status today |
+|---|---|---|---|
+| Nobody pushes to main or the production branch | nothing | branch protection or rulesets | UNAVAILABLE on this plan; only S4 ACCEPTED_RISK with compensating controls (human-only merges, agent branches only) |
+| Agents write the ledger only through the validator | that the proposed ledger is consistent, and transition rules for the stated actor | an execution gateway that runs the validator and refuses the write on failure | NOT_BUILT |
+| The actor is who they say | nothing (`--actor` is asserted) | distinct authenticated principals (GitHub accounts or apps) | NOT VERIFIED; identity_mode L1_SHARED |
+| Review is independent | that the review record names a different party, and a HUMAN while identity is shared | distinct identities, or a real human reading the evidence | Human review required |
+| Agent tokens are least-privilege | nothing | token scopes and repository roles | UNKNOWN (admin observed) |
+| Agents cannot edit workflows | nothing | withholding workflow-edit permission | UNKNOWN |
+| No stray workflow runs from agent branches | nothing | trigger filters (S10) | static analysis only; run list empty so far |
+| Provider effects happen once | the INTENT, SUBMITTED, CONFIRMED record | a single publisher holding the credentials, plus reconciliation | PROPOSED |
+
+The ledger's `enforcement` block records the real status of the four technical controls (branch_protection, token_least_privilege, execution_gateway, workflow_edit_restriction). Only the human may mark one VERIFIED, and production authorization is refused unless the last three are VERIFIED and branch_protection is VERIFIED or covered by the S4 ACCEPTED_RISK. Until then, treat the validator as a safety net for honest mistakes, never as a security control, and treat HOLD as a rule the humans and agents keep, not a barrier.
 
 ## 8. HOLD conditions
 CAS unavailable, budget unknown, protection unknown without accepted risk, identity unverified, any FAIL or UNKNOWN gate, validator failure: HOLD. Ambiguous external effect: QUARANTINED.

@@ -1,7 +1,31 @@
 {
   "schema_version": 2,
-  "revision": 1,
+  "revision": 2,
   "activation": "HOLD",
+  "identity_mode": "L1_SHARED",
+  "enforcement": {
+    "branch_protection": {
+      "status": "UNAVAILABLE",
+      "evidence": [
+        {
+          "type": "TEST_OUTPUT",
+          "ref": "S1_EVIDENCE_REPORT.md section 3: branch protection and rulesets endpoints returned HTTP 403 (upgrade or make public) for sufiloverumi/cimos-omega"
+        }
+      ]
+    },
+    "token_least_privilege": {
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    "execution_gateway": {
+      "status": "NOT_BUILT",
+      "evidence": []
+    },
+    "workflow_edit_restriction": {
+      "status": "UNKNOWN",
+      "evidence": []
+    }
+  },
   "budget": {
     "month": "2026-11",
     "ceiling_cents": 1000,
@@ -91,7 +115,7 @@
       "approval_ref": null
     },
     "S11": {
-      "name": "Identity independence and least-privilege token scope",
+      "name": "Identity: distinct authenticated principals proven, or identity_mode kept at L1_SHARED with HUMAN review; least-privilege token scope",
       "status": "UNKNOWN",
       "executor": null,
       "reviewer": null,
@@ -100,6 +124,14 @@
     },
     "S12": {
       "name": "Kill switch and rollback rehearsed on staging",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S13": {
+      "name": "Validator and test suite independently re-run and verified by someone other than the author",
       "status": "UNKNOWN",
       "executor": null,
       "reviewer": null,
@@ -127,7 +159,7 @@
       "namespace": "design",
       "title": "Deliver V2 implementation package",
       "owner": "CLAUDE",
-      "reviewer": "CHATGPT",
+      "reviewer": "HUMAN",
       "state": "OPEN",
       "depends_on": [],
       "generation_counter": 0,
@@ -137,15 +169,35 @@
       "budget_reservation": null,
       "external_effect": null,
       "approval_ref": null,
-      "scope": "Draft V2 files for review. Read-only design work; no repository writes by Claude.",
-      "next": "ChatGPT reviews the package, then a human commits it."
+      "scope": "Authorized development-branch commit only: V2 package committed to agent/claude/collab-006-v2-package (first commit fc7c968, revised afterwards). omega-one/dual-ai-staging, main and the production branch untouched. No pull request, merge, workflow run, publishing, Make or queue access. Not self-certified.",
+      "next": "HUMAN reviews the branch commits and signs; ChatGPT's independent retrieval is supporting evidence. A pull request needs separate human approval."
+    },
+    {
+      "id": "COLLAB-007",
+      "namespace": "design",
+      "title": "Independently re-run validator tests (gate S13)",
+      "owner": "CHATGPT",
+      "reviewer": "HUMAN",
+      "state": "OPEN",
+      "depends_on": [
+        "COLLAB-006"
+      ],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Run the unit test suite and the ledger validation in an environment the author does not control. Record verbatim output and the commit SHA tested. No repository writes other than evidence.",
+      "next": "HUMAN signs S13 after reviewing the recorded output."
     },
     {
       "id": "COLLAB-003",
       "namespace": "design",
       "title": "Workflow trigger audit (gate S10)",
       "owner": "CHATGPT",
-      "reviewer": "CLAUDE",
+      "reviewer": "HUMAN",
       "state": "OPEN",
       "depends_on": [],
       "generation_counter": 0,
@@ -155,15 +207,15 @@
       "budget_reservation": null,
       "external_effect": null,
       "approval_ref": null,
-      "scope": "Read-only inventory of every workflow's on: triggers on all branches. No runs, no edits.",
-      "next": "Record blob SHAs of each workflow file as evidence."
+      "scope": "Verify the static trigger inventory in S1_EVIDENCE_REPORT.md against the Actions run list. Read-only. No runs, no edits.",
+      "next": "Record workflow blob SHAs and the run list as evidence."
     },
     {
       "id": "COLLAB-004",
       "namespace": "design",
-      "title": "Verify GitHub plan and branch protection (gate S4)",
-      "owner": "HUMAN",
-      "reviewer": "CHATGPT",
+      "title": "Collect plan and branch protection facts (gate S4)",
+      "owner": "CHATGPT",
+      "reviewer": "HUMAN",
       "state": "OPEN",
       "depends_on": [],
       "generation_counter": 0,
@@ -173,15 +225,15 @@
       "budget_reservation": null,
       "external_effect": null,
       "approval_ref": null,
-      "scope": "Human checks plan and protection or rulesets for main and the production branch.",
-      "next": "If unavailable, decide ACCEPTED_RISK with compensating controls or stay on HOLD."
+      "scope": "Protection and rulesets returned HTTP 403 on the current plan. Collect facts only. HUMAN decides ACCEPTED_RISK with compensating controls, or another action. No paid upgrade without separate approval.",
+      "next": "Present facts to the HUMAN for the S4 decision."
     },
     {
       "id": "COLLAB-005",
       "namespace": "design",
       "title": "Establish agent identities and token scopes (gate S11)",
-      "owner": "HUMAN",
-      "reviewer": "CHATGPT",
+      "owner": "CHATGPT",
+      "reviewer": "HUMAN",
       "state": "OPEN",
       "depends_on": [],
       "generation_counter": 0,
@@ -191,15 +243,15 @@
       "budget_reservation": null,
       "external_effect": null,
       "approval_ref": null,
-      "scope": "Distinct principals per agent, least-privilege tokens, review ChatGPT connector admin rights.",
-      "next": "Record the authenticated login for each principal, never the token."
+      "scope": "Determine whether agents can act as distinct authenticated principals. Until proven, identity_mode stays L1_SHARED and every review is by HUMAN. Record logins, never tokens. Review the connector's admin rights.",
+      "next": "Report principals and scopes to the HUMAN."
     },
     {
       "id": "COLLAB-001",
       "namespace": "staging_tests",
       "title": "Run validation tests S1 to S3",
       "owner": "CLAUDE",
-      "reviewer": "CHATGPT",
+      "reviewer": "HUMAN",
       "state": "OPEN",
       "depends_on": [
         "COLLAB-003",

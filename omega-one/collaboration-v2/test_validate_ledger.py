@@ -30,14 +30,23 @@ def make_gates():
                      "evidence": [], "approval_ref": None}) for g in V.GATE_IDS)
 
 
+def make_enforcement(status="UNKNOWN"):
+    ev = [] if status != "VERIFIED" else [{"type": "HUMAN_STATEMENT", "ref": "human-verified"}]
+    return dict((k, {"status": status, "evidence": list(ev)}) for k in V.ENFORCEMENT_KEYS)
+
+
 def base_ledger():
     auth = {"status": "NOT_GRANTED", "granted_by": None, "approval_ref": None, "scope": []}
+    gates = make_gates()
+    gates["S11"].update({"status": "PASS", "executor": "CHATGPT", "reviewer": "CLAUDE",
+                         "evidence": [EV]})
     return {
         "schema_version": 2, "revision": 1, "activation": "HOLD",
+        "identity_mode": "L2_DISTINCT", "enforcement": make_enforcement(),
         "budget": {"month": "2026-11", "ceiling_cents": 1000,
                    "verified_available_cents": None, "verified_by": None,
                    "verified_evidence_ref": None},
-        "gates": make_gates(),
+        "gates": gates,
         "authorizations": {"STAGING_TEST_AUTH": dict(auth), "ACTIVATION": dict(auth)},
         "tasks": [make_task("DESIGN-001", "design", "CLAUDE", "CHATGPT"),
                   make_task("DESIGN-002", "design", "CHATGPT", "CLAUDE"),
@@ -80,9 +89,21 @@ def complete_gates(led):
     led["gates"]["S9"].update({"executor": "CHATGPT", "reviewer": "HUMAN"})
 
 
+def to_l1(led):
+    """Convert a fixture to the shared-identity mode: every reviewer must be HUMAN."""
+    led["identity_mode"] = "L1_SHARED"
+    led["gates"]["S11"].update({"status": "PASS", "executor": "CHATGPT", "reviewer": "HUMAN",
+                                "evidence": [EV]})
+    for t in led["tasks"]:
+        if t["reviewer"] is not None:
+            t["reviewer"] = "HUMAN"
+    return led
+
+
 def activated_ledger():
     led = base_ledger()
     complete_gates(led)
+    led["enforcement"] = make_enforcement("VERIFIED")
     led["budget"].update({"verified_available_cents": 1000, "verified_by": "HUMAN",
                           "verified_evidence_ref": "billing-snapshot-1"})
     led["authorizations"]["STAGING_TEST_AUTH"].update(
@@ -543,6 +564,170 @@ class ActivationRules(unittest.TestCase):
         self.assertTrue(has(V.validate_transition(new, again, "CHATGPT"), "new evidence"))
 
 
+class WaivableGates(unittest.TestCase):
+    def waive(self, led, gid):
+        led["gates"][gid].update({"status": "ACCEPTED_RISK", "reviewer": "HUMAN",
+                                  "approval_ref": "h-risk",
+                                  "compensating_controls": ["human-only merges"]})
+
+    def test_only_s4_is_waivable(self):
+        self.assertEqual(V.WAIVABLE_GATES, ("S4",))
+
+    def test_every_other_gate_cannot_be_waived(self):
+        for gid in V.GATE_IDS:
+            if gid == "S4":
+                continue
+            led = base_ledger()
+            self.waive(led, gid)
+            self.assertTrue(has(V.validate_ledger(led), "cannot be waived"), gid)
+
+    def test_s4_can_be_waived_by_human_with_controls(self):
+        led = base_ledger()
+        self.waive(led, "S4")
+        self.assertEqual(V.validate_ledger(led), [])
+
+    def test_waived_critical_gate_does_not_count_toward_activation(self):
+        led = activated_ledger()
+        self.waive(led, "S7")
+        errs = V.validate_ledger(led)
+        self.assertTrue(has(errs, "cannot be waived"))
+        self.assertTrue(has(errs, "mandatory gates are incomplete: S7"))
+
+    def test_waived_s4_counts_toward_activation_when_protection_unavailable(self):
+        led = activated_ledger()
+        self.waive(led, "S4")
+        led["enforcement"]["branch_protection"] = {"status": "UNAVAILABLE", "evidence": []}
+        self.assertEqual(V.validate_ledger(led), [])
+
+    def test_agent_cannot_set_accepted_risk(self):
+        led = base_ledger()
+        new = bump(led)
+        self.waive(new, "S4")
+        self.assertTrue(has(V.validate_transition(led, new, "CLAUDE"), "only its reviewer"))
+        self.assertEqual(V.validate_transition(led, new, "HUMAN"), [])
+
+    def test_test_suite_gate_s13_is_mandatory(self):
+        self.assertIn("S13", V.GATE_IDS)
+        led = activated_ledger()
+        led["gates"]["S13"].update({"status": "UNKNOWN", "executor": None,
+                                    "reviewer": None, "evidence": []})
+        self.assertTrue(has(V.validate_ledger(led), "mandatory gates are incomplete: S13"))
+
+
+class IdentityMode(unittest.TestCase):
+    def l1_approved(self, review_by="HUMAN"):
+        led = to_l1(base_ledger())
+        t = task_of(led, "DESIGN-001")
+        t.update({"state": "APPROVED", "generation_counter": 1, "evidence": [EV],
+                  "claim": {"token": "t", "generation": 1, "claimed_by": "CLAUDE",
+                            "principal": "gh:sufiloverumi"},
+                  "review": {"reviewer": review_by, "principal": "human",
+                             "decision": "PASS", "verified_refs": [H1]}})
+        return led
+
+    def test_l1_human_review_is_valid(self):
+        self.assertEqual(V.validate_ledger(self.l1_approved()), [])
+
+    def test_l1_rejects_agent_reviewer_assignment(self):
+        led = to_l1(base_ledger())
+        task_of(led, "DESIGN-001")["reviewer"] = "CHATGPT"
+        self.assertTrue(has(V.validate_ledger(led), "assigned reviewer to be HUMAN"))
+
+    def test_l1_rejects_agent_review_record(self):
+        led = self.l1_approved(review_by="CHATGPT")
+        self.assertTrue(has(V.validate_ledger(led), "requires a HUMAN review record"))
+
+    def test_l1_gate_pass_needs_human_reviewer_and_agent_executor(self):
+        led = to_l1(base_ledger())
+        led["gates"]["S1"].update({"status": "PASS", "executor": "CLAUDE",
+                                   "reviewer": "CHATGPT", "evidence": [EV]})
+        self.assertTrue(has(V.validate_ledger(led), "requires HUMAN review"))
+        led["gates"]["S1"]["reviewer"] = "HUMAN"
+        self.assertEqual(V.validate_ledger(led), [])
+        led["gates"]["S1"]["executor"] = "HUMAN"
+        errs = V.validate_ledger(led)
+        self.assertTrue(has(errs, "reviewer must differ") or has(errs, "executor must be an agent"))
+
+    def test_l2_requires_s11_pass(self):
+        led = base_ledger()
+        led["gates"]["S11"].update({"status": "UNKNOWN", "executor": None,
+                                    "reviewer": None, "evidence": []})
+        self.assertTrue(has(V.validate_ledger(led), "L2_DISTINCT requires gate S11"))
+
+    def test_invalid_mode_fails_closed(self):
+        led = base_ledger()
+        led["identity_mode"] = "SEPARATE"
+        errs = V.validate_ledger(led)
+        self.assertTrue(has(errs, "identity_mode must be one of"))
+        self.assertTrue(has(errs, "assigned reviewer to be HUMAN"))
+
+    def test_only_human_changes_identity_mode(self):
+        led = to_l1(base_ledger())
+        new = bump(led)
+        new["identity_mode"] = "L2_DISTINCT"
+        self.assertTrue(has(V.validate_transition(led, new, "CLAUDE"), "only HUMAN may change identity_mode"))
+        self.assertEqual(V.validate_transition(led, new, "HUMAN"), [])
+
+    def test_production_authorization_blocked_while_identity_shared(self):
+        for mode in ("L1_SHARED", "UNKNOWN"):
+            led = activated_ledger()
+            led["identity_mode"] = mode
+            self.assertTrue(has(V.validate_ledger(led), "not allowed while identity_mode"), mode)
+
+
+class EnforcementStatus(unittest.TestCase):
+    def test_missing_unknown_and_invalid_controls(self):
+        led = base_ledger()
+        del led["enforcement"]["execution_gateway"]
+        led["enforcement"]["magic"] = {"status": "VERIFIED", "evidence": []}
+        led["enforcement"]["branch_protection"]["status"] = "ENABLED"
+        errs = V.validate_ledger(led)
+        self.assertTrue(has(errs, "missing execution_gateway"))
+        self.assertTrue(has(errs, "unknown control"))
+        self.assertTrue(has(errs, "invalid status"))
+
+    def test_verified_requires_evidence(self):
+        led = base_ledger()
+        led["enforcement"]["token_least_privilege"] = {"status": "VERIFIED", "evidence": []}
+        self.assertTrue(has(V.validate_ledger(led), "VERIFIED requires evidence"))
+
+    def test_active_requires_each_real_control(self):
+        for key in ("token_least_privilege", "execution_gateway", "workflow_edit_restriction"):
+            led = activated_ledger()
+            led["enforcement"][key] = {"status": "UNKNOWN", "evidence": []}
+            self.assertTrue(has(V.validate_ledger(led), "enforcement %s" % key), key)
+
+    def test_active_requires_protection_or_s4_risk(self):
+        led = activated_ledger()
+        led["enforcement"]["branch_protection"] = {"status": "UNAVAILABLE", "evidence": []}
+        self.assertTrue(has(V.validate_ledger(led), "branch_protection"))
+
+    def test_agent_cannot_mark_a_control_verified(self):
+        led = base_ledger()
+        new = bump(led)
+        new["enforcement"]["token_least_privilege"] = {
+            "status": "VERIFIED", "evidence": [{"type": "HUMAN_STATEMENT", "ref": "x"}]}
+        self.assertTrue(has(V.validate_transition(led, new, "CHATGPT"), "only HUMAN may mark"))
+        self.assertEqual(V.validate_transition(led, new, "HUMAN"), [])
+
+    def test_agent_may_downgrade_a_control(self):
+        led = base_ledger()
+        led["enforcement"]["token_least_privilege"] = {
+            "status": "VERIFIED", "evidence": [{"type": "HUMAN_STATEMENT", "ref": "x"}]}
+        new = bump(led)
+        new["enforcement"]["token_least_privilege"]["status"] = "UNKNOWN"
+        self.assertEqual(V.validate_transition(led, new, "CLAUDE"), [])
+
+    def test_valid_ledger_message_disclaims_enforcement(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "l.json")
+            with open(path, "w") as fh:
+                json.dump(base_ledger(), fh)
+            out = subprocess.run([sys.executable, os.path.join(HERE, "validate_ledger.py"), path],
+                                 capture_output=True, text=True).stdout
+        self.assertIn("does not prevent bypass", out)
+
+
 class RepoFiles(unittest.TestCase):
     def path(self, name):
         return os.path.join(HERE, name)
@@ -555,6 +740,44 @@ class RepoFiles(unittest.TestCase):
         self.assertEqual(V.validate_ledger(led), [])
         self.assertEqual(led["activation"], "HOLD")
 
+    def read(self, name):
+        with open(self.path(name), "r", encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_shipped_ledger_content(self):
+        p = self.path("TASK_LEDGER.json")
+        if not os.path.exists(p):
+            self.skipTest("TASK_LEDGER.json not present")
+        led = V.load_json(p)
+        self.assertEqual(led["identity_mode"], "L1_SHARED")
+        self.assertEqual(led["activation"], "HOLD")
+        self.assertIn("S13", led["gates"])
+        for g in led["gates"].values():
+            self.assertNotEqual(g["status"], "PASS")  # nothing is self-certified
+        for t in led["tasks"]:
+            self.assertEqual(t["reviewer"], "HUMAN", t["id"])
+            self.assertEqual(t["state"], "OPEN", t["id"])
+        c6 = [t for t in led["tasks"] if t["id"] == "COLLAB-006"][0]
+        self.assertIn("agent/claude/collab-006-v2-package", c6["scope"])
+        self.assertIn("No pull request", c6["scope"])
+        self.assertNotIn("no repository writes", c6["scope"].lower())
+
+    def test_onboarding_uses_canonical_master_directive_path(self):
+        import re
+        text = self.read("CLAUDE_ONBOARDING.md")
+        mentions = [m.start() for m in re.finditer(r"MASTER_DIRECTIVE\.md", text)]
+        self.assertTrue(mentions)
+        for pos in mentions:
+            self.assertEqual(text[max(0, pos - len("omega-one/collaboration/")):pos],
+                             "omega-one/collaboration/")
+
+    def test_documents_state_the_revised_rules(self):
+        gates = self.read("ACTIVATION_GATES.md")
+        self.assertIn("S13", gates)
+        self.assertIn("Only S4", gates)
+        self.assertIn("Data versus enforcement", self.read("COORDINATION.md"))
+        self.assertIn("L1_SHARED", self.read("IDENTITY_POLICY.md"))
+
     def test_schema_file_parses_and_matches_top_level_keys(self):
         p = self.path("LEDGER_SCHEMA.json")
         if not os.path.exists(p):
@@ -562,6 +785,9 @@ class RepoFiles(unittest.TestCase):
         schema = V.load_json(p)
         self.assertEqual(set(schema["required"]), V.ALLOWED_TOP)
         self.assertEqual(set(schema["$defs"]["task"]["required"]), V.TASK_KEYS)
+        self.assertEqual(set(schema["properties"]["gates"]["required"]), set(V.GATE_IDS))
+        self.assertEqual(set(schema["properties"]["enforcement"]["required"]),
+                         set(V.ENFORCEMENT_KEYS))
 
     def test_cli_exit_codes(self):
         led = base_ledger()

@@ -106,3 +106,6 @@ Human decision needed: (a) approve opening a draft PR knowing it triggers three 
 
 ## 9. Not verified
 Compare-and-swap behavior, simultaneous-writer behavior, any runtime workflow behavior, billing, Actions settings, Claude/ChatGPT principal separation (they appear to be one account), Make 6980794 state (not accessed), Buffer, R2, YouTube.
+
+## 10. Revision 2 note (added after ChatGPT's review of commit fc7c968)
+Sections 1 to 9 above are the original S1 report and are unchanged. ChatGPT independently confirmed one new commit, no production change and zero recorded Actions runs on the branch. Revision 2 (a second commit on the same branch) changes the package as follows: ACCEPTED_RISK is allowed only for gate S4; the COLLAB-006 scope now states the authorized development-branch commit; `identity_mode` L1_SHARED requires human review of every task and gate; COORDINATION.md gained a "Data versus enforcement" section and the ledger an `enforcement` block; the MASTER_DIRECTIVE.md path in onboarding is `omega-one/collaboration/MASTER_DIRECTIVE.md`; new gate S13 requires independent re-verification of the test suite; activation stays HOLD. The package is accepted by ChatGPT for continued staging development only, not for activation. No gate is signed.

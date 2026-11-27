@@ -2,119 +2,594 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "omega-one/ledger-schema-v2",
   "title": "OMEGA ONE task ledger, schema version 2",
-  "description": "Structural description only. validate_ledger.py is authoritative for semantic rules (state machine, independence, budget sums, activation gates). Money is integer cents.",
+  "description": "Structural description only. validate_ledger.py is authoritative for semantic rules (state machine, independence, budget sums, activation gates, waivable gates, identity mode). Valid data is NOT enforced permission: nothing in this file or the validator stops a token holder from bypassing the ledger. Money is integer cents.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "revision", "activation", "budget", "gates", "authorizations", "tasks"],
+  "required": [
+    "schema_version",
+    "revision",
+    "activation",
+    "identity_mode",
+    "enforcement",
+    "budget",
+    "gates",
+    "authorizations",
+    "tasks"
+  ],
   "properties": {
-    "schema_version": {"const": 2},
-    "revision": {"type": "integer", "minimum": 1, "description": "Increments by exactly 1 per accepted write."},
-    "activation": {"enum": ["HOLD", "ACTIVE"]},
+    "schema_version": {
+      "const": 2
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Increments by exactly 1 per accepted write."
+    },
+    "activation": {
+      "enum": [
+        "HOLD",
+        "ACTIVE"
+      ]
+    },
+    "identity_mode": {
+      "enum": [
+        "L2_DISTINCT",
+        "L1_SHARED",
+        "UNKNOWN"
+      ],
+      "description": "L1_SHARED or UNKNOWN: agents share one GitHub identity (or it is unproven), so every task reviewer, task review record and gate reviewer must be HUMAN. L2_DISTINCT requires gate S11 PASS. Only HUMAN may change it."
+    },
+    "enforcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branch_protection",
+        "token_least_privilege",
+        "execution_gateway",
+        "workflow_edit_restriction"
+      ],
+      "description": "Honest status of the real permission controls. Only HUMAN may mark one VERIFIED. ACTIVE needs token_least_privilege, execution_gateway and workflow_edit_restriction VERIFIED, and branch_protection VERIFIED or a human ACCEPTED_RISK on S4.",
+      "properties": {
+        "branch_protection": {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "UNAVAILABLE",
+                "NOT_BUILT",
+                "VERIFIED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          }
+        },
+        "token_least_privilege": {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "UNAVAILABLE",
+                "NOT_BUILT",
+                "VERIFIED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          }
+        },
+        "execution_gateway": {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "UNAVAILABLE",
+                "NOT_BUILT",
+                "VERIFIED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          }
+        },
+        "workflow_edit_restriction": {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "UNKNOWN",
+                "UNAVAILABLE",
+                "NOT_BUILT",
+                "VERIFIED"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidence"
+              }
+            }
+          }
+        }
+      }
+    },
     "budget": {
       "type": "object",
-      "required": ["month", "ceiling_cents", "verified_available_cents", "verified_by", "verified_evidence_ref"],
+      "required": [
+        "month",
+        "ceiling_cents",
+        "verified_available_cents",
+        "verified_by",
+        "verified_evidence_ref"
+      ],
       "properties": {
-        "month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
-        "ceiling_cents": {"type": "integer", "minimum": 1, "maximum": 1000},
-        "verified_available_cents": {"type": ["integer", "null"], "minimum": 0, "description": "null means UNKNOWN and fails closed."},
-        "verified_by": {"enum": ["CLAUDE", "CHATGPT", "HUMAN", null]},
-        "verified_evidence_ref": {"type": ["string", "null"]}
+        "month": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "ceiling_cents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "verified_available_cents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "null means UNKNOWN and fails closed."
+        },
+        "verified_by": {
+          "enum": [
+            "CLAUDE",
+            "CHATGPT",
+            "HUMAN",
+            null
+          ]
+        },
+        "verified_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "gates": {
       "type": "object",
-      "required": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12"],
-      "additionalProperties": {"$ref": "#/$defs/gate"}
+      "required": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/gate"
+      }
     },
     "authorizations": {
       "type": "object",
-      "required": ["STAGING_TEST_AUTH", "ACTIVATION"],
+      "required": [
+        "STAGING_TEST_AUTH",
+        "ACTIVATION"
+      ],
       "additionalProperties": false,
       "properties": {
-        "STAGING_TEST_AUTH": {"$ref": "#/$defs/authorization"},
-        "ACTIVATION": {"$ref": "#/$defs/authorization"}
+        "STAGING_TEST_AUTH": {
+          "$ref": "#/$defs/authorization"
+        },
+        "ACTIVATION": {
+          "$ref": "#/$defs/authorization"
+        }
       }
     },
-    "tasks": {"type": "array", "items": {"$ref": "#/$defs/task"}}
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    }
   },
   "$defs": {
-    "actor": {"enum": ["CLAUDE", "CHATGPT", "HUMAN"]},
+    "actor": {
+      "enum": [
+        "CLAUDE",
+        "CHATGPT",
+        "HUMAN"
+      ]
+    },
     "evidence": {
       "type": "object",
-      "required": ["type", "ref"],
+      "required": [
+        "type",
+        "ref"
+      ],
       "properties": {
-        "type": {"enum": ["COMMIT_SHA", "BLOB_SHA", "RUN_ID", "ARTIFACT_ID", "PROVIDER_ID", "TEST_OUTPUT", "HUMAN_STATEMENT"]},
-        "ref": {"type": "string", "minLength": 1, "description": "COMMIT_SHA and BLOB_SHA must be 40 lowercase hex characters."}
+        "type": {
+          "enum": [
+            "COMMIT_SHA",
+            "BLOB_SHA",
+            "RUN_ID",
+            "ARTIFACT_ID",
+            "PROVIDER_ID",
+            "TEST_OUTPUT",
+            "HUMAN_STATEMENT"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "description": "COMMIT_SHA and BLOB_SHA must be 40 lowercase hex characters."
+        }
       }
     },
     "gate": {
       "type": "object",
-      "required": ["status", "executor", "reviewer", "evidence"],
+      "required": [
+        "status",
+        "executor",
+        "reviewer",
+        "evidence"
+      ],
       "properties": {
-        "name": {"type": "string"},
-        "status": {"enum": ["UNKNOWN", "PENDING", "PASS", "FAIL", "ACCEPTED_RISK"]},
-        "executor": {"enum": ["CLAUDE", "CHATGPT", "HUMAN", null]},
-        "reviewer": {"enum": ["CLAUDE", "CHATGPT", "HUMAN", null]},
-        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
-        "approval_ref": {"type": ["string", "null"]},
-        "compensating_controls": {"type": "array", "items": {"type": "string"}}
-      }
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "UNKNOWN",
+            "PENDING",
+            "PASS",
+            "FAIL",
+            "ACCEPTED_RISK"
+          ]
+        },
+        "executor": {
+          "enum": [
+            "CLAUDE",
+            "CHATGPT",
+            "HUMAN",
+            null
+          ]
+        },
+        "reviewer": {
+          "enum": [
+            "CLAUDE",
+            "CHATGPT",
+            "HUMAN",
+            null
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compensating_controls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "ACCEPTED_RISK is allowed ONLY for gate S4 (WAIVABLE_GATES in the validator) and only as a human-signed status with compensating_controls. All other gates must PASS."
     },
     "authorization": {
       "type": "object",
-      "required": ["status", "granted_by", "approval_ref", "scope"],
+      "required": [
+        "status",
+        "granted_by",
+        "approval_ref",
+        "scope"
+      ],
       "properties": {
-        "status": {"enum": ["NOT_GRANTED", "GRANTED", "REVOKED"]},
-        "granted_by": {"enum": ["HUMAN", null]},
-        "approval_ref": {"type": ["string", "null"]},
-        "scope": {"type": "array", "items": {"type": "string"}, "description": "STAGING_TEST_AUTH scope may only contain TEST_READ and TEST_WRITE."}
+        "status": {
+          "enum": [
+            "NOT_GRANTED",
+            "GRANTED",
+            "REVOKED"
+          ]
+        },
+        "granted_by": {
+          "enum": [
+            "HUMAN",
+            null
+          ]
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "STAGING_TEST_AUTH scope may only contain TEST_READ and TEST_WRITE."
+        }
       }
     },
     "task": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "namespace", "title", "owner", "reviewer", "state", "depends_on", "generation_counter", "claim", "evidence", "review", "budget_reservation", "external_effect", "approval_ref", "scope", "next"],
+      "required": [
+        "id",
+        "namespace",
+        "title",
+        "owner",
+        "reviewer",
+        "state",
+        "depends_on",
+        "generation_counter",
+        "claim",
+        "evidence",
+        "review",
+        "budget_reservation",
+        "external_effect",
+        "approval_ref",
+        "scope",
+        "next"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}$"},
-        "namespace": {"enum": ["design", "staging_tests", "production"]},
-        "title": {"type": "string", "minLength": 1, "maxLength": 1000},
-        "owner": {"$ref": "#/$defs/actor"},
-        "reviewer": {"enum": ["CLAUDE", "CHATGPT", "HUMAN", null]},
-        "state": {"enum": ["OPEN", "CLAIMED", "IN_PROGRESS", "IN_REVIEW", "APPROVED", "DONE", "BLOCKED", "QUARANTINED", "CANCELLED"]},
-        "depends_on": {"type": "array", "items": {"type": "string"}},
-        "generation_counter": {"type": "integer", "minimum": 0, "description": "Monotonic. Increments by 1 on every OPEN to CLAIMED; never decreases."},
-        "claim": {
-          "oneOf": [
-            {"type": "null"},
-            {"type": "object", "required": ["token", "generation", "claimed_by", "principal"],
-             "properties": {"token": {"type": "string"}, "generation": {"type": "integer", "minimum": 1}, "claimed_by": {"$ref": "#/$defs/actor"}, "principal": {"type": "string"}, "at": {"type": "string", "description": "Advisory only; never used for ordering."}}}
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}$"
+        },
+        "namespace": {
+          "enum": [
+            "design",
+            "staging_tests",
+            "production"
           ]
         },
-        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}, "description": "Append-only."},
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "owner": {
+          "$ref": "#/$defs/actor"
+        },
+        "reviewer": {
+          "enum": [
+            "CLAUDE",
+            "CHATGPT",
+            "HUMAN",
+            null
+          ]
+        },
+        "state": {
+          "enum": [
+            "OPEN",
+            "CLAIMED",
+            "IN_PROGRESS",
+            "IN_REVIEW",
+            "APPROVED",
+            "DONE",
+            "BLOCKED",
+            "QUARANTINED",
+            "CANCELLED"
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "generation_counter": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Monotonic. Increments by 1 on every OPEN to CLAIMED; never decreases."
+        },
+        "claim": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "token",
+                "generation",
+                "claimed_by",
+                "principal"
+              ],
+              "properties": {
+                "token": {
+                  "type": "string"
+                },
+                "generation": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "claimed_by": {
+                  "$ref": "#/$defs/actor"
+                },
+                "principal": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string",
+                  "description": "Advisory only; never used for ordering."
+                }
+              }
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "description": "Append-only."
+        },
         "review": {
           "oneOf": [
-            {"type": "null"},
-            {"type": "object", "required": ["reviewer", "principal", "decision", "verified_refs"],
-             "properties": {"reviewer": {"$ref": "#/$defs/actor"}, "principal": {"type": "string"}, "decision": {"enum": ["PASS", "FAIL"]}, "verified_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}}}}
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "reviewer",
+                "principal",
+                "decision",
+                "verified_refs"
+              ],
+              "properties": {
+                "reviewer": {
+                  "$ref": "#/$defs/actor"
+                },
+                "principal": {
+                  "type": "string"
+                },
+                "decision": {
+                  "enum": [
+                    "PASS",
+                    "FAIL"
+                  ]
+                },
+                "verified_refs": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           ]
         },
         "budget_reservation": {
           "oneOf": [
-            {"type": "null"},
-            {"type": "object", "required": ["amount_cents", "status"],
-             "properties": {"amount_cents": {"type": "integer", "minimum": 0}, "status": {"enum": ["RESERVED", "RECONCILED", "RELEASED"]}, "actual_cents": {"type": "integer", "minimum": 0}, "evidence_ref": {"type": "string"}}}
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "amount_cents",
+                "status"
+              ],
+              "properties": {
+                "amount_cents": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "enum": [
+                    "RESERVED",
+                    "RECONCILED",
+                    "RELEASED"
+                  ]
+                },
+                "actual_cents": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "evidence_ref": {
+                  "type": "string"
+                }
+              }
+            }
           ]
         },
         "external_effect": {
           "oneOf": [
-            {"type": "null"},
-            {"type": "object", "required": ["intent_id", "state"],
-             "properties": {"intent_id": {"type": "string"}, "state": {"enum": ["INTENT", "SUBMITTED", "CONFIRMED", "QUARANTINED"]}, "provider_id": {"type": "string"}}}
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "intent_id",
+                "state"
+              ],
+              "properties": {
+                "intent_id": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "INTENT",
+                    "SUBMITTED",
+                    "CONFIRMED",
+                    "QUARANTINED"
+                  ]
+                },
+                "provider_id": {
+                  "type": "string"
+                }
+              }
+            }
           ]
         },
-        "approval_ref": {"type": ["string", "null"], "description": "Human approval record; required for production work; only HUMAN may set it."},
-        "scope": {"type": "string", "maxLength": 1000},
-        "next": {"type": "string", "maxLength": 1000}
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Human approval record; required for production work; only HUMAN may set it."
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "next": {
+          "type": "string",
+          "maxLength": 1000
+        }
       }
     }
   }

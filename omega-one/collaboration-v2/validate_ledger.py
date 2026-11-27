@@ -11,13 +11,18 @@ Usage:
 
 Exit codes: 0 valid, 1 invalid, 2 usage or I/O error.
 
-IMPORTANT - THIS IS NOT AN ACCESS-CONTROL MECHANISM.
-It checks the content of a proposed ledger. It cannot stop a principal that holds
-a write token from skipping the validator, nor can it prove who the actor really
-is (the --actor value is asserted by the caller). Enforcement belongs to the
-repository (protection or rulesets), the connector (token scope) and an execution
-gateway that refuses to write unless this validator passes. See COORDINATION.md,
-section "What the validator cannot enforce".
+IMPORTANT - VALID DATA IS NOT ENFORCED PERMISSION.
+This tool checks that the CONTENT of a proposed ledger is internally consistent
+and obeys the rules. Everything in the ledger (owners, reviewers, approvals,
+identities, authorizations, gate results, even the word HOLD) is data that the
+writer typed. A principal holding a write token can ignore this tool, edit the
+ledger by hand, or push to an unprotected branch, and nothing here stops them.
+The --actor value is asserted by the caller and is not authenticated. Real
+enforcement must come from the repository (branch protection or rulesets), the
+token scopes, a gateway that refuses to write unless this validator passes, and
+distinct authenticated identities. The ledger's `enforcement` and
+`identity_mode` fields record the status of those controls honestly; none of
+them is VERIFIED today. See COORDINATION.md, "Data versus enforcement".
 """
 import argparse
 import json
@@ -35,7 +40,11 @@ REVIEW_REQUIRED = ("APPROVED", "DONE")
 EVIDENCE_REQUIRED = ("IN_REVIEW", "APPROVED", "DONE")
 PRODUCTION_APPROVAL_STATES = ("IN_PROGRESS", "IN_REVIEW", "APPROVED", "DONE")
 NAMESPACES = ("design", "staging_tests", "production")
-GATE_IDS = tuple("S%d" % n for n in range(1, 13))
+GATE_IDS = tuple("S%d" % n for n in range(1, 14))
+# Only these gates may be satisfied by a human-signed ACCEPTED_RISK. Every other gate
+# (access, safe write, lock, budget, isolation, recovery, cross-review, approval,
+# trigger audit, identity, kill switch, test-suite verification) must truly PASS.
+WAIVABLE_GATES = ("S4",)
 GATE_STATUSES = ("UNKNOWN", "PENDING", "PASS", "FAIL", "ACCEPTED_RISK")
 SATISFIED = ("PASS", "ACCEPTED_RISK")
 EVIDENCE_TYPES = ("COMMIT_SHA", "BLOB_SHA", "RUN_ID", "ARTIFACT_ID",
@@ -46,11 +55,16 @@ EFFECT_STATES = ("INTENT", "SUBMITTED", "CONFIRMED", "QUARANTINED")
 AUTH_NAMES = ("STAGING_TEST_AUTH", "ACTIVATION")
 AUTH_STATUSES = ("NOT_GRANTED", "GRANTED", "REVOKED")
 STAGING_TEST_SCOPES = ("TEST_READ", "TEST_WRITE")
+AGENTS = ("CLAUDE", "CHATGPT")
+IDENTITY_MODES = ("L2_DISTINCT", "L1_SHARED", "UNKNOWN")
+ENFORCEMENT_KEYS = ("branch_protection", "token_least_privilege",
+                    "execution_gateway", "workflow_edit_restriction")
+ENFORCEMENT_STATUSES = ("UNKNOWN", "UNAVAILABLE", "NOT_BUILT", "VERIFIED")
 MAX_CEILING_CENTS = 1000  # USD 10.00 hard ceiling
 MAX_TEXT = 1000
 
-ALLOWED_TOP = {"schema_version", "revision", "activation", "budget", "gates",
-               "authorizations", "tasks"}
+ALLOWED_TOP = {"schema_version", "revision", "activation", "identity_mode",
+               "enforcement", "budget", "gates", "authorizations", "tasks"}
 TASK_KEYS = {"id", "namespace", "title", "owner", "reviewer", "state",
              "depends_on", "generation_counter", "claim", "evidence", "review",
              "budget_reservation", "external_effect", "approval_ref", "scope",
@@ -130,7 +144,7 @@ def _check_budget(b, errors):
     return ceiling, avail
 
 
-def _check_gates(gates, errors):
+def _check_gates(gates, identity_mode, errors):
     satisfied = {}
     if not isinstance(gates, dict):
         errors.append("gates must be an object")
@@ -162,7 +176,16 @@ def _check_gates(gates, errors):
                 errors.append(w + ": reviewer must differ from executor")
             if not refs:
                 errors.append(w + ": PASS requires evidence")
+            if identity_mode != "L2_DISTINCT":
+                if rv != "HUMAN":
+                    errors.append("%s: identity_mode %s requires HUMAN review "
+                                  "(agents share one GitHub identity)" % (w, identity_mode))
+                if ex not in AGENTS:
+                    errors.append(w + ": executor must be an agent whose evidence the HUMAN reviews")
         if status == "ACCEPTED_RISK":
+            if gid not in WAIVABLE_GATES:
+                errors.append("%s: cannot be waived by ACCEPTED_RISK (waivable gates: %s)"
+                              % (w, ", ".join(WAIVABLE_GATES)))
             if rv != "HUMAN":
                 errors.append(w + ": ACCEPTED_RISK requires HUMAN reviewer")
             if not _is_str(g.get("approval_ref")):
@@ -172,8 +195,8 @@ def _check_gates(gates, errors):
                 errors.append(w + ": ACCEPTED_RISK requires compensating_controls")
         if gid == "S9" and status in SATISFIED and rv != "HUMAN":
             errors.append("gate S9: explicit HUMAN approval required")
-        if status in SATISFIED:
-            satisfied[gid] = True
+        if status == "PASS" or (status == "ACCEPTED_RISK" and gid in WAIVABLE_GATES):
+            satisfied[gid] = status
     return satisfied
 
 
@@ -215,7 +238,7 @@ def _check_auths(auths, errors):
     return granted
 
 
-def _check_task(t, idx, ids, activation, auth, errors):
+def _check_task(t, idx, ids, activation, auth, identity_mode, errors):
     """Validate one task. Returns cents currently RESERVED by this task."""
     if not isinstance(t, dict):
         errors.append("tasks[%d]: must be an object" % idx)
@@ -281,6 +304,9 @@ def _check_task(t, idx, ids, activation, auth, errors):
         errors.append(w + ": reviewer must differ from owner")
     if state in REVIEWER_REQUIRED and reviewer is None:
         errors.append("%s: state %s requires an assigned reviewer" % (w, state))
+    if identity_mode != "L2_DISTINCT" and reviewer is not None and reviewer != "HUMAN":
+        errors.append("%s: identity_mode %s requires the assigned reviewer to be HUMAN"
+                      % (w, identity_mode))
 
     refs = _check_evidence(t.get("evidence", []), w, errors)
     if state in EVIDENCE_REQUIRED and not refs:
@@ -296,6 +322,8 @@ def _check_task(t, idx, ids, activation, auth, errors):
             rv = review.get("reviewer")
             if rv not in ACTORS:
                 errors.append(w + ": review.reviewer invalid")
+            if identity_mode != "L2_DISTINCT" and rv != "HUMAN":
+                errors.append("%s: identity_mode %s requires a HUMAN review record" % (w, identity_mode))
             if rv is not None and (rv == owner or
                                    (isinstance(claim, dict) and rv == claim.get("claimed_by"))):
                 errors.append(w + ": self-approval is not allowed")
@@ -407,6 +435,33 @@ def _check_dependencies(tasks, ids, errors):
             break
 
 
+def _check_enforcement(enf, errors):
+    verified = {}
+    if not isinstance(enf, dict):
+        errors.append("enforcement must be an object")
+        return verified
+    for key in ENFORCEMENT_KEYS:
+        if key not in enf:
+            errors.append("enforcement: missing %s" % key)
+    for key, e in enf.items():
+        if key not in ENFORCEMENT_KEYS:
+            errors.append("enforcement: unknown control %r" % key)
+            continue
+        if not isinstance(e, dict):
+            errors.append("enforcement %s: must be an object" % key)
+            continue
+        status = e.get("status")
+        if status not in ENFORCEMENT_STATUSES:
+            errors.append("enforcement %s: invalid status %r" % (key, status))
+            continue
+        refs = _check_evidence(e.get("evidence", []), "enforcement " + key, errors)
+        if status == "VERIFIED":
+            if not refs:
+                errors.append("enforcement %s: VERIFIED requires evidence" % key)
+            verified[key] = True
+    return verified
+
+
 def validate_ledger(ledger):
     """Return a list of error strings; an empty list means statically valid."""
     errors = []
@@ -423,8 +478,13 @@ def validate_ledger(ledger):
     activation = ledger.get("activation")
     if activation not in ("HOLD", "ACTIVE"):
         errors.append("activation must be HOLD or ACTIVE")
+    identity_mode = ledger.get("identity_mode")
+    if identity_mode not in IDENTITY_MODES:
+        errors.append("identity_mode must be one of %s" % ", ".join(IDENTITY_MODES))
+        identity_mode = "UNKNOWN"  # fail closed: treat as shared identity
+    enforced = _check_enforcement(ledger.get("enforcement"), errors)
     ceiling, available = _check_budget(ledger.get("budget"), errors)
-    gates_ok = _check_gates(ledger.get("gates"), errors)
+    gates_ok = _check_gates(ledger.get("gates"), identity_mode, errors)
     auth = _check_auths(ledger.get("authorizations"), errors)
     tasks = ledger.get("tasks")
     if not isinstance(tasks, list):
@@ -432,7 +492,7 @@ def validate_ledger(ledger):
         tasks = []
     ids, reserved_total = set(), 0
     for i, t in enumerate(tasks):
-        reserved_total += _check_task(t, i, ids, activation, auth, errors)
+        reserved_total += _check_task(t, i, ids, activation, auth, identity_mode, errors)
     _check_dependencies(tasks, ids, errors)
 
     if reserved_total > 0:
@@ -451,6 +511,18 @@ def validate_ledger(ledger):
                           % ", ".join(incomplete))
         if available is None:
             errors.append("production authorization requires a verified available budget")
+    if identity_mode == "L2_DISTINCT" and "S11" not in gates_ok:
+        errors.append("identity_mode L2_DISTINCT requires gate S11 to PASS")
+    if activation == "ACTIVE" or auth.get("ACTIVATION"):
+        for key in ("token_least_privilege", "execution_gateway", "workflow_edit_restriction"):
+            if key not in enforced:
+                errors.append("production authorization requires enforcement %s to be VERIFIED" % key)
+        if "branch_protection" not in enforced and gates_ok.get("S4") != "ACCEPTED_RISK":
+            errors.append("production authorization requires enforcement branch_protection "
+                          "VERIFIED or a human ACCEPTED_RISK on gate S4")
+        if identity_mode != "L2_DISTINCT":
+            errors.append("production authorization is not allowed while identity_mode is %s"
+                          % identity_mode)
     if activation == "ACTIVE" and not auth.get("ACTIVATION"):
         errors.append("activation ACTIVE requires a GRANTED ACTIVATION authorization")
     if auth.get("STAGING_TEST_AUTH") and "S10" not in gates_ok:
@@ -565,6 +637,16 @@ def validate_transition(old, new, actor):
         errors.append("only HUMAN may change activation")
     if new["authorizations"] != old["authorizations"] and actor != "HUMAN":
         errors.append("only HUMAN may change authorizations")
+    if new["identity_mode"] != old["identity_mode"] and actor != "HUMAN":
+        errors.append("only HUMAN may change identity_mode")
+    for key in ENFORCEMENT_KEYS:
+        oe, ne = old["enforcement"][key], new["enforcement"][key]
+        if oe == ne:
+            continue
+        if ne["evidence"][:len(oe["evidence"])] != oe["evidence"]:
+            errors.append("enforcement %s: evidence is append-only" % key)
+        if ne["status"] == "VERIFIED" and oe["status"] != "VERIFIED" and actor != "HUMAN":
+            errors.append("enforcement %s: only HUMAN may mark a control VERIFIED" % key)
     ob, nb = old["budget"], new["budget"]
     if (nb["ceiling_cents"], nb["month"]) != (ob["ceiling_cents"], ob["month"]) \
             and actor != "HUMAN":
@@ -647,6 +729,8 @@ def main(argv=None):
             print("  - " + e)
         return 1
     print("VALID" + (" (transition by %s)" % a.actor if a.previous else ""))
+    print("NOTE: valid means the ledger DATA is consistent. It does not prove who wrote it "
+          "and does not prevent bypass; see enforcement status in the ledger.")
     return 0
 
 
