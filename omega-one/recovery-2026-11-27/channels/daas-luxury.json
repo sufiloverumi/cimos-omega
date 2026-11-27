@@ -2,8 +2,7 @@
   "channel_key": "DAAS-LUXURY",
   "provider": "youtube",
   "channel_name": "DAAS Luxury",
-  "expected_channel_id": null,
-  "expected_channel_id_env": "YT_CHANNEL_DAAS_LUXURY",
+  "expected_channel_id": "UC8ZLJvp0IZEqDSXn4HSnd9A",
   "refresh_token_secret": "YT_REFRESH_DAAS_LUXURY",
   "provider_ledger": ".cimos-provider-ledger-daas-luxury",
   "state_file": "ops/daas_luxury_autopilot_state.json",
@@ -39,5 +38,7 @@
     "provider_ledger_required": true,
     "content_id_required": true
   },
-  "activation_state": "DESIGN_ONLY_CHANNEL_ID_AND_AUTH_NOT_PROVIDED"
+  "activation_state": "DESIGN_ONLY_NOT_PROMOTED_TO_CONFIG_CHANNELS",
+  "buffer_channel_id": "6af24d0962b70b94b0d7a8aa",
+  "expected_channel_id_env": "YT_CHANNEL_DAAS_LUXURY"
 }

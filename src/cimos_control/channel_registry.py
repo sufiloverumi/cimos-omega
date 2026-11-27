@@ -56,6 +56,9 @@ def validate_registry(reg: dict, *, legacy_dir: Path = Path("config/channels")) 
             if y in ids:
                 problems.append(f"{key}: YOUTUBE_ID_SHARED_WITH {ids[y]}")
             ids[y] = key
+        b = c.get("buffer_channel_id")
+        if b is not None and not re.fullmatch(r"[0-9a-f]{24}", b):
+            problems.append(f"{key}: BAD_BUFFER_CHANNEL_ID_FORMAT")
         if c.get("publish_ready") != (y is not None):
             problems.append(f"{key}: PUBLISH_READY_INCONSISTENT_WITH_ID")
         if key in LEGACY_FILES and (legacy_dir / LEGACY_FILES[key]).is_file():

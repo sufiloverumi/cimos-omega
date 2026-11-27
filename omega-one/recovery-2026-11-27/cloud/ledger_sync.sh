@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Durable publish ledger on its own branch `omega-ledger` (never main). A non-fast-forward push is rejected by git,
+# so two runs can never both win: that is the compare-and-swap. Usage: ledger_sync.sh checkout | push
+set -euo pipefail
+BR=omega-ledger
+SEED="$(dirname "$0")/../publish_ledger_seed.json"
+case "${1:-}" in
+  checkout)
+    URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+    rm -rf ledger
+    if git ls-remote --exit-code --heads "$URL" "$BR" >/dev/null 2>&1; then
+      git clone --quiet --depth 1 --branch "$BR" "$URL" ledger
+    else
+      ROOT="$PWD"
+      mkdir ledger
+      (
+        cd ledger
+        git init -q -b "$BR"
+        git remote add origin "$URL"
+        cp "$ROOT/$SEED" publish_ledger.json
+        git add publish_ledger.json
+        git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "ledger: seed from live Buffer reconciliation (8 drafts)"
+        [ "${LEDGER_NO_PUSH:-0}" = 1 ] || git push -q origin "$BR"
+      )
+    fi
+    echo "ledger items: $(python3 -c 'import json;print(len(json.load(open("ledger/publish_ledger.json"))["items"]))')"
+    ;;
+  push)
+    cd ledger
+    git add publish_ledger.json
+    git diff --cached --quiet && exit 0
+    git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "ledger: ${GITHUB_RUN_ID:-local} $(date -u +%FT%TZ)"
+    git push -q origin "HEAD:$BR"
+    ;;
+  *) echo "usage: $0 checkout|push" >&2; exit 2;;
+esac

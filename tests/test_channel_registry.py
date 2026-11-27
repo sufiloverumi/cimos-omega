@@ -17,11 +17,20 @@ def test_two_distinct_slots_and_twelve_daily():
     assert len(REG["channels"]) * REG["slots_per_channel"] == REG["daily_videos_target"] == 12
 
 
-def test_luxury_and_tech_have_no_invented_youtube_id_and_are_not_publish_ready():
-    for k in ("DAAS-LUXURY", "DAAS-TECH"):
-        c = cr.channel(REG, k)
-        assert c["youtube_channel_id"] is None and c["publish_ready"] is False
-    assert all(cr.channel(REG, k)["publish_ready"] for k in ("DAAS-FINANCE", "DAAS-BUSINESS", "MONEY-SYSTEMS", "DAAS-FACTS"))
+def test_all_six_channels_publish_ready_and_luxury_tech_ids_recorded():
+    assert all(c["publish_ready"] for c in REG["channels"])
+    assert cr.channel(REG, "DAAS-LUXURY")["youtube_channel_id"] == "UC8ZLJvp0IZEqDSXn4HSnd9A" and cr.channel(REG, "DAAS-LUXURY")["buffer_channel_id"] == "6af24d0962b70b94b0d7a8aa"
+    assert cr.channel(REG, "DAAS-TECH")["youtube_channel_id"] == "UCUameOFTqAg_kS7bfxrRvVg" and cr.channel(REG, "DAAS-TECH")["buffer_channel_id"] == "6af24d2e62b70b94b0d7a9b4"
+
+
+def test_slots_match_owner_proposal():
+    got = {c["channel_key"]: c["slots_local"] for c in REG["channels"]}
+    assert got == {"DAAS-LUXURY": ["03:00", "15:00"], "DAAS-TECH": ["06:00", "18:00"], "DAAS-FINANCE": ["09:00", "21:00"], "DAAS-BUSINESS": ["10:00", "22:00"], "MONEY-SYSTEMS": ["00:00", "12:00"], "DAAS-FACTS": ["01:00", "13:00"]}
+
+
+def test_bad_buffer_id_caught():
+    r = copy.deepcopy(REG); r["channels"][0]["buffer_channel_id"] = "xyz"
+    assert any("BAD_BUFFER_CHANNEL_ID_FORMAT" in p for p in cr.validate_registry(r))
 
 
 def test_ids_match_legacy_configs():
@@ -41,7 +50,7 @@ def test_legacy_configs_still_list_three_slots_and_are_untouched():
     (lambda r: r["channels"][0].update(slots_local=["03:00", "04:00"]), "SLOTS_LESS_THAN"),
     (lambda r: r["channels"][2].update(youtube_channel_id="UCshort"), "BAD_YOUTUBE_ID_FORMAT"),
     (lambda r: r["channels"][3].update(youtube_channel_id=r["channels"][2]["youtube_channel_id"]), "YOUTUBE_ID_SHARED_WITH"),
-    (lambda r: r["channels"][0].update(publish_ready=True), "PUBLISH_READY_INCONSISTENT"),
+    (lambda r: r["channels"][0].update(publish_ready=False), "PUBLISH_READY_INCONSISTENT"),
     (lambda r: r.update(timezone="Mars/Base"), "BAD_TIMEZONE"),
     (lambda r: r.update(slots_per_channel=3), "TARGET_NOT_2_SLOTS"),
     (lambda r: r["channels"][1].update(id_prefix=r["channels"][0]["id_prefix"]), "BAD_OR_DUPLICATE_ID_PREFIX"),
@@ -55,7 +64,7 @@ def test_staged_luxury_tech_configs_match_legacy_schema_and_stay_out_of_config_d
     base = json.loads(Path("config/channels/daas-business.json").read_text())
     for f in ("daas-luxury.json", "daas-tech.json"):
         c = json.loads((D / f).read_text())
-        assert set(c) == set(base) and c["expected_channel_id"] is None and c["activation_state"].startswith("DESIGN_ONLY")
+        assert set(c) == set(base) | {"buffer_channel_id"} and c["expected_channel_id"] and c["activation_state"].startswith("DESIGN_ONLY")
         assert not Path("config/channels", f).exists()          # promotion is a deliberate human step
         assert c["quality"] == base["quality"]
     assert json.loads((D / "daas-luxury.json").read_text())["cadence_local"] == ["03:00", "15:00"]

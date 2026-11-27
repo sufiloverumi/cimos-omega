@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -207,6 +209,28 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) 
     return out
 
 
+def discover_channels(call: Callable[[str], dict]) -> list[dict]:
+    """Read-only: every channel in every organization visible to the API key."""
+    out = []
+    for org in call("query GetOrganizations { account { organizations { id name } } }")["account"]["organizations"]:
+        q = 'query GetChannels { channels(input: { organizationId: "' + _esc(org["id"]) + '" }) { id name displayName service isQueuePaused } }'
+        out.extend(call(q)["channels"])
+    return out
+
+
+def resolve_channel_id(registry: dict, channel_key: str, channels: list[dict]) -> str:
+    """Registry buffer_channel_id if present in Buffer; else the single YouTube channel whose name matches. Ambiguity raises."""
+    c = cr.channel(registry, channel_key)
+    if c.get("buffer_channel_id"):
+        if not any(x.get("id") == c["buffer_channel_id"] for x in channels):
+            raise RuntimeError("REGISTRY_BUFFER_CHANNEL_NOT_VISIBLE_TO_API_KEY")
+        return c["buffer_channel_id"]
+    hits = [x["id"] for x in channels if not verify_destination(registry, channel_key, x["id"], channels)]
+    if len(hits) != 1:
+        raise RuntimeError(f"BUFFER_CHANNEL_RESOLUTION_{'NONE' if not hits else 'AMBIGUOUS'} {hits}")
+    return hits[0]
+
+
 def _live_deps() -> Deps:
     from .three_channel_buffer_launch import buffer_call, get_buffer_post
     return Deps(call=buffer_call, get_post=get_buffer_post)
@@ -219,16 +243,22 @@ def _load(p: str, default: dict) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["validate", "schedule", "reconcile"])
     ap.add_argument("--record"); ap.add_argument("--ledger", required=True); ap.add_argument("--buffer-channels")
-    ap.add_argument("--buffer-channel-id"); ap.add_argument("--due"); ap.add_argument("--execute", action="store_true"); ap.add_argument("--confirm", default="")
+    ap.add_argument("--buffer-channel-id"); ap.add_argument("--discover", action="store_true", help="read channels from Buffer and resolve the id"); ap.add_argument("--due"); ap.add_argument("--execute", action="store_true"); ap.add_argument("--confirm", default="")
     a = ap.parse_args(argv)
     reg, ledger = cr.load_registry(REGISTRY), _load(a.ledger, {"items": {}})
-    save = lambda l: atomic_write_json(Path(a.ledger), l)
+    def save(l):
+        atomic_write_json(Path(a.ledger), l)
+        push = os.environ.get("CIMOS_LEDGER_PUSH_CMD")  # cloud: makes each ledger state durable (CAS push) before the next step
+        if push:
+            subprocess.run(push, shell=True, check=True)
     if a.cmd == "reconcile":
         deps = _live_deps()
         print(json.dumps(reconcile_scheduled(ledger, deps, save), indent=2)); return 0
     rec = json.loads(Path(a.record).read_text())
-    deps = _live_deps() if a.execute else Deps()
-    deps.channels = json.loads(Path(a.buffer_channels).read_text()) if a.buffer_channels else []
+    deps = _live_deps() if (a.execute or a.discover) else Deps()
+    deps.channels = discover_channels(deps.call) if a.discover else (json.loads(Path(a.buffer_channels).read_text()) if a.buffer_channels else [])
+    if a.discover and not a.buffer_channel_id:
+        a.buffer_channel_id = resolve_channel_id(reg, rec["channel_key"], deps.channels)
     due = parse_utc(a.due) if a.due else next_slot(reg, rec["channel_key"], deps.now(), {i.get("due_at") for i in ledger.get("items", {}).values()})
     r = schedule(rec, reg, ledger, a.buffer_channel_id or "", due, deps, execute=a.execute and a.cmd == "schedule", confirm=a.confirm, save=save)
     print(json.dumps(r, indent=2)); return 0 if r["status"] in ("DRY_RUN_OK", "SCHEDULED_VERIFIED") else 2

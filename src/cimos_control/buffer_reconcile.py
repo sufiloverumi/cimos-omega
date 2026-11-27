@@ -65,7 +65,8 @@ def reconcile(posts: list[dict], lookup: Callable[[str], dict], *, expected_chan
                     row["provider_channel_id"] = got.get("channelId")
                     row["external_link"] = got.get("externalLink")
                     row["due_at"] = got.get("dueAt")
-                    by_channel.setdefault(p["channel_key"], set()).add(got.get("channelId"))
+                    if got.get("channelId"):  # an unreported channelId is "not checked", never a false conflict
+                        by_channel.setdefault(p["channel_key"], set()).add(got.get("channelId"))
         else:
             row["state"] = "INVALID_INPUT"
         rows.append(row)

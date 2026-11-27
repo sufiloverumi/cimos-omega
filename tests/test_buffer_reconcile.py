@@ -97,3 +97,11 @@ def test_ledger_seeding_blocks_resubmission_and_the_duplicate():
     assert ledger["items"][kf]["state"] == pl.QUARANTINED
     with pytest.raises(pl.DuplicatePublish):
         pl.begin(ledger, channel_key="MONEY-SYSTEMS", content_id="008_dscr_loan_explained.mp4", media_sha256="x")
+
+
+def test_missing_channel_id_is_not_checked_and_raises_no_false_conflict():
+    from cimos_control import buffer_reconcile as br
+    posts = [{"post_id": "6af52c4b3d8c751bfd0e9baf", "channel_key": "DAAS-BUSINESS", "filename": "a.mp4", "hold": False},
+             {"post_id": "6af52c80bc9f3773a1b851ef", "channel_key": "MONEY-SYSTEMS", "filename": "b.mp4", "hold": False}]
+    rep = br.reconcile(posts, lambda pid: {"id": pid, "status": "draft"})
+    assert [r["action"] for r in rep["rows"]] == ["KEEP_DRAFT_UNPUBLISHED"] * 2 and all(not r["problems"] for r in rep["rows"])

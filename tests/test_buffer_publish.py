@@ -1,3 +1,4 @@
+import subprocess
 import copy
 import json
 from datetime import datetime, timedelta, timezone
@@ -54,7 +55,7 @@ def test_query_uses_customScheduled_and_dueAt_not_shareNow():
 
 def test_next_slot_is_registry_slot_ahead_of_now_and_skips_taken():
     d1 = due(); assert d1 - NOW >= bp.MIN_LEAD
-    assert d1.astimezone(bp.ZoneInfo(REG["timezone"])).strftime("%H:%M") in ("09:15", "21:00")
+    assert d1.astimezone(bp.ZoneInfo(REG["timezone"])).strftime("%H:%M") in ("10:00", "22:00")
     d2 = bp.next_slot(REG, "DAAS-BUSINESS", NOW, {bp.iso(d1)}); assert d2 > d1
 
 
@@ -110,7 +111,7 @@ def test_readback_exception_quarantines_with_post_id_kept():
     (lambda r: r["editorial"].update(approved=False), "RECORD_NOT_APPROVED"),
     (lambda r: r["delivery"].update(verified_sha256="b" * 64), "DELIVERY_NOT_BYTE_VERIFIED"),
     (lambda r: r.update(spec={"is_fixture": True}), "FIXTURE_RECORD"),
-    (lambda r: r.update(channel_key="DAAS-LUXURY"), "NOT_PUBLISH_READY"),
+    (lambda r: r.update(channel_key="NOPE"), "UNKNOWN_CHANNEL"),
 ])
 def test_record_gates(mut, code):
     r = rec(); mut(r); out, _, _ = run(r=r, fake=Fake()); assert out["status"] == "REFUSED" and any(code in x for x in out["problems"])
@@ -156,3 +157,40 @@ def test_cli_dry_run_end_to_end(tmp_path, capsys):
     rp.write_text(json.dumps(rec())); cp.write_text(json.dumps(CH))
     code = bp.main(["validate", "--record", str(rp), "--ledger", str(lp), "--buffer-channels", str(cp), "--buffer-channel-id", "chB", "--due", bp.iso(bp.next_slot(REG, "DAAS-BUSINESS", datetime.now(timezone.utc) + timedelta(days=1)))])
     assert code == 0 and "DRY_RUN_OK" in capsys.readouterr().out and not lp.exists()
+
+
+def test_resolve_channel_id_registry_id_name_match_and_ambiguity():
+    allch = CH + [{"id": "6af24d0962b70b94b0d7a8aa", "name": "DAAS Luxury", "displayName": "", "service": "youtube"}]
+    assert bp.resolve_channel_id(REG, "DAAS-LUXURY", allch) == "6af24d0962b70b94b0d7a8aa"
+    with pytest.raises(RuntimeError, match="NOT_VISIBLE"):
+        bp.resolve_channel_id(REG, "DAAS-LUXURY", CH)
+    assert bp.resolve_channel_id(REG, "DAAS-BUSINESS", CH) == "chB"
+    with pytest.raises(RuntimeError, match="NONE"):
+        bp.resolve_channel_id(REG, "DAAS-FACTS", CH)
+    with pytest.raises(RuntimeError, match="AMBIGUOUS"):
+        bp.resolve_channel_id(REG, "DAAS-BUSINESS", CH + [{"id": "chB2", "name": "DAAS-Business", "service": "youtube"}])
+
+
+def test_discover_channels_reads_all_orgs():
+    calls = []
+    def call(q):
+        calls.append(q)
+        return {"account": {"organizations": [{"id": "o1"}, {"id": "o2"}]}} if "GetOrganizations" in q else {"channels": [{"id": q[-60:]}]}
+    assert len(bp.discover_channels(call)) == 2 and all("mutation" not in q for q in calls)
+
+
+def test_ledger_push_hook_runs_after_every_save_and_failure_aborts_before_buffer_call(tmp_path, monkeypatch, capsys):
+    rp, lp, cp, log = tmp_path / "r.json", tmp_path / "l.json", tmp_path / "c.json", tmp_path / "push.log"
+    rp.write_text(json.dumps(rec())); cp.write_text(json.dumps(CH))
+    d = bp.next_slot(REG, "DAAS-BUSINESS", datetime.now(timezone.utc) + timedelta(days=1))
+    calls = []
+    monkeypatch.setattr(bp, "_live_deps", lambda: bp.Deps(call=lambda q: calls.append(q) or {"createPost": {"post": {"id": "P1"}}}, get_post=lambda i: good_post(d)))
+    monkeypatch.setenv("CIMOS_LEDGER_PUSH_CMD", f"echo x >> {log}")
+    argv = ["schedule", "--record", str(rp), "--ledger", str(lp), "--buffer-channels", str(cp), "--buffer-channel-id", "chB", "--due", bp.iso(d), "--execute", "--confirm", f"SCHEDULE BIZ-20261128-001 {bp.iso(d)}"]
+    # the pilot's own now() is real time, so the slot is in the future for it too
+    assert bp.main(argv) == 0 and len(log.read_text().split()) >= 3 and len(calls) == 1
+    monkeypatch.setattr(bp.os, "environ", {**bp.os.environ, "CIMOS_LEDGER_PUSH_CMD": "false"})
+    lp.unlink(); calls.clear()
+    with pytest.raises(subprocess.CalledProcessError):
+        bp.main(argv)
+    assert calls == []

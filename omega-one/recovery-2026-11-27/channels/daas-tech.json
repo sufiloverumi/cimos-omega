@@ -2,8 +2,7 @@
   "channel_key": "DAAS-TECH",
   "provider": "youtube",
   "channel_name": "DAAS Tech",
-  "expected_channel_id": null,
-  "expected_channel_id_env": "YT_CHANNEL_DAAS_TECH",
+  "expected_channel_id": "UCUameOFTqAg_kS7bfxrRvVg",
   "refresh_token_secret": "YT_REFRESH_DAAS_TECH",
   "provider_ledger": ".cimos-provider-ledger-daas-tech",
   "state_file": "ops/daas_tech_autopilot_state.json",
@@ -39,5 +38,7 @@
     "provider_ledger_required": true,
     "content_id_required": true
   },
-  "activation_state": "DESIGN_ONLY_CHANNEL_ID_AND_AUTH_NOT_PROVIDED"
+  "activation_state": "DESIGN_ONLY_NOT_PROMOTED_TO_CONFIG_CHANNELS",
+  "buffer_channel_id": "6af24d2e62b70b94b0d7a9b4",
+  "expected_channel_id_env": "YT_CHANNEL_DAAS_TECH"
 }
