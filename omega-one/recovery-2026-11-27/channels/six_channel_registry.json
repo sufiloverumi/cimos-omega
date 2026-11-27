@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "timezone": "America/Los_Angeles",
+  "slots_per_channel": 2,
+  "daily_videos_target": 12,
+  "note": "Standard for the new production path. Legacy config/channels files still list 3 slots and are intentionally unchanged. YouTube IDs come from config/channels (Business, Money, Finance, Facts); Luxury and Tech IDs were never supplied and are null: publishing for them stays blocked. Slots marked PROPOSED need your confirmation; MAKE_MONITOR_SPEC slots come from the independent monitoring specification in the handover.",
+  "channels": [
+    {
+      "channel_key": "DAAS-LUXURY",
+      "display_name": "DAAS-Luxury",
+      "id_prefix": "LUX",
+      "youtube_channel_id": null,
+      "slots_local": [
+        "03:00",
+        "15:00"
+      ],
+      "slot_source": "MAKE_MONITOR_SPEC",
+      "editorial_focus": "Luxury, premium products, lifestyle and craftsmanship",
+      "buffer_name_aliases": [
+        "daasluxury"
+      ],
+      "publish_ready": false
+    },
+    {
+      "channel_key": "DAAS-TECH",
+      "display_name": "DAAS-Tech",
+      "id_prefix": "TEC",
+      "youtube_channel_id": null,
+      "slots_local": [
+        "06:00",
+        "18:00"
+      ],
+      "slot_source": "MAKE_MONITOR_SPEC",
+      "editorial_focus": "Technology, AI, innovation and practical digital knowledge",
+      "buffer_name_aliases": [
+        "daastech"
+      ],
+      "publish_ready": false
+    },
+    {
+      "channel_key": "DAAS-FINANCE",
+      "display_name": "DAAS-Finance",
+      "id_prefix": "FIN",
+      "youtube_channel_id": "UCCb-9QMFOAqTRKA5fT70mYg",
+      "slots_local": [
+        "09:00",
+        "21:00"
+      ],
+      "slot_source": "MAKE_MONITOR_SPEC",
+      "editorial_focus": "Financial education, money concepts and economic insights",
+      "buffer_name_aliases": [
+        "daasfinance"
+      ],
+      "publish_ready": true
+    },
+    {
+      "channel_key": "DAAS-BUSINESS",
+      "display_name": "DAAS-Business",
+      "id_prefix": "BIZ",
+      "youtube_channel_id": "UCRL1MlHlx1OfecFS914N7hQ",
+      "slots_local": [
+        "09:15",
+        "21:00"
+      ],
+      "slot_source": "PROPOSED_FROM_LEGACY_CONFIG_FIRST_AND_LAST",
+      "editorial_focus": "Entrepreneurship, operations, business systems",
+      "buffer_name_aliases": [
+        "daasbusiness"
+      ],
+      "publish_ready": true
+    },
+    {
+      "channel_key": "MONEY-SYSTEMS",
+      "display_name": "The Money Systems",
+      "id_prefix": "MON",
+      "youtube_channel_id": "UCy6ThXcWIpCXTcTlEuqKhbQ",
+      "slots_local": [
+        "09:15",
+        "21:00"
+      ],
+      "slot_source": "PROPOSED_FROM_LEGACY_CONFIG_FIRST_AND_LAST",
+      "editorial_focus": "Personal finance, wealth-building frameworks and financial literacy",
+      "buffer_name_aliases": [
+        "themoneysystems",
+        "moneysystems"
+      ],
+      "publish_ready": true
+    },
+    {
+      "channel_key": "DAAS-FACTS",
+      "display_name": "DAAS-Facts",
+      "id_prefix": "FAC",
+      "youtube_channel_id": "UCR4q_DkHfNK6GlRFBRmjMgg",
+      "slots_local": [
+        "09:15",
+        "21:00"
+      ],
+      "slot_source": "PROPOSED_FROM_LEGACY_CONFIG_FIRST_AND_LAST",
+      "editorial_focus": "Science, psychology, technology and surprising educational facts",
+      "buffer_name_aliases": [
+        "daasfacts"
+      ],
+      "publish_ready": true
+    }
+  ]
+}

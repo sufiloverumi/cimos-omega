@@ -11,8 +11,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import resource
 import subprocess
 import sys
+import time
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -25,6 +27,7 @@ from .media_verify import sha256_file
 from .narrate import narrate
 from .recovery_controller import Step, atomic_write_json, run
 from .recovery_manifest import CHANNELS, R2_PUBLIC_BASE
+from . import job_spec
 from .voice_qa import analyze_voice_naturalness
 
 
@@ -53,8 +56,10 @@ def validate_job(job: dict) -> None:
         raise ValueError("JOB_SCENE_INCOMPLETE")
 
 
-def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = None) -> dict:
+def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = None, allow_fixture: bool = False, known: dict | None = None) -> dict:
     job = json.loads(job_path.read_text())
+    if "schema_version" in job:  # structured spec: strict validation, then map to the produce job
+        job = job_spec.to_produce_job(job_spec.load_valid(job_path, known=known, allow_fixture=allow_fixture))
     validate_job(job)
     out.mkdir(parents=True, exist_ok=True)
     rec_path = out / "record.json"
@@ -79,7 +84,19 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
         qa = run_checks(out / "video.mp4")
         return {"verdict": qa["verdict"], "final_av": qa["final_av"], "technical": qa["technical"], "duration_s": qa.get("duration_s")}
 
-    res = run([Step("narrate", s_narrate), Step("render", s_render), Step("qa", s_qa)], out / "checkpoint.json", owner="produce_one")
+    timings: dict[str, float] = {}
+    t_start, cpu0 = time.monotonic(), _cpu()
+
+    def timed(name, fn):
+        def inner(ctx):
+            t = time.monotonic()
+            try:
+                return fn(ctx)
+            finally:
+                timings[name] = round(time.monotonic() - t, 2)
+        return inner
+
+    res = run([Step("narrate", timed("narrate", s_narrate)), Step("render", timed("render", s_render)), Step("qa", timed("qa", s_qa))], out / "checkpoint.json", owner="produce_one")
     if res["status"] != "COMPLETE":
         return res
     ck = json.loads((out / "checkpoint.json").read_text())["steps"]
@@ -88,9 +105,25 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
               "description": job["description"], "file": "video.mp4", "sha256": sha256_file(out / "video.mp4"),
               "bytes": (out / "video.mp4").stat().st_size, "duration_s": qa["duration_s"], "qa": qa, "narration": ck["narrate"]["data"],
               "status": "HOLD_EDITORIAL_REVIEW" if qa["verdict"] == "ELIGIBLE_FOR_EDITORIAL_REVIEW" else "FAILED_QA",
-              "editorial": {"approved": False}, "delivery": None, "created_at": deps.now()}
+              "editorial": {"approved": False}, "delivery": None, "created_at": deps.now(), "spec": job.get("spec"),
+              "metrics": _metrics(timings, t_start, cpu0, out, qa["duration_s"])}
     atomic_write_json(rec_path, record)
     return {"status": record["status"], "record": str(rec_path)}
+
+
+def _cpu() -> float:
+    a, b = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
+    return a.ru_utime + a.ru_stime + b.ru_utime + b.ru_stime
+
+
+def _metrics(timings: dict, t_start: float, cpu0: float, out: Path, duration_s) -> dict:
+    """Measured in THIS process only. Steps restored from a checkpoint were not re-run and are absent from step_seconds."""
+    wall = round(time.monotonic() - t_start, 2)
+    rss = lambda who: resource.getrusage(who).ru_maxrss / 1024  # KiB -> MiB on Linux
+    return {"step_seconds": timings, "wall_seconds": wall, "cpu_seconds": round(_cpu() - cpu0, 2),
+            "peak_rss_mb_self": round(rss(resource.RUSAGE_SELF), 1), "peak_rss_mb_largest_child": round(rss(resource.RUSAGE_CHILDREN), 1),
+            "video_bytes": (out / "video.mp4").stat().st_size, "voice_bytes": (out / "voice.wav").stat().st_size,
+            "wall_per_video_second": round(wall / duration_s, 3) if duration_s else None, "cpu_count": os.cpu_count()}
 
 
 def _load(record: Path) -> dict:
@@ -147,13 +180,13 @@ def deliver(record: Path, deps: Deps, *, execute: bool = False) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="produce_one")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("produce"); p.add_argument("--job", required=True); p.add_argument("--out", required=True); p.add_argument("--voice-wav")
+    p = sub.add_parser("produce"); p.add_argument("--job", required=True); p.add_argument("--out", required=True); p.add_argument("--voice-wav"); p.add_argument("--allow-fixture", action="store_true")
     a = sub.add_parser("approve"); a.add_argument("--record", required=True); a.add_argument("--human", required=True); a.add_argument("--notes", required=True)
     d = sub.add_parser("deliver"); d.add_argument("--record", required=True); d.add_argument("--execute", action="store_true")
     n = ap.parse_args(argv)
     deps = Deps()
     if n.cmd == "produce":
-        out = produce(Path(n.job), Path(n.out), deps, voice_wav=Path(n.voice_wav) if n.voice_wav else None)
+        out = produce(Path(n.job), Path(n.out), deps, voice_wav=Path(n.voice_wav) if n.voice_wav else None, allow_fixture=n.allow_fixture)
     elif n.cmd == "approve":
         out = {"status": approve(Path(n.record), human=n.human, notes=n.notes, deps=deps)["status"]}
     else:

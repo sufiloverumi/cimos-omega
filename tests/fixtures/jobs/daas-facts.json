@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "is_fixture": true,
+  "content_id": "FAC-20261128-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why the sky looks blue",
+  "description": "Why the sky looks blue. A short educational explainer. General information only.",
+  "hashtags": [
+    "#shorts",
+    "#facbasics"
+  ],
+  "tags": [
+    "why is the sky blue"
+  ],
+  "seo": {
+    "primary_query": "why is the sky blue"
+  },
+  "script": "The sky looks blue because of how sunlight interacts with the air. Sunlight seems white, but it contains every color of the rainbow. When that light enters the atmosphere, it collides with tiny gas molecules. Shorter wavelengths, like blue, scatter much more strongly than longer ones, like red. This effect is called Rayleigh scattering. Blue light bounces around the sky in every direction, so wherever you look, some of it reaches your eyes. Violet scatters even more, but the sun emits less of it and our eyes are less sensitive to it, so we see blue. At sunrise and sunset, light travels through more air, the blue scatters away, and reds and oranges remain. Next time you watch a sunset, remember you are seeing the same physics from another angle. Follow for more surprising science facts.",
+  "scenes": [
+    {
+      "text": "White light holds every color",
+      "visual_intent": "data chart"
+    },
+    {
+      "text": "Light meets tiny gas molecules",
+      "visual_intent": "network data"
+    },
+    {
+      "text": "Blue scatters more than red",
+      "visual_intent": "chart data ratio"
+    },
+    {
+      "text": "This is called Rayleigh scattering",
+      "visual_intent": "data dashboard"
+    },
+    {
+      "text": "Blue reaches your eyes from everywhere",
+      "visual_intent": "city skyline"
+    },
+    {
+      "text": "Why not violet?",
+      "visual_intent": "data chart ratio"
+    },
+    {
+      "text": "Sunsets: the same physics",
+      "visual_intent": "city skyline street"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://example.com/fixture-source-1",
+      "title": "FIXTURE source one",
+      "retrieved_on": "2026-11-27",
+      "supports": "general claim in the script"
+    },
+    {
+      "url": "https://example.com/fixture-source-2",
+      "title": "FIXTURE source two",
+      "retrieved_on": "2026-11-27",
+      "supports": "second supporting reference"
+    }
+  ],
+  "ai_disclosure": "REQUIRED",
+  "generated_by": "ChatGPT",
+  "script_review": null
+}

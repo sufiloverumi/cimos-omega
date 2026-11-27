@@ -1,0 +1,43 @@
+{
+  "channel_key": "DAAS-TECH",
+  "provider": "youtube",
+  "channel_name": "DAAS Tech",
+  "expected_channel_id": null,
+  "expected_channel_id_env": "YT_CHANNEL_DAAS_TECH",
+  "refresh_token_secret": "YT_REFRESH_DAAS_TECH",
+  "provider_ledger": ".cimos-provider-ledger-daas-tech",
+  "state_file": "ops/daas_tech_autopilot_state.json",
+  "timezone": "America/Los_Angeles",
+  "cadence_local": [
+    "06:00",
+    "18:00"
+  ],
+  "quality": {
+    "min_score": 90,
+    "script_words_min": 130,
+    "script_words_max": 150,
+    "duration_min": 50,
+    "duration_max": 60,
+    "scene_count": 7,
+    "source_evidence_min": 2,
+    "required_passes": [
+      "originality_status",
+      "source_verification_status",
+      "voice_naturalness_status",
+      "visual_relevance_status",
+      "scene_variety_status",
+      "caption_status",
+      "audio_mix_status",
+      "final_av_qa_status"
+    ]
+  },
+  "retry": {
+    "max_attempts": 3,
+    "dead_letter": true
+  },
+  "idempotency": {
+    "provider_ledger_required": true,
+    "content_id_required": true
+  },
+  "activation_state": "DESIGN_ONLY_CHANNEL_ID_AND_AUTH_NOT_PROVIDED"
+}
