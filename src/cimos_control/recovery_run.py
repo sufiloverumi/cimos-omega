@@ -65,7 +65,8 @@ def step_retrieve(a):
 def step_qa(a):
     def fn(ctx):
         files = ctx["data"]["retrieve"]["files"]
-        rep = [run_checks(Path(a.out) / f["filename"]) for f in files]
+        exc = json.loads(Path(a.duration_exception).read_text()) if getattr(a, "duration_exception", None) else None
+        rep = [run_checks(Path(a.out) / f["filename"], duration_exception=exc) for f in files]
         return {"results": [{"file": r["file"], "verdict": r["verdict"], "problems": r["technical"]["problems"]} for r in rep]}
     return fn
 
@@ -74,7 +75,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     for k in ("ckpt", "inventory", "sums", "inbox", "manifest", "out"):
         ap.add_argument("--" + k, required=True)
-    ap.add_argument("--allow-url", action="store_true")
+    ap.add_argument("--allow-url", action="store_true"); ap.add_argument("--duration-exception")
     a = ap.parse_args(argv)
     steps = [Step("inventory", step_inventory(a)), Step("preserved", step_preserved(a)), Step("retrieve", step_retrieve(a)), Step("qa", step_qa(a))]
     r = run(steps, Path(a.ckpt), owner="recovery_run")

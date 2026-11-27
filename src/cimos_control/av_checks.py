@@ -1,6 +1,7 @@
 """One automated audiovisual gate: technical conformity (media_verify) + production AV QA (final_av)."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import subprocess
@@ -27,7 +28,40 @@ def fast_final_av(path: Path, evidence, *, caption_safe_zone: str) -> dict:
             "caption_safe_zone": caption, "visual_motion_status": motion, "black_frame_status": black, "media_integrity_status": integrity}
 
 
-def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True) -> dict:
+EXC_VERDICT = "ELIGIBLE_FOR_EDITORIAL_REVIEW_DURATION_EXCEPTION"
+
+
+def _digests(path: Path) -> dict:
+    import hashlib
+    m, h = hashlib.md5(), hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            m.update(b); h.update(b)
+    return {"md5": m.hexdigest(), "sha256": h.hexdigest()}
+
+
+def load_duration_exception(path: Path) -> dict:
+    return json.loads(Path(path).read_text())
+
+
+def duration_exception_problems(exc: dict, path: Path, duration_s: float, today: str) -> list[str]:
+    """Empty list = this exact file may use the exception. Scope is DURATION ONLY; every other gate component still applies."""
+    p = []
+    if exc.get("schema") != 1 or exc.get("scope") != "DURATION_ONLY":
+        p.append("EXCEPTION_SCOPE_NOT_DURATION_ONLY")
+    if not str(exc.get("approved_by", "")).strip() or not str(exc.get("approved_at", "")).strip():
+        p.append("EXCEPTION_NOT_APPROVED_BY_OWNER")
+    if str(exc.get("expires", "")) < today:
+        p.append("EXCEPTION_EXPIRED")
+    if not 60.0 < duration_s <= float(exc.get("max_duration_s", 0)):
+        p.append(f"DURATION_{duration_s:.2f}_NOT_IN_EXCEPTION_RANGE")
+    d = _digests(path)
+    if not any(x.get("md5") == d["md5"] or x.get("sha256") == d["sha256"] for x in exc.get("applies_to", [])):
+        p.append("FILE_NOT_LISTED_IN_EXCEPTION")
+    return p
+
+
+def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True, duration_exception: dict | None = None, today: str | None = None) -> dict:
     """caption_safe_zone must come from the renderer that placed captions; default PASS only for renderers that guarantee it."""
     tech = verify(path)
     out = {"file": path.name, "technical": tech, "final_av": None, "verdict": "HOLD"}
@@ -41,4 +75,15 @@ def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True
     ok = out["final_av"]["final_av_qa_status"] == "FINAL_AV_QA_PASS"
     # Automated PASS never replaces editorial review: it only makes a file eligible for it.
     out["verdict"] = "ELIGIBLE_FOR_EDITORIAL_REVIEW" if ok else "FAIL_FINAL_AV"
+    if not ok and duration_exception is not None:
+        # Narrow exception: re-evaluate the SAME gate with duration clamped to the limit. Any other failing component still fails.
+        fa = out["final_av"]
+        again = final_av_gate(fps=fa["fps"], integrated_lufs=fa["integrated_lufs"], clipping_fraction=fa["clipping_fraction"], black_frame_status=fa["black_frame_status"],
+                              visual_motion_status=fa["visual_motion_status"], caption_safe_zone=fa["caption_safe_zone"], media_integrity_status=fa["media_integrity_status"],
+                              duration_seconds=min(ev.duration_seconds, 60.0), width=ev.width, height=ev.height)
+        from datetime import date
+        probs = duration_exception_problems(duration_exception, path, ev.duration_seconds, today or date.today().isoformat())
+        out["duration_exception"] = {"applied": again == "FINAL_AV_QA_PASS" and not probs, "problems": probs, "only_duration_failed": again == "FINAL_AV_QA_PASS"}
+        if again == "FINAL_AV_QA_PASS" and not probs:
+            out["verdict"] = EXC_VERDICT
     return out
