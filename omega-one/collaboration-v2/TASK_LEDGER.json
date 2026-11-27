@@ -1,0 +1,239 @@
+{
+  "schema_version": 2,
+  "revision": 1,
+  "activation": "HOLD",
+  "budget": {
+    "month": "2026-11",
+    "ceiling_cents": 1000,
+    "verified_available_cents": null,
+    "verified_by": null,
+    "verified_evidence_ref": null
+  },
+  "gates": {
+    "S1": {
+      "name": "Access: both agents retrieve the same canonical files",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S2": {
+      "name": "Safe write on disposable branch, no production effect",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S3": {
+      "name": "Lock: exactly one competing claim succeeds, stale writer rejected",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S4": {
+      "name": "Protection of main and production branch (or human-accepted risk)",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S5": {
+      "name": "Budget: verified balance, atomic reservations, unknown fails closed",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S6": {
+      "name": "Isolation: no production workflow, queue, Make 6980794 or monitor change",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S7": {
+      "name": "Recovery: stale claim, quarantined effect and rollback rehearsed",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S8": {
+      "name": "Cross-review by someone other than the executor",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S9": {
+      "name": "Explicit human approval recorded",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S10": {
+      "name": "Workflow trigger audit across all branches",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S11": {
+      "name": "Identity independence and least-privilege token scope",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    },
+    "S12": {
+      "name": "Kill switch and rollback rehearsed on staging",
+      "status": "UNKNOWN",
+      "executor": null,
+      "reviewer": null,
+      "evidence": [],
+      "approval_ref": null
+    }
+  },
+  "authorizations": {
+    "STAGING_TEST_AUTH": {
+      "status": "NOT_GRANTED",
+      "granted_by": null,
+      "approval_ref": null,
+      "scope": []
+    },
+    "ACTIVATION": {
+      "status": "NOT_GRANTED",
+      "granted_by": null,
+      "approval_ref": null,
+      "scope": []
+    }
+  },
+  "tasks": [
+    {
+      "id": "COLLAB-006",
+      "namespace": "design",
+      "title": "Deliver V2 implementation package",
+      "owner": "CLAUDE",
+      "reviewer": "CHATGPT",
+      "state": "OPEN",
+      "depends_on": [],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Draft V2 files for review. Read-only design work; no repository writes by Claude.",
+      "next": "ChatGPT reviews the package, then a human commits it."
+    },
+    {
+      "id": "COLLAB-003",
+      "namespace": "design",
+      "title": "Workflow trigger audit (gate S10)",
+      "owner": "CHATGPT",
+      "reviewer": "CLAUDE",
+      "state": "OPEN",
+      "depends_on": [],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Read-only inventory of every workflow's on: triggers on all branches. No runs, no edits.",
+      "next": "Record blob SHAs of each workflow file as evidence."
+    },
+    {
+      "id": "COLLAB-004",
+      "namespace": "design",
+      "title": "Verify GitHub plan and branch protection (gate S4)",
+      "owner": "HUMAN",
+      "reviewer": "CHATGPT",
+      "state": "OPEN",
+      "depends_on": [],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Human checks plan and protection or rulesets for main and the production branch.",
+      "next": "If unavailable, decide ACCEPTED_RISK with compensating controls or stay on HOLD."
+    },
+    {
+      "id": "COLLAB-005",
+      "namespace": "design",
+      "title": "Establish agent identities and token scopes (gate S11)",
+      "owner": "HUMAN",
+      "reviewer": "CHATGPT",
+      "state": "OPEN",
+      "depends_on": [],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Distinct principals per agent, least-privilege tokens, review ChatGPT connector admin rights.",
+      "next": "Record the authenticated login for each principal, never the token."
+    },
+    {
+      "id": "COLLAB-001",
+      "namespace": "staging_tests",
+      "title": "Run validation tests S1 to S3",
+      "owner": "CLAUDE",
+      "reviewer": "CHATGPT",
+      "state": "OPEN",
+      "depends_on": [
+        "COLLAB-003",
+        "COLLAB-005"
+      ],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Executor via Claude Code only after authorization. Disposable branch and test ledger only.",
+      "next": "Follow TEST_PROTOCOL.md exactly; record actual HTTP responses."
+    },
+    {
+      "id": "COLLAB-002",
+      "namespace": "staging_tests",
+      "title": "Independently verify S1 to S3 evidence",
+      "owner": "CHATGPT",
+      "reviewer": "HUMAN",
+      "state": "OPEN",
+      "depends_on": [
+        "COLLAB-001"
+      ],
+      "generation_counter": 0,
+      "claim": null,
+      "evidence": [],
+      "review": null,
+      "budget_reservation": null,
+      "external_effect": null,
+      "approval_ref": null,
+      "scope": "Re-retrieve every evidence item; record PASS, FAIL or UNKNOWN per test.",
+      "next": "Must not rely on ledger prose; fetch commits and blobs directly."
+    }
+  ]
+}
