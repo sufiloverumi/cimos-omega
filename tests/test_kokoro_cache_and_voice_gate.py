@@ -42,7 +42,7 @@ def test_overlong_or_short_narration_stops_before_rendering(tmp_path, dur, ok):
     job = json.loads(Path("tests/fixtures/jobs/daas-facts.json").read_text())
     jp = tmp_path / "j.json"; jp.write_text(json.dumps(job))
     wav_src = tmp_path / "in.wav"
-    import subprocess; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=180:duration=52", "-ar", "24000", str(wav_src)], check=True)
+    import subprocess; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=180:duration=52,volume='if(lt(mod(t\\,1.3)\\,1.0)\\,1\\,0)':eval=frame", "-ar", "24000", str(wav_src)], check=True)
     deps = po.Deps(voice_qa=lambda p: SimpleNamespace(passed=True, duration_seconds=dur))
     res = po.produce(jp, tmp_path / "o", deps, voice_wav=wav_src, allow_fixture=True)
     if ok:

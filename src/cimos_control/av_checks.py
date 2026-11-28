@@ -61,7 +61,8 @@ def duration_exception_problems(exc: dict, path: Path, duration_s: float, today:
     return p
 
 
-def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True, duration_exception: dict | None = None, today: str | None = None) -> dict:
+def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True, duration_exception: dict | None = None, today: str | None = None,
+               audio_gate: bool = True) -> dict:
     """caption_safe_zone must come from the renderer that placed captions; default PASS only for renderers that guarantee it."""
     tech = verify(path)
     out = {"file": path.name, "technical": tech, "final_av": None, "verdict": "HOLD"}
@@ -86,4 +87,10 @@ def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True
         out["duration_exception"] = {"applied": again == "FINAL_AV_QA_PASS" and not probs, "problems": probs, "only_duration_failed": again == "FINAL_AV_QA_PASS"}
         if again == "FINAL_AV_QA_PASS" and not probs:
             out["verdict"] = EXC_VERDICT
+    if audio_gate and out["verdict"] in ("ELIGIBLE_FOR_EDITORIAL_REVIEW", EXC_VERDICT):
+        # Narration track: leading/trailing silence, speech ratio, gaps, noise floor. FAIL blocks; WARN goes to the reviewer.
+        from .audio_qa import analyze as audio_analyze
+        out["audio_qa"] = audio_analyze(path)
+        if out["audio_qa"]["status"] == "FAIL":
+            out["verdict"] = "FAIL_AUDIO_QA"
     return out

@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg missi
 
 def make(path: Path, dur: float, amp: float = 0.25):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=size=1080x1920:rate=30:duration={dur}", "-f", "lavfi", "-i",
-                    f"sine=frequency=220:sample_rate=44100:duration={dur}", "-af", f"volume={amp / 0.125}", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "38", "-pix_fmt", "yuv420p",
+                    f"sine=frequency=220:sample_rate=44100:duration={dur},volume='if(lt(mod(t\\,1.3)\\,1.0)\\,1\\,0)':eval=frame", "-af", f"volume={amp / 0.125}", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "38", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-shortest", str(path)], check=True)
 
 

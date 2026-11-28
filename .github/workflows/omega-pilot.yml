@@ -1,5 +1,5 @@
-# PROPOSED, NOT REGISTERED (outside .github/workflows, so GitHub never runs it). Cloud-only: dispatched from github.com in any browser.
-# A human copies it to .github/workflows/omega-pilot.yml in a reviewed PR. Manual dispatch only; no schedule, no push trigger.
+# STAGED IN .github/workflows ON A REVIEW BRANCH. GitHub only offers workflow_dispatch for workflows on the DEFAULT branch,
+# so this is inert until a reviewed PR merges it to main. Manual dispatch only; no schedule, no push trigger. Cloud-only.
 # Phases (one per dispatch, each separately reviewable):
 #   produce  : validate job, genuine Kokoro narration, render, QA -> artifact (no secrets)
 #   deliver  : named human approval -> R2 upload + byte read-back -> delivered record artifact (R2 secrets only)
@@ -64,6 +64,12 @@ jobs:
           python -m pip install -e . kokoro-onnx soundfile
           curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
           curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          # Third-party model files: always record their hashes; once the first genuine run's hashes are reviewed, set the repo
+          # variables KOKORO_ONNX_SHA256 / KOKORO_VOICES_SHA256 and any later change fails the run before narration.
+          sha256sum kokoro-v1.0.onnx voices-v1.0.bin | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "${{ vars.KOKORO_ONNX_SHA256 }}" ]; then echo "${{ vars.KOKORO_ONNX_SHA256 }}  kokoro-v1.0.onnx" | sha256sum -c; fi
+          if [ -n "${{ vars.KOKORO_VOICES_SHA256 }}" ]; then echo "${{ vars.KOKORO_VOICES_SHA256 }}  voices-v1.0.bin" | sha256sum -c; fi
+          python -m pip freeze | grep -iE '^(kokoro-onnx|onnxruntime|soundfile|numpy)==' | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Validate job and Kokoro preflight (fail before any rendering)
         shell: bash
         run: |

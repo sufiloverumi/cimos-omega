@@ -194,3 +194,56 @@ def test_ledger_push_hook_runs_after_every_save_and_failure_aborts_before_buffer
     with pytest.raises(subprocess.CalledProcessError):
         bp.main(argv)
     assert calls == []
+
+
+# --- credential rejection: release intent only on a conclusive transport 401 ---
+def _err(msg):
+    return RuntimeError(msg)
+
+
+def test_http_401_releases_intent_and_reports_credential_rejected():
+    out, ledger, saves = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=401 retry_after=0 body={}")))
+    assert out["status"] == "CREDENTIAL_REJECTED"
+    assert ledger["items"][out["key"]]["state"] == pl.RELEASED
+    assert saves[0]["items"][out["key"]]["state"] == pl.INTENT  # intent durable before the call
+
+
+def test_http_403_is_quarantined_not_released():
+    out, ledger, _ = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=403 retry_after=0 body=forbidden")))
+    assert out["status"] == "QUARANTINED" and out["credential_problem"] is True
+    assert ledger["items"][out["key"]]["state"] == pl.QUARANTINED
+    assert ledger["items"][out["key"]]["reason"] == "CREDENTIAL_FORBIDDEN_OUTCOME_UNCONFIRMED"
+
+
+@pytest.mark.parametrize("msg", [
+    "BUFFER_HTTP_ERROR status=502 retry_after=0 body=upstream said BUFFER_HTTP_ERROR status=401",  # 401 only inside the body
+    "BUFFER_HTTP_ERROR status=4010 retry_after=0 body=",                                           # not a 401
+    "BUFFER_GRAPHQL_ERROR [{'message': 'Unauthorized', 'extensions': {'code': 'UNAUTHENTICATED'}}]",
+    "TimeoutError: status=401",                                                                     # wrong prefix
+])
+def test_anything_short_of_a_transport_401_quarantines(msg):
+    out, ledger, _ = run(fake=Fake(fail=_err(msg)))
+    assert out["status"] == "QUARANTINED"
+    assert ledger["items"][out["key"]]["state"] == pl.QUARANTINED
+
+
+def test_graphql_auth_error_is_flagged_as_credential_problem_but_quarantined():
+    out, _, _ = run(fake=Fake(fail=_err("BUFFER_GRAPHQL_ERROR [{'extensions': {'code': 'UNAUTHENTICATED'}}]")))
+    assert out["status"] == "QUARANTINED" and out.get("credential_problem") is True
+
+
+def test_released_401_item_can_be_rescheduled_but_quarantined_403_blocks():
+    _, ledger, _ = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=401 retry_after=0 body=")))
+    out2, _, _ = run(ledger=ledger, fake=Fake(post=None))
+    assert out2["status"] != "REFUSED"  # 401 freed the slot and media for a corrected attempt
+    _, ledger3, _ = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=403 retry_after=0 body=")))
+    out4, _, _ = run(ledger=ledger3, fake=Fake())
+    assert out4["status"] == "REFUSED" and any("LEDGER_ALREADY_HAS_ITEM" in p for p in out4["problems"])
+
+
+def test_reconcile_flags_credential_problem_from_anchored_status_only():
+    ledger = {"items": {"k": {"state": pl.SUBMITTED, "provider_post_id": "P1", "channel_key": "DAAS-BUSINESS", "media_sha256": "x"}}}
+    f = Fake(post=_err("BUFFER_HTTP_ERROR status=403 retry_after=0 body="))
+    out = bp.reconcile_scheduled(ledger, bp.Deps(get_post=f.get_post), save=lambda l: None)
+    assert out["credential_problem"] is True and out["unknown"] == ["k"]
+    assert ledger["items"]["k"]["state"] == pl.SUBMITTED  # lookup failure never changes state

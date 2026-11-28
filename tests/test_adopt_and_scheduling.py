@@ -16,7 +16,7 @@ NOW = datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc)
 
 
 def make(path, dur, amp=0.25):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=size=1080x1920:rate=30:duration={dur}", "-f", "lavfi", "-i", f"sine=frequency=220:sample_rate=44100:duration={dur}",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=size=1080x1920:rate=30:duration={dur}", "-f", "lavfi", "-i", f"sine=frequency=220:sample_rate=44100:duration={dur},volume='if(lt(mod(t\\,1.3)\\,1.0)\\,1\\,0)':eval=frame",
                     "-af", f"volume={amp / 0.125}", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "38", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(path)], check=True)
 
 

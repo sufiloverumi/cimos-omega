@@ -34,6 +34,26 @@ def _esc(v: str) -> str:
     return json.dumps(v)[1:-1]
 
 
+_HTTP_ERR = re.compile(r"BUFFER_HTTP_ERROR status=(\d{3})\b")
+
+
+def _http_status(exc: BaseException) -> int | None:
+    """Status code only from the transport's own message prefix (never from text inside a response body)."""
+    m = _HTTP_ERR.match(str(exc))
+    return int(m.group(1)) if m else None
+
+
+def conclusively_unauthenticated(exc: BaseException) -> bool:
+    """Only an HTTP 401 proves the provider refused the request before processing it, so no post can exist.
+    403 (authorization / WAF / plan limits), GraphQL-level auth errors, timeouts and 5xx do NOT prove that, so they quarantine."""
+    return _http_status(exc) == 401
+
+
+def credential_suspect(exc: BaseException) -> bool:
+    s = _http_status(exc)
+    return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(r"UNAUTH|FORBIDDEN|NOT_AUTHORIZED", str(exc), re.I) is not None)
+
+
 def parse_utc(s: str) -> datetime:
     d = datetime.fromisoformat(s.replace("Z", "+00:00"))
     if d.tzinfo is None:
@@ -151,13 +171,19 @@ def schedule(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
     try:
         res = (deps.call(query) or {}).get("createPost") or {}
     except Exception as exc:                           # timeout / network / HTTP: outcome unknown
-        if re.search(r"BUFFER_HTTP_ERROR status=(401|403)", str(exc)):   # request refused before processing: nothing was created
-            ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = "CREDENTIAL_REJECTED"
+        if conclusively_unauthenticated(exc):         # 401 from the transport itself: authentication failed, request never processed
+            ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = "CREDENTIAL_REJECTED_401"
             save(ledger)
             return {"status": "CREDENTIAL_REJECTED", "key": k, "action": "Replace BUFFER_API_KEY, then re-run plan; no post was created"}
-        ledger["items"][k]["state"] = pl.QUARANTINED; ledger["items"][k]["reason"] = f"AMBIGUOUS_CALL {type(exc).__name__}"
+        cred = credential_suspect(exc)
+        ledger["items"][k]["state"] = pl.QUARANTINED
+        ledger["items"][k]["reason"] = "CREDENTIAL_FORBIDDEN_OUTCOME_UNCONFIRMED" if cred else f"AMBIGUOUS_CALL {type(exc).__name__}"
         save(ledger)
-        return {"status": "QUARANTINED", "reason": ledger["items"][k]["reason"], "key": k}
+        out = {"status": "QUARANTINED", "reason": ledger["items"][k]["reason"], "key": k}
+        if cred:
+            out["credential_problem"] = True
+            out["action"] = "Check BUFFER_API_KEY scope; run reconcile to confirm no post exists; a named human then releases the item"
+        return out
     post = res.get("post") or {}
     if res.get("message") and not post:                # definite rejection: nothing was created
         ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = f"REJECTED {res['message'][:200]}"
@@ -202,7 +228,7 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) 
         try:
             got = deps.get_post(it["provider_post_id"]) or {}
         except Exception as exc:
-            if re.search(r"BUFFER_HTTP_ERROR status=(401|403)", str(exc)):
+            if credential_suspect(exc):
                 out["credential_problem"] = True
             out["unknown"].append(k); continue
         st = str(got.get("status", "")).upper()

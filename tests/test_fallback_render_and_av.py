@@ -10,7 +10,7 @@ SCENES = [{"text": "Why an LLC may save tax", "visual_intent": "business"}, {"te
 
 
 def tone(path, secs):  # TEST-ONLY stand-in for an approved narration file
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f=220:d={secs}", "-af", "volume=0.6", "-ar", "44100", str(path)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f=220:d={secs},volume='if(lt(mod(t\\,1.3)\\,1.0)\\,1\\,0)':eval=frame", "-af", "volume=0.6", "-ar", "44100", str(path)], check=True)
 
 
 def test_render_conforms_to_spec_and_is_hold(tmp_path):

@@ -12,7 +12,7 @@ SCRIPT = " ".join(["word"] * 140)
 
 
 def tone_synth(script, out, channel):  # TEST-ONLY stand-in for Kokoro
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=220:d=52", "-af", "volume=0.6", "-ar", "44100", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=220:d=52,volume='if(lt(mod(t\\,1.3)\\,1.0)\\,1\\,0)':eval=frame", "-af", "volume=0.6", "-ar", "44100", str(out)], check=True)
 
 
 def job(**kw):
