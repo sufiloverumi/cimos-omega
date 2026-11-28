@@ -115,7 +115,7 @@ VERIFIED by reading the code and running the tests (all green):
 
 | # | Item | Type | Owner |
 |---|---|---|---|
-| B1 | **7 GitHub artifacts expire 2026-12-09 18:45 UTC (10:45 PT); 3 are first** (`10167877264`, `10168018290`, `10168043419`). The REST download authorized, but this session's network allowlist blocks the blob-storage redirect, so they were **not preserved**. | P0 blocker | ChatGPT or owner (§9) |
+| B1 | **Artifacts: PARTIAL (reported by ChatGPT 2026-11-27, not independently verified by Claude).** The 3 urgent artifacts (`10167877264`, `10168018290`, `10168043419`, expiring 2026-12-09 18:45 UTC) were downloaded, ZIP-checked and SHA-256 hashed. Pending: a permanent Drive copy, the 4 remaining artifacts (expiring 2026-12-13), and the hashes recorded in `artifact_inventory.json`. Claude's own download is blocked by the session allowlist (blob storage). | P0 (partial) | ChatGPT |
 | B2 | Budget remaining: **UNKNOWN** (GitHub Billing not readable here) | gate | owner |
 | B3 | Secret presence (names only): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `BUFFER_API_KEY`: **UNKNOWN** | gate | owner/ChatGPT |
 | B4 | Human script review of the pilot (v1 or v2) | gate | named human |
