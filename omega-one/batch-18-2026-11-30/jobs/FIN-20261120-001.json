@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261120-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Bond prices and yields",
+  "description": "Why existing bond prices fall when market rates rise, and how duration estimates the size of the move. Education only, not investment advice. Sources: SEC Investor.gov; FINRA.",
+  "hashtags": [
+    "#Bonds",
+    "#InterestRates",
+    "#Investing101",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "bond prices and yields",
+    "interest rate risk",
+    "bond duration",
+    "fixed income basics",
+    "investing education"
+  ],
+  "script": "Why can an existing bond lose value when market interest rates rise? Imagine a fixed-rate bond paying fifty dollars a year. If comparable new bonds offer higher returns, buyers may pay less for the older bond. Its fixed payments have not changed, but its market price can. Bond prices and yields generally move in opposite directions, all else equal. Duration measures how sensitive a bond is. As a rough guide, a bond with a duration of five may move about five percent for a one-point change in rates. Longer-duration bonds are typically more sensitive to rate changes. Credit risk and other factors also matter. Holding a bond to maturity differs from selling it early. Understand the cash flows before judging a price move. This is education, not investment advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Rates up, bond prices down",
+      "visual_intent": "seesaw of rates and prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Rates rise",
+          "points": [
+            "Existing bond prices fall"
+          ]
+        },
+        "right": {
+          "title": "Rates fall",
+          "points": [
+            "Existing bond prices rise"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A bond paying $50 a year",
+      "visual_intent": "fixed coupon cash flow bars",
+      "visual": {
+        "kind": "number",
+        "value": "$50",
+        "label": "fixed payment per year, whatever market rates do"
+      }
+    },
+    {
+      "text": "New bonds pay more",
+      "visual_intent": "old versus new bond comparison",
+      "visual": {
+        "kind": "bars",
+        "title": "Annual payment (illustrative)",
+        "items": [
+          [
+            "Older bond",
+            50
+          ],
+          [
+            "New bond, higher rate",
+            60
+          ]
+        ],
+        "unit": "USD",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Same payments, lower price",
+      "visual_intent": "price tag lowering",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Payments unchanged",
+          "Buyers want a higher yield",
+          "Price falls"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Duration measures sensitivity",
+      "visual_intent": "duration ruler diagram",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Price change ≈ −Duration × Rate change"
+        ]
+      }
+    },
+    {
+      "text": "Duration 5: about 5% per point",
+      "visual_intent": "rate change to price change arrow",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Duration 5, rates +1 point",
+          "≈ −5% price"
+        ]
+      }
+    },
+    {
+      "text": "Maturity versus selling early",
+      "visual_intent": "timeline with two exits",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Hold to maturity",
+          "points": [
+            "Collect the fixed payments"
+          ]
+        },
+        "right": {
+          "title": "Sell early",
+          "points": [
+            "Accept today's market price"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.investor.gov/news-alerts/investor-bulletins/interest-rate-risk-when-interest-rates-go-prices-fixed-rate-bonds-fal",
+      "title": "SEC Investor.gov: Interest rate risk, when rates go up prices of fixed-rate bonds fall",
+      "supports": "market interest rates and bond prices generally move in opposite directions",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.finra.org/investors/insights/bonds-interest-rate-changes-duration",
+      "title": "FINRA: Brush up on bonds, interest rate changes and duration",
+      "supports": "for every 1 percentage-point rate change a bond moves roughly by its duration number in the opposite direction",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "why do bond prices fall when rates rise"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-finance-20261120-01",
+  "generated_by": "ChatGPT draft daas-finance-20261120-01 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

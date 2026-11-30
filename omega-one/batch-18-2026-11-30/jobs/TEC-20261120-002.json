@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261120-002",
+  "channel_key": "DAAS-TECH",
+  "title": "How heat pipes work",
+  "description": "How a heat pipe moves heat with no pump: evaporation, condensation and a capillary wick, plus the limit that makes it dry out. Sources: IEEE Technology Navigator; US Patent 4109709.",
+  "hashtags": [
+    "#HeatPipe",
+    "#Engineering",
+    "#LaptopCooling",
+    "#DAASTech"
+  ],
+  "tags": [
+    "heat pipes",
+    "how heat pipes work",
+    "laptop cooling",
+    "capillary wick",
+    "thermal engineering"
+  ],
+  "script": "How does a thin laptop move heat without a pump? Often with a heat pipe. Inside a sealed tube, a working fluid absorbs heat and evaporates near the hot end. The vapor travels toward a cooler region, where it condenses and releases that heat. A wick lining the tube then pulls the liquid back by capillary action, and the cycle repeats while a temperature difference exists. Because evaporation and condensation carry so much energy, heat pipes can move heat efficiently through very compact spaces. They have limits. Push in heat faster than the wick can return liquid, and the wick can dry out, sharply reducing performance. A heat pipe also needs a fan or heat sink at the cool end. Heat pipes move heat; they do not make it disappear. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "No pump, still cooling",
+      "visual_intent": "laptop cutaway with copper pipe",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Hot end: evaporate",
+          "Vapor travels",
+          "Cool end: condense",
+          "Wick returns liquid"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "Liquid evaporates at the hot end",
+      "visual_intent": "evaporation section diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Heat in",
+          "Liquid absorbs heat",
+          "Liquid evaporates"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Vapor flows to the cool end",
+      "visual_intent": "vapor arrows inside a tube",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Higher vapor pressure",
+          "Vapor moves",
+          "Toward the cool end"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Condenses and releases heat",
+      "visual_intent": "condensation section diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Vapor condenses",
+          "Releases heat",
+          "Heat sink and fan"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The wick pulls liquid back",
+      "visual_intent": "capillary wick loop",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Condensed liquid",
+          "Capillary wick",
+          "Back to the hot end"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Too much heat dries the wick",
+      "visual_intent": "dry wick warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Within limit",
+          "points": [
+            "Wick keeps up",
+            "Cycle continues"
+          ]
+        },
+        "right": {
+          "title": "Over the limit",
+          "points": [
+            "Wick dries out",
+            "Performance drops"
+          ]
+        }
+      }
+    },
+    {
+      "text": "It moves heat, not removes it",
+      "visual_intent": "heat sink and fan at the end",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Heat pipe",
+          "points": [
+            "Moves heat along"
+          ]
+        },
+        "right": {
+          "title": "Heat sink and fan",
+          "points": [
+            "Releases heat to the air"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://technav.ieee.org/topic/heat-pipes/",
+      "title": "IEEE Technology Navigator: Heat pipes",
+      "supports": "passive two-phase devices; sealed tube with working fluid and capillary wick; wick returns condensate; capillary limit causes dry-out",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4109709",
+      "title": "US Patent 4109709: Heat pipes, process and apparatus for manufacturing same",
+      "supports": "liquid evaporates at the evaporation region, vapor flows to the condensing region, condenses, and returns through the wick by capillary action",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "how do heat pipes work"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-02",
+  "generated_by": "ChatGPT draft daas-tech-20261120-02 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

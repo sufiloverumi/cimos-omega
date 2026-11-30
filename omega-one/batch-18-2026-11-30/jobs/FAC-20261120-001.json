@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261120-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why ice floats",
+  "description": "Why ice floats on water, why most of an iceberg is hidden, and why heavy-water ice sinks. Sources: USGS Water Science School; Penn State EARTH 111.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#Water",
+    "#Physics",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "why ice floats",
+    "water density",
+    "hydrogen bonds",
+    "science facts",
+    "icebergs"
+  ],
+  "script": "Why does an ice cube float instead of sinking? Most familiar materials become denser when they solidify, but ordinary ice behaves differently. Hydrogen bonds arrange water molecules into an open crystal structure as ice forms. That structure occupies more volume for the same mass than liquid water near freezing. On freezing, density drops by about nine percent, so ice floats. That is also why most of an iceberg sits below the waterline. In lakes, surface ice can slow heat loss from the water beneath it, which helps aquatic life survive winter, although conditions vary. Here is a twist: ice made from heavy water is denser than ordinary water, and it sinks. A floating ice cube is a small demonstration of a surprisingly important physical principle. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Why does ice float?",
+      "visual_intent": "ice cube floating in a glass",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Most solids",
+          "points": [
+            "Denser than their liquid",
+            "Sink"
+          ]
+        },
+        "right": {
+          "title": "Ice",
+          "points": [
+            "Less dense than water",
+            "Floats"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Most solids sink",
+      "visual_intent": "solid block sinking in liquid",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Liquid cools",
+          "Solid forms",
+          "Usually denser, so it sinks"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "An open crystal structure",
+      "visual_intent": "water molecule lattice diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Water cools",
+          "Hydrogen bonds lock in",
+          "Open crystal lattice"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "About 9% less dense",
+      "visual_intent": "density comparison bars",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 9%",
+        "label": "drop in density when water freezes"
+      }
+    },
+    {
+      "text": "Most of an iceberg is hidden",
+      "visual_intent": "iceberg below the waterline",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 90%",
+        "label": "of an iceberg's volume sits below the waterline"
+      }
+    },
+    {
+      "text": "Ice protects lake life",
+      "visual_intent": "frozen lake cross-section",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ice forms on top",
+          "Insulates the water below",
+          "Life survives winter"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Heavy-water ice sinks",
+      "visual_intent": "sinking ice cube surprise",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Ordinary ice",
+          "points": [
+            "Floats"
+          ]
+        },
+        "right": {
+          "title": "Heavy-water ice",
+          "points": [
+            "Sinks in ordinary water"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.usgs.gov/water-science-school/science/water-density",
+      "title": "USGS Water Science School: Water density",
+      "supports": "ice is less dense than liquid water so it floats; density decreases about 9 percent on freezing; lattice spreads molecules out; most of an iceberg is below the waterline",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.usgs.gov/media/images/heavy-ice",
+      "title": "USGS: Heavy ice",
+      "supports": "heavy-water ice is denser than normal water and sinks",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://courses.ems.psu.edu/earth111/book/export/html/842",
+      "title": "Penn State EARTH 111: Thermal expansion and density",
+      "supports": "ice volume about 9% greater; floating ice insulates the pond below so fish survive winter",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "why does ice float"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-01",
+  "generated_by": "ChatGPT draft daas-facts-20261120-01 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

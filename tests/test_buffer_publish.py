@@ -1,0 +1,249 @@
+import subprocess
+import copy
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import pytest
+from cimos_control import buffer_publish as bp
+from cimos_control import channel_registry as cr
+from cimos_control import publish_ledger as pl
+
+REG = cr.load_registry(bp.REGISTRY)
+NOW = datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc)   # 16:00 PT Nov 27
+CH = [{"id": "chB", "name": "DAAS-Business", "displayName": "DAAS Business", "service": "youtube"},
+      {"id": "chM", "name": "The Money Systems", "displayName": "", "service": "youtube"},
+      {"id": "chT", "name": "TikTok x", "displayName": "", "service": "tiktok"}]
+
+
+def rec(**kw):
+    r = {"content_id": "BIZ-20261128-001", "channel_key": "DAAS-BUSINESS", "title": "Three habits", "description": "Desc #shorts", "sha256": "a" * 64,
+         "status": "DELIVERED", "editorial": {"approved": True}, "delivery": {"media_url": "https://pub.example/v.mp4", "verified_sha256": "a" * 64}, "spec": {"is_fixture": False}}
+    r.update(kw); return r
+
+
+def due(): return bp.next_slot(REG, "DAAS-BUSINESS", NOW)
+
+
+class Fake:
+    def __init__(s, post=None, fail=None, create=None):
+        s.calls = []; s.fail = fail; s.created = create; s.post = post
+    def call(s, q):
+        s.calls.append(q)
+        if s.fail: raise s.fail
+        return {"createPost": s.created if s.created is not None else {"post": {"id": "P1"}}}
+    def get_post(s, pid):
+        if isinstance(s.post, Exception): raise s.post
+        return s.post
+
+
+def good_post(d, **kw):
+    p = {"id": "P1", "channelId": "chB", "dueAt": bp.iso(d), "text": "Three habits\n\nDesc", "status": "scheduled", "externalLink": None}; p.update(kw); return p
+
+
+def run(r=None, ledger=None, fake=None, execute=True, confirm=None, d=None, ch="chB"):
+    r = r or rec(); ledger = {"items": {}} if ledger is None else ledger; d = d or due(); saves = []
+    deps = bp.Deps(call=fake.call if fake else None, get_post=fake.get_post if fake else None, now=lambda: NOW, channels=CH)
+    conf = confirm if confirm is not None else f"SCHEDULE {r['content_id']} {bp.iso(d)}"
+    out = bp.schedule(r, REG, ledger, ch, d, deps, execute=execute, confirm=conf, save=lambda l: saves.append(copy.deepcopy(l)))
+    return out, ledger, saves
+
+
+def test_query_uses_customScheduled_and_dueAt_not_shareNow():
+    q = bp.build_query(channel_id="c", title='T "q"', description="d", media_url="https://x/v.mp4", due_at=due())
+    assert "mode: customScheduled" in q and 'dueAt: "' in q and "shareNow" not in q and '\\"q\\"' in q
+
+
+def test_next_slot_is_registry_slot_ahead_of_now_and_skips_taken():
+    d1 = due(); assert d1 - NOW >= bp.MIN_LEAD
+    assert d1.astimezone(bp.ZoneInfo(REG["timezone"])).strftime("%H:%M") in ("10:00", "22:00")
+    d2 = bp.next_slot(REG, "DAAS-BUSINESS", NOW, {bp.iso(d1)}); assert d2 > d1
+
+
+def test_dry_run_makes_no_call_and_no_ledger_write():
+    f = Fake(); out, ledger, saves = run(fake=f, execute=False)
+    assert out["status"] == "DRY_RUN_OK" and f.calls == [] and ledger == {"items": {}} and saves == []
+
+
+def test_execute_without_exact_confirmation_is_refused_and_calls_nothing():
+    f = Fake(); out, ledger, _ = run(fake=f, confirm="yes")
+    assert out["status"] == "REFUSED" and f.calls == [] and ledger == {"items": {}}
+
+
+def test_happy_path_intent_saved_before_call_and_readback_verified():
+    d = due(); f = Fake(post=good_post(d)); seen = []
+    orig = f.call; f.call = lambda q: (seen.append(True), orig(q))[1]
+    out, ledger, saves = run(fake=f, d=d)
+    assert out["status"] == "SCHEDULED_VERIFIED" and len(f.calls) == 1
+    assert saves[0]["items"][out["key"]]["state"] == pl.INTENT          # durable before the call
+    assert ledger["items"][out["key"]]["state"] == pl.SUBMITTED and ledger["items"][out["key"]]["provider_post_id"] == "P1"
+
+
+@pytest.mark.parametrize("exc", [TimeoutError("t"), ConnectionError("c")])
+def test_ambiguous_call_is_quarantined_and_never_retried(exc):
+    f = Fake(fail=exc); out, ledger, _ = run(fake=f)
+    assert out["status"] == "QUARANTINED" and len(f.calls) == 1
+    out2, _, _ = run(ledger=ledger, fake=f)                              # second attempt must be refused
+    assert out2["status"] == "REFUSED" and any("LEDGER_ALREADY_HAS_ITEM" in x for x in out2["problems"]) and len(f.calls) == 1
+
+
+def test_missing_post_id_quarantines():
+    out, ledger, _ = run(fake=Fake(create={"post": {}})); assert out["status"] == "QUARANTINED"
+
+
+def test_definite_rejection_releases_ledger_so_a_corrected_retry_is_possible():
+    out, ledger, _ = run(fake=Fake(create={"message": "bad media"}))
+    assert out["status"] == "REJECTED_BY_BUFFER" and ledger["items"][out["key"]]["state"] == pl.RELEASED
+
+
+@pytest.mark.parametrize("field,val,tag", [("channelId", "other", "CHANNEL"), ("dueAt", "2030-01-01T00:00:00.000Z", "DUE_AT"), ("text", "different", "TEXT"), ("status", "error", "STATUS")])
+def test_readback_mismatch_quarantines(field, val, tag):
+    d = due(); out, ledger, _ = run(fake=Fake(post=good_post(d, **{field: val})), d=d)
+    assert out["status"] == "QUARANTINED" and tag in out["reason"]
+
+
+def test_readback_exception_quarantines_with_post_id_kept():
+    out, ledger, _ = run(fake=Fake(post=RuntimeError("x")))
+    assert out["status"] == "QUARANTINED" and ledger["items"][out["key"]]["provider_post_id"] == "P1"
+
+
+@pytest.mark.parametrize("mut,code", [
+    (lambda r: r.update(status="HOLD_EDITORIAL_REVIEW"), "RECORD_NOT_APPROVED"),
+    (lambda r: r["editorial"].update(approved=False), "RECORD_NOT_APPROVED"),
+    (lambda r: r["delivery"].update(verified_sha256="b" * 64), "DELIVERY_NOT_BYTE_VERIFIED"),
+    (lambda r: r.update(spec={"is_fixture": True}), "FIXTURE_RECORD"),
+    (lambda r: r.update(channel_key="NOPE"), "UNKNOWN_CHANNEL"),
+])
+def test_record_gates(mut, code):
+    r = rec(); mut(r); out, _, _ = run(r=r, fake=Fake()); assert out["status"] == "REFUSED" and any(code in x for x in out["problems"])
+
+
+def test_destination_verification_blocks_wrong_name_wrong_service_unknown_and_other_channels_account():
+    f = Fake()
+    for ch, code in (("chM", "BELONGS_TO MONEY-SYSTEMS"), ("chT", "NOT_YOUTUBE"), ("nope", "NOT_FOUND")):
+        out, _, _ = run(fake=f, ch=ch); assert out["status"] == "REFUSED" and any(code in x for x in out["problems"]), out
+    assert f.calls == []
+
+
+def test_due_must_be_future_and_a_registry_slot_and_untaken():
+    out, _, _ = run(d=NOW + timedelta(minutes=5), fake=Fake()); assert any("LESS_THAN_15" in x for x in out["problems"]) and any("NOT_A_REGISTRY_SLOT" in x for x in out["problems"])
+    d = due(); out1, ledger, _ = run(fake=Fake(post=good_post(d)), d=d)
+    r2 = rec(content_id="BIZ-20261128-002", sha256="c" * 64, delivery={"media_url": "https://p/2.mp4", "verified_sha256": "c" * 64})
+    out2, _, _ = run(r=r2, ledger=ledger, fake=Fake(), d=d); assert any("SLOT_ALREADY_TAKEN" in x for x in out2["problems"])
+
+
+def test_same_media_on_any_channel_blocked():
+    d = due(); _, ledger, _ = run(fake=Fake(post=good_post(d)), d=d)
+    r2 = rec(content_id="BIZ-20261128-009"); d2 = bp.next_slot(REG, "DAAS-BUSINESS", NOW, {bp.iso(d)})
+    out, _, _ = run(r=r2, ledger=ledger, fake=Fake(), d=d2); assert any("MEDIA_ALREADY_USED" in x for x in out["problems"])
+
+
+def test_reconcile_scheduled_states():
+    L = {"items": {}}
+    for i, st in enumerate(["sent", "scheduled", "error", "weird"]):
+        k = pl.begin(L, channel_key="DAAS-BUSINESS", content_id=f"BIZ-20261128-10{i}", media_sha256=f"{i}" * 64); pl.mark_submitted(L, k, f"P{i}")
+    posts = {"P0": {"status": "sent", "externalLink": "https://youtu.be/abc"}, "P1": {"status": "scheduled"}, "P2": {"status": "error"}, "P3": {"status": "weird"}}
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=lambda p: posts[p]), lambda l: None)
+    assert (len(out["confirmed"]), len(out["still_pending"]), len(out["quarantined"]), len(out["unknown"])) == (1, 1, 1, 1)
+
+
+def test_reconcile_sent_without_link_is_not_confirmed_and_lookup_failure_is_unknown():
+    L = {"items": {}}; k = pl.begin(L, channel_key="DAAS-BUSINESS", content_id="BIZ-20261128-111", media_sha256="9" * 64); pl.mark_submitted(L, k, "P9")
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=lambda p: {"status": "sent"}), lambda l: None); assert out["confirmed"] == [] and L["items"][k]["state"] == pl.SUBMITTED
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=lambda p: (_ for _ in ()).throw(TimeoutError())), lambda l: None); assert out["unknown"] == [k]
+
+
+def test_cli_dry_run_end_to_end(tmp_path, capsys):
+    rp, lp, cp = tmp_path / "r.json", tmp_path / "l.json", tmp_path / "c.json"
+    rp.write_text(json.dumps(rec())); cp.write_text(json.dumps(CH))
+    code = bp.main(["validate", "--record", str(rp), "--ledger", str(lp), "--buffer-channels", str(cp), "--buffer-channel-id", "chB", "--due", bp.iso(bp.next_slot(REG, "DAAS-BUSINESS", datetime.now(timezone.utc) + timedelta(days=1)))])
+    assert code == 0 and "DRY_RUN_OK" in capsys.readouterr().out and not lp.exists()
+
+
+def test_resolve_channel_id_registry_id_name_match_and_ambiguity():
+    allch = CH + [{"id": "6af24d0962b70b94b0d7a8aa", "name": "DAAS Luxury", "displayName": "", "service": "youtube"}]
+    assert bp.resolve_channel_id(REG, "DAAS-LUXURY", allch) == "6af24d0962b70b94b0d7a8aa"
+    with pytest.raises(RuntimeError, match="NOT_VISIBLE"):
+        bp.resolve_channel_id(REG, "DAAS-LUXURY", CH)
+    assert bp.resolve_channel_id(REG, "DAAS-BUSINESS", CH) == "chB"
+    with pytest.raises(RuntimeError, match="NONE"):
+        bp.resolve_channel_id(REG, "DAAS-FACTS", CH)
+    with pytest.raises(RuntimeError, match="AMBIGUOUS"):
+        bp.resolve_channel_id(REG, "DAAS-BUSINESS", CH + [{"id": "chB2", "name": "DAAS-Business", "service": "youtube"}])
+
+
+def test_discover_channels_reads_all_orgs():
+    calls = []
+    def call(q):
+        calls.append(q)
+        return {"account": {"organizations": [{"id": "o1"}, {"id": "o2"}]}} if "GetOrganizations" in q else {"channels": [{"id": q[-60:]}]}
+    assert len(bp.discover_channels(call)) == 2 and all("mutation" not in q for q in calls)
+
+
+def test_ledger_push_hook_runs_after_every_save_and_failure_aborts_before_buffer_call(tmp_path, monkeypatch, capsys):
+    rp, lp, cp, log = tmp_path / "r.json", tmp_path / "l.json", tmp_path / "c.json", tmp_path / "push.log"
+    rp.write_text(json.dumps(rec())); cp.write_text(json.dumps(CH))
+    d = bp.next_slot(REG, "DAAS-BUSINESS", datetime.now(timezone.utc) + timedelta(days=1))
+    calls = []
+    monkeypatch.setattr(bp, "_live_deps", lambda: bp.Deps(call=lambda q: calls.append(q) or {"createPost": {"post": {"id": "P1"}}}, get_post=lambda i: good_post(d)))
+    monkeypatch.setenv("CIMOS_LEDGER_PUSH_CMD", f"echo x >> {log}")
+    argv = ["schedule", "--record", str(rp), "--ledger", str(lp), "--buffer-channels", str(cp), "--buffer-channel-id", "chB", "--due", bp.iso(d), "--execute", "--confirm", f"SCHEDULE BIZ-20261128-001 {bp.iso(d)}"]
+    # the pilot's own now() is real time, so the slot is in the future for it too
+    assert bp.main(argv) == 0 and len(log.read_text().split()) >= 3 and len(calls) == 1
+    monkeypatch.setattr(bp.os, "environ", {**bp.os.environ, "CIMOS_LEDGER_PUSH_CMD": "false"})
+    lp.unlink(); calls.clear()
+    with pytest.raises(subprocess.CalledProcessError):
+        bp.main(argv)
+    assert calls == []
+
+
+# --- credential rejection: release intent only on a conclusive transport 401 ---
+def _err(msg):
+    return RuntimeError(msg)
+
+
+def test_http_401_releases_intent_and_reports_credential_rejected():
+    out, ledger, saves = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=401 retry_after=0 body={}")))
+    assert out["status"] == "CREDENTIAL_REJECTED"
+    assert ledger["items"][out["key"]]["state"] == pl.RELEASED
+    assert saves[0]["items"][out["key"]]["state"] == pl.INTENT  # intent durable before the call
+
+
+def test_http_403_is_quarantined_not_released():
+    out, ledger, _ = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=403 retry_after=0 body=forbidden")))
+    assert out["status"] == "QUARANTINED" and out["credential_problem"] is True
+    assert ledger["items"][out["key"]]["state"] == pl.QUARANTINED
+    assert ledger["items"][out["key"]]["reason"] == "CREDENTIAL_FORBIDDEN_OUTCOME_UNCONFIRMED"
+
+
+@pytest.mark.parametrize("msg", [
+    "BUFFER_HTTP_ERROR status=502 retry_after=0 body=upstream said BUFFER_HTTP_ERROR status=401",  # 401 only inside the body
+    "BUFFER_HTTP_ERROR status=4010 retry_after=0 body=",                                           # not a 401
+    "BUFFER_GRAPHQL_ERROR [{'message': 'Unauthorized', 'extensions': {'code': 'UNAUTHENTICATED'}}]",
+    "TimeoutError: status=401",                                                                     # wrong prefix
+])
+def test_anything_short_of_a_transport_401_quarantines(msg):
+    out, ledger, _ = run(fake=Fake(fail=_err(msg)))
+    assert out["status"] == "QUARANTINED"
+    assert ledger["items"][out["key"]]["state"] == pl.QUARANTINED
+
+
+def test_graphql_auth_error_is_flagged_as_credential_problem_but_quarantined():
+    out, _, _ = run(fake=Fake(fail=_err("BUFFER_GRAPHQL_ERROR [{'extensions': {'code': 'UNAUTHENTICATED'}}]")))
+    assert out["status"] == "QUARANTINED" and out.get("credential_problem") is True
+
+
+def test_released_401_item_can_be_rescheduled_but_quarantined_403_blocks():
+    _, ledger, _ = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=401 retry_after=0 body=")))
+    out2, _, _ = run(ledger=ledger, fake=Fake(post=None))
+    assert out2["status"] != "REFUSED"  # 401 freed the slot and media for a corrected attempt
+    _, ledger3, _ = run(fake=Fake(fail=_err("BUFFER_HTTP_ERROR status=403 retry_after=0 body=")))
+    out4, _, _ = run(ledger=ledger3, fake=Fake())
+    assert out4["status"] == "REFUSED" and any("LEDGER_ALREADY_HAS_ITEM" in p for p in out4["problems"])
+
+
+def test_reconcile_flags_credential_problem_from_anchored_status_only():
+    ledger = {"items": {"k": {"state": pl.SUBMITTED, "provider_post_id": "P1", "channel_key": "DAAS-BUSINESS", "media_sha256": "x"}}}
+    f = Fake(post=_err("BUFFER_HTTP_ERROR status=403 retry_after=0 body="))
+    out = bp.reconcile_scheduled(ledger, bp.Deps(get_post=f.get_post), save=lambda l: None)
+    assert out["credential_problem"] is True and out["unknown"] == ["k"]
+    assert ledger["items"]["k"]["state"] == pl.SUBMITTED  # lookup failure never changes state

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261120-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Emergency fund sizing",
+  "description": "How to size an emergency fund from your own essential expenses, and why a small start still helps. Education only. Sources: Consumer Financial Protection Bureau; Experian.",
+  "hashtags": [
+    "#EmergencyFund",
+    "#PersonalFinance",
+    "#Savings",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "emergency fund",
+    "how much to save",
+    "personal finance basics",
+    "saving money",
+    "financial safety net"
+  ],
+  "script": "How much emergency cash should you keep? Start with essential monthly expenses, not an arbitrary account balance. Housing, food, utilities, insurance and necessary transportation provide a useful baseline. A common rule of thumb is three to six months of essentials. If essentials total two thousand dollars, three months would equal six thousand. The Consumer Financial Protection Bureau suggests thinking about the unexpected expenses you have actually faced and what they cost. The appropriate buffer depends on income stability, dependents, insurance and other resources. Even a small starting reserve of a few hundred dollars can absorb an unexpected bill, and automatic transfers make saving easier. Keep emergency money accessible and prioritize safety over chasing returns. Build a target that fits your circumstances and revise it when your obligations change. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "How much emergency cash?",
+      "visual_intent": "empty emergency jar",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Arbitrary target",
+          "points": [
+            "A round number"
+          ]
+        },
+        "right": {
+          "title": "Essentials-based",
+          "points": [
+            "Your real monthly costs"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Start with essentials",
+      "visual_intent": "housing food utilities icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Housing",
+          "Food",
+          "Utilities",
+          "Insurance",
+          "Transportation"
+        ]
+      }
+    },
+    {
+      "text": "Rule of thumb: 3–6 months",
+      "visual_intent": "calendar months stacked",
+      "visual": {
+        "kind": "number",
+        "value": "3–6 months",
+        "label": "of essential expenses: a common rule of thumb"
+      }
+    },
+    {
+      "text": "$2,000 × 3 = $6,000",
+      "visual_intent": "calculator showing 6,000",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$2,000 × 3 = $6,000"
+        ]
+      }
+    },
+    {
+      "text": "Learn from past surprises",
+      "visual_intent": "past bills timeline",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Car repair",
+          "Medical bill",
+          "Home repair"
+        ]
+      }
+    },
+    {
+      "text": "Start small, automate",
+      "visual_intent": "automatic transfer arrows",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Start small",
+          "Automatic transfers",
+          "Grow toward your target"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Safe and accessible first",
+      "visual_intent": "savings account with lock",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Emergency fund",
+          "points": [
+            "Accessible",
+            "Stable value"
+          ]
+        },
+        "right": {
+          "title": "Investments",
+          "points": [
+            "Can fluctuate",
+            "May take time to sell"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/start-small-save-up/start-saving/an-essential-guide-to-building-an-emergency-fund/",
+      "title": "CFPB: An essential guide to building an emergency fund",
+      "supports": "amount depends on your situation; consider the most common unexpected expenses you have had; strategies such as automatic transfers",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.experian.com/blogs/ask-experian/how-much-emergency-fund-should-i-have/",
+      "title": "Experian: How much should you have in an emergency fund",
+      "supports": "general rule of thumb is three to six months of basic expenses",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "how much should be in an emergency fund"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "the-money-systems-20261120-01",
+  "generated_by": "ChatGPT draft the-money-systems-20261120-01 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

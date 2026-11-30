@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261120-003",
+  "channel_key": "DAAS-TECH",
+  "title": "What edge computing means",
+  "description": "What edge computing means, how it relates to fog and cloud, and when processing data near the device makes sense. Sources: NIST SP 500-325; NIST CSRC.",
+  "hashtags": [
+    "#EdgeComputing",
+    "#CloudComputing",
+    "#IoT",
+    "#DAASTech"
+  ],
+  "tags": [
+    "edge computing",
+    "edge vs cloud",
+    "fog computing",
+    "IoT architecture",
+    "NIST fog computing"
+  ],
+  "script": "Why send every sensor reading to a distant data center? Edge computing processes some information near where it is generated. A factory camera might analyze images locally and send only relevant results to a central system. This can reduce network traffic and response delays, depending on the design. You will also hear related terms such as fog and mist computing. NIST has published a conceptual model for them, and it notes there is no consensus on exactly where one ends and another begins. Local processing also introduces maintenance, security and hardware constraints. Cloud systems remain useful for large-scale storage and coordination. Edge and cloud are complementary choices. The important question is which decisions need to happen close to the device, and which benefit from centralized resources. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "Why send everything far away?",
+      "visual_intent": "sensors sending data to a distant cloud",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sensor",
+          "Long trip to a data center",
+          "Result comes back"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Process it near the source",
+      "visual_intent": "factory camera with local chip",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Camera",
+          "Local processing",
+          "Only results sent"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Send only what matters",
+      "visual_intent": "filtered data arrow to cloud",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Send everything",
+          "points": [
+            "All raw video",
+            "More traffic"
+          ]
+        },
+        "right": {
+          "title": "Send results",
+          "points": [
+            "Relevant events",
+            "Less traffic"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Less traffic, faster response",
+      "visual_intent": "latency gauge comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Far away",
+          "points": [
+            "Longer round trip"
+          ]
+        },
+        "right": {
+          "title": "Nearby",
+          "points": [
+            "Faster response, if designed for it"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Edge, fog, mist: no strict lines",
+      "visual_intent": "three overlapping layers diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Devices",
+          "Local edge or fog nodes",
+          "Cloud"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Local hardware needs care",
+      "visual_intent": "maintenance and lock icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Maintenance",
+          "Security",
+          "Hardware limits"
+        ]
+      }
+    },
+    {
+      "text": "Edge plus cloud, by design",
+      "visual_intent": "edge and cloud working together",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Edge",
+          "points": [
+            "Fast local decisions"
+          ]
+        },
+        "right": {
+          "title": "Cloud",
+          "points": [
+            "Large-scale storage",
+            "Coordination"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nist.gov/publications/fog-computing-conceptual-model",
+      "title": "NIST SP 500-325: Fog Computing Conceptual Model",
+      "supports": "defines fog and mist computing relative to cloud for IoT; keywords include edge computing",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://csrc.nist.gov/news/2018/fog-computing-for-internet-of-things-devices",
+      "title": "NIST CSRC: Fog computing for IoT devices",
+      "supports": "cloud transport can be slow; data processed locally; no consensus exists on distinctions among fog, mist, cloudlets and edge computing",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is edge computing"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-03",
+  "generated_by": "ChatGPT draft daas-tech-20261120-03 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

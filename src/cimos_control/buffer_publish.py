@@ -1,0 +1,326 @@
+"""Buffer scheduling adapter. Dry-run by default. Never publishes live without --execute AND a typed confirmation.
+
+  validate : python -m cimos_control.buffer_publish validate --record R --ledger L [--buffer-channels C.json]
+  schedule : python -m cimos_control.buffer_publish schedule --record R --ledger L --due ISO --execute --confirm "SCHEDULE <content_id> <due>"
+  reconcile: python -m cimos_control.buffer_publish reconcile --ledger L          (read-only lookups)
+Ambiguity (timeout, missing id, read-back mismatch) -> QUARANTINED. Nothing is ever auto-resubmitted.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Callable
+from zoneinfo import ZoneInfo
+
+from . import channel_registry as cr
+from . import publish_ledger as pl
+from .recovery_controller import atomic_write_json
+
+MIN_LEAD = timedelta(minutes=15)
+SENT_OK = {"SENT", "PUBLISHED"}
+PENDING = {"QUEUED", "SCHEDULED", "SENDING", "PROCESSING", "PENDING", "DRAFT"}
+FAILED = {"FAILED", "ERROR", "REJECTED", "CANCELLED"}
+REGISTRY = Path("omega-one/recovery-2026-11-27/channels/six_channel_registry.json")
+
+
+def _esc(v: str) -> str:
+    return json.dumps(v)[1:-1]
+
+
+_HTTP_ERR = re.compile(r"BUFFER_HTTP_ERROR status=(\d{3})\b")
+
+
+def _http_status(exc: BaseException) -> int | None:
+    """Status code only from the transport's own message prefix (never from text inside a response body)."""
+    m = _HTTP_ERR.match(str(exc))
+    return int(m.group(1)) if m else None
+
+
+def conclusively_unauthenticated(exc: BaseException) -> bool:
+    """Only an HTTP 401 proves the provider refused the request before processing it, so no post can exist.
+    403 (authorization / WAF / plan limits), GraphQL-level auth errors, timeouts and 5xx do NOT prove that, so they quarantine."""
+    return _http_status(exc) == 401
+
+
+def credential_suspect(exc: BaseException) -> bool:
+    s = _http_status(exc)
+    return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(r"UNAUTH|FORBIDDEN|NOT_AUTHORIZED", str(exc), re.I) is not None)
+
+
+def parse_utc(s: str) -> datetime:
+    d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    if d.tzinfo is None:
+        raise ValueError("DUE_AT_NEEDS_TIMEZONE")
+    return d.astimezone(timezone.utc)
+
+
+def iso(d: datetime) -> str:
+    return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def build_query(*, channel_id: str, title: str, description: str, media_url: str, due_at: datetime) -> str:
+    if not media_url.startswith("https://"):
+        raise ValueError("MEDIA_URL_NOT_HTTPS")
+    text = f"{title}\n\n{description}" if description else title
+    return ("mutation CreatePost { createPost(input: { "
+            f'text: "{_esc(text)}" channelId: "{_esc(channel_id)}" '
+            f'schedulingType: automatic mode: customScheduled dueAt: "{iso(due_at)}" aiAssisted: true '
+            f'metadata: {{ youtube: {{ title: "{_esc(title[:100])}" categoryId: "27" privacy: public isAiGenerated: true madeForKids: false embeddable: true }} }} '
+            f'assets: [{{ video: {{ url: "{_esc(media_url)}" }} }}] '
+            "}) { ... on PostActionSuccess { post { id text dueAt status externalLink channelId } } ... on MutationError { message } } }")
+
+
+def next_slot(registry: dict, channel_key: str, now: datetime, taken: set[str] = frozenset()) -> datetime:
+    """Earliest registry slot at least MIN_LEAD ahead and not already taken (taken = ISO UTC strings)."""
+    c = cr.channel(registry, channel_key)
+    tz = ZoneInfo(registry["timezone"])
+    local_now = now.astimezone(tz)
+    for day in range(0, 8):
+        for s in sorted(c["slots_local"]):
+            h, m = map(int, s.split(":"))
+            due = datetime.combine((local_now + timedelta(days=day)).date(), datetime.min.time(), tz).replace(hour=h, minute=m).astimezone(timezone.utc)
+            if due >= now + MIN_LEAD and iso(due) not in taken:
+                return due
+    raise RuntimeError("NO_FREE_SLOT_IN_7_DAYS")
+
+
+@dataclass
+class Deps:
+    call: Callable[[str], dict] | None = None          # query -> GraphQL data dict
+    get_post: Callable[[str], dict] | None = None
+    now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)
+    channels: list[dict] = field(default_factory=list)  # [{id,name,displayName,service}]
+
+
+def verify_destination(registry: dict, channel_key: str, buffer_channel_id: str, channels: list[dict]) -> list[str]:
+    """The Buffer channel id must exist, be YouTube, and its name must match this channel's aliases (never another's)."""
+    p = []
+    ch = next((c for c in channels if c.get("id") == buffer_channel_id), None)
+    if not ch:
+        return ["BUFFER_CHANNEL_NOT_FOUND"]
+    if str(ch.get("service", "")).lower() != "youtube":
+        p.append("BUFFER_CHANNEL_NOT_YOUTUBE")
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).lower())
+    names = {norm(ch.get("name")), norm(ch.get("displayName"))}
+    mine = {norm(a) for a in cr.channel(registry, channel_key)["buffer_name_aliases"]} | {norm(cr.channel(registry, channel_key)["display_name"])}
+    if not names & mine:
+        p.append(f"BUFFER_CHANNEL_NAME_MISMATCH got={sorted(names)}")
+    for other in registry["channels"]:
+        if other["channel_key"] != channel_key and names & ({norm(a) for a in other["buffer_name_aliases"]} | {norm(other["display_name"])}):
+            p.append(f"BUFFER_CHANNEL_BELONGS_TO {other['channel_key']}")
+    return p
+
+
+def validate(record: dict, registry: dict, ledger: dict, buffer_channel_id: str, due_at: datetime, deps: Deps) -> list[str]:
+    p: list[str] = []
+    if record.get("status") != "DELIVERED" or not record.get("editorial", {}).get("approved"):
+        p.append(f"RECORD_NOT_APPROVED_AND_DELIVERED status={record.get('status')}")
+    d = record.get("delivery") or {}
+    if d.get("verified_sha256") != record.get("sha256") or not d.get("media_url"):
+        p.append("DELIVERY_NOT_BYTE_VERIFIED")
+    if (record.get("spec") or {}).get("is_fixture"):
+        p.append("FIXTURE_RECORD_CANNOT_BE_SCHEDULED")
+    key = record.get("channel_key")
+    if key not in {c["channel_key"] for c in registry["channels"]}:
+        return p + ["UNKNOWN_CHANNEL"]
+    if not cr.channel(registry, key)["publish_ready"]:
+        p.append("CHANNEL_NOT_PUBLISH_READY_NO_YOUTUBE_ID")
+    if due_at < deps.now() + MIN_LEAD:
+        p.append("DUE_AT_LESS_THAN_15_MIN_AHEAD")
+    tz = ZoneInfo(registry["timezone"])
+    if due_at.astimezone(tz).strftime("%H:%M") not in cr.channel(registry, key)["slots_local"]:
+        p.append("DUE_AT_NOT_A_REGISTRY_SLOT")
+    p += verify_destination(registry, key, buffer_channel_id, deps.channels)
+    it = ledger.get("items", {}).get(pl.key_for(key, record.get("content_id", "")))
+    if it and it["state"] != pl.RELEASED:
+        p.append(f"LEDGER_ALREADY_HAS_ITEM state={it['state']}")
+    for other in ledger.get("items", {}).values():
+        if other["media_sha256"] == record.get("sha256") and other["state"] != pl.RELEASED:
+            p.append(f"MEDIA_ALREADY_USED channel={other['channel_key']}")
+        # a recovered file whose Buffer DRAFT already exists (seeded by file name) must not become a second post
+        if record.get("source_filename") and other.get("content_id") == record["source_filename"] and other["state"] != pl.RELEASED:
+            p.append(f"BUFFER_DRAFT_ALREADY_EXISTS_FOR_FILE state={other['state']} (delete/replace it in Buffer, let reconcile quarantine it, then a named human releases it)")
+    taken = {i.get("due_at") for i in ledger.get("items", {}).values() if i.get("channel_key") == key and i["state"] != pl.RELEASED}
+    if iso(due_at) in taken:
+        p.append("SLOT_ALREADY_TAKEN_ON_CHANNEL")
+    return p
+
+
+def schedule(record: dict, registry: dict, ledger: dict, buffer_channel_id: str, due_at: datetime, deps: Deps, *,
+             execute: bool, confirm: str, save: Callable[[dict], None]) -> dict:
+    problems = validate(record, registry, ledger, buffer_channel_id, due_at, deps)
+    if problems:
+        return {"status": "REFUSED", "problems": problems}
+    query = build_query(channel_id=buffer_channel_id, title=record["title"], description=record["description"],
+                        media_url=record["delivery"]["media_url"], due_at=due_at)
+    if not execute:
+        return {"status": "DRY_RUN_OK", "due_at": iso(due_at), "query": query, "would_call_buffer": False}
+    want = f"SCHEDULE {record['content_id']} {iso(due_at)}"
+    if confirm != want:
+        return {"status": "REFUSED", "problems": [f"CONFIRMATION_MISMATCH expected: {want}"]}
+    k = pl.begin(ledger, channel_key=record["channel_key"], content_id=record["content_id"], media_sha256=record["sha256"])
+    ledger["items"][k]["due_at"] = iso(due_at)
+    save(ledger)                                       # INTENT is durable BEFORE the provider call
+    try:
+        res = (deps.call(query) or {}).get("createPost") or {}
+    except Exception as exc:                           # timeout / network / HTTP: outcome unknown
+        if conclusively_unauthenticated(exc):         # 401 from the transport itself: authentication failed, request never processed
+            ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = "CREDENTIAL_REJECTED_401"
+            save(ledger)
+            return {"status": "CREDENTIAL_REJECTED", "key": k, "action": "Replace BUFFER_API_KEY, then re-run plan; no post was created"}
+        cred = credential_suspect(exc)
+        ledger["items"][k]["state"] = pl.QUARANTINED
+        ledger["items"][k]["reason"] = "CREDENTIAL_FORBIDDEN_OUTCOME_UNCONFIRMED" if cred else f"AMBIGUOUS_CALL {type(exc).__name__}"
+        save(ledger)
+        out = {"status": "QUARANTINED", "reason": ledger["items"][k]["reason"], "key": k}
+        if cred:
+            out["credential_problem"] = True
+            out["action"] = "Check BUFFER_API_KEY scope; run reconcile to confirm no post exists; a named human then releases the item"
+        return out
+    post = res.get("post") or {}
+    if res.get("message") and not post:                # definite rejection: nothing was created
+        ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = f"REJECTED {res['message'][:200]}"
+        save(ledger)
+        return {"status": "REJECTED_BY_BUFFER", "message": res["message"], "key": k}
+    if not post.get("id"):
+        ledger["items"][k]["state"] = pl.QUARANTINED; ledger["items"][k]["reason"] = "NO_POST_ID_IN_RESPONSE"
+        save(ledger)
+        return {"status": "QUARANTINED", "reason": "NO_POST_ID_IN_RESPONSE", "key": k}
+    pl.mark_submitted(ledger, k, post["id"]); save(ledger)
+    return _verify_readback(ledger, k, post["id"], buffer_channel_id, due_at, record, deps, save)
+
+
+def _verify_readback(ledger, k, post_id, channel_id, due_at, record, deps, save) -> dict:
+    try:
+        got = deps.get_post(post_id) or {}
+    except Exception as exc:
+        ledger["items"][k]["reason"] = f"READBACK_FAILED {type(exc).__name__}"; ledger["items"][k]["state"] = pl.QUARANTINED
+        save(ledger); return {"status": "QUARANTINED", "reason": ledger["items"][k]["reason"], "key": k, "post_id": post_id}
+    bad = []
+    if got.get("id") != post_id: bad.append("ID")
+    if got.get("channelId") != channel_id: bad.append("CHANNEL")
+    if not got.get("dueAt") or parse_utc(got["dueAt"]) != due_at: bad.append("DUE_AT")
+    if record["title"] not in str(got.get("text", "")): bad.append("TEXT")
+    if str(got.get("status", "")).upper() in FAILED: bad.append("STATUS_" + str(got.get("status")))
+    if bad:
+        ledger["items"][k]["state"] = pl.QUARANTINED; ledger["items"][k]["reason"] = "READBACK_MISMATCH " + ",".join(bad)
+        save(ledger); return {"status": "QUARANTINED", "reason": ledger["items"][k]["reason"], "key": k, "post_id": post_id}
+    ledger["items"][k]["buffer_status"] = str(got.get("status", "")).upper()   # scheduled, not yet published: stays SUBMITTED
+    save(ledger)
+    return {"status": "SCHEDULED_VERIFIED", "post_id": post_id, "due_at": iso(due_at), "buffer_status": ledger["items"][k]["buffer_status"], "key": k}
+
+
+def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) -> dict:
+    """Read-only lookups for every SUBMITTED/QUARANTINED-with-id item. SENT -> CONFIRMED; failed -> QUARANTINED; pending untouched."""
+    out = {"confirmed": [], "still_pending": [], "quarantined": [], "unknown": []}
+    for k, it in ledger.get("items", {}).items():
+        if it["state"] not in (pl.SUBMITTED, pl.INTENT) or not it.get("provider_post_id"):
+            if it["state"] == pl.INTENT:
+                it["state"] = pl.QUARANTINED; it["reason"] = "INTENT_WITHOUT_POST_ID"; out["quarantined"].append(k)
+            continue
+        try:
+            got = deps.get_post(it["provider_post_id"]) or {}
+        except Exception as exc:
+            if credential_suspect(exc):
+                out["credential_problem"] = True
+            out["unknown"].append(k); continue
+        st = str(got.get("status", "")).upper()
+        if st in SENT_OK and got.get("externalLink"):
+            pl.confirm(ledger, k, it["provider_post_id"]); it["external_link"] = got["externalLink"]; out["confirmed"].append(k)
+        elif st in FAILED or not got:
+            it["state"] = pl.QUARANTINED; it["reason"] = f"BUFFER_STATUS_{st or 'MISSING'}"; out["quarantined"].append(k)
+        elif st in PENDING:
+            it["buffer_status"] = st; out["still_pending"].append(k)
+        else:
+            out["unknown"].append(k)
+    save(ledger)
+    return out
+
+
+def discover_channels(call: Callable[[str], dict]) -> list[dict]:
+    """Read-only: every channel in every organization visible to the API key."""
+    out = []
+    for org in call("query GetOrganizations { account { organizations { id name } } }")["account"]["organizations"]:
+        q = 'query GetChannels { channels(input: { organizationId: "' + _esc(org["id"]) + '" }) { id name displayName service isQueuePaused } }'
+        out.extend(call(q)["channels"])
+    return out
+
+
+def resolve_channel_id(registry: dict, channel_key: str, channels: list[dict]) -> str:
+    """Registry buffer_channel_id if present in Buffer; else the single YouTube channel whose name matches. Ambiguity raises."""
+    c = cr.channel(registry, channel_key)
+    if c.get("buffer_channel_id"):
+        if not any(x.get("id") == c["buffer_channel_id"] for x in channels):
+            raise RuntimeError("REGISTRY_BUFFER_CHANNEL_NOT_VISIBLE_TO_API_KEY")
+        return c["buffer_channel_id"]
+    hits = [x["id"] for x in channels if not verify_destination(registry, channel_key, x["id"], channels)]
+    if len(hits) != 1:
+        raise RuntimeError(f"BUFFER_CHANNEL_RESOLUTION_{'NONE' if not hits else 'AMBIGUOUS'} {hits}")
+    return hits[0]
+
+
+def fifo_plan(records: list[dict], registry: dict, ledger: dict, now: datetime) -> dict:
+    """Oldest approved+delivered record first, per channel, each into the earliest free registry slot. One channel's problem never blocks another."""
+    taken: dict[str, set[str]] = {}
+    for it in ledger.get("items", {}).values():
+        if it["state"] != pl.RELEASED and it.get("due_at"):
+            taken.setdefault(it["channel_key"], set()).add(it["due_at"])
+    plan, skipped = [], []
+    for r in sorted(records, key=lambda r: (r.get("created_at", ""), r.get("content_id", ""))):
+        if r.get("status") != "DELIVERED" or not r.get("editorial", {}).get("approved"):
+            skipped.append({"content_id": r.get("content_id"), "reason": "NOT_APPROVED_AND_DELIVERED"}); continue
+        key = r["channel_key"]
+        if key not in {c["channel_key"] for c in registry["channels"]}:
+            skipped.append({"content_id": r.get("content_id"), "reason": "UNKNOWN_CHANNEL"}); continue
+        if pl.key_for(key, r["content_id"]) in ledger.get("items", {}):
+            skipped.append({"content_id": r["content_id"], "reason": "ALREADY_IN_LEDGER"}); continue
+        try:
+            due = next_slot(registry, key, now, taken.setdefault(key, set()))
+        except RuntimeError:
+            skipped.append({"content_id": r["content_id"], "reason": "NO_FREE_SLOT_IN_7_DAYS"}); continue
+        taken[key].add(iso(due)); plan.append({"content_id": r["content_id"], "channel_key": key, "due_at": iso(due)})
+    return {"plan": plan, "skipped": skipped}
+
+
+def _live_deps() -> Deps:
+    from .three_channel_buffer_launch import buffer_call, get_buffer_post
+    return Deps(call=buffer_call, get_post=get_buffer_post)
+
+
+def _load(p: str, default: dict) -> dict:
+    return json.loads(Path(p).read_text()) if Path(p).exists() else default
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["validate", "schedule", "reconcile"])
+    ap.add_argument("--record"); ap.add_argument("--ledger", required=True); ap.add_argument("--buffer-channels")
+    ap.add_argument("--buffer-channel-id"); ap.add_argument("--discover", action="store_true", help="read channels from Buffer and resolve the id"); ap.add_argument("--due"); ap.add_argument("--execute", action="store_true"); ap.add_argument("--confirm", default="")
+    a = ap.parse_args(argv)
+    reg, ledger = cr.load_registry(REGISTRY), _load(a.ledger, {"items": {}})
+    def save(l):
+        atomic_write_json(Path(a.ledger), l)
+        push = os.environ.get("CIMOS_LEDGER_PUSH_CMD")  # cloud: makes each ledger state durable (CAS push) before the next step
+        if push:
+            subprocess.run(push, shell=True, check=True)
+    if a.cmd == "reconcile":
+        deps = _live_deps()
+        print(json.dumps(reconcile_scheduled(ledger, deps, save), indent=2)); return 0
+    rec = json.loads(Path(a.record).read_text())
+    deps = _live_deps() if (a.execute or a.discover) else Deps()
+    deps.channels = discover_channels(deps.call) if a.discover else (json.loads(Path(a.buffer_channels).read_text()) if a.buffer_channels else [])
+    if a.discover and not a.buffer_channel_id:
+        a.buffer_channel_id = resolve_channel_id(reg, rec["channel_key"], deps.channels)
+    due = parse_utc(a.due) if a.due else next_slot(reg, rec["channel_key"], deps.now(), {i.get("due_at") for i in ledger.get("items", {}).values()})
+    r = schedule(rec, reg, ledger, a.buffer_channel_id or "", due, deps, execute=a.execute and a.cmd == "schedule", confirm=a.confirm, save=save)
+    print(json.dumps(r, indent=2)); return 0 if r["status"] in ("DRY_RUN_OK", "SCHEDULED_VERIFIED") else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

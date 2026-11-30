@@ -118,7 +118,11 @@ jobs:
           git config user.name 'cimos-automation'
           git config user.email 'cimos-automation@users.noreply.github.com'
           git add ops/production_demand_ledger.json
-          git commit -m "ops: claim ${{ steps.claim.outputs.demand_id }}" || exit 0
+          if git diff --cached --quiet; then
+            echo "CLAIM_NOT_PERSISTED: ledger unchanged after claim; refusing to render"
+            exit 1
+          fi
+          git commit -m "ops: claim ${{ steps.claim.outputs.demand_id }}"
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Render, durable-stage, and callback
@@ -172,9 +176,10 @@ jobs:
           aws s3 cp "$manifest" "s3://${R2_BUCKET}/${prefix}/metadata.json" --endpoint-url "$endpoint" --content-type application/json --only-show-errors
           media_url="${R2_PUBLIC_BASE}/${prefix}/video.mp4"
           metadata_url="${R2_PUBLIC_BASE}/${prefix}/metadata.json"
-          for url in "$media_url" "$metadata_url"; do
-            code="$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)"
-            test "$code" = 200 || { echo "R2 verification failed: $url / $code"; exit 1; }
+          for pair in "${media_url}|${media}" "${metadata_url}|${manifest}"; do
+            url="${pair%%|*}"; local_file="${pair#*|}"
+            curl -fL -sS -o "${RUNNER_TEMP}/r2check" "$url" || { echo "R2 verification failed: $url"; exit 1; }
+            test "$(sha256sum < "${RUNNER_TEMP}/r2check")" = "$(sha256sum < "$local_file")" || { echo "R2 byte mismatch: $url"; exit 1; }
           done
           MANIFEST="$manifest" MEDIA_URL="$media_url" METADATA_URL="$metadata_url" python - <<'PY'
           import json, os
@@ -214,7 +219,11 @@ jobs:
           git config user.name 'cimos-automation'
           git config user.email 'cimos-automation@users.noreply.github.com'
           git add ops/production_demand_ledger.json
-          git commit -m "ops: reconcile rendered demand ${DEMAND_ID}" || exit 0
+          if git diff --cached --quiet; then
+            echo "reconcile: ledger already current for ${DEMAND_ID}"
+            exit 0
+          fi
+          git commit -m "ops: reconcile rendered demand ${DEMAND_ID}"
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Preserve durable completion outbox

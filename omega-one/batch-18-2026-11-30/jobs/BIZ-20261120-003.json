@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261120-003",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Cash conversion cycle",
+  "description": "Why profitable businesses can run short of cash, and how the cash conversion cycle measures the gap. Sources: Corporate Finance Institute; Association for Financial Professionals.",
+  "hashtags": [
+    "#CashFlow",
+    "#WorkingCapital",
+    "#SmallBusiness",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "cash conversion cycle",
+    "working capital",
+    "days sales outstanding",
+    "days payable outstanding",
+    "business cash flow"
+  ],
+  "script": "How can a profitable business still struggle to pay its bills? Timing. The cash conversion cycle estimates how long cash is tied up in operations. Add days inventory outstanding, how long stock sits, to days sales outstanding, how long customers take to pay. Then subtract days payable outstanding, how long you take to pay suppliers. For example, thirty days of inventory plus twenty days to collect minus fifteen days to pay suppliers gives thirty-five days. Every sale funds those thirty-five days before the cash returns. That is why growing sales can increase financing needs. This is a simplified operating measure, not a complete cash forecast. Shorten the cycle by improving collections, inventory planning and supplier terms responsibly, and keep supplier relationships healthy. Understanding timing helps you plan growth. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "Profitable but short of cash?",
+      "visual_intent": "profit up, bank balance down",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Profit",
+          "points": [
+            "Shows on the income statement"
+          ]
+        },
+        "right": {
+          "title": "Cash",
+          "points": [
+            "Arrives later"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Cash tied up in operations",
+      "visual_intent": "cash loop diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay for stock",
+          "Hold inventory",
+          "Sell on credit",
+          "Collect cash"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "DIO + DSO − DPO",
+      "visual_intent": "cash conversion cycle formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "CCC = DIO + DSO − DPO"
+        ]
+      }
+    },
+    {
+      "text": "30+20−15 = 35 days",
+      "visual_intent": "35-day cash timeline",
+      "visual": {
+        "kind": "timeline",
+        "segments": [
+          [
+            "Inventory",
+            30
+          ],
+          [
+            "Collect",
+            20
+          ],
+          [
+            "Pay suppliers",
+            -15
+          ]
+        ],
+        "total": "35 days"
+      }
+    },
+    {
+      "text": "Growth needs more funding",
+      "visual_intent": "growing sales with funding gap",
+      "visual": {
+        "kind": "number",
+        "value": "35 days",
+        "label": "each sale is funded before its cash returns"
+      }
+    },
+    {
+      "text": "Not a full cash forecast",
+      "visual_intent": "forecast caution icon",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Cycle (CCC)",
+          "points": [
+            "Operating timing measure"
+          ]
+        },
+        "right": {
+          "title": "Cash forecast",
+          "points": [
+            "Full picture of cash in and out"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Collect sooner, plan stock",
+      "visual_intent": "three improvement levers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Collect sooner",
+          "Plan inventory",
+          "Negotiate supplier terms fairly"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://corporatefinanceinstitute.com/resources/valuation/cash-conversion-cycle",
+      "title": "Corporate Finance Institute: Cash conversion cycle",
+      "supports": "CCC = DIO + DSO - DPO; time in days to turn resource inputs into cash",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://www.financialprofessionals.org/glossary/cash-conversion-cycle",
+      "title": "Association for Financial Professionals: Cash conversion cycle",
+      "supports": "CCC = Days Inventory Outstanding + Days Sales Outstanding - Days Payable Outstanding",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "cash conversion cycle formula"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261120-03",
+  "generated_by": "ChatGPT draft daas-business-20261120-03 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

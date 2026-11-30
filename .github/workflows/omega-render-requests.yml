@@ -1,0 +1,198 @@
+# Commit-to-render route for agents that can write files but cannot call workflow_dispatch (ChatGPT's connector).
+# PRODUCE ONLY: no secrets, no R2, no Buffer, no publishing. Delivery/scheduling stay in omega-pilot.yml (manual, named approval).
+# Trigger: a push to main that adds or changes ops/render-requests/*.json. Every run evaluates ALL request files that the
+# durable production ledger (branch omega-ledger, production_ledger.json) has not marked handled, so a run cancelled while
+# pending loses nothing and an already-handled request is never re-run.
+# Owner controls (repository variables, admin-only): OMEGA_RENDER_ENABLED=true and OMEGA_RENDER_MONTHLY_MINUTES=<minutes>.
+# Minutes used this month are measured from the Actions API across ALL workflows; each video must fit its worst case.
+name: OMEGA Render Requests (produce only)
+on:
+  push:
+    branches: [main]
+    paths: ['ops/render-requests/*.json']
+permissions:
+  contents: read
+concurrency:
+  group: omega-render          # shared with omega-pilot's produce job: one active render in the repository
+  cancel-in-progress: false
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read            # artifacts list + Actions usage measurement
+    outputs:
+      matrix: ${{ steps.r.outputs.matrix }}
+      count: ${{ steps.r.outputs.count }}
+      refused: ${{ steps.r.outputs.refused }}
+      handled: ${{ steps.r.outputs.handled }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        name: Resolve requests against the durable ledger and the measured minute budget
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RENDER_ENABLED: ${{ vars.OMEGA_RENDER_ENABLED }}
+          BUDGET_MINUTES: ${{ vars.OMEGA_RENDER_MONTHLY_MINUTES }}
+          LEDGER_NO_PUSH: "1"          # resolve never writes; only the record job does
+          PYTHONPATH: src
+        run: |
+          set -euo pipefail
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          live=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
+                   --jq '.artifacts[] | select(.expired==false) | .name' | sed -n 's/^produced-\([A-Z]\{3\}-[0-9]\{8\}-[0-9]\{3\}\)-.*/\1/p' | sort -u | paste -sd, -)
+          python -m cimos_control.render_request resolve --ledger ledger/production_ledger.json --publish-ledger ledger/publish_ledger.json \
+                 --enabled "${RENDER_ENABLED}" --budget-minutes "${BUDGET_MINUTES}" --live-produced "${live}" > resolved.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json; r = json.load(open("resolved.json"))
+          print("### Render requests"); print("```json"); print(json.dumps(r, indent=2)); print("```")
+          PY
+          echo "matrix=$(python -c 'import json;print(json.dumps({"include":json.load(open("resolved.json"))["include"]}))')" >> "$GITHUB_OUTPUT"
+          echo "count=$(python -c 'import json;print(len(json.load(open("resolved.json"))["include"]))')" >> "$GITHUB_OUTPUT"
+          echo "refused=$(python -c 'import json;print(len(json.load(open("resolved.json"))["refused"]))')" >> "$GITHUB_OUTPUT"
+          echo "handled=$(python -c 'import json;r=json.load(open("resolved.json"));print(len(r["handled"])+len(r["refused"])+len(r["include"]))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-${{ github.run_id }}
+          path: resolved.json
+          retention-days: 7
+  refusals:
+    needs: resolve
+    if: needs.resolve.outputs.refused != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Fail visibly for refused requests (valid jobs in the same push still render)
+        run: echo "::error::${{ needs.resolve.outputs.refused }} render request(s) refused; see the resolve job summary" && exit 1
+  produce:
+    name: produce ${{ matrix.content_id }}
+    needs: resolve
+    if: needs.resolve.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12        # hard per-video ceiling; canary evidence is about 2 min per video
+    strategy:
+      fail-fast: false          # one failed video never stops the others
+      max-parallel: 1           # one render at a time, globally serialized by the concurrency group
+      matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
+    env:
+      JOB_PATH: ${{ matrix.job }}
+      CIMOS_KOKORO_MODEL_PATH: kokoro-v1.0.onnx
+      CIMOS_KOKORO_VOICES_PATH: voices-v1.0.bin
+      # Pinned from the 2026-11-30 download (model loads in onnxruntime; 54 voices incl. af_heart/af_sarah). Override via repo vars.
+      KOKORO_ONNX_SHA256: ${{ vars.KOKORO_ONNX_SHA256 || 'beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a' }}
+      KOKORO_VOICES_SHA256: ${{ vars.KOKORO_VOICES_SHA256 || 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d' }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install runtime (pinned to the versions proven by the 2026-11-19/20 Kokoro canaries)
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          python -m pip install -e . kokoro-onnx==0.6.1 soundfile==0.14.0
+          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          printf '%s  kokoro-v1.0.onnx\n%s  voices-v1.0.bin\n' "$KOKORO_ONNX_SHA256" "$KOKORO_VOICES_SHA256" | sha256sum -c | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validate job and Kokoro preflight (fail before any rendering)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$JOB_PATH" job.json
+          python -m cimos_control.job_spec validate --job job.json
+          python -c "from cimos_control import narrate; p=narrate.preflight(); print(p or 'KOKORO_READY'); raise SystemExit(1 if p else 0)"
+      - name: Produce (narrate, render, technical + audio QA, editorial HOLD)
+        shell: bash
+        run: python -m cimos_control.produce_one produce --job job.json --out produced/item
+      - name: Verify QA before this counts as produced (failed QA can never be named produced-*)
+        shell: bash
+        env:
+          EXPECT_CID: ${{ matrix.content_id }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          r = json.load(open("produced/item/record.json")); q = r.get("qa", {})
+          ok = (r.get("status") == "HOLD_EDITORIAL_REVIEW" and q.get("verdict") == "ELIGIBLE_FOR_EDITORIAL_REVIEW"
+                and q.get("final_av", {}).get("final_av_qa_status") == "FINAL_AV_QA_PASS"
+                and (q.get("audio_qa") or {}).get("status") in ("PASS", "WARN") and r.get("content_id") == os.environ["EXPECT_CID"])
+          print("QA_VERIFIED" if ok else f"QA_NOT_VERIFIED status={r.get('status')} verdict={q.get('verdict')}")
+          sys.exit(0 if ok else 1)
+          PY
+      - name: Evidence summary (record, hash, measurements)
+        if: always()
+        shell: bash
+        env:
+          EXPECT_CID: ${{ matrix.content_id }}
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          p = "produced/item/record.json"
+          print("### " + os.environ["EXPECT_CID"])
+          if os.path.exists(p):
+              r = json.load(open(p)); q = r.get("qa", {})
+              print("```json"); print(json.dumps({"status": r.get("status"), "sha256": r.get("sha256"), "bytes": r.get("bytes"),
+                    "duration_s": r.get("duration_s"), "verdict": q.get("verdict"), "final_av": q.get("final_av"),
+                    "audio_qa": q.get("audio_qa"), "metrics": r.get("metrics"), "narration": r.get("narration")}, indent=2)); print("```")
+          else:
+              print("NO RECORD: see checkpoint.json in the failed-* artifact for the failed step")
+          PY
+      - name: Preserve for editorial review (7 days; about 5-7 MB per video)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: produced-${{ matrix.content_id }}-${{ github.run_id }}
+          path: |
+            produced/item/record.json
+            produced/item/video.mp4
+            produced/item/checkpoint.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Preserve failure evidence (never counts as produced, so a later request retries it)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-${{ matrix.content_id }}-${{ github.run_id }}
+          path: |
+            produced/item/checkpoint.json
+            produced/item/record.json
+            produced/item/video.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+  record:
+    name: record (durable ledger)
+    needs: [resolve, produce]
+    if: always() && needs.resolve.result == 'success' && needs.resolve.outputs.handled != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write          # only ledger_sync.sh pushes, and only to branch omega-ledger
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect this run's verified renders and the resolution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          gh run download "${GITHUB_RUN_ID}" -p "produced-*" -D results || echo "no verified renders in this run"
+          gh run download "${GITHUB_RUN_ID}" -n "resolved-${GITHUB_RUN_ID}" -D .
+      - name: Record to production_ledger.json on omega-ledger (compare-and-swap push, one retry)
+        shell: bash
+        run: |
+          set -uo pipefail
+          for attempt in 1 2; do
+            bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout || exit 1
+            python -m cimos_control.render_request record --ledger ledger/production_ledger.json --results results \
+                   --resolved resolved.json --run-id "${GITHUB_RUN_ID}" | tee -a "$GITHUB_STEP_SUMMARY"; rc=${PIPESTATUS[0]}
+            if bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push; then exit "$rc"; fi
+            echo "ledger moved under us (attempt $attempt); re-reading"
+          done
+          echo "::error::ledger push failed twice; renders are in this run's artifacts and will be re-checked next run" && exit 1

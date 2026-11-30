@@ -1,0 +1,56 @@
+# Independent regression run against an EXACT commit. Non-rendering, no secrets, read-only.
+# Runs only when someone deliberately pushes a branch named ci/verify/<commit-sha> (7-40 hex chars) pointing at that commit,
+# e.g.  git push origin 513cd9bcf3bc:refs/heads/ci/verify/513cd9bcf3bc
+# Nothing else triggers it (no pull_request, no schedule), so no metered minutes are spent without that explicit act.
+# Expected cost: one job of about 6-8 billed minutes.
+name: CI Verify (exact commit, no rendering)
+on:
+  push:
+    branches: ['ci/verify/**']
+permissions:
+  contents: read
+concurrency:
+  group: ci-verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: The checked-out commit must be the one named in the branch
+        shell: bash
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          want="${REF_NAME#ci/verify/}"
+          [[ "$want" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::branch must be ci/verify/<hex sha>"; exit 1; }
+          head="$(git rev-parse HEAD)"
+          [[ "$head" == "$want"* ]] || { echo "::error::HEAD $head is not $want"; exit 1; }
+          echo "Verifying exact commit $head" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install (ffmpeg + DejaVu fonts are used by render and AV tests; no Kokoro, no network services)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -e '.[test]' pyyaml
+      - name: Full regression suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q -p no:cacheprovider --junitxml=junit.xml 2>&1 | tee pytest.txt
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -3 pytest.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-verify-${{ github.sha }}
+          path: |
+            junit.xml
+            pytest.txt
+          retention-days: 14

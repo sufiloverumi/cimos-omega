@@ -1,0 +1,234 @@
+From 46803fb1657fa62fff1feb8e7d7b2e3f7a3a2193 Mon Sep 17 00:00:00 2001
+From: claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 14:11:02 -0800
+Subject: [PATCH 1/3] fix: hosted renderer must not treat claim failures as an
+ empty queue
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SdfFiWcSpotSq3w6oHPqNB
+---
+ .github/workflows/hosted-renderer.yml | 36 +----------
+ src/cimos_control/render_claim.py     | 92 +++++++++++++++++++++++++++
+ tests/test_render_claim.py            | 64 +++++++++++++++++++
+ 3 files changed, 157 insertions(+), 35 deletions(-)
+ create mode 100644 src/cimos_control/render_claim.py
+ create mode 100644 tests/test_render_claim.py
+
+diff --git a/.github/workflows/hosted-renderer.yml b/.github/workflows/hosted-renderer.yml
+index dfdd704..27bb876 100644
+--- a/.github/workflows/hosted-renderer.yml
++++ b/.github/workflows/hosted-renderer.yml
+@@ -47,41 +47,7 @@ jobs:
+         env:
+           CIMOS_RENDER_CLAIM_URL: ${{ secrets.CIMOS_RENDER_CLAIM_URL }}
+           CIMOS_RENDER_SHARED_SECRET: ${{ secrets.CIMOS_RENDER_SHARED_SECRET }}
+-        run: |
+-          python - <<'PY'
+-          import json, os, time, urllib.error, urllib.request
+-          url=os.environ['CIMOS_RENDER_CLAIM_URL']; secret=os.environ['CIMOS_RENDER_SHARED_SECRET']
+-          body=''
+-          for attempt in range(1,4):
+-              req=urllib.request.Request(url,method='POST',data=b'{}',headers={'Authorization':f'Bearer {secret}','Content-Type':'application/json','Accept':'application/json','User-Agent':'CIMOS-Renderer/1.1'})
+-              try:
+-                  with urllib.request.urlopen(req,timeout=60) as r:
+-                      ctype=r.headers.get('Content-Type',''); body=r.read().decode(errors='replace').strip()
+-                      if r.status==204 or not body: body=''; break
+-                      if 'json' not in ctype.lower():
+-                          print(f'claim attempt {attempt}: non-JSON content-type {ctype!r}; treating as transient/no-job')
+-                          body=''
+-                          if attempt<3: time.sleep(attempt*5); continue
+-                          break
+-                      try: json.loads(body); break
+-                      except json.JSONDecodeError:
+-                          print(f'claim attempt {attempt}: invalid JSON; retrying')
+-                          body=''
+-                          if attempt<3: time.sleep(attempt*5); continue
+-                          break
+-              except urllib.error.HTTPError as exc:
+-                  if exc.code in (204,404): body=''; break
+-                  if exc.code in (429,500,502,503,504) and attempt<3:
+-                      time.sleep(attempt*10); continue
+-                  raise
+-          out=os.environ['GITHUB_OUTPUT']
+-          if not body:
+-              with open(out,'a') as fh: fh.write('has_job=false\n')
+-              raise SystemExit(0)
+-          delimiter='CIMOS_JOB_EOF'
+-          with open(out,'a') as fh:
+-              fh.write('has_job=true\n'); fh.write(f'job_json<<{delimiter}\n{body}\n{delimiter}\n')
+-          PY
++        run: python -m cimos_control.render_claim
+       - name: Render and callback
+         if: steps.claim.outputs.has_job == 'true'
+         env:
+diff --git a/src/cimos_control/render_claim.py b/src/cimos_control/render_claim.py
+new file mode 100644
+index 0000000..231d9fb
+--- /dev/null
++++ b/src/cimos_control/render_claim.py
+@@ -0,0 +1,92 @@
++"""Render-job claim client.
++
++Distinguishes an empty queue (explicit) from upstream failure (loud).
++Only HTTP 204, or HTTP 200 with a JSON body {"job": null} / {} , means "no job".
++Everything else that is not a valid job object raises ClaimError.
++"""
++from __future__ import annotations
++
++import json
++import time
++import urllib.error
++import urllib.request
++from typing import Callable
++
++TRANSIENT = (429, 500, 502, 503, 504)
++
++
++class ClaimError(RuntimeError):
++    """Upstream failure: must fail the workflow, never be read as an empty queue."""
++
++
++def _classify(status: int, ctype: str, body: str) -> tuple[str, str]:
++    """Return ("none"|"job"|"retry", payload)."""
++    body = (body or "").strip()
++    if status == 204:
++        return "none", ""
++    if status != 200:
++        raise ClaimError(f"CLAIM_UNEXPECTED_STATUS {status}")
++    if "json" not in (ctype or "").lower():
++        return "retry", f"CLAIM_NON_JSON_CONTENT_TYPE {ctype!r}"
++    if not body:
++        return "retry", "CLAIM_EMPTY_BODY_WITH_200"
++    try:
++        doc = json.loads(body)
++    except json.JSONDecodeError:
++        return "retry", "CLAIM_INVALID_JSON"
++    if not isinstance(doc, dict):
++        raise ClaimError("CLAIM_JSON_NOT_OBJECT")
++    if not doc or doc.get("job", "") is None:
++        return "none", ""
++    if not doc.get("content_id") or not doc.get("claim_token"):
++        raise ClaimError("CLAIM_JOB_MISSING_IDENTITY")
++    return "job", body
++
++
++def claim(do_request: Callable[[], tuple[int, str, str]], attempts: int = 3,
++          sleep: Callable[[float], None] = time.sleep) -> str:
++    """Return job JSON text, or "" for a verified-empty queue. Raise ClaimError otherwise."""
++    last = "CLAIM_NO_ATTEMPT"
++    for n in range(1, attempts + 1):
++        try:
++            status, ctype, body = do_request()
++        except urllib.error.HTTPError as exc:
++            if exc.code in TRANSIENT:
++                last = f"CLAIM_HTTP_{exc.code}"
++            else:  # 401/403/404/etc: configuration or auth failure, not an empty queue
++                raise ClaimError(f"CLAIM_HTTP_{exc.code}") from exc
++        except (urllib.error.URLError, TimeoutError) as exc:
++            last = f"CLAIM_NETWORK {type(exc).__name__}"
++        else:
++            kind, payload = _classify(status, ctype, body)
++            if kind in ("none", "job"):
++                return payload
++            last = payload
++        if n < attempts:
++            sleep(n * 5)
++    raise ClaimError(f"{last} after {attempts} attempts")
++
++
++def http_request(url: str, secret: str, timeout: int = 60) -> tuple[int, str, str]:
++    req = urllib.request.Request(
++        url, method="POST", data=b"{}",
++        headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json",
++                 "Accept": "application/json", "User-Agent": "CIMOS-Renderer/1.2"})
++    with urllib.request.urlopen(req, timeout=timeout) as r:
++        return r.status, r.headers.get("Content-Type", ""), r.read().decode(errors="replace")
++
++
++def main() -> int:
++    import os
++    body = claim(lambda: http_request(os.environ["CIMOS_RENDER_CLAIM_URL"],
++                                      os.environ["CIMOS_RENDER_SHARED_SECRET"]))
++    with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
++        if not body:
++            fh.write("has_job=false\n")
++        else:
++            fh.write("has_job=true\njob_json<<CIMOS_JOB_EOF\n" + body + "\nCIMOS_JOB_EOF\n")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tests/test_render_claim.py b/tests/test_render_claim.py
+new file mode 100644
+index 0000000..c419a99
+--- /dev/null
++++ b/tests/test_render_claim.py
+@@ -0,0 +1,64 @@
++import io
++import urllib.error
++import pytest
++from cimos_control.render_claim import ClaimError, claim
++
++JOB = '{"content_id":"C1","claim_token":"T1"}'
++J = "application/json"
++nosleep = lambda s: None
++
++
++def seq(*items):
++    it = iter(items)
++    def f():
++        v = next(it)
++        if isinstance(v, Exception):
++            raise v
++        return v
++    return f
++
++
++def http(code):
++    return urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(b""))
++
++
++def test_204_is_empty_queue():
++    assert claim(seq((204, "", "")), sleep=nosleep) == ""
++
++def test_explicit_null_job_is_empty_queue():
++    assert claim(seq((200, J, '{"job":null}')), sleep=nosleep) == ""
++
++def test_valid_job_returned():
++    assert claim(seq((200, J, JOB)), sleep=nosleep) == JOB
++
++def test_html_200_is_failure_not_empty():
++    with pytest.raises(ClaimError):
++        claim(seq(*[(200, "text/html", "<html>")] * 3), sleep=nosleep)
++
++def test_invalid_json_is_failure_not_empty():
++    with pytest.raises(ClaimError):
++        claim(seq(*[(200, J, "{oops")] * 3), sleep=nosleep)
++
++def test_200_empty_body_is_failure_not_empty():
++    with pytest.raises(ClaimError):
++        claim(seq(*[(200, J, "")] * 3), sleep=nosleep)
++
++@pytest.mark.parametrize("code", [401, 403, 404])
++def test_auth_or_wrong_url_is_failure_not_empty(code):
++    with pytest.raises(ClaimError, match=str(code)):
++        claim(seq(http(code)), sleep=nosleep)
++
++def test_transient_then_success():
++    assert claim(seq(http(503), (200, J, JOB)), sleep=nosleep) == JOB
++
++def test_transient_exhausted_fails():
++    with pytest.raises(ClaimError):
++        claim(seq(http(502), http(502), http(502)), sleep=nosleep)
++
++def test_job_without_identity_rejected():
++    with pytest.raises(ClaimError):
++        claim(seq((200, J, '{"title":"x"}')), sleep=nosleep)
++
++def test_network_error_retried_then_fails():
++    with pytest.raises(ClaimError):
++        claim(seq(*[urllib.error.URLError("dns")] * 3), sleep=nosleep)
+-- 
+2.43.0
+
