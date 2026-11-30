@@ -23,11 +23,14 @@ case "${1:-}" in
         [ "${LEDGER_NO_PUSH:-0}" = 1 ] || git push -q origin "$BR"
       )
     fi
+    # production ledger (render route) lives next to the publish ledger; created empty, committed on first push
+    [ -f ledger/production_ledger.json ] || printf '{"produced": {}, "requests": {}, "schema": 1}\n' > ledger/production_ledger.json
     echo "ledger items: $(python3 -c 'import json;print(len(json.load(open("ledger/publish_ledger.json"))["items"]))')"
+    echo "produced: $(python3 -c 'import json;print(len(json.load(open("ledger/production_ledger.json"))["produced"]))')"
     ;;
   push)
     cd ledger
-    git add publish_ledger.json
+    git add publish_ledger.json production_ledger.json
     git diff --cached --quiet && exit 0
     git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "ledger: ${GITHUB_RUN_ID:-local} $(date -u +%FT%TZ)"
     git push -q origin "HEAD:$BR"

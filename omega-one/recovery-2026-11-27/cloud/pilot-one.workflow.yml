@@ -18,7 +18,10 @@ on:
         description: "produce: the complete job JSON from ChatGPT (paste the text)"
         required: false
       produce_run_id:
-        description: "deliver: run id of the produce run whose video you watched"
+        description: "deliver: run id of the produce run (omega-pilot or OMEGA Render Requests) whose video you watched"
+        required: false
+      content_id:
+        description: "deliver: content id, required for videos from OMEGA Render Requests (artifact produced-<id>-<run>)"
         required: false
       approved_by:
         description: "deliver: your name (recorded as the editorial approver)"
@@ -43,6 +46,9 @@ concurrency:
 jobs:
   produce:
     if: inputs.phase == 'produce'
+    concurrency:
+      group: omega-render       # shared with OMEGA Render Requests: one active render in the repository
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -111,6 +117,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PRODUCE_RUN_ID: ${{ inputs.produce_run_id }}
+      CONTENT_ID: ${{ inputs.content_id }}
       APPROVED_BY: ${{ inputs.approved_by }}
       APPROVAL_NOTES: ${{ inputs.approval_notes }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -129,7 +136,13 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install -e .
-          gh run download "$PRODUCE_RUN_ID" -n "produced-$PRODUCE_RUN_ID" -D produced
+          if [ -n "$CONTENT_ID" ]; then
+            [[ "$CONTENT_ID" =~ ^[A-Z]{3}-[0-9]{8}-[0-9]{3}$ ]] || { echo "bad content_id"; exit 1; }
+            gh run download "$PRODUCE_RUN_ID" -n "produced-$CONTENT_ID-$PRODUCE_RUN_ID" -D produced
+            python -c "import json,glob,os,sys; r=json.load(open(glob.glob('produced/**/record.json',recursive=True)[0])); sys.exit(0 if r['content_id']==os.environ['CONTENT_ID'] else 1)"
+          else
+            gh run download "$PRODUCE_RUN_ID" -n "produced-$PRODUCE_RUN_ID" -D produced
+          fi
           ls -R produced
       - name: Approve (named human, recorded) and deliver with byte read-back
         shell: bash

@@ -1,41 +1,56 @@
 """Commit-to-render requests: the dispatch route for agents whose GitHub access can write files but cannot call
-workflow_dispatch (ChatGPT's connector). A request is a NEW JSON file under ops/render-requests/ on main.
+workflow_dispatch (ChatGPT's connector). A request is a JSON file under ops/render-requests/ on main.
 
   {"request_id": "R-20261130-001", "phase": "produce", "requested_by": "ChatGPT for <owner>", "max_jobs": 1,
    "jobs": ["omega-one/batch-18-2026-11-30/jobs/FAC-20261120-001.json"]}
+  jobs may be "AUTO": the next eligible jobs from the queue manifest, only for channels whose unpublished reserve is below
+  the cap, FIFO inside each channel, smallest reserve first.
 
-  jobs may instead be "AUTO": the next eligible jobs from the queue manifest (default: batch 18), FIFO within each
-  channel and balanced across channels (the channel with the fewest produced videos goes first).
+Durable state lives in production_ledger.json on the `omega-ledger` branch (same compare-and-swap branch as the publish
+ledger): every QA-verified render keyed by its original content_id with script and media SHA-256, and every request id that
+has been fully handled. Each run evaluates ALL request files the ledger has not marked handled, so a run that GitHub
+cancels while pending (concurrency) loses nothing; the next push picks the request up.
 
-Controls (all fail closed):
-  * Owner-only repository variables: OMEGA_RENDER_ENABLED must be "true" (kill switch) and OMEGA_RENDER_MONTHLY_CAP
-    caps videos rendered per calendar month (UTC). Only repo admins can set variables, so this is verified owner
-    confirmation, unlike a name typed into a file. Usage is counted from the workflow's own run history.
-  * Produce only, <= 6 jobs per request, one render at a time, per-job timeout in the workflow.
-  * Durable duplicate prevention: a content_id with a SUCCESSFUL produce job in run history (kept after artifacts
-    expire) or a live produced-* artifact is never re-rendered, unless force_rerender is true with a written reason.
-  * Only newly ADDED request files trigger work; edits to old requests do nothing.
-Resolution is pure; the workflow passes in what it fetched from the GitHub API.
+Budget (fail closed): repository variable OMEGA_RENDER_ENABLED must be "true" and OMEGA_RENDER_MONTHLY_MINUTES must be set.
+Minutes already used this month are measured from the Actions API across ALL workflows in this repository (every job,
+whatever its conclusion, each rounded up to a whole minute as GitHub bills). A video is admitted only if the worst case
+(its 12-minute timeout plus run overhead) still fits. This is a workflow-level guard; the GitHub spending limit remains the
+only true financial control and must be set by the owner.
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
+import math
+import os
 import re
 import sys
+import urllib.request
+from collections.abc import Callable
 from pathlib import Path
 
 REQ_DIR = "ops/render-requests/"
 MAX_JOBS = 6
+PRODUCE_TIMEOUT_MIN = 12          # must equal produce.timeout-minutes in the workflow
+RUN_OVERHEAD_MIN = 12             # resolve (5) + record (5) + refusals (2) timeouts, reserved once per run
+RESERVE_CAP_PER_CHANNEL = 4
+RESERVE_CAP_TOTAL = 24
 RID = re.compile(r"^R-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
 JOB_PATH = re.compile(r"^omega-one/batch-[0-9A-Za-z_-]+/jobs/([A-Z]{3}-\d{8}-\d{3})\.json$")
 DEFAULT_QUEUE = "omega-one/batch-18-2026-11-30/batch_18_jobs_manifest.json"
 KEYS = {"request_id", "phase", "jobs", "requested_by", "max_jobs", "queue", "force_rerender", "rerender_reason", "notes",
-        "budget_confirmed_by"}   # budget_confirmed_by is accepted for old requests but no longer trusted
+        "budget_confirmed_by"}   # budget_confirmed_by accepted for old requests but never trusted
+CONSUMED = {"SUBMITTED", "CONFIRMED"}   # publish-ledger states that take a video out of reserve
 
 
-def _job_problems(path: str) -> tuple[list[str], str]:
+def empty_ledger() -> dict:
+    return {"schema": 1, "produced": {}, "requests": {}}
+
+
+# ---------------------------------------------------------------- validation
+def _job_problems(path) -> tuple[list[str], str]:
     m = JOB_PATH.match(path) if isinstance(path, str) else None
     if not m or ".." in path:
         return [f"JOB_PATH_NOT_ALLOWED {path}"], ""
@@ -48,7 +63,8 @@ def _job_problems(path: str) -> tuple[list[str], str]:
     cid = job.get("content_id", "") if isinstance(job, dict) else ""
     if cid != m.group(1):
         return [f"JOB_CONTENT_ID_MISMATCH {path} has {cid!r}"], ""
-    from . import channel_registry as cr, job_spec as js   # full spec validation before any minute is spent
+    from . import channel_registry as cr  # full validation before any minute is spent
+    from . import job_spec as js
     probs = js.validate_job(job, cr.load_registry(js.REGISTRY))
     return ([f"JOB_INVALID {cid}: {'; '.join(probs)}"] if probs else []), cid
 
@@ -95,111 +111,212 @@ def validate(req: object, path: str) -> list[str]:
     return p
 
 
-def _auto_candidates(queue_path: str) -> list[dict]:
-    """Queue manifest order = FIFO. Returns [{job, content_id, channel_key, fifo}]."""
-    q = json.loads(Path(queue_path).read_text(encoding="utf-8"))
-    out = []
-    for i, it in enumerate(q.get("items", [])):
-        cid = it.get("content_id", "")
-        path = str(Path(queue_path).parent / "jobs" / f"{cid}.json")
-        out.append({"job": path, "content_id": cid, "channel_key": it.get("channel_key", ""), "fifo": i})
+# ---------------------------------------------------------------- reserve and AUTO
+def reserve_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
+    """Produced but not yet scheduled/published, per channel (media hash matched against the publish ledger)."""
+    consumed = {i.get("media_sha256") for i in (publish_ledger or {}).get("items", {}).values() if i.get("state") in CONSUMED}
+    out: dict[str, int] = {}
+    for rec in ledger.get("produced", {}).values():
+        if rec.get("media_sha256") not in consumed:
+            out[rec.get("channel_key", "")] = out.get(rec.get("channel_key", ""), 0) + 1
     return out
 
 
-def resolve(added: list[str], done: set[str], *, enabled: bool, monthly_cap: int, used_this_month: int,
-            produced_by_channel: dict[str, int] | None = None) -> dict:
-    """Matrix of jobs to produce plus every refusal/skip with its reason. Never raises on bad input."""
-    out = {"include": [], "skipped": [], "refused": [], "budget": {"enabled": enabled, "monthly_cap": monthly_cap,
-                                                                    "used_this_month": used_this_month}}
-    remaining = max(0, monthly_cap - used_this_month) if enabled else 0
+def _auto_candidates(queue_path: str) -> list[dict]:
+    q = json.loads(Path(queue_path).read_text(encoding="utf-8"))
+    return [{"job": str(Path(queue_path).parent / "jobs" / f"{it.get('content_id', '')}.json"), "content_id": it.get("content_id", ""),
+             "channel_key": it.get("channel_key", ""), "fifo": i} for i, it in enumerate(q.get("items", []))]
+
+
+# ---------------------------------------------------------------- resolution
+def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: int, used_minutes: int,
+            publish_ledger: dict | None = None, extra_done: set[str] | None = None,
+            reserve_cap: int = RESERVE_CAP_PER_CHANNEL, reserve_total: int = RESERVE_CAP_TOTAL) -> dict:
+    """Never raises on bad input. Returns include (matrix), skipped, refused, handled (request ids fully handled now),
+    and the budget arithmetic."""
+    done = set(ledger.get("produced", {})) | set(extra_done or ())
+    handled_before = set(ledger.get("requests", {}))
+    out = {"include": [], "skipped": [], "refused": [], "handled": [], "pending": [],
+           "budget": {"enabled": enabled, "budget_minutes": budget_minutes, "used_minutes": used_minutes,
+                      "worst_case_per_video": PRODUCE_TIMEOUT_MIN, "run_overhead": RUN_OVERHEAD_MIN}}
+    room = budget_minutes - used_minutes - RUN_OVERHEAD_MIN
+    slots = max(0, room // PRODUCE_TIMEOUT_MIN) if enabled else 0
+    out["budget"]["videos_admissible_now"] = slots
+    reserve = reserve_by_channel(ledger, publish_ledger or {})
     seen_cids: set[str] = set()
     seen_rids: set[str] = set()
-    counts = dict(produced_by_channel or {})
-    for f in sorted(added):
+    for f in sorted(files):
         if not f.startswith(REQ_DIR) or not f.endswith(".json") or not Path(f).is_file():
-            continue                                    # deleted or unrelated files never trigger work
+            continue
         try:
             req = json.loads(Path(f).read_text(encoding="utf-8"))
         except (OSError, ValueError) as e:
-            out["refused"].append({"request": f, "problems": [f"UNREADABLE {type(e).__name__}"]}); continue
-        probs = validate(req, f)
-        if not probs and req["request_id"] in seen_rids:
+            req, err = None, f"UNREADABLE {type(e).__name__}"
+        else:
+            err = None
+        rid = req.get("request_id") if isinstance(req, dict) else None
+        key = rid if isinstance(rid, str) and RID.match(rid) else Path(f).name[:14]
+        if key in handled_before:
+            continue                                         # durable: handled or refused in an earlier run; use a new id
+        probs = [err] if err else validate(req, f)
+        if not probs and rid in seen_rids:
             probs = ["DUPLICATE_REQUEST_ID_IN_PUSH"]
         if probs:
-            out["refused"].append({"request": f, "problems": probs}); continue
-        seen_rids.add(req["request_id"])
-        if not enabled:
-            out["refused"].append({"request": f, "problems": ["RENDER_DISABLED_BY_OWNER (repo variable OMEGA_RENDER_ENABLED != true)"]})
+            out["refused"].append({"request": f, "request_id": key, "problems": probs})
             continue
+        seen_rids.add(rid)
+        if not enabled:
+            out["skipped"].append({"request": f, "reason": "RENDER_DISABLED_BY_OWNER"}); continue
         force = req.get("force_rerender") is True
         limit = req.get("max_jobs", 1)
+        pending = False
         if req["jobs"] == "AUTO":
             cands = [c for c in _auto_candidates(req.get("queue", DEFAULT_QUEUE))
                      if c["content_id"] not in done and c["content_id"] not in seen_cids and not _job_problems(c["job"])[0]]
             picked = []
-            while cands and len(picked) < limit:         # balance channels, FIFO inside each channel
-                c = min(cands, key=lambda x: (counts.get(x["channel_key"], 0), x["fifo"]))
-                cands.remove(c); picked.append(c); counts[c["channel_key"]] = counts.get(c["channel_key"], 0) + 1
+            while cands and len(picked) < limit:
+                open_ = [c for c in cands if reserve.get(c["channel_key"], 0) < reserve_cap]
+                if not open_ or sum(reserve.values()) >= reserve_total:
+                    break
+                c = min(open_, key=lambda x: (reserve.get(x["channel_key"], 0), x["fifo"]))
+                cands.remove(c); picked.append(c); reserve[c["channel_key"]] = reserve.get(c["channel_key"], 0) + 1
             jobs = [(c["job"], c["content_id"]) for c in picked]
             if not jobs:
-                out["skipped"].append({"request": f, "reason": "AUTO_NOTHING_ELIGIBLE"})
+                out["skipped"].append({"request": f, "reason": "AUTO_NOTHING_ELIGIBLE (reserve full or queue done)"})
         else:
             jobs = [(j, _job_problems(j)[1]) for j in req["jobs"]]
         for path, cid in jobs:
             if cid in done and not force:
                 out["skipped"].append({"job": path, "content_id": cid, "reason": "ALREADY_PRODUCED"}); continue
             if cid in seen_cids:
-                out["skipped"].append({"job": path, "content_id": cid, "reason": "DUPLICATE_IN_THIS_PUSH"}); continue
-            if remaining <= 0:
-                out["skipped"].append({"job": path, "content_id": cid, "reason": "MONTHLY_CAP_REACHED"}); continue
-            remaining -= 1
+                out["skipped"].append({"job": path, "content_id": cid, "reason": "DUPLICATE_IN_THIS_RUN"}); continue
+            if slots <= 0:
+                out["skipped"].append({"job": path, "content_id": cid, "reason": "MINUTE_BUDGET_EXHAUSTED"}); pending = True; continue
+            slots -= 1
             seen_cids.add(cid)
-            out["include"].append({"job": path, "content_id": cid, "request_id": req["request_id"]})
+            out["include"].append({"job": path, "content_id": cid, "request_id": rid})
+        if pending:
+            out["pending"].append(rid)                        # budget ran out: evaluated again on a later push
+        elif not any(x["request_id"] == rid for x in out["include"]):
+            out["handled"].append(rid)                        # nothing left to do for it: never evaluate again
     return out
 
 
-def history_summary(runs_jobs: list[dict], month_prefix: str) -> dict:
-    """runs_jobs: [{"created_at": ISO, "jobs": [{"name": ..., "conclusion": ...}]}] from the Actions API.
-    A produce job's name is 'produce <CONTENT_ID>'. Successful ones are durable 'done'; every completed one
-    (success/failure/timed_out) consumed minutes and counts against the monthly cap."""
-    done, used, by_channel = set(), 0, {}
-    for run in runs_jobs:
-        for j in run.get("jobs", []):
-            m = re.match(r"^produce ([A-Z]{3}-\d{8}-\d{3})$", str(j.get("name", "")))
-            if not m:
-                continue
-            if j.get("conclusion") == "success":
-                done.add(m.group(1))
-            if j.get("conclusion") in ("success", "failure", "timed_out") and str(run.get("created_at", "")).startswith(month_prefix):
-                used += 1
-    for cid in done:
-        by_channel[cid[:3]] = by_channel.get(cid[:3], 0) + 1
-    return {"done": sorted(done), "used_this_month": used, "produced_by_prefix": by_channel}
+# ---------------------------------------------------------------- usage (Actions API) and ledger update
+def billed_minutes(jobs: list[dict], now: dt.datetime) -> int:
+    """GitHub bills each job rounded UP to the whole minute. Jobs still running count up to now (conservative)."""
+    total = 0
+    for j in jobs:
+        s = j.get("started_at")
+        if not s or j.get("conclusion") == "skipped":
+            continue
+        start = dt.datetime.fromisoformat(s)
+        end = dt.datetime.fromisoformat(j["completed_at"]) if j.get("completed_at") else now
+        total += max(1, math.ceil((end - start).total_seconds() / 60))
+    return total
+
+
+def fetch_usage(repo: str, month_start: dt.datetime, fetch: Callable[[str], dict], now: dt.datetime) -> int:
+    """All jobs of ALL workflow runs in the repository created this month (failed, cancelled and retried included)."""
+    used, page = 0, 1
+    while True:
+        runs = fetch(f"repos/{repo}/actions/runs?per_page=100&page={page}&created=>={month_start:%Y-%m-%d}").get("workflow_runs", [])
+        for r in runs:
+            jpage = 1
+            while True:
+                jobs = fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{r.get('run_attempt', 1)}/jobs?per_page=100&page={jpage}").get("jobs", [])
+                used += billed_minutes(jobs, now)
+                if len(jobs) < 100:
+                    break
+                jpage += 1
+            for a in range(1, int(r.get("run_attempt", 1))):    # earlier attempts (re-runs) are billed too
+                used += billed_minutes(fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100").get("jobs", []), now)
+        if len(runs) < 100:
+            return used
+        page += 1
+
+
+def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: str) -> dict:
+    """Add every QA-verified render of this run to the ledger and mark handled requests. Returns a summary.
+    A render whose media hash already belongs to a different content_id is NOT recorded and is reported."""
+    summary = {"recorded": [], "duplicate_media": [], "handled": []}
+    by_media = {r.get("media_sha256"): cid for cid, r in ledger.get("produced", {}).items()}
+    for rec_path in sorted(results_dir.glob("produced-*/record.json")):
+        r = json.loads(rec_path.read_text())
+        cid = r.get("content_id", "")
+        q = r.get("qa", {})
+        if not CID.match(cid) or r.get("status") != "HOLD_EDITORIAL_REVIEW" or q.get("verdict") != "ELIGIBLE_FOR_EDITORIAL_REVIEW":
+            continue
+        other = by_media.get(r.get("sha256"))
+        if other and other != cid:
+            summary["duplicate_media"].append({"content_id": cid, "same_media_as": other}); continue
+        req = next((x["request_id"] for x in resolved.get("include", []) if x["content_id"] == cid), "")
+        ledger.setdefault("produced", {})[cid] = {"channel_key": r.get("channel_key"), "media_sha256": r.get("sha256"),
+            "script_sha256": (r.get("spec") or {}).get("script_sha256"), "bytes": r.get("bytes"), "duration_s": r.get("duration_s"),
+            "run_id": run_id, "request_id": req, "at": now}
+        by_media[r.get("sha256")] = cid
+        summary["recorded"].append(cid)
+    reqs = ledger.setdefault("requests", {})
+    for rid in resolved.get("handled", []):
+        reqs.setdefault(rid, {"state": "HANDLED", "at": now, "run_id": run_id}); summary["handled"].append(rid)
+    for x in resolved.get("refused", []):
+        rid = x.get("request_id")
+        if isinstance(rid, str) and rid:
+            reqs.setdefault(rid, {"state": "REFUSED", "problems": x["problems"], "at": now, "run_id": run_id}); summary["handled"].append(rid)
+    # A request whose jobs ran is handled whatever their outcome: a failed render is not retried automatically (one
+    # explicit new request does that), so a broken job can never loop. Requests still waiting for budget stay open.
+    for rid in sorted({x["request_id"] for x in resolved.get("include", [])} - set(resolved.get("pending", []))):
+        mine = [y["content_id"] for y in resolved["include"] if y["request_id"] == rid]
+        reqs.setdefault(rid, {"state": "HANDLED", "at": now, "run_id": run_id,
+                              "rendered": [c for c in mine if c in ledger["produced"]],
+                              "not_rendered": [c for c in mine if c not in ledger["produced"]]})
+        summary["handled"].append(rid)
+    return summary
+
+
+# ---------------------------------------------------------------- CLI
+def _api(path: str) -> dict:
+    req = urllib.request.Request(f"https://api.github.com/{path}", headers={
+        "Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def _load(path: str | None, default: dict) -> dict:
+    return json.loads(Path(path).read_text()) if path and Path(path).is_file() else default
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["resolve"])
-    ap.add_argument("--added", nargs="*", default=[])
-    ap.add_argument("--history", required=True, help="JSON file: list of runs with their jobs (from the Actions API)")
-    ap.add_argument("--live-produced", default="", help="comma-separated content_ids with live produced-* artifacts")
-    ap.add_argument("--enabled", default="")
-    ap.add_argument("--monthly-cap", default="")
-    ap.add_argument("--month", required=True, help="YYYY-MM (UTC)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("resolve")
+    r.add_argument("--ledger"); r.add_argument("--publish-ledger")
+    r.add_argument("--enabled", default=""); r.add_argument("--budget-minutes", default="")
+    r.add_argument("--used-minutes", type=int, help="testing/offline; otherwise measured from the Actions API")
+    r.add_argument("--live-produced", default="")
+    c = sub.add_parser("record")
+    c.add_argument("--ledger", required=True); c.add_argument("--results", required=True); c.add_argument("--resolved", required=True)
+    c.add_argument("--run-id", required=True)
     a = ap.parse_args(argv)
-    h = history_summary(json.loads(Path(a.history).read_text()), a.month)
-    done = set(h["done"]) | {x for x in a.live_produced.split(",") if CID.match(x)}
-    try:
-        cap = int(a.monthly_cap)
-    except ValueError:
-        cap = 0                                          # unset or garbage cap = nothing renders
-    prefix_to_channel = {"LUX": "DAAS-LUXURY", "TEC": "DAAS-TECH", "FIN": "DAAS-FINANCE", "BIZ": "DAAS-BUSINESS",
-                         "MON": "MONEY-SYSTEMS", "FAC": "DAAS-FACTS"}
-    by_channel = {prefix_to_channel.get(k, k): v for k, v in h["produced_by_prefix"].items()}
-    r = resolve(a.added, done, enabled=a.enabled.strip().lower() == "true", monthly_cap=max(0, cap),
-                used_this_month=h["used_this_month"], produced_by_channel=by_channel)
-    print(json.dumps(r))
-    return 0
+    now = dt.datetime.now(dt.UTC)
+    if a.cmd == "resolve":
+        try:
+            budget = int(a.budget_minutes)
+        except ValueError:
+            budget = 0                                   # unset or garbage budget = nothing renders
+        used = a.used_minutes if a.used_minutes is not None else fetch_usage(
+            os.environ["GITHUB_REPOSITORY"], now.replace(day=1, hour=0, minute=0, second=0, microsecond=0), _api, now)
+        files = sorted(str(p) for p in Path(REQ_DIR).glob("*.json"))
+        res = resolve(files, _load(a.ledger, empty_ledger()), enabled=a.enabled.strip().lower() == "true",
+                      budget_minutes=max(0, budget), used_minutes=used, publish_ledger=_load(a.publish_ledger, {}),
+                      extra_done={x for x in a.live_produced.split(",") if CID.match(x)})
+        print(json.dumps(res))
+        return 0
+    ledger = _load(a.ledger, empty_ledger())
+    s = record(ledger, Path(a.results), json.loads(Path(a.resolved).read_text()), a.run_id, now.isoformat(timespec="seconds"))
+    Path(a.ledger).write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(s))
+    return 1 if s["duplicate_media"] else 0
 
 
 if __name__ == "__main__":

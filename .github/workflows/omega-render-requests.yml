@@ -1,9 +1,10 @@
 # Commit-to-render route for agents that can write files but cannot call workflow_dispatch (ChatGPT's connector).
 # PRODUCE ONLY: no secrets, no R2, no Buffer, no publishing. Delivery/scheduling stay in omega-pilot.yml (manual, named approval).
-# Trigger: a NEWLY ADDED JSON file under ops/render-requests/ pushed to main. Inert on every other branch; edits do nothing.
-# Same engine as omega-pilot produce (job_spec validate -> Kokoro preflight -> produce_one produce). One render at a time.
-# Owner controls (repository variables, admin-only): OMEGA_RENDER_ENABLED=true and OMEGA_RENDER_MONTHLY_CAP=<videos/month>.
-# Duplicate prevention survives artifact expiry: successful "produce <CONTENT_ID>" jobs in run history are never re-run.
+# Trigger: a push to main that adds or changes ops/render-requests/*.json. Every run evaluates ALL request files that the
+# durable production ledger (branch omega-ledger, production_ledger.json) has not marked handled, so a run cancelled while
+# pending loses nothing and an already-handled request is never re-run.
+# Owner controls (repository variables, admin-only): OMEGA_RENDER_ENABLED=true and OMEGA_RENDER_MONTHLY_MINUTES=<minutes>.
+# Minutes used this month are measured from the Actions API across ALL workflows; each video must fit its worst case.
 name: OMEGA Render Requests (produce only)
 on:
   push:
@@ -12,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: omega-render
+  group: omega-render          # shared with omega-pilot's produce job: one active render in the repository
   cancel-in-progress: false
 jobs:
   resolve:
@@ -20,47 +21,30 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      actions: read
+      actions: read            # artifacts list + Actions usage measurement
     outputs:
       matrix: ${{ steps.r.outputs.matrix }}
       count: ${{ steps.r.outputs.count }}
       refused: ${{ steps.r.outputs.refused }}
+      handled: ${{ steps.r.outputs.handled }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
       - id: r
-        name: Resolve request files (budget, duplicates and refusals are printed, never silent)
+        name: Resolve requests against the durable ledger and the measured minute budget
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ github.event.before }}
           RENDER_ENABLED: ${{ vars.OMEGA_RENDER_ENABLED }}
-          MONTHLY_CAP: ${{ vars.OMEGA_RENDER_MONTHLY_CAP }}
+          BUDGET_MINUTES: ${{ vars.OMEGA_RENDER_MONTHLY_MINUTES }}
+          LEDGER_NO_PUSH: "1"          # resolve never writes; only the record job does
           PYTHONPATH: src
         run: |
           set -euo pipefail
-          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then base="$BEFORE"; else base="HEAD~1"; fi
-          mapfile -t added < <(git diff --name-only --diff-filter=A "$base" HEAD -- 'ops/render-requests/*.json')
-          # durable history: previous runs of THIS workflow and their job names/conclusions (bounded to 300 runs)
-          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-render-requests.yml/runs?per_page=100" --paginate \
-             --jq ".workflow_runs[] | select(.id != ${GITHUB_RUN_ID}) | [.id, .created_at] | @tsv" | head -300 > runs.tsv
-          python - <<'PY'
-          import json, subprocess, os
-          out = []
-          for line in open("runs.tsv"):
-              if not line.strip():
-                  continue
-              rid, created = line.strip().split("\t")
-              jobs = json.loads(subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{rid}/jobs?per_page=100",
-                                                "--jq", "[.jobs[] | {name, conclusion}]"], capture_output=True, text=True, check=True).stdout or "[]")
-              out.append({"created_at": created, "jobs": jobs})
-          json.dump(out, open("history.json", "w"))
-          PY
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
           live=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
                    --jq '.artifacts[] | select(.expired==false) | .name' | sed -n 's/^produced-\([A-Z]\{3\}-[0-9]\{8\}-[0-9]\{3\}\)-.*/\1/p' | sort -u | paste -sd, -)
-          python -m cimos_control.render_request resolve --added "${added[@]}" --history history.json --live-produced "${live}" \
-                 --enabled "${RENDER_ENABLED}" --monthly-cap "${MONTHLY_CAP}" --month "$(date -u +%Y-%m)" > resolved.json
+          python -m cimos_control.render_request resolve --ledger ledger/production_ledger.json --publish-ledger ledger/publish_ledger.json \
+                 --enabled "${RENDER_ENABLED}" --budget-minutes "${BUDGET_MINUTES}" --live-produced "${live}" > resolved.json
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json; r = json.load(open("resolved.json"))
           print("### Render requests"); print("```json"); print(json.dumps(r, indent=2)); print("```")
@@ -68,6 +52,12 @@ jobs:
           echo "matrix=$(python -c 'import json;print(json.dumps({"include":json.load(open("resolved.json"))["include"]}))')" >> "$GITHUB_OUTPUT"
           echo "count=$(python -c 'import json;print(len(json.load(open("resolved.json"))["include"]))')" >> "$GITHUB_OUTPUT"
           echo "refused=$(python -c 'import json;print(len(json.load(open("resolved.json"))["refused"]))')" >> "$GITHUB_OUTPUT"
+          echo "handled=$(python -c 'import json;r=json.load(open("resolved.json"));print(len(r["handled"])+len(r["refused"])+len(r["include"]))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-${{ github.run_id }}
+          path: resolved.json
+          retention-days: 7
   refusals:
     needs: resolve
     if: needs.resolve.outputs.refused != '0'
@@ -173,3 +163,36 @@ jobs:
             produced/item/video.mp4
           retention-days: 7
           if-no-files-found: ignore
+  record:
+    name: record (durable ledger)
+    needs: [resolve, produce]
+    if: always() && needs.resolve.result == 'success' && needs.resolve.outputs.handled != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write          # only ledger_sync.sh pushes, and only to branch omega-ledger
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect this run's verified renders and the resolution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          gh run download "${GITHUB_RUN_ID}" -p "produced-*" -D results || echo "no verified renders in this run"
+          gh run download "${GITHUB_RUN_ID}" -n "resolved-${GITHUB_RUN_ID}" -D .
+      - name: Record to production_ledger.json on omega-ledger (compare-and-swap push, one retry)
+        shell: bash
+        run: |
+          set -uo pipefail
+          for attempt in 1 2; do
+            bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout || exit 1
+            python -m cimos_control.render_request record --ledger ledger/production_ledger.json --results results \
+                   --resolved resolved.json --run-id "${GITHUB_RUN_ID}" | tee -a "$GITHUB_STEP_SUMMARY"; rc=${PIPESTATUS[0]}
+            if bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push; then exit "$rc"; fi
+            echo "ledger moved under us (attempt $attempt); re-reading"
+          done
+          echo "::error::ledger push failed twice; renders are in this run's artifacts and will be re-checked next run" && exit 1

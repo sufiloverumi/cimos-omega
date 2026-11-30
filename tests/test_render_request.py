@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -8,7 +9,6 @@ from cimos_control import render_request as rr
 
 JOB = "omega-one/batch-18-2026-11-30/jobs/FAC-20261120-001.json"
 JOB2 = "omega-one/batch-18-2026-11-30/jobs/TEC-20261120-002.json"
-ON = dict(enabled=True, monthly_cap=40, used_this_month=0)
 
 
 @pytest.fixture()
@@ -27,8 +27,12 @@ def base(**kw):
     b.update(kw); return b
 
 
+L0 = rr.empty_ledger()
+ON = {"enabled": True, "budget_minutes": 2000, "used_minutes": 0}
+
+
 def test_valid_request_resolves_to_one_job(req):
-    r = rr.resolve([req("R-20261130-901-pilot.json", base())], set(), **ON)
+    r = rr.resolve([req("R-20261130-901-pilot.json", base())], L0, **ON)
     assert r["include"] == [{"job": JOB, "content_id": "FAC-20261120-001", "request_id": "R-20261130-901"}] and not r["refused"]
 
 
@@ -39,8 +43,8 @@ def test_valid_request_resolves_to_one_job(req):
     ("{not json", "UNREADABLE"),
 ])
 def test_malformed_json_shapes_are_refused_not_crashing(req, body, code):
-    r = rr.resolve([req("R-20261130-901-bad.json", body, raw=True)], set(), **ON)
-    assert not r["include"] and r["refused"][0]["problems"][0].startswith(code)
+    r = rr.resolve([req("R-20261130-901-bad.json", body, raw=True)], L0, **ON)
+    assert not r["include"] and r["refused"][0]["problems"][0].startswith(code) and r["refused"][0]["request_id"] == "R-20261130-901"
 
 
 @pytest.mark.parametrize("kw,code", [
@@ -63,7 +67,7 @@ def test_malformed_json_shapes_are_refused_not_crashing(req, body, code):
     ({"force_rerender": True}, "RERENDER_REASON_REQUIRED"),
 ])
 def test_bad_requests_are_refused_with_reason(req, kw, code):
-    r = rr.resolve([req("R-20261130-901-x.json", base(**kw))], set(), **ON)
+    r = rr.resolve([req("R-20261130-901-x.json", base(**kw))], L0, **ON)
     assert not r["include"] and any(p.startswith(code) for p in r["refused"][0]["problems"]), r
 
 
@@ -71,85 +75,173 @@ def test_job_whose_content_id_does_not_match_its_filename_is_refused(req, tmp_pa
     bad = Path("omega-one/batch-18-2026-11-30/jobs/FAC-20261120-777.json")
     bad.write_text(Path(JOB).read_text())   # content_id inside is FAC-20261120-001
     try:
-        r = rr.resolve([req("R-20261130-901-m.json", base(jobs=[str(bad)]))], set(), **ON)
+        r = rr.resolve([req("R-20261130-901-m.json", base(jobs=[str(bad)]))], L0, **ON)
         assert any(p.startswith("JOB_CONTENT_ID_MISMATCH") for p in r["refused"][0]["problems"])
     finally:
         bad.unlink()
 
 
-def test_owner_kill_switch_refuses_everything(req):
-    r = rr.resolve([req("R-20261130-901-k.json", base())], set(), enabled=False, monthly_cap=40, used_this_month=0)
-    assert not r["include"] and "RENDER_DISABLED_BY_OWNER" in r["refused"][0]["problems"][0]
+def test_owner_kill_switch_renders_nothing_and_keeps_request_open(req):
+    r = rr.resolve([req("R-20261130-901-k.json", base())], L0, enabled=False, budget_minutes=2000, used_minutes=0)
+    assert not r["include"] and r["skipped"][0]["reason"] == "RENDER_DISABLED_BY_OWNER" and not r["handled"]
 
 
-def test_monthly_cap_limits_renders_and_unset_cap_means_none(req):
+# --- minutes budget -------------------------------------------------------------------------------
+def test_budget_admits_only_worst_case_that_fits_and_leaves_rest_pending(req):
     f = req("R-20261130-901-c.json", base(jobs=[JOB, JOB2], max_jobs=2))
-    r = rr.resolve([f], set(), enabled=True, monthly_cap=10, used_this_month=9)
-    assert len(r["include"]) == 1 and r["skipped"][0]["reason"] == "MONTHLY_CAP_REACHED"
-    assert rr.main(["resolve", "--added", f, "--history", _hist([]), "--enabled", "true", "--monthly-cap", "", "--month", "2026-11"]) == 0
+    # 50 budget - 20 used - 12 overhead = 18 -> one 12-minute worst case fits, the second does not
+    r = rr.resolve([f], L0, enabled=True, budget_minutes=50, used_minutes=20)
+    assert [x["content_id"] for x in r["include"]] == ["FAC-20261120-001"]
+    assert r["skipped"][0]["reason"] == "MINUTE_BUDGET_EXHAUSTED" and r["pending"] == ["R-20261130-901"]
 
 
-def _hist(runs):
-    p = Path("/tmp/omega_hist.json"); p.write_text(json.dumps(runs)); return str(p)
+def test_unset_or_garbage_budget_means_nothing_renders(req, capsys):
+    f = req("R-20261130-901-u.json", base())
+    for b in ("", "abc", "-5"):
+        assert rr.main(["resolve", "--enabled", "true", "--budget-minutes", b, "--used-minutes", "0"]) == 0
+        r = json.loads(capsys.readouterr().out)
+        assert not r["include"] and r["budget"]["videos_admissible_now"] == 0, b
+    assert f
 
 
-def test_history_marks_success_done_and_counts_all_completed_runs_this_month():
-    h = rr.history_summary([
-        {"created_at": "2026-11-30T10:00:00Z", "jobs": [{"name": "produce FAC-20261120-001", "conclusion": "success"},
-                                                        {"name": "produce TEC-20261120-001", "conclusion": "failure"},
-                                                        {"name": "resolve", "conclusion": "success"}]},
-        {"created_at": "2026-10-02T10:00:00Z", "jobs": [{"name": "produce LUX-20261120-001", "conclusion": "success"}]},
-        {"created_at": "2026-11-30T11:00:00Z", "jobs": [{"name": "produce BIZ-20261120-001", "conclusion": "cancelled"}]},
-    ], "2026-11")
-    assert h["done"] == ["FAC-20261120-001", "LUX-20261120-001"] and h["used_this_month"] == 2
+def test_billed_minutes_round_up_per_job_count_failures_and_running_jobs_but_not_skipped():
+    now = dt.datetime(2026, 11, 30, 12, 0, tzinfo=dt.UTC)
+    jobs = [
+        {"started_at": "2026-11-30T10:00:00Z", "completed_at": "2026-11-30T10:00:05Z", "conclusion": "success"},    # 1
+        {"started_at": "2026-11-30T10:00:00Z", "completed_at": "2026-11-30T10:02:01Z", "conclusion": "failure"},    # 3
+        {"started_at": "2026-11-30T10:00:00Z", "completed_at": "2026-11-30T10:01:00Z", "conclusion": "cancelled"},  # 1
+        {"started_at": "2026-11-30T11:55:30Z", "completed_at": None, "conclusion": None},                          # 5 (running)
+        {"started_at": "2026-11-30T10:00:00Z", "completed_at": "2026-11-30T10:00:00Z", "conclusion": "skipped"},    # 0
+        {"started_at": None, "conclusion": None},                                                                  # queued
+    ]
+    assert rr.billed_minutes(jobs, now) == 10
 
 
-def test_duplicate_prevention_survives_artifact_expiry(req, capsys):
-    f = req("R-20261130-901-d.json", base())
-    hist = _hist([{"created_at": "2026-11-01T00:00:00Z", "jobs": [{"name": "produce FAC-20261120-001", "conclusion": "success"}]}])
-    rr.main(["resolve", "--added", f, "--history", hist, "--live-produced", "", "--enabled", "true", "--monthly-cap", "40", "--month", "2026-12"])
-    r = json.loads(capsys.readouterr().out)
-    assert not r["include"] and r["skipped"][0]["reason"] == "ALREADY_PRODUCED"
+def test_usage_covers_every_workflow_every_attempt_and_paginates():
+    now = dt.datetime(2026, 11, 30, 12, 0, tzinfo=dt.UTC)
+    J = {"started_at": "2026-11-30T10:00:00Z", "completed_at": "2026-11-30T10:01:30Z", "conclusion": "success"}  # 2 min
+    seen = []
+    def fetch(path):
+        seen.append(path)
+        if path.startswith("repos/o/r/actions/runs?"):
+            if "page=1&" in path:
+                return {"workflow_runs": [{"id": i, "run_attempt": 1} for i in range(100)]}
+            return {"workflow_runs": [{"id": 500, "run_attempt": 2}]}      # a re-run from another workflow
+        return {"jobs": [J]}
+    used = rr.fetch_usage("o/r", dt.datetime(2026, 11, 1, tzinfo=dt.UTC), fetch, now)
+    assert used == 2 * 100 + 2 * 2          # 100 runs x 1 job, plus both attempts of run 500
+    assert any("created=>=2026-11-01" in p for p in seen) and not any("workflow_id" in p or "/workflows/" in p for p in seen)
 
 
-def test_failed_render_is_not_done_so_a_new_request_retries_it(req, capsys):
-    f = req("R-20261130-901-f.json", base())
-    hist = _hist([{"created_at": "2026-11-30T00:00:00Z", "jobs": [{"name": "produce FAC-20261120-001", "conclusion": "failure"}]}])
-    rr.main(["resolve", "--added", f, "--history", hist, "--enabled", "true", "--monthly-cap", "40", "--month", "2026-11"])
-    assert len(json.loads(capsys.readouterr().out)["include"]) == 1
+# --- durable ledger -------------------------------------------------------------------------------
+def _ledger(**produced):
+    return {"schema": 1, "produced": {k: {"channel_key": v, "media_sha256": "h" + k} for k, v in produced.items()}, "requests": {}}
+
+
+def test_duplicate_prevention_comes_from_the_ledger_not_artifacts_or_run_history(req):
+    r = rr.resolve([req("R-20261130-901-d.json", base())], _ledger(**{"FAC-20261120-001": "DAAS-FACTS"}), **ON)
+    assert not r["include"] and r["skipped"][0]["reason"] == "ALREADY_PRODUCED" and r["handled"] == ["R-20261130-901"]
+
+
+def test_handled_or_refused_request_is_never_evaluated_again(req):
+    f = req("R-20261130-901-h.json", base())
+    led = rr.empty_ledger(); led["requests"]["R-20261130-901"] = {"state": "HANDLED"}
+    r = rr.resolve([f], led, **ON)
+    assert r == {**r, "include": [], "skipped": [], "refused": [], "handled": []}
+
+
+def test_request_left_by_a_cancelled_pending_run_is_picked_up_by_the_next_run(req):
+    a = req("R-20261130-901-a.json", base())                       # its run was cancelled while pending: not in ledger
+    b = req("R-20261130-902-b.json", base(request_id="R-20261130-902", jobs=[JOB2]))
+    r = rr.resolve([a, b], L0, **ON)                               # next run evaluates every unhandled request file
+    assert sorted(x["content_id"] for x in r["include"]) == ["FAC-20261120-001", "TEC-20261120-002"]
 
 
 def test_force_rerender_with_reason_bypasses_done(req):
     f = req("R-20261130-901-r.json", base(force_rerender=True, rerender_reason="editor rejected narration pace"))
-    assert len(rr.resolve([f], {"FAC-20261120-001"}, **ON)["include"]) == 1
+    assert len(rr.resolve([f], _ledger(**{"FAC-20261120-001": "DAAS-FACTS"}), **ON)["include"]) == 1
 
 
-def test_same_job_twice_in_one_push_renders_once_and_duplicate_request_id_refused(req):
+def test_same_job_twice_renders_once_and_duplicate_request_id_refused(req):
     a = req("R-20261130-901-a.json", base())
     b = req("R-20261130-902-b.json", base(request_id="R-20261130-902"))
     c = req("R-20261130-902-c.json", base(request_id="R-20261130-902"))
-    r = rr.resolve([a, b, c], set(), **ON)
-    assert len(r["include"]) == 1 and r["skipped"][0]["reason"] == "DUPLICATE_IN_THIS_PUSH"
+    r = rr.resolve([a, b, c], L0, **ON)
+    assert len(r["include"]) == 1 and r["skipped"][0]["reason"] == "DUPLICATE_IN_THIS_RUN"
     assert r["refused"][0]["problems"] == ["DUPLICATE_REQUEST_ID_IN_PUSH"]
 
 
-def test_auto_balances_channels_fifo_and_skips_done(req):
-    f = req("R-20261130-901-auto.json", base(jobs="AUTO", max_jobs=6))
-    r = rr.resolve([f], {"FAC-20261120-001"}, **ON, produced_by_channel={"DAAS-FACTS": 1})
-    ids = [x["content_id"] for x in r["include"]]
-    # Facts already has one produced video, so the five empty channels go first (each its FIFO head), then the
-    # tie at one-per-channel is broken by queue order: LUX-002 precedes FAC-002 in the manifest.
-    assert ids == ["LUX-20261120-001", "TEC-20261120-001", "FIN-20261120-001", "BIZ-20261120-001", "MON-20261120-001", "LUX-20261120-002"]
+def _results(tmp_path, cid, sha, ok=True, channel="DAAS-FACTS"):
+    d = tmp_path / f"produced-{cid}-1"; d.mkdir(parents=True)
+    (d / "record.json").write_text(json.dumps({"content_id": cid, "channel_key": channel, "sha256": sha, "bytes": 9, "duration_s": 55.0,
+        "status": "HOLD_EDITORIAL_REVIEW" if ok else "QUARANTINE",
+        "qa": {"verdict": "ELIGIBLE_FOR_EDITORIAL_REVIEW" if ok else "FAIL"}, "spec": {"script_sha256": "s" + cid}}))
 
 
+def test_record_adds_verified_renders_with_hashes_and_closes_requests(tmp_path):
+    _results(tmp_path, "FAC-20261120-001", "m1")
+    _results(tmp_path, "TEC-20261120-002", "m2", ok=False)
+    led = rr.empty_ledger()
+    res = {"include": [{"content_id": "FAC-20261120-001", "request_id": "R-20261130-901"},
+                       {"content_id": "TEC-20261120-002", "request_id": "R-20261130-901"}], "refused": [], "handled": [], "pending": []}
+    s = rr.record(led, tmp_path, res, "77", "2026-11-30T12:00:00+00:00")
+    assert s["recorded"] == ["FAC-20261120-001"] and led["produced"]["FAC-20261120-001"]["media_sha256"] == "m1"
+    assert led["produced"]["FAC-20261120-001"]["script_sha256"] == "sFAC-20261120-001"
+    assert led["requests"]["R-20261130-901"]["not_rendered"] == ["TEC-20261120-002"]   # failure closed, not auto-retried
+
+
+def test_record_keeps_budget_pending_requests_open_and_logs_refusals(tmp_path):
+    _results(tmp_path, "FAC-20261120-001", "m1")
+    led = rr.empty_ledger()
+    res = {"include": [{"content_id": "FAC-20261120-001", "request_id": "R-20261130-901"}], "pending": ["R-20261130-901"],
+           "handled": [], "refused": [{"request_id": "R-20261130-905", "problems": ["UNKNOWN_KEYS"]}]}
+    rr.record(led, tmp_path, res, "77", "now")
+    assert "R-20261130-901" not in led["requests"] and led["requests"]["R-20261130-905"]["state"] == "REFUSED"
+
+
+def test_record_refuses_same_media_under_a_different_content_id(tmp_path):
+    _results(tmp_path, "TEC-20261120-002", "hFAC-20261120-001")
+    led = _ledger(**{"FAC-20261120-001": "DAAS-FACTS"})
+    s = rr.record(led, tmp_path, {"include": [], "refused": [], "handled": [], "pending": []}, "77", "now")
+    assert s["duplicate_media"] == [{"content_id": "TEC-20261120-002", "same_media_as": "FAC-20261120-001"}]
+    assert "TEC-20261120-002" not in led["produced"]
+
+
+# --- AUTO: reserve limits, channel isolation, FIFO -----------------------------------------------
 def test_auto_from_empty_gives_one_per_channel(req):
-    r = rr.resolve([req("R-20261130-903-auto.json", base(request_id="R-20261130-903", jobs="AUTO", max_jobs=6))], set(), **ON)
+    r = rr.resolve([req("R-20261130-903-auto.json", base(request_id="R-20261130-903", jobs="AUTO", max_jobs=6))], L0, **ON)
     assert sorted(x["content_id"][:3] for x in r["include"]) == ["BIZ", "FAC", "FIN", "LUX", "MON", "TEC"]
     assert all(x["content_id"].endswith("-001") for x in r["include"])
 
 
+def test_auto_fills_smallest_reserve_first_fifo_within_channel(req):
+    f = req("R-20261130-901-auto.json", base(jobs="AUTO", max_jobs=6))
+    r = rr.resolve([f], _ledger(**{"FAC-20261120-001": "DAAS-FACTS"}), **ON)
+    ids = [x["content_id"] for x in r["include"]]
+    assert ids == ["LUX-20261120-001", "TEC-20261120-001", "FIN-20261120-001", "BIZ-20261120-001", "MON-20261120-001", "LUX-20261120-002"]
+
+
+def test_auto_respects_per_channel_reserve_cap_and_published_items_free_the_slot(req):
+    f = req("R-20261130-901-auto.json", base(jobs="AUTO", max_jobs=6))
+    led = _ledger(**{"FAC-20261120-001": "DAAS-FACTS", "FAC-20261120-002": "DAAS-FACTS"})
+    r = rr.resolve([f], led, **ON, reserve_cap=2)
+    assert "FAC" not in {x["content_id"][:3] for x in r["include"]}                 # Facts reserve is full
+    pub = {"items": {"x": {"state": "CONFIRMED", "media_sha256": "hFAC-20261120-001"}}}
+    assert rr.reserve_by_channel(led, pub) == {"DAAS-FACTS": 1}                      # published one leaves reserve
+    r2 = rr.resolve([f], led, **ON, reserve_cap=1, publish_ledger=pub)
+    assert "FAC" not in {x["content_id"][:3] for x in r2["include"]}
+    r3 = rr.resolve([f], led, **ON, reserve_cap=2, publish_ledger=pub)
+    assert len(r3["include"]) == 6 and {x["content_id"][:3] for x in r3["include"]} >= {"LUX", "TEC", "FIN", "BIZ", "MON"}
+
+
+def test_auto_stops_at_total_reserve_cap(req):
+    f = req("R-20261130-901-auto.json", base(jobs="AUTO", max_jobs=6))
+    r = rr.resolve([f], _ledger(**{"FAC-20261120-001": "DAAS-FACTS", "TEC-20261120-001": "DAAS-TECH"}), **ON, reserve_total=3)
+    assert len(r["include"]) == 1 and r["skipped"] == []
+
+
 def test_unrelated_and_deleted_files_never_trigger(req):
-    r = rr.resolve(["README.md", "ops/render-requests/R-20261130-999-gone.json"], set(), **ON)
+    r = rr.resolve(["README.md", "ops/render-requests/R-20261130-999-gone.json"], L0, **ON)
     assert r["include"] == [] and r["refused"] == []
 
 
@@ -164,8 +256,13 @@ def test_render_workflow_is_main_only_path_filtered_push():
 
 def test_render_workflow_has_no_secrets_no_delivery_no_publish():
     assert "secrets." not in T
-    for word in ("R2_", "BUFFER", "deliver", "schedule", "--execute", "allow-fixture", "contents: write"):
-        assert word not in T.replace("delivery/scheduling stay", ""), word
+    for word in ("R2_", "BUFFER", "deliver", "schedule", "--execute", "allow-fixture"):
+        assert word not in T.replace("Delivery/scheduling stay", ""), word
+    # only the record job may write, and it writes only through ledger_sync.sh (which pushes only to omega-ledger)
+    writers = [n for n, j in W["jobs"].items() if (j.get("permissions") or {}).get("contents") == "write"]
+    assert writers == ["record"] and W["permissions"] == {"contents": "read"}
+    rec = " ".join(s.get("run", "") for s in W["jobs"]["record"]["steps"])
+    assert "git push" not in rec and "ledger_sync.sh push" in rec
 
 
 def test_render_workflow_serializes_and_isolates_failures():
@@ -180,10 +277,12 @@ def test_failed_render_is_never_named_produced():
     assert {(x["if"], x["with"]["name"].split("-$")[0]) for x in up} == {("success()", "produced"), ("failure()", "failed")}
 
 
-def test_only_added_request_files_trigger_and_owner_vars_gate_budget():
-    assert "--diff-filter=A" in T and "--diff-filter=AM" not in T
-    assert "vars.OMEGA_RENDER_ENABLED" in T and "vars.OMEGA_RENDER_MONTHLY_CAP" in T
-    assert W["jobs"]["produce"]["timeout-minutes"] <= 12
+def test_owner_vars_gate_minutes_budget_and_timeout_matches_reservation():
+    assert "vars.OMEGA_RENDER_ENABLED" in T and "vars.OMEGA_RENDER_MONTHLY_MINUTES" in T and "MONTHLY_CAP" not in T
+    assert W["jobs"]["produce"]["timeout-minutes"] == rr.PRODUCE_TIMEOUT_MIN
+    overhead = sum(W["jobs"][j]["timeout-minutes"] for j in ("resolve", "record", "refusals"))
+    assert overhead <= rr.RUN_OVERHEAD_MIN, overhead
+    assert "--diff-filter" not in T and "head -300" not in T     # no reliance on push diffs or a capped run history
 
 
 def test_qa_is_verified_before_the_produced_artifact_and_job_name_carries_content_id():
