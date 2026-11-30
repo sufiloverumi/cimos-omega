@@ -10,8 +10,9 @@ from pathlib import Path
 
 CHANNEL_CAPS = {
     "DAAS-Tech": 5, "DAAS-Luxury": 5, "DAAS-Finance": 5,
-    "DAAS-Business": 2, "The Money Systems": 2, "DAAS-Facts": 2,
+    "DAAS-Facts": 2,
 }
+KNOWN_CHANNELS = set(CHANNEL_CAPS) | {"DAAS-Business", "The Money Systems"}
 READY = {"SCRIPT_APPROVED", "RENDER_READY"}
 
 def plan(backlog, provider, jobs, resources):
@@ -19,8 +20,9 @@ def plan(backlog, provider, jobs, resources):
     ids = [i["content_id"] for i in items]
     if len(items) != 42 or len(ids) != len(set(ids)):
         return {"dispatch_allowed": False, "reason": "invalid_authoritative_backlog"}
-    if any(i["channel"] not in CHANNEL_CAPS for i in items):
+    if any(i["channel"] not in KNOWN_CHANNELS for i in items):
         return {"dispatch_allowed": False, "reason": "unauthorized_channel"}
+    items = [i for i in items if i["channel"] in CHANNEL_CAPS]
     if not provider.get("both_organizations_reconciled") or not provider.get("sent_history_reconciled") or not provider.get("media_hashes_reconciled"):
         return {"dispatch_allowed": False, "reason": "provider_reconciliation_incomplete"}
     if not jobs.get("repository_wide_reconciled") or jobs.get("active_render_count") != 0:
@@ -30,11 +32,12 @@ def plan(backlog, provider, jobs, resources):
     active = provider.get("active_content_ids", [])
     if len(active) != len(set(active)):
         return {"dispatch_allowed": False, "reason": "duplicate_active_content_ids"}
-    outstanding = set(active)
+    scoped_ids = {i["content_id"] for i in items}
+    outstanding = set(active) & scoped_ids
     for item in items:
-        if item["status"] in {"RENDERED_REVIEW_REQUIRED", "SCRIPT_APPROVED", "RENDER_READY", "RENDERING", "READY_TO_SCHEDULE", "SCHEDULED"}:
+        if item["status"] in {"RENDERED_REVIEW_REQUIRED", "RENDERING", "READY_TO_SCHEDULE", "SCHEDULED"}:
             outstanding.add(item["content_id"])
-    if len(outstanding) >= 21:
+    if len(outstanding) >= sum(CHANNEL_CAPS.values()):
         return {"dispatch_allowed": False, "reason": "inventory_cap_reached"}
     counts = Counter()
     for item in items:
