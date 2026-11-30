@@ -195,6 +195,9 @@ jobs:
           PY
   schedule:
     if: inputs.phase == 'schedule'
+    concurrency:
+      group: omega-ledger-writer   # one ledger writer at a time across workflows
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -232,6 +235,9 @@ jobs:
         run: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
   reconcile:
     if: inputs.phase == 'reconcile'
+    concurrency:
+      group: omega-ledger-writer   # one ledger writer at a time across workflows
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

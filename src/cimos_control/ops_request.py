@@ -1,0 +1,286 @@
+"""Commit-to-operate requests after rendering: the route ChatGPT can use without workflow_dispatch (same pattern as render
+requests). A request is a JSON file under ops/ops-requests/ on main, named <request_id>-<anything>.json:
+
+  release   {"request_id": "O-20261201-001", "action": "release", "requested_by": "ChatGPT for <owner>",
+             "content_id": "FAC-20261120-001",
+             "approval": {"approved_by": "<human name>", "approved_at": "2026-12-01T17:05:00Z",
+                          "media_sha256": "<sha256 of the exact MP4 the human watched>", "notes": "<what was checked>"}}
+            -> approve + deliver to R2 (byte read-back) + durable record in production_ledger.released; the ops cycle then
+               schedules it into the next slot that is free in BOTH our ledger and Buffer's live queue.
+  reconcile {"request_id": "...", "action": "reconcile", "requested_by": "..."}        (also runs on every ops cycle)
+  recover   {"request_id": "...", "action": "recover", "requested_by": "...", "channel_key": "...", "content_id": "...",
+             "released_by": "<human name>", "reason": "<checked Buffer and YouTube: no post exists>"}
+            -> a quarantined publish item becomes RELEASED_ABSENT so it can be scheduled again (human decision only).
+
+Approval evidence is bound to the exact media: approval.media_sha256 must equal the SHA-256 the render recorded in the
+production ledger, and the delivery step re-checks the artifact's bytes against it. An approver that names an AI agent is
+refused: an AI can relay a human approval, never give one. Request ids are used once (recorded in production_ledger.ops_requests).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+from . import buffer_publish as bp
+from . import channel_registry as cr
+from . import publish_ledger as pl
+
+REQ_DIR = "ops/ops-requests/"
+OID = re.compile(r"^O-\d{8}-\d{3}$")
+CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
+SHA = re.compile(r"^[0-9a-f]{64}$")
+AI_NAMES = re.compile(r"chat\s*gpt|\bgpt\b|claude|openai|anthropic|\bbot\b|\bai\b|assistant|agent|cimos|omega", re.IGNORECASE)
+KEYS = {"release": {"request_id", "action", "requested_by", "content_id", "approval", "notes"},
+        "reconcile": {"request_id", "action", "requested_by", "notes"},
+        "recover": {"request_id", "action", "requested_by", "channel_key", "content_id", "released_by", "reason", "notes"}}
+APPROVAL_KEYS = {"approved_by", "approved_at", "media_sha256", "notes"}
+
+
+def _ts(v: str) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(v)).astimezone(UTC)
+    except ValueError:
+        return None
+
+
+def _human(name: object) -> list[str]:
+    if not isinstance(name, str) or len(name.strip()) < 3:
+        return ["HUMAN_NAME_REQUIRED"]
+    return ["AI_CANNOT_APPROVE (name a human)"] if AI_NAMES.search(name) else []
+
+
+def validate(req: object, path: str, production: dict, publish: dict, now: datetime) -> list[str]:
+    if not isinstance(req, dict):
+        return ["REQUEST_MUST_BE_A_JSON_OBJECT"]
+    p: list[str] = []
+    act = req.get("action")
+    if act not in KEYS:
+        return [f"UNKNOWN_ACTION {act!r}"]
+    if set(req) - KEYS[act]:
+        p.append(f"UNKNOWN_KEYS {sorted(set(req) - KEYS[act])}")
+    rid = req.get("request_id")
+    if not isinstance(rid, str) or not OID.match(rid):
+        p.append("REQUEST_ID_FORMAT O-YYYYMMDD-NNN")
+    elif not Path(path).name.startswith(rid):
+        p.append("FILENAME_MUST_START_WITH_REQUEST_ID")
+    if not isinstance(req.get("requested_by"), str) or not req["requested_by"].strip():
+        p.append("REQUESTED_BY_REQUIRED")
+    if act == "release":
+        cid = req.get("content_id")
+        prod = production.get("produced", {}).get(cid) if isinstance(cid, str) else None
+        if not isinstance(cid, str) or not CID.match(cid):
+            p.append("CONTENT_ID_FORMAT")
+        elif not prod:
+            p.append("NOT_IN_PRODUCTION_LEDGER (render it first)")
+        elif cid in (production.get("released") or {}):
+            p.append("ALREADY_RELEASED")
+        elif any(i.get("content_id") == cid and i.get("state") != pl.RELEASED for i in publish.get("items", {}).values()):
+            p.append("ALREADY_IN_PUBLISH_LEDGER")
+        a = req.get("approval")
+        if not isinstance(a, dict):
+            return p + ["APPROVAL_OBJECT_REQUIRED"]
+        if set(a) - APPROVAL_KEYS:
+            p.append(f"UNKNOWN_APPROVAL_KEYS {sorted(set(a) - APPROVAL_KEYS)}")
+        p += [f"APPROVER_{x}" for x in _human(a.get("approved_by"))]
+        at = _ts(a.get("approved_at", ""))
+        if not at:
+            p.append("APPROVED_AT_ISO_UTC_REQUIRED")
+        elif at > now + timedelta(minutes=5):
+            p.append("APPROVED_AT_IN_THE_FUTURE")
+        elif prod and _ts(prod.get("at", "")) and at < _ts(prod["at"]):
+            p.append("APPROVED_BEFORE_THE_VIDEO_EXISTED")
+        if not isinstance(a.get("notes"), str) or len(a["notes"].strip()) < 10:
+            p.append("APPROVAL_NOTES_REQUIRED (what was watched and checked)")
+        sha = a.get("media_sha256")
+        if not isinstance(sha, str) or not SHA.match(sha):
+            p.append("APPROVAL_MEDIA_SHA256_REQUIRED")
+        elif prod and sha != prod.get("media_sha256"):
+            p.append("APPROVAL_IS_FOR_DIFFERENT_MEDIA (hash does not match the rendered video)")
+    if act == "recover":
+        k = pl.key_for(str(req.get("channel_key")), str(req.get("content_id")))
+        it = publish.get("items", {}).get(k)
+        if not it:
+            p.append("NO_SUCH_PUBLISH_ITEM")
+        elif it.get("state") != pl.QUARANTINED:
+            p.append(f"ONLY_QUARANTINED_ITEMS_CAN_BE_RELEASED state={it.get('state')}")
+        p += [f"RELEASER_{x}" for x in _human(req.get("released_by"))]
+        if not isinstance(req.get("reason"), str) or len(req["reason"].strip()) < 10:
+            p.append("REASON_REQUIRED")
+    return p
+
+
+def resolve(files: list[str], production: dict, publish: dict, now: datetime) -> dict:
+    done = set(production.get("ops_requests", {}))
+    out = {"release": [], "reconcile": [], "recover": [], "refused": []}
+    seen_rid, seen_cid = set(), set()
+    for f in sorted(files):
+        if not f.startswith(REQ_DIR) or not f.endswith(".json") or not Path(f).is_file():
+            continue
+        try:
+            req = json.loads(Path(f).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            req, err = None, f"UNREADABLE {type(e).__name__}"
+        else:
+            err = None
+        rid = req.get("request_id") if isinstance(req, dict) else None
+        key = rid if isinstance(rid, str) and OID.match(rid) else Path(f).name[:14]
+        if key in done:
+            continue
+        probs = [err] if err else validate(req, f, production, publish, now)
+        if not probs and key in seen_rid:
+            probs = ["DUPLICATE_REQUEST_ID"]
+        if not probs and req["action"] == "release" and req["content_id"] in seen_cid:
+            probs = ["CONTENT_ALREADY_RELEASED_IN_THIS_RUN"]
+        if probs:
+            out["refused"].append({"request": f, "request_id": key, "problems": probs}); continue
+        seen_rid.add(key)
+        if req["action"] == "release":
+            seen_cid.add(req["content_id"])
+            prod = production["produced"][req["content_id"]]
+            run = str(prod["run_id"])
+            art = f"produced-{run}" if "omega-pilot" in str(prod.get("route", "")) else f"produced-{req['content_id']}-{run}"
+            out["release"].append({"request_id": key, "content_id": req["content_id"], "run_id": run, "artifact": art,
+                                   "media_sha256": prod["media_sha256"], "approval": req["approval"]})
+        else:
+            out[req["action"]].append({**req, "request_id": key})
+    return out
+
+
+# ---------------------------------------------------------------- durable records
+def record_release(production: dict, item: dict, delivered: dict, run_id: str, now: str) -> None:
+    """Persist approval + verified delivery. Refuses anything not delivered with the approved bytes."""
+    d = delivered.get("delivery") or {}
+    a = item["approval"]
+    if delivered.get("status") != "DELIVERED" or d.get("verified_sha256") != a["media_sha256"] or delivered.get("sha256") != a["media_sha256"]:
+        raise RuntimeError("DELIVERY_NOT_VERIFIED_FOR_APPROVED_MEDIA")
+    production.setdefault("released", {})[item["content_id"]] = {
+        "stage": "DELIVERED", "channel_key": delivered["channel_key"], "approved_by": a["approved_by"], "approved_at": a["approved_at"],
+        "approval_notes": a["notes"], "approved_media_sha256": a["media_sha256"], "request_id": item["request_id"],
+        "media_url": d["media_url"], "metadata_url": d.get("metadata_url"), "verified_sha256": d["verified_sha256"],
+        "delivered_at": now, "deliver_run_id": run_id, "title": delivered["title"], "description": delivered["description"],
+        "bytes": delivered.get("bytes"), "duration_s": delivered.get("duration_s")}
+
+
+def close(production: dict, rid: str, state: str, run_id: str, now: str, **extra) -> None:
+    production.setdefault("ops_requests", {}).setdefault(rid, {"state": state, "at": now, "run_id": run_id, **extra})
+
+
+def delivered_record(production: dict, cid: str) -> dict:
+    """Rebuild the record buffer_publish.schedule needs from the ledger alone (artifacts may have expired)."""
+    r = production["released"][cid]
+    return {"content_id": cid, "channel_key": r["channel_key"], "status": "DELIVERED", "sha256": r["verified_sha256"],
+            "title": r["title"], "description": r["description"], "spec": {},
+            "editorial": {"approved": True, "by": r["approved_by"], "at": r["approved_at"], "sha256": r["approved_media_sha256"]},
+            "delivery": {"media_url": r["media_url"], "verified_sha256": r["verified_sha256"]}}
+
+
+def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.Deps, save: Callable[[dict], None],
+                     channels: list[dict], *, execute: bool) -> list[dict]:
+    """FIFO (delivered_at) over approved+delivered videos with no live publish item. One channel's problem never blocks
+    another: per-item outcomes are returned; unknown capacity is never treated as free."""
+    out, blocked = [], set()
+    deps.channels = channels                                         # destination verification uses the same discovery
+    live = {i["content_id"] for i in publish.get("items", {}).values() if i.get("state") != pl.RELEASED}
+    todo = sorted(((cid, r) for cid, r in (production.get("released") or {}).items() if cid not in live),
+                  key=lambda x: (x[1].get("delivered_at", ""), x[0]))
+    occ: dict[str, set[str]] = {}
+    for cid, r in todo:
+        key = r["channel_key"]
+        if key in blocked:
+            out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_BLOCKED_THIS_CYCLE"}); continue
+        try:
+            ch_id = bp.resolve_channel_id(registry, key, channels)
+            org = next(c.get("organizationId") for c in channels if c.get("id") == ch_id)
+            if bp.at_posting_limit(deps.call, ch_id):
+                out.append({"content_id": cid, "status": "SKIPPED_AT_POSTING_LIMIT"}); blocked.add(key); continue
+            if key not in occ:
+                occ[key] = bp.live_occupancy(deps.call, org, ch_id)
+            due = bp.pick_slot(registry, key, publish, occ[key], deps.now())
+        except bp.CapacityUnknown as e:
+            out.append({"content_id": cid, "status": "CAPACITY_UNKNOWN", "reason": str(e)}); blocked.add(key); continue
+        except Exception as e:                                       # noqa: BLE001 (isolate the channel, keep going)
+            out.append({"content_id": cid, "status": "CHANNEL_ERROR", "reason": f"{type(e).__name__}: {e}"[:300]}); blocked.add(key); continue
+        rec = delivered_record(production, cid)
+        res = bp.schedule(rec, registry, publish, ch_id, due, deps, execute=execute, confirm=f"SCHEDULE {cid} {bp.iso(due)}", save=save)
+        if res.get("status") == "SCHEDULED_VERIFIED":
+            occ[key].add(bp.iso(due))
+        else:
+            blocked.add(key)                                         # ambiguity/refusal: stop this channel for this cycle
+        out.append({"content_id": cid, "channel_key": key, **{k: v for k, v in res.items() if k != "query"}})
+    return out
+
+
+# ---------------------------------------------------------------- CLI
+def _load(p: str, default: dict) -> dict:
+    return json.loads(Path(p).read_text()) if p and Path(p).is_file() else default
+
+
+def _save(p: str, obj: dict) -> None:
+    Path(p).write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("resolve"); r.add_argument("--production", required=True); r.add_argument("--publish", required=True)
+    c = sub.add_parser("record-release"); c.add_argument("--production", required=True); c.add_argument("--item", required=True)
+    c.add_argument("--record", required=True); c.add_argument("--run-id", required=True)
+    f = sub.add_parser("close"); f.add_argument("--production", required=True); f.add_argument("--request-id", required=True)
+    f.add_argument("--state", required=True); f.add_argument("--run-id", required=True); f.add_argument("--detail", default="")
+    s = sub.add_parser("cycle"); s.add_argument("--production", required=True); s.add_argument("--publish", required=True)
+    s.add_argument("--execute", action="store_true")
+    v = sub.add_parser("recover"); v.add_argument("--publish", required=True); v.add_argument("--request", required=True)
+    a = ap.parse_args(argv)
+    now = datetime.now(UTC)
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if a.cmd == "resolve":
+        files = sorted(str(x) for x in Path(REQ_DIR).glob("*.json"))
+        print(json.dumps(resolve(files, _load(a.production, {}), _load(a.publish, {"items": {}}), now)))
+        return 0
+    if a.cmd == "record-release":
+        prod = _load(a.production, {})
+        item = json.loads(a.item)
+        record_release(prod, item, json.loads(Path(a.record).read_text()), a.run_id, stamp)
+        close(prod, item["request_id"], "RELEASED_TO_R2", a.run_id, stamp, content_id=item["content_id"])
+        _save(a.production, prod)
+        return 0
+    if a.cmd == "close":
+        prod = _load(a.production, {})
+        close(prod, a.request_id, a.state, a.run_id, stamp, detail=a.detail[:500])
+        _save(a.production, prod)
+        return 0
+    if a.cmd == "recover":
+        pub, req = _load(a.publish, {"items": {}}), json.loads(a.request)
+        pl.release(pub, pl.key_for(req["channel_key"], req["content_id"]), human=req["released_by"])
+        pub["items"][pl.key_for(req["channel_key"], req["content_id"])]["release_reason"] = req["reason"]
+        _save(a.publish, pub)
+        return 0
+    # cycle: reconcile Buffer -> schedule approved+delivered videos into verified free slots (live calls only with --execute)
+    import os
+    import subprocess
+    prod, pub = _load(a.production, {}), _load(a.publish, {"items": {}})
+    reg = cr.load_registry(bp.REGISTRY)
+
+    def save(ledger: dict) -> None:
+        _save(a.publish, ledger)
+        if os.environ.get("CIMOS_LEDGER_PUSH_CMD"):
+            subprocess.run(os.environ["CIMOS_LEDGER_PUSH_CMD"], shell=True, check=True)
+    deps = bp._live_deps()
+    report = {"reconcile": bp.reconcile_scheduled(pub, deps, save)}
+    try:
+        channels = bp.discover_channels_with_org(deps.call)
+    except Exception as e:                                           # noqa: BLE001
+        report["schedule"] = [{"status": "CAPACITY_UNKNOWN", "reason": f"CHANNEL_DISCOVERY_FAILED {type(e).__name__}"}]
+        print(json.dumps(report, indent=2)); return 0
+    report["schedule"] = schedule_pending(prod, pub, reg, deps, save, channels, execute=a.execute)
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

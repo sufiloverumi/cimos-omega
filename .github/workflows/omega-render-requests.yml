@@ -10,6 +10,8 @@ on:
   push:
     branches: [main]
     paths: ['ops/render-requests/*.json']
+  schedule:
+    - cron: '41 1,13 * * *'      # 17:41 and 05:41 Pacific: replenishment, only if OMEGA_AUTO_REPLENISH=true
 permissions:
   contents: read
 concurrency:
@@ -17,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resolve:
+    if: github.event_name != 'schedule' || vars.OMEGA_AUTO_REPLENISH == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -29,6 +32,12 @@ jobs:
       handled: ${{ steps.r.outputs.handled }}
     steps:
       - uses: actions/checkout@v4
+      - name: Scheduled replenishment request (in-run only, never committed; id R-<date>-8<HH>, used once via the ledger)
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          rid="R-$(date -u +%Y%m%d)-8$(date -u +%H)"
+          printf '{"request_id": "%s", "phase": "produce", "requested_by": "scheduled replenishment (OMEGA_AUTO_REPLENISH)", "jobs": "AUTO", "max_jobs": 6}\n' "$rid" > "ops/render-requests/${rid}-cron.json"
       - id: r
         name: Resolve requests against the durable ledger and the measured minute budget
         shell: bash
@@ -90,15 +99,29 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Restore the Kokoro model from cache (keyed by the pinned hashes; bytes re-verified below either way)
+        id: kcache
+        uses: actions/cache@v4
+        with:
+          path: |
+            kokoro-v1.0.onnx
+            voices-v1.0.bin
+          key: kokoro-${{ env.KOKORO_ONNX_SHA256 }}-${{ env.KOKORO_VOICES_SHA256 }}
       - name: Install runtime (pinned to the versions proven by the 2026-11-19/20 Kokoro canaries)
         shell: bash
+        env:
+          CACHE_HIT: ${{ steps.kcache.outputs.cache-hit }}
         run: |
           set -euo pipefail
+          t0=$(date +%s)
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
           python -m pip install -e . kokoro-onnx==0.6.1 soundfile==0.14.0
-          curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
-          curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          if [ "$CACHE_HIT" != "true" ]; then
+            curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+            curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          fi
           printf '%s  kokoro-v1.0.onnx\n%s  voices-v1.0.bin\n' "$KOKORO_ONNX_SHA256" "$KOKORO_VOICES_SHA256" | sha256sum -c | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "setup_seconds=$(( $(date +%s) - t0 )) model_cache_hit=${CACHE_HIT:-false}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Validate job and Kokoro preflight (fail before any rendering)
         shell: bash
         run: |
@@ -166,6 +189,9 @@ jobs:
   record:
     name: record (durable ledger)
     needs: [resolve, produce]
+    concurrency:
+      group: omega-ledger-writer   # one ledger writer at a time across workflows (render record job uses it too)
+      cancel-in-progress: false
     if: always() && needs.resolve.result == 'success' && needs.resolve.outputs.handled != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 5

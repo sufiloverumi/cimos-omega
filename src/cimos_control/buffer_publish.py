@@ -13,10 +13,10 @@ import os
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Callable
 from zoneinfo import ZoneInfo
 
 from . import channel_registry as cr
@@ -51,18 +51,18 @@ def conclusively_unauthenticated(exc: BaseException) -> bool:
 
 def credential_suspect(exc: BaseException) -> bool:
     s = _http_status(exc)
-    return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(r"UNAUTH|FORBIDDEN|NOT_AUTHORIZED", str(exc), re.I) is not None)
+    return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(r"UNAUTH|FORBIDDEN|NOT_AUTHORIZED", str(exc), re.IGNORECASE) is not None)
 
 
 def parse_utc(s: str) -> datetime:
     d = datetime.fromisoformat(s.replace("Z", "+00:00"))
     if d.tzinfo is None:
         raise ValueError("DUE_AT_NEEDS_TIMEZONE")
-    return d.astimezone(timezone.utc)
+    return d.astimezone(UTC)
 
 
 def iso(d: datetime) -> str:
-    return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    return d.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
 def build_query(*, channel_id: str, title: str, description: str, media_url: str, due_at: datetime) -> str:
@@ -82,10 +82,10 @@ def next_slot(registry: dict, channel_key: str, now: datetime, taken: set[str] =
     c = cr.channel(registry, channel_key)
     tz = ZoneInfo(registry["timezone"])
     local_now = now.astimezone(tz)
-    for day in range(0, 8):
+    for day in range(8):
         for s in sorted(c["slots_local"]):
             h, m = map(int, s.split(":"))
-            due = datetime.combine((local_now + timedelta(days=day)).date(), datetime.min.time(), tz).replace(hour=h, minute=m).astimezone(timezone.utc)
+            due = datetime.combine((local_now + timedelta(days=day)).date(), datetime.min.time(), tz).replace(hour=h, minute=m).astimezone(UTC)
             if due >= now + MIN_LEAD and iso(due) not in taken:
                 return due
     raise RuntimeError("NO_FREE_SLOT_IN_7_DAYS")
@@ -95,7 +95,7 @@ def next_slot(registry: dict, channel_key: str, now: datetime, taken: set[str] =
 class Deps:
     call: Callable[[str], dict] | None = None          # query -> GraphQL data dict
     get_post: Callable[[str], dict] | None = None
-    now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)
+    now: Callable[[], datetime] = lambda: datetime.now(UTC)
     channels: list[dict] = field(default_factory=list)  # [{id,name,displayName,service}]
 
 
@@ -253,6 +253,62 @@ def discover_channels(call: Callable[[str], dict]) -> list[dict]:
         q = 'query GetChannels { channels(input: { organizationId: "' + _esc(org["id"]) + '" }) { id name displayName service isQueuePaused } }'
         out.extend(call(q)["channels"])
     return out
+
+
+def discover_channels_with_org(call: Callable[[str], dict]) -> list[dict]:
+    """Like discover_channels, but each channel carries its organizationId (needed to read that org's queue)."""
+    out = []
+    for org in call("query GetOrganizations { account { organizations { id name } } }")["account"]["organizations"]:
+        q = 'query GetChannels { channels(input: { organizationId: "' + _esc(org["id"]) + '" }) { id name displayName service isQueuePaused } }'
+        out.extend({**c, "organizationId": org["id"]} for c in call(q)["channels"])
+    return out
+
+
+class CapacityUnknown(RuntimeError):
+    """Live queue or posting limits could not be read: never assume a slot is free."""
+
+
+def live_occupancy(call: Callable[[str], dict], org_id: str, channel_id: str, max_pages: int = 5) -> set[str]:
+    """ISO-UTC dueAt of every post Buffer holds as scheduled for this channel, including posts made by hand in
+    the Buffer UI (status scheduled, as documented by Buffer). Any error or unexpected shape raises CapacityUnknown."""
+    taken, after = set(), ""
+    try:
+        for _ in range(max_pages):
+            cursor = f', after: "{_esc(after)}"' if after else ""
+            q = ('query Queue { posts(first: 100' + cursor + ', input: { organizationId: "' + _esc(org_id) + '", filter: { status: '
+                 '[scheduled], channelIds: ["' + _esc(channel_id) + '"] } }) { edges { node { id dueAt channelId status } } '
+                 'pageInfo { hasNextPage endCursor } } }')
+            data = call(q)["posts"]
+            for e in data["edges"]:
+                n = e["node"]
+                if n.get("channelId") not in (None, channel_id):
+                    raise CapacityUnknown("FOREIGN_CHANNEL_IN_FILTERED_RESULT")
+                if n.get("dueAt"):
+                    taken.add(iso(parse_utc(n["dueAt"])))
+            if not data["pageInfo"]["hasNextPage"]:
+                return taken
+            after = data["pageInfo"]["endCursor"]
+    except CapacityUnknown:
+        raise
+    except Exception as exc:
+        raise CapacityUnknown(f"QUEUE_READ_FAILED {type(exc).__name__}") from exc
+    raise CapacityUnknown("QUEUE_TOO_LARGE_TO_READ")
+
+
+def at_posting_limit(call: Callable[[str], dict], channel_id: str) -> bool:
+    try:
+        rows = call('query Limits { dailyPostingLimits(input: { channelIds: ["' + _esc(channel_id) + '"] }) { channelId isAtLimit scheduled } }')["dailyPostingLimits"]
+        row = next(r for r in rows if r.get("channelId") == channel_id)
+        return bool(row["isAtLimit"])
+    except Exception as exc:
+        raise CapacityUnknown(f"POSTING_LIMIT_READ_FAILED {type(exc).__name__}") from exc
+
+
+def pick_slot(registry: dict, channel_key: str, ledger: dict, live_taken: set[str], now: datetime) -> datetime:
+    """Earliest registry slot free in BOTH our ledger and Buffer's live queue for this channel."""
+    mine = {i.get("due_at") for i in ledger.get("items", {}).values()
+            if i.get("channel_key") == channel_key and i.get("state") != pl.RELEASED and i.get("due_at")}
+    return next_slot(registry, channel_key, now, mine | set(live_taken))
 
 
 def resolve_channel_id(registry: dict, channel_key: str, channels: list[dict]) -> str:
