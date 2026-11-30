@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261120-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Passkeys versus passwords",
+  "description": "How passkeys sign you in with public-key cryptography, and why a phishing site cannot reuse them. Sources: FIDO Alliance.",
+  "hashtags": [
+    "#Passkeys",
+    "#Cybersecurity",
+    "#PasswordSecurity",
+    "#DAASTech"
+  ],
+  "tags": [
+    "passkeys",
+    "passkeys vs passwords",
+    "FIDO authentication",
+    "phishing resistant login",
+    "account security"
+  ],
+  "script": "What if signing in did not require typing a reusable password? Passkeys use public-key cryptography. When you create one, your device generates a key pair that is unique to that service and bound to its web domain. The service stores the public key, while the private key stays protected by your authenticator or passkey provider. During sign-in, the authenticator signs a challenge, and the service verifies that signature without ever receiving the private key. A fingerprint, face or PIN may unlock the authenticator locally. Because the passkey is tied to the legitimate domain, a look-alike phishing site cannot simply collect it. There is no shared secret to steal from a server breach. Recovery and device security still matter. Check which important accounts support passkeys and review their recovery options. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "Sign in without a password",
+      "visual_intent": "login screen without password field"
+    },
+    {
+      "text": "A key pair per service",
+      "visual_intent": "public and private key diagram"
+    },
+    {
+      "text": "Private key stays with you",
+      "visual_intent": "phone holding a locked key"
+    },
+    {
+      "text": "Sign a challenge, verify it",
+      "visual_intent": "challenge response arrows"
+    },
+    {
+      "text": "Phishing sites get nothing",
+      "visual_intent": "fake site blocked icon"
+    },
+    {
+      "text": "No shared secret to leak",
+      "visual_intent": "server breach with empty vault"
+    },
+    {
+      "text": "Check your recovery options",
+      "visual_intent": "account settings checklist"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fidoalliance.org/how-fido-works",
+      "title": "FIDO Alliance: How FIDO works",
+      "supports": "key pair bound to the web service domain; device keeps private key; challenge-response; service never sees or stores private key; phishing-resistant",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://fidoalliance.org/passkeys/",
+      "title": "FIDO Alliance: Passkeys",
+      "supports": "passkeys are phishing-resistant FIDO credentials that can replace passwords and legacy MFA",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "passkeys vs passwords"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-01",
+  "generated_by": "ChatGPT draft daas-tech-20261120-01 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

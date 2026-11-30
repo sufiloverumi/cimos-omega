@@ -86,8 +86,11 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
         return render(job["scenes"], wav, out / "video.mp4", channel_key=job["channel_key"], work=out / "work", durations=durs)
 
     def s_qa(ctx):
-        qa = run_checks(out / "video.mp4")
-        return {"verdict": qa["verdict"], "final_av": qa["final_av"], "technical": qa["technical"], "duration_s": qa.get("duration_s")}
+        # the renderer measures caption glyph boxes against the safe zone; pass that measurement on instead of assuming PASS
+        safe = (ctx.get("data", {}).get("render") or {}).get("caption_safe_zone", "FAIL")
+        qa = run_checks(out / "video.mp4", caption_safe_zone=safe)
+        return {"verdict": qa["verdict"], "final_av": qa["final_av"], "technical": qa["technical"], "duration_s": qa.get("duration_s"),
+                "audio_qa": qa.get("audio_qa")}   # keep the narration measurements for the reviewer and the evidence record
 
     timings: dict[str, float] = {}
     t_start, cpu0 = time.monotonic(), _cpu()

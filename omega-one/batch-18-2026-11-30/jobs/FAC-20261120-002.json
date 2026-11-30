@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261120-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why the sky is blue",
+  "description": "Why the sky is blue, why it is not violet, and why sunsets turn red. Sources: Royal Museums Greenwich; NOAA/NASA SciJinks.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#Physics",
+    "#Sky",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "why is the sky blue",
+    "Rayleigh scattering",
+    "why sunsets are red",
+    "light and color",
+    "science facts"
+  ],
+  "script": "Why is the daytime sky blue rather than the color of sunlight? Sunlight contains many visible wavelengths. Air molecules are much smaller than those wavelengths, and they scatter shorter wavelengths more strongly than longer ones. This is called Rayleigh scattering. Violet is scattered even more than blue, so why is the sky not violet? Sunlight contains less violet than blue, and our eyes are more sensitive to blue. Near sunrise or sunset, sunlight travels through much more atmosphere. Much of the blue is scattered away before it reaches you, and the direct light can appear red or orange. Clouds and particles can change the colors further. Above the atmosphere, astronauts see a black sky even in sunlight. The sky is a visible demonstration of light interacting with matter. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Why is the sky blue?",
+      "visual_intent": "clear blue sky"
+    },
+    {
+      "text": "Sunlight holds many colors",
+      "visual_intent": "prism splitting white light"
+    },
+    {
+      "text": "Tiny molecules scatter blue",
+      "visual_intent": "short waves scattering diagram"
+    },
+    {
+      "text": "Rayleigh scattering",
+      "visual_intent": "wavelength versus scattering curve"
+    },
+    {
+      "text": "Why not violet?",
+      "visual_intent": "eye sensitivity curve"
+    },
+    {
+      "text": "Sunsets: a longer light path",
+      "visual_intent": "sunset light path diagram"
+    },
+    {
+      "text": "Above the air: black sky",
+      "visual_intent": "dark sky above Earth"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+      "title": "Royal Museums Greenwich: Why is the sky blue?",
+      "supports": "Rayleigh scattering increases as wavelength decreases; eyes more sensitive to blue and sunlight has more blue than violet; low Sun means longer path so the sky appears red",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://scijinks.gov/about/k-12-education/atmosphere/why-the-sky-blue",
+      "title": "NOAA/NASA SciJinks: Why is the sky blue?",
+      "supports": "gases and particles scatter sunlight; blue scattered more because of shorter waves",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is the sky blue"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-02",
+  "generated_by": "ChatGPT draft daas-facts-20261120-02 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261120-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Inflation and real returns",
+  "description": "How to tell whether an investment really grew after inflation, with the exact Fisher-equation calculation. Education only, not investment advice. Sources: Saylor Academy; Corporate Finance Institute.",
+  "hashtags": [
+    "#Inflation",
+    "#RealReturn",
+    "#PersonalFinance",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "real return",
+    "inflation adjusted return",
+    "Fisher equation",
+    "purchasing power",
+    "investing education"
+  ],
+  "script": "Did your money actually grow? A five percent investment gain does not necessarily mean five percent more purchasing power. If prices rise three percent over the same period, the real return is approximately two percent. The exact calculation, known as the Fisher equation, divides one plus the nominal return by one plus inflation, then subtracts one. In this example, that is about one point nine four percent. Now flip it. A two percent gain with three percent inflation is roughly a one percent loss in purchasing power. Taxes and fees can reduce what you keep further. Inflation measures also differ from your personal spending basket. Compare returns in purchasing-power terms when evaluating long-term goals. The number on your statement is only part of the story. This is education, not advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Did your money really grow?",
+      "visual_intent": "statement with a growth arrow"
+    },
+    {
+      "text": "5% gain, 3% inflation",
+      "visual_intent": "two bars compared"
+    },
+    {
+      "text": "Real return: about 2%",
+      "visual_intent": "purchasing power bar"
+    },
+    {
+      "text": "Exact: 1.05 ÷ 1.03 − 1",
+      "visual_intent": "Fisher equation on screen"
+    },
+    {
+      "text": "2% gain, 3% inflation = loss",
+      "visual_intent": "shrinking purchasing power bar"
+    },
+    {
+      "text": "Taxes and fees take more",
+      "visual_intent": "deductions waterfall"
+    },
+    {
+      "text": "Think in purchasing power",
+      "visual_intent": "shopping basket over time"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://saylordotorg.github.io/text_economics-theory-through-applications/s35-25-the-fisher-equation-nominal-an.html",
+      "title": "Saylor Academy: The Fisher Equation, nominal and real interest rates",
+      "supports": "(1+i) = (1+r)(1+π); real rate approximately nominal rate minus inflation",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://corporatefinanceinstitute.com/resources/economics/fisher-equation/",
+      "title": "Corporate Finance Institute: Fisher equation",
+      "supports": "exact relationship between nominal rate, real rate and inflation",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "real rate of return inflation"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-finance-20261120-02",
+  "generated_by": "ChatGPT draft daas-finance-20261120-02 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

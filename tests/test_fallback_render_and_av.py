@@ -57,3 +57,27 @@ def test_fast_scan_matches_existing_gate_exactly(tmp_path, name, kw):
     p = tmp_path / f"{name}.mp4"; _clip(p, **kw)
     a, b = run_checks(p, fast=True), run_checks(p, fast=False)
     assert a["final_av"] == b["final_av"] and a["verdict"] == b["verdict"]
+
+
+# --- captions are composited after the motion: zoom/pan can no longer push them off-frame (found in a 2026-11-30 render) ---
+def test_caption_stays_fixed_while_background_zooms(tmp_path):
+    import numpy as np
+    from PIL import Image
+    from cimos_control import fallback_render as fr
+    voice = tmp_path / "v.wav"; tone(voice, 4)
+    out = tmp_path / "cap.mp4"
+    r = fr.render([{"text": "Real return: about 2%", "visual_intent": "chart"}, {"text": "Second", "visual_intent": "network"}],
+                  voice, out, channel_key="DAAS-FINANCE", work=tmp_path / "w")
+    assert r["caption_safe_zone"] == "PASS"
+    crops = []
+    for t in (0.1, 1.8):   # start and end of scene 0: the zoom has moved the background by then
+        png = tmp_path / f"f{t}.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(out), "-frames:v", "1", str(png)], check=True)
+        crops.append(np.asarray(Image.open(png).convert("L").crop((120, 905, 960, 1000)), dtype=float))
+    assert np.abs(crops[0] - crops[1]).mean() < 6.0   # caption band unchanged (only codec noise)
+
+
+def test_caption_safe_zone_is_measured_not_assumed(tmp_path):
+    from cimos_control import fallback_render as fr
+    assert fr._caption(tmp_path / "ok.png", "Real return: about 2%") is True
+    assert fr._caption(tmp_path / "bad.png", "Supercalifragilisticexpialidocious-unbreakable-token") is False

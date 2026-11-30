@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261120-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Inventory turnover",
+  "description": "How to calculate inventory turnover, convert it into days on the shelf, and why the highest ratio is not always best. Sources: AccountingCoach; OpenStax Principles of Accounting.",
+  "hashtags": [
+    "#InventoryManagement",
+    "#SmallBusiness",
+    "#CashFlow",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "inventory turnover",
+    "days in inventory",
+    "cost of goods sold",
+    "cash flow",
+    "small business operations"
+  ],
+  "script": "How long is your money sitting on a shelf? Inventory ties up cash. Inventory turnover commonly divides cost of goods sold by average inventory for a period. Cost of goods sold is used rather than sales because inventory is recorded at cost. If annual cost of goods sold is one hundred thousand dollars and average inventory is twenty thousand, turnover is five times. Divide three hundred sixty-five by five and stock sits for about seventy-three days on average. Higher turnover can indicate that stock moves efficiently, but excessively low stock can cause missed sales. Compare similar businesses and account for seasonality. The goal is not the highest possible ratio; it is enough inventory to serve customers without trapping unnecessary cash. Measure both product availability and capital efficiency together. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "Money sitting on a shelf",
+      "visual_intent": "stocked shelves with dollar signs"
+    },
+    {
+      "text": "COGS ÷ average inventory",
+      "visual_intent": "turnover formula"
+    },
+    {
+      "text": "Why cost, not sales",
+      "visual_intent": "price tag versus cost tag"
+    },
+    {
+      "text": "$100,000 ÷ $20,000 = 5",
+      "visual_intent": "ratio calculation"
+    },
+    {
+      "text": "365 ÷ 5 ≈ 73 days",
+      "visual_intent": "calendar with 73 days marked"
+    },
+    {
+      "text": "Too lean misses sales",
+      "visual_intent": "empty shelf warning"
+    },
+    {
+      "text": "Compare like with like",
+      "visual_intent": "peer comparison chart"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.accountingcoach.com/blog/inventory-turnover-ratio-2",
+      "title": "AccountingCoach: Inventory turnover ratio",
+      "supports": "cost of goods sold for a year divided by average inventory; COGS used because inventory is reported at cost",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/10-5-examine-the-efficiency-of-inventory-management-using-financial-ratios",
+      "title": "OpenStax Principles of Accounting Vol. 1: Inventory ratios",
+      "supports": "inventory turnover and days' sales in inventory ratios",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "inventory turnover ratio"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261120-02",
+  "generated_by": "ChatGPT draft daas-business-20261120-02 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

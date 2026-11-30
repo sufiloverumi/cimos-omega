@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261120-003",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why metal feels colder than wood",
+  "description": "Why metal feels colder than wood at the same temperature, and why touch is a poor thermometer. Sources: HyperPhysics; University of Illinois Physics Van.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#Physics",
+    "#HeatTransfer",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "why metal feels cold",
+    "thermal conductivity",
+    "heat transfer",
+    "science facts",
+    "everyday physics"
+  ],
+  "script": "Touch metal and wood in the same room. Why does the metal feel colder? Both can be at approximately the same temperature. Your skin does not measure an object's temperature directly. It senses how quickly heat leaves your hand. Metal is a far better thermal conductor than wood, so it carries heat away from your warmer fingers much faster. A material's ability to store heat matters too. Together, these properties set how quickly energy moves at the point of contact. The effect also depends on contact and temperature difference. Flip the situation: if both objects are hotter than your hand, the metal will feel hotter, because it delivers heat to your skin faster. This is why touch alone is an unreliable thermometer. What you feel is partly the rate at which energy moves. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Same room, different feel",
+      "visual_intent": "metal and wood blocks side by side"
+    },
+    {
+      "text": "Same temperature, really",
+      "visual_intent": "thermometer showing equal readings"
+    },
+    {
+      "text": "Skin senses heat flow",
+      "visual_intent": "heat leaving a fingertip"
+    },
+    {
+      "text": "Metal conducts heat fast",
+      "visual_intent": "fast heat flow arrows into metal"
+    },
+    {
+      "text": "Wood conducts it slowly",
+      "visual_intent": "slow heat flow arrows into wood"
+    },
+    {
+      "text": "Hot objects flip the effect",
+      "visual_intent": "hot metal versus hot wood"
+    },
+    {
+      "text": "Touch is a poor thermometer",
+      "visual_intent": "hand with question mark"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html",
+      "title": "HyperPhysics (Georgia State University): Steel and wood at zero Celsius",
+      "supports": "touch is not a reliable thermometer; steel feels colder at 0 C and hotter at 100 C because of higher thermal conductivity",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://van.physics.illinois.edu/ask/listing/1829",
+      "title": "University of Illinois Physics Van: Cold metal",
+      "supports": "metal feels colder because it conducts heat away from the hand faster; if hotter than the hand, metal feels hotter",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "why does metal feel colder than wood"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-03",
+  "generated_by": "ChatGPT draft daas-facts-20261120-03 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

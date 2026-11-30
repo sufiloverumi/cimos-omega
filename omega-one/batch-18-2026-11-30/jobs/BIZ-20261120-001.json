@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261120-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Contribution margin",
+  "description": "What contribution margin is, how to calculate break-even from it, and why volume alone does not fix profit. Sources: OpenStax Principles of Accounting; AccountingTools.",
+  "hashtags": [
+    "#ContributionMargin",
+    "#SmallBusiness",
+    "#Accounting",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "contribution margin",
+    "break even analysis",
+    "variable costs",
+    "fixed costs",
+    "small business finance"
+  ],
+  "script": "Why can selling more still leave a business short of profit? Look at contribution margin: sales revenue minus variable costs. If a product sells for fifty dollars and its variable cost is thirty, each unit contributes twenty dollars toward fixed costs and profit. That is not twenty dollars of final profit. Rent, salaries and other fixed expenses still need to be covered. Here is the useful part. Divide fixed costs by contribution per unit to find break-even. With ten thousand dollars of monthly fixed costs, you need five hundred units just to break even. If variable costs rise or discounts increase, contribution shrinks and break-even moves further away. Track margin by product before increasing advertising or volume. Growth is valuable when each additional sale makes economic sense. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "More sales, still no profit?",
+      "visual_intent": "sales up, profit flat chart"
+    },
+    {
+      "text": "Price minus variable cost",
+      "visual_intent": "price minus cost waterfall"
+    },
+    {
+      "text": "$50 − $30 = $20 per unit",
+      "visual_intent": "unit margin bar"
+    },
+    {
+      "text": "Fixed costs still need covering",
+      "visual_intent": "rent and salary icons"
+    },
+    {
+      "text": "Break-even = fixed ÷ margin",
+      "visual_intent": "break-even formula"
+    },
+    {
+      "text": "$10,000 ÷ $20 = 500 units",
+      "visual_intent": "break-even chart crossing point"
+    },
+    {
+      "text": "Discounts move break-even",
+      "visual_intent": "break-even point shifting right"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin",
+      "title": "OpenStax Principles of Accounting Vol. 2: Contribution margin",
+      "supports": "contribution margin = sales price minus per-unit variable cost; the per-unit contribution toward covering fixed costs",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://accountingtools.com/articles/contribution-margin",
+      "title": "AccountingTools: Contribution margin",
+      "supports": "price minus all variable costs; example where contribution margin does not cover fixed expenses, producing a net loss",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is contribution margin"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261120-01",
+  "generated_by": "ChatGPT draft daas-business-20261120-01 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

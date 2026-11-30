@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261120-003",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Comparing unit prices",
+  "description": "How to compare unit prices correctly, spot downsized packages, and avoid mixed-unit shelf labels. Sources: NIST Office of Weights and Measures; NIST SP 1181.",
+  "hashtags": [
+    "#UnitPrice",
+    "#SmartShopping",
+    "#SaveMoney",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "unit price",
+    "grocery savings",
+    "compare prices",
+    "shrinkflation",
+    "smart shopping"
+  ],
+  "script": "Is the bigger package really the better deal? Not necessarily. Compare unit prices using the same measurement. A twelve-ounce package costing three dollars works out to twenty-five cents per ounce. A twenty-ounce package costing four dollars costs twenty cents per ounce. The larger package is cheaper per ounce, but only if you can use it before it spoils and afford the upfront price. Unit pricing also helps you spot downsizing, when a package shrinks while the price stays the same. Watch for shelf labels that switch units, such as per ounce on one item and per pound on another. Check whether coupons or different product concentrations change the comparison. Unit pricing turns a confusing shelf into a simple calculation, while your needs decide the better purchase. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "Is bigger really cheaper?",
+      "visual_intent": "two package sizes on a shelf"
+    },
+    {
+      "text": "Same unit, fair comparison",
+      "visual_intent": "per-ounce label highlight"
+    },
+    {
+      "text": "$3 ÷ 12 oz = 25¢/oz",
+      "visual_intent": "small package calculation"
+    },
+    {
+      "text": "$4 ÷ 20 oz = 20¢/oz",
+      "visual_intent": "large package calculation"
+    },
+    {
+      "text": "Spot shrinking packages",
+      "visual_intent": "package downsizing illustration"
+    },
+    {
+      "text": "Watch for mixed units",
+      "visual_intent": "per ounce versus per pound labels"
+    },
+    {
+      "text": "Price plus your real needs",
+      "visual_intent": "shopping cart checklist"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nist.gov/news-events/news/2015/02/new-best-practices-guide-shows-unit-pricing-great-deal",
+      "title": "NIST: New best practices guide shows unit pricing a great deal",
+      "supports": "unit price labels show price per unit for value comparisons; helps detect package downsizing",
+      "retrieved_on": "2026-11-30"
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1181e2025/NIST.SP.1181e2025.html",
+      "title": "NIST SP 1181 (2025): Unit Pricing Guide",
+      "supports": "unit pricing displays all brands and sizes per the same unit of measure; consistent units within a category",
+      "retrieved_on": "2026-11-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "how to compare unit prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "the-money-systems-20261120-03",
+  "generated_by": "ChatGPT draft the-money-systems-20261120-03 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-11-30",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}
