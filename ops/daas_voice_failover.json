@@ -1,0 +1,36 @@
+{
+  "status": "PENDING_BENCHMARK_AND_LICENSE_REVIEW",
+  "primary": "kokoro",
+  "fallbacks": [
+    {
+      "engine": "KittenTTS",
+      "repository": "https://github.com/KittenML/KittenTTS"
+    },
+    {
+      "engine": "Piper",
+      "repository": "https://github.com/OHF-Voice/piper1-gpl"
+    },
+    {
+      "engine": "Pocket TTS",
+      "repository": "https://github.com/kyutai-labs/pocket-tts"
+    }
+  ],
+  "execution": "GitHub Actions CPU only",
+  "install": "on demand after validation",
+  "max_engines_per_job": 2,
+  "commercial_use_review_required": true,
+  "paid_api_allowed": false,
+  "monthly_budget_usd": 10,
+  "automatic_failover_enabled": false,
+  "publication_gate": "technical and editorial audio QA; reject unverified model licenses",
+  "experimental_candidates": [
+    "MeloTTS",
+    "Chatterbox",
+    "StyleTTS2",
+    "Parler-TTS",
+    "Silero TTS"
+  ],
+  "selection_policy": "Quality-weighted rotation among validated engines only; maintain consistent channel voice, prioritize CPU efficiency, use random tie-break only among equivalent candidates.",
+  "require_model_and_voice_license": true,
+  "free_tier_requires_commercial_permission": true
+}

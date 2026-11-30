@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-11-19T14:48:28-08:00",
+  "window": "2026-11-20 through 2026-11-26 09:00 America/Los_Angeles",
+  "channels": {
+    "DAAS-Luxury": 0,
+    "DAAS-Tech": 0,
+    "DAAS-Finance": 0,
+    "DAAS-Business": 2,
+    "The Money Systems": 2,
+    "DAAS-Facts": 0
+  },
+  "exact_slots": 0,
+  "target": 42,
+  "scheduled": [
+    {
+      "id": "6afcb6c0700b9ade62f294d0",
+      "content": "001",
+      "due": "2026-11-21T18:00:00Z"
+    },
+    {
+      "id": "6afcb6bf7338fb226f83395c",
+      "content": "002",
+      "due": "2026-11-20T18:00:00Z"
+    },
+    {
+      "id": "6afcb6b8dfbe5d51e1eb7889",
+      "content": "001",
+      "due": "2026-11-21T20:00:00Z"
+    },
+    {
+      "id": "6afcb6b47847359f57aec6a7",
+      "content": "003",
+      "due": "2026-11-20T20:00:00Z"
+    }
+  ],
+  "sent_source_matches": [
+    {
+      "id": "6afcb6bd7847359f57aec99d",
+      "content": "004"
+    },
+    {
+      "id": "6afcb6baca5f4f8df9d0ba90",
+      "content": "006"
+    },
+    {
+      "id": "6afcb6b27847359f57aec64d",
+      "content": "005"
+    },
+    {
+      "id": "6afcb6a27847359f57aec314",
+      "content": "008"
+    }
+  ],
+  "drafts": 8,
+  "approved_unused": 0,
+  "hash_reconciliation": "unavailable for legacy posts; URL matches sufficient to block reuse, not proof of uniqueness",
+  "canary": {
+    "id": 44622405267,
+    "artifact": 14578775642,
+    "status": "technical and delivery passed; editorial and listening pending",
+    "url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/daas/canary/daas-facts-ice-density-v2/44622405267-1/video.mp4",
+    "retry_exhausted_for": 44615904756
+  },
+  "patch": "7b66f6228e4f671833c8f5a52cdf6b5eab3c546c",
+  "active_jobs_in_latest_10": 0,
+  "budget": "prior evidence consumed by bounded retry; no new compute",
+  "buffer_mutations": 0,
+  "latest_artifact_review": {
+    "at": "2026-11-19T17:21:07-08:00",
+    "run": 44622405267,
+    "artifact": 14578775642,
+    "sha256": "c772b46eeaf2c5e12141e59634eb82586eb8dce03e9ac749192ebf301d32ea9a",
+    "hash_verified": true,
+    "integrated_lufs": -25.5,
+    "true_peak_dbfs": -4.9,
+    "audio_gate": "FAIL",
+    "visual_review": "Five scene contact sheet inspected; molecular circles unequal in delivered artifact; current branch corrects this but new output not validated",
+    "publish_authorized": false,
+    "active_runs": 0,
+    "scheduled": 4,
+    "distinct_scheduled_urls": 3,
+    "exact_9am_slots": 0,
+    "new_compute": false,
+    "blocked": "Fresh budget verification and corrected artifact AV review; no listening review performed"
+  }
+}

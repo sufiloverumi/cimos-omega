@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "scope": [
+    "DAAS-Luxury",
+    "DAAS-Tech",
+    "DAAS-Finance",
+    "DAAS-Business",
+    "The Money Systems",
+    "DAAS-Facts"
+  ],
+  "schedule": {
+    "timezone": "America/Los_Angeles",
+    "daily": "09:00",
+    "reserve_per_channel": 7
+  },
+  "production": {
+    "priority": "lowest approved inventory first",
+    "max_active_batches": 1,
+    "max_retries": 1,
+    "unknown_budget": "block compute",
+    "monthly_github_usd": 10
+  },
+  "fallback": {
+    "voice": [
+      "Kokoro",
+      "validated commercially licensed local TTS only"
+    ],
+    "media": [
+      "R2",
+      "retain verified render artifact for retry"
+    ],
+    "publisher": [
+      "Buffer",
+      "native YouTube only after authorization and duplicate reconciliation"
+    ],
+    "controller": "hourly DAAS AUTO MODE"
+  },
+  "gates": [
+    "verified budget",
+    "unique content and media hash",
+    "source and rights review",
+    "1080x1920 SAR1:1 30fps H264 AAC",
+    "full decode",
+    "audio and editorial review",
+    "public URL verification",
+    "publication reconciliation"
+  ],
+  "implementation_status": "policy only; runtime enforcement and fallback tests pending"
+}
