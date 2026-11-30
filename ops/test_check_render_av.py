@@ -23,7 +23,7 @@ def probe(*, width=1080, fps="30/1", sar="1:1", audio="aac"):
         "streams": [
             {"codec_type": "video", "codec_name": "h264", "width": width,
              "height": 1920, "sample_aspect_ratio": sar,
-             "avg_frame_rate": fps, "pix_fmt": "yuv420p"},
+             "avg_frame_rate": fps, "r_frame_rate": fps, "pix_fmt": "yuv420p"},   # gate also checks nominal fps
             {"codec_type": "audio", "codec_name": audio}
         ],
         "format": {"format_name": "mov,mp4,m4a,3gp,3g2,mj2", "duration": "70.0"}

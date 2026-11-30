@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import ImageDraw, ImageFont
 
 from .local_media import _gradient_image, scene_palette
 
@@ -149,7 +149,6 @@ def _flow(d, v, ink, accent, light):
     bh = min(140, (BOTTOM - TOP - 60 * (n - 1)) / n)
     gap = (BOTTOM - TOP - n * bh) / max(1, n - 1)
     xL, xR = M + 60, W - M - 140
-    f = font(42, True)
     for i, s in enumerate(steps):
         y = TOP + i * (bh + gap)
         d.rounded_rectangle((xL, y, xR, y + bh), radius=24, fill=accent if i == 0 else light)
@@ -183,8 +182,8 @@ def _timeline(d, v, ink, accent, light):
     segs = v["segments"]; total = sum(abs(s[1]) for s in segs) or 1
     x, y0, y1 = M, TOP + 300, TOP + 420
     span = W - 2 * M
-    lf, nf = font(34, True), font(40, True)
-    for i, (label, days) in enumerate(segs):
+    nf = font(40, True)
+    for label, days in segs:
         w = span * abs(days) / total
         neg = days < 0
         d.rounded_rectangle((x, y0, x + w - 6, y1), radius=18, fill=light if neg else accent, outline=ink if neg else None, width=3)

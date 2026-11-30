@@ -6,7 +6,6 @@ approved narration WAV. Output is HOLD for editorial review, never auto-approved
 from __future__ import annotations
 
 import subprocess
-import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont

@@ -25,6 +25,26 @@ def _words(s: str) -> list[str]:
     return re.findall(r"[A-Za-z0-9']+", s.lower())
 
 
+def _shown_text(v) -> str:
+    """Only the strings a viewer sees in a diagram (never field names or the diagram kind)."""
+    if isinstance(v, dict):
+        return " ".join(_shown_text(x) for k, x in v.items() if k not in ("kind", "highlight", "loop"))
+    if isinstance(v, list):
+        return " ".join(_shown_text(x) for x in v)
+    return str(v)
+
+
+def _numbers(text: str) -> set[str]:
+    """Numbers normalised so '$3.00', '3' and '3,000' compare as values ('3', '3', '3000')."""
+    out = set()
+    for m in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
+        try:
+            out.add(f"{float(m.replace(',', '')):g}")
+        except ValueError:
+            pass
+    return out
+
+
 def sentences(script: str) -> list[str]:
     return [p for p in re.split(r"(?<=[.!?])\s+", script.strip()) if p.strip()]
 
@@ -58,9 +78,10 @@ def lint(job: dict) -> dict:
     script_words = {w for w in _words(script) if w not in STOP}
     for sc in job.get("scenes", []):
         a = {w for w in _words(sc.get("text", "")) if w not in STOP}
-        if sc.get("visual"):   # a drawn diagram: compare the words it actually shows with the caption and the narration
-            b = {w for w in _words(json.dumps(sc["visual"], ensure_ascii=False)) if w not in STOP and len(w) > 2} - {"kind", "items", "lines", "steps", "left", "right", "title", "points", "label", "value", "unit", "highlight", "segments", "total", "loop", "true", "false"}
-            rel.append(len(b & (a | script_words)) >= 2)
+        if sc.get("visual"):   # a drawn diagram: compare the text it actually SHOWS with the caption and the narration
+            shown = _shown_text(sc["visual"])
+            b = {w for w in _words(shown) if w not in STOP and len(w) > 2} | _numbers(shown)
+            rel.append(len(b & (a | script_words | _numbers(sc.get("text", "")) | _numbers(script))) >= 2)
         else:
             b = {w for w in _words(sc.get("visual_intent", "")) if w not in STOP}
             rel.append(bool(a & b))

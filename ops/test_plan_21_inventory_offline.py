@@ -62,8 +62,10 @@ class PlannerTests(unittest.TestCase):
     def test_past_nine_am_excluded(self):
         now = dt.datetime(2026, 11, 23, 10, 0, tzinfo=ZoneInfo("America/Los_Angeles"))
         slots = plan(copy.deepcopy(self.queue), now)["slots_unverified"]
-        self.assertEqual(len(slots), 36)
-        self.assertTrue(all(s["at"].startswith("2026-11-2") for s in slots))
+        # 7 days x 6 channels; today's 09:00 has passed, so the first slot is tomorrow and none is at or before `now`
+        self.assertEqual(len(slots), 42)
+        self.assertTrue(all(dt.datetime.fromisoformat(s["at"]) > now for s in slots))
+        self.assertEqual(slots[0]["at"], "2026-11-24T09:00:00-08:00")
 
 
 if __name__ == "__main__":

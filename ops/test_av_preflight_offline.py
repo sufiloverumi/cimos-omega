@@ -3,7 +3,8 @@
 import json
 import math
 import unittest
-from unittest.mock import patch, SimpleNamespace
+from types import SimpleNamespace  # unittest.mock no longer re-exports it (Python 3.13)
+from unittest.mock import patch
 from ops import av_preflight_offline as av
 
 def probe(**video_changes):

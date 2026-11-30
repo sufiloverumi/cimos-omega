@@ -25,16 +25,16 @@
       "visual": {
         "kind": "compare",
         "left": {
-          "title": "Small pack",
+          "title": "Small package",
           "points": [
-            "12 oz",
+            "12 ounces",
             "$3.00"
           ]
         },
         "right": {
-          "title": "Large pack",
+          "title": "Large package",
           "points": [
-            "20 oz",
+            "20 ounces",
             "$4.00"
           ]
         }
@@ -46,7 +46,7 @@
       "visual": {
         "kind": "formula",
         "lines": [
-          "Unit price = Price ÷ Quantity"
+          "Unit price = Price ÷ Ounces"
         ]
       }
     },
@@ -56,7 +56,8 @@
       "visual": {
         "kind": "formula",
         "lines": [
-          "$3.00 ÷ 12 oz = 25¢ per oz"
+          "$3.00 ÷ 12 ounces",
+          "= 25 cents per ounce"
         ]
       }
     },
@@ -66,7 +67,8 @@
       "visual": {
         "kind": "formula",
         "lines": [
-          "$4.00 ÷ 20 oz = 20¢ per oz"
+          "$4.00 ÷ 20 ounces",
+          "= 20 cents per ounce"
         ]
       }
     },
@@ -78,15 +80,15 @@
         "left": {
           "title": "Before",
           "points": [
-            "16 oz for $4.00",
-            "25¢ per oz"
+            "16 ounces for $4.00",
+            "25 cents per ounce"
           ]
         },
         "right": {
           "title": "After downsizing",
           "points": [
-            "14 oz for $4.00",
-            "≈ 28.6¢ per oz"
+            "14 ounces for $4.00",
+            "≈ 28.6 cents per ounce"
           ]
         }
       }
@@ -99,14 +101,14 @@
         "left": {
           "title": "Shelf label A",
           "points": [
-            "$0.25 per oz"
+            "$0.25 per ounce"
           ]
         },
         "right": {
           "title": "Shelf label B",
           "points": [
-            "$3.20 per lb",
-            "= 20¢ per oz"
+            "$3.20 per pound",
+            "= 20 cents per ounce"
           ]
         }
       }
@@ -116,14 +118,14 @@
       "visual_intent": "shopping cart checklist",
       "visual": {
         "kind": "bars",
-        "title": "Price per ounce",
+        "title": "Cents per ounce",
         "items": [
           [
-            "12 oz pack",
+            "12-ounce package",
             25
           ],
           [
-            "20 oz pack",
+            "20-ounce package",
             20
           ]
         ],

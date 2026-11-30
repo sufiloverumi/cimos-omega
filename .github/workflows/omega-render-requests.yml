@@ -1,8 +1,9 @@
 # Commit-to-render route for agents that can write files but cannot call workflow_dispatch (ChatGPT's connector).
 # PRODUCE ONLY: no secrets, no R2, no Buffer, no publishing. Delivery/scheduling stay in omega-pilot.yml (manual, named approval).
-# Trigger: a NEW or changed JSON file under ops/render-requests/ pushed to main. Inert on every other branch.
+# Trigger: a NEWLY ADDED JSON file under ops/render-requests/ pushed to main. Inert on every other branch; edits do nothing.
 # Same engine as omega-pilot produce (job_spec validate -> Kokoro preflight -> produce_one produce). One render at a time.
-# Idempotent: a content_id that already has a live produced-<content_id>-* artifact is skipped, never re-rendered.
+# Owner controls (repository variables, admin-only): OMEGA_RENDER_ENABLED=true and OMEGA_RENDER_MONTHLY_CAP=<videos/month>.
+# Duplicate prevention survives artifact expiry: successful "produce <CONTENT_ID>" jobs in run history are never re-run.
 name: OMEGA Render Requests (produce only)
 on:
   push:
@@ -29,21 +30,39 @@ jobs:
         with:
           fetch-depth: 2
       - id: r
-        name: Resolve request files into render jobs (refusals and skips are printed, never silent)
+        name: Resolve request files (budget, duplicates and refusals are printed, never silent)
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
+          RENDER_ENABLED: ${{ vars.OMEGA_RENDER_ENABLED }}
+          MONTHLY_CAP: ${{ vars.OMEGA_RENDER_MONTHLY_CAP }}
           PYTHONPATH: src
         run: |
           set -euo pipefail
           if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then base="$BEFORE"; else base="HEAD~1"; fi
-          mapfile -t changed < <(git diff --name-only --diff-filter=AM "$base" HEAD -- 'ops/render-requests/*.json')
-          done=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
+          mapfile -t added < <(git diff --name-only --diff-filter=A "$base" HEAD -- 'ops/render-requests/*.json')
+          # durable history: previous runs of THIS workflow and their job names/conclusions (bounded to 300 runs)
+          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-render-requests.yml/runs?per_page=100" --paginate \
+             --jq ".workflow_runs[] | select(.id != ${GITHUB_RUN_ID}) | [.id, .created_at] | @tsv" | head -300 > runs.tsv
+          python - <<'PY'
+          import json, subprocess, os
+          out = []
+          for line in open("runs.tsv"):
+              if not line.strip():
+                  continue
+              rid, created = line.strip().split("\t")
+              jobs = json.loads(subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{rid}/jobs?per_page=100",
+                                                "--jq", "[.jobs[] | {name, conclusion}]"], capture_output=True, text=True, check=True).stdout or "[]")
+              out.append({"created_at": created, "jobs": jobs})
+          json.dump(out, open("history.json", "w"))
+          PY
+          live=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
                    --jq '.artifacts[] | select(.expired==false) | .name' | sed -n 's/^produced-\([A-Z]\{3\}-[0-9]\{8\}-[0-9]\{3\}\)-.*/\1/p' | sort -u | paste -sd, -)
-          python -m cimos_control.render_request resolve --changed "${changed[@]}" --done-content-ids "${done}" > resolved.json
+          python -m cimos_control.render_request resolve --added "${added[@]}" --history history.json --live-produced "${live}" \
+                 --enabled "${RENDER_ENABLED}" --monthly-cap "${MONTHLY_CAP}" --month "$(date -u +%Y-%m)" > resolved.json
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json; r=json.load(open("resolved.json"))
+          import json; r = json.load(open("resolved.json"))
           print("### Render requests"); print("```json"); print(json.dumps(r, indent=2)); print("```")
           PY
           echo "matrix=$(python -c 'import json;print(json.dumps({"include":json.load(open("resolved.json"))["include"]}))')" >> "$GITHUB_OUTPUT"
@@ -55,13 +74,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      - name: Fail visibly for malformed requests (valid jobs in the same push still render)
+      - name: Fail visibly for refused requests (valid jobs in the same push still render)
         run: echo "::error::${{ needs.resolve.outputs.refused }} render request(s) refused; see the resolve job summary" && exit 1
   produce:
+    name: produce ${{ matrix.content_id }}
     needs: resolve
     if: needs.resolve.outputs.count != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 12        # hard per-video ceiling; canary evidence is about 2 min per video
     strategy:
       fail-fast: false          # one failed video never stops the others
       max-parallel: 1           # one render at a time, globally serialized by the concurrency group
@@ -70,6 +90,9 @@ jobs:
       JOB_PATH: ${{ matrix.job }}
       CIMOS_KOKORO_MODEL_PATH: kokoro-v1.0.onnx
       CIMOS_KOKORO_VOICES_PATH: voices-v1.0.bin
+      # Pinned from the 2026-11-30 download (model loads in onnxruntime; 54 voices incl. af_heart/af_sarah). Override via repo vars.
+      KOKORO_ONNX_SHA256: ${{ vars.KOKORO_ONNX_SHA256 || 'beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a' }}
+      KOKORO_VOICES_SHA256: ${{ vars.KOKORO_VOICES_SHA256 || 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d' }}
       PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4
@@ -85,9 +108,7 @@ jobs:
           python -m pip install -e . kokoro-onnx==0.6.1 soundfile==0.14.0
           curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
           curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
-          sha256sum kokoro-v1.0.onnx voices-v1.0.bin | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ -n "${{ vars.KOKORO_ONNX_SHA256 }}" ]; then echo "${{ vars.KOKORO_ONNX_SHA256 }}  kokoro-v1.0.onnx" | sha256sum -c; fi
-          if [ -n "${{ vars.KOKORO_VOICES_SHA256 }}" ]; then echo "${{ vars.KOKORO_VOICES_SHA256 }}  voices-v1.0.bin" | sha256sum -c; fi
+          printf '%s  kokoro-v1.0.onnx\n%s  voices-v1.0.bin\n' "$KOKORO_ONNX_SHA256" "$KOKORO_VOICES_SHA256" | sha256sum -c | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Validate job and Kokoro preflight (fail before any rendering)
         shell: bash
         run: |
@@ -98,23 +119,39 @@ jobs:
       - name: Produce (narrate, render, technical + audio QA, editorial HOLD)
         shell: bash
         run: python -m cimos_control.produce_one produce --job job.json --out produced/item
+      - name: Verify QA before this counts as produced (failed QA can never be named produced-*)
+        shell: bash
+        env:
+          EXPECT_CID: ${{ matrix.content_id }}
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          r = json.load(open("produced/item/record.json")); q = r.get("qa", {})
+          ok = (r.get("status") == "HOLD_EDITORIAL_REVIEW" and q.get("verdict") == "ELIGIBLE_FOR_EDITORIAL_REVIEW"
+                and q.get("final_av", {}).get("final_av_qa_status") == "FINAL_AV_QA_PASS"
+                and (q.get("audio_qa") or {}).get("status") in ("PASS", "WARN") and r.get("content_id") == os.environ["EXPECT_CID"])
+          print("QA_VERIFIED" if ok else f"QA_NOT_VERIFIED status={r.get('status')} verdict={q.get('verdict')}")
+          sys.exit(0 if ok else 1)
+          PY
       - name: Evidence summary (record, hash, measurements)
         if: always()
         shell: bash
+        env:
+          EXPECT_CID: ${{ matrix.content_id }}
         run: |
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, os
           p = "produced/item/record.json"
-          print("### ${{ matrix.content_id }}")
+          print("### " + os.environ["EXPECT_CID"])
           if os.path.exists(p):
               r = json.load(open(p)); q = r.get("qa", {})
               print("```json"); print(json.dumps({"status": r.get("status"), "sha256": r.get("sha256"), "bytes": r.get("bytes"),
                     "duration_s": r.get("duration_s"), "verdict": q.get("verdict"), "final_av": q.get("final_av"),
                     "audio_qa": q.get("audio_qa"), "metrics": r.get("metrics"), "narration": r.get("narration")}, indent=2)); print("```")
           else:
-              print("NO RECORD: see checkpoint.json in the artifact for the failed step")
+              print("NO RECORD: see checkpoint.json in the failed-* artifact for the failed step")
           PY
-      - name: Preserve for editorial review (7 days; about 6-7 MB per video)
+      - name: Preserve for editorial review (7 days; about 5-7 MB per video)
         if: success()
         uses: actions/upload-artifact@v4
         with:
@@ -133,5 +170,6 @@ jobs:
           path: |
             produced/item/checkpoint.json
             produced/item/record.json
+            produced/item/video.mp4
           retention-days: 7
           if-no-files-found: ignore

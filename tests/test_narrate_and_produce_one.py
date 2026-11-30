@@ -121,3 +121,39 @@ def test_voice_qa_failure_stops_before_render(tmp_path):
     jp = tmp_path / "j.json"; jp.write_text(json.dumps(job()))
     res = po.produce(jp, tmp_path / "o", fake_deps(voice_qa=lambda p: SimpleNamespace(passed=False, duration_seconds=1.0)))
     assert res["status"] == "STOPPED_FAILED" and not (tmp_path / "o" / "video.mp4").exists()
+
+
+# --- one bounded Kokoro re-narration when the first take misses the 50-59 s window -------------------------------
+def _speed_case(tmp_path, durations, monkeypatch):
+    import dataclasses, json, os
+    from cimos_control import produce_one as po2
+    calls = []
+    def narrator(script, wav, key):
+        calls.append(float(os.environ.get("CIMOS_KOKORO_SPEED", "0.92"))); wav.write_bytes(b"x"); return {"source": "kokoro"}
+    seq = iter(durations)
+    def vqa(w):
+        return type("V", (), {"passed": True, "duration_seconds": next(seq)})()
+    d = dataclasses.replace(po2.Deps(), narrator=narrator, voice_qa=vqa)
+    job = tmp_path / "j.json"
+    j = json.loads(Path("omega-one/batch-18-2026-11-30/jobs/FAC-20261120-001.json").read_text())
+    job.write_text(json.dumps(j))
+    monkeypatch.delenv("CIMOS_KOKORO_SPEED", raising=False)
+    out = po2.produce(job, tmp_path / "o", d)
+    ck = json.loads((tmp_path / "o" / "checkpoint.json").read_text())
+    return calls, ck, os.environ.get("CIMOS_KOKORO_SPEED")
+
+
+def test_long_first_take_is_renarrated_faster_once(tmp_path, monkeypatch):
+    calls, ck, env = _speed_case(tmp_path, [62.0, 55.0], monkeypatch)
+    assert calls[0] == 0.92 and calls[1] == round(0.92 * 62 / 54.5, 3) and len(calls) == 2
+    assert ck["steps"]["narrate"]["data"]["speed_adjusted"]["first_duration_s"] == 62.0 and env is None   # env restored
+
+
+def test_speed_is_clamped_and_still_fails_closed(tmp_path, monkeypatch):
+    calls, ck, _ = _speed_case(tmp_path, [80.0, 70.0], monkeypatch)
+    assert calls[1] == 1.10 and ck["steps"]["narrate"]["status"] == "FAILED" and "OUTSIDE_50_59" in ck["steps"]["narrate"]["error"]
+
+
+def test_in_range_first_take_is_not_renarrated(tmp_path, monkeypatch):
+    calls, ck, _ = _speed_case(tmp_path, [54.0], monkeypatch)
+    assert calls == [0.92] and "speed_adjusted" not in ck["steps"]["narrate"]["data"]

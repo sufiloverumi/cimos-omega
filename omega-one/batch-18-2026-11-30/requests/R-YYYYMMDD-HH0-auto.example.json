@@ -1,0 +1,8 @@
+{
+  "request_id": "R-20261201-140",
+  "phase": "produce",
+  "requested_by": "ChatGPT hourly automation",
+  "max_jobs": 6,
+  "jobs": "AUTO",
+  "notes": "Hourly: ChatGPT commits a NEW file named R-<UTC date>-<HH>0-auto.json (HH = UTC hour, last digit 0-9 for retries). AUTO picks the next eligible jobs, FIFO per channel, balanced across channels; already-produced IDs are skipped."
+}

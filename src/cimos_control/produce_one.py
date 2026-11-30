@@ -76,6 +76,25 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
         vq = deps.voice_qa(wav)
         if not vq.passed:
             raise RuntimeError(f"VOICE_QA_FAILED {vq}")
+        if voice_wav is None and not 50.0 <= vq.duration_seconds <= 59.0:
+            # ONE bounded re-narration: Kokoro length scales ~1/speed, so aim for 54.5 s, clamped to the allowed 0.80-1.10 range.
+            prior = os.environ.get("CIMOS_KOKORO_SPEED")
+            old = float(prior or "0.92")
+            new = round(min(1.10, max(0.80, old * vq.duration_seconds / 54.5)), 3)
+            if new != old:
+                os.environ["CIMOS_KOKORO_SPEED"] = str(new)
+                try:
+                    info = deps.narrator(job["script"], wav, job["channel_key"])
+                finally:   # restore exactly what was there (unset stays unset)
+                    if prior is None:
+                        os.environ.pop("CIMOS_KOKORO_SPEED", None)
+                    else:
+                        os.environ["CIMOS_KOKORO_SPEED"] = prior
+                first = round(vq.duration_seconds, 2)
+                vq = deps.voice_qa(wav)
+                if not vq.passed:
+                    raise RuntimeError(f"VOICE_QA_FAILED_AFTER_SPEED_ADJUST {vq}")
+                info = {**info, "speed_adjusted": {"from": old, "to": new, "first_duration_s": first}}
         if not 50.0 <= vq.duration_seconds <= 59.0:   # fail before spending render time on a video that cannot pass the 50-60 s gate
             raise RuntimeError(f"VOICE_DURATION_{vq.duration_seconds:.1f}s_OUTSIDE_50_59: shorten/lengthen the script or set CIMOS_KOKORO_SPEED (default 0.92)")
         return {**info, "voice_duration_s": round(vq.duration_seconds, 2)}

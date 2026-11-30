@@ -69,3 +69,5 @@ V = {
   C("Metal",["Good conductor","Heat leaves fast"],"Wood",["Poor conductor","Heat leaves slowly"]),K("Thermal conductivity","Ability to store heat","Contact and temperature difference"),
   C("Colder than hand",["Metal feels colder"],"Hotter than hand",["Metal feels hotter"]),N("Rate","touch senses how fast heat moves, not temperature")],
 }
+
+# 2026-11-30 revision: MON-20261120-003 on-screen wording uses 'ounce(s)' to match the narration (see the job file).
