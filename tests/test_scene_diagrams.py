@@ -65,3 +65,20 @@ def test_all_batch_18_scenes_have_valid_diagrams_and_safe_captions(tmp_path):
 def test_diagram_caption_band_is_below_the_panel_and_inside_safe_zone():
     from cimos_control.fallback_render import SAFE_BOTTOM
     assert sd.BOTTOM + 30 < sd.CAPTION_TOP - 24 and sd.CAPTION_TOP + 3 * 84 + 8 <= SAFE_BOTTOM
+
+
+def test_build_up_stages_cut_between_elements_and_end_on_the_full_diagram(tmp_path):
+    from PIL import Image
+
+    from cimos_control.scene_diagrams import render_diagram
+    cases = {"flow": ({"kind": "flow", "steps": ["a", "b", "c"]}, 3), "checklist": ({"kind": "checklist", "items": ["x", "y"]}, 2),
+             "compare": ({"kind": "compare", "left": {"title": "L", "points": ["p"]}, "right": {"title": "R", "points": ["q"]}}, 2),
+             "number": ({"kind": "number", "value": "9%", "label": "less dense"}, 2)}
+    for name, (v, n) in cases.items():
+        out = tmp_path / f"{name}.png"
+        paths = render_diagram("DAAS-FACTS", v, 0, 3, out, stages=True)
+        assert len(paths) == n and paths[-1] == out and all(p.is_file() for p in paths), name
+        imgs = [Image.open(p).convert("L") for p in paths]
+        ink = [sum(1 for px in im.tobytes() if px > 200) for im in imgs]
+        assert ink == sorted(ink) and ink[0] < ink[-1], (name, ink)            # each stage adds content, never removes
+    assert render_diagram("DAAS-FACTS", {"kind": "flow", "steps": ["a", "b"]}, 0, 1, tmp_path / "plain.png") == [tmp_path / "plain.png"]

@@ -65,9 +65,10 @@ def audio_duration(voice: Path) -> float:
 
 
 def render(scenes: list[dict], voice: Path, out: Path, *, channel_key: str, work: Path, preset: str = "veryfast",
-           durations: list[float] | None = None, motion: str = "zoom") -> dict:
+           durations: list[float] | None = None, motion: str = "zoom", reveal: bool = True) -> dict:
     """scenes: [{"text": "...", "visual_intent": "..."}]. durations: per-scene seconds aligned to the narration (default: equal split).
-    motion: "zoom" (default, unchanged) or "pan" (about 25 % faster to encode, files about 4x smaller; slightly plainer movement)."""
+    motion: "zoom" (default, unchanged) or "pan" (about 25 % faster to encode, files about 4x smaller; slightly plainer movement).
+    reveal: diagram scenes build up one element at a time over the first 60 % of the scene, then hold the full diagram."""
     if not scenes:
         raise ValueError("NO_SCENES")
     if not voice.is_file():
@@ -81,30 +82,41 @@ def render(scenes: list[dict], voice: Path, out: Path, *, channel_key: str, work
         raise ValueError("MOTION_MUST_BE_ZOOM_OR_PAN")
     cmd = ["ffmpeg", "-v", "error", "-y"]
     chains = []
+    n_in = 0
     safe = True
     for i, sc in enumerate(scenes):
         png, cap = work / f"scene{i}.png", work / f"scene{i}.caption.png"
         diagram = bool(sc.get("visual"))
         if diagram:   # topic-specific explanatory diagram drawn from the job's own data
-            render_diagram(channel_key, sc["visual"], i, len(scenes), png, sc.get("visual_intent", ""))
+            pngs = render_diagram(channel_key, sc["visual"], i, len(scenes), png, sc.get("visual_intent", ""), stages=reveal)
         else:
-            generate_scene_image(channel_key, sc["visual_intent"], i, png)
+            generate_scene_image(channel_key, sc["visual_intent"], i, png); pngs = [png]
         safe = _caption(cap, sc["text"], CAPTION_TOP if diagram else None) and safe
         per = durs[i]; frames = max(2, round(per * 30))
-        bg, ov = 2 * i, 2 * i + 1   # inputs: background image, then its static caption layer
-        cmd += ["-loop", "1", "-framerate", "30", "-t", f"{per:.3f}", "-i", str(png),
-                "-i", str(cap)]   # caption: ONE decoded frame, held by overlay (eof_action=repeat); no per-frame PNG decode
+        # build-up: stage k shows for an equal share of the first 60 % of the scene, the full diagram holds the rest
+        step = round(per * 30 * 0.6 / len(pngs)) if len(pngs) > 1 else 0
+        lens = [step] * (len(pngs) - 1) + [frames - step * (len(pngs) - 1)]
+        first = n_in
+        for img, nf in zip(pngs, lens):
+            cmd += ["-loop", "1", "-framerate", "30", "-t", f"{nf / 30:.4f}", "-i", str(img)]
+        cmd += ["-i", str(cap)]   # caption: ONE decoded frame, held by overlay (eof_action=repeat); no per-frame PNG decode
+        ov = first + len(pngs); n_in = ov + 1
+        if len(pngs) > 1:
+            src = "".join(f"[{first + k}:v]" for k in range(len(pngs))) + f"concat=n={len(pngs)}:v=1:a=0[b{i}];[b{i}]"
+        else:
+            src = f"[{first}:v]"
         if diagram:            # gentle CENTRED push-in (1.00 -> 1.08): stays inside the 90 px margins, so nothing is cropped
-            move = f"[{bg}:v]zoompan=z='1+0.08*on/{frames}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps=30,setsar=1[m{i}]"
+            move = f"{src}zoompan=z='1+0.08*on/{frames}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps=30,setsar=1[m{i}]"
         elif motion == "zoom":   # slow zoom keeps every scene in motion so freeze detection passes
-            move = f"[{bg}:v]zoompan=z='1+0.25*on/{frames}':x='(iw-iw/zoom)*on/{frames}':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps=30,setsar=1[m{i}]"
+            move = f"{src}zoompan=z='1+0.25*on/{frames}':x='(iw-iw/zoom)*on/{frames}':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps=30,setsar=1[m{i}]"
         else:                  # pre-scale once, then a cheap crop pan (no per-frame resampling)
-            move = f"[{bg}:v]scale=1296:2304:flags=bilinear,crop=1080:1920:x='(iw-1080)*t/{per:.3f}':y='(ih-1920)/2',setsar=1,fps=30[m{i}]"
+            move = f"{src}scale=1296:2304:flags=bilinear,crop=1080:1920:x='(iw-1080)*t/{per:.3f}':y='(ih-1920)/2',setsar=1,fps=30[m{i}]"
         chains.append(move + f";[m{i}][{ov}:v]overlay=0:0:eof_action=repeat,setsar=1[v{i}]")   # caption above the motion, never moved
     cmd += ["-i", str(voice)]
+    voice_in = n_in
     graph = ";".join(chains) + ";" + "".join(f"[v{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=1:a=0[v]"
-    cmd += ["-filter_complex", graph, "-map", "[v]", "-map", f"{2 * len(scenes)}:a", "-r", "30", "-c:v", "libx264", "-preset", preset,
-            "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-shortest", "-movflags", "+faststart", str(out)]
+    cmd += ["-filter_complex", graph, "-map", "[v]", "-map", f"{voice_in}:a", "-r", "30", "-c:v", "libx264", "-preset", preset,
+            "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
     return {"output": str(out), "scenes": len(scenes), "target_duration_s": round(total, 2), "scene_seconds": [round(d, 2) for d in durs], "motion": motion,
             "status": "HOLD_EDITORIAL_REVIEW_REQUIRED", "caption_safe_zone": "PASS" if safe else "FAIL"}

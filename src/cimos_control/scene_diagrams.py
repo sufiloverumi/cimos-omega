@@ -213,7 +213,32 @@ def _checklist(d, v, ink, accent, light):
 DRAW = {"number": _number, "bars": _bars, "formula": _formula, "flow": _flow, "compare": _compare, "timeline": _timeline, "checklist": _checklist}
 
 
-def render_diagram(channel_key: str, visual: dict, index: int, total: int, output_path: Path, intent: str = "") -> None:
+def _reveal_cuts(d, v) -> tuple[str, list[float]]:
+    """Where the diagram is cut for a step-by-step build: ("y"|"x", cut positions). Each cut ends one stage; the last stage
+    is the full diagram. Cuts fall between elements (never through a box), using the same geometry as the drawing code."""
+    k = v["kind"]
+    if k == "flow":
+        n = len(v["steps"]); bh = min(140, (BOTTOM - TOP - 60 * (n - 1)) / n); gap = (BOTTOM - TOP - n * bh) / max(1, n - 1)
+        return "y", [TOP + i * (bh + gap) - 2 for i in range(1, n)]
+    if k == "checklist":
+        n = len(v["items"]); return "y", [TOP + i * (BOTTOM - TOP) / n for i in range(1, n)]
+    if k == "bars":
+        n = len(v["items"]); band = (BOTTOM - (TOP + 90)) / n
+        return "y", [TOP + 90 + i * band for i in range(1, n)]
+    if k == "formula":
+        n = len(v["lines"]); gap = (BOTTOM - TOP) / (n + 1)
+        return "y", [TOP + gap * i + 62 for i in range(1, n)]
+    if k == "number":
+        return "y", [BOTTOM - 185]
+    if k == "compare":
+        return "x", [W // 2]
+    return "y", []          # timeline: one piece
+
+
+def render_diagram(channel_key: str, visual: dict, index: int, total: int, output_path: Path, intent: str = "",
+                   stages: bool = False) -> list[Path]:
+    """Draws the diagram to output_path. With stages=True also writes output_path.stageN.png build-up frames (first element
+    only, then one more each time; the full diagram is output_path itself) and returns all paths in display order."""
     p, a, s = scene_palette(channel_key, intent or visual["kind"], index)
     img = _gradient_image((W, H), tuple(max(0, c // 2) for c in p), tuple(max(0, c // 5) for c in p)).convert("RGBA")
     d = ImageDraw.Draw(img)
@@ -221,7 +246,6 @@ def render_diagram(channel_key: str, visual: dict, index: int, total: int, outpu
     accent = tuple(min(255, c + 70) for c in a)
     light = tuple(min(255, 150 + c // 3) for c in s)
     _panel(d, accent, light)
-    DRAW[visual["kind"]](d, visual, ink, accent, light)
     # footer: channel identity + scene progress (consistent branding across all six channels)
     name = CHANNEL_NAMES.get(channel_key, channel_key)
     _center(d, 1640, name, font(40, True), ink)
@@ -229,4 +253,18 @@ def render_diagram(channel_key: str, visual: dict, index: int, total: int, outpu
     for i in range(total):
         r = 11 if i == index else 7
         d.ellipse((cx + i * 44 - r, 1725 - r, cx + i * 44 + r, 1725 + r), fill=accent if i == index else light)
+    base = img.copy()
+    DRAW[visual["kind"]](d, visual, ink, accent, light)
     img.convert("RGB").save(output_path, format="PNG", optimize=True)
+    if not stages:
+        return [output_path]
+    axis, cuts = _reveal_cuts(d, visual)
+    out = []
+    for i, c in enumerate(cuts):
+        c = round(c); st = base.copy()
+        box = (0, 0, W, c) if axis == "y" else (0, 0, c, H)
+        st.paste(img.crop(box), box[:2])
+        sp = output_path.with_name(f"{output_path.stem}.stage{i}.png")
+        st.convert("RGB").save(sp, format="PNG", optimize=True)
+        out.append(sp)
+    return out + [output_path]
