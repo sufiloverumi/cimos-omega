@@ -247,3 +247,13 @@ def test_reconcile_flags_credential_problem_from_anchored_status_only():
     out = bp.reconcile_scheduled(ledger, bp.Deps(get_post=f.get_post), save=lambda l: None)
     assert out["credential_problem"] is True and out["unknown"] == ["k"]
     assert ledger["items"]["k"]["state"] == pl.SUBMITTED  # lookup failure never changes state
+
+
+def test_intent_durably_records_approval_and_delivery_url_before_the_call():
+    r = rec(editorial={"approved": True, "by": "Editor Name", "at": "2026-12-01T18:00:00+00:00", "sha256": "a" * 64})
+    d = due()
+    out, ledger, saves = run(r=r, fake=Fake(post=good_post(due())), d=d)
+    first = next(iter(saves[0]["items"].values()))           # the INTENT save, before Buffer was called
+    assert first["state"] == pl.INTENT and first["media_url"] == "https://pub.example/v.mp4"
+    assert first["approved_by"] == "Editor Name" and first["approved_at"] == "2026-12-01T18:00:00+00:00"
+    assert out["status"] == "SCHEDULED_VERIFIED"

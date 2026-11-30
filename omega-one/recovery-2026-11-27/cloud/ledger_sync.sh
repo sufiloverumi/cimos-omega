@@ -32,6 +32,11 @@ case "${1:-}" in
     cd ledger
     git add publish_ledger.json production_ledger.json
     git diff --cached --quiet && exit 0
+    # derived handover view (state.json): regenerated only when a ledger changed; never blocks the ledger push
+    if PYTHONPATH=../src python3 -m cimos_control.ops_state --production production_ledger.json --publish publish_ledger.json \
+         --registry ../omega-one/recovery-2026-11-27/channels/six_channel_registry.json \
+         $(for m in ../omega-one/batch-*/batch_*_jobs_manifest.json; do [ -f "$m" ] && printf -- '--manifest %s ' "$m"; done) \
+         --out state.json; then git add state.json; else echo "state.json not refreshed (ledger push continues)" >&2; fi
     git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "ledger: ${GITHUB_RUN_ID:-local} $(date -u +%FT%TZ)"
     git push -q origin "HEAD:$BR"
     ;;

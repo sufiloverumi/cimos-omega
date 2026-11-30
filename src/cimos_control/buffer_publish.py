@@ -166,7 +166,9 @@ def schedule(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
     if confirm != want:
         return {"status": "REFUSED", "problems": [f"CONFIRMATION_MISMATCH expected: {want}"]}
     k = pl.begin(ledger, channel_key=record["channel_key"], content_id=record["content_id"], media_sha256=record["sha256"])
-    ledger["items"][k]["due_at"] = iso(due_at)
+    ed = record.get("editorial") or {}
+    ledger["items"][k].update(due_at=iso(due_at), media_url=record["delivery"]["media_url"],   # durable trace: the
+                              approved_by=ed.get("by"), approved_at=ed.get("at"))              # artifacts expire
     save(ledger)                                       # INTENT is durable BEFORE the provider call
     try:
         res = (deps.call(query) or {}).get("createPost") or {}
