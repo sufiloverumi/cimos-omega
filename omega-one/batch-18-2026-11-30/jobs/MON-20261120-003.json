@@ -21,31 +21,115 @@
   "scenes": [
     {
       "text": "Is bigger really cheaper?",
-      "visual_intent": "two package sizes on a shelf"
+      "visual_intent": "two package sizes on a shelf",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Small pack",
+          "points": [
+            "12 oz",
+            "$3.00"
+          ]
+        },
+        "right": {
+          "title": "Large pack",
+          "points": [
+            "20 oz",
+            "$4.00"
+          ]
+        }
+      }
     },
     {
       "text": "Same unit, fair comparison",
-      "visual_intent": "per-ounce label highlight"
+      "visual_intent": "per-ounce label highlight",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Unit price = Price ÷ Quantity"
+        ]
+      }
     },
     {
       "text": "$3 ÷ 12 oz = 25¢/oz",
-      "visual_intent": "small package calculation"
+      "visual_intent": "small package calculation",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$3.00 ÷ 12 oz = 25¢ per oz"
+        ]
+      }
     },
     {
       "text": "$4 ÷ 20 oz = 20¢/oz",
-      "visual_intent": "large package calculation"
+      "visual_intent": "large package calculation",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$4.00 ÷ 20 oz = 20¢ per oz"
+        ]
+      }
     },
     {
       "text": "Spot shrinking packages",
-      "visual_intent": "package downsizing illustration"
+      "visual_intent": "package downsizing illustration",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "16 oz for $4.00",
+            "25¢ per oz"
+          ]
+        },
+        "right": {
+          "title": "After downsizing",
+          "points": [
+            "14 oz for $4.00",
+            "≈ 28.6¢ per oz"
+          ]
+        }
+      }
     },
     {
       "text": "Watch for mixed units",
-      "visual_intent": "per ounce versus per pound labels"
+      "visual_intent": "per ounce versus per pound labels",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Shelf label A",
+          "points": [
+            "$0.25 per oz"
+          ]
+        },
+        "right": {
+          "title": "Shelf label B",
+          "points": [
+            "$3.20 per lb",
+            "= 20¢ per oz"
+          ]
+        }
+      }
     },
     {
       "text": "Price plus your real needs",
-      "visual_intent": "shopping cart checklist"
+      "visual_intent": "shopping cart checklist",
+      "visual": {
+        "kind": "bars",
+        "title": "Price per ounce",
+        "items": [
+          [
+            "12 oz pack",
+            25
+          ],
+          [
+            "20 oz pack",
+            20
+          ]
+        ],
+        "unit": "¢",
+        "highlight": 1
+      }
     }
   ],
   "sources": [

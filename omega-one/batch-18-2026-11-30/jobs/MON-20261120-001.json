@@ -21,31 +21,101 @@
   "scenes": [
     {
       "text": "How much emergency cash?",
-      "visual_intent": "empty emergency jar"
+      "visual_intent": "empty emergency jar",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Arbitrary target",
+          "points": [
+            "A round number"
+          ]
+        },
+        "right": {
+          "title": "Essentials-based",
+          "points": [
+            "Your real monthly costs"
+          ]
+        }
+      }
     },
     {
       "text": "Start with essentials",
-      "visual_intent": "housing food utilities icons"
+      "visual_intent": "housing food utilities icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Housing",
+          "Food",
+          "Utilities",
+          "Insurance",
+          "Transportation"
+        ]
+      }
     },
     {
       "text": "Rule of thumb: 3–6 months",
-      "visual_intent": "calendar months stacked"
+      "visual_intent": "calendar months stacked",
+      "visual": {
+        "kind": "number",
+        "value": "3–6 months",
+        "label": "of essential expenses: a common rule of thumb"
+      }
     },
     {
       "text": "$2,000 × 3 = $6,000",
-      "visual_intent": "calculator showing 6,000"
+      "visual_intent": "calculator showing 6,000",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$2,000 × 3 = $6,000"
+        ]
+      }
     },
     {
       "text": "Learn from past surprises",
-      "visual_intent": "past bills timeline"
+      "visual_intent": "past bills timeline",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Car repair",
+          "Medical bill",
+          "Home repair"
+        ]
+      }
     },
     {
       "text": "Start small, automate",
-      "visual_intent": "automatic transfer arrows"
+      "visual_intent": "automatic transfer arrows",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Start small",
+          "Automatic transfers",
+          "Grow toward your target"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Safe and accessible first",
-      "visual_intent": "savings account with lock"
+      "visual_intent": "savings account with lock",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Emergency fund",
+          "points": [
+            "Accessible",
+            "Stable value"
+          ]
+        },
+        "right": {
+          "title": "Investments",
+          "points": [
+            "Can fluctuate",
+            "May take time to sell"
+          ]
+        }
+      }
     }
   ],
   "sources": [

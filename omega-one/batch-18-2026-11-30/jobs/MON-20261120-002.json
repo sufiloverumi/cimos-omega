@@ -21,31 +21,106 @@
   "scenes": [
     {
       "text": "On time but still charged?",
-      "visual_intent": "credit card statement with interest"
+      "visual_intent": "credit card statement with interest",
+      "visual": {
+        "kind": "number",
+        "value": "Interest?",
+        "label": "possible even when you pay on time"
+      }
     },
     {
       "text": "Pay in full by the due date",
-      "visual_intent": "due date calendar"
+      "visual_intent": "due date calendar",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Statement closes",
+          "Grace period",
+          "Full balance paid by due date",
+          "No purchase interest"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Not every card offers one",
-      "visual_intent": "card terms document"
+      "visual_intent": "card terms document",
+      "visual": {
+        "kind": "number",
+        "value": "Optional",
+        "label": "issuers don't have to offer one; most do on purchases"
+      }
     },
     {
       "text": "Carrying a balance changes it",
-      "visual_intent": "balance carried forward arrow"
+      "visual_intent": "balance carried forward arrow",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Paid in full",
+          "points": [
+            "Grace period applies"
+          ]
+        },
+        "right": {
+          "title": "Balance carried",
+          "points": [
+            "Interest on the unpaid balance"
+          ]
+        }
+      }
     },
     {
       "text": "Can be lost for two months",
-      "visual_intent": "two calendar months crossed"
+      "visual_intent": "two calendar months crossed",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Miss a full payment",
+          "Lose grace this month",
+          "and the next month"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Cash advances: interest now",
-      "visual_intent": "cash advance warning"
+      "visual_intent": "cash advance warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Purchases",
+          "points": [
+            "Usually a grace period"
+          ]
+        },
+        "right": {
+          "title": "Cash advances",
+          "points": [
+            "Interest from the transaction date"
+          ]
+        }
+      }
     },
     {
       "text": "Minimum avoids late, not interest",
-      "visual_intent": "minimum payment versus full payment"
+      "visual_intent": "minimum payment versus full payment",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Minimum payment",
+          "points": [
+            "Avoids a missed payment",
+            "Interest can still apply"
+          ]
+        },
+        "right": {
+          "title": "Full payment",
+          "points": [
+            "Avoids purchase interest, with a grace period"
+          ]
+        }
+      }
     }
   ],
   "sources": [

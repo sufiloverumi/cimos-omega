@@ -21,31 +21,89 @@
   "scenes": [
     {
       "text": "Did your money really grow?",
-      "visual_intent": "statement with a growth arrow"
+      "visual_intent": "statement with a growth arrow",
+      "visual": {
+        "kind": "number",
+        "value": "+5%",
+        "label": "on the statement, but what can it buy?"
+      }
     },
     {
       "text": "5% gain, 3% inflation",
-      "visual_intent": "two bars compared"
+      "visual_intent": "two bars compared",
+      "visual": {
+        "kind": "bars",
+        "title": "One year",
+        "items": [
+          [
+            "Nominal gain",
+            5
+          ],
+          [
+            "Inflation",
+            3
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
     },
     {
       "text": "Real return: about 2%",
-      "visual_intent": "purchasing power bar"
+      "visual_intent": "purchasing power bar",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 2%",
+        "label": "approximate real return: 5% − 3%"
+      }
     },
     {
       "text": "Exact: 1.05 ÷ 1.03 − 1",
-      "visual_intent": "Fisher equation on screen"
+      "visual_intent": "Fisher equation on screen",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Real = (1 + n) ÷ (1 + i) − 1",
+          "1.05 ÷ 1.03 − 1 ≈ 1.94%"
+        ]
+      }
     },
     {
       "text": "2% gain, 3% inflation = loss",
-      "visual_intent": "shrinking purchasing power bar"
+      "visual_intent": "shrinking purchasing power bar",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "1.02 ÷ 1.03 − 1 ≈ −0.97%",
+          "Purchasing power fell"
+        ]
+      }
     },
     {
       "text": "Taxes and fees take more",
-      "visual_intent": "deductions waterfall"
+      "visual_intent": "deductions waterfall",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Nominal return",
+          "Minus taxes and fees",
+          "Minus inflation",
+          "What you keep"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Think in purchasing power",
-      "visual_intent": "shopping basket over time"
+      "visual_intent": "shopping basket over time",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Compare returns after inflation",
+          "Account for taxes and fees",
+          "Use your own spending basket"
+        ]
+      }
     }
   ],
   "sources": [

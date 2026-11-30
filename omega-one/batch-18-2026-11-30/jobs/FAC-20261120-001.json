@@ -21,31 +21,100 @@
   "scenes": [
     {
       "text": "Why does ice float?",
-      "visual_intent": "ice cube floating in a glass"
+      "visual_intent": "ice cube floating in a glass",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Most solids",
+          "points": [
+            "Denser than their liquid",
+            "Sink"
+          ]
+        },
+        "right": {
+          "title": "Ice",
+          "points": [
+            "Less dense than water",
+            "Floats"
+          ]
+        }
+      }
     },
     {
       "text": "Most solids sink",
-      "visual_intent": "solid block sinking in liquid"
+      "visual_intent": "solid block sinking in liquid",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Liquid cools",
+          "Solid forms",
+          "Usually denser, so it sinks"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "An open crystal structure",
-      "visual_intent": "water molecule lattice diagram"
+      "visual_intent": "water molecule lattice diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Water cools",
+          "Hydrogen bonds lock in",
+          "Open crystal lattice"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "About 9% less dense",
-      "visual_intent": "density comparison bars"
+      "visual_intent": "density comparison bars",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 9%",
+        "label": "drop in density when water freezes"
+      }
     },
     {
       "text": "Most of an iceberg is hidden",
-      "visual_intent": "iceberg below the waterline"
+      "visual_intent": "iceberg below the waterline",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 90%",
+        "label": "of an iceberg's volume sits below the waterline"
+      }
     },
     {
       "text": "Ice protects lake life",
-      "visual_intent": "frozen lake cross-section"
+      "visual_intent": "frozen lake cross-section",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ice forms on top",
+          "Insulates the water below",
+          "Life survives winter"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Heavy-water ice sinks",
-      "visual_intent": "sinking ice cube surprise"
+      "visual_intent": "sinking ice cube surprise",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Ordinary ice",
+          "points": [
+            "Floats"
+          ]
+        },
+        "right": {
+          "title": "Heavy-water ice",
+          "points": [
+            "Sinks in ordinary water"
+          ]
+        }
+      }
     }
   ],
   "sources": [

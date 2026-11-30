@@ -21,31 +21,102 @@
   "scenes": [
     {
       "text": "More than telling time",
-      "visual_intent": "watch dial with extra subdials"
+      "visual_intent": "watch dial with extra subdials",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Hours, minutes, seconds",
+          "+ any extra function",
+          "= a complication"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Date: the simplest complication",
-      "visual_intent": "date window on a watch dial"
+      "visual_intent": "date window on a watch dial",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Date window",
+          "Day and date",
+          "Annual calendar",
+          "Perpetual calendar"
+        ]
+      }
     },
     {
       "text": "Chronograph: a built-in stopwatch",
-      "visual_intent": "stopwatch subdial diagram"
+      "visual_intent": "stopwatch subdial diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Press start",
+          "Time elapses",
+          "Press stop",
+          "Reset to zero"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Moonphase: the lunar cycle",
-      "visual_intent": "moonphase disc illustration"
+      "visual_intent": "moonphase disc illustration",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "New moon",
+          "First quarter",
+          "Full moon",
+          "Last quarter"
+        ],
+        "loop": true
+      }
     },
     {
       "text": "Chronograph is not chronometer",
-      "visual_intent": "two labels compared side by side"
+      "visual_intent": "two labels compared side by side",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Chronograph",
+          "points": [
+            "Stopwatch function",
+            "Measures elapsed time"
+          ]
+        },
+        "right": {
+          "title": "Chronometer",
+          "points": [
+            "Certified for precision",
+            "About accuracy, not features"
+          ]
+        }
+      }
     },
     {
       "text": "More parts, more servicing",
-      "visual_intent": "exploded movement gears diagram"
+      "visual_intent": "exploded movement gears diagram",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "More components",
+          "More complex assembly",
+          "More involved servicing"
+        ]
+      }
     },
     {
       "text": "Buy what you will use",
-      "visual_intent": "checklist beside a watch"
+      "visual_intent": "checklist beside a watch",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Which functions will I use?",
+          "How is it serviced?",
+          "What will servicing cost?"
+        ]
+      }
     }
   ],
   "sources": [

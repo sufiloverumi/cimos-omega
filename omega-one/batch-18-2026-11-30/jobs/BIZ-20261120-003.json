@@ -21,31 +21,108 @@
   "scenes": [
     {
       "text": "Profitable but short of cash?",
-      "visual_intent": "profit up, bank balance down"
+      "visual_intent": "profit up, bank balance down",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Profit",
+          "points": [
+            "Shows on the income statement"
+          ]
+        },
+        "right": {
+          "title": "Cash",
+          "points": [
+            "Arrives later"
+          ]
+        }
+      }
     },
     {
       "text": "Cash tied up in operations",
-      "visual_intent": "cash loop diagram"
+      "visual_intent": "cash loop diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay for stock",
+          "Hold inventory",
+          "Sell on credit",
+          "Collect cash"
+        ],
+        "loop": true
+      }
     },
     {
       "text": "DIO + DSO − DPO",
-      "visual_intent": "cash conversion cycle formula"
+      "visual_intent": "cash conversion cycle formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "CCC = DIO + DSO − DPO"
+        ]
+      }
     },
     {
       "text": "30+20−15 = 35 days",
-      "visual_intent": "35-day cash timeline"
+      "visual_intent": "35-day cash timeline",
+      "visual": {
+        "kind": "timeline",
+        "segments": [
+          [
+            "Inventory",
+            30
+          ],
+          [
+            "Collect",
+            20
+          ],
+          [
+            "Pay suppliers",
+            -15
+          ]
+        ],
+        "total": "35 days"
+      }
     },
     {
       "text": "Growth needs more funding",
-      "visual_intent": "growing sales with funding gap"
+      "visual_intent": "growing sales with funding gap",
+      "visual": {
+        "kind": "number",
+        "value": "35 days",
+        "label": "each sale is funded before its cash returns"
+      }
     },
     {
       "text": "Not a full cash forecast",
-      "visual_intent": "forecast caution icon"
+      "visual_intent": "forecast caution icon",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Cycle (CCC)",
+          "points": [
+            "Operating timing measure"
+          ]
+        },
+        "right": {
+          "title": "Cash forecast",
+          "points": [
+            "Full picture of cash in and out"
+          ]
+        }
+      }
     },
     {
       "text": "Collect sooner, plan stock",
-      "visual_intent": "three improvement levers"
+      "visual_intent": "three improvement levers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Collect sooner",
+          "Plan inventory",
+          "Negotiate supplier terms fairly"
+        ]
+      }
     }
   ],
   "sources": [

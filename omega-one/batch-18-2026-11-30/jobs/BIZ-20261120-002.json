@@ -21,31 +21,99 @@
   "scenes": [
     {
       "text": "Money sitting on a shelf",
-      "visual_intent": "stocked shelves with dollar signs"
+      "visual_intent": "stocked shelves with dollar signs",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Buy stock",
+          "Cash tied up",
+          "Stock sells",
+          "Cash returns"
+        ],
+        "loop": true
+      }
     },
     {
       "text": "COGS ÷ average inventory",
-      "visual_intent": "turnover formula"
+      "visual_intent": "turnover formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Turnover = COGS ÷ Average inventory"
+        ]
+      }
     },
     {
       "text": "Why cost, not sales",
-      "visual_intent": "price tag versus cost tag"
+      "visual_intent": "price tag versus cost tag",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Use cost",
+          "points": [
+            "Inventory is recorded at cost",
+            "Use cost of goods sold"
+          ]
+        },
+        "right": {
+          "title": "Not sales",
+          "points": [
+            "Includes markup",
+            "Inflates the ratio"
+          ]
+        }
+      }
     },
     {
       "text": "$100,000 ÷ $20,000 = 5",
-      "visual_intent": "ratio calculation"
+      "visual_intent": "ratio calculation",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$100,000 ÷ $20,000 = 5 turns"
+        ]
+      }
     },
     {
       "text": "365 ÷ 5 ≈ 73 days",
-      "visual_intent": "calendar with 73 days marked"
+      "visual_intent": "calendar with 73 days marked",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "365 ÷ 5 ≈ 73 days"
+        ]
+      }
     },
     {
       "text": "Too lean misses sales",
-      "visual_intent": "empty shelf warning"
+      "visual_intent": "empty shelf warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Too much stock",
+          "points": [
+            "Cash trapped"
+          ]
+        },
+        "right": {
+          "title": "Too little stock",
+          "points": [
+            "Missed sales"
+          ]
+        }
+      }
     },
     {
       "text": "Compare like with like",
-      "visual_intent": "peer comparison chart"
+      "visual_intent": "peer comparison chart",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Compare similar businesses",
+          "Adjust for seasonality",
+          "Track availability too"
+        ]
+      }
     }
   ],
   "sources": [

@@ -21,31 +21,114 @@
   "scenes": [
     {
       "text": "Why send everything far away?",
-      "visual_intent": "sensors sending data to a distant cloud"
+      "visual_intent": "sensors sending data to a distant cloud",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sensor",
+          "Long trip to a data center",
+          "Result comes back"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Process it near the source",
-      "visual_intent": "factory camera with local chip"
+      "visual_intent": "factory camera with local chip",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Camera",
+          "Local processing",
+          "Only results sent"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Send only what matters",
-      "visual_intent": "filtered data arrow to cloud"
+      "visual_intent": "filtered data arrow to cloud",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Send everything",
+          "points": [
+            "All raw video",
+            "More traffic"
+          ]
+        },
+        "right": {
+          "title": "Send results",
+          "points": [
+            "Relevant events",
+            "Less traffic"
+          ]
+        }
+      }
     },
     {
       "text": "Less traffic, faster response",
-      "visual_intent": "latency gauge comparison"
+      "visual_intent": "latency gauge comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Far away",
+          "points": [
+            "Longer round trip"
+          ]
+        },
+        "right": {
+          "title": "Nearby",
+          "points": [
+            "Faster response, if designed for it"
+          ]
+        }
+      }
     },
     {
       "text": "Edge, fog, mist: no strict lines",
-      "visual_intent": "three overlapping layers diagram"
+      "visual_intent": "three overlapping layers diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Devices",
+          "Local edge or fog nodes",
+          "Cloud"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Local hardware needs care",
-      "visual_intent": "maintenance and lock icons"
+      "visual_intent": "maintenance and lock icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Maintenance",
+          "Security",
+          "Hardware limits"
+        ]
+      }
     },
     {
       "text": "Edge plus cloud, by design",
-      "visual_intent": "edge and cloud working together"
+      "visual_intent": "edge and cloud working together",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Edge",
+          "points": [
+            "Fast local decisions"
+          ]
+        },
+        "right": {
+          "title": "Cloud",
+          "points": [
+            "Large-scale storage",
+            "Coordination"
+          ]
+        }
+      }
     }
   ],
   "sources": [

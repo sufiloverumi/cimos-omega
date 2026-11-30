@@ -21,31 +21,126 @@
   "scenes": [
     {
       "text": "Why old leather looks richer",
-      "visual_intent": "new versus aged leather swatches"
+      "visual_intent": "new versus aged leather swatches",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "New",
+          "points": [
+            "Even color",
+            "Fresh surface"
+          ]
+        },
+        "right": {
+          "title": "Aged",
+          "points": [
+            "Deeper tone",
+            "Soft sheen"
+          ]
+        }
+      }
     },
     {
       "text": "Light, oils and handling",
-      "visual_intent": "leather surface changing over time"
+      "visual_intent": "leather surface changing over time",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Handling and oils",
+          "Light exposure",
+          "Color and sheen change"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Tanning decides the patina",
-      "visual_intent": "two tanning methods compared"
+      "visual_intent": "two tanning methods compared",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Vegetable-tanned",
+          "points": [
+            "Plant tannins",
+            "Pronounced patina"
+          ]
+        },
+        "right": {
+          "title": "Chrome or coated",
+          "points": [
+            "Sealed surface",
+            "Changes slowly or subtly"
+          ]
+        }
+      }
     },
     {
       "text": "Vegetable-tanned: deep patina",
-      "visual_intent": "plant tannin leather swatch"
+      "visual_intent": "plant tannin leather swatch",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Bark, leaves, fruit",
+          "Plant tannins",
+          "Vegetable-tanned leather"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Coated leather changes less",
-      "visual_intent": "glossy coated leather swatch"
+      "visual_intent": "glossy coated leather swatch",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Uncoated",
+          "points": [
+            "Absorbs oils and light",
+            "Visible aging"
+          ]
+        },
+        "right": {
+          "title": "Coated",
+          "points": [
+            "Surface sealed",
+            "Less visible change"
+          ]
+        }
+      }
     },
     {
       "text": "Patina is not damage",
-      "visual_intent": "stain and crack warning icons"
+      "visual_intent": "stain and crack warning icons",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Patina",
+          "points": [
+            "Even darkening",
+            "Soft sheen"
+          ]
+        },
+        "right": {
+          "title": "Damage",
+          "points": [
+            "Cracks",
+            "Water stains",
+            "Dryness"
+          ]
+        }
+      }
     },
     {
       "text": "Ask how it will age",
-      "visual_intent": "leather bag with care label"
+      "visual_intent": "leather bag with care label",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "How is it tanned?",
+          "How is it finished?",
+          "How should I care for it?"
+        ]
+      }
     }
   ],
   "sources": [

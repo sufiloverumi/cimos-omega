@@ -55,10 +55,15 @@ def lint(job: dict) -> dict:
         if len(t) > 34 or len(t.split()) > 7:
             warns.append(f"SCENE_{i}_CAPTION_LONG chars={len(t)}")
     rel = []
+    script_words = {w for w in _words(script) if w not in STOP}
     for sc in job.get("scenes", []):
         a = {w for w in _words(sc.get("text", "")) if w not in STOP}
-        b = {w for w in _words(sc.get("visual_intent", "")) if w not in STOP}
-        rel.append(bool(a & b))
+        if sc.get("visual"):   # a drawn diagram: compare the words it actually shows with the caption and the narration
+            b = {w for w in _words(json.dumps(sc["visual"], ensure_ascii=False)) if w not in STOP and len(w) > 2} - {"kind", "items", "lines", "steps", "left", "right", "title", "points", "label", "value", "unit", "highlight", "segments", "total", "loop", "true", "false"}
+            rel.append(len(b & (a | script_words)) >= 2)
+        else:
+            b = {w for w in _words(sc.get("visual_intent", "")) if w not in STOP}
+            rel.append(bool(a & b))
     m["scenes_with_related_visual"] = f"{sum(rel)}/{len(rel)}"
     if rel and sum(rel) / len(rel) < 0.5:
         warns.append(f"VISUALS_UNRELATED_TO_SCENES {m['scenes_with_related_visual']} (visual_intent words share nothing with scene text)")

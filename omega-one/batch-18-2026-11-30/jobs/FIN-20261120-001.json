@@ -21,31 +21,104 @@
   "scenes": [
     {
       "text": "Rates up, bond prices down",
-      "visual_intent": "seesaw of rates and prices"
+      "visual_intent": "seesaw of rates and prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Rates rise",
+          "points": [
+            "Existing bond prices fall"
+          ]
+        },
+        "right": {
+          "title": "Rates fall",
+          "points": [
+            "Existing bond prices rise"
+          ]
+        }
+      }
     },
     {
       "text": "A bond paying $50 a year",
-      "visual_intent": "fixed coupon cash flow bars"
+      "visual_intent": "fixed coupon cash flow bars",
+      "visual": {
+        "kind": "number",
+        "value": "$50",
+        "label": "fixed payment per year, whatever market rates do"
+      }
     },
     {
       "text": "New bonds pay more",
-      "visual_intent": "old versus new bond comparison"
+      "visual_intent": "old versus new bond comparison",
+      "visual": {
+        "kind": "bars",
+        "title": "Annual payment (illustrative)",
+        "items": [
+          [
+            "Older bond",
+            50
+          ],
+          [
+            "New bond, higher rate",
+            60
+          ]
+        ],
+        "unit": "USD",
+        "highlight": 1
+      }
     },
     {
       "text": "Same payments, lower price",
-      "visual_intent": "price tag lowering"
+      "visual_intent": "price tag lowering",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Payments unchanged",
+          "Buyers want a higher yield",
+          "Price falls"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Duration measures sensitivity",
-      "visual_intent": "duration ruler diagram"
+      "visual_intent": "duration ruler diagram",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Price change ≈ −Duration × Rate change"
+        ]
+      }
     },
     {
       "text": "Duration 5: about 5% per point",
-      "visual_intent": "rate change to price change arrow"
+      "visual_intent": "rate change to price change arrow",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Duration 5, rates +1 point",
+          "≈ −5% price"
+        ]
+      }
     },
     {
       "text": "Maturity versus selling early",
-      "visual_intent": "timeline with two exits"
+      "visual_intent": "timeline with two exits",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Hold to maturity",
+          "points": [
+            "Collect the fixed payments"
+          ]
+        },
+        "right": {
+          "title": "Sell early",
+          "points": [
+            "Accept today's market price"
+          ]
+        }
+      }
     }
   ],
   "sources": [

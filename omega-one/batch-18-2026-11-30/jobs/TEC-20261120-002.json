@@ -21,31 +21,109 @@
   "scenes": [
     {
       "text": "No pump, still cooling",
-      "visual_intent": "laptop cutaway with copper pipe"
+      "visual_intent": "laptop cutaway with copper pipe",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Hot end: evaporate",
+          "Vapor travels",
+          "Cool end: condense",
+          "Wick returns liquid"
+        ],
+        "loop": true
+      }
     },
     {
       "text": "Liquid evaporates at the hot end",
-      "visual_intent": "evaporation section diagram"
+      "visual_intent": "evaporation section diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Heat in",
+          "Liquid absorbs heat",
+          "Liquid evaporates"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Vapor flows to the cool end",
-      "visual_intent": "vapor arrows inside a tube"
+      "visual_intent": "vapor arrows inside a tube",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Higher vapor pressure",
+          "Vapor moves",
+          "Toward the cool end"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Condenses and releases heat",
-      "visual_intent": "condensation section diagram"
+      "visual_intent": "condensation section diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Vapor condenses",
+          "Releases heat",
+          "Heat sink and fan"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "The wick pulls liquid back",
-      "visual_intent": "capillary wick loop"
+      "visual_intent": "capillary wick loop",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Condensed liquid",
+          "Capillary wick",
+          "Back to the hot end"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Too much heat dries the wick",
-      "visual_intent": "dry wick warning"
+      "visual_intent": "dry wick warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Within limit",
+          "points": [
+            "Wick keeps up",
+            "Cycle continues"
+          ]
+        },
+        "right": {
+          "title": "Over the limit",
+          "points": [
+            "Wick dries out",
+            "Performance drops"
+          ]
+        }
+      }
     },
     {
       "text": "It moves heat, not removes it",
-      "visual_intent": "heat sink and fan at the end"
+      "visual_intent": "heat sink and fan at the end",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Heat pipe",
+          "points": [
+            "Moves heat along"
+          ]
+        },
+        "right": {
+          "title": "Heat sink and fan",
+          "points": [
+            "Releases heat to the air"
+          ]
+        }
+      }
     }
   ],
   "sources": [

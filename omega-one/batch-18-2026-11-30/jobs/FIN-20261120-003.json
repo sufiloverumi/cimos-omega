@@ -21,31 +21,119 @@
   "scenes": [
     {
       "text": "Ten investments, one risk?",
-      "visual_intent": "ten tickers in one basket"
+      "visual_intent": "ten tickers in one basket",
+      "visual": {
+        "kind": "number",
+        "value": "10",
+        "label": "holdings that can still share one risk"
+      }
     },
     {
       "text": "Same driver, same fall",
-      "visual_intent": "correlated lines dropping together"
+      "visual_intent": "correlated lines dropping together",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Same driver",
+          "points": [
+            "Can fall together"
+          ]
+        },
+        "right": {
+          "title": "Different drivers",
+          "points": [
+            "Losses can be offset"
+          ]
+        }
+      }
     },
     {
       "text": "Spread different risks",
-      "visual_intent": "risk spread across baskets"
+      "visual_intent": "risk spread across baskets",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Different industries",
+          "Different regions",
+          "Different asset classes"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "It cannot stop all losses",
-      "visual_intent": "market dip warning"
+      "visual_intent": "market dip warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Diversification can",
+          "points": [
+            "Reduce concentration risk"
+          ]
+        },
+        "right": {
+          "title": "It cannot",
+          "points": [
+            "Eliminate market losses"
+          ]
+        }
+      }
     },
     {
       "text": "A sector fund can be narrow",
-      "visual_intent": "single sector pie"
+      "visual_intent": "single sector pie",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sector fund",
+          "points": [
+            "One industry"
+          ]
+        },
+        "right": {
+          "title": "Broad fund",
+          "points": [
+            "Many industries"
+          ]
+        }
+      }
     },
     {
       "text": "Allocation: time and tolerance",
-      "visual_intent": "stocks bonds cash split"
+      "visual_intent": "stocks bonds cash split",
+      "visual": {
+        "kind": "bars",
+        "title": "Example only, not a recommendation",
+        "items": [
+          [
+            "Stocks",
+            60
+          ],
+          [
+            "Bonds",
+            30
+          ],
+          [
+            "Cash",
+            10
+          ]
+        ],
+        "unit": "%",
+        "highlight": -1
+      }
     },
     {
       "text": "Count risks, not tickers",
-      "visual_intent": "magnifier over holdings"
+      "visual_intent": "magnifier over holdings",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Underlying holdings",
+          "Geography",
+          "Asset classes",
+          "Time horizon"
+        ]
+      }
     }
   ],
   "sources": [

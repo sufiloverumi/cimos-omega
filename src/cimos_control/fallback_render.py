@@ -12,6 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .local_media import generate_scene_image
+from .scene_diagrams import CAPTION_TOP, render_diagram
 
 FONTS = ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/opentype/inter/InterDisplay-Medium.otf")
 SAFE_X, SAFE_TOP, SAFE_BOTTOM = 90, 420, 1500  # mobile-safe caption zone (px)
@@ -35,7 +36,7 @@ def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[str]:
     return lines + ([cur] if cur else [])
 
 
-def _caption(out_png: Path, text: str) -> bool:
+def _caption(out_png: Path, text: str, top: int | None = None) -> bool:
     """Draw the caption on its OWN transparent 1080x1920 layer. It is composited after the zoom/pan, so motion can never push
     it off-frame (it previously did: a 1.25x zoom panning right cropped up to ~216 px from the left edge).
     Lines are wrapped by measured pixel width and centred. Returns True only if every glyph box is inside the safe zone."""
@@ -45,7 +46,7 @@ def _caption(out_png: Path, text: str) -> bool:
     max_w = 1080 - 2 * SAFE_X
     lines = _wrap_px(d, text, font, max_w)[:7]
     h = len(lines) * 84
-    y = SAFE_TOP + max(0, (SAFE_BOTTOM - SAFE_TOP - h) // 2)
+    y = top if top is not None else SAFE_TOP + max(0, (SAFE_BOTTOM - SAFE_TOP - h) // 2)   # diagram scenes: fixed band below the diagram
     d.rectangle((SAFE_X - 20, y - 24, 1080 - SAFE_X + 20, y + h + 8), fill=(0, 0, 0, 255))
     ok = True
     for ln in lines:
@@ -84,13 +85,19 @@ def render(scenes: list[dict], voice: Path, out: Path, *, channel_key: str, work
     safe = True
     for i, sc in enumerate(scenes):
         png, cap = work / f"scene{i}.png", work / f"scene{i}.caption.png"
-        generate_scene_image(channel_key, sc["visual_intent"], i, png)
-        safe = _caption(cap, sc["text"]) and safe
+        diagram = bool(sc.get("visual"))
+        if diagram:   # topic-specific explanatory diagram drawn from the job's own data
+            render_diagram(channel_key, sc["visual"], i, len(scenes), png, sc.get("visual_intent", ""))
+        else:
+            generate_scene_image(channel_key, sc["visual_intent"], i, png)
+        safe = _caption(cap, sc["text"], CAPTION_TOP if diagram else None) and safe
         per = durs[i]; frames = max(2, round(per * 30))
         bg, ov = 2 * i, 2 * i + 1   # inputs: background image, then its static caption layer
         cmd += ["-loop", "1", "-framerate", "30", "-t", f"{per:.3f}", "-i", str(png),
                 "-i", str(cap)]   # caption: ONE decoded frame, held by overlay (eof_action=repeat); no per-frame PNG decode
-        if motion == "zoom":   # slow zoom keeps every scene in motion so freeze detection passes
+        if diagram:            # gentle CENTRED push-in (1.00 -> 1.08): stays inside the 90 px margins, so nothing is cropped
+            move = f"[{bg}:v]zoompan=z='1+0.08*on/{frames}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps=30,setsar=1[m{i}]"
+        elif motion == "zoom":   # slow zoom keeps every scene in motion so freeze detection passes
             move = f"[{bg}:v]zoompan=z='1+0.25*on/{frames}':x='(iw-iw/zoom)*on/{frames}':y='(ih-ih/zoom)/2':d=1:s=1080x1920:fps=30,setsar=1[m{i}]"
         else:                  # pre-scale once, then a cheap crop pan (no per-frame resampling)
             move = f"[{bg}:v]scale=1296:2304:flags=bilinear,crop=1080:1920:x='(iw-1080)*t/{per:.3f}':y='(ih-1920)/2',setsar=1,fps=30[m{i}]"

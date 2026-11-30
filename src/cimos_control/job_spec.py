@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import channel_registry as cr
 from .narrate import word_bounds
+from .scene_diagrams import validate_visual
 
 REGISTRY = Path("omega-one/recovery-2026-11-27/channels/six_channel_registry.json")
 ID_RE = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
@@ -66,6 +67,7 @@ def validate_job(job: dict, registry: dict, *, known: dict | None = None, allow_
             p.append(f"SCENE_{i}_TEXT_1_TO_150")
         if not str(s.get("visual_intent", "")).strip():
             p.append(f"SCENE_{i}_VISUAL_INTENT_MISSING")
+        p += [f"SCENE_{i}_{x}" for x in validate_visual(s.get("visual"))]
     srcs = job.get("sources", [])
     urls = {str(s.get("url", "")) for s in srcs}
     if len(srcs) < 2 or len(urls) < 2:

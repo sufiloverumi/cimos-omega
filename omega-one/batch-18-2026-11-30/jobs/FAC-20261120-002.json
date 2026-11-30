@@ -21,31 +21,114 @@
   "scenes": [
     {
       "text": "Why is the sky blue?",
-      "visual_intent": "clear blue sky"
+      "visual_intent": "clear blue sky",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sunlight",
+          "Air molecules",
+          "Scattered light",
+          "Blue sky"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Sunlight holds many colors",
-      "visual_intent": "prism splitting white light"
+      "visual_intent": "prism splitting white light",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "White sunlight",
+          "Split by a prism",
+          "Many wavelengths"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "Tiny molecules scatter blue",
-      "visual_intent": "short waves scattering diagram"
+      "visual_intent": "short waves scattering diagram",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Short waves",
+          "points": [
+            "Blue and violet",
+            "Scattered strongly"
+          ]
+        },
+        "right": {
+          "title": "Long waves",
+          "points": [
+            "Red and orange",
+            "Scattered less"
+          ]
+        }
+      }
     },
     {
       "text": "Rayleigh scattering",
-      "visual_intent": "wavelength versus scattering curve"
+      "visual_intent": "wavelength versus scattering curve",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Scattering ∝ 1 ÷ wavelength⁴"
+        ]
+      }
     },
     {
       "text": "Why not violet?",
-      "visual_intent": "eye sensitivity curve"
+      "visual_intent": "eye sensitivity curve",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Sunlight has less violet",
+          "Eyes are more sensitive to blue",
+          "Result: a blue sky"
+        ]
+      }
     },
     {
       "text": "Sunsets: a longer light path",
-      "visual_intent": "sunset light path diagram"
+      "visual_intent": "sunset light path diagram",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Noon",
+          "points": [
+            "Short path through air",
+            "Blue sky"
+          ]
+        },
+        "right": {
+          "title": "Sunset",
+          "points": [
+            "Long path",
+            "Blue scattered away",
+            "Red-orange light"
+          ]
+        }
+      }
     },
     {
       "text": "Above the air: black sky",
-      "visual_intent": "dark sky above Earth"
+      "visual_intent": "dark sky above Earth",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Inside the atmosphere",
+          "points": [
+            "Blue sky"
+          ]
+        },
+        "right": {
+          "title": "Above it",
+          "points": [
+            "Black sky, even in sunlight"
+          ]
+        }
+      }
     }
   ],
   "sources": [

@@ -21,31 +21,106 @@
   "scenes": [
     {
       "text": "Why cashmere feels different",
-      "visual_intent": "two sweaters side by side"
+      "visual_intent": "two sweaters side by side",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sweater A",
+          "points": [
+            "Feels soft",
+            "Pills quickly"
+          ]
+        },
+        "right": {
+          "title": "Sweater B",
+          "points": [
+            "Feels soft",
+            "Holds its shape"
+          ]
+        }
+      }
     },
     {
       "text": "From the goat's undercoat",
-      "visual_intent": "fiber layer illustration"
+      "visual_intent": "fiber layer illustration",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cashmere goat",
+          "Fine undercoat",
+          "Dehaired fiber",
+          "Yarn"
+        ],
+        "loop": false
+      }
     },
     {
       "text": "US rule: average 19 microns max",
-      "visual_intent": "micron scale diagram"
+      "visual_intent": "micron scale diagram",
+      "visual": {
+        "kind": "number",
+        "value": "19 µm",
+        "label": "maximum average fiber diameter for US 'cashmere' labels"
+      }
     },
     {
       "text": "Diameter, length, construction",
-      "visual_intent": "three fiber factors chart"
+      "visual_intent": "three fiber factors chart",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fiber diameter",
+          "Fiber length",
+          "Processing",
+          "Yarn construction"
+        ]
+      }
     },
     {
       "text": "Longer fibers resist pilling",
-      "visual_intent": "fiber length comparison"
+      "visual_intent": "fiber length comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Short fibers",
+          "points": [
+            "More loose ends",
+            "Can pill sooner"
+          ]
+        },
+        "right": {
+          "title": "Long fibers",
+          "points": [
+            "Fewer loose ends",
+            "Tend to resist pilling"
+          ]
+        }
+      }
     },
     {
       "text": "Check the specs, not the label",
-      "visual_intent": "garment tag checklist"
+      "visual_intent": "garment tag checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fiber composition",
+          "Knit density",
+          "Published specifications"
+        ]
+      }
     },
     {
       "text": "Care matters too",
-      "visual_intent": "folded sweater care icons"
+      "visual_intent": "folded sweater care icons",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Construction",
+          "Care",
+          "Performance"
+        ],
+        "loop": false
+      }
     }
   ],
   "sources": [
