@@ -1,0 +1,28 @@
+{
+  "produced": {
+    "FAC-20261120-001": {
+      "at": "2026-11-30T20:31:24+00:00",
+      "bytes": null,
+      "channel_key": "DAAS-FACTS",
+      "duration_s": 53.77,
+      "media_sha256": null,
+      "request_id": "R-20261130-001",
+      "route": "omega-pilot produce (manual dispatch); media hash to be filled from the downloaded record.json",
+      "run_id": "46506519183",
+      "script_sha256": null
+    }
+  },
+  "requests": {
+    "R-20261130-001": {
+      "at": "2026-11-30T20:31:24+00:00",
+      "not_rendered": [],
+      "note": "rendered through omega-pilot before the request route was enabled; never re-run",
+      "rendered": [
+        "FAC-20261120-001"
+      ],
+      "run_id": "46506519183",
+      "state": "HANDLED"
+    }
+  },
+  "schema": 1
+}
