@@ -60,12 +60,12 @@ def plan(backlog, provider, jobs, resources):
         eligible.append(item)
     if not eligible:
         return {"dispatch_allowed": False, "reason": "no_approved_unique_render_candidate", "outstanding": len(outstanding)}
-    # FIFO is a hard gate: a later item cannot overtake an earlier unpublished identity.
-    # Previously published items are excluded from the outstanding production backlog.
+    # Rendering FIFO permits already rendered predecessors; publishing FIFO remains external.
+    # A later render must not overtake an earlier unrendered or in-flight identity.
     eligible = [item for item in eligible if not any(
         earlier["channel"] == item["channel"]
         and earlier["sequence"] < item["sequence"]
-        and earlier["status"] not in {"PUBLISHED", "CANCELLED"}
+        and earlier["status"] not in {"PUBLISHED", "CANCELLED", "RENDERED_REVIEW_REQUIRED", "READY_TO_SCHEDULE", "SCHEDULED"}
         for earlier in items
     )]
     if not eligible:
