@@ -107,6 +107,21 @@ def _kokoro(model_path: Path, voices_path: Path):
     return _KOKORO_CACHE[key]
 
 
+# Explicit per-channel voices. Five keep the voice the old hash rule gave them (unchanged sound). MONEY-SYSTEMS moves off
+# af_nicole: a slow, whispered voice that read a 134-word script in 94 s (82.5 s even at the 1.10 speed cap) in run
+# 46727097411, so The Money Systems could never pass the 50-60 s gate. af_heart is Kokoro's reference American voice.
+VOICE_BY_CHANNEL = {"DAAS-LUXURY": "am_adam", "DAAS-TECH": "am_adam", "DAAS-FINANCE": "af_sky",
+                    "DAAS-BUSINESS": "af_sarah", "MONEY-SYSTEMS": "af_heart", "DAAS-FACTS": "am_adam"}
+SLOW_VOICES = {"af_nicole"}
+
+
+def voice_for(channel_key: str) -> str:
+    if channel_key in VOICE_BY_CHANNEL:
+        return VOICE_BY_CHANNEL[channel_key]
+    voices = ("af_sarah", "af_sky", "am_adam", "af_heart")            # unknown channel: deterministic, never a slow voice
+    return voices[hashlib.sha256(channel_key.encode()).digest()[0] % len(voices)]
+
+
 def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
     """Synthesize local production narration with Kokoro only.
 
@@ -124,8 +139,7 @@ def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
     except ImportError as exc:
         raise RuntimeError("approved Kokoro runtime is required for local production voice") from exc
 
-    voices = ("af_sarah", "af_nicole", "af_sky", "am_adam")
-    voice = voices[hashlib.sha256(channel_key.encode()).digest()[0] % len(voices)]
+    voice = voice_for(channel_key)
     speed = float(os.environ.get("CIMOS_KOKORO_SPEED", "0.92"))   # default unchanged; raise toward 1.0 if narration overruns the 60 s gate
     if not 0.8 <= speed <= 1.1:
         raise RuntimeError("CIMOS_KOKORO_SPEED must be between 0.8 and 1.1")
