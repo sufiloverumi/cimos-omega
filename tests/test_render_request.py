@@ -89,8 +89,9 @@ def test_owner_kill_switch_renders_nothing_and_keeps_request_open(req):
 # --- minutes budget -------------------------------------------------------------------------------
 def test_budget_admits_only_worst_case_that_fits_and_leaves_rest_pending(req):
     f = req("R-20261130-901-c.json", base(jobs=[JOB, JOB2], max_jobs=2))
-    # 50 budget - 20 used - 12 overhead = 18 -> one 12-minute worst case fits, the second does not
-    r = rr.resolve([f], L0, enabled=True, budget_minutes=50, used_minutes=20)
+    # 60 budget - 20 used - 12 overhead = 28 -> one worst case (PRODUCE_TIMEOUT_MIN=20) fits, the second does not
+    assert rr.PRODUCE_TIMEOUT_MIN == 20
+    r = rr.resolve([f], L0, enabled=True, budget_minutes=60, used_minutes=20)
     assert [x["content_id"] for x in r["include"]] == ["FAC-20261120-001"]
     assert r["skipped"][0]["reason"] == "MINUTE_BUDGET_EXHAUSTED" and r["pending"] == ["R-20261130-901"]
 
