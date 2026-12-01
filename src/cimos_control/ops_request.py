@@ -42,7 +42,10 @@ SHA = re.compile(r"^[0-9a-f]{64}$")
 AI_NAMES = re.compile(r"chat\s*gpt|\bgpt\b|claude|openai|anthropic|\bbot\b|\bai\b|assistant|agent|cimos|omega", re.IGNORECASE)
 KEYS = {"release": {"request_id", "action", "requested_by", "content_id", "approval", "archive", "notes"},
         "reconcile": {"request_id", "action", "requested_by", "notes"},
-        "recover": {"request_id", "action", "requested_by", "channel_key", "content_id", "released_by", "reason", "notes"}}
+        "recover": {"request_id", "action", "requested_by", "channel_key", "content_id", "released_by", "reason", "notes"},
+        "release_batch": {"request_id", "action", "requested_by", "approval", "items", "notes"}}
+BATCH_MAX = 24
+BATCH_APPROVAL_KEYS = {"approved_by", "approved_at", "notes"}
 APPROVAL_KEYS = {"approved_by", "approved_at", "media_sha256", "notes"}
 
 
@@ -59,6 +62,43 @@ def _human(name: object) -> list[str]:
     return ["AI_CANNOT_APPROVE (name a human)"] if AI_NAMES.search(name) else []
 
 
+def artifact_name(cid: str, prod: dict) -> str:
+    run = str(prod["run_id"])
+    return f"produced-{run}" if "omega-pilot" in str(prod.get("route", "")) else f"produced-{cid}-{run}"
+
+
+def expand_batch(req: dict) -> list[dict]:
+    """One human approval covering several videos, each bound to its own media hash -> individual release requests."""
+    a = req.get("approval") if isinstance(req.get("approval"), dict) else {}
+    return [{"request_id": req.get("request_id"), "action": "release", "requested_by": req.get("requested_by"),
+             "content_id": it.get("content_id"),
+             "approval": {"approved_by": a.get("approved_by"), "approved_at": a.get("approved_at"),
+                          "notes": a.get("notes"), "media_sha256": it.get("media_sha256")}}
+            for it in req.get("items", []) if isinstance(it, dict)]
+
+
+def validate_batch(req: dict, path: str, production: dict, publish: dict, now: datetime) -> list[str]:
+    p: list[str] = []
+    if set(req) - KEYS["release_batch"]:
+        p.append(f"UNKNOWN_KEYS {sorted(set(req) - KEYS['release_batch'])}")
+    a = req.get("approval")
+    if not isinstance(a, dict) or set(a) != BATCH_APPROVAL_KEYS:
+        p.append(f"BATCH_APPROVAL_KEYS_MUST_BE {sorted(BATCH_APPROVAL_KEYS)}")
+    items = req.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= BATCH_MAX:
+        return p + [f"ITEMS_MUST_BE_A_LIST_OF_1_TO_{BATCH_MAX}"]
+    if any(not isinstance(i, dict) or set(i) != {"content_id", "media_sha256"} for i in items):
+        p.append("EACH_ITEM_NEEDS_EXACTLY content_id AND media_sha256")
+    cids = [i.get("content_id") for i in items if isinstance(i, dict)]
+    if len(set(cids)) != len(cids):
+        p.append("DUPLICATE_CONTENT_IN_BATCH")
+    if p:
+        return p
+    for one in expand_batch(req):
+        p += [f"{one['content_id']}: {x}" for x in validate(one, path, production, publish, now)]
+    return p
+
+
 def validate(req: object, path: str, production: dict, publish: dict, now: datetime) -> list[str]:
     if not isinstance(req, dict):
         return ["REQUEST_MUST_BE_A_JSON_OBJECT"]
@@ -66,6 +106,14 @@ def validate(req: object, path: str, production: dict, publish: dict, now: datet
     act = req.get("action")
     if act not in KEYS:
         return [f"UNKNOWN_ACTION {act!r}"]
+    if act == "release_batch":
+        rid = req.get("request_id")
+        head = [] if isinstance(rid, str) and OID.match(rid) else ["REQUEST_ID_FORMAT O-YYYYMMDD-NNN"]
+        if not head and not Path(path).name.startswith(rid):
+            head.append("FILENAME_MUST_START_WITH_REQUEST_ID")
+        if not isinstance(req.get("requested_by"), str) or not req["requested_by"].strip():
+            head.append("REQUESTED_BY_REQUIRED")
+        return head + validate_batch(req, path, production, publish, now)
     if set(req) - KEYS[act]:
         p.append(f"UNKNOWN_KEYS {sorted(set(req) - KEYS[act])}")
     rid = req.get("request_id")
@@ -144,17 +192,18 @@ def resolve(files: list[str], production: dict, publish: dict, now: datetime) ->
             probs = ["DUPLICATE_REQUEST_ID"]
         if not probs and req["action"] == "release" and req["content_id"] in seen_cid:
             probs = ["CONTENT_ALREADY_RELEASED_IN_THIS_RUN"]
+        if not probs and req["action"] == "release_batch" and seen_cid & {i["content_id"] for i in req["items"]}:
+            probs = ["CONTENT_ALREADY_RELEASED_IN_THIS_RUN"]
         if probs:
             out["refused"].append({"request": f, "request_id": key, "problems": probs}); continue
         seen_rid.add(key)
-        if req["action"] == "release":
-            seen_cid.add(req["content_id"])
-            prod = production["produced"][req["content_id"]]
-            run = str(prod["run_id"])
-            art = f"produced-{run}" if "omega-pilot" in str(prod.get("route", "")) else f"produced-{req['content_id']}-{run}"
-            out["release"].append({"request_id": key, "content_id": req["content_id"], "run_id": run, "artifact": art,
-                                   "media_sha256": prod["media_sha256"], "approval": req["approval"],
-                                   "archive_path": (req.get("archive") or {}).get("path", "")})
+        if req["action"] in ("release", "release_batch"):
+            for one in (expand_batch(req) if req["action"] == "release_batch" else [req]):
+                seen_cid.add(one["content_id"])
+                prod = production["produced"][one["content_id"]]
+                out["release"].append({"request_id": key, "content_id": one["content_id"], "run_id": str(prod["run_id"]),
+                                       "artifact": artifact_name(one["content_id"], prod), "media_sha256": prod["media_sha256"],
+                                       "approval": one["approval"], "archive_path": (one.get("archive") or {}).get("path", "")})
         else:
             out[req["action"]].append({**req, "request_id": key})
     return out
@@ -260,12 +309,20 @@ def main(argv=None) -> int:
     s = sub.add_parser("cycle"); s.add_argument("--production", required=True); s.add_argument("--publish", required=True)
     s.add_argument("--execute", action="store_true")
     v = sub.add_parser("recover"); v.add_argument("--publish", required=True); v.add_argument("--request", required=True)
+    pv = sub.add_parser("preserve-plan"); pv.add_argument("--production", required=True); pv.add_argument("--archived", default="")
     a = ap.parse_args(argv)
     now = datetime.now(UTC)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     if a.cmd == "resolve":
         files = sorted(str(x) for x in Path(REQ_DIR).glob("*.json"))
         print(json.dumps(resolve(files, _load(a.production, {}), _load(a.publish, {"items": {}}), now)))
+        return 0
+    if a.cmd == "preserve-plan":
+        prod, have = _load(a.production, {}), {x for x in a.archived.split(",") if x}
+        todo = [{"content_id": c, "run_id": str(r["run_id"]), "artifact": artifact_name(c, r), "media_sha256": r["media_sha256"]}
+                for c, r in sorted(prod.get("produced", {}).items())
+                if c not in have and r.get("media_sha256") and r.get("run_id") and c not in (prod.get("released") or {})]
+        print(json.dumps({"include": todo}))
         return 0
     if a.cmd == "record-release":
         prod = _load(a.production, {})

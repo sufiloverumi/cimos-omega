@@ -1,0 +1,77 @@
+# Preserve every rendered, not-yet-released video for 90 days (GitHub's maximum artifact retention), byte-verified.
+# Before 2026-12-01 render artifacts were kept 7 days (2 for omega-pilot); a video must never expire before review.
+# No secrets, never publishes. Runs daily and on demand; does nothing when every video already has an archive copy.
+name: OMEGA Preserve (90-day archive copies)
+on:
+  schedule:
+    - cron: '23 15 * * *'        # daily 07:23 PST / 08:23 PDT
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: omega-preserve
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      count: ${{ steps.p.outputs.count }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LEDGER_NO_PUSH: "1"
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          have=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --paginate \
+                   --jq '.artifacts[] | select(.expired==false) | .name' | sed -n 's/^archive-\([A-Z]\{3\}-[0-9]\{8\}-[0-9]\{3\}\)$/\1/p' | sort -u | paste -sd, -)
+          python3 -m cimos_control.ops_request preserve-plan --production ledger/production_ledger.json --archived "$have" > plan.json
+          echo "matrix=$(cat plan.json)" >> "$GITHUB_OUTPUT"
+          echo "count=$(python3 -c 'import json;print(len(json.load(open("plan.json"))["include"]))')" >> "$GITHUB_OUTPUT"
+          { echo '### Preserve plan'; echo '```json'; cat plan.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+  preserve:
+    name: archive ${{ matrix.content_id }}
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the original render and verify its bytes against the ledger hash
+        shell: bash
+        env:
+          RUN: ${{ matrix.run_id }}
+          ART: ${{ matrix.artifact }}
+          CID: ${{ matrix.content_id }}
+          SHA: ${{ matrix.media_sha256 }}
+        run: |
+          set -euo pipefail
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "$ART" -D dl
+          rec=$(find dl -name record.json | head -1); dir=$(dirname "$rec")
+          python3 -c "import json,os,sys;r=json.load(open('$rec'));sys.exit(0 if r['content_id']==os.environ['CID'] and r['sha256']==os.environ['SHA'] else 1)"
+          echo "$SHA  $dir/video.mp4" | sha256sum -c
+          mkdir -p "keep/$CID" && cp "$dir/record.json" "$dir/video.mp4" "keep/$CID/"
+          if [ -f "$dir/checkpoint.json" ]; then cp "$dir/checkpoint.json" "keep/$CID/"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-${{ matrix.content_id }}
+          path: keep/${{ matrix.content_id }}/
+          retention-days: 90
+          if-no-files-found: error

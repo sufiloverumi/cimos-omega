@@ -24,6 +24,21 @@ branch `omega-archive` and accepts them only if they hash to the approved SHA-25
 the hash, approves, uploads to R2 with byte read-back (one bounded retry), and records approver, time, hash, R2 URL and run in
 `production_ledger.json` (`released`). The same run's cycle then schedules it.
 
+## release_batch (one human approval for many videos)
+```json
+{"request_id": "O-20261201-010", "action": "release_batch", "requested_by": "ChatGPT for DAAS Management",
+ "approval": {"approved_by": "<human>", "approved_at": "2026-12-01T22:30:00Z", "notes": "<what was watched and checked>"},
+ "items": [{"content_id": "LUX-20261120-001", "media_sha256": "<from state.json>"},
+           {"content_id": "TEC-20261120-001", "media_sha256": "<from state.json>"}]}
+```
+Up to 24 items. Every item must match its rendered media hash, or the whole batch is refused. The run then waits on the
+`gate` job: **one** "Approve and deploy" click in GitHub covers every release in that run.
+
+## Preservation
+- Every rendered video is kept for 90 days, GitHub's maximum. Renders keep their own artifact; older renders get an
+  `archive-<content_id>` copy from the daily `omega-preserve.yml` run, byte-verified against the ledger hash.
+- A release falls back to that copy automatically, and the copy must still match the approved hash.
+
 ## The cycle (every ops request push, and twice daily at fixed UTC 06:17 / 18:17)
 Fixed UTC: 22:17/10:17 PST, 23:17/11:17 PDT. Accepted because the cycle only reconciles and books slots; the slot times
 themselves are computed in America/Los_Angeles and follow daylight saving.
