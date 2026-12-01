@@ -27,3 +27,11 @@ def test_only_money_systems_changes_voice():
 def test_chosen_voices_exist_in_the_pinned_voices_file_listing():
     # the pinned voices-v1.0.bin (sha bca610b8...) contains af_heart, af_sarah, af_sky, am_adam (verified 2026-11-30)
     assert set(lm.VOICE_BY_CHANNEL.values()) <= {"af_heart", "af_sarah", "af_sky", "am_adam"}
+
+
+def test_ffmpeg_install_is_time_boxed_everywhere_it_is_used():
+    script = Path("ops/ci/install_ffmpeg.sh").read_text()
+    assert "timeout 150" in script and "timeout 240" in script and "DPkg::Lock::Timeout=60" in script and "for attempt in 1 2" in script
+    for wf in (".github/workflows/omega-render-requests.yml", ".github/workflows/omega-pilot.yml"):
+        t = Path(wf).read_text()
+        assert "bash ops/ci/install_ffmpeg.sh" in t and "sudo apt-get update -qq; sudo apt-get install" not in t, wf
