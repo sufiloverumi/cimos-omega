@@ -107,6 +107,15 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Runner image identity (cache key for the ffmpeg debs)
+        id: img
+        shell: bash
+        run: echo "v=${ImageOS:-unknown}-${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
+      - name: Restore ffmpeg .debs saved by an earlier job on this exact runner image (offline install, no mirror)
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-debs
+          key: ffmpeg-debs-${{ steps.img.outputs.v }}
       - name: Restore the Kokoro model from cache (keyed by the pinned hashes; bytes re-verified below either way)
         id: kcache
         uses: actions/cache@v4

@@ -36,3 +36,15 @@ def test_ffmpeg_install_is_time_boxed_everywhere_it_is_used():
     for wf in (".github/workflows/omega-render-requests.yml", ".github/workflows/omega-pilot.yml"):
         t = Path(wf).read_text()
         assert "bash ops/ci/install_ffmpeg.sh" in t and "sudo apt-get update -qq; sudo apt-get install" not in t, wf
+
+
+def test_ffmpeg_debs_are_cached_per_runner_image_and_installed_offline_first():
+    import yaml
+    script = Path("ops/ci/install_ffmpeg.sh").read_text()
+    assert script.index("dpkg -i") < script.index("apt-get") and "Keep-Downloaded-Packages=true" in script
+    steps = yaml.safe_load(Path(".github/workflows/omega-render-requests.yml").read_text())["jobs"]["produce"]["steps"]
+    cache = next(s for s in steps if s.get("uses", "").startswith("actions/cache") and "ffmpeg-debs" in s["with"]["key"])
+    assert cache["with"]["path"] == "~/ffmpeg-debs" and "steps.img.outputs.v" in cache["with"]["key"]
+    i_cache = steps.index(cache)
+    i_install = next(i for i, s in enumerate(steps) if "install_ffmpeg.sh" in s.get("run", ""))
+    assert i_cache < i_install
