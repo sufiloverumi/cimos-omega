@@ -163,13 +163,13 @@ def upload_r2(channel: str, item: dict, work: Path) -> tuple[str, str]:
     return media_url, metadata_url
 
 
-def buffer_call(query: str, *, max_wait: int = 900) -> dict:
+def buffer_call(query: str, *, max_wait: int = 900, api_key: str | None = None) -> dict:
     deadline = time.time() + max_wait
     while True:
         req = urllib.request.Request(
             BUFFER_API,
             data=json.dumps({"query": query}).encode(),
-            headers={"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json"},
+            headers={"Authorization": f"Bearer {api_key or os.environ['BUFFER_API_KEY']}", "Content-Type": "application/json"},
             method="POST",
         )
         try:

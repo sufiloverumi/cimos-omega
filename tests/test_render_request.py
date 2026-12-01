@@ -250,14 +250,20 @@ WF = Path(".github/workflows/omega-render-requests.yml")
 W = yaml.safe_load(WF.read_text()); T = WF.read_text()
 
 
-def test_render_workflow_is_main_only_path_filtered_push():
-    assert W[True] == {"push": {"branches": ["main"], "paths": ["ops/render-requests/*.json"]}}
+def test_render_workflow_is_main_only_path_filtered_push_plus_owner_gated_replenishment():
+    assert W[True]["push"] == {"branches": ["main"], "paths": ["ops/render-requests/*.json"]}
+    assert W[True]["schedule"] == [{"cron": "41 1,13 * * *"}] and set(W[True]) == {"push", "schedule"}
+    # a scheduled run does nothing (no billed job) unless the owner turned replenishment on; budget gates still apply
+    assert W["jobs"]["resolve"]["if"] == "github.event_name != 'schedule' || vars.OMEGA_AUTO_REPLENISH == 'true'"
+    step = next(s for s in W["jobs"]["resolve"]["steps"] if s.get("if") == "github.event_name == 'schedule'")
+    assert '"jobs": "AUTO"' in step["run"] and '"max_jobs": 6' in step["run"] and "R-$(date -u +%Y%m%d)-8$(date -u +%H)" in step["run"]
+    assert "git add" not in step["run"] and "git push" not in T
 
 
 def test_render_workflow_has_no_secrets_no_delivery_no_publish():
     assert "secrets." not in T
-    for word in ("R2_", "BUFFER", "deliver", "schedule", "--execute", "allow-fixture"):
-        assert word not in T.replace("Delivery/scheduling stay", ""), word
+    for word in ("R2_", "BUFFER", "produce_one deliver", "buffer_publish", "--execute", "allow-fixture"):
+        assert word not in T, word
     # only the record job may write, and it writes only through ledger_sync.sh (which pushes only to omega-ledger)
     writers = [n for n, j in W["jobs"].items() if (j.get("permissions") or {}).get("contents") == "write"]
     assert writers == ["record"] and W["permissions"] == {"contents": "read"}
@@ -301,3 +307,12 @@ def test_render_workflow_validates_and_preflights_before_produce():
     names = [x.get("name", "") for x in W["jobs"]["produce"]["steps"]]
     assert names.index(next(n for n in names if n.startswith("Validate job"))) < names.index(next(n for n in names if n.startswith("Produce")))
     assert "kokoro-onnx==0.6.1" in T
+
+
+def test_model_cache_is_keyed_by_pinned_hashes_and_bytes_are_always_reverified():
+    steps = W["jobs"]["produce"]["steps"]
+    cache = next(s for s in steps if s.get("uses", "").startswith("actions/cache"))
+    assert cache["with"]["key"] == "kokoro-${{ env.KOKORO_ONNX_SHA256 }}-${{ env.KOKORO_VOICES_SHA256 }}"
+    inst = next(s for s in steps if s.get("name", "").startswith("Install runtime"))["run"]
+    assert inst.index('if [ "$CACHE_HIT" != "true" ]') < inst.index("sha256sum -c")      # verified on hit and on miss
+    assert "sha256sum -c" not in inst.split("fi\n")[0] and "setup_seconds=" in inst

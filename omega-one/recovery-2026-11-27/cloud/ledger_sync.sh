@@ -30,7 +30,21 @@ case "${1:-}" in
     ;;
   push)
     cd ledger
+    MAN=$(for m in ../omega-one/batch-*/batch_*_jobs_manifest.json; do [ -f "$m" ] && printf -- '--manifest %s ' "$m"; done; true)
+    ARGS="--production production_ledger.json --publish publish_ledger.json --registry ../omega-one/recovery-2026-11-27/channels/six_channel_registry.json"
     git add publish_ledger.json production_ledger.json
+    if git diff --cached --quiet; then
+      # ledgers unchanged: only repair a stale or missing derived state.json, otherwise nothing to do
+      PYTHONPATH=../src python3 -m cimos_control.ops_state check $ARGS --state state.json >/dev/null 2>&1 && exit 0
+      echo "state.json stale or missing: repairing" >&2
+    fi
+    # derived handover view, regenerated from the ledgers being committed; a failure here never blocks the ledger push
+    # shellcheck disable=SC2086
+    if PYTHONPATH=../src python3 -m cimos_control.ops_state build $ARGS $MAN --ledger-commit "$(git rev-parse HEAD 2>/dev/null || true)" --out state.json.tmp; then
+      mv state.json.tmp state.json; git add state.json
+    else
+      rm -f state.json.tmp; echo "state.json not refreshed (ledger push continues)" >&2
+    fi
     git diff --cached --quiet && exit 0
     git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "ledger: ${GITHUB_RUN_ID:-local} $(date -u +%FT%TZ)"
     git push -q origin "HEAD:$BR"

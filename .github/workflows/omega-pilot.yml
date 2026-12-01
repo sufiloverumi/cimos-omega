@@ -170,6 +170,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       DELIVER_RUN_ID: ${{ inputs.deliver_run_id }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}   # second Buffer account (optional)
       LEDGER_NO_PUSH: "1"
       PYTHONPATH: src
     steps:
@@ -195,6 +196,9 @@ jobs:
           PY
   schedule:
     if: inputs.phase == 'schedule'
+    concurrency:
+      group: omega-ledger-writer   # one ledger writer at a time across workflows
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -207,6 +211,7 @@ jobs:
       DUE_UTC: ${{ inputs.due_utc }}
       CONFIRM: ${{ inputs.confirm }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}   # second Buffer account (optional)
       CIMOS_LEDGER_PUSH_CMD: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
       PYTHONPATH: src
     steps:
@@ -232,6 +237,9 @@ jobs:
         run: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
   reconcile:
     if: inputs.phase == 'reconcile'
+    concurrency:
+      group: omega-ledger-writer   # one ledger writer at a time across workflows
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -239,6 +247,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}   # second Buffer account (optional)
       CIMOS_LEDGER_PUSH_CMD: bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
       PYTHONPATH: src
     steps:

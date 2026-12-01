@@ -88,10 +88,10 @@ def test_ledger_script_bootstrap_and_cas_work_against_a_local_remote(tmp_path):
     env = {**os.environ, "GH_TOKEN": "t", "GITHUB_REPOSITORY": "o/r", "GIT_CONFIG_COUNT": "1",
            "GIT_CONFIG_KEY_0": f"url.{bare}.insteadOf", "GIT_CONFIG_VALUE_0": "https://x-access-token:t@github.com/o/r.git"}
     run = lambda *a: subprocess.run(["bash", sh, *a], cwd=work, env=env, capture_output=True, text=True)
-    r = run("checkout"); assert r.returncode == 0 and "ledger items: 7" in r.stdout, r.stderr
+    r = run("checkout"); assert r.returncode == 0 and "ledger items: 8" in r.stdout, r.stderr
     led = work / "ledger/publish_ledger.json"; d = json.loads(led.read_text()); d["items"]["zz"] = {"state": "INTENT"}; led.write_text(json.dumps(d))
     assert run("push").returncode == 0
-    r2 = run("checkout"); assert "ledger items: 8" in r2.stdout            # state is durable across runs
+    r2 = run("checkout"); assert "ledger items: 9" in r2.stdout            # state is durable across runs
     # two racing runners: B pushes after A moved the branch -> B must be rejected
     import copy
     a = tmp_path / "a"; subprocess.run(["git", "clone", "-q", str(bare), str(a)], check=True)
