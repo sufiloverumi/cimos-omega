@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261201-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Pearl grading fundamentals",
+  "description": "How pearls are evaluated using GIA's seven value factors, why luster matters so much, and what to ask before buying. Sources: Gemological Institute of America.",
+  "hashtags": [
+    "#Pearls",
+    "#FineJewelry",
+    "#Gemology",
+    "#DAASLuxury"
+  ],
+  "tags": [
+    "pearl grading",
+    "GIA pearl value factors",
+    "pearl luster",
+    "cultured pearls",
+    "fine jewelry"
+  ],
+  "script": "Two pearls of the same size can differ dramatically in value. Why? The Gemological Institute of America evaluates pearls using seven value factors: size, shape, color, luster, surface, nacre and matching. Luster, the sharpness and brightness of reflections on the surface, may be the most important. In cultured pearls, round is the hardest shape to grow, so it is generally the most valuable when other factors are equal. Surface blemishes matter most when they are numerous or visible. Nacre thickness affects durability as well as beauty. For a strand or a pair of earrings, the pearls should match across all of these factors. Ask what type of pearl you are buying, how it was evaluated and whether it has been treated. A clear description beats a mysterious letter grade. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "Same size, different value",
+      "visual_intent": "two pearls side by side",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Pearl A",
+          "points": [
+            "8 mm",
+            "Dull reflections"
+          ]
+        },
+        "right": {
+          "title": "Pearl B",
+          "points": [
+            "8 mm",
+            "Sharp, bright reflections"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Seven value factors",
+      "visual_intent": "seven-item checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Size, shape, color",
+          "Luster",
+          "Surface and nacre",
+          "Matching"
+        ]
+      }
+    },
+    {
+      "text": "Luster: sharp reflections",
+      "visual_intent": "bright reflection on a pearl surface",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Excellent luster",
+          "points": [
+            "Sharp, bright reflections"
+          ]
+        },
+        "right": {
+          "title": "Poor luster",
+          "points": [
+            "Dim, diffused reflections"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Round is rarest to culture",
+      "visual_intent": "round versus baroque pearls",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Round",
+          "points": [
+            "Hardest to culture",
+            "Generally most valued"
+          ]
+        },
+        "right": {
+          "title": "Baroque",
+          "points": [
+            "Irregular shape",
+            "Distinctive style"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Surface and nacre",
+      "visual_intent": "pearl cross-section showing nacre layers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Few, minor blemishes",
+          "Thick nacre for durability"
+        ]
+      }
+    },
+    {
+      "text": "Strands must match",
+      "visual_intent": "matched pearl strand",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Size",
+          "Color",
+          "Luster",
+          "Surface"
+        ]
+      }
+    },
+    {
+      "text": "Ask for a clear description",
+      "visual_intent": "jeweler explaining a report",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "What type of pearl?",
+          "How was it evaluated?",
+          "Any treatments?"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gia.edu/pearl-quality-factor",
+      "title": "GIA: Pearl quality factors",
+      "supports": "seven value factors size, shape, color, luster, surface quality, nacre quality and matching; luster might be the most important; round is the rarest cultured shape and generally most valuable when other factors are equal; multiple-pearl jewelry should match",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://gia.edu/pearl",
+      "title": "GIA: Pearl description",
+      "supports": "luster = sharp bright reflections; spherical most valued but symmetrical drops also sought; nacre thickness evaluated for durability",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.gia.edu/pearl/buyers-guide",
+      "title": "GIA: Pearl buyer's guide",
+      "supports": "numerous or severe surface characteristics can affect durability and depress value",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how are pearls graded"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-luxury-20261120-06",
+  "generated_by": "ChatGPT draft daas-luxury-20261120-06 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

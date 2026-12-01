@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261201-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Expense ratios over time",
+  "description": "How small ongoing fees compound into large differences, using the SEC's $100,000, 20-year illustration. Hypothetical, not a forecast. Education only, not investment advice. Sources: SEC Investor.gov.",
+  "hashtags": [
+    "#InvestingFees",
+    "#ExpenseRatio",
+    "#Investing101",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "expense ratio",
+    "investment fees",
+    "mutual fund fees",
+    "compound growth",
+    "investing education"
+  ],
+  "script": "Can a fee of half a percent really matter? Over decades, yes. The SEC illustrates this with a hypothetical one hundred thousand dollar portfolio earning four percent a year for twenty years. With a quarter-percent annual fee, it grows to roughly two hundred eight thousand dollars. With a half-percent fee, roughly one hundred ninety-nine thousand. With a one percent fee, about one hundred eighty-one thousand. The quarter-point difference alone costs around ten thousand dollars, because every dollar paid in fees also stops earning a return. Ongoing fees include fund expense ratios and advisory fees. This is a hypothetical illustration, not a forecast. A low fee does not make an investment suitable, but you should know exactly what you pay and what you receive for it. This is education, not advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Does half a percent matter?",
+      "visual_intent": "small fee label with a big shadow",
+      "visual": {
+        "kind": "number",
+        "value": "0.25 pt",
+        "label": "fee gap that can cost about $10,000"
+      }
+    },
+    {
+      "text": "$100,000 at 4% for 20 years",
+      "visual_intent": "SEC example setup",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Start",
+          "points": [
+            "$100,000"
+          ]
+        },
+        "right": {
+          "title": "Assumption",
+          "points": [
+            "4% a year for 20 years"
+          ]
+        }
+      }
+    },
+    {
+      "text": "0.25% fee: about $208,000",
+      "visual_intent": "first ending balance",
+      "visual": {
+        "kind": "number",
+        "value": "≈ $208,000",
+        "label": "after 20 years with a 0.25% fee"
+      }
+    },
+    {
+      "text": "0.50%: about $199,000; 1%: about $181,000",
+      "visual_intent": "three ending balances compared",
+      "visual": {
+        "kind": "bars",
+        "title": "Value after 20 years (SEC example)",
+        "items": [
+          [
+            "0.25% fee",
+            208
+          ],
+          [
+            "0.50% fee",
+            199
+          ],
+          [
+            "1% fee",
+            181
+          ]
+        ],
+        "unit": "$k",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Fees stop compounding",
+      "visual_intent": "fee dollars leaving the growth curve",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Fee paid",
+          "Money leaves the account",
+          "It stops earning returns"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Expense ratios and advisory fees",
+      "visual_intent": "fee types list",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fund expense ratio",
+          "Advisory fee",
+          "Other account fees"
+        ]
+      }
+    },
+    {
+      "text": "Know what you pay for",
+      "visual_intent": "checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Know the fee",
+          "Know the service",
+          "Compare like for like"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated",
+      "title": "SEC Investor.gov: How fees and expenses affect your investment portfolio",
+      "supports": "$100,000 portfolio, 4% annual return over 20 years, ongoing fees of 0.25%, 0.50% or 1%; a 0.50% fee reduces the portfolio by about $10,000 versus 0.25%; fees reduce money earning a return",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf",
+      "title": "SEC Investor Bulletin (PDF): How fees and expenses affect your investment portfolio",
+      "supports": "ongoing fees reduce portfolio value over time; chart of portfolio value from investing $100,000 over 20 years",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://investor.gov/additional-resources/news-alerts/alerts-bulletins/investor-bulletin-mutual-fund-fees-expenses",
+      "title": "SEC Investor.gov: Mutual fund and ETF fees and expenses",
+      "supports": "prospectus fee table lists annual fund operating expenses",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how do expense ratios affect returns"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-finance-20261120-04",
+  "generated_by": "ChatGPT draft daas-finance-20261120-04 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

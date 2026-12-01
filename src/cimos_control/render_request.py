@@ -39,7 +39,8 @@ RESERVE_CAP_TOTAL = 24
 RID = re.compile(r"^R-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
 JOB_PATH = re.compile(r"^omega-one/batch-[0-9A-Za-z_-]+/jobs/([A-Z]{3}-\d{8}-\d{3})\.json$")
-DEFAULT_QUEUE = "omega-one/batch-18-2026-11-30/batch_18_jobs_manifest.json"
+DEFAULT_QUEUE = "ALL"            # every omega-one/batch-*/batch_*_jobs_manifest.json, oldest batch first (FIFO across batches)
+QUEUE_GLOB = "omega-one/batch-*/batch_*_jobs_manifest.json"
 KEYS = {"request_id", "phase", "jobs", "requested_by", "max_jobs", "queue", "force_rerender", "rerender_reason", "notes",
         "budget_confirmed_by"}   # budget_confirmed_by accepted for old requests but never trusted
 CONSUMED = {"SUBMITTED", "CONFIRMED"}   # publish-ledger states that take a video out of reserve
@@ -95,7 +96,10 @@ def validate(req: object, path: str) -> list[str]:
     jobs = req.get("jobs")
     if jobs == "AUTO":
         q = req.get("queue", DEFAULT_QUEUE)
-        if not isinstance(q, str) or not q.startswith("omega-one/") or ".." in q or not Path(q).is_file():
+        if q == "ALL":
+            if not sorted(Path(".").glob(QUEUE_GLOB)):
+                p.append("AUTO_QUEUE_MISSING")
+        elif not isinstance(q, str) or not q.startswith("omega-one/") or ".." in q or not Path(q).is_file():
             p.append("AUTO_QUEUE_MISSING")
     elif not isinstance(jobs, list) or not jobs:
         p.append("JOBS_MUST_BE_A_LIST_OR_AUTO")
@@ -123,9 +127,19 @@ def reserve_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
 
 
 def _auto_candidates(queue_path: str) -> list[dict]:
-    q = json.loads(Path(queue_path).read_text(encoding="utf-8"))
-    return [{"job": str(Path(queue_path).parent / "jobs" / f"{it.get('content_id', '')}.json"), "content_id": it.get("content_id", ""),
-             "channel_key": it.get("channel_key", ""), "fifo": i} for i, it in enumerate(q.get("items", []))]
+    """FIFO candidates. "ALL" = every batch manifest, oldest batch directory first, manifest order within a batch."""
+    paths = [str(x) for x in sorted(Path(".").glob(QUEUE_GLOB))] if queue_path == "ALL" else [queue_path]
+    out, seen = [], set()
+    for qp in paths:
+        q = json.loads(Path(qp).read_text(encoding="utf-8"))
+        for it in q.get("items", []):
+            cid = it.get("content_id", "")
+            if cid in seen:
+                continue                                  # a content id listed twice is rendered once
+            seen.add(cid)
+            out.append({"job": str(Path(qp).parent / "jobs" / f"{cid}.json"), "content_id": cid,
+                        "channel_key": it.get("channel_key", ""), "fifo": len(out)})
+    return out
 
 
 # ---------------------------------------------------------------- resolution

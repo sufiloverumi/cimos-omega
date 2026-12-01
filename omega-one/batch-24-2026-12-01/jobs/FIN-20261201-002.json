@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261201-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Liquidity risk",
+  "description": "What liquidity risk is, why wide bid-ask spreads and market stress matter, and how to match investments to cash needs. Education only, not investment advice. Sources: FINRA.",
+  "hashtags": [
+    "#LiquidityRisk",
+    "#Investing101",
+    "#RiskManagement",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "liquidity risk",
+    "bid ask spread",
+    "illiquid investments",
+    "market stress",
+    "investing education"
+  ],
+  "script": "Can an investment be worth a lot on paper and still be hard to sell? Yes. That is liquidity risk. FINRA describes market liquidity as how easily you can buy or sell at a fair market price when you want to. With an illiquid security, finding a buyer can be difficult, and you may have to accept a lower price to sell quickly. Illiquid investments also tend to have wide bid-ask spreads, the gap between what buyers will pay and what sellers will accept, which quietly reduces returns. Under market stress, investors often rush toward the most liquid assets, and illiquid ones can become even harder to trade. Before investing, consider when you might need the cash and whether the asset can be sold in time. This is education, not advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Valuable but hard to sell?",
+      "visual_intent": "for-sale sign with no buyers",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "On paper",
+          "points": [
+            "Valuable"
+          ]
+        },
+        "right": {
+          "title": "In practice",
+          "points": [
+            "Hard to sell"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Liquidity: sell at a fair price, when you want",
+      "visual_intent": "definition card",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Liquidity = sell easily",
+          "at a fair price, when you want"
+        ]
+      }
+    },
+    {
+      "text": "Illiquid: accept a lower price",
+      "visual_intent": "price tag being cut",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Liquid",
+          "points": [
+            "Many buyers",
+            "Fair price fast"
+          ]
+        },
+        "right": {
+          "title": "Illiquid",
+          "points": [
+            "Few buyers",
+            "Discount to sell fast"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Wide bid-ask spreads",
+      "visual_intent": "bid and ask prices with a gap",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Bid",
+          "points": [
+            "What buyers pay"
+          ]
+        },
+        "right": {
+          "title": "Ask",
+          "points": [
+            "What sellers accept"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Spreads quietly cut returns",
+      "visual_intent": "return shrinking by the spread",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Spread = Ask − Bid",
+          "Wider spread, lower net return"
+        ]
+      }
+    },
+    {
+      "text": "Stress dries up buyers",
+      "visual_intent": "crowd moving to cash",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Market stress",
+          "Buyers flee to liquid assets",
+          "Illiquid assets freeze up"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Match assets to cash needs",
+      "visual_intent": "calendar with a cash need date",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "When might I need cash?",
+          "Can it be sold in time?",
+          "What would a quick sale cost?"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.finra.org/investors/insights/market-liquidity-risk",
+      "title": "FINRA: Understanding market liquidity and your investments",
+      "supports": "market liquidity is how easily you can buy or sell at a fair market price; illiquid securities may require accepting a lower price to sell quickly; wide bid-ask spreads",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://syndication.finra.org/node/1171",
+      "title": "FINRA (syndication): Understanding market liquidity and your investments",
+      "supports": "large spreads reduce returns; illiquid investments can be hard to value; during market stress illiquid investments may become even less liquid",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.finra.org/investors/insights/bond-liquidity-factors-questions",
+      "title": "FINRA: Bond liquidity, factors to consider and questions to ask",
+      "supports": "potential for decreased liquidity and losses for investors who sell before maturity during market stress",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is liquidity risk"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-finance-20261120-05",
+  "generated_by": "ChatGPT draft daas-finance-20261120-05 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

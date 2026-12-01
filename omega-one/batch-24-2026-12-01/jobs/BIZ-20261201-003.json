@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261201-003",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Capacity bottlenecks",
+  "description": "Why the slowest step limits a whole system, and how the theory of constraints' five focusing steps improve throughput. Sources: SAGE Encyclopedia of Management Theory; Wikipedia.",
+  "hashtags": [
+    "#Operations",
+    "#TheoryOfConstraints",
+    "#Productivity",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "capacity bottleneck",
+    "theory of constraints",
+    "throughput",
+    "operations management",
+    "Goldratt five focusing steps"
+  ],
+  "script": "Why can a busy factory still ship slowly? Picture a line where one station handles ten units an hour and the next handles six. In steady conditions, the whole line produces about six. The slower station is the constraint, or bottleneck. Speeding up the faster station does not raise output; it just piles up work waiting in front of the bottleneck. The theory of constraints, developed by Eliyahu Goldratt, turns this into five focusing steps: identify the constraint, exploit it by keeping it productive, subordinate everything else to it, elevate its capacity, then repeat. That last step matters, because when one bottleneck is fixed, another usually becomes the limit. Downtime, quality problems and even demand can be constraints too. Measure finished output through the whole system, not how busy each station looks. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "Busy, yet slow?",
+      "visual_intent": "crowded production floor",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Looks busy",
+          "points": [
+            "Every station working"
+          ]
+        },
+        "right": {
+          "title": "Ships slowly",
+          "points": [
+            "Output stuck"
+          ]
+        }
+      }
+    },
+    {
+      "text": "10 per hour, then 6 per hour",
+      "visual_intent": "two-station line diagram",
+      "visual": {
+        "kind": "bars",
+        "title": "Units per hour",
+        "items": [
+          [
+            "Station A",
+            10
+          ],
+          [
+            "Station B",
+            6
+          ]
+        ],
+        "unit": "units",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "The slowest step sets output",
+      "visual_intent": "throughput gauge stuck at 6",
+      "visual": {
+        "kind": "number",
+        "value": "6 per hour",
+        "label": "line output, set by the slowest station"
+      }
+    },
+    {
+      "text": "Faster elsewhere means piles",
+      "visual_intent": "work-in-progress queue",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Speed up Station A",
+          "Work piles up at B",
+          "Output unchanged"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Five focusing steps",
+      "visual_intent": "five-step flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Identify",
+          "Exploit",
+          "Subordinate",
+          "Elevate",
+          "Repeat"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The bottleneck moves",
+      "visual_intent": "constraint shifting along the line",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Fix one bottleneck",
+          "Another becomes the limit"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "Measure finished output",
+      "visual_intent": "finished goods counter",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Busy stations",
+          "points": [
+            "Misleading measure"
+          ]
+        },
+        "right": {
+          "title": "Finished output",
+          "points": [
+            "Real measure"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://sk.sagepub.com/ency/edvol/embed/encyclopedia-of-management-theory/chpt/theory-constraints",
+      "title": "SAGE Encyclopedia of Management Theory: Theory of constraints",
+      "supports": "TOC developed by Eliyahu M. Goldratt; a system performs only as well as its weakest link; five iterative focusing steps address constraints (bottlenecks) to increase throughput",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Theory_of_Constraints_in_streamline_manufacturing",
+      "title": "Wikipedia: Theory of constraints in streamline manufacturing",
+      "supports": "time spent maximising non-bottleneck processes provides no benefit; steps include identify, exploit, subordinate, elevate and repeat; attention turns to the next bottleneck",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is a bottleneck in operations"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261120-06",
+  "generated_by": "ChatGPT draft daas-business-20261120-06 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

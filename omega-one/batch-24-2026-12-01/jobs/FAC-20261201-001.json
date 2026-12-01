@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261201-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "How echoes work",
+  "description": "How echoes work, why you need about 17 meters for a distinct one, and how reverberation differs. Sources: JoVE; OpenStax College Physics; Wikipedia.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#Sound",
+    "#Physics",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "how echoes work",
+    "speed of sound",
+    "reverberation",
+    "sound reflection",
+    "science facts"
+  ],
+  "script": "Why can you hear your own voice come back from a canyon wall? An echo is sound reflecting off a surface and returning to you with a delay. Sound travels through air at roughly three hundred forty-three meters per second near room temperature. Your ears and brain can only separate two sounds if they arrive about a tenth of a second apart. In that tenth of a second, sound covers about thirty-four meters, and it has to go out and come back. So the reflecting surface needs to be at least about seventeen meters away for a distinct echo. Closer walls still reflect sound, but the return blends with the original. When sound bounces between many surfaces, the reflections smear into reverberation instead. Sonar and bats use the same principle. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Your voice comes back",
+      "visual_intent": "person calling across a canyon",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Shout",
+          "Sound travels",
+          "Hits the wall",
+          "Returns"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Sound reflects",
+      "visual_intent": "sound waves bouncing off a wall",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sound wave",
+          "Hard surface",
+          "Reflection"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "About 343 meters per second",
+      "visual_intent": "speed of sound card",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 343 m/s",
+        "label": "speed of sound in air near room temperature"
+      }
+    },
+    {
+      "text": "You need about 0.1 s apart",
+      "visual_intent": "two sound pulses on a timeline",
+      "visual": {
+        "kind": "number",
+        "value": "0.1 s",
+        "label": "minimum gap to hear two separate sounds"
+      }
+    },
+    {
+      "text": "At least about 17 m away",
+      "visual_intent": "round-trip distance diagram",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "343 m/s × 0.1 s ≈ 34 m round trip",
+          "÷ 2 ≈ 17 m to the wall"
+        ]
+      }
+    },
+    {
+      "text": "Many reflections: reverberation",
+      "visual_intent": "sound bouncing around a hall",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Echo",
+          "points": [
+            "One distinct return"
+          ]
+        },
+        "right": {
+          "title": "Reverberation",
+          "points": [
+            "Many blended reflections"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Bats and sonar do it too",
+      "visual_intent": "bat emitting sound pulses",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Emit a pulse",
+          "Listen for the return",
+          "Measure the distance"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://coach.jove.com/physics/sound-explained/what-is-echo",
+      "title": "JoVE: What is an echo?",
+      "supports": "sound travels about 343 m/s at room temperature; humans cannot distinguish sounds arriving less than 0.1 s apart; minimum reflector distance about 17.15 m",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://pressbooks.uiowa.edu/clonedbook/chapter/speed-of-sound-frequency-and-wavelength/",
+      "title": "University of Iowa (OpenStax College Physics): Speed of sound",
+      "supports": "speed of sound in air 331 m/s at 0 C; speed of sound varies with temperature",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Echo",
+      "title": "Wikipedia: Echo",
+      "supports": "an echo is a reflection of sound arriving with a delay; multiple reflections are characterized as reverberation; echoes are the basis of sonar",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how do echoes work"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-04",
+  "generated_by": "ChatGPT draft daas-facts-20261120-04 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

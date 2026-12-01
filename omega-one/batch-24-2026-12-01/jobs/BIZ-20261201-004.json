@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261201-004",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Accounts receivable aging",
+  "description": "How an accounts receivable aging report works, the standard buckets, and how to use it to prioritize collections. Sources: NetSuite; OpenStax Principles of Finance; Lumen Learning.",
+  "hashtags": [
+    "#AccountsReceivable",
+    "#CashFlow",
+    "#SmallBusiness",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "accounts receivable aging",
+    "aging report",
+    "collections",
+    "bad debt estimate",
+    "small business cash flow"
+  ],
+  "script": "An unpaid invoice is not cash in the bank. How do you know which ones need attention? An accounts receivable aging report. It groups unpaid invoices by how long they have been outstanding. A common layout uses buckets for current, one to thirty days past due, thirty-one to sixty, sixty-one to ninety, and over ninety days. Each customer's balances sit in a row, so slow payers stand out. The older an invoice gets, the lower the chance of collecting it, and many businesses apply a higher estimated uncollectible percentage to older buckets when estimating bad debts. Use the report to prioritize follow-up, and spot customers who need a conversation about terms. Older balances are not automatically lost, but they deserve faster action. Review it on a regular schedule. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "Invoices are not cash",
+      "visual_intent": "invoice next to an empty cash register",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Invoice sent",
+          "points": [
+            "Promise to pay"
+          ]
+        },
+        "right": {
+          "title": "Cash in bank",
+          "points": [
+            "Money you can use"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Group by days outstanding",
+      "visual_intent": "aging report table",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Invoice issued",
+          "Due date passes",
+          "Days outstanding grow"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Current, 1-30, 31-60, 61-90, 90+",
+      "visual_intent": "five aging buckets",
+      "visual": {
+        "kind": "bars",
+        "title": "Aging buckets (illustrative)",
+        "items": [
+          [
+            "Current",
+            50
+          ],
+          [
+            "1–30",
+            25
+          ],
+          [
+            "31–60",
+            12
+          ],
+          [
+            "61–90",
+            8
+          ],
+          [
+            "90+",
+            5
+          ]
+        ],
+        "unit": "%",
+        "highlight": -1
+      }
+    },
+    {
+      "text": "Slow payers stand out",
+      "visual_intent": "highlighted customer row",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "One row per customer",
+          "One column per age bucket"
+        ]
+      }
+    },
+    {
+      "text": "Older means riskier",
+      "visual_intent": "collection probability falling",
+      "visual": {
+        "kind": "bars",
+        "title": "Chance of collecting (illustrative)",
+        "items": [
+          [
+            "0–30",
+            99
+          ],
+          [
+            "31–60",
+            95
+          ],
+          [
+            "61–90",
+            85
+          ],
+          [
+            "90+",
+            5
+          ]
+        ],
+        "unit": "%",
+        "highlight": 3
+      }
+    },
+    {
+      "text": "Prioritize follow-up",
+      "visual_intent": "call list sorted by age",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Oldest balances first",
+          "Confirm disputes",
+          "Review payment terms"
+        ]
+      }
+    },
+    {
+      "text": "Review on a schedule",
+      "visual_intent": "calendar reminder",
+      "visual": {
+        "kind": "number",
+        "value": "Monthly",
+        "label": "a regular review rhythm"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.netsuite.com/portal/resource/articles/accounting/accounts-receivable-aging.shtml",
+      "title": "NetSuite: Accounts receivable aging",
+      "supports": "AR aging categorizes unpaid receivables by length of time past due; buckets such as current, 1-30, 31-60, 61-90 and over 90 days",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://openstax.org/books/principles-finance/pages/19-4-receivables-management",
+      "title": "OpenStax Principles of Finance 19.4: Receivables management",
+      "supports": "aging categories are assigned uncollectible percentages that rise with age; categories are summed to estimate uncollectible balances",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://courses.lumenlearning.com/suny-clinton-financialaccounting/chapter/accounts-receivable-aging-analysis/",
+      "title": "Lumen Learning: Accounts receivable aging analysis",
+      "supports": "probability of collecting falls as receivables age",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "accounts receivable aging report"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261120-07",
+  "generated_by": "ChatGPT draft daas-business-20261120-07 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

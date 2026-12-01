@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261201-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Working capital",
+  "description": "What working capital and the current ratio measure, with a worked example, and why the mix of current assets matters. Sources: OpenStax Principles of Finance; AccountingCoach.",
+  "hashtags": [
+    "#WorkingCapital",
+    "#SmallBusiness",
+    "#BusinessFinance",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "working capital",
+    "current ratio",
+    "business liquidity",
+    "cash flow",
+    "small business finance"
+  ],
+  "script": "Can a profitable business still struggle to pay next month's bills? Yes, and working capital shows why. Working capital is current assets minus current liabilities. Current assets, such as cash, receivables and inventory, are expected to turn into cash within a year. Current liabilities are due within a year. Suppose a company has three hundred forty thousand dollars in current assets and two hundred thousand in current liabilities. Its working capital is one hundred forty thousand dollars. The current ratio expresses the same comparison as a ratio, here about one point seven to one. When current liabilities exceed current assets, it can signal a liquidity problem. But composition matters. A business holding mostly slow-moving inventory may look healthy on paper and still lack cash to pay bills when they come due. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "Profitable but short of cash?",
+      "visual_intent": "invoice due with an empty wallet",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Profit",
+          "points": [
+            "On the income statement"
+          ]
+        },
+        "right": {
+          "title": "Cash",
+          "points": [
+            "Needed to pay bills"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Current assets minus current liabilities",
+      "visual_intent": "working capital formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Working capital =",
+          "Current assets − Current liabilities"
+        ]
+      }
+    },
+    {
+      "text": "Assets that become cash within a year",
+      "visual_intent": "cash, receivables and inventory icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cash",
+          "Receivables",
+          "Inventory"
+        ]
+      }
+    },
+    {
+      "text": "$340,000 − $200,000 = $140,000",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$340,000 − $200,000",
+          "= $140,000 working capital"
+        ]
+      }
+    },
+    {
+      "text": "Current ratio: about 1.7 to 1",
+      "visual_intent": "ratio gauge",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Current ratio = $340,000 ÷ $200,000",
+          "≈ 1.7 to 1"
+        ]
+      }
+    },
+    {
+      "text": "Liabilities above assets: warning",
+      "visual_intent": "red warning band",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Assets above liabilities",
+          "points": [
+            "Short-term cushion"
+          ]
+        },
+        "right": {
+          "title": "Liabilities above assets",
+          "points": [
+            "Possible liquidity problem"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Composition matters",
+      "visual_intent": "inventory pile versus cash",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Mostly cash",
+          "points": [
+            "Pays bills now"
+          ]
+        },
+        "right": {
+          "title": "Mostly inventory",
+          "points": [
+            "Must sell first"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://openstax.org/books/principles-finance/pages/19-1-what-is-working-capital",
+      "title": "OpenStax Principles of Finance 19.1: What is working capital?",
+      "supports": "net working capital = current assets minus current liabilities; current liabilities greater than current assets could indicate a liquidity problem",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://openstax.org/books/principles-finance/pages/6-3-liquidity-ratios",
+      "title": "OpenStax Principles of Finance 6.3: Liquidity ratios",
+      "supports": "the current ratio uses the same amounts as working capital, expressed as current assets divided by current liabilities",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.accountingcoach.com/cheat-sheet/working-capital",
+      "title": "AccountingCoach: Working capital",
+      "supports": "working capital $140,000 from $340,000 current assets and $200,000 current liabilities, current ratio 1.7 to 1; mostly-inventory current assets may lack liquidity to pay liabilities when due",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is working capital"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261201-wc",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-01, replacing ChatGPT draft daas-business-20261120-04 'Break-even units' (duplicate of the break-even example inside BIZ-20261120-001)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

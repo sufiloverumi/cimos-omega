@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261201-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Mechanical watch power reserve",
+  "description": "What power reserve means on a mechanical watch, why spring length matters, and why reserve is about runtime rather than precision. Sources: Longines; IWC Schaffhausen; WatchTime.",
+  "hashtags": [
+    "#PowerReserve",
+    "#MechanicalWatch",
+    "#Horology",
+    "#DAASLuxury"
+  ],
+  "tags": [
+    "power reserve",
+    "mechanical watch",
+    "automatic watch winding",
+    "mainspring",
+    "horology basics"
+  ],
+  "script": "What keeps a mechanical watch running after you take it off? A coiled mainspring, wound inside a barrel, stores the energy that drives the movement. Power reserve is how long the watch keeps running after a full wind. Many modern movements offer around forty-two hours or more, and some use two barrels to go further. A longer spring generally means a longer reserve. An automatic watch winds itself through a rotor that swings as you move, but a desk-bound day may not wind it fully, so the crown still matters. Running a chronograph can also draw on that stored energy. Remember that reserve describes running time, not precision: accuracy can drift as spring tension falls. If you rotate several watches, a longer reserve means fewer stopped watches on Monday morning. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "Why it keeps running",
+      "visual_intent": "watch resting on a nightstand, still ticking",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Taken off",
+          "points": [
+            "Still running"
+          ]
+        },
+        "right": {
+          "title": "Why",
+          "points": [
+            "Stored spring energy"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Energy in a coiled spring",
+      "visual_intent": "mainspring inside a barrel",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Wind the crown or wear it",
+          "Mainspring coils",
+          "Energy released to the movement"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Reserve: runtime after a full wind",
+      "visual_intent": "fuel gauge style reserve indicator",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 42 h+",
+        "label": "a common modern power reserve"
+      }
+    },
+    {
+      "text": "Longer spring, longer reserve",
+      "visual_intent": "single versus twin barrel diagram",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "One barrel",
+          "points": [
+            "Standard reserve"
+          ]
+        },
+        "right": {
+          "title": "Two barrels",
+          "points": [
+            "Longer reserve"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Automatic: the rotor winds it",
+      "visual_intent": "rotor swinging with wrist motion",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Wrist moves",
+          "Rotor swings",
+          "Mainspring winds"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "Reserve is not precision",
+      "visual_intent": "clock face with drift arrows",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Power reserve",
+          "points": [
+            "How long it runs"
+          ]
+        },
+        "right": {
+          "title": "Accuracy",
+          "points": [
+            "How well it keeps time"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rotate watches? Check the reserve",
+      "visual_intent": "three watches on a weekend calendar",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Short reserve",
+          "points": [
+            "May stop over a weekend",
+            "Reset Monday"
+          ]
+        },
+        "right": {
+          "title": "Long reserve",
+          "points": [
+            "More likely still running"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.longines.com/en-us/universe/blog/what-is-power-reserve-on-a-watch",
+      "title": "Longines: What is power reserve on a watch?",
+      "supports": "power reserve = how long a mechanical watch runs after being fully wound; spring in a barrel stores energy; longer mainspring means longer reserve; some watches use two barrels; modern reserves from about 42 hours; automatic oscillating weight; desk wearers may need to wind",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.iwc.com/en/journal/the-watch-mainspring-all-wound-up.html",
+      "title": "IWC Schaffhausen: The watch mainspring, all wound up",
+      "supports": "mainspring is the energy source; bigger barrel and longer spring extend the reserve; complications such as a chronograph consume energy when active; automatic rotor winds the spring",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.watchtime.com/lang/en-us/bltac1f25f53dbc4243/bks_article",
+      "title": "WatchTime: Watch movements explained",
+      "supports": "mechanical accuracy can be affected by position, magnetism, shocks and the tension remaining in the mainspring",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "mechanical watch power reserve explained"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-luxury-20261120-04",
+  "generated_by": "ChatGPT draft daas-luxury-20261120-04 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

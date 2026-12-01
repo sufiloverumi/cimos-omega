@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261201-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Customer acquisition payback",
+  "description": "How to calculate customer acquisition cost and CAC payback with gross profit, and why churn can break the math. Sources: Shopify; Stripe; Rework.",
+  "hashtags": [
+    "#UnitEconomics",
+    "#CAC",
+    "#SmallBusiness",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "CAC payback",
+    "customer acquisition cost",
+    "unit economics",
+    "gross profit",
+    "marketing ROI"
+  ],
+  "script": "How long does it take a new customer to pay back what you spent to win them? That is customer acquisition cost payback. First, customer acquisition cost, or CAC, is your sales and marketing spend divided by the number of new customers you acquired. Then divide CAC by the monthly gross profit each customer generates. Suppose you spend five thousand dollars and win one hundred customers. CAC is fifty dollars. If each customer produces twenty-five dollars of gross profit a month, payback takes two months. Use gross profit, not revenue, because only the margin you keep can repay acquisition spending. If they cancel before the payback month, you never recover the cost. A short payback frees cash sooner, but it is not the same as lifetime profitability. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "When does a customer pay back?",
+      "visual_intent": "customer icon with a dollar timer",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Spend to acquire",
+          "Customer pays monthly",
+          "Cost recovered"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "CAC = spend ÷ new customers",
+      "visual_intent": "CAC formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "CAC = Sales and marketing spend",
+          "÷ New customers"
+        ]
+      }
+    },
+    {
+      "text": "$5,000 ÷ 100 = $50",
+      "visual_intent": "worked CAC example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$5,000 ÷ 100 = $50 CAC"
+        ]
+      }
+    },
+    {
+      "text": "Payback = CAC ÷ monthly gross profit",
+      "visual_intent": "payback formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Payback = CAC ÷ monthly gross profit"
+        ]
+      }
+    },
+    {
+      "text": "$50 ÷ $25 = 2 months",
+      "visual_intent": "worked payback example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$50 ÷ $25 = 2 months"
+        ]
+      }
+    },
+    {
+      "text": "Churn breaks the math",
+      "visual_intent": "customer leaving before payback",
+      "visual": {
+        "kind": "bars",
+        "title": "Gross profit recovered (cumulative)",
+        "items": [
+          [
+            "Month 1",
+            25
+          ],
+          [
+            "Month 2",
+            50
+          ]
+        ],
+        "unit": "USD",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Payback is not lifetime profit",
+      "visual_intent": "two different gauges",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Payback",
+          "points": [
+            "When cost is recovered"
+          ]
+        },
+        "right": {
+          "title": "Lifetime profit",
+          "points": [
+            "Total over the relationship"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.shopify.com/ie/blog/cac-payback-period",
+      "title": "Shopify: CAC payback period",
+      "supports": "CAC = sales and marketing spend divided by customers acquired ($5,000 / 100 = $50); payback = CAC / average monthly gross profit per customer",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://stripe.com/en-cn/resources/more/what-is-the-cac-payback-period",
+      "title": "Stripe: What is the CAC payback period?",
+      "supports": "time to recover the cost of acquiring a new customer; CAC divided by monthly profit per customer",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://resources.rework.com/fr/libraries/growth-frameworks/cac-payback-optimization",
+      "title": "Rework: CAC payback optimization",
+      "supports": "gross-margin-adjusted payback matches cash; compare customer lifetime against payback period",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "cac payback period formula"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-business-20261120-05",
+  "generated_by": "ChatGPT draft daas-business-20261120-05 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

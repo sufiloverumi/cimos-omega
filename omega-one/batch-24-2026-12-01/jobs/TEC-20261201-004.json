@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261201-004",
+  "channel_key": "DAAS-TECH",
+  "title": "How public key encryption works",
+  "description": "How public-key encryption lets strangers exchange secrets, how signatures differ, and why real systems switch to a fast symmetric key. Sources: NIST CSRC; IEEE Technology Navigator.",
+  "hashtags": [
+    "#Encryption",
+    "#Cybersecurity",
+    "#Cryptography",
+    "#DAASTech"
+  ],
+  "tags": [
+    "public key encryption",
+    "asymmetric cryptography",
+    "digital signatures",
+    "private key",
+    "cybersecurity basics"
+  ],
+  "script": "How can a stranger send you a secret without first agreeing on a secret key? Public-key cryptography uses two mathematically related keys. You publish the public key; the private key never leaves your control. Anyone can use your public key to encrypt a message, but only your private key can decrypt it. Knowing the public key gives no practical way to work out the private one. In reverse, the private key can create a digital signature that anyone holding the public key can verify. In practice, public-key methods are slow for bulk data, so systems typically use them to establish a shared symmetric key, then encrypt everything else with that faster key. The weak point is trust: you must be sure the public key really belongs to the person you think it does. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "A secret without a shared secret",
+      "visual_intent": "two people far apart exchanging a locked box",
+      "visual": {
+        "kind": "number",
+        "value": "No shared secret",
+        "label": "needed in advance"
+      }
+    },
+    {
+      "text": "Two related keys",
+      "visual_intent": "public and private key pair",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Public key",
+          "points": [
+            "Share freely"
+          ]
+        },
+        "right": {
+          "title": "Private key",
+          "points": [
+            "Never share"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Encrypt with public, decrypt with private",
+      "visual_intent": "padlock and key flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sender encrypts with your public key",
+          "Message travels",
+          "You decrypt with your private key"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Public key reveals nothing useful",
+      "visual_intent": "one-way arrow diagram",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Public key",
+          "points": [
+            "Known to everyone"
+          ]
+        },
+        "right": {
+          "title": "Private key",
+          "points": [
+            "Not practical to derive"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Signatures run the other way",
+      "visual_intent": "signed document verified",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sign with private key",
+          "Anyone verifies with public key"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Hybrid: set up a fast symmetric key",
+      "visual_intent": "handshake then fast channel",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Public-key handshake",
+          "Shared symmetric key",
+          "Fast bulk encryption"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Trust the right public key",
+      "visual_intent": "certificate check icon",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Verify whose key it is",
+          "Check certificates",
+          "Protect the private key"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://csrc.nist.gov/glossary/term/public_and_private_key",
+      "title": "NIST CSRC Glossary: Public and private key",
+      "supports": "keys have a unique relationship; information encrypted with one key can only be decrypted with the other; the private key is kept secret and the public key shared; a public key can be used to send a confidential message to the private key holder",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://csrc.nist.gov/glossary/term/public_key_cryptography",
+      "title": "NIST CSRC Glossary: Public key cryptography",
+      "supports": "two separate keys, one to encrypt or sign and one to decrypt or verify the signature",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://csrc.nist.gov/projects/key-management",
+      "title": "NIST CSRC: Key management",
+      "supports": "hybrid techniques commonly use public-key techniques to establish symmetric key encryption keys",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://technav.ieee.org/topic/public-key/",
+      "title": "IEEE Technology Navigator: Public key",
+      "supports": "knowing the public key provides no practical means of deriving the private key",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how does public key encryption work"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-07",
+  "generated_by": "ChatGPT draft daas-tech-20261120-07 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

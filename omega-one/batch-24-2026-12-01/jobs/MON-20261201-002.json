@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261201-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "APR versus APY",
+  "description": "The difference between APR and APY, why compounding matters, and which number to compare for loans versus savings. Education only. Sources: CFPB; Experian; Bankrate.",
+  "hashtags": [
+    "#APR",
+    "#APY",
+    "#PersonalFinance",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "APR vs APY",
+    "annual percentage yield",
+    "annual percentage rate",
+    "compound interest",
+    "savings accounts"
+  ],
+  "script": "APR and APY sound alike, but they measure different things. APR, annual percentage rate, describes the yearly cost of borrowing on loans and credit cards, and depending on the product it can include certain fees. APY, annual percentage yield, describes what a deposit account earns in a year, and it always includes the effect of compounding. Compounding means you earn interest on your interest. Here is an example. A savings account paying five percent, compounded monthly, has an APY of about five point one two percent. Always use the right measure for the right job. Compare loans by APR and read the fees. Compare savings accounts by APY. And remember: on debt, compounding works against you, so the headline rate is rarely the whole story. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "Same letters, different jobs",
+      "visual_intent": "APR and APY side by side",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "APR",
+          "points": [
+            "Cost to borrow"
+          ]
+        },
+        "right": {
+          "title": "APY",
+          "points": [
+            "What savings earn"
+          ]
+        }
+      }
+    },
+    {
+      "text": "APR: cost of borrowing",
+      "visual_intent": "loan document with a percentage",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Loans",
+          "Credit cards",
+          "May include certain fees"
+        ]
+      }
+    },
+    {
+      "text": "APY: what savings earn",
+      "visual_intent": "savings account with growth",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Savings accounts",
+          "Certificates of deposit",
+          "Always includes compounding"
+        ]
+      }
+    },
+    {
+      "text": "Compounding: interest on interest",
+      "visual_intent": "snowballing interest diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Interest earned",
+          "Added to balance",
+          "Earns interest itself"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "5% monthly = 5.12% APY",
+      "visual_intent": "worked compounding example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "(1 + 0.05 ÷ 12)¹² − 1",
+          "≈ 5.12% APY"
+        ]
+      }
+    },
+    {
+      "text": "Loans by APR, savings by APY",
+      "visual_intent": "two comparison lanes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Comparing loans",
+          "points": [
+            "Use APR"
+          ]
+        },
+        "right": {
+          "title": "Comparing savings",
+          "points": [
+            "Use APY"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Read the fees and terms",
+      "visual_intent": "magnifier over fine print",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Read the fees",
+          "Read the terms"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumerfinance.gov/ask-cfpb/how-does-compound-interest-work-en-1683",
+      "title": "CFPB: How does compound interest work?",
+      "supports": "compound interest is earning interest on money saved and on the interest earned along the way",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.experian.com/blogs/ask-experian/apr-vs-apy/",
+      "title": "Experian: APR vs. APY",
+      "supports": "APR is what you pay each year to borrow; APY is what you earn on savings; APY includes compounding; APR may include fees depending on the product",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.bankrate.com/credit-cards/zero-interest/differences-apr-apy",
+      "title": "Bankrate: Differences between APR and APY",
+      "supports": "APR refers to interest owed while APY shows interest earned; compounding is considered with APYs but not with APRs",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "apr vs apy difference"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "the-money-systems-20261120-05",
+  "generated_by": "ChatGPT draft the-money-systems-20261120-05 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

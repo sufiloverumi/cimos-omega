@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261201-004",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Sapphire versus mineral watch crystals",
+  "description": "Sapphire, mineral glass and acrylic watch crystals compared: scratch hardness versus impact toughness, and how to choose. Sources: Timex; Longines; Monochrome Watches.",
+  "hashtags": [
+    "#SapphireCrystal",
+    "#Watches",
+    "#Horology",
+    "#DAASLuxury"
+  ],
+  "tags": [
+    "sapphire crystal",
+    "mineral glass",
+    "acrylic watch crystal",
+    "Mohs hardness",
+    "watch buying guide"
+  ],
+  "script": "Why do so many luxury watches advertise a sapphire crystal? The crystal is the clear cover protecting the dial. Watch sapphire is synthetic, made from crystallized aluminium oxide, and it rates nine on the Mohs hardness scale, second only to diamond. That makes it extremely difficult to scratch. Mineral glass usually rates around five to six, harder when heat or chemically treated, so it is more affordable but scratches more easily. Acrylic is softer still, yet it is flexible and shatter-resistant, and light scratches can often be polished out. Here is the trade-off: hardness is not toughness. Sapphire's rigidity can make it more vulnerable to cracking from a sharp impact. Choose for how you live. The best crystal is the one that suits your use, not just the most prestigious name. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "Why sapphire?",
+      "visual_intent": "close-up of a watch crystal",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sapphire",
+          "points": [
+            "Scratch-resistant",
+            "Premium"
+          ]
+        },
+        "right": {
+          "title": "Mineral",
+          "points": [
+            "Affordable",
+            "Scratches more easily"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Synthetic aluminium oxide",
+      "visual_intent": "lab-grown crystal illustration",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Aluminium oxide",
+          "Crystallized at high heat",
+          "Synthetic sapphire"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Mohs 9: second only to diamond",
+      "visual_intent": "Mohs hardness scale bar",
+      "visual": {
+        "kind": "bars",
+        "title": "Mohs hardness (approximate)",
+        "items": [
+          [
+            "Acrylic",
+            3
+          ],
+          [
+            "Mineral glass",
+            5.5
+          ],
+          [
+            "Sapphire",
+            9
+          ],
+          [
+            "Diamond",
+            10
+          ]
+        ],
+        "unit": "",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Mineral glass: about 5 to 6",
+      "visual_intent": "three crystal materials compared",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Mineral glass",
+          "points": [
+            "Mohs ≈ 5–6",
+            "Harder when treated"
+          ]
+        },
+        "right": {
+          "title": "Sapphire",
+          "points": [
+            "Mohs 9",
+            "Very hard to scratch"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Acrylic: soft but tough",
+      "visual_intent": "flexible acrylic crystal",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Acrylic",
+          "points": [
+            "Scratches easily",
+            "Polishes out",
+            "Shatter-resistant"
+          ]
+        },
+        "right": {
+          "title": "Sapphire",
+          "points": [
+            "Hard to scratch",
+            "Rigid"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Hardness is not toughness",
+      "visual_intent": "cracked crystal warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Hardness",
+          "points": [
+            "Resists scratches"
+          ]
+        },
+        "right": {
+          "title": "Toughness",
+          "points": [
+            "Resists cracking on impact"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Match the crystal to your life",
+      "visual_intent": "desk, sport and work icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "How do I wear it?",
+          "What does repair cost?",
+          "What does the maker specify?"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://timex.com/blogs/the-timex-blog/watch-care-basics-what-is-a-watch-crystal-and-why-does-it-matter",
+      "title": "Timex: What is a watch crystal and why does it matter?",
+      "supports": "acrylic Mohs about 3, flexible and shatter-resistant; mineral glass about 5-6 and harder when treated; sapphire about 9, scratch-resistant but its rigidity makes it more vulnerable to cracks",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.longines.com/en-ca/universe/blog/sapphire",
+      "title": "Longines: Sapphire crystal",
+      "supports": "synthetic sapphire protects the dial; durable and scratch resistant; ranks 9 on the Mohs scale, second only to diamond",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://monochrome-watches.com/technical-perspective-comprehensive-guide-to-watch-crystals-plexiglass-mineral-hesalite-sapphire-crystal-history-pros-and-cons",
+      "title": "Monochrome Watches: Comprehensive guide to watch crystals",
+      "supports": "acrylic scratches are easier to polish out and acrylic is less likely to shatter; mineral glass is heat-tempered or chemically treated",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "sapphire vs mineral watch crystal"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-luxury-20261120-07",
+  "generated_by": "ChatGPT draft daas-luxury-20261120-07 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

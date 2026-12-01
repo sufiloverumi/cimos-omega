@@ -327,3 +327,15 @@ def test_resolve_job_installs_the_package_before_validating_jobs():
     i_inst = next(i for i, s in enumerate(steps) if "pip install -q -e ." in s.get("run", ""))
     i_resolve = next(i for i, s in enumerate(steps) if s.get("id") == "r")
     assert i_setup < i_inst < i_resolve
+
+
+def test_auto_all_queue_continues_into_the_next_batch_fifo_and_channel_fair(req):
+    b18 = json.loads(Path("omega-one/batch-18-2026-11-30/batch_18_jobs_manifest.json").read_text())["items"]
+    led = _ledger(**{i["content_id"]: i["channel_key"] for i in b18})          # all 18 produced: reserve 3 per channel
+    r = rr.resolve([req("R-20261201-901-auto.json", base(request_id="R-20261201-901", jobs="AUTO", max_jobs=6))], led, **ON)
+    ids = [x["content_id"] for x in r["include"]]
+    assert len(ids) == 6 and all(i.endswith("-20261201-001") for i in ids)   # oldest batch first, then batch 24 round 1
+    assert sorted(i[:3] for i in ids) == ["BIZ", "FAC", "FIN", "LUX", "MON", "TEC"]
+    r2 = rr.resolve([req("R-20261201-902-auto.json", base(request_id="R-20261201-902", jobs="AUTO", max_jobs=6))], led, **ON,
+                    reserve_cap=3)
+    assert r2["include"] == []                                                  # reserve full: nothing renders until publishing frees slots

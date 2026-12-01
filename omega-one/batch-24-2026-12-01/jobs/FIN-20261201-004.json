@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261201-004",
+  "channel_key": "DAAS-FINANCE",
+  "title": "The Rule of 72",
+  "description": "How the Rule of 72 estimates doubling time, where it is accurate, and how it applies to inflation. Education only, not investment advice. Sources: AccountingCoach; Bankrate; Investing.com Academy.",
+  "hashtags": [
+    "#RuleOf72",
+    "#CompoundInterest",
+    "#Investing101",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "rule of 72",
+    "doubling time",
+    "compound interest",
+    "inflation",
+    "investing education"
+  ],
+  "script": "How long does it take money to double? There is a quick shortcut called the Rule of 72. Divide seventy-two by the annual rate of return, written as a whole number. At six percent, seventy-two divided by six is twelve, so money doubles in roughly twelve years. At nine percent, about eight years. The exact answer at six percent is closer to eleven point nine years, so the rule is an approximation that works best for rates around six to ten percent. It also assumes a steady, compounded rate, which real investments rarely deliver. The same shortcut works in reverse for costs. At three percent inflation, prices roughly double in twenty-four years. Use it for quick intuition, then run the full calculation. This is education, not advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "How long to double?",
+      "visual_intent": "stack of coins becoming two stacks",
+      "visual": {
+        "kind": "number",
+        "value": "× 2",
+        "label": "how long until money doubles?"
+      }
+    },
+    {
+      "text": "72 ÷ rate = years",
+      "visual_intent": "Rule of 72 formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Years to double ≈ 72 ÷ rate"
+        ]
+      }
+    },
+    {
+      "text": "6%: about 12 years",
+      "visual_intent": "doubling timeline",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "72 ÷ 6 = 12 years",
+          "72 ÷ 9 = 8 years"
+        ]
+      }
+    },
+    {
+      "text": "Exact: 11.9 years",
+      "visual_intent": "approximation versus exact comparison",
+      "visual": {
+        "kind": "bars",
+        "title": "Years to double at 6%",
+        "items": [
+          [
+            "Rule of 72",
+            12
+          ],
+          [
+            "Exact",
+            11.9
+          ]
+        ],
+        "unit": "years",
+        "highlight": -1
+      }
+    },
+    {
+      "text": "Assumes a steady rate",
+      "visual_intent": "smooth line versus bumpy line",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Assumes",
+          "points": [
+            "Steady compounded rate"
+          ]
+        },
+        "right": {
+          "title": "Reality",
+          "points": [
+            "Returns vary year to year"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Works for inflation too",
+      "visual_intent": "prices doubling over time",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "72 ÷ 3% inflation",
+          "≈ 24 years for prices to double"
+        ]
+      }
+    },
+    {
+      "text": "Quick intuition, then check",
+      "visual_intent": "calculator checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Use it for quick intuition",
+          "Run the exact calculation"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.accountingcoach.com/future-value-of-a-single-amount/explanation/8",
+      "title": "AccountingCoach: Double your money, the Rule of 72",
+      "supports": "divide 72 by the annual interest rate; at 6% money doubles in about 12 years; 9% needed to double every 8 years",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.bankrate.com/investing/what-is-the-rule-of-72/",
+      "title": "Bankrate: Rule of 72, what it is and how to use it",
+      "supports": "divide 72 by the rate as a percentage to estimate doubling time; the rule can also be applied to inflation to estimate when buying power halves",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://investing.com/academy/analysis/rule-of-72",
+      "title": "Investing.com Academy: What is the Rule of 72?",
+      "supports": "works on compounded rates of return; most accurate for rates from about 6% to 10%",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "rule of 72 explained"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-finance-20261201-r72",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-01, replacing ChatGPT draft daas-finance-20261120-07 'Nominal versus effective interest' (near-duplicate of the Money Systems APR versus APY example)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

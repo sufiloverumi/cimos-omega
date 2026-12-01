@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261201-001",
+  "channel_key": "DAAS-TECH",
+  "title": "OLED pixel aging",
+  "description": "Why OLED pixels age unevenly, the difference between temporary retention and burn-in, and settings that reduce the risk. Sources: Sony; Acer; How-To Geek; Digit.",
+  "hashtags": [
+    "#OLED",
+    "#BurnIn",
+    "#TechExplained",
+    "#DAASTech"
+  ],
+  "tags": [
+    "OLED burn-in",
+    "image retention",
+    "pixel shift",
+    "OLED care",
+    "display technology"
+  ],
+  "script": "Why do OLED makers warn you about static images? Each OLED pixel makes its own light from organic materials, and those materials gradually degrade as they are driven. If one area shows the same bright logo, taskbar or game HUD for hours, those pixels can age faster than their neighbors. The uneven wear can leave a faint ghost called burn-in. Not every ghost is permanent. Temporary image retention usually fades after varied content or a panel refresh cycle. Manufacturers fight uneven wear with pixel shifting, which nudges the image by a few pixels, and with compensation routines that measure and correct aging. Blue emitters have historically degraded faster than red or green. You can help: enable the panel's care features, use dark modes and auto-hiding taskbars, and avoid maximum brightness on static content. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "The static image warning",
+      "visual_intent": "TV with a bright channel logo",
+      "visual": {
+        "kind": "number",
+        "value": "Static",
+        "label": "images are the risk to watch"
+      }
+    },
+    {
+      "text": "Each pixel makes its own light",
+      "visual_intent": "OLED pixel stack diagram",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "OLED",
+          "points": [
+            "Each pixel emits light"
+          ]
+        },
+        "right": {
+          "title": "LCD",
+          "points": [
+            "Backlight behind the panel"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Static content ages pixels unevenly",
+      "visual_intent": "heat map of a worn logo area",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Bright static logo",
+          "Those pixels work harder",
+          "They age faster"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Burn-in: a lasting ghost",
+      "visual_intent": "faint ghost image on a gray screen",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Even wear",
+          "points": [
+            "Uniform image"
+          ]
+        },
+        "right": {
+          "title": "Uneven wear",
+          "points": [
+            "Faint ghost: burn-in"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Retention can fade",
+      "visual_intent": "ghost fading over time",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Temporary retention",
+          "points": [
+            "Fades with varied content"
+          ]
+        },
+        "right": {
+          "title": "Burn-in",
+          "points": [
+            "Permanent uneven wear"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Pixel shift and refresh",
+      "visual_intent": "image nudged by a few pixels",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pixel shift",
+          "Panel refresh",
+          "Compensation"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Simple habits help",
+      "visual_intent": "settings checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Enable panel care features",
+          "Use dark mode",
+          "Auto-hide static bars",
+          "Avoid max brightness"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sony.co.in/electronics/support/televisions-projectors-lcd-tvs-android-/k-75s30b/articles/00173479",
+      "title": "Sony: Notes on using OLED TVs (about image retention)",
+      "supports": "OLED displays may experience permanent image retention when an image is displayed continuously or repeatedly; panel refresh and settings help prevent it",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.howtogeek.com/687180/oled-screen-burn-in-how-worried-should-you-be/",
+      "title": "How-To Geek: OLED screen burn-in",
+      "supports": "organic materials degrade over time; permanent image retention is caused by uneven degradation of pixels",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://blog.acer.com/en/discussion/4509/oled-burn-in-in-2026-still-a-problem",
+      "title": "Acer: OLED burn-in in 2026",
+      "supports": "temporary retention fades after varied content or a refresh cycle; burn-in is the permanent version; pixel shifting, panel refresh and compensation cycles correct uneven wear",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.digit.in/features/general/oled-burn-in-mitigation-the-hidden-technologies-protecting-your-display.html",
+      "title": "Digit: OLED burn-in mitigation",
+      "supports": "blue OLED materials tend to degrade more quickly than red or green; pixel shifting moves the image by a few pixels",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "what causes oled burn in"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-04",
+  "generated_by": "ChatGPT draft daas-tech-20261120-04 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

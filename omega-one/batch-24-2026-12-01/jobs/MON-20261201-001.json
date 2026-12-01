@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261201-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Sinking funds",
+  "description": "How sinking funds turn predictable bills into planned monthly savings, and how they differ from an emergency fund. Education only. Sources: Experian; Empower; Thrivent.",
+  "hashtags": [
+    "#SinkingFund",
+    "#Budgeting",
+    "#MoneyTips",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "sinking fund",
+    "budgeting",
+    "emergency fund",
+    "saving for expenses",
+    "personal finance"
+  ],
+  "script": "Why does a bill you knew was coming still feel like an emergency? Because the money was never set aside. A sinking fund fixes that. It is money you save a little at a time for a specific, expected expense, such as an annual insurance premium, or car registration. The math is simple: divide the expected cost by the months until it is due. A six hundred dollar bill in six months means saving one hundred dollars a month. Keep sinking funds separate from your emergency fund. Your emergency fund covers unknown, unplanned costs; sinking funds cover known, planned ones. If the bill changes, simply recalculate and adjust the monthly amount. Start with the next predictable expense on your calendar, and set up an automatic transfer. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "Expected bill, surprise stress",
+      "visual_intent": "calendar with a big bill circled",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Known bill",
+          "points": [
+            "Due every year"
+          ]
+        },
+        "right": {
+          "title": "Felt like",
+          "points": [
+            "An emergency"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Save a little at a time",
+      "visual_intent": "coins dropping into a labeled jar",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pick an expense",
+          "Set a target",
+          "Save monthly"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Cost ÷ months until due",
+      "visual_intent": "sinking fund formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Monthly saving = Cost ÷ Months until due"
+        ]
+      }
+    },
+    {
+      "text": "$600 in 6 months = $100 a month",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$600 ÷ 6 months = $100 a month"
+        ]
+      }
+    },
+    {
+      "text": "Known costs versus unknown costs",
+      "visual_intent": "sinking fund versus emergency fund",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sinking fund",
+          "points": [
+            "Known, planned costs"
+          ]
+        },
+        "right": {
+          "title": "Emergency fund",
+          "points": [
+            "Unknown, unplanned costs"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Adjust when the bill changes",
+      "visual_intent": "updated monthly amount",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Bill changes",
+          "Recalculate",
+          "New monthly amount"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Automate the next one",
+      "visual_intent": "automatic transfer icon",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Choose the next expense",
+          "Automate the transfer"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://experian.com/blogs/ask-experian/how-to-use-sinking-funds-to-meet-goals",
+      "title": "Experian: How to use sinking funds to save toward your goals",
+      "supports": "a sinking fund is money set aside regularly every month to cover a future expense; can be tracked within a single account using a budgeting app or spreadsheet",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.empower.com/the-currency/money/what-is-a-sinking-fund",
+      "title": "Empower: What is a sinking fund?",
+      "supports": "sinking funds are for known expenses and should be separate from emergency savings for unexpected costs",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.thrivent.com/insights/budgeting-saving/what-is-a-sinking-fund-how-it-works-how-to-start-one",
+      "title": "Thrivent: What is a sinking fund?",
+      "supports": "start with a predictable expense such as an annual insurance premium or holiday gifts; estimate the total cost",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is a sinking fund"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "the-money-systems-20261120-04",
+  "generated_by": "ChatGPT draft the-money-systems-20261120-04 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

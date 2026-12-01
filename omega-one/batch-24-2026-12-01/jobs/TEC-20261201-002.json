@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261201-002",
+  "channel_key": "DAAS-TECH",
+  "title": "How error correction works",
+  "description": "How error correction lets a damaged QR code still scan: Reed-Solomon redundancy, the four levels, and the size trade-off. Sources: KEYENCE; Deloitte QR help.",
+  "hashtags": [
+    "#ErrorCorrection",
+    "#QRCode",
+    "#TechExplained",
+    "#DAASTech"
+  ],
+  "tags": [
+    "error correction",
+    "QR code",
+    "Reed-Solomon",
+    "data redundancy",
+    "how QR codes work"
+  ],
+  "script": "How can a scratched QR code still scan? Error correction. Instead of storing data once, the code adds structured redundancy, extra check information calculated from the data itself. QR codes use Reed-Solomon codes, and when the reader finds damaged or missing pieces, that structure lets it work out what the original data must have been. QR codes offer four levels. Level L can restore about seven percent of the codewords. Level M, about fifteen percent. Level Q, twenty-five percent. Level H, about thirty percent. The trade-off: more protection means more modules, so the same message produces a larger code. That is why codes with a logo printed over the middle often use a high level. The same idea protects data in storage and communications. But no code repairs unlimited damage. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "A scratched code still scans",
+      "visual_intent": "damaged QR code being scanned",
+      "visual": {
+        "kind": "number",
+        "value": "Still scans",
+        "label": "even when part of the code is damaged"
+      }
+    },
+    {
+      "text": "Add structured redundancy",
+      "visual_intent": "data plus check blocks diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Data",
+          "+ check information",
+          "= protected code"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Reed-Solomon codes",
+      "visual_intent": "equation-style block diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Read code",
+          "Detect damage",
+          "Reconstruct data"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Four levels: L, M, Q, H",
+      "visual_intent": "recovery percentages bar chart",
+      "visual": {
+        "kind": "bars",
+        "title": "Recoverable codewords",
+        "items": [
+          [
+            "L",
+            7
+          ],
+          [
+            "M",
+            15
+          ],
+          [
+            "Q",
+            25
+          ],
+          [
+            "H",
+            30
+          ]
+        ],
+        "unit": "%",
+        "highlight": 3
+      }
+    },
+    {
+      "text": "More protection, bigger code",
+      "visual_intent": "two QR sizes compared",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Level L",
+          "points": [
+            "Smaller code",
+            "Less protection"
+          ]
+        },
+        "right": {
+          "title": "Level H",
+          "points": [
+            "Larger code",
+            "More protection"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Logos need high levels",
+      "visual_intent": "QR code with a centered logo",
+      "visual": {
+        "kind": "number",
+        "value": "30%",
+        "label": "level H, used when a logo covers part of the code"
+      }
+    },
+    {
+      "text": "Limits still apply",
+      "visual_intent": "heavily damaged code failing",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Within the limit",
+          "points": [
+            "Data recovered"
+          ]
+        },
+        "right": {
+          "title": "Beyond the limit",
+          "points": [
+            "Read fails"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.keyence.com/ss/products/auto_id/barcode_lecture/basic_2d/qr/",
+      "title": "KEYENCE: What is a QR code?",
+      "supports": "QR code developed by DENSO WAVE in 1994; Reed-Solomon code restores data when part of the code is damaged; four levels L 7%, M 15%, Q 25%, H 30%",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://qr.deloitte.com/help/en/article/qr-code-error-correction",
+      "title": "Deloitte QR: QR code error correction",
+      "supports": "error correction keeps a code readable when pixels are missing; the same URL produces a bigger code at a higher level",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://myqr.deloitte.com/help/en/article/qr-code-error-correction",
+      "title": "Deloitte myQR: QR code error correction",
+      "supports": "level H up to 30% damage, recommended for QR codes with an embedded logo",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how does qr code error correction work"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-05",
+  "generated_by": "ChatGPT draft daas-tech-20261120-05 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}
