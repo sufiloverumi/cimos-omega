@@ -7,11 +7,13 @@
 # Evidence 2026-12-01: apt took 10-24 s on most runners, 7.5 min in CI run 46732445229, and stalled >12-14 min in
 # runs 46727097411 (FAC-20261120-002) and 46749697905 (BIZ-20261120-003).
 set -uo pipefail
-command -v ffmpeg >/dev/null && { echo "ffmpeg present"; exit 0; }
+read -r -a PKGS <<< "${FFMPEG_PKGS:-ffmpeg}"          # e.g. FFMPEG_PKGS="ffmpeg fonts-dejavu-core" for the test runner
+have() { command -v ffmpeg >/dev/null && dpkg -s "${PKGS[@]}" >/dev/null 2>&1; }
+have && { echo "packages present: ${PKGS[*]}"; exit 0; }
 DEB_DIR="${FFMPEG_DEB_DIR:-$HOME/ffmpeg-debs}"
 mkdir -p "$DEB_DIR/partial"
 if compgen -G "$DEB_DIR/*.deb" >/dev/null; then
-  if timeout 300 sudo DEBIAN_FRONTEND=noninteractive dpkg -i "$DEB_DIR"/*.deb >/dev/null 2>&1 && ffmpeg -version >/dev/null 2>&1; then
+  if timeout 300 sudo DEBIAN_FRONTEND=noninteractive dpkg -i "$DEB_DIR"/*.deb >/dev/null 2>&1 && have; then
     echo "ffmpeg installed from cached debs (${SECONDS}s)"; exit 0
   fi
   echo "cached debs did not install cleanly; falling back to apt" >&2
@@ -23,8 +25,8 @@ for attempt in 1 2; do
   left=$(( deadline - SECONDS )); [ "$left" -gt 60 ] || break
   if timeout "$left" sudo apt-get "${opts[@]}" update -qq; then
     left=$(( deadline - SECONDS )); [ "$left" -gt 30 ] || break
-    if timeout "$left" sudo DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends ffmpeg \
-       && command -v ffmpeg >/dev/null; then
+    if timeout "$left" sudo DEBIAN_FRONTEND=noninteractive apt-get "${opts[@]}" install -y -qq --no-install-recommends "${PKGS[@]}" \
+       && have; then
       sudo chown -R "$(id -u):$(id -g)" "$DEB_DIR"; rm -rf "$DEB_DIR/partial" "$DEB_DIR/lock"
       echo "ffmpeg installed via apt (attempt $attempt, ${SECONDS}s); $(ls "$DEB_DIR"/*.deb 2>/dev/null | wc -l) debs kept for the cache"
       exit 0

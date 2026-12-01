@@ -80,14 +80,22 @@ jobs:
             bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push && break
           done
           echo "::error::ops request(s) refused; see the summary of the resolve job" && exit 1
+  gate:
+    name: owner approval (one click covers every release in this run)
+    needs: resolve
+    if: needs.resolve.outputs.count != '0'
+    environment: omega-release      # waits for the required reviewer (sufiloverumi); waiting is not billed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "Approved by the omega-release reviewer for ${{ needs.resolve.outputs.count }} release(s) in run ${{ github.run_id }}"
   release:
     name: release ${{ matrix.content_id }}
-    needs: resolve
+    needs: [resolve, gate]
     concurrency:
       group: omega-ledger-writer   # one ledger writer at a time across workflows (render record job uses it too)
       cancel-in-progress: false
-    if: needs.resolve.outputs.count != '0'
-    environment: omega-release      # owner-authenticated gate: waits for the required reviewer's approval (waiting is not billed)
+    if: needs.resolve.outputs.count != '0' && needs.gate.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -133,7 +141,10 @@ jobs:
           python -m pip install -q -e .
           src=artifact
           if ! gh run download "$RUN" -n "$ART" -D produced; then
-            if [ -n "$ARCHIVE_PATH" ]; then        # archived original, accepted only if it is byte-identical (checked below)
+            arun=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=archive-${CID}&per_page=1" --jq '[.artifacts[] | select(.expired==false)][0].workflow_run.id // empty')
+            if [ -n "$arun" ] && gh run download "$arun" -n "archive-${CID}" -D produced; then
+              src=archive-artifact                 # preserved copy (90 days); bytes still checked against the approved hash
+            elif [ -n "$ARCHIVE_PATH" ]; then        # archived original, accepted only if it is byte-identical (checked below)
               git fetch -q --depth 1 origin omega-archive && mkdir -p produced && git --work-tree=produced checkout FETCH_HEAD -- "$ARCHIVE_PATH"
               src=archive
             else

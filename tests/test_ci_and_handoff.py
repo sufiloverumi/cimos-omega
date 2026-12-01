@@ -31,3 +31,9 @@ def test_ci_asserts_head_is_the_commit_named_in_the_branch_and_runs_full_suite()
     run = " ".join(s.get("run", "") for s in C["jobs"]["test"]["steps"])
     assert 'git rev-parse HEAD' in run and '"$head" == "$want"*' in run and "^[0-9a-f]{7,40}$" in run
     assert "python -m pytest -q" in run and "-k " not in run and "--deselect" not in run
+
+
+def test_ci_installs_ffmpeg_through_the_bounded_cached_script():
+    run = " ".join(s.get("run", "") for s in C["jobs"]["test"]["steps"])
+    assert 'FFMPEG_PKGS="ffmpeg fonts-dejavu-core" bash ops/ci/install_ffmpeg.sh' in run and "apt-get install" not in run
+    assert any(s.get("uses", "").startswith("actions/cache") for s in C["jobs"]["test"]["steps"])

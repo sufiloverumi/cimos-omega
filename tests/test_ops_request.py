@@ -276,7 +276,9 @@ def test_archive_source_must_be_the_content_folder_on_the_archive_branch(req):
 
 def test_release_job_waits_for_the_environment_reviewer_and_refuses_an_unprotected_environment():
     job = W["jobs"]["release"]
-    assert job["environment"] == "omega-release"
+    gate = W["jobs"]["gate"]
+    assert gate["environment"] == "omega-release" and "environment" not in job       # one approval click per run
+    assert job["needs"] == ["resolve", "gate"] and "needs.gate.result == 'success'" in job["if"]
     first = job["steps"][0]["run"]
     assert "required_reviewers" in first and '[ "$n" -ge 1 ]' in first and "/approvals" in first
     rec = next(s for s in job["steps"] if s.get("name", "").startswith("Record approval"))["run"]
@@ -287,3 +289,60 @@ def test_release_job_waits_for_the_environment_reviewer_and_refuses_an_unprotect
 
 def test_schedules_are_documented_as_fixed_utc():
     assert "FIXED UTC" in T and "PDT" in T
+
+
+
+def batch(**kw):
+    r = {"request_id": "O-20261201-010", "action": "release_batch", "requested_by": "ChatGPT for DAAS Management",
+         "approval": {"approved_by": "Pat Editor", "approved_at": "2026-12-01T17:30:00Z",
+                      "notes": "Watched all listed videos; facts and captions checked"},
+         "items": [{"content_id": "FAC-20261120-001", "media_sha256": SHA},
+                   {"content_id": "TEC-20261120-001", "media_sha256": "b" * 64}]}
+    r.update(kw)
+    return r
+
+
+def test_batch_release_expands_to_hash_bound_items_under_one_human_approval(req):
+    r = op.resolve([req("O-20261201-010-batch.json", batch())], PROD, {"items": {}}, NOW)
+    assert not r["refused"] and [x["content_id"] for x in r["release"]] == ["FAC-20261120-001", "TEC-20261120-001"]
+    assert all(x["approval"]["approved_by"] == "Pat Editor" for x in r["release"])
+    assert [x["approval"]["media_sha256"] for x in r["release"]] == [SHA, "b" * 64]
+
+
+@pytest.mark.parametrize("kw,code", [
+    ({"items": [{"content_id": "FAC-20261120-001", "media_sha256": "c" * 64}]}, "FAC-20261120-001: APPROVAL_IS_FOR_DIFFERENT_MEDIA"),
+    ({"items": []}, "ITEMS_MUST_BE_A_LIST_OF_1_TO_24"),
+    ({"items": [{"content_id": "FAC-20261120-001", "media_sha256": SHA}] * 2}, "DUPLICATE_CONTENT_IN_BATCH"),
+    ({"items": [{"content_id": "FAC-20261120-001"}]}, "EACH_ITEM_NEEDS_EXACTLY"),
+    ({"approval": {"approved_by": "ChatGPT", "approved_at": "2026-12-01T17:30:00Z", "notes": "looks great overall"}},
+     "FAC-20261120-001: APPROVER_AI_CANNOT_APPROVE"),
+    ({"approval": {"approved_by": "Pat Editor", "approved_at": "2026-12-01T17:30:00Z", "notes": "ok", "media_sha256": SHA}},
+     "BATCH_APPROVAL_KEYS_MUST_BE"),
+    ({"request_id": "bad"}, "REQUEST_ID_FORMAT"),
+])
+def test_batch_release_refuses_the_whole_batch_on_any_bad_item(req, kw, code):
+    r = op.resolve([req("O-20261201-010-batch.json", batch(**kw))], PROD, {"items": {}}, NOW)
+    assert not r["release"] and any(p.startswith(code) for p in r["refused"][0]["problems"]), r
+
+
+def test_preserve_plan_lists_unarchived_unreleased_videos_with_the_right_artifact(tmp_path, capsys):
+    prod = json.loads(json.dumps(PROD)); prod["released"] = {"TEC-20261120-001": {}}
+    (tmp_path / "p.json").write_text(json.dumps(prod))
+    op.main(["preserve-plan", "--production", str(tmp_path / "p.json"), "--archived", ""])
+    inc = json.loads(capsys.readouterr().out)["include"]
+    assert inc == [{"content_id": "FAC-20261120-001", "run_id": "46506519183", "artifact": "produced-46506519183", "media_sha256": SHA}]
+    op.main(["preserve-plan", "--production", str(tmp_path / "p.json"), "--archived", "FAC-20261120-001"])
+    assert json.loads(capsys.readouterr().out)["include"] == []
+
+
+def test_preserve_workflow_verifies_bytes_and_keeps_90_days_and_release_falls_back_to_it():
+    w = yaml.safe_load(Path(".github/workflows/omega-preserve.yml").read_text())
+    t = Path(".github/workflows/omega-preserve.yml").read_text()
+    assert "secrets." not in t and "contents: write" not in t
+    steps = w["jobs"]["preserve"]["steps"]
+    assert "sha256sum -c" in steps[0]["run"] and steps[1]["with"]["retention-days"] == 90
+    fetch = next(s for s in W["jobs"]["release"]["steps"] if s.get("id") == "fetch")["run"]
+    assert fetch.index("archive-${CID}") < fetch.index("sha256sum -c")
+    r = yaml.safe_load(Path(".github/workflows/omega-render-requests.yml").read_text())
+    up = next(s for s in r["jobs"]["produce"]["steps"] if "produced-${{ matrix.content_id }}" in str(s.get("with", {}).get("name", "")))
+    assert up["with"]["retention-days"] == 90

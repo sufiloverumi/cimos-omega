@@ -190,7 +190,7 @@ jobs:
             produced/item/record.json
             produced/item/video.mp4
             produced/item/checkpoint.json
-          retention-days: 7
+          retention-days: 90          # GitHub maximum; a video must never expire before editorial review
           if-no-files-found: error
       - name: Preserve failure evidence (never counts as produced, so a later request retries it)
         if: failure()

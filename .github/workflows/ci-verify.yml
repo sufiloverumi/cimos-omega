@@ -29,6 +29,15 @@ jobs:
           head="$(git rev-parse HEAD)"
           [[ "$head" == "$want"* ]] || { echo "::error::HEAD $head is not $want"; exit 1; }
           echo "Verifying exact commit $head" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Runner image identity (cache key for the ffmpeg debs)
+        id: img
+        shell: bash
+        run: echo "v=${ImageOS:-unknown}-${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
+      - name: Restore ffmpeg + font .debs for this runner image (offline install, no mirror)
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-debs
+          key: ci-debs-${{ steps.img.outputs.v }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -37,7 +46,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          FFMPEG_PKGS="ffmpeg fonts-dejavu-core" bash ops/ci/install_ffmpeg.sh
           python -m pip install -e '.[test]' pyyaml
       - name: Full regression suite
         shell: bash
