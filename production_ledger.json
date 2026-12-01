@@ -20,6 +20,16 @@
       "run_id": "46746399548",
       "script_sha256": "e8227af78b77eef8171401c6f11f7a14c94420b8320b48a0fbb817b197640bfb"
     },
+    "BIZ-20261120-003": {
+      "at": "2026-12-01T22:14:00+00:00",
+      "bytes": 3960287,
+      "channel_key": "DAAS-BUSINESS",
+      "duration_s": 53.9,
+      "media_sha256": "67f21cbae27bcf484efddba8fea0b87083f1637439a061a5c2358d2404bc7b20",
+      "request_id": "R-20261201-002",
+      "run_id": "46757053219",
+      "script_sha256": "b77896f0bd855d5dbcba22bcab5fa6086135c7cf6d55da3bbfa397dfb8dbd8a2"
+    },
     "FAC-20261120-001": {
       "at": "2026-11-30T20:31:24+00:00",
       "bytes": 4302369,
@@ -234,6 +244,15 @@
         "FAC-20261120-002"
       ],
       "run_id": "46745337478",
+      "state": "HANDLED"
+    },
+    "R-20261201-002": {
+      "at": "2026-12-01T22:14:00+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "BIZ-20261120-003"
+      ],
+      "run_id": "46757053219",
       "state": "HANDLED"
     }
   },
