@@ -12,9 +12,14 @@ requests). A request is a JSON file under ops/ops-requests/ on main, named <requ
              "released_by": "<human name>", "reason": "<checked Buffer and YouTube: no post exists>"}
             -> a quarantined publish item becomes RELEASED_ABSENT so it can be scheduled again (human decision only).
 
-Approval evidence is bound to the exact media: approval.media_sha256 must equal the SHA-256 the render recorded in the
-production ledger, and the delivery step re-checks the artifact's bytes against it. An approver that names an AI agent is
-refused: an AI can relay a human approval, never give one. Request ids are used once (recorded in production_ledger.ops_requests).
+Approval evidence has two independent parts, both required:
+  1. the request: a named human, time, notes, and approval.media_sha256 equal to the rendered video's SHA-256 (re-checked on the
+     bytes before delivery; approvers naming an AI are refused);
+  2. the owner-authenticated record: the release job runs in GitHub environment `omega-release`, which must have a required
+     reviewer; it waits until that reviewer approves the run in GitHub, and the reviewer login is stored with the release.
+     The job refuses to run if the environment has no required reviewer.
+If the reviewed artifact has expired, "archive": {"path": "media/<content_id>/"} lets the run use the archived original on
+branch omega-archive instead, but only if its bytes hash to the same approved SHA-256 (no re-render, no new approval). Request ids are used once (recorded in production_ledger.ops_requests).
 """
 from __future__ import annotations
 
@@ -35,7 +40,7 @@ OID = re.compile(r"^O-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 AI_NAMES = re.compile(r"chat\s*gpt|\bgpt\b|claude|openai|anthropic|\bbot\b|\bai\b|assistant|agent|cimos|omega", re.IGNORECASE)
-KEYS = {"release": {"request_id", "action", "requested_by", "content_id", "approval", "notes"},
+KEYS = {"release": {"request_id", "action", "requested_by", "content_id", "approval", "archive", "notes"},
         "reconcile": {"request_id", "action", "requested_by", "notes"},
         "recover": {"request_id", "action", "requested_by", "channel_key", "content_id", "released_by", "reason", "notes"}}
 APPROVAL_KEYS = {"approved_by", "approved_at", "media_sha256", "notes"}
@@ -96,6 +101,9 @@ def validate(req: object, path: str, production: dict, publish: dict, now: datet
             p.append("APPROVED_BEFORE_THE_VIDEO_EXISTED")
         if not isinstance(a.get("notes"), str) or len(a["notes"].strip()) < 10:
             p.append("APPROVAL_NOTES_REQUIRED (what was watched and checked)")
+        arc = req.get("archive")
+        if arc is not None and (not isinstance(arc, dict) or set(arc) != {"path"} or arc.get("path") != f"media/{cid}/"):
+            p.append(f"ARCHIVE_MUST_BE {{'path': 'media/{cid}/'}} (branch omega-archive)")
         sha = a.get("media_sha256")
         if not isinstance(sha, str) or not SHA.match(sha):
             p.append("APPROVAL_MEDIA_SHA256_REQUIRED")
@@ -145,25 +153,41 @@ def resolve(files: list[str], production: dict, publish: dict, now: datetime) ->
             run = str(prod["run_id"])
             art = f"produced-{run}" if "omega-pilot" in str(prod.get("route", "")) else f"produced-{req['content_id']}-{run}"
             out["release"].append({"request_id": key, "content_id": req["content_id"], "run_id": run, "artifact": art,
-                                   "media_sha256": prod["media_sha256"], "approval": req["approval"]})
+                                   "media_sha256": prod["media_sha256"], "approval": req["approval"],
+                                   "archive_path": (req.get("archive") or {}).get("path", "")})
         else:
             out[req["action"]].append({**req, "request_id": key})
     return out
 
 
 # ---------------------------------------------------------------- durable records
-def record_release(production: dict, item: dict, delivered: dict, run_id: str, now: str) -> None:
-    """Persist approval + verified delivery. Refuses anything not delivered with the approved bytes."""
+def github_approval(approvals: list[dict], environment: str = "omega-release") -> dict:
+    """The owner-authenticated record: a GitHub environment review (required reviewer) approving THIS run. GitHub stores it
+    against the reviewer's account; an AI relaying a name cannot create it without that account's own authenticated action."""
+    for ap in approvals:
+        envs = {e.get("name") for e in ap.get("environments", [])}
+        if ap.get("state") == "approved" and environment in envs and (ap.get("user") or {}).get("login"):
+            return {"reviewer": ap["user"]["login"], "comment": (ap.get("comment") or "")[:500], "environment": environment}
+    raise RuntimeError("NO_GITHUB_ENVIRONMENT_APPROVAL_FOR_THIS_RUN")
+
+
+def record_release(production: dict, item: dict, delivered: dict, run_id: str, now: str, gh_approval: dict | None = None,
+                   source: str = "artifact") -> None:
+    """Persist approval + verified delivery. Refuses anything not delivered with the approved bytes, or without the
+    GitHub environment approval of the run that delivered it."""
     d = delivered.get("delivery") or {}
     a = item["approval"]
     if delivered.get("status") != "DELIVERED" or d.get("verified_sha256") != a["media_sha256"] or delivered.get("sha256") != a["media_sha256"]:
         raise RuntimeError("DELIVERY_NOT_VERIFIED_FOR_APPROVED_MEDIA")
+    if not gh_approval or not gh_approval.get("reviewer"):
+        raise RuntimeError("NO_GITHUB_ENVIRONMENT_APPROVAL_FOR_THIS_RUN")
     production.setdefault("released", {})[item["content_id"]] = {
         "stage": "DELIVERED", "channel_key": delivered["channel_key"], "approved_by": a["approved_by"], "approved_at": a["approved_at"],
         "approval_notes": a["notes"], "approved_media_sha256": a["media_sha256"], "request_id": item["request_id"],
         "media_url": d["media_url"], "metadata_url": d.get("metadata_url"), "verified_sha256": d["verified_sha256"],
         "delivered_at": now, "deliver_run_id": run_id, "title": delivered["title"], "description": delivered["description"],
-        "bytes": delivered.get("bytes"), "duration_s": delivered.get("duration_s")}
+        "bytes": delivered.get("bytes"), "duration_s": delivered.get("duration_s"), "github_approval": gh_approval,
+        "media_source": source}
 
 
 def close(production: dict, rid: str, state: str, run_id: str, now: str, **extra) -> None:
@@ -230,6 +254,7 @@ def main(argv=None) -> int:
     r = sub.add_parser("resolve"); r.add_argument("--production", required=True); r.add_argument("--publish", required=True)
     c = sub.add_parser("record-release"); c.add_argument("--production", required=True); c.add_argument("--item", required=True)
     c.add_argument("--record", required=True); c.add_argument("--run-id", required=True)
+    c.add_argument("--approvals", required=True, help="JSON from GET /actions/runs/<id>/approvals"); c.add_argument("--source", default="artifact")
     f = sub.add_parser("close"); f.add_argument("--production", required=True); f.add_argument("--request-id", required=True)
     f.add_argument("--state", required=True); f.add_argument("--run-id", required=True); f.add_argument("--detail", default="")
     s = sub.add_parser("cycle"); s.add_argument("--production", required=True); s.add_argument("--publish", required=True)
@@ -245,7 +270,8 @@ def main(argv=None) -> int:
     if a.cmd == "record-release":
         prod = _load(a.production, {})
         item = json.loads(a.item)
-        record_release(prod, item, json.loads(Path(a.record).read_text()), a.run_id, stamp)
+        record_release(prod, item, json.loads(Path(a.record).read_text()), a.run_id, stamp,
+                       github_approval(json.loads(Path(a.approvals).read_text())), a.source)
         close(prod, item["request_id"], "RELEASED_TO_R2", a.run_id, stamp, content_id=item["content_id"])
         _save(a.production, prod)
         return 0

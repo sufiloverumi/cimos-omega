@@ -1,0 +1,37 @@
+# READ-ONLY live check of the Buffer contract the scheduler depends on, for both organizations (no mutation is ever sent).
+# Runs only when someone deliberately pushes a branch named ci/buffer-probe/<anything>, e.g.
+#   git push origin main:refs/heads/ci/buffer-probe/2026-12-01
+# Output: channel ids, organization ids, schema field names, scheduled due times, posting-limit flags. No key, no post text.
+# Expected cost: one job of about 1 billed minute.
+name: Buffer Probe (read-only)
+on:
+  push:
+    branches: ['ci/buffer-probe/**']
+permissions:
+  contents: read
+concurrency:
+  group: buffer-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe (stdlib only, read-only)
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m cimos_control.buffer_probe | tee probe.json
+          rc=${PIPESTATUS[0]}
+          { echo '### Buffer probe'; echo '```json'; cat probe.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buffer-probe-${{ github.run_id }}
+          path: probe.json
+          retention-days: 30

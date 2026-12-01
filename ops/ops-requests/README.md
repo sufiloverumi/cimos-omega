@@ -12,11 +12,21 @@ Nothing runs unless the owner set the repository variable `OMEGA_OPS_ENABLED=tru
               "notes": "<what was watched and checked>"}}
 ```
 The approval is refused if the hash is not the rendered video's hash, if `approved_by` names an AI (ChatGPT, Claude, bot,
-agent, ...), if the time is in the future or before the render, or without notes. The run re-checks the artifact bytes against
+agent, ...), if the time is in the future or before the render, or without notes.
+
+**Owner-authenticated gate (required):** the release job runs in GitHub environment `omega-release`, which must have the owner as
+required reviewer (Settings -> Environments). The run pauses (unbilled) until the reviewer clicks Approve in GitHub; the job
+refuses to run if the environment has no required reviewer, and stores the reviewer login and comment with the release.
+A name and a hash in a committed file are never enough on their own.
+
+**Expired artifact:** add `"archive": {"path": "media/<content_id>/"}`. The run then takes `video.mp4` + `record.json` from
+branch `omega-archive` and accepts them only if they hash to the approved SHA-256 (no re-render, no new approval). The run re-checks the artifact bytes against
 the hash, approves, uploads to R2 with byte read-back (one bounded retry), and records approver, time, hash, R2 URL and run in
 `production_ledger.json` (`released`). The same run's cycle then schedules it.
 
-## The cycle (every ops request push, and 10:17 / 22:17 Pacific)
+## The cycle (every ops request push, and twice daily at fixed UTC 06:17 / 18:17)
+Fixed UTC: 22:17/10:17 PST, 23:17/11:17 PDT. Accepted because the cycle only reconciles and books slots; the slot times
+themselves are computed in America/Los_Angeles and follow daylight saving.
 1. Reconcile Buffer: SENT posts with a YouTube link become CONFIRMED (link stored); failed or missing ones are quarantined.
 2. Schedule released videos, oldest delivery first. Each goes into the earliest registry slot that is free in both our
    ledger and Buffer's live queue, and only if the channel is not at its posting limit.

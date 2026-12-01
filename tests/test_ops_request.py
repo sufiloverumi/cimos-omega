@@ -111,13 +111,17 @@ def _delivered(sha=SHA):
 def test_record_release_persists_approval_and_verified_delivery_and_rejects_other_bytes():
     item = {"request_id": "O-20261201-001", "content_id": "FAC-20261120-001", "approval": APPROVAL}
     prod = json.loads(json.dumps(PROD))
-    op.record_release(prod, item, _delivered(), "99", "2026-12-01T18:05:00Z")
+    gh = {"reviewer": "sufiloverumi", "comment": "watched", "environment": "omega-release"}
+    with pytest.raises(RuntimeError, match="NO_GITHUB_ENVIRONMENT_APPROVAL"):
+        op.record_release(json.loads(json.dumps(PROD)), item, _delivered(), "99", "t")          # name + hash alone: refused
+    op.record_release(prod, item, _delivered(), "99", "2026-12-01T18:05:00Z", gh)
     r = prod["released"]["FAC-20261120-001"]
+    assert r["github_approval"]["reviewer"] == "sufiloverumi" and r["media_source"] == "artifact"
     assert (r["approved_by"], r["approved_media_sha256"], r["verified_sha256"], r["media_url"]) == ("Pat Editor", SHA, SHA, "https://pub-x.r2.dev/v.mp4")
     rec = op.delivered_record(prod, "FAC-20261120-001")
     assert rec["status"] == "DELIVERED" and rec["editorial"]["approved"] and rec["delivery"]["verified_sha256"] == rec["sha256"] == SHA
     with pytest.raises(RuntimeError, match="DELIVERY_NOT_VERIFIED"):
-        op.record_release(json.loads(json.dumps(PROD)), item, _delivered("d" * 64), "99", "t")
+        op.record_release(json.loads(json.dumps(PROD)), item, _delivered("d" * 64), "99", "t", gh)
 
 
 # --- scheduling with live Buffer capacity ---------------------------------------------------------
@@ -252,3 +256,34 @@ def test_reconcile_persists_youtube_video_id_on_confirmed_publication():
     deps = bp.Deps(get_post=lambda pid: {"id": pid, "status": "sent", "externalLink": "https://youtube.com/shorts/AbCdEfGhIj0"})
     out = bp.reconcile_scheduled(led, deps, lambda x: None)
     assert out["confirmed"] == [k] and led["items"][k]["state"] == pl.CONFIRMED and led["items"][k]["youtube_video_id"] == "AbCdEfGhIj0"
+
+
+def test_github_approval_must_be_an_approved_review_of_the_release_environment():
+    good = [{"state": "approved", "comment": "ok", "user": {"login": "sufiloverumi"}, "environments": [{"name": "omega-release"}]}]
+    assert op.github_approval(good)["reviewer"] == "sufiloverumi"
+    for bad in ([], [{**good[0], "state": "rejected"}], [{**good[0], "environments": [{"name": "other"}]}], [{**good[0], "user": {}}]):
+        with pytest.raises(RuntimeError, match="NO_GITHUB_ENVIRONMENT_APPROVAL"):
+            op.github_approval(bad)
+
+
+def test_archive_source_must_be_the_content_folder_on_the_archive_branch(req):
+    ok = op.resolve([req("O-20261201-001-a.json", rel(archive={"path": "media/FAC-20261120-001/"}))], PROD, {"items": {}}, NOW)
+    assert ok["release"][0]["archive_path"] == "media/FAC-20261120-001/" and not ok["refused"]
+    for arc in ({"path": "media/TEC-20261120-001/"}, {"path": "../secrets/"}, {"path": "media/FAC-20261120-001/", "branch": "main"}, "x"):
+        r = op.resolve([req("O-20261201-002-b.json", rel(request_id="O-20261201-002", archive=arc))], PROD, {"items": {}}, NOW)
+        assert any(p.startswith("ARCHIVE_MUST_BE") for p in r["refused"][0]["problems"]), arc
+
+
+def test_release_job_waits_for_the_environment_reviewer_and_refuses_an_unprotected_environment():
+    job = W["jobs"]["release"]
+    assert job["environment"] == "omega-release"
+    first = job["steps"][0]["run"]
+    assert "required_reviewers" in first and '[ "$n" -ge 1 ]' in first and "/approvals" in first
+    rec = next(s for s in job["steps"] if s.get("name", "").startswith("Record approval"))["run"]
+    assert '--approvals "$RUNNER_TEMP/approvals.json"' in rec
+    fetch = next(s for s in job["steps"] if s.get("id") == "fetch")["run"]
+    assert fetch.index("omega-archive") < fetch.index("sha256sum -c")          # archived bytes face the same hash check
+
+
+def test_schedules_are_documented_as_fixed_utc():
+    assert "FIXED UTC" in T and "PDT" in T

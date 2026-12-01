@@ -24,6 +24,12 @@ def selected():
     return {"selected": [{"content_id": ITEM["content_id"]}]}
 
 class PrepareRenderTests(unittest.TestCase):
+    def setUp(self):
+        # stamp the resource snapshot when each test runs, not when the module is imported: a suite that starts on the
+        # last day of a month and reaches this file after midnight UTC otherwise sees last month's billing_month (19 failures)
+        now = datetime.now(timezone.utc)
+        RESOURCES.update(verified_at=now.isoformat(), billing_month=now.strftime("%Y-%m"))
+
     def call(self, item=None, jobs=None, resources=None):
         manifest = {"items": [ITEM if item is None else item]}
         with patch.object(prep, "plan", return_value=selected()):
@@ -118,6 +124,11 @@ class PrepareRenderTests(unittest.TestCase):
 
     def test_retry_limit_blocks(self):
         self.assertEqual(self.call(item={**ITEM, "render_attempts": 2})["candidates"], [])
+
+    def test_fixture_is_stamped_per_test_not_at_import(self):
+        # regression for the 19 failures seen when a suite started on Nov 30 and reached this file after midnight UTC
+        RESOURCES["billing_month"] = "1999-01"; self.setUp()
+        self.assertEqual(RESOURCES["billing_month"], datetime.now(timezone.utc).strftime("%Y-%m"))
 
 if __name__ == "__main__":
     unittest.main()

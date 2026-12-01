@@ -9,7 +9,9 @@ on:
     branches: [main]
     paths: ['ops/ops-requests/*.json']
   schedule:
-    - cron: '17 6,18 * * *'      # 22:17 and 10:17 Pacific (standard time): reconcile + schedule, never renders
+    - cron: '17 6,18 * * *'      # FIXED UTC 06:17/18:17 = 22:17/10:17 PST, 23:17/11:17 PDT (one hour later in summer). Accepted:
+                                 # the cycle only reconciles and books slots; slot times themselves are DST-correct
+                                 # (America/Los_Angeles in buffer_publish), so the cycle's own time does not move any video.
 permissions:
   contents: read
 concurrency:
@@ -85,6 +87,7 @@ jobs:
       group: omega-ledger-writer   # one ledger writer at a time across workflows (render record job uses it too)
       cancel-in-progress: false
     if: needs.resolve.outputs.count != '0'
+    environment: omega-release      # owner-authenticated gate: waits for the required reviewer's approval (waiting is not billed)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -103,6 +106,14 @@ jobs:
       AWS_DEFAULT_REGION: auto
       PYTHONPATH: src
     steps:
+      - name: The environment must require a human reviewer, and this run must carry that reviewer's approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/environments/omega-release" --jq '[.protection_rules[]? | select(.type=="required_reviewers") | .reviewers | length] | add // 0')
+          [ "$n" -ge 1 ] || { echo "::error::environment omega-release has no required reviewer; refusing (fail closed)"; exit 1; }
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/approvals" > "$RUNNER_TEMP/approvals.json"
+          python -c "import json,sys;sys.path.insert(0,'src');from cimos_control.ops_request import github_approval as g;print(g(json.load(open('$RUNNER_TEMP/approvals.json'))))"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -114,15 +125,24 @@ jobs:
         env:
           RUN: ${{ matrix.run_id }}
           ART: ${{ matrix.artifact }}
+          ARCHIVE_PATH: ${{ matrix.archive_path }}
           CID: ${{ matrix.content_id }}
           SHA: ${{ matrix.media_sha256 }}
         run: |
           set -euo pipefail
           python -m pip install -q -e .
+          src=artifact
           if ! gh run download "$RUN" -n "$ART" -D produced; then
-            echo "reason=ARTIFACT_UNAVAILABLE $ART (expired or deleted): re-render with force_rerender, then a new approval" >> "$GITHUB_OUTPUT"; exit 1
+            if [ -n "$ARCHIVE_PATH" ]; then        # archived original, accepted only if it is byte-identical (checked below)
+              git fetch -q --depth 1 origin omega-archive && mkdir -p produced && git --work-tree=produced checkout FETCH_HEAD -- "$ARCHIVE_PATH"
+              src=archive
+            else
+              echo "reason=ARTIFACT_UNAVAILABLE $ART: add archive {path: media/$CID/} if an identical original is archived, else re-render" >> "$GITHUB_OUTPUT"; exit 1
+            fi
           fi
-          rec=$(find produced -name record.json | head -1); vid="$(dirname "$rec")/$(python -c "import json;print(json.load(open('$rec'))['file'])")"
+          echo "source=$src" >> "$GITHUB_OUTPUT"
+          rec=$(find produced -name record.json | head -1); [ -n "$rec" ] || { echo "reason=NO_RECORD_IN_$src" >> "$GITHUB_OUTPUT"; exit 1; }
+          vid="$(dirname "$rec")/$(python -c "import json;print(json.load(open('$rec'))['file'])")"
           python - "$rec" <<'PY'
           import json, os, sys
           r = json.load(open(sys.argv[1]))
@@ -146,11 +166,13 @@ jobs:
         shell: bash
         env:
           REC: ${{ steps.fetch.outputs.record }}
+          SRC: ${{ steps.fetch.outputs.source }}
         run: |
           set -uo pipefail
           for attempt in 1 2; do
             bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout || exit 1
-            python -m cimos_control.ops_request record-release --production ledger/production_ledger.json --item "$ITEM" --record "$REC" --run-id "$GITHUB_RUN_ID" || exit 1
+            python -m cimos_control.ops_request record-release --production ledger/production_ledger.json --item "$ITEM" --record "$REC" --run-id "$GITHUB_RUN_ID" \
+                   --approvals "$RUNNER_TEMP/approvals.json" --source "$SRC" || exit 1
             bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push && exit 0
             echo "ledger moved under us (attempt $attempt); re-reading"
           done
