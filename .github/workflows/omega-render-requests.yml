@@ -39,6 +39,13 @@ jobs:
         run: |
           rid="R-$(date -u +%Y%m%d)-8$(date -u +%H)"
           printf '{"request_id": "%s", "phase": "produce", "requested_by": "scheduled replenishment (OMEGA_AUTO_REPLENISH)", "jobs": "AUTO", "max_jobs": 6}\n' "$rid" > "ops/render-requests/${rid}-cron.json"
+      - uses: actions/setup-python@v5        # job validation imports the render stack (Pillow etc.); never the bare runner python
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install the package (no Kokoro, no models)
+        shell: bash
+        run: python -m pip install -q -e .
       - id: r
         name: Resolve requests against the durable ledger and the measured minute budget
         shell: bash

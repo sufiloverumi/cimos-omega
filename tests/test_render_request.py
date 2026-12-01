@@ -316,3 +316,13 @@ def test_model_cache_is_keyed_by_pinned_hashes_and_bytes_are_always_reverified()
     inst = next(s for s in steps if s.get("name", "").startswith("Install runtime"))["run"]
     assert inst.index('if [ "$CACHE_HIT" != "true" ]') < inst.index("sha256sum -c")      # verified on hit and on miss
     assert "sha256sum -c" not in inst.split("fi\n")[0] and "setup_seconds=" in inst
+
+
+def test_resolve_job_installs_the_package_before_validating_jobs():
+    # live failure 2026-12-01 run 46725956728: job_spec imports Pillow; the bare runner python has none
+    steps = W["jobs"]["resolve"]["steps"]
+    names = [s.get("uses", s.get("name", "")) for s in steps]
+    i_setup = next(i for i, n in enumerate(names) if n.startswith("actions/setup-python"))
+    i_inst = next(i for i, s in enumerate(steps) if "pip install -q -e ." in s.get("run", ""))
+    i_resolve = next(i for i, s in enumerate(steps) if s.get("id") == "r")
+    assert i_setup < i_inst < i_resolve
