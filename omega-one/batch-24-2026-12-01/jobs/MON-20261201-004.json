@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261201-004",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Insurance deductible tradeoffs",
+  "description": "How insurance deductibles trade lower premiums for higher out-of-pocket risk, with simple break-even arithmetic. Education only. Sources: National Association of Insurance Commissioners; FinanceBuzz.",
+  "hashtags": [
+    "#Insurance",
+    "#Deductible",
+    "#PersonalFinance",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "insurance deductible",
+    "lower premium",
+    "car insurance",
+    "home insurance",
+    "personal finance"
+  ],
+  "script": "Should you raise your insurance deductible to cut your premium? Maybe, but understand the trade. A deductible is the amount you pay before your insurer starts paying its share of a covered claim. Choosing a higher deductible usually lowers your premium, because you are taking on more of the risk yourself. Here is simple arithmetic. Say raising a deductible by five hundred dollars saves one hundred dollars a year. You would need five claim-free years just to bank that five hundred dollars, and a claim could arrive in year one. The National Association of Insurance Commissioners gives a clear rule: if you raise your deductible, make sure you have the money to pay it out of pocket. The cheapest policy can become expensive the day you need it. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "Higher deductible, lower premium?",
+      "visual_intent": "two insurance quotes compared",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Lower deductible",
+          "points": [
+            "Higher premium"
+          ]
+        },
+        "right": {
+          "title": "Higher deductible",
+          "points": [
+            "Lower premium"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Deductible: you pay first",
+      "visual_intent": "claim payment split diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Covered loss",
+          "You pay the deductible",
+          "Insurer pays the rest"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "More risk on you, lower premium",
+      "visual_intent": "risk sliding from insurer to you",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Insurer",
+          "points": [
+            "Takes less risk"
+          ]
+        },
+        "right": {
+          "title": "You",
+          "points": [
+            "Take more risk"
+          ]
+        }
+      }
+    },
+    {
+      "text": "$100 a year saved vs $500 more risk",
+      "visual_intent": "break-even arithmetic",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Save $100 a year",
+          "Accept $500 more deductible"
+        ]
+      }
+    },
+    {
+      "text": "Five claim-free years to break even",
+      "visual_intent": "five-year timeline",
+      "visual": {
+        "kind": "bars",
+        "title": "Premium saved (cumulative)",
+        "items": [
+          [
+            "Year 1",
+            100
+          ],
+          [
+            "Year 3",
+            300
+          ],
+          [
+            "Year 5",
+            500
+          ]
+        ],
+        "unit": "USD",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Keep the deductible in cash",
+      "visual_intent": "savings jar labeled deductible",
+      "visual": {
+        "kind": "number",
+        "value": "Cash ready",
+        "label": "the deductible should be affordable today"
+      }
+    },
+    {
+      "text": "Cheapest until you claim",
+      "visual_intent": "price tag versus claim bill",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Lowest premium",
+          "points": [
+            "Cheapest on day one"
+          ]
+        },
+        "right": {
+          "title": "Right coverage",
+          "points": [
+            "Affordable when you claim"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://content.naic.org/article/why-are-my-insurance-premiums-increasing",
+      "title": "NAIC: Why are my insurance premiums increasing?",
+      "supports": "a deductible is the amount you pay before the insurer pays its share of claim costs; choosing a higher deductible reduces the premium",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://content.naic.org/es/node/12084",
+      "title": "NAIC: Consumer guidance on lowering costs",
+      "supports": "increase your deductible, but make sure you have the money to pay out of pocket if you file a claim",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://financebuzz.com/why-higher-deductible-lowers-insurance-premiums",
+      "title": "FinanceBuzz: Why a higher deductible lowers premiums",
+      "supports": "a higher deductible means the insurer takes on less financial risk, resulting in lower premiums",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "should i raise my insurance deductible"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "the-money-systems-20261120-07",
+  "generated_by": "ChatGPT draft the-money-systems-20261120-07 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

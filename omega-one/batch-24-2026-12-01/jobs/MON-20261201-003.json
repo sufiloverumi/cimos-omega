@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261201-003",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Subscription cost audit",
+  "description": "How to audit recurring subscriptions, catch free-trial charges and cancel cleanly. Education only. Sources: FTC Consumer Advice; AARP.",
+  "hashtags": [
+    "#Subscriptions",
+    "#SaveMoney",
+    "#Budgeting",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "subscription audit",
+    "cancel subscriptions",
+    "free trial charges",
+    "budgeting tips",
+    "recurring charges"
+  ],
+  "script": "A twelve dollar monthly subscription costs one hundred forty-four dollars a year. How many of those are you paying for? Start by listing every recurring charge, including annual renewals. Your bank and card statements are the most complete record, because forgotten subscriptions rarely live in one app. For each one, ask: do I use it, does it overlap with another service, and what happens if I cancel? Watch free trials closely. The FTC warns that if you miss the cancellation deadline, you will probably be charged, so put the end date on your calendar. When you cancel, keep a record and check later statements for charges that continue. The goal is not to cancel everything you enjoy. It is to stop paying for what no longer delivers value. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "$12 a month = $144 a year",
+      "visual_intent": "annualized subscription math",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$12 × 12 months = $144 a year"
+        ]
+      }
+    },
+    {
+      "text": "List every recurring charge",
+      "visual_intent": "subscription list on a phone",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Monthly services",
+          "Annual renewals",
+          "App store charges"
+        ]
+      }
+    },
+    {
+      "text": "Statements are the full record",
+      "visual_intent": "bank statement highlighted",
+      "visual": {
+        "kind": "number",
+        "value": "Statements",
+        "label": "the most complete list of what you pay"
+      }
+    },
+    {
+      "text": "Use it? Overlap? Cancel terms?",
+      "visual_intent": "three-question checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Do I use it?",
+          "Does it overlap?",
+          "What if I cancel?"
+        ]
+      }
+    },
+    {
+      "text": "Free trials become charges",
+      "visual_intent": "trial end date on a calendar",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Free trial starts",
+          "Deadline passes",
+          "Charge begins"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Keep proof, check statements",
+      "visual_intent": "cancellation receipt",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Save the cancellation record",
+          "Check the next statements"
+        ]
+      }
+    },
+    {
+      "text": "Cut what no longer delivers",
+      "visual_intent": "value versus cost scale",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Keep",
+          "points": [
+            "Used and valued"
+          ]
+        },
+        "right": {
+          "title": "Cancel",
+          "points": [
+            "Unused or duplicated"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions",
+      "title": "FTC Consumer Advice: Getting out of free trials, auto-renewals and negative option subscriptions",
+      "supports": "if you do not cancel on time you will probably be charged; mark your calendar before the trial ends",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://consumer.ftc.gov/node/81042",
+      "title": "FTC Consumer Advice: Canceling subscriptions",
+      "supports": "keep a copy of your cancellation request and notes; watch bank or credit card statements for charges after cancelling",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.aarp.org/personal-technology/manage-unwanted-subscriptions/",
+      "title": "AARP: Manage unwanted subscriptions",
+      "supports": "monitor credit and debit card statements for charges you may not be aware of",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how to audit subscriptions"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "the-money-systems-20261120-06",
+  "generated_by": "ChatGPT draft the-money-systems-20261120-06 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

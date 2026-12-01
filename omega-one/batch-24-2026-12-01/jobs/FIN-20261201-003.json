@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261201-003",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Dollar cost averaging limitations",
+  "description": "What dollar-cost averaging can and cannot do, including the lump-sum trade-off and why paycheck investing differs. Education only, not investment advice. Sources: FINRA; Fidelity.",
+  "hashtags": [
+    "#DollarCostAveraging",
+    "#Investing101",
+    "#PersonalFinance",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "dollar cost averaging",
+    "lump sum investing",
+    "opportunity cost",
+    "401k investing",
+    "investing education"
+  ],
+  "script": "Is investing a fixed amount every month a guaranteed winning strategy? No. That routine is called dollar-cost averaging. Because the amount stays fixed, it buys more shares when prices are low and fewer when prices are high. It can build discipline. But it does not assure a profit or protect against loss in declining markets. There is also a trade-off. If you already hold a lump sum, spreading it out leaves part of the money uninvested, which can cost you if markets rise in the meantime. FINRA notes that this opportunity-cost argument does not apply when you invest from each paycheck through a workplace plan, because that money arrives over time anyway. Choose based on your goals and risk tolerance, not on a promise. This is education, not advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "A guaranteed winner?",
+      "visual_intent": "calendar with recurring investment icons",
+      "visual": {
+        "kind": "number",
+        "value": "No guarantee",
+        "label": "dollar-cost averaging cannot promise a profit"
+      }
+    },
+    {
+      "text": "Fixed amount, varying shares",
+      "visual_intent": "more shares at low prices chart",
+      "visual": {
+        "kind": "bars",
+        "title": "Shares per $100 (illustrative)",
+        "items": [
+          [
+            "Price $20",
+            5
+          ],
+          [
+            "Price $10",
+            10
+          ]
+        ],
+        "unit": "shares",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Builds discipline",
+      "visual_intent": "habit streak illustration",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Same amount",
+          "Same day each month",
+          "Habit forms"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "No guarantee against loss",
+      "visual_intent": "declining market warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "It can",
+          "points": [
+            "Build discipline"
+          ]
+        },
+        "right": {
+          "title": "It cannot",
+          "points": [
+            "Prevent losses in a falling market"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Lump sum waiting costs",
+      "visual_intent": "cash sitting on the sidelines",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Lump sum now",
+          "points": [
+            "Fully invested"
+          ]
+        },
+        "right": {
+          "title": "Spread out",
+          "points": [
+            "Part waits in cash"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Paychecks are different",
+      "visual_intent": "payroll deposit into a retirement plan",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Lump sum on hand",
+          "points": [
+            "Opportunity cost applies"
+          ]
+        },
+        "right": {
+          "title": "Paycheck investing",
+          "points": [
+            "Money arrives over time"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Fit your goals and risk",
+      "visual_intent": "checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Goals",
+          "Time horizon",
+          "Risk tolerance"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.finra.org/investors/insights/dollar-cost-averaging",
+      "title": "FINRA: The benefits and limitations of dollar-cost averaging",
+      "supports": "benefits and limitations of investing a fixed amount at regular intervals",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.finra.org/investors/insights/three-things-know-about-dollar-cost-averaging",
+      "title": "FINRA: Three things to know about dollar-cost averaging",
+      "supports": "the opportunity cost argument does not apply to defined contribution plans because money is invested as it is earned",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.fidelity.com/learning-center/personal-finance/guide-to-dollar-cost-averaging",
+      "title": "Fidelity: Guide to dollar-cost averaging",
+      "supports": "dollar-cost averaging does not ensure a profit or protect against loss in declining markets",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "dollar cost averaging pros and cons"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-finance-20261120-06",
+  "generated_by": "ChatGPT draft daas-finance-20261120-06 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

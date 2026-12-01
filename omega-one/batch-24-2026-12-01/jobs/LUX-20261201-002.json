@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261201-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Luxury hotel service design",
+  "description": "What luxury hotel service really means: anonymous inspections, standards from booking to departure, and why anticipatory, consistent service beats a single grand gesture. Sources: Forbes Travel Guide; Hospitality Net.",
+  "hashtags": [
+    "#LuxuryHotels",
+    "#Hospitality",
+    "#LuxuryTravel",
+    "#DAASLuxury"
+  ],
+  "tags": [
+    "luxury hotel service",
+    "Forbes Travel Guide",
+    "five star hotel",
+    "anticipatory service",
+    "luxury travel"
+  ],
+  "script": "What separates a luxury hotel from an expensive one? Often, it is service you never have to ask for. Forbes Travel Guide sends anonymous inspectors who test properties against up to nine hundred standards. Those standards cover every touchpoint, from making a reservation through departure, including cleanliness, efficiency, staff knowledge and gracious service. The highest ratings expect anticipatory service: noticing a need before the guest has to explain it. That only works when information moves between teams, so a preference recorded at the front desk reaches housekeeping and the restaurant. Consistency matters more than one dramatic gesture. When comparing hotels, look past the lobby and the furniture. Look for reliable housekeeping, responsive staff and clear policies. True luxury is many small interactions working together, without making the guest manage the process. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "Luxury or just expensive?",
+      "visual_intent": "grand hotel lobby at dusk",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Expensive",
+          "points": [
+            "Fine furniture",
+            "Grand lobby"
+          ]
+        },
+        "right": {
+          "title": "Luxury",
+          "points": [
+            "Service you never have to ask for"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Anonymous inspectors",
+      "visual_intent": "inspector checklist on a clipboard",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Anonymous stay",
+          "Test the standards",
+          "Rating"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Up to 900 standards",
+      "visual_intent": "standards count on screen",
+      "visual": {
+        "kind": "number",
+        "value": "Up to 900",
+        "label": "standards per inspection"
+      }
+    },
+    {
+      "text": "From booking to departure",
+      "visual_intent": "guest journey timeline",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Reservation",
+          "Arrival",
+          "Stay",
+          "Departure"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Anticipate the need",
+      "visual_intent": "doorman greeting before the guest asks",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Reactive",
+          "points": [
+            "Guest asks, staff respond"
+          ]
+        },
+        "right": {
+          "title": "Anticipatory",
+          "points": [
+            "Need noticed first"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Teams must share what they learn",
+      "visual_intent": "front desk to housekeeping handoff",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Front desk notes a preference",
+          "Shared with housekeeping",
+          "Shared with the restaurant"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Consistency over spectacle",
+      "visual_intent": "checklist of everyday service signals",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Reliable housekeeping",
+          "Responsive staff",
+          "Clear policies"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://forbestravelguide.com/media-center",
+      "title": "Forbes Travel Guide: Who we are",
+      "supports": "inspectors visit every rated property and evaluate up to 900 standards covering every touchpoint from reservation through departure, including cleanliness, efficiency, staff knowledge and gracious service",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.hospitalitynet.org/news/4110232.html",
+      "title": "Hospitality Net (Forbes Travel Guide): What makes a Forbes Travel Guide Five-Star?",
+      "supports": "Five-Star staff must demonstrate intuitive, thoughtful and anticipatory service; inspectors test anonymously",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "what makes a luxury hotel"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-luxury-20261120-05",
+  "generated_by": "ChatGPT draft daas-luxury-20261120-05 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

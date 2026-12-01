@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261201-004",
+  "channel_key": "DAAS-FACTS",
+  "title": "How capillary action works",
+  "description": "How capillary action pulls water up a paper towel through adhesion and cohesion, and why narrow spaces lift water higher. Sources: USGS Water Science School.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#Water",
+    "#Physics",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "capillary action",
+    "adhesion and cohesion",
+    "surface tension",
+    "paper towel science",
+    "science facts"
+  ],
+  "script": "Dip the corner of a paper towel in water and the water climbs up, seemingly defying gravity. How? Capillary action. It depends on two attractions. Cohesion is water molecules sticking to each other. Adhesion is water molecules sticking to other materials, such as the fibers of the towel. When adhesion to the surrounding surfaces is stronger than the cohesion inside the liquid, water creeps up through narrow spaces, dragging neighboring molecules along. Surface tension and gravity set the limit. The water keeps rising until its weight balances the pull. Narrower tubes lift water higher than wider ones. Paper towels work because they are full of tiny gaps between fibers. Capillary action also helps move water into plant roots and through soil. Next time you wipe a spill, watch it happen. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Water climbs a paper towel",
+      "visual_intent": "paper towel wicking water",
+      "visual": {
+        "kind": "number",
+        "value": "Upward",
+        "label": "water climbs a paper towel"
+      }
+    },
+    {
+      "text": "Cohesion: water sticks to water",
+      "visual_intent": "water molecules holding together",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Cohesion",
+          "points": [
+            "Water sticks to water"
+          ]
+        },
+        "right": {
+          "title": "Adhesion",
+          "points": [
+            "Water sticks to surfaces"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Adhesion: water sticks to fibers",
+      "visual_intent": "water clinging to fibers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Paper fibers",
+          "Narrow gaps",
+          "Water clings"
+        ]
+      }
+    },
+    {
+      "text": "Adhesion wins, water rises",
+      "visual_intent": "water creeping up a narrow gap",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Adhesion stronger",
+          "points": [
+            "Water rises"
+          ]
+        },
+        "right": {
+          "title": "Cohesion stronger",
+          "points": [
+            "Water does not climb"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Gravity sets the limit",
+      "visual_intent": "rise height balance diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Water rises",
+          "Weight grows",
+          "Balance: rise stops"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Narrower tubes, higher rise",
+      "visual_intent": "glass tubes of different widths",
+      "visual": {
+        "kind": "bars",
+        "title": "Rise height (illustrative)",
+        "items": [
+          [
+            "Wide tube",
+            1
+          ],
+          [
+            "Narrow tube",
+            3
+          ]
+        ],
+        "unit": "",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Plants and soil use it too",
+      "visual_intent": "roots drawing water from soil",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Soil water",
+          "Roots",
+          "Plant"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.usgs.gov/water-science-school/science/capillary-action-and-water",
+      "title": "USGS Water Science School: Capillary action and water",
+      "supports": "paper towel demonstration; adhesion and cohesion help water move into roots and plants; height limited by surface tension and gravity",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://webarchive.library.unt.edu/web/20130216102408/http:/ga.water.usgs.gov/edu/capillaryaction.html",
+      "title": "USGS Water Science School (archived): Capillary action",
+      "supports": "movement of water within spaces of a porous material due to adhesion, cohesion and surface tension; occurs when adhesion to the walls is stronger than cohesion; water keeps rising until gravity is too much",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.usgs.gov/media/images/narrower-tube-openings-allow-capillary-action-pull-water-higher",
+      "title": "USGS: Narrower tube openings allow capillary action to pull water higher",
+      "supports": "narrower tubes pull water higher; cohesion and adhesion explained",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how does capillary action work"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-07",
+  "generated_by": "ChatGPT draft daas-facts-20261120-07 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

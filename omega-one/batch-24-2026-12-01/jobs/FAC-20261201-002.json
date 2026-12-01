@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261201-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why soap removes grease",
+  "description": "How soap molecules grab grease with one end and water with the other, forming micelles that rinse away. Sources: OpenStax Organic Chemistry; Britannica; University of Illinois Physics Van.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#Chemistry",
+    "#EverydayScience",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "how soap works",
+    "micelles",
+    "hydrophobic",
+    "hydrophilic",
+    "science facts"
+  ],
+  "script": "Why can't water alone wash grease off a pan? Because oil and water do not mix. Soap solves that with a molecule that has two very different ends. One end is ionic and hydrophilic, meaning it is attracted to water. The other end is a long hydrocarbon tail that is hydrophobic, repelled by water but drawn to oils and grease. When you wash, the tails push into the grease while the heads stay in the water. The soap molecules then surround tiny bits of oil, forming clusters called micelles, with the oily centers hidden inside and the water-loving heads facing out. Those clusters can be rinsed away instead of sticking back to the surface. Soap has been used for about five thousand years, and the chemistry still works the same way. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Water alone fails",
+      "visual_intent": "greasy pan under running water",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Water only",
+          "points": [
+            "Grease stays"
+          ]
+        },
+        "right": {
+          "title": "Water + soap",
+          "points": [
+            "Grease rinses away"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Oil and water do not mix",
+      "visual_intent": "oil droplets floating on water",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Water",
+          "points": [
+            "Polar"
+          ]
+        },
+        "right": {
+          "title": "Grease",
+          "points": [
+            "Nonpolar"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A molecule with two ends",
+      "visual_intent": "soap molecule head and tail",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Head",
+          "points": [
+            "Ionic",
+            "Loves water"
+          ]
+        },
+        "right": {
+          "title": "Tail",
+          "points": [
+            "Hydrocarbon",
+            "Loves oil"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Tails grab the grease",
+      "visual_intent": "tails embedding into an oil drop",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Tails dig into grease",
+          "Heads face the water",
+          "Grease lifted off"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Micelles trap the oil",
+      "visual_intent": "micelle cross-section",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Soap surrounds oil",
+          "Micelle forms",
+          "Oil hidden inside"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Rinse it away",
+      "visual_intent": "micelles flowing down a drain",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Micelles in water",
+          "Rinse",
+          "Down the drain"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "About 5,000 years of soap",
+      "visual_intent": "ancient soap-making illustration",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 5,000 years",
+        "label": "of soap-like cleaning"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://openstax.org/books/organic-chemistry/pages/27-2-soap",
+      "title": "OpenStax Organic Chemistry 27.2: Soap",
+      "supports": "soap used for nearly 5000 years; carboxylate end is ionic and hydrophilic; long hydrocarbon portion is nonpolar and hydrophobic; molecules form spherical clusters called micelles",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.britannica.com/story/how-does-soap-work",
+      "title": "Britannica: How does soap work?",
+      "supports": "hydrophilic polar end and hydrophobic end attracted to grease; soap molecules surround oily dirt forming micelles that wash down the drain",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://van.physics.illinois.edu/qa/listing.php?id=465",
+      "title": "University of Illinois Physics Van: How does soap work?",
+      "supports": "grease will not mix with water; soap molecules have a hydrophilic part and a hydrophobic part; scrubbing helps",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "how does soap remove grease"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-05",
+  "generated_by": "ChatGPT draft daas-facts-20261120-05 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

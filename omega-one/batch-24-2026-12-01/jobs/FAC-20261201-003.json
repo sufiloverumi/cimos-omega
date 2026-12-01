@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261201-003",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why mirrors fog",
+  "description": "Why a bathroom mirror fogs after a shower: humid air, the dew point and condensation, plus simple ways to prevent it. Sources: NOAA; National Weather Service; National Geographic Education.",
+  "hashtags": [
+    "#ScienceFacts",
+    "#EverydayScience",
+    "#Weather",
+    "#DAASFacts"
+  ],
+  "tags": [
+    "why mirrors fog",
+    "dew point",
+    "condensation",
+    "humidity",
+    "science facts"
+  ],
+  "script": "Why does the bathroom mirror fog up after a hot shower? The steam fills the air with water vapor. Every parcel of air has a dew point, the temperature at which its water vapor condenses into liquid. Warm, humid air has a high dew point. The mirror is cooler than that air. When the humid air touches it, the air right at the surface cools below its dew point, and water vapor condenses into countless tiny droplets on the glass. Those droplets break up the smooth reflection, so the mirror looks cloudy. To prevent fog, lower the humidity with a fan or an open window, or keep the mirror's surface warmer than the dew point. The mirror is not damaged. It is simply wearing a thin coat of water. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Fogged after a shower",
+      "visual_intent": "fogged bathroom mirror",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before shower",
+          "points": [
+            "Clear mirror"
+          ]
+        },
+        "right": {
+          "title": "After shower",
+          "points": [
+            "Fogged mirror"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Steam adds water vapor",
+      "visual_intent": "steam rising in a bathroom",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Hot water",
+          "Evaporation",
+          "Humid air"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Dew point: where vapor turns liquid",
+      "visual_intent": "dew point thermometer",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Dew point = temperature where vapor",
+          "condenses into liquid water"
+        ]
+      }
+    },
+    {
+      "text": "Cool glass, humid air",
+      "visual_intent": "air touching a cool mirror",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Humid air",
+          "points": [
+            "Warmer than the mirror"
+          ]
+        },
+        "right": {
+          "title": "Mirror",
+          "points": [
+            "Below the air's dew point"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Tiny droplets scatter the view",
+      "visual_intent": "close-up of droplets on glass",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Vapor touches cool glass",
+          "Condenses",
+          "Tiny droplets"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Not damage, just water",
+      "visual_intent": "mirror clearing as it dries",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Fogged",
+          "points": [
+            "Thin coat of droplets"
+          ]
+        },
+        "right": {
+          "title": "Damaged",
+          "points": [
+            "No: it clears as it dries"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Fan, window or warmer glass",
+      "visual_intent": "prevention checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Run the fan",
+          "Open a window",
+          "Warm the mirror"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.noaa.gov/node/8545",
+      "title": "NOAA: Fast facts on condensation",
+      "supports": "when water vapor cools to the dew point it changes to liquid (condensation); air in contact with a cold glass is cooled below the dew point and vapor condenses on the glass",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.weather.gov/ilx/swop-springtopics3",
+      "title": "National Weather Service: What is dewpoint?",
+      "supports": "dewpoint measures how much moisture the air contains; warm air holds more water vapor; at saturation vapor condenses into droplets",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://education.nationalgeographic.org/resource/condensation",
+      "title": "National Geographic Education: Condensation",
+      "supports": "dew point is the temperature at which condensation happens; warm air hitting a cold surface condenses into droplets on cans or glasses",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "why do mirrors fog up"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-facts-20261120-06",
+  "generated_by": "ChatGPT draft daas-facts-20261120-06 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}

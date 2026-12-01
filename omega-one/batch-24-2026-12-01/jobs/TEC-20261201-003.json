@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261201-003",
+  "channel_key": "DAAS-TECH",
+  "title": "Why USB-C speeds differ",
+  "description": "Why identical-looking USB-C cables differ in speed, power and video support, and how to read the certified logos. Sources: USB-IF; Acroname; Tom's Hardware.",
+  "hashtags": [
+    "#USBC",
+    "#Gadgets",
+    "#TechTips",
+    "#DAASTech"
+  ],
+  "tags": [
+    "USB-C cable speed",
+    "USB4",
+    "240W charging",
+    "USB-IF logos",
+    "cable buying guide"
+  ],
+  "script": "Two USB-C cables can look identical and perform completely differently. Why? USB-C describes the shape of the connector, not a guaranteed speed, charging power or video capability. A basic USB 2 cable tops out at four hundred eighty megabits per second, while certified USB4 cables can carry forty or even eighty gigabits. Power differs too. The USB Implementers Forum now requires certified USB-C to USB-C cables to be labeled with a sixty-watt or two-hundred-forty-watt power rating, and speed logos show the data rate. The slowest part of the chain sets the result, so a fast laptop port paired with a slow cable runs at the cable's speed. Before buying, check the data rate, wattage and any display support you need. The plug shape is only where compatibility begins. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "Same plug, different cable",
+      "visual_intent": "two identical-looking USB-C cables",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Cable A",
+          "points": [
+            "USB-C plug",
+            "480 Mbps"
+          ]
+        },
+        "right": {
+          "title": "Cable B",
+          "points": [
+            "USB-C plug",
+            "40 Gbps"
+          ]
+        }
+      }
+    },
+    {
+      "text": "USB-C is a shape",
+      "visual_intent": "connector outline diagram",
+      "visual": {
+        "kind": "number",
+        "value": "USB-C",
+        "label": "is a connector shape, not a speed"
+      }
+    },
+    {
+      "text": "480 Mbps to 80 Gbps",
+      "visual_intent": "data rate bars",
+      "visual": {
+        "kind": "bars",
+        "title": "Data rate",
+        "items": [
+          [
+            "USB 2",
+            0.48
+          ],
+          [
+            "USB4 40",
+            40
+          ],
+          [
+            "USB4 v2",
+            80
+          ]
+        ],
+        "unit": "Gbps",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Labeled 60 W or 240 W",
+      "visual_intent": "power logo examples",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "60 W cable",
+          "points": [
+            "Phones and small devices"
+          ]
+        },
+        "right": {
+          "title": "240 W cable",
+          "points": [
+            "Power-hungry laptops"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The slowest link wins",
+      "visual_intent": "port, cable and device chain",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Laptop port",
+          "Cable",
+          "Device",
+          "Slowest link sets speed"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check speed, power, video",
+      "visual_intent": "buying checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Data rate",
+          "Wattage",
+          "Display support"
+        ]
+      }
+    },
+    {
+      "text": "Shape is only the start",
+      "visual_intent": "cable with spec label",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Check the cable logo",
+          "Check both devices"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://usb.org/node/596",
+      "title": "USB-IF: USB Type-C cable certification",
+      "supports": "all USB-C to USB-C cables in the compliance program must be labelled with a 60W or 240W power capability",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.businesswire.com/news/home/20210930005098/en",
+      "title": "USB-IF press release: Certified USB Type-C cable power rating logos",
+      "supports": "certified cables feature logos for 60W or 240W; USB4 Version 2.0 enables 80Gbps over USB Type-C",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://acroname.com/blog/cable-shopping-guide-why-are-usb-c-cable-names-so-confusing",
+      "title": "Acroname: Why are USB-C cable names so confusing?",
+      "supports": "USB 2 cables are limited to 480 Mbps; confirm resolution and frame rate support; data rate depends on cable type and length",
+      "retrieved_on": "2026-12-01"
+    },
+    {
+      "url": "https://www.tomshardware.com/news/usb-if-reveals-new-usb-type-c-power-rating-logos",
+      "title": "Tom's Hardware: New USB logos show charging capabilities",
+      "supports": "cable logos show 60W or 240W and supported data rates such as 40Gbps",
+      "retrieved_on": "2026-12-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "why do usb c cables have different speeds"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "daas-tech-20261120-06",
+  "generated_by": "ChatGPT draft daas-tech-20261120-06 (2026-11-20), expanded to the 130-150 word gate with sourced detail by Claude Opus 5.5 on 2026-12-01",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false
+}
