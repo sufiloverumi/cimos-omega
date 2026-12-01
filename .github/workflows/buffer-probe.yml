@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 5
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}   # second Buffer account (optional)
       PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4

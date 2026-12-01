@@ -63,5 +63,42 @@ def test_probe_workflow_is_deliberate_branch_only_read_only_with_one_secret():
     w = yaml.safe_load(Path(".github/workflows/buffer-probe.yml").read_text())
     t = Path(".github/workflows/buffer-probe.yml").read_text()
     assert w[True] == {"push": {"branches": ["ci/buffer-probe/**"]}} and w["permissions"] == {"contents": "read"}
-    assert t.count("secrets.") == 1 and "secrets.BUFFER_API_KEY" in t and "R2_" not in t
+    assert t.count("secrets.") == 2 and "secrets.BUFFER_API_KEY }}" in t and "secrets.BUFFER_API_KEY_2" in t and "R2_" not in t
     assert "buffer_publish schedule" not in t and "--execute" not in t and json.dumps(w).count("cimos_control.buffer_probe") == 1
+
+
+def test_multi_key_routes_each_query_to_the_account_that_owns_the_org_or_channel():
+    log = []
+    acct = {"kA": {"orgs": [{"id": "orgA", "name": "A"}], "chans": {"orgA": [{"id": "chA"}]}, "posts": {"pA": {"id": "pA"}}},
+            "kB": {"orgs": [{"id": "orgB", "name": "B"}], "chans": {"orgB": [{"id": "chB"}]}, "posts": {"pB": {"id": "pB"}}}}
+
+    def raw(q, k):
+        log.append((k, q.split("{")[0].strip()))
+        a = acct[k]
+        if "GetOrganizations" in q:
+            return {"account": {"organizations": a["orgs"]}}
+        if "GetChannels" in q:
+            org = q.split('organizationId: "')[1].split('"')[0]
+            if org not in a["chans"]:
+                raise RuntimeError("BUFFER_GRAPHQL_ERROR not authorized")
+            return {"channels": a["chans"][org]}
+        if "GetPost" in q:
+            pid = q.split('id: "')[1].split('"')[0]
+            if pid not in a["posts"]:
+                raise RuntimeError("BUFFER_GRAPHQL_ERROR not found")
+            return {"post": a["posts"][pid]}
+        return {"ok": k}
+
+    m = bp.MultiKeyBuffer(["kA", "kB", ""], raw)
+    assert [o["id"] for o in m.call("query GetOrganizations { account { organizations { id name } } }")["account"]["organizations"]] == ["orgA", "orgB"]
+    m.call('query GetChannels { channels(input: { organizationId: "orgB" }) { id } }')
+    assert log[-1][0] == "kB"
+    assert m.call('query Limits { dailyPostingLimits(input: { channelIds: ["chB"] }) { channelId } }') == {"ok": "kB"}
+    assert m.get_post("pB") == {"id": "pB"} and m.get_post("nope") == {}
+    with pytest.raises(RuntimeError, match="ROUTING_UNKNOWN"):
+        m.call('query Limits { dailyPostingLimits(input: { channelIds: ["never-discovered"] }) { channelId } }')
+
+
+def test_single_key_behaves_exactly_as_before():
+    m = bp.MultiKeyBuffer(["only", ""], lambda q, k: {"k": k})
+    assert m.call('query Anything { x(input: { channelIds: ["unseen"] }) { id } }') == {"k": "only"}

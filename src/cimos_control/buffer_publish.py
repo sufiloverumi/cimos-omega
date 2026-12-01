@@ -357,9 +357,54 @@ def fifo_plan(records: list[dict], registry: dict, ledger: dict, now: datetime) 
     return {"plan": plan, "skipped": skipped}
 
 
+class MultiKeyBuffer:
+    """Routes each Buffer query to the API key that can see the organization/channel it names. Needed because one Buffer
+    API key only sees its own account's organizations (live probe 2026-12-01: the key saw 1 of 2 organizations).
+    Keys: BUFFER_API_KEY (required) and BUFFER_API_KEY_2 (optional, the second Buffer account). A query that names an
+    org/channel no key can see raises, so the caller marks that channel UNKNOWN; nothing is ever sent with a guessed key."""
+
+    def __init__(self, keys: list[str], raw: Callable[[str, str], dict]):
+        self.keys = [k for k in keys if k]
+        self.raw = raw                                   # raw(query, key) -> data
+        self.route: dict[str, str] = {}                  # org id / channel id -> key
+
+    def call(self, q: str) -> dict:
+        if "GetOrganizations" in q:
+            orgs, seen = [], set()
+            for k in self.keys:
+                for o in self.raw(q, k)["account"]["organizations"]:
+                    if o["id"] not in seen:
+                        seen.add(o["id"]); self.route[o["id"]] = k; orgs.append(o)
+            return {"account": {"organizations": orgs}}
+        if len(self.keys) == 1:
+            return self.raw(q, self.keys[0])
+        ids = re.findall(r'(?:organizationId|channelId|channelIds|id): \[?"([^"]+)"', q)
+        key = next((self.route[i] for i in ids if i in self.route), None)
+        if key is None:
+            raise RuntimeError("BUFFER_KEY_ROUTING_UNKNOWN (run organization/channel discovery first)")
+        data = self.raw(q, key)
+        if "GetChannels" in q:
+            for c in data.get("channels") or []:
+                self.route[c["id"]] = key
+        return data
+
+    def get_post(self, post_id: str) -> dict:
+        q = f'query GetPost {{ post(input: {{ id: "{_esc(post_id)}" }}) {{ id text status externalLink channelId dueAt }} }}'
+        for k in self.keys:                              # read-only lookup: try each account until one owns the post
+            try:
+                got = self.raw(q, k).get("post") or {}
+            except RuntimeError:
+                continue
+            if got:
+                return got
+        return {}
+
+
 def _live_deps() -> Deps:
-    from .three_channel_buffer_launch import buffer_call, get_buffer_post
-    return Deps(call=buffer_call, get_post=get_buffer_post)
+    from .three_channel_buffer_launch import buffer_call
+    m = MultiKeyBuffer([os.environ.get("BUFFER_API_KEY", ""), os.environ.get("BUFFER_API_KEY_2", "")],
+                       lambda q, k: buffer_call(q, max_wait=900, api_key=k))
+    return Deps(call=m.call, get_post=m.get_post)
 
 
 def _load(p: str, default: dict) -> dict:

@@ -232,7 +232,7 @@ def test_secrets_are_scoped_to_the_jobs_that_need_them():
         return sorted({v.split("secrets.")[1].split()[0] for v in json.dumps(W["jobs"][job]).split("${{") if "secrets." in v})
     assert secrets("resolve") == [] and secrets("refusals") == []
     assert secrets("release") == ["R2_ACCESS_KEY_ID", "R2_ACCOUNT_ID", "R2_SECRET_ACCESS_KEY"]
-    assert secrets("cycle") == ["BUFFER_API_KEY"]
+    assert secrets("cycle") == ["BUFFER_API_KEY", "BUFFER_API_KEY_2"]
 
 
 def test_release_checks_the_exact_approved_bytes_before_delivery():
