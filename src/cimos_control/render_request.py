@@ -32,7 +32,7 @@ from pathlib import Path
 
 REQ_DIR = "ops/render-requests/"
 MAX_JOBS = 6
-PRODUCE_TIMEOUT_MIN = 12          # must equal produce.timeout-minutes in the workflow
+PRODUCE_TIMEOUT_MIN = 20          # must equal produce.timeout-minutes in the workflow
 RUN_OVERHEAD_MIN = 12             # resolve (5) + record (5) + refusals (2) timeouts, reserved once per run
 RESERVE_CAP_PER_CHANNEL = 4
 RESERVE_CAP_TOTAL = 24

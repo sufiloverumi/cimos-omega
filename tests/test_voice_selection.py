@@ -31,7 +31,8 @@ def test_chosen_voices_exist_in_the_pinned_voices_file_listing():
 
 def test_ffmpeg_install_is_time_boxed_everywhere_it_is_used():
     script = Path("ops/ci/install_ffmpeg.sh").read_text()
-    assert "timeout 150" in script and "timeout 240" in script and "DPkg::Lock::Timeout=60" in script and "for attempt in 1 2" in script
+    assert 'timeout "$left"' in script and "FFMPEG_INSTALL_DEADLINE_S:-840" in script and "DPkg::Lock::Timeout=60" in script
+    assert "for attempt in 1 2" in script and "FFMPEG_INSTALL_FAILED" in script
     for wf in (".github/workflows/omega-render-requests.yml", ".github/workflows/omega-pilot.yml"):
         t = Path(wf).read_text()
         assert "bash ops/ci/install_ffmpeg.sh" in t and "sudo apt-get update -qq; sudo apt-get install" not in t, wf

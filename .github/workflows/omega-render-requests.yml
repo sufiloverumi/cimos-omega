@@ -88,7 +88,7 @@ jobs:
     needs: resolve
     if: needs.resolve.outputs.count != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12        # hard per-video ceiling; canary evidence is about 2 min per video
+    timeout-minutes: 20        # hard per-video ceiling; renders take ~2 min but the apt mirror took 7.5 min on 2026-12-01
     strategy:
       fail-fast: false          # one failed video never stops the others
       max-parallel: 1           # one render at a time, globally serialized by the concurrency group
