@@ -312,7 +312,7 @@ def test_render_workflow_validates_and_preflights_before_produce():
 
 def test_model_cache_is_keyed_by_pinned_hashes_and_bytes_are_always_reverified():
     steps = W["jobs"]["produce"]["steps"]
-    cache = next(s for s in steps if s.get("uses", "").startswith("actions/cache"))
+    cache = next(s for s in steps if s.get("uses", "").startswith("actions/cache") and "kokoro" in s["with"]["key"])
     assert cache["with"]["key"] == "kokoro-${{ env.KOKORO_ONNX_SHA256 }}-${{ env.KOKORO_VOICES_SHA256 }}"
     inst = next(s for s in steps if s.get("name", "").startswith("Install runtime"))["run"]
     assert inst.index('if [ "$CACHE_HIT" != "true" ]') < inst.index("sha256sum -c")      # verified on hit and on miss
