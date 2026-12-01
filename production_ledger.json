@@ -10,6 +10,16 @@
       "run_id": "46727097411",
       "script_sha256": "3526789eb431cf9a1301332f5169a6bd45d5c87222e09e20aff19bc2e04edc85"
     },
+    "BIZ-20261120-002": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "bytes": 3781569,
+      "channel_key": "DAAS-BUSINESS",
+      "duration_s": 53.5,
+      "media_sha256": "26c06522c613fbd5f0775549ae12a47ea3e65fa240e312f48b4449cb1f5c9b56",
+      "request_id": "R-20261130-003",
+      "run_id": "46746399548",
+      "script_sha256": "e8227af78b77eef8171401c6f11f7a14c94420b8320b48a0fbb817b197640bfb"
+    },
     "FAC-20261120-001": {
       "at": "2026-11-30T20:31:24+00:00",
       "bytes": 4302369,
@@ -31,6 +41,16 @@
       "run_id": "46745337478",
       "script_sha256": "02efdcd14020bdf7639867791c9b5e23c2e41f448d25fa715e4b37cd35ddbdf3"
     },
+    "FAC-20261120-003": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "bytes": 4010380,
+      "channel_key": "DAAS-FACTS",
+      "duration_s": 55.07,
+      "media_sha256": "694af20a3dc9cb284a1a66076126aa33a69123e8f81059ab4af254c69fd52e7e",
+      "request_id": "R-20261130-003",
+      "run_id": "46746399548",
+      "script_sha256": "49b28fc951d3cb3ec9c3659759bc9a7172851f215f89110108c549e5d935f2e8"
+    },
     "FIN-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4123745,
@@ -40,6 +60,16 @@
       "request_id": "R-20261130-002",
       "run_id": "46727097411",
       "script_sha256": "f58a841336ebc65c208e6457a78dbad63f4baeb3b97ec693cf1892ce88a07ea4"
+    },
+    "FIN-20261120-002": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "bytes": 3952328,
+      "channel_key": "DAAS-FINANCE",
+      "duration_s": 53.03,
+      "media_sha256": "9aa7532d1eadf39e7f85e8e545a3b5ea3f4fcb92bbc134eb503e55ac18a696e0",
+      "request_id": "R-20261130-003",
+      "run_id": "46746399548",
+      "script_sha256": "ec46a70a00ecb4c3cf32ad7fd14c9a0cf0fa838c8ffa3ca135e705da7e59e65e"
     },
     "LUX-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
@@ -51,6 +81,16 @@
       "run_id": "46727097411",
       "script_sha256": "2df57a0cc03e441645f1f3fa4fbd66cad9c8e788c6ce5ca863fa0c7b9191eb93"
     },
+    "LUX-20261120-002": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "bytes": 4030889,
+      "channel_key": "DAAS-LUXURY",
+      "duration_s": 55.1,
+      "media_sha256": "d92f1576a2c6ad84697eb10b43b736d8b49d8dc139cd2315a8cbbe9137666a1e",
+      "request_id": "R-20261130-003",
+      "run_id": "46746399548",
+      "script_sha256": "571089480d91ea0d1b8954b81b945965833f39f7963140f7224c8a4dcb3c52c8"
+    },
     "MON-20261120-001": {
       "at": "2026-12-01T21:12:40+00:00",
       "bytes": 4057641,
@@ -61,6 +101,16 @@
       "run_id": "46745337478",
       "script_sha256": "42302fc537107e8411c9c1ebade4f138031334414bbb3bd78d7138f870369af9"
     },
+    "MON-20261120-002": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "bytes": 4312230,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 53.3,
+      "media_sha256": "c97b17a5b0dcc7c297a7686d2a5852fa585a09e3b792c235a6a27aac21ed653e",
+      "request_id": "R-20261130-003",
+      "run_id": "46746399548",
+      "script_sha256": "852a45fd2518f926a1ade00971b9b70c22eec434899d910b13a154fe7cb19885"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4039959,
@@ -70,6 +120,16 @@
       "request_id": "R-20261130-002",
       "run_id": "46727097411",
       "script_sha256": "e88da678ed1fc6742162d69ef8850df09730b32ef31a52f7a333edea3e5e7018"
+    },
+    "TEC-20261120-002": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "bytes": 3798302,
+      "channel_key": "DAAS-TECH",
+      "duration_s": 52.37,
+      "media_sha256": "896351017f3f92067b76ec5a592719caf978451a01969080b5842653650d487b",
+      "request_id": "R-20261130-003",
+      "run_id": "46746399548",
+      "script_sha256": "a9272b80bdab61ce2d2cb82d9d8608e93bd377f084035e9e5b16b38fce072ba0"
     }
   },
   "requests": {
@@ -96,6 +156,20 @@
         "BIZ-20261120-001"
       ],
       "run_id": "46727097411",
+      "state": "HANDLED"
+    },
+    "R-20261130-003": {
+      "at": "2026-12-01T21:30:27+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "LUX-20261120-002",
+        "TEC-20261120-002",
+        "FIN-20261120-002",
+        "BIZ-20261120-002",
+        "MON-20261120-002",
+        "FAC-20261120-003"
+      ],
+      "run_id": "46746399548",
       "state": "HANDLED"
     },
     "R-20261201-001": {
