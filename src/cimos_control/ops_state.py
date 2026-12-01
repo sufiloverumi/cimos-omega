@@ -107,7 +107,7 @@ def build(manifests: list[dict], production: dict, publish: dict, registry: dict
             continue
         x = items.setdefault((it.get("channel_key"), it["content_id"]), {"content_id": it["content_id"], "channel_key": it.get("channel_key")})
         x.update(stage=stage, buffer_post_id=it.get("provider_post_id"), due_at=it.get("due_at"),
-                 youtube=it.get("external_link"), reason=it.get("reason"))
+                 youtube=it.get("external_link"), youtube_video_id=it.get("youtube_video_id"), reason=it.get("reason"))
     for x in items.values():
         x["next_action"] = NEXT[x["stage"]]
         for k in [k for k, v in x.items() if v is None]:

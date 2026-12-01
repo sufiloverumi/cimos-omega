@@ -235,3 +235,20 @@ def test_release_checks_the_exact_approved_bytes_before_delivery():
     steps = " ".join(s.get("run", "") for s in W["jobs"]["release"]["steps"])
     assert 'sha256sum -c' in steps and 'r["sha256"] == os.environ["SHA"]' in steps and "HOLD_EDITORIAL_REVIEW" in steps
     assert steps.index("sha256sum -c") < steps.index("produce_one deliver")
+
+
+@pytest.mark.parametrize("link,vid", [
+    ("https://www.youtube.com/shorts/AbCdEfGhIj0", "AbCdEfGhIj0"), ("https://youtu.be/AbCdEfGhIj0?si=x", "AbCdEfGhIj0"),
+    ("https://www.youtube.com/watch?feature=share&v=AbCdEfGhIj0", "AbCdEfGhIj0"), ("https://www.youtube.com/@daasfacts", None),
+    ("https://example.com/shorts/AbCdEfGhIj0", None), ("https://youtu.be/AbCdEfGhIj0X", None)])
+def test_youtube_video_id_is_extracted_only_from_real_video_links(link, vid):
+    assert bp.youtube_video_id(link) == vid
+
+
+def test_reconcile_persists_youtube_video_id_on_confirmed_publication():
+    k = pl.key_for("DAAS-FACTS", "FAC-20261120-001")
+    led = {"items": {k: {"channel_key": "DAAS-FACTS", "content_id": "FAC-20261120-001", "media_sha256": SHA,
+                         "state": pl.SUBMITTED, "provider_post_id": "p1"}}}
+    deps = bp.Deps(get_post=lambda pid: {"id": pid, "status": "sent", "externalLink": "https://youtube.com/shorts/AbCdEfGhIj0"})
+    out = bp.reconcile_scheduled(led, deps, lambda x: None)
+    assert out["confirmed"] == [k] and led["items"][k]["state"] == pl.CONFIRMED and led["items"][k]["youtube_video_id"] == "AbCdEfGhIj0"

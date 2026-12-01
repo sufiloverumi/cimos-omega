@@ -219,6 +219,12 @@ def _verify_readback(ledger, k, post_id, channel_id, due_at, record, deps, save)
     return {"status": "SCHEDULED_VERIFIED", "post_id": post_id, "due_at": iso(due_at), "buffer_status": ledger["items"][k]["buffer_status"], "key": k}
 
 
+def youtube_video_id(link: str) -> str | None:
+    """11-character YouTube id from watch, shorts, youtu.be or embed links; None if the link is not a YouTube video."""
+    m = re.search(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])", str(link))
+    return m.group(1) if m else None
+
+
 def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) -> dict:
     """Read-only lookups for every SUBMITTED/QUARANTINED-with-id item. SENT -> CONFIRMED; failed -> QUARANTINED; pending untouched."""
     out = {"confirmed": [], "still_pending": [], "quarantined": [], "unknown": []}
@@ -235,7 +241,11 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) 
             out["unknown"].append(k); continue
         st = str(got.get("status", "")).upper()
         if st in SENT_OK and got.get("externalLink"):
-            pl.confirm(ledger, k, it["provider_post_id"]); it["external_link"] = got["externalLink"]; out["confirmed"].append(k)
+            pl.confirm(ledger, k, it["provider_post_id"]); it["external_link"] = got["externalLink"]
+            vid = youtube_video_id(got["externalLink"])
+            if vid:
+                it["youtube_video_id"] = vid
+            out["confirmed"].append(k)
         elif st in FAILED or not got:
             it["state"] = pl.QUARANTINED; it["reason"] = f"BUFFER_STATUS_{st or 'MISSING'}"; out["quarantined"].append(k)
         elif st in PENDING:
