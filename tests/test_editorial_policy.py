@@ -134,3 +134,21 @@ def test_workflow_auto_path_is_gated_by_owner_variable_and_token():
     assert steps.count("editorial_policy token") >= 2                 # token re-checked in both jobs (fail closed)
     assert wf["jobs"]["release"]["needs"] == ["resolve", "gate"] and wf["jobs"]["gate"]["environment"] == "omega-release"
     assert "--human" not in json.dumps(wf["jobs"]["auto_release"]["steps"])   # the policy never signs as a person
+
+
+def test_r2_readback_sends_an_explicit_user_agent(monkeypatch):
+    # regression: Cloudflare r2.dev returned 403 (error 1010) to the default Python-urllib agent, failing every delivery
+    from cimos_control import produce_one as po
+    seen = {}
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"ok"
+
+    def fake(req, timeout=0):
+        seen["ua"] = req.get_header("User-agent")
+        return R()
+    monkeypatch.setattr(po.urllib.request, "urlopen", fake)
+    assert po._http_get("https://pub-x.r2.dev/a") == b"ok"
+    assert seen["ua"] and "python-urllib" not in seen["ua"].lower()

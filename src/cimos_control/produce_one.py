@@ -32,8 +32,12 @@ from . import job_spec
 from .voice_qa import analyze_voice_naturalness
 
 
+USER_AGENT = "cimos-omega-delivery/1.0 (+https://github.com/sufiloverumi/cimos-omega)"
+
+
 def _http_get(url: str) -> bytes:
-    with urllib.request.urlopen(url, timeout=120) as r:
+    # Cloudflare (r2.dev) answers the default "Python-urllib/x.y" agent with 403 error 1010 (run 46787895652, probe 46925530868)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=120) as r:
         return r.read()
 
 
