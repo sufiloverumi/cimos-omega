@@ -1,0 +1,40 @@
+{
+  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
+  "updated": "2026-12-02T17:40:00Z",
+  "mission": {"revenue_target_usd": 1000000, "realized_revenue_usd": 0, "monthly_budget_usd": 10, "spend_this_month_usd": 0},
+  "tasks": [
+    {"id": "T01", "p": 0, "title": "Verify first live publication (BIZ-20261120-001, due Wed Dec 2 10:00 PT) and record its YouTube ID", "executor": "automation",
+     "status": "in_progress", "depends_on": [], "value": "live cycle 1 of 5; proves the end-to-end path",
+     "next_action": "the ops cycle (cron 18:17 UTC, or a pushed reconcile request) reconciles Buffer and stores youtube_video_id", "evidence": "publish ledger items[*].youtube_video_id"},
+    {"id": "T02", "p": 0, "title": "Prove GitHub cron schedules fire (none had fired since the OMEGA workflows were added)", "executor": "claude",
+     "status": "in_progress", "depends_on": [], "value": "persistent execution without chats open",
+     "next_action": "re-registered by disable/enable at 2026-12-02 17:35 UTC; confirm a schedule-event run of omega-ops-requests at about 18:17 UTC. If none appears, the daily check pushes reconcile requests as a heartbeat and escalates",
+     "evidence": "GET actions/runs?event=schedule"},
+    {"id": "T03", "p": 1, "title": "Release the 4 tier-C pre-release samples (FIN-20261120-001/-002, MON-20261120-001/-002)", "executor": "owner",
+     "status": "blocked", "depends_on": [], "blocker": "owner says 'release the 4', then one Approve click (the approval from 2026-12-01 16:33 PT already covers the content)",
+     "value": "4 more publications"},
+    {"id": "T04", "p": 1, "title": "Decide MON-20261120-003 (description lacks 'Education only'): release as-is, or hold", "executor": "owner", "status": "blocked", "depends_on": []},
+    {"id": "T05", "p": 1, "title": "Keep the reserve at 4 per channel: render batch-24 rounds 2-4 as slots free", "executor": "claude",
+     "status": "ready", "depends_on": [], "value": "48-hour inventory",
+     "next_action": "until OMEGA_AUTO_REPLENISH is on, the daily check files an AUTO render request when the unpublished reserve is below 4 for any channel; new renders pass editorial-v1 automatically"},
+    {"id": "T06", "p": 1, "title": "Owner switches on OMEGA_AUTO_REPLENISH after T01 is verified", "executor": "owner", "status": "blocked", "depends_on": ["T01"]},
+    {"id": "T07", "p": 1, "title": "Write the next 24-script batch when fewer than 12 unrendered scripts remain", "executor": "claude", "status": "ready", "depends_on": [],
+     "value": "continuous content supply", "next_action": "follow the omega-one/batch-24-2026-12-01 format; editorial-v1 evaluation before merge"},
+    {"id": "T08", "p": 1, "title": "Five consecutive live end-to-end cycles across all six channels", "executor": "automation", "status": "pending", "depends_on": ["T01", "T02"],
+     "value": "AUTOMODE certification", "evidence": "5 verified YouTube IDs from successive cycles, no manual workflow starts"},
+    {"id": "T09", "p": 0, "title": "Rotate the exposed Make webhook; enable secret scanning and push protection", "executor": "owner", "status": "blocked", "depends_on": [],
+     "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md"},
+    {"id": "T10", "p": 2, "title": "Collect 24 h / 72 h / 7 d / 30 d analytics per published video", "executor": "claude", "status": "pending", "depends_on": ["T01"],
+     "blocker": "Buffer exposes post status, not YouTube analytics; needs a read-only YouTube Data or Analytics access path (owner or ChatGPT connector)"},
+    {"id": "T11", "p": 2, "title": "Recalibrate opportunity scoring from real analytics", "executor": "claude", "status": "pending", "depends_on": ["T10"]},
+    {"id": "T12", "p": 2, "title": "Track monetization eligibility per channel (YouTube Partner Program thresholds)", "executor": "claude", "status": "pending", "depends_on": ["T10"]},
+    {"id": "T13", "p": 3, "title": "Word-level synchronized captions (mandate section 6, item 13 gap)", "executor": "claude", "status": "pending", "depends_on": [],
+     "value": "retention and accessibility", "next_action": "derive word timings from Kokoro segment timing; render as ASS subtitles; QA safe zone"}
+  ],
+  "done": [
+    {"id": "D01", "title": "24 videos rendered and QA-passed", "evidence": "production ledger"},
+    {"id": "D02", "title": "editorial-v1 built, authorized by owner, and live", "evidence": "run 46930216259: 19 AUTO_PASS releases, 5 quarantined"},
+    {"id": "D03", "title": "19 videos scheduled in Buffer on the master slots", "evidence": "publish ledger, 19 provider_post_ids"},
+    {"id": "D04", "title": "Delivery fixes: checkout order (#116), R2 read-back User-Agent (#117)", "evidence": "PRs 116 and 117, regression tests"}
+  ]
+}

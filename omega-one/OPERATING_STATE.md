@@ -2,7 +2,7 @@
 
 Standing mandate: `omega-one/MANDATE.md` (adopted 2026-12-01). Machine state is authoritative: `production_ledger.json`, `publish_ledger.json` and the derived `state.json` on branch `omega-ledger`. This file records what those ledgers cannot: blockers, decisions and the next action. Update it only when something changes.
 
-Last updated: 2026-12-02 05:00 PT by Claude (daily operations check).
+Last updated: 2026-12-02 09:40 PT by Claude. Task queue: `omega-one/TASK_QUEUE.json`.
 
 ## Daily check 2026-12-02 (12:58 UTC)
 
@@ -18,8 +18,11 @@ Last updated: 2026-12-02 05:00 PT by Claude (daily operations check).
 | Videos produced (QA passed) | 24 | production ledger; render runs up to 46772205054 |
 | Unpublished reserve | 24 (4 per channel, at cap) | `state.json` |
 | Scripts prepared, not rendered | 18 (batch 24, rounds 2-4) | `omega-one/batch-24-2026-12-01/batch_24_jobs_manifest.json` |
+| Released (verified in R2) | 19, all by editorial-v1 AUTO_PASS | run 46930216259 |
+| Scheduled in Buffer | 19, Wed Dec 2 10:00 PT to Fri Dec 4 06:00 PT | publish ledger provider_post_ids |
+| Quarantined | 5 (4 tier-C pre-release samples, MON-20261120-003 escalated) | production ledger `editorial` |
 | Editorial approvals | 24 videos + 24 batch-24 scripts, owner sufiloverumi, 2026-12-01 16:33 PT | `ops/ops-requests/O-20261202-001-release-all-24.json`, `batch-24-2026-12-01/SCRIPT_APPROVAL.json` (in the ledger after the release run) |
-| Scheduled / published | 0 / 0 | publish ledger |
+| Published (verified YouTube ID) | 0, first due 10:00 PT today | publish ledger |
 | Verified YouTube IDs | 0 | none |
 | Spend this month | $0 metered; Actions minutes free (public repo) | GitHub billing page, owner screenshot 2026-12-01 |
 | Realized revenue | $0 of $1,000,000 | no monetized channel yet |
