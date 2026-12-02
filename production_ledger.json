@@ -328,6 +328,12 @@
       "detail": "",
       "run_id": "46976696634",
       "state": "DONE"
+    },
+    "O-20261202-008": {
+      "at": "2026-12-02T23:39:15Z",
+      "content_id": "FIN-20261120-001",
+      "run_id": "46996290178",
+      "state": "RELEASED_TO_R2"
     }
   },
   "produced": {
@@ -1059,6 +1065,30 @@
       "stage": "DELIVERED",
       "title": "How capillary action works",
       "verified_sha256": "38af80cec7c3e7b9089d0630dd38e71f0f56f41653a91db95577ce7cec875741"
+    },
+    "FIN-20261120-001": {
+      "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
+      "approved_at": "2026-12-02T23:36:00Z",
+      "approved_by": "sufiloverumi",
+      "approved_media_sha256": "db6710057780a1685b3c6611d7880fe6f2690414aaf27fa3bed748ff9285f0b0",
+      "bytes": 4123745,
+      "channel_key": "DAAS-FINANCE",
+      "deliver_run_id": "46996290178",
+      "delivered_at": "2026-12-02T23:39:15Z",
+      "description": "Why existing bond prices fall when market rates rise, and how duration estimates the size of the move. Education only, not investment advice. Sources: SEC Investor.gov; FINRA.\n\n#Bonds #InterestRates #Investing101 #DAASFinance",
+      "duration_s": 55.63,
+      "github_approval": {
+        "comment": "watched all 5, OK",
+        "environment": "omega-release",
+        "reviewer": "sufiloverumi"
+      },
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261120-001/db6710057780/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261120-001/db6710057780/metadata.json",
+      "request_id": "O-20261202-008",
+      "stage": "DELIVERED",
+      "title": "Bond prices and yields",
+      "verified_sha256": "db6710057780a1685b3c6611d7880fe6f2690414aaf27fa3bed748ff9285f0b0"
     },
     "FIN-20261120-003": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
