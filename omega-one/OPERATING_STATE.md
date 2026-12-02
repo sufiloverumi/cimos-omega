@@ -22,11 +22,11 @@ Last updated: 2026-12-02 09:40 PT by Claude. Task queue: `omega-one/TASK_QUEUE.j
 | Scheduled in Buffer | 19, Wed Dec 2 10:00 PT to Fri Dec 4 06:00 PT | publish ledger provider_post_ids |
 | Quarantined | 5 (4 tier-C pre-release samples, MON-20261120-003 escalated) | production ledger `editorial` |
 | Editorial approvals | 24 videos + 24 batch-24 scripts, owner sufiloverumi, 2026-12-01 16:33 PT | `ops/ops-requests/O-20261202-001-release-all-24.json`, `batch-24-2026-12-01/SCRIPT_APPROVAL.json` (in the ledger after the release run) |
-| Published (verified YouTube ID) | 0, first due 10:00 PT today | publish ledger |
-| Verified YouTube IDs | 0 | none |
+| Published (verified YouTube ID) | 1: BIZ-20261120-001 → R__60-CeeeI (2026-12-02 10:00 PT) | publish ledger, run 46940443265 |
+| Verified YouTube IDs | 1 (R__60-CeeeI) | publish ledger |
 | Spend this month | $0 metered; Actions minutes free (public repo) | GitHub billing page, owner screenshot 2026-12-01 |
 | Realized revenue | $0 of $1,000,000 | no monetized channel yet |
-| Live end-to-end cycles | 0 of 5 | none published |
+| Live end-to-end cycles | 1 of 5 | run 46940443265 |
 
 ## Persistent execution (what actually runs without a chat open)
 
@@ -61,3 +61,7 @@ Engine, evidence and gated workflow jobs are built. The initial batch result is 
 ## Next action
 
 Release request `O-20261202-001` (24 videos) is open in run 46787895652, which is waiting for the owner's Approve click on `omega-release`. The next daily check verifies that the release jobs succeed and diagnoses any failure. After that: R2 delivery, FIFO scheduling into free Buffer slots, then confirmation of YouTube IDs. The first confirmed ID is live cycle 1 of 5.
+
+## 2026-12-02 18:35 UTC
+- First verified publication: BIZ-20261120-001, YouTube ID R__60-CeeeI.
+- GitHub cron still not firing after re-registration; heartbeat reconcile fallback (O-20261202-004) proven. The Claude operator runs at 04:37/16:37 PT.
