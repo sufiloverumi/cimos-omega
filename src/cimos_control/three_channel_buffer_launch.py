@@ -156,7 +156,7 @@ def upload_r2(channel: str, item: dict, work: Path) -> tuple[str, str]:
     subprocess.run(["aws", "s3", "cp", str(video_path), f"s3://{bucket}/{prefix}/video.mp4", "--endpoint-url", endpoint, "--content-type", "video/mp4", "--only-show-errors"], check=True)
     subprocess.run(["aws", "s3", "cp", str(metadata_path), f"s3://{bucket}/{prefix}/metadata.json", "--endpoint-url", endpoint, "--content-type", "application/json", "--only-show-errors"], check=True)
     for url in (media_url, metadata_url):
-        req = urllib.request.Request(url, method="GET", headers={"Range": "bytes=0-0"})
+        req = urllib.request.Request(url, method="GET", headers={"Range": "bytes=0-0", "User-Agent": "cimos-omega-delivery/1.0"})  # avoid CF 1010
         with urllib.request.urlopen(req, timeout=60) as response:
             if response.status not in (200, 206):
                 raise RuntimeError(f"R2_PUBLIC_VERIFY_FAILED url={url} status={response.status}")
