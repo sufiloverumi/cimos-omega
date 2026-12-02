@@ -1,20 +1,21 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-02T19:47:48Z",
+  "generated_at": "2026-12-02T19:47:52Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "bb08ccde65d564ddc5a2ea5c2e26d26f96bf8991",
+    "ledger_parent_commit": "8b7300b456fb98ee3414a8cae07793185b4cbecf",
     "production_ledger_sha256": "3d4c8f9a404fd6b0b0d66c40caa24ec878a88a9e42dbc5d6d3c6a88a76054779",
-    "publish_ledger_sha256": "38f81ca275cdeff87598e74dfd4e547f0845601b6aff419c90b2920bfe519d93"
+    "publish_ledger_sha256": "1163a8adc68a8ef5802daabe369f3d24314c1108ce54ddd1be02356247625f5e"
   },
   "counts": {
     "BLOCKED": 1,
     "BUFFER_DRAFT": 7,
-    "DELIVERED": 12,
+    "DELIVERED": 11,
     "PLANNED": 3,
     "PRODUCED": 5,
     "PUBLISHED": 1,
-    "SCHEDULED": 21
+    "SCHEDULED": 21,
+    "SCHEDULING": 1
   },
   "unpublished_reserve_by_channel": {
     "DAAS-FACTS": 3,
@@ -269,14 +270,15 @@
     {
       "content_id": "FAC-20261201-002",
       "channel_key": "DAAS-FACTS",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "46947695170",
       "media_sha256": "5537b48c257609dbd437257ac6b3a60913f403c8a5141b95c9b66e94ff0e672f",
       "produced_at": "2026-12-02T19:37:20+00:00",
       "approved_by": "policy:editorial-v1",
       "approved_at": "2026-12-02T19:41:05.118841+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261201-002/5537b48c2576/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-04T21:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "FAC-20261201-003",
