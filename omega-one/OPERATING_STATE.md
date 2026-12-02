@@ -65,3 +65,9 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 ## 2026-12-02 18:35 UTC
 - First verified publication: BIZ-20261120-001, YouTube ID R__60-CeeeI.
 - GitHub cron still not firing after re-registration; heartbeat reconcile fallback (O-20261202-004) proven. The Claude operator runs at 04:37/16:37 PT.
+
+## 2026-12-02 19:55 UTC
+- 15 more videos rendered (run 46947695170) and auto-released by editorial-v1 (run 46954139377); 34 OMEGA videos now scheduled through Sat Dec 5 18:00 PT. 1 verified published (R__60-CeeeI).
+- Merged #118 (allowlisted disclosure on human release) and #119 (ops cycle every 3 h).
+- Cron root cause identified (workflow files last committed by non-collaborator account `claude`); owner one-commit touch in CRON_RECOVERY.md. GitHub Actions incident 16:26-~19:05 UTC delayed runs today.
+- Held: 4 tier-C samples (review complete, owner release) and MON-20261120-003 (disclosure path ready).

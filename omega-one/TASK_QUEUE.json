@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-02T19:00:00Z",
+ "updated": "2026-12-02T19:55:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -27,7 +27,7 @@
    "status": "blocked",
    "depends_on": [],
    "value": "persistent execution without chats open",
-   "next_action": "ROOT CAUSE: OMEGA workflow files were last committed by GitHub account \"claude\" (not a collaborator), so schedules are skipped. Owner one-commit touch of 3 workflow files (omega-one/CRON_RECOVERY.md). Heartbeat fallback stays on until a schedule run is verified.",
+   "next_action": "ROOT CAUSE: OMEGA workflow files were last committed by GitHub account \"claude\" (not a collaborator), so schedules are skipped. Owner one-commit touch of 3 workflow files (omega-one/CRON_RECOVERY.md). Heartbeat fallback stays on until a schedule run is verified. PR #119 merged: ops cycle now every 3 h once schedules run.",
    "evidence": "GET actions/runs?event=schedule: latest 2026-09-28"
   },
   {
@@ -48,17 +48,18 @@
    "executor": "owner",
    "status": "in_progress",
    "depends_on": [],
-   "next_action": "PR #118 adds allowlisted description_append (\" Education only.\") to human release; after merge, release MON-20261120-003 with the disclosure (draft ready), owner approval and gate click required."
+   "next_action": "PR #118 merged (7ba67d6): human release of MON-20261120-003 with description_append \" Education only.\" is ready (draft in omega-one/releases); owner approval + gate click"
   },
   {
    "id": "T05",
    "p": 1,
    "title": "Keep the reserve at 4 per channel: render batch-24 rounds 2-4 as slots free",
    "executor": "claude",
-   "status": "in_progress",
+   "status": "done",
    "depends_on": [],
    "value": "48-hour inventory",
-   "next_action": "AUTO render requests R-20261202-001..003 (max 6 each) committed dc83fcb for the 18 owner-approved batch-24 scripts; resolver enforces minute budget and reserve caps 4/24."
+   "next_action": "none",
+   "evidence": "render run 46947695170: 15 rendered (reserve caps held FIN-20261201-002, MON-20261201-002/-004); ops run 46954139377: 15 AUTO_PASS released + scheduled 2026-12-03 00:00 PT .. 2026-12-05 18:00 PT"
   },
   {
    "id": "T06",
@@ -79,7 +80,7 @@
    "status": "ready",
    "depends_on": [],
    "value": "continuous content supply",
-   "next_action": "follow the omega-one/batch-24-2026-12-01 format; editorial-v1 evaluation before merge"
+   "next_action": "only 3 owner-approved unrendered scripts remain (<12): the operator writes batch 30 at its next run (16:37 PT today)"
   },
   {
    "id": "T08",
