@@ -384,3 +384,14 @@ jobs:
           python -m cimos_control.ops_request cycle --production ledger/production_ledger.json --publish ledger/publish_ledger.json --execute | tee cycle.json
           { echo '### Ops cycle'; echo '```json'; cat cycle.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
+      - name: Public metrics (read-only channel RSS, no credentials; never blocks the cycle)
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          python -m cimos_control.public_metrics collect --registry omega-one/recovery-2026-11-27/channels/six_channel_registry.json \
+            --publish ledger/publish_ledger.json --out ledger/analytics.json > /dev/null
+          python -m cimos_control.public_metrics report --analytics ledger/analytics.json >> "$GITHUB_STEP_SUMMARY"
+          git -C ledger add analytics.json
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push
