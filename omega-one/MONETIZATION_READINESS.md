@@ -1,6 +1,6 @@
 # Monetization readiness and commercial tracking (T12)
 
-Status 2026-12-02: **tracking started, no audience data yet.** Values that have not been measured are UNKNOWN. None are
+Status 2026-12-02 22:00 UTC: **automated public-metrics tracking live** (channel RSS, every ops cycle, omega-ledger/analytics.json). Lifetime public views of the latest feed videos at first collection: BUSINESS 132 (15 videos), FACTS 245 (15), FINANCE 20 (1), LUXURY 224 (4), TECH 107 (1), MONEY-SYSTEMS 161 (15). 24h/72h/7d milestones are recorded only when observed near the mark, so they start appearing on 2026-12-03. Values that have not been measured are UNKNOWN. None are
 estimated.
 
 ## Program thresholds (YouTube Help, checked 2026-12-02)

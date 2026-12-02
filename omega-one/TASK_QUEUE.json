@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-02T19:55:00Z",
+ "updated": "2026-12-02T22:05:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -27,7 +27,7 @@
    "status": "blocked",
    "depends_on": [],
    "value": "persistent execution without chats open",
-   "next_action": "ROOT CAUSE: OMEGA workflow files were last committed by GitHub account \"claude\" (not a collaborator), so schedules are skipped. Owner one-commit touch of 3 workflow files (omega-one/CRON_RECOVERY.md). Heartbeat fallback stays on until a schedule run is verified. PR #119 merged: ops cycle now every 3 h once schedules run.",
+   "next_action": "Owner one-commit touch of the 3 workflow files (CRON_RECOVERY.md). Evidence: PR merges by the owner (#119 at 19:22 UTC, merge commit authored sufiloverumi) did NOT restore schedules (no schedule run at 21:17 UTC), so a direct content change by the owner is required. Heartbeat fallback active.",
    "evidence": "GET actions/runs?event=schedule: latest 2026-09-28"
   },
   {
@@ -80,7 +80,7 @@
    "status": "ready",
    "depends_on": [],
    "value": "continuous content supply",
-   "next_action": "only 3 owner-approved unrendered scripts remain (<12): the operator writes batch 30 at its next run (16:37 PT today)"
+   "next_action": "batch 30 (24 scripts) at the operator run 16:37 PT today; no script-approval gate before render (editorial-v1 screens after render); use analytics.json once milestones exist"
   },
   {
    "id": "T08",
@@ -93,7 +93,7 @@
     "T02"
    ],
    "value": "AUTOMODE certification",
-   "evidence": "cycle 1/5: run 46940443265 (heartbeat-triggered) verified R__60-CeeeI. Note: certification counts cycles started without a manual workflow start; heartbeat pushes by the scheduled operator count as automated."
+   "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). 3 live, 0 failures."
   },
   {
    "id": "T09",
@@ -110,12 +110,12 @@
    "p": 2,
    "title": "Collect 24 h / 72 h / 7 d / 30 d analytics per published video",
    "executor": "claude",
-   "status": "pending",
+   "status": "in_progress",
    "depends_on": [
     "T01"
    ],
    "blocker": "Buffer exposes post status, not YouTube analytics; needs a read-only YouTube Data or Analytics access path (owner or ChatGPT connector)",
-   "next_action": "owner picks an access path (omega-one/MONETIZATION_READINESS.md): 1 ChatGPT CSV export (no setup), 2 YouTube Data API key secret, 3 Analytics OAuth later"
+   "next_action": "DONE: read-only public metrics (channel RSS, no credentials) in every ops cycle (#120, #121): per-video views/likes, honest 24h/72h/7d milestones in omega-ledger/analytics.json. REMAINING owner action for retention/CTR/subscribers: re-authorize YouTube OAuth (all YT_REFRESH_* tokens invalid_grant since 2026-09-21; if the Google Cloud OAuth app is in Testing mode, publish it to Production first or tokens expire in 7 days)."
   },
   {
    "id": "T11",
