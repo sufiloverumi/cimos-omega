@@ -9,7 +9,7 @@ on:
     branches: [main]
     paths: ['ops/ops-requests/*.json']
   schedule:
-      # FIXED UTC, every 3 h at :17 (PST = UTC-8, PDT = UTC-7; 8 cycles/day: reconcile, verify IDs, book slots). Public repo: 
+    - cron: '17 */3 * * *'   # every 3 h at :17 UTC      # FIXED UTC, every 3 h at :17 (PST = UTC-8, PDT = UTC-7; 8 cycles/day: reconcile, verify IDs, book slots). Public repo: 
                                  # minutes are free. Slot times themselves are DST-correct (America/Los_Angeles in buffer_publish),
                                  # so the cycle's own time does not move any video. NOTE: GitHub runs scheduled workflows as the
                                  # account that last changed this file; it must be a repo collaborator (see omega-one/CRON_RECOVERY.md).
