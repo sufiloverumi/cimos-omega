@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-02T18:35:00Z",
+ "updated": "2026-12-02T19:00:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -23,11 +23,11 @@
    "id": "T02",
    "p": 0,
    "title": "Prove GitHub cron schedules fire (none had fired since the OMEGA workflows were added)",
-   "executor": "claude",
+   "executor": "owner",
    "status": "blocked",
    "depends_on": [],
    "value": "persistent execution without chats open",
-   "next_action": "GitHub schedule events still do not fire (none at 18:17 UTC after re-registration). Fallback active and proven: a pushed heartbeat reconcile request (O-20261202-004) ran the full cycle (run 46940443265). The twice-daily Claude operator (04:37/16:37 PT) pushes a heartbeat whenever no schedule run occurred in 14 h. Recheck the 06:17 UTC cron tomorrow.",
+   "next_action": "ROOT CAUSE: OMEGA workflow files were last committed by GitHub account \"claude\" (not a collaborator), so schedules are skipped. Owner one-commit touch of 3 workflow files (omega-one/CRON_RECOVERY.md). Heartbeat fallback stays on until a schedule run is verified.",
    "evidence": "GET actions/runs?event=schedule: latest 2026-09-28"
   },
   {
@@ -35,28 +35,30 @@
    "p": 1,
    "title": "Release the 4 tier-C pre-release samples (FIN-20261120-001/-002, MON-20261120-001/-002)",
    "executor": "owner",
-   "status": "blocked",
+   "status": "ready",
    "depends_on": [],
    "blocker": "owner says 'release the 4', then one Approve click (the approval from 2026-12-01 16:33 PT already covers the content)",
-   "value": "4 more publications"
+   "value": "4 more publications",
+   "next_action": "Enhanced review done 2026-12-02: all 4 pass editorial-v1 with 0 blocking/0 warnings and arithmetic independently rechecked. Owner watches (archive-<cid> artifacts, kept to 2027-03-01) and says \"release the 4\"; hash-bound draft in omega-one/releases/DRAFT_2026-12-02_held_finance.json; gate click required."
   },
   {
    "id": "T04",
    "p": 1,
    "title": "Decide MON-20261120-003 (description lacks 'Education only'): release as-is, or hold",
    "executor": "owner",
-   "status": "blocked",
-   "depends_on": []
+   "status": "in_progress",
+   "depends_on": [],
+   "next_action": "PR #118 adds allowlisted description_append (\" Education only.\") to human release; after merge, release MON-20261120-003 with the disclosure (draft ready), owner approval and gate click required."
   },
   {
    "id": "T05",
    "p": 1,
    "title": "Keep the reserve at 4 per channel: render batch-24 rounds 2-4 as slots free",
    "executor": "claude",
-   "status": "ready",
+   "status": "in_progress",
    "depends_on": [],
    "value": "48-hour inventory",
-   "next_action": "until OMEGA_AUTO_REPLENISH is on, the daily check files an AUTO render request when the unpublished reserve is below 4 for any channel; new renders pass editorial-v1 automatically"
+   "next_action": "AUTO render requests R-20261202-001..003 (max 6 each) committed dc83fcb for the 18 owner-approved batch-24 scripts; resolver enforces minute budget and reserve caps 4/24."
   },
   {
    "id": "T06",
@@ -67,7 +69,7 @@
    "depends_on": [
     "T01"
    ],
-   "next_action": "owner sets repository variable OMEGA_AUTO_REPLENISH=true (T01 verified)"
+   "next_action": "owner sets OMEGA_AUTO_REPLENISH=true (safeguards verified: OMEGA_RENDER_ENABLED kill switch, measured monthly minute budget, reserve caps 4/channel and 24 total, max 6 per scheduled run, public repo = $0). Needs T02 for the cron to fire; the operator covers it meanwhile."
   },
   {
    "id": "T07",
@@ -99,7 +101,8 @@
    "executor": "owner",
    "status": "blocked",
    "depends_on": [],
-   "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md"
+   "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md",
+   "next_action": "steps prepared in omega-one/SECURITY_REMEDIATION.md (rotate webhook; enable secret scanning + push protection)"
   },
   {
    "id": "T10",
@@ -110,7 +113,8 @@
    "depends_on": [
     "T01"
    ],
-   "blocker": "Buffer exposes post status, not YouTube analytics; needs a read-only YouTube Data or Analytics access path (owner or ChatGPT connector)"
+   "blocker": "Buffer exposes post status, not YouTube analytics; needs a read-only YouTube Data or Analytics access path (owner or ChatGPT connector)",
+   "next_action": "owner picks an access path (omega-one/MONETIZATION_READINESS.md): 1 ChatGPT CSV export (no setup), 2 YouTube Data API key secret, 3 Analytics OAuth later"
   },
   {
    "id": "T11",
@@ -127,10 +131,11 @@
    "p": 2,
    "title": "Track monetization eligibility per channel (YouTube Partner Program thresholds)",
    "executor": "claude",
-   "status": "pending",
+   "status": "in_progress",
    "depends_on": [
     "T10"
-   ]
+   ],
+   "next_action": "tracker and YPP thresholds in omega-one/MONETIZATION_READINESS.md; fill from T10 data only"
   },
   {
    "id": "T13",
