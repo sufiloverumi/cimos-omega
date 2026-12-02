@@ -229,6 +229,13 @@
       "released": true,
       "run_id": "46930216259"
     },
+    "MON-20261201-003": {
+      "at": "2026-12-02T19:45:45Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46954139377"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -1301,6 +1308,30 @@
       "stage": "DELIVERED",
       "title": "Sinking funds",
       "verified_sha256": "49ded38bb48de342fe8bb84fb393cc4ade509fff337de03f8ac3818088cc8844"
+    },
+    "MON-20261201-003": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 427a4e418854f92d1e3604f2ee9aa2e393e5629a72404fa59258e8e0b3fdda1a",
+      "approved_at": "2026-12-02T19:45:36.220392+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "e528e5d271726a4ea0884e0af61bf9cca1c3877533fc5ec4628485169104e685",
+      "bytes": 3923268,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "46954139377",
+      "delivered_at": "2026-12-02T19:45:45Z",
+      "description": "How to audit recurring subscriptions, catch free-trial charges and cancel cleanly. Education only. Sources: FTC Consumer Advice; AARP.\n\n#Subscriptions #SaveMoney #Budgeting #TheMoneySystems",
+      "duration_s": 53.53,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-003/e528e5d27172/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-003/e528e5d27172/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46954139377",
+      "stage": "DELIVERED",
+      "title": "Subscription cost audit",
+      "verified_sha256": "e528e5d271726a4ea0884e0af61bf9cca1c3877533fc5ec4628485169104e685"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
