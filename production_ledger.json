@@ -145,6 +145,13 @@
       "run_id": "46787895652",
       "warnings": []
     },
+    "MON-20261201-001": {
+      "at": "2026-12-02T17:10:37Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46930216259"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -754,6 +761,30 @@
       "stage": "DELIVERED",
       "title": "Mechanical watch power reserve",
       "verified_sha256": "779f18d8b956628150069ecd6affdbcc3ad8b8278866f768dfbdc38440dbfd93"
+    },
+    "MON-20261201-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
+      "approved_at": "2026-12-02T17:10:31.413125+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "49ded38bb48de342fe8bb84fb393cc4ade509fff337de03f8ac3818088cc8844",
+      "bytes": 3842275,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "46930216259",
+      "delivered_at": "2026-12-02T17:10:37Z",
+      "description": "How sinking funds turn predictable bills into planned monthly savings, and how they differ from an emergency fund. Education only. Sources: Experian; Empower; Thrivent.\n\n#SinkingFund #Budgeting #MoneyTips #TheMoneySystems",
+      "duration_s": 54.37,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-001/49ded38bb48d/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-001/49ded38bb48d/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46930216259",
+      "stage": "DELIVERED",
+      "title": "Sinking funds",
+      "verified_sha256": "49ded38bb48de342fe8bb84fb393cc4ade509fff337de03f8ac3818088cc8844"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
