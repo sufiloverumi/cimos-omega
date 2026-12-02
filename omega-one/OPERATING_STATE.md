@@ -2,7 +2,14 @@
 
 Standing mandate: `omega-one/MANDATE.md` (adopted 2026-12-01). Machine state is authoritative: `production_ledger.json`, `publish_ledger.json` and the derived `state.json` on branch `omega-ledger`. This file records what those ledgers cannot: blockers, decisions and the next action. Update it only when something changes.
 
-Last updated: 2026-12-01 17:30 PT by Claude.
+Last updated: 2026-12-02 05:00 PT by Claude (daily operations check).
+
+## Daily check 2026-12-02 (12:58 UTC)
+
+- Release run 46780026753 (owner-approved) failed in all 24 release jobs: `ModuleNotFoundError` because the approval check ran before checkout. Nothing was delivered or posted. Fixed by PR #116 (merged, commit e57f41c, with a regression test).
+- Release run **46787895652** (commit 60329cb, request O-20261202-002, includes the fix) has been **waiting on the `omega-release` approval since 2026-12-02 01:31 UTC**. `resolve` succeeded; no release has run yet. Every 48 h slot that passes while it waits is lost (slots are not back-filled).
+- The 06:17 UTC ops cron did not produce a separate run (the `omega-ops` concurrency group holds the waiting run).
+- No render, preserve or CI failures in the last 24 h. Reserve 4 per channel (cap), 18 prepared scripts (no new batch needed), 0 YouTube IDs (no analytics yet).
 
 ## Verified state
 
@@ -31,9 +38,9 @@ Routine execution is deterministic GitHub Actions code. The Claude scheduled tas
 
 ## Owner-only blockers (consolidated)
 
-1. Set `OMEGA_OPS_ENABLED=true` (repository variable).
-2. Human editorial review: the 24 rendered videos plus the batch-24 scripts (`SCRIPT_REVIEW_PACKAGE.md`). Provide the approver name and approved content IDs, in chat or via ChatGPT, so a `release_batch` request can be filed.
-3. Approve the `omega-release` environment when the release run asks.
+1. Done: `OMEGA_OPS_ENABLED=true` (ops push runs 46780026753 and 46787895652 executed past the gate).
+2. Done: owner editorial approval of the 24 videos and batch-24 scripts (2026-12-01 16:33 PT, see Verified state).
+3. **Open, the only current blocker:** approve the `omega-release` environment on run 46787895652 (Actions > OMEGA Ops Requests > Review deployments > Approve).
 4. Rotate the exposed Make webhook (`omega-one/security/MAKE_WEBHOOK_ROTATION.md`); enable Secret scanning and Push protection.
 5. Check sharing on the two Drive files referenced in `ops/project2*`.
 6. After the first verified YouTube ID, set `OMEGA_AUTO_REPLENISH=true`.
@@ -50,4 +57,4 @@ Engine, evidence and gated workflow jobs are built. The initial batch result is 
 
 ## Next action
 
-Release request `O-20261202-001` (24 videos, validated offline against the live ledgers) is committed. It runs on the next ops push or cron once `OMEGA_OPS_ENABLED=true`, then waits for the owner's Approve click on `omega-release`. After that: R2 delivery, FIFO scheduling into free Buffer slots, then confirmation of YouTube IDs. The first confirmed ID is live cycle 1 of 5.
+Release request `O-20261202-001` (24 videos) is open in run 46787895652, which is waiting for the owner's Approve click on `omega-release`. The next daily check verifies that the release jobs succeed and diagnoses any failure. After that: R2 delivery, FIFO scheduling into free Buffer slots, then confirmation of YouTube IDs. The first confirmed ID is live cycle 1 of 5.
