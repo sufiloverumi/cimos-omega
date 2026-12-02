@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-02T23:32:00Z",
+ "updated": "2026-12-02T23:45:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -35,20 +35,22 @@
    "p": 1,
    "title": "Release the 4 tier-C pre-release samples (FIN-20261120-001/-002, MON-20261120-001/-002)",
    "executor": "owner",
-   "status": "ready",
+   "status": "done",
    "depends_on": [],
    "blocker": "owner says 'release the 4', then one Approve click (the approval from 2026-12-01 16:33 PT already covers the content)",
    "value": "4 more publications",
-   "next_action": "Enhanced review done 2026-12-02: all 4 pass editorial-v1 with 0 blocking/0 warnings and arithmetic independently rechecked. Owner watches (archive-<cid> artifacts, kept to 2027-03-01) and says \"release the 4\"; hash-bound draft in omega-one/releases/DRAFT_2026-12-02_held_finance.json; gate click required."
+   "next_action": "none",
+   "evidence": "run 46996290178 (owner omega-release approval): released + scheduled FIN-20261120-001 (Fri 21:00 PT), FIN-20261120-002 (Sat 09:00), MON-20261120-001 (Thu 12:00), MON-20261120-002 (Fri 00:00)"
   },
   {
    "id": "T04",
    "p": 1,
    "title": "Decide MON-20261120-003 (description lacks 'Education only'): release as-is, or hold",
    "executor": "owner",
-   "status": "in_progress",
+   "status": "done",
    "depends_on": [],
-   "next_action": "PR #118 merged (7ba67d6): human release of MON-20261120-003 with description_append \" Education only.\" is ready (draft in omega-one/releases); owner approval + gate click"
+   "next_action": "none",
+   "evidence": "run 46996290178 (owner omega-release approval): released + scheduled MON-20261120-003 (Fri 12:00 PT) with description_append \" Education only.\" recorded as description_corrected"
   },
   {
    "id": "T05",
