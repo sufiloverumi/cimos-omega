@@ -42,6 +42,13 @@
       "released": true,
       "run_id": "46954139377"
     },
+    "BIZ-20261201-004": {
+      "at": "2026-12-02T19:40:40Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46954139377"
+    },
     "FAC-20261120-001": {
       "at": "2026-12-02T17:02:00Z",
       "decision": "AUTO_PASS",
@@ -758,6 +765,30 @@
       "stage": "DELIVERED",
       "title": "Capacity bottlenecks",
       "verified_sha256": "eb287e3121240b61bd7624652cc71e85e12f574a74fc51a204469d1c079c964d"
+    },
+    "BIZ-20261201-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 427a4e418854f92d1e3604f2ee9aa2e393e5629a72404fa59258e8e0b3fdda1a",
+      "approved_at": "2026-12-02T19:40:31.177459+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "012eb4e72f01f81f2a758d4a5f3121b2435c499366599ae433966717b9af904e",
+      "bytes": 4057050,
+      "channel_key": "DAAS-BUSINESS",
+      "deliver_run_id": "46954139377",
+      "delivered_at": "2026-12-02T19:40:40Z",
+      "description": "How an accounts receivable aging report works, the standard buckets, and how to use it to prioritize collections. Sources: NetSuite; OpenStax Principles of Finance; Lumen Learning.\n\n#AccountsReceivable #CashFlow #SmallBusiness #DAASBusiness",
+      "duration_s": 53.53,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261201-004/012eb4e72f01/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261201-004/012eb4e72f01/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46954139377",
+      "stage": "DELIVERED",
+      "title": "Accounts receivable aging",
+      "verified_sha256": "012eb4e72f01f81f2a758d4a5f3121b2435c499366599ae433966717b9af904e"
     },
     "FAC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
