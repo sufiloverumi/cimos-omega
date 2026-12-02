@@ -51,7 +51,7 @@ def test_views_at_window_uses_first_sample_after_the_age_and_never_estimates():
     assert pm.views_at(a["videos"]["R__60-CeeeI"], 24) == 140
     s = pm.summary(a)["DAAS-BUSINESS"]
     assert s["omega_videos"] == 1 and s["videos"] == 2
-    assert s["median_views"]["24"] == 74.5                    # median of 140 (new video) and 9 (September video)
+    assert s["median_views"]["24"] == 140                     # the September video was never seen near 24 h: UNKNOWN
 
 
 def test_samples_are_bounded_and_report_marks_unknowns():
@@ -64,7 +64,7 @@ def test_samples_are_bounded_and_report_marks_unknowns():
     assert "OSError" in tech and "| 0 |" in tech
     biz = next(line for line in r.splitlines() if line.startswith("| DAAS-BUSINESS"))
     assert "| ok |" in biz
-    assert "- DAAS-BUSINESS old123: 9" in r
+    assert "old123" not in r                                  # first seen months after publication: no milestone
 
 
 def test_milestones_survive_sample_trimming():
@@ -75,3 +75,18 @@ def test_milestones_survive_sample_trimming():
     assert len(rec["samples"]) == pm.MAX_SAMPLES
     assert {h: m["views"] for h, m in rec["milestones"].items()} == {"24": 260, "72": 740, "168": 1700}
     assert pm.views_at(rec, 24) == 260 and pm.top(a, 168)[0]["content_id"] == "BIZ-20261120-001"
+
+
+def test_videos_first_seen_long_after_a_milestone_get_no_milestone():
+    a = pm.collect({}, REG, PUB, T0 + timedelta(hours=100), fetch=fetcher(500))
+    rec = a["videos"]["R__60-CeeeI"]
+    assert rec.get("milestones", {}) == {} and pm.views_at(rec, 24) is None and pm.views_at(rec, 72) is None
+    a = pm.collect(a, REG, PUB, T0 + timedelta(hours=170), fetch=fetcher(900))
+    assert pm.views_at(a["videos"]["R__60-CeeeI"], 168) == 900          # observed 2 h after 7 d: recorded
+
+
+def test_collect_repairs_milestones_recorded_too_late():
+    a = pm.collect({}, REG, PUB, T0 + timedelta(hours=3), fetch=fetcher(10))
+    a["videos"]["old123"]["milestones"] = {"24": {"views": 9, "likes": None, "at": "2026-12-02T21:00:00Z"}}
+    a = pm.collect(a, REG, PUB, T0 + timedelta(hours=4), fetch=fetcher(11))
+    assert a["videos"]["old123"]["milestones"] == {}
