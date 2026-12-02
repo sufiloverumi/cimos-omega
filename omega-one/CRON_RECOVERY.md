@@ -10,6 +10,10 @@
 - GitHub runs a scheduled workflow as the user who last modified its cron, so a cron last changed by a non-collaborator
   is skipped without any error. This is the most likely root cause; the fix below tests it directly.
 
+- Caveat: GitHub had an open "Webhooks and Actions" incident from 2026-12-02 16:26 UTC (Actions major outage),
+  which alone explains the missed 18:17 UTC run and the delayed push runs after 18:40 UTC. It does not explain zero schedule
+  runs since the OMEGA workflows were added, so the fix below still applies.
+
 ## Fix (owner, about 2 minutes, one commit, no settings changed)
 1. Open https://github.dev/sufiloverumi/cimos-omega (or press `.` on the repository page).
 2. In each of these three files, add a space at the end of the `# ...` comment on the `- cron:` line:
