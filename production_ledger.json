@@ -334,6 +334,12 @@
       "content_id": "FIN-20261120-001",
       "run_id": "46996290178",
       "state": "RELEASED_TO_R2"
+    },
+    "O-20261202-009": {
+      "at": "2026-12-02T23:41:39Z",
+      "content_id": "MON-20261120-003",
+      "run_id": "46996290178",
+      "state": "RELEASED_TO_R2"
     }
   },
   "produced": {
@@ -1425,6 +1431,35 @@
       "stage": "DELIVERED",
       "title": "Credit card grace periods",
       "verified_sha256": "c97b17a5b0dcc7c297a7686d2a5852fa585a09e3b792c235a6a27aac21ed653e"
+    },
+    "MON-20261120-003": {
+      "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
+      "approved_at": "2026-12-02T23:36:00Z",
+      "approved_by": "sufiloverumi",
+      "approved_media_sha256": "4eea3ac407b32abbf193c96682c6ecbcc7c3a8c0cbebe2f96dca5c3b2ff3baee",
+      "bytes": 3665884,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "46996290178",
+      "delivered_at": "2026-12-02T23:41:39Z",
+      "description": "How to compare unit prices correctly, spot downsized packages, and avoid mixed-unit shelf labels. Sources: NIST Office of Weights and Measures; NIST SP 1181.\n\n#UnitPrice #SmartShopping #SaveMoney #TheMoneySystems Education only.",
+      "description_corrected": {
+        "append": " Education only.",
+        "by_request": "O-20261202-009",
+        "original_description_sha256": "05646de6046bc093e9286e30b77b26228c02b965c6047129d26a3168b3cf6db0"
+      },
+      "duration_s": 50.03,
+      "github_approval": {
+        "comment": "watched all 5, OK",
+        "environment": "omega-release",
+        "reviewer": "sufiloverumi"
+      },
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261120-003/4eea3ac407b3/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261120-003/4eea3ac407b3/metadata.json",
+      "request_id": "O-20261202-009",
+      "stage": "DELIVERED",
+      "title": "Comparing unit prices",
+      "verified_sha256": "4eea3ac407b32abbf193c96682c6ecbcc7c3a8c0cbebe2f96dca5c3b2ff3baee"
     },
     "MON-20261201-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
