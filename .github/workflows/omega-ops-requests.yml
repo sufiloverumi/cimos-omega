@@ -114,6 +114,7 @@ jobs:
       AWS_DEFAULT_REGION: auto
       PYTHONPATH: src
     steps:
+      - uses: actions/checkout@v4          # first: the approval check below imports cimos_control from src/
       - name: The environment must require a human reviewer, and this run must carry that reviewer's approval
         shell: bash
         run: |
@@ -122,7 +123,6 @@ jobs:
           [ "$n" -ge 1 ] || { echo "::error::environment omega-release has no required reviewer; refusing (fail closed)"; exit 1; }
           gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/approvals" > "$RUNNER_TEMP/approvals.json"
           python -c "import json,sys;sys.path.insert(0,'src');from cimos_control.ops_request import github_approval as g;print(g(json.load(open('$RUNNER_TEMP/approvals.json'))))"
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
