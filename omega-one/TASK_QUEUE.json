@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-02T22:05:00Z",
+ "updated": "2026-12-02T23:25:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -24,10 +24,10 @@
    "p": 0,
    "title": "Prove GitHub cron schedules fire (none had fired since the OMEGA workflows were added)",
    "executor": "owner",
-   "status": "blocked",
+   "status": "in_progress",
    "depends_on": [],
    "value": "persistent execution without chats open",
-   "next_action": "Owner one-commit touch of the 3 workflow files (CRON_RECOVERY.md). Evidence: PR merges by the owner (#119 at 19:22 UTC, merge commit authored sufiloverumi) did NOT restore schedules (no schedule run at 21:17 UTC), so a direct content change by the owner is required. Heartbeat fallback active.",
+   "next_action": "Owner touch done: 06c06bd + f23bc4e (sufiloverumi) are the last commits on all 3 workflow files; schedule 17 */3 parses. Verify the first event=schedule run (ops 00:17 UTC, render 01:41 UTC, preserve 15:23 UTC), then mark done. Rule: Claude must not commit to these 3 files without asking the owner to re-touch.",
    "evidence": "GET actions/runs?event=schedule: latest 2026-09-28"
   },
   {
@@ -66,11 +66,12 @@
    "p": 1,
    "title": "Owner switches on OMEGA_AUTO_REPLENISH after T01 is verified",
    "executor": "owner",
-   "status": "ready",
+   "status": "done",
    "depends_on": [
     "T01"
    ],
-   "next_action": "owner sets OMEGA_AUTO_REPLENISH=true (safeguards verified: OMEGA_RENDER_ENABLED kill switch, measured monthly minute budget, reserve caps 4/channel and 24 total, max 6 per scheduled run, public repo = $0). Needs T02 for the cron to fire; the operator covers it meanwhile."
+   "next_action": "none",
+   "evidence": "owner confirmed repository variable OMEGA_AUTO_REPLENISH=true (set 2026-12-02 ~14:46 PT); render cron 01:41/13:41 UTC replenishes within the budget and reserve caps"
   },
   {
    "id": "T07",
@@ -100,10 +101,10 @@
    "p": 0,
    "title": "Rotate the exposed Make webhook; enable secret scanning and push protection",
    "executor": "owner",
-   "status": "blocked",
+   "status": "in_progress",
    "depends_on": [],
    "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md",
-   "next_action": "steps prepared in omega-one/SECURITY_REMEDIATION.md (rotate webhook; enable secret scanning + push protection)"
+   "next_action": "DONE: secret scanning + push protection enabled (API security_and_analysis, 2026-12-02). REMAINING owner: rotate the exposed Make webhook (not scenario 6980794); report secret-scanning alert titles (Claude cannot read the alerts API)."
   },
   {
    "id": "T10",
