@@ -263,6 +263,13 @@
       "policy": "editorial-v1",
       "released": true,
       "run_id": "46930216259"
+    },
+    "TEC-20261201-002": {
+      "at": "2026-12-02T19:46:14Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46954139377"
     }
   },
   "ops_requests": {
@@ -1428,6 +1435,30 @@
       "stage": "DELIVERED",
       "title": "OLED pixel aging",
       "verified_sha256": "5cf4043bddae96e8fd101a284c60f1be6a0d3d68da90da72bba26c7f7b691709"
+    },
+    "TEC-20261201-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 427a4e418854f92d1e3604f2ee9aa2e393e5629a72404fa59258e8e0b3fdda1a",
+      "approved_at": "2026-12-02T19:46:07.678157+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "474a1eab22c4e3205ce0cca7b3fde442218231d8d8d60f5d8a76a67af0088be4",
+      "bytes": 3730436,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "46954139377",
+      "delivered_at": "2026-12-02T19:46:14Z",
+      "description": "How error correction lets a damaged QR code still scan: Reed-Solomon redundancy, the four levels, and the size trade-off. Sources: KEYENCE; Deloitte QR help.\n\n#ErrorCorrection #QRCode #TechExplained #DAASTech",
+      "duration_s": 53.8,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261201-002/474a1eab22c4/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261201-002/474a1eab22c4/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46954139377",
+      "stage": "DELIVERED",
+      "title": "How error correction works",
+      "verified_sha256": "474a1eab22c4e3205ce0cca7b3fde442218231d8d8d60f5d8a76a67af0088be4"
     }
   },
   "requests": {
