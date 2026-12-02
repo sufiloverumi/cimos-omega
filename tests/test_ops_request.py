@@ -124,6 +124,32 @@ def test_record_release_persists_approval_and_verified_delivery_and_rejects_othe
         op.record_release(json.loads(json.dumps(PROD)), item, _delivered("d" * 64), "99", "t", gh)
 
 
+def test_human_release_may_append_only_an_allowlisted_disclosure(req):
+    ok = op.resolve([req("O-20261201-001-x.json", rel(description_append=" Education only."))], PROD, {"items": {}}, NOW)
+    assert not ok["refused"] and ok["release"][0]["description_append"] == " Education only."
+    plain = op.resolve([req("O-20261201-002-x.json", rel(request_id="O-20261201-002"))], PROD, {"items": {}}, NOW)
+    assert plain["release"][0]["description_append"] == ""
+    bad = op.resolve([req("O-20261201-003-x.json", rel(request_id="O-20261201-003", description_append=" Guaranteed 20% returns!"))],
+                     PROD, {"items": {}}, NOW)
+    assert not bad["release"] and bad["refused"][0]["problems"][0].startswith("DESCRIPTION_APPEND_MUST_BE_ONE_OF")
+
+
+def test_record_release_applies_the_disclosure_once_and_records_the_original():
+    gh = {"reviewer": "sufiloverumi", "comment": "watched", "environment": "omega-release"}
+    item = {"request_id": "O-20261201-001", "content_id": "FAC-20261120-001", "approval": APPROVAL, "description_append": " Education only."}
+    prod = json.loads(json.dumps(PROD))
+    op.record_release(prod, item, _delivered(), "99", "t", gh)
+    r = prod["released"]["FAC-20261120-001"]
+    assert r["description"] == "d Education only." and r["description_corrected"]["append"] == " Education only."
+    assert op.delivered_record(prod, "FAC-20261120-001")["description"] == "d Education only."
+    prod2, d = json.loads(json.dumps(PROD)), {**_delivered(), "description": "Cash flow basics. Education only."}
+    op.record_release(prod2, item, d, "99", "t", gh)                                       # already present: unchanged
+    assert prod2["released"]["FAC-20261120-001"]["description"] == "Cash flow basics. Education only."
+    assert "description_corrected" not in prod2["released"]["FAC-20261120-001"]
+    with pytest.raises(RuntimeError, match="DESCRIPTION_APPEND_NOT_ALLOWED"):
+        op.record_release(json.loads(json.dumps(PROD)), {**item, "description_append": " Buy now"}, _delivered(), "99", "t", gh)
+
+
 # --- scheduling with live Buffer capacity ---------------------------------------------------------
 REG = cr.load_registry(bp.REGISTRY)
 CHANNELS = [{"id": "ch-fac", "name": "DAAS Facts", "displayName": "DAAS-Facts", "service": "youtube", "organizationId": "orgB"},
