@@ -2,7 +2,7 @@
 
 Standing mandate: `omega-one/MANDATE.md` (adopted 2026-12-01). Machine state is authoritative: `production_ledger.json`, `publish_ledger.json` and the derived `state.json` on branch `omega-ledger`. This file records what those ledgers cannot: blockers, decisions and the next action. Update it only when something changes.
 
-Last updated: 2026-12-01 16:30 PT by Claude.
+Last updated: 2026-12-01 16:45 PT by Claude.
 
 ## Verified state
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-01 16:30 PT by Claude.
 | Videos produced (QA passed) | 24 | production ledger; render runs up to 46772205054 |
 | Unpublished reserve | 24 (4 per channel, at cap) | `state.json` |
 | Scripts prepared, not rendered | 18 (batch 24, rounds 2-4) | `omega-one/batch-24-2026-12-01/batch_24_jobs_manifest.json` |
-| Editorial approvals | 0 | publish ledger |
+| Editorial approvals | 24 videos + 24 batch-24 scripts, owner sufiloverumi, 2026-12-01 16:33 PT | `ops/ops-requests/O-20261202-001-release-all-24.json`, `batch-24-2026-12-01/SCRIPT_APPROVAL.json` (in the ledger after the release run) |
 | Scheduled / published | 0 / 0 | publish ledger |
 | Verified YouTube IDs | 0 | none |
 | Spend this month | $0 metered; Actions minutes free (public repo) | GitHub billing page, owner screenshot 2026-12-01 |
@@ -46,4 +46,4 @@ Routine execution is deterministic GitHub Actions code. The Claude scheduled tas
 
 ## Next action
 
-Blocked on owner items 1 to 3. When approvals arrive: file `release_batch` for the approved IDs (oldest first, channel-fair) and confirm the first YouTube ID. That run is live cycle 1 of 5.
+Release request `O-20261202-001` (24 videos, validated offline against the live ledgers) is committed. It runs on the next ops push or cron once `OMEGA_OPS_ENABLED=true`, then waits for the owner's Approve click on `omega-release`. After that: R2 delivery, FIFO scheduling into free Buffer slots, then confirmation of YouTube IDs. The first confirmed ID is live cycle 1 of 5.
