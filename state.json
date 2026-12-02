@@ -1,17 +1,18 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-02T16:42:00Z",
+  "generated_at": "2026-12-02T17:00:13Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "f9ebba76d475abcf3e0850f7b6cf123f39123e2a",
-    "production_ledger_sha256": "93f20304689c7214c441a0a9ee4cd33bead6969a4039823c0419c7d0500f04d6",
+    "ledger_parent_commit": "10c891607495308950f1b46a886f57450ac3755a",
+    "production_ledger_sha256": "9842379042876f097c6db6b08c64c41029fd82fe37c6f0c581300659cc7fde71",
     "publish_ledger_sha256": "280dc0fb8856e077a1cb447a0c8ba6949f8098642a80338be3d020d02b317e6a"
   },
   "counts": {
     "BLOCKED": 1,
     "BUFFER_DRAFT": 7,
+    "DELIVERED": 1,
     "PLANNED": 18,
-    "PRODUCED": 24
+    "PRODUCED": 23
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 4,
@@ -43,10 +44,10 @@
       "2026-12-04T14:00:00Z"
     ],
     "DAAS-FINANCE": [
-      "2026-12-02T17:00:00Z",
       "2026-12-03T05:00:00Z",
       "2026-12-03T17:00:00Z",
-      "2026-12-04T05:00:00Z"
+      "2026-12-04T05:00:00Z",
+      "2026-12-04T17:00:00Z"
     ],
     "DAAS-BUSINESS": [
       "2026-12-02T18:00:00Z",
@@ -108,11 +109,14 @@
     {
       "content_id": "BIZ-20261120-001",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "46727097411",
       "media_sha256": "9879cfb3b8d262cafeee37b7ac8e2dfaa01322049f0b8c390170e6bb597323fb",
       "produced_at": "2026-12-01T19:54:40+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v1",
+      "approved_at": "2026-12-02T17:00:05.056518+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261120-001/9879cfb3b8d2/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "BIZ-20261120-002",

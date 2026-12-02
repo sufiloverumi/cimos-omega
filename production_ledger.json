@@ -1,5 +1,12 @@
 {
   "editorial": {
+    "BIZ-20261120-001": {
+      "at": "2026-12-02T17:00:13Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46930216259"
+    },
     "FIN-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
       "blocking": [],
@@ -297,6 +304,32 @@
       "request_id": "R-20261201-003",
       "run_id": "46772205054",
       "script_sha256": "edfdfce91874106f6ce71a24f31a6db01506f125fd4dd0f9d76d538cbab39ef3"
+    }
+  },
+  "released": {
+    "BIZ-20261120-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
+      "approved_at": "2026-12-02T17:00:05.056518+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "9879cfb3b8d262cafeee37b7ac8e2dfaa01322049f0b8c390170e6bb597323fb",
+      "bytes": 3703425,
+      "channel_key": "DAAS-BUSINESS",
+      "deliver_run_id": "46930216259",
+      "delivered_at": "2026-12-02T17:00:13Z",
+      "description": "What contribution margin is, how to calculate break-even from it, and why volume alone does not fix profit. Sources: OpenStax Principles of Accounting; AccountingTools.\n\n#ContributionMargin #SmallBusiness #Accounting #DAASBusiness",
+      "duration_s": 51.87,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261120-001/9879cfb3b8d2/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261120-001/9879cfb3b8d2/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46930216259",
+      "stage": "DELIVERED",
+      "title": "Contribution margin",
+      "verified_sha256": "9879cfb3b8d262cafeee37b7ac8e2dfaa01322049f0b8c390170e6bb597323fb"
     }
   },
   "requests": {
