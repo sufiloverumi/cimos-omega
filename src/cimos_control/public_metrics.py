@@ -24,6 +24,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
       "media": "http://search.yahoo.com/mrss/"}
 MAX_SAMPLES = 60          # per video; at 8 cycles/day that is about a week of every-3h samples
 WINDOWS_H = (24, 72, 168)
+MILESTONE_TOLERANCE_H = 12  # a milestone is only recorded from a sample taken within 12 h after it; later = UNKNOWN
 
 
 def _iso(t: datetime) -> str:
@@ -86,8 +87,13 @@ def collect(analytics: dict, registry: dict, publish: dict, now: datetime, fetch
                 if v["published"]:
                     age_h = (now - _parse_t(v["published"])).total_seconds() / 3600
                     for h in WINDOWS_H:   # freeze each milestone at the first sample past it; trimming never loses it
-                        if age_h >= h and str(h) not in rec.setdefault("milestones", {}):
+                        if h <= age_h < h + MILESTONE_TOLERANCE_H and str(h) not in rec.setdefault("milestones", {}):
                             rec["milestones"][str(h)] = {"views": v["views"], "likes": v["likes"], "at": at}
+    for rec in videos.values():   # drop any milestone not observed within tolerance (repairs data from earlier versions)
+        if rec.get("published") and rec.get("milestones"):
+            t0 = _parse_t(rec["published"])
+            rec["milestones"] = {h: m for h, m in rec["milestones"].items()
+                                 if int(h) <= (_parse_t(m["at"]) - t0).total_seconds() / 3600 < int(h) + MILESTONE_TOLERANCE_H}
     analytics["updated"] = at
     return analytics
 
@@ -101,9 +107,10 @@ def views_at(rec: dict, hours: int) -> int | None:
         return None
     t0 = _parse_t(rec["published"])
     for s in rec.get("samples", []):
-        if (_parse_t(s["at"]) - t0).total_seconds() >= hours * 3600:
+        age = (_parse_t(s["at"]) - t0).total_seconds() / 3600
+        if hours <= age < hours + MILESTONE_TOLERANCE_H:
             return s["views"]
-    return None
+    return None   # never observed close enough to the milestone: UNKNOWN, not today's count
 
 
 def summary(analytics: dict) -> dict:
