@@ -334,7 +334,8 @@ def test_auto_all_queue_continues_into_the_next_batch_fifo_and_channel_fair(req)
     led = _ledger(**{i["content_id"]: i["channel_key"] for i in b18})          # all 18 produced: reserve 3 per channel
     r = rr.resolve([req("R-20261201-901-auto.json", base(request_id="R-20261201-901", jobs="AUTO", max_jobs=6))], led, **ON)
     ids = [x["content_id"] for x in r["include"]]
-    assert len(ids) == 6 and all(i.endswith("-20261201-001") for i in ids)   # oldest batch first, then batch 24 round 1
+    b24 = json.loads(Path("omega-one/batch-24-2026-12-01/batch_24_jobs_manifest.json").read_text())["items"]
+    assert sorted(ids) == sorted(i["content_id"] for i in b24[:6])            # oldest batch first, then batch 24 round 1
     assert sorted(i[:3] for i in ids) == ["BIZ", "FAC", "FIN", "LUX", "MON", "TEC"]
     r2 = rr.resolve([req("R-20261201-902-auto.json", base(request_id="R-20261201-902", jobs="AUTO", max_jobs=6))], led, **ON,
                     reserve_cap=3)

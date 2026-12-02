@@ -71,3 +71,18 @@ class Detector(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IntelligencePackage(unittest.TestCase):
+    def test_every_batch24_job_carries_the_full_mandate_package(self):
+        from cimos_control import content_intel as ci
+        for f in sorted((ROOT / "omega-one/batch-24-2026-12-01/jobs").glob("*.json")):
+            j = json.loads(f.read_text())
+            self.assertEqual(ci.package_problems(j), [], f.name)
+
+    def test_score_weights_sum_to_100_and_reject_partial_factors(self):
+        from cimos_control import content_intel as ci
+        self.assertEqual(sum(ci.WEIGHTS.values()), 100)
+        self.assertEqual(ci.opportunity_score({k: 100 for k in ci.WEIGHTS}), 100.0)
+        with self.assertRaises(ValueError):
+            ci.opportunity_score({"audience_demand": 90})
