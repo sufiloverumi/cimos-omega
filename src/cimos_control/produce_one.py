@@ -174,6 +174,21 @@ def approve(record: Path, *, human: str, notes: str, deps: Deps) -> dict:
     return rec
 
 
+def approve_policy(record: Path, *, policy: str, token: str, evaluation_sha256: str, deps: Deps) -> dict:
+    """Automated approval under an owner-authorized editorial policy. Recorded as the policy, never as a human."""
+    rec = _load(record)
+    if not policy.startswith("editorial-") or not token.startswith("v1:") or len(evaluation_sha256) != 64:
+        raise ValueError("POLICY_APPROVAL_REQUIRES_POLICY_TOKEN_AND_EVALUATION")
+    if rec["status"] != "HOLD_EDITORIAL_REVIEW":
+        raise RuntimeError(f"NOT_APPROVABLE status={rec['status']}")
+    _check_unchanged(record, rec)
+    rec.update(status="APPROVED_FOR_DELIVERY", editorial={"approved": True, "by": f"policy:{policy}", "mode": "AUTO_PASS",
+               "authorization": {"variable": "OMEGA_AUTO_EDITORIAL", "token": token}, "evaluation_sha256": evaluation_sha256,
+               "at": deps.now(), "sha256": rec["sha256"]})
+    atomic_write_json(record, rec)
+    return rec
+
+
 def deliver(record: Path, deps: Deps, *, execute: bool = False) -> dict:
     rec = _load(record)
     if rec["status"] == "DELIVERED":
@@ -209,6 +224,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("produce"); p.add_argument("--job", required=True); p.add_argument("--out", required=True); p.add_argument("--voice-wav"); p.add_argument("--allow-fixture", action="store_true")
     a = sub.add_parser("approve"); a.add_argument("--record", required=True); a.add_argument("--human", required=True); a.add_argument("--notes", required=True)
+    ap2 = sub.add_parser("approve-policy"); ap2.add_argument("--record", required=True); ap2.add_argument("--policy", required=True)
+    ap2.add_argument("--token", required=True); ap2.add_argument("--evaluation-sha256", required=True)
     d = sub.add_parser("deliver"); d.add_argument("--record", required=True); d.add_argument("--execute", action="store_true")
     n = ap.parse_args(argv)
     deps = Deps()
@@ -216,6 +233,8 @@ def main(argv=None) -> int:
         out = produce(Path(n.job), Path(n.out), deps, voice_wav=Path(n.voice_wav) if n.voice_wav else None, allow_fixture=n.allow_fixture)
     elif n.cmd == "approve":
         out = {"status": approve(Path(n.record), human=n.human, notes=n.notes, deps=deps)["status"]}
+    elif n.cmd == "approve-policy":
+        out = {"status": approve_policy(Path(n.record), policy=n.policy, token=n.token, evaluation_sha256=n.evaluation_sha256, deps=deps)["status"]}
     else:
         out = deliver(Path(n.record), deps, execute=n.execute)
     print(json.dumps(out))

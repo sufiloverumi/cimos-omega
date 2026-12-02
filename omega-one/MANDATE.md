@@ -913,3 +913,20 @@ The mission is sustained autonomous operation, genuine audience growth, increasi
 **MINIMUM COST → MAXIMUM COMMERCIAL VALUE**
 
 **PROCEED WITH AUTHORIZED EXECUTION.**
+
+---
+
+## 26. Autonomous Editorial Intelligence (adopted 2026-12-01)
+
+Owner directive: automate the editorial department as well as the production department. Implementation: policy `editorial-v1` (`omega-one/policy/editorial_policy_v1.json`, engine `src/cimos_control/editorial_policy.py`).
+
+- **Three decision states.**
+  - AUTO_PASS: every mandatory check passes and the risk tier is inside the owner-authorized scope.
+  - AUTO_CORRECT: metadata defects are repaired deterministically before rendering, then only the affected item is re-checked.
+  - ESCALATE: the item is quarantined for exceptional human review.
+- **Checks, deterministic first.** Channel identity, CTA naming, originality and duplicates, source reliability tiers, figure verification against cited sources or re-computed arithmetic, compliance language (clickbait, health claims, prohibited finance language), disclaimers, metadata and SEO, captions, in-house visuals (rights), the intelligence package and retention hook, render-to-script hash binding, duration, and the media QA verdict with audio warnings.
+- **Finance and personal money (tier C).** At least one regulator or .gov source, every material figure verified, the spoken disclaimer on DAAS-Finance, zero warnings, and a 1-in-3 pre-release human sample.
+- **Sampling.** Tier A 1 in 10 and tier B 1 in 5, after publication. A failed sample, correction or platform warning suspends auto-pass for that channel.
+- **Authorization.** The repository variable `OMEGA_AUTO_EDITORIAL` must equal the policy file's token. Only the owner (admin) can set it, and any edit to the policy changes the token, which revokes authorization. Without it, the human release gate (`omega-release`) remains the only release path.
+- **Integrity.** The policy never signs as a person. Releases are recorded as `policy:editorial-v1` with the token and the hash of the evaluation.
+- **Cost.** AI is invoked only where deterministic checks cannot decide. Research evidence is reused (`editorial_evidence.json`). No re-renders, no new services.

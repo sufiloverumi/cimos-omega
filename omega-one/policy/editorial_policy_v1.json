@@ -1,0 +1,14 @@
+{
+  "version": "editorial-v1",
+  "status": "PROPOSED - inactive until the owner sets repository variable OMEGA_AUTO_EDITORIAL to this file's token (python -m cimos_control.editorial_policy token)",
+  "auto_pass_tiers": ["A", "B", "C"],
+  "tiers": {
+    "A": "DAAS-Facts, DAAS-Tech, DAAS-Luxury: all mandatory checks pass; benign audio warnings and unverified non-finance figures are warnings, not blocks",
+    "B": "DAAS-Business: as tier A",
+    "C": "DAAS-Finance, The Money Systems (enhanced): every material figure verified against a source or re-computed, at least one regulator or .gov source, spoken disclaimer on DAAS-Finance, no prohibited finance language, zero warnings of any kind"
+  },
+  "sample_one_in": {"A": 10, "B": 5, "C": 3},
+  "sample_mode": {"A": "post_publication", "B": "post_publication", "C": "pre_release"},
+  "escalation": "Any ESCALATE item is quarantined for human review. A failed sample, viewer-reported error, correction or platform warning suspends auto-pass for that channel until the owner re-enables it.",
+  "never_automated": ["changing a script after render", "spoken-disclaimer changes", "re-render decisions after a factual escalation", "policy changes (any edit changes the token and revokes authorization)"]
+}
