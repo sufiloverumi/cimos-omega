@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-02T23:25:00Z",
+ "updated": "2026-12-02T23:26:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -104,7 +104,7 @@
    "status": "in_progress",
    "depends_on": [],
    "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md",
-   "next_action": "DONE: secret scanning + push protection enabled (API security_and_analysis, 2026-12-02). REMAINING owner: rotate the exposed Make webhook (not scenario 6980794); report secret-scanning alert titles (Claude cannot read the alerts API)."
+   "next_action": "DONE: secret scanning + push protection enabled; owner reports 0 open secret-scanning alerts (2026-12-02 15:24 PT). REMAINING owner: rotate the Make webhook URL committed earlier (not scenario 6980794); GitHub may not detect Make webhook URLs, so an empty list does not cover it."
   },
   {
    "id": "T10",
