@@ -1,38 +1,29 @@
-# READ-ONLY live check of the Buffer contract the scheduler depends on, for both organizations (no mutation is ever sent).
-# Runs only when someone deliberately pushes a branch named ci/buffer-probe/<anything>, e.g.
-#   git push origin main:refs/heads/ci/buffer-probe/2026-12-01
-# Output: channel ids, organization ids, schema field names, scheduled due times, posting-limit flags. No key, no post text.
-# Expected cost: one job of about 1 billed minute.
-name: Buffer Probe (read-only)
+name: buffer-probe (diagnostic, read-only)
 on:
   push:
-    branches: ['ci/buffer-probe/**']
+    branches: ["ci/buffer-probe/**"]
 permissions:
   contents: read
-concurrency:
-  group: buffer-probe
-  cancel-in-progress: true
 jobs:
   probe:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-      BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}   # second Buffer account (optional)
-      PYTHONPATH: src
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
     steps:
-      - uses: actions/checkout@v4
-      - name: Probe (stdlib only, read-only)
-        shell: bash
+      - name: Public read-back of the object uploaded by run 46787895652 (no writes)
         run: |
-          set -o pipefail
-          python3 -m cimos_control.buffer_probe | tee probe.json
-          rc=${PIPESTATUS[0]}
-          { echo '### Buffer probe'; echo '```json'; cat probe.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit "$rc"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: buffer-probe-${{ github.run_id }}
-          path: probe.json
-          retention-days: 30
+          U="https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261120-001/62169db1c12b/video.mp4"
+          for ua in "Python-urllib/3.12" "curl/8.5.0" "Mozilla/5.0 (X11; Linux x86_64)" "cimos-omega-delivery/1.0" ""; do
+            code=$(curl -s -o body.bin -D h.txt -w '%{http_code}' -r 0-1023 -A "$ua" "$U")
+            echo "UA='$ua' -> $code $(grep -i -E '^(server|cf-ray|content-type|cf-mitigated):' h.txt | tr -d '\r' | tr '\n' ' ') body=$(head -c 120 body.bin | tr -dc '[:print:]')"
+          done
+          curl -s -o /dev/null -w 'root -> %{http_code}\n' "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/"
+      - name: Which bucket holds the object (list only)
+        run: |
+          E="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 ls "s3://daas-tiktok-media/cimos/recovery/DAAS-LUXURY/LUX-20261120-001/" --recursive --endpoint-url "$E" || echo "list failed"
+          aws s3api list-buckets --endpoint-url "$E" --query 'Buckets[].Name' --output text 2>&1 | head -2 || true
