@@ -4,7 +4,7 @@
 name: OMEGA Preserve (90-day archive copies)
 on:
   schedule:
-    - cron: '23 15 * * *'        # daily 07:23 PST / 08:23 PDT
+    - cron: '23 15 * * *' # daily 07:23 PST / 08:23 PDT
   workflow_dispatch: {}
 permissions:
   contents: read
