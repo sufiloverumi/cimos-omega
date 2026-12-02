@@ -116,6 +116,13 @@
       "policy": "editorial-v1",
       "run_id": "46787895652",
       "warnings": []
+    },
+    "TEC-20261120-001": {
+      "at": "2026-12-02T17:06:24Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46930216259"
     }
   },
   "ops_requests": {
@@ -609,6 +616,30 @@
       "stage": "DELIVERED",
       "title": "Cashmere fiber grading",
       "verified_sha256": "7a9259d69e7b8c57b105ddd35b75488e1849ace7370c3acf899a72c48cbbf5db"
+    },
+    "TEC-20261120-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
+      "approved_at": "2026-12-02T17:06:14.734798+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "2deb41dd7ef59b0c6ea40ea33d36e18d68a0a75f4a1878624273e4c7b05db5d4",
+      "bytes": 4039959,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "46930216259",
+      "delivered_at": "2026-12-02T17:06:24Z",
+      "description": "How passkeys sign you in with public-key cryptography, and why a phishing site cannot reuse them. Sources: FIDO Alliance.\n\n#Passkeys #Cybersecurity #PasswordSecurity #DAASTech",
+      "duration_s": 53.07,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261120-001/2deb41dd7ef5/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261120-001/2deb41dd7ef5/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46930216259",
+      "stage": "DELIVERED",
+      "title": "Passkeys versus passwords",
+      "verified_sha256": "2deb41dd7ef59b0c6ea40ea33d36e18d68a0a75f4a1878624273e4c7b05db5d4"
     }
   },
   "requests": {
