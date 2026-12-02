@@ -130,6 +130,13 @@
       "policy": "editorial-v1",
       "released": true,
       "run_id": "46930216259"
+    },
+    "TEC-20261120-003": {
+      "at": "2026-12-02T17:07:34Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "46930216259"
     }
   },
   "ops_requests": {
@@ -671,6 +678,30 @@
       "stage": "DELIVERED",
       "title": "How heat pipes work",
       "verified_sha256": "896351017f3f92067b76ec5a592719caf978451a01969080b5842653650d487b"
+    },
+    "TEC-20261120-003": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
+      "approved_at": "2026-12-02T17:07:25.148105+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "abacbfc9f0e9db697511d09c328d1838a393225fc64e5c85718318a092022037",
+      "bytes": 3588789,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "46930216259",
+      "delivered_at": "2026-12-02T17:07:34Z",
+      "description": "What edge computing means, how it relates to fog and cloud, and when processing data near the device makes sense. Sources: NIST SP 500-325; NIST CSRC.\n\n#EdgeComputing #CloudComputing #IoT #DAASTech",
+      "duration_s": 53.53,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261120-003/abacbfc9f0e9/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261120-003/abacbfc9f0e9/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-46930216259",
+      "stage": "DELIVERED",
+      "title": "What edge computing means",
+      "verified_sha256": "abacbfc9f0e9db697511d09c328d1838a393225fc64e5c85718318a092022037"
     }
   },
   "requests": {
