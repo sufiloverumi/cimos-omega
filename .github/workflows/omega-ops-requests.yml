@@ -208,9 +208,135 @@ jobs:
           path: produced/**/record.json
           retention-days: 14
           if-no-files-found: ignore
+  auto_editorial:
+    # editorial-v1: automated review of rendered, unreleased videos. INACTIVE unless the owner sets repository variable
+    # OMEGA_AUTO_EDITORIAL to the exact token of omega-one/policy/editorial_policy_v1.json (any policy edit revokes it).
+    name: editorial policy review (automated, owner-authorized scope only)
+    needs: [resolve, release]
+    if: always() && needs.resolve.result == 'success' && vars.OMEGA_AUTO_EDITORIAL != ''
+    concurrency:
+      group: omega-ledger-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write           # ledger_sync.sh pushes only to omega-ledger (escalations are recorded once)
+      actions: read
+    outputs:
+      passes: ${{ steps.ev.outputs.passes }}
+      count: ${{ steps.ev.outputs.count }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AUTH: ${{ vars.OMEGA_AUTO_EDITORIAL }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - id: ev
+        name: Verify authorization token, fetch QA records, evaluate, quarantine escalations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -q -e .
+          tok=$(python -m cimos_control.editorial_policy token)
+          [ "$tok" = "$AUTH" ] || { echo "::error::OMEGA_AUTO_EDITORIAL ($AUTH) does not authorize this policy version ($tok); refusing (fail closed)"; exit 1; }
+          bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          python -m cimos_control.ops_request auto-candidates --production ledger/production_ledger.json > cands.json
+          mkdir -p records
+          python - <<'PY'
+          import json, subprocess
+          ok = []
+          for c in json.load(open("cands.json"))["include"]:
+              r = subprocess.run(["gh", "run", "download", c["run_id"], "-n", c["artifact"], "-D", f"records/{c['content_id']}"], capture_output=True)
+              if r.returncode == 0:
+                  ok.append(c["content_id"])
+          open("have.txt", "w").write(",".join(ok))
+          PY
+          if [ ! -s have.txt ]; then echo "passes={\"include\":[]}" >> "$GITHUB_OUTPUT"; echo "count=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          python -m cimos_control.editorial_policy evaluate --production ledger/production_ledger.json --records records --only "$(cat have.txt)" --out evaluation.json
+          esha=$(sha256sum evaluation.json | cut -d' ' -f1)
+          python - "$esha" <<'PY'
+          import json, os, sys
+          ev = json.load(open("evaluation.json")); cands = {c["content_id"]: c for c in json.load(open("cands.json"))["include"]}
+          inc = [dict(cands[r["content_id"]], evaluation_sha256=sys.argv[1]) for r in ev["results"]
+                 if r["decision"] == "AUTO_PASS" and r.get("sample") != "pre_release" and r["media"] == "RECORD_QA_CHECKED"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("passes=" + json.dumps({"include": inc}) + "\n"); f.write(f"count={len(inc)}\n")
+          PY
+          { echo '### Editorial policy'; echo '```json'; python -c "import json;print(json.dumps([{k:r[k] for k in ('content_id','decision','blocking','sample')} for r in json.load(open('evaluation.json'))['results']],indent=1))"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          for attempt in 1 2; do
+            python -m cimos_control.ops_request record-editorial --production ledger/production_ledger.json --evaluation evaluation.json --run-id "$GITHUB_RUN_ID"
+            bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push && break
+            bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-evaluation-${{ github.run_id }}
+          path: evaluation.json
+          retention-days: 90
+          if-no-files-found: ignore
+  auto_release:
+    name: auto-release ${{ matrix.content_id }}
+    needs: [resolve, auto_editorial]
+    if: always() && needs.resolve.result == 'success' && needs.auto_editorial.result == 'success' && needs.auto_editorial.outputs.count != '0' && vars.OMEGA_AUTO_EDITORIAL != ''
+    concurrency:
+      group: omega-ledger-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.auto_editorial.outputs.passes) }}
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AUTH: ${{ vars.OMEGA_AUTO_EDITORIAL }}
+      CID: ${{ matrix.content_id }}
+      SHA: ${{ matrix.media_sha256 }}
+      ESHA: ${{ matrix.evaluation_sha256 }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Re-verify the token, fetch the exact evaluated media, approve as the policy, deliver to R2 with read-back, record
+        shell: bash
+        env:
+          RUN: ${{ matrix.run_id }}
+          ART: ${{ matrix.artifact }}
+        run: |
+          set -euo pipefail
+          python -m pip install -q -e .
+          [ "$(python -m cimos_control.editorial_policy token)" = "$AUTH" ] || { echo "::error::authorization token mismatch"; exit 1; }
+          gh run download "$RUN" -n "$ART" -D produced
+          rec=$(find produced -name record.json | head -1)
+          vid="$(dirname "$rec")/$(python -c "import json;print(json.load(open('$rec'))['file'])")"
+          echo "$SHA  $vid" | sha256sum -c
+          python -m cimos_control.produce_one approve-policy --record "$rec" --policy editorial-v1 --token "$AUTH" --evaluation-sha256 "$ESHA"
+          python -m cimos_control.produce_one deliver --record "$rec" --execute || { sleep 20; python -m cimos_control.produce_one deliver --record "$rec" --execute; }
+          for attempt in 1 2; do
+            bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh checkout || exit 1
+            python -m cimos_control.ops_request record-release-policy --production ledger/production_ledger.json --content-id "$CID" --media-sha256 "$SHA" \
+                   --record "$rec" --run-id "$GITHUB_RUN_ID" --policy editorial-v1 --token "$AUTH" --evaluation-sha256 "$ESHA" || exit 1
+            bash omega-one/recovery-2026-11-27/cloud/ledger_sync.sh push && exit 0
+          done
+          echo "::error::delivered but the ledger push failed twice" && exit 1
   cycle:
     name: cycle (reconcile, recover, schedule)
-    needs: [resolve, release]
+    needs: [resolve, release, auto_release]
     concurrency:
       group: omega-ledger-writer   # one ledger writer at a time across workflows (render record job uses it too)
       cancel-in-progress: false

@@ -2,7 +2,7 @@
 
 Standing mandate: `omega-one/MANDATE.md` (adopted 2026-12-01). Machine state is authoritative: `production_ledger.json`, `publish_ledger.json` and the derived `state.json` on branch `omega-ledger`. This file records what those ledgers cannot: blockers, decisions and the next action. Update it only when something changes.
 
-Last updated: 2026-12-01 16:45 PT by Claude.
+Last updated: 2026-12-01 17:30 PT by Claude.
 
 ## Verified state
 
@@ -43,6 +43,10 @@ Routine execution is deterministic GitHub Actions code. The Claude scheduled tas
 - 2026-12-01: Mandate section 7 opportunity scores were added as uncalibrated priors. Batch 24 ranges 72.8 to 84.0, so nothing reaches the proposed 85 threshold. Items stay eligible, with the highest score first within each channel, until analytics allow calibration.
 - 2026-12-01: Word-level synchronized subtitles are not generated yet; captions are scene-level, timed to the narration. This is a known gap against mandate section 6, item 13.
 - 2026-12-01: The duplicate check replaced 2 drafts (break-even; nominal versus effective interest).
+
+## Autonomous editorial (editorial-v1)
+
+Engine, evidence and gated workflow jobs are built. The initial batch result is 41 AUTO_PASS and 2 ESCALATE (`omega-one/policy/EDITORIAL_EVALUATION_2026-12-01.md`). **INACTIVE** until the owner sets `OMEGA_AUTO_EDITORIAL` to the policy token shown in that report.
 
 ## Next action
 

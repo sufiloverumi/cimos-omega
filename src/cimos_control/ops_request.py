@@ -239,6 +239,58 @@ def record_release(production: dict, item: dict, delivered: dict, run_id: str, n
         "media_source": source}
 
 
+def auto_candidates(production: dict, open_request_cids: set[str]) -> list[dict]:
+    """Rendered, not released, not already decided by the editorial policy, and not inside an open human request."""
+    done = set(production.get("released") or {}) | set(production.get("editorial") or {}) | open_request_cids
+    return [{"content_id": c, "run_id": str(r["run_id"]), "artifact": artifact_name(c, r), "media_sha256": r["media_sha256"]}
+            for c, r in sorted(production.get("produced", {}).items()) if c not in done and r.get("media_sha256") and r.get("run_id")]
+
+
+def open_request_cids(files: list[str], production: dict) -> set[str]:
+    closed = set(production.get("ops_requests", {}))
+    out: set[str] = set()
+    for f in files:
+        try:
+            req = json.loads(Path(f).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(req, dict) or req.get("request_id") in closed:
+            continue
+        out |= {i.get("content_id") for i in req.get("items", []) if isinstance(i, dict)} | ({req["content_id"]} if req.get("content_id") else set())
+    return out
+
+
+def record_release_policy(production: dict, cid: str, media_sha256: str, delivered: dict, run_id: str, now: str, *, policy: str,
+                          token: str, evaluation_sha256: str) -> None:
+    d = delivered.get("delivery") or {}
+    ed = delivered.get("editorial") or {}
+    if delivered.get("status") != "DELIVERED" or d.get("verified_sha256") != media_sha256 or delivered.get("sha256") != media_sha256:
+        raise RuntimeError("DELIVERY_NOT_VERIFIED_FOR_APPROVED_MEDIA")
+    if ed.get("by") != f"policy:{policy}" or (ed.get("authorization") or {}).get("token") != token:
+        raise RuntimeError("RECORD_NOT_APPROVED_BY_THIS_POLICY_AUTHORIZATION")
+    production.setdefault("released", {})[cid] = {
+        "stage": "DELIVERED", "channel_key": delivered["channel_key"], "approved_by": f"policy:{policy}", "approved_at": ed.get("at", now),
+        "approval_notes": f"AUTO_PASS under owner-authorized {policy} (token {token}); evaluation {evaluation_sha256}",
+        "approved_media_sha256": media_sha256, "request_id": f"AUTO-{run_id}", "media_url": d["media_url"], "metadata_url": d.get("metadata_url"),
+        "verified_sha256": d["verified_sha256"], "delivered_at": now, "deliver_run_id": run_id, "title": delivered["title"],
+        "description": delivered["description"], "bytes": delivered.get("bytes"), "duration_s": delivered.get("duration_s"),
+        "github_approval": None, "policy_authorization": {"variable": "OMEGA_AUTO_EDITORIAL", "token": token}, "media_source": "artifact"}
+    production.setdefault("editorial", {})[cid] = {"decision": "AUTO_PASS", "released": True, "at": now, "run_id": run_id, "policy": policy}
+
+
+def record_editorial(production: dict, results: list[dict], run_id: str, now: str, policy: str) -> list[str]:
+    """Persist ESCALATE and pre-release samples once, so they are quarantined for a human and never re-evaluated in a loop."""
+    out = []
+    for r in results:
+        if r["decision"] == "ESCALATE" or r.get("sample") == "pre_release":
+            production.setdefault("editorial", {})[r["content_id"]] = {
+                "decision": "ESCALATE" if r["decision"] == "ESCALATE" else "SAMPLE_PRE_RELEASE", "blocking": r["blocking"][:20],
+                "warnings": r["warnings"][:20], "at": now, "run_id": run_id, "policy": policy,
+                "next": "human release request (release / release_batch) or fix and re-render"}
+            out.append(r["content_id"])
+    return out
+
+
 def close(production: dict, rid: str, state: str, run_id: str, now: str, **extra) -> None:
     production.setdefault("ops_requests", {}).setdefault(rid, {"state": state, "at": now, "run_id": run_id, **extra})
 
@@ -310,6 +362,12 @@ def main(argv=None) -> int:
     s.add_argument("--execute", action="store_true")
     v = sub.add_parser("recover"); v.add_argument("--publish", required=True); v.add_argument("--request", required=True)
     pv = sub.add_parser("preserve-plan"); pv.add_argument("--production", required=True); pv.add_argument("--archived", default="")
+    ac = sub.add_parser("auto-candidates"); ac.add_argument("--production", required=True)
+    rp = sub.add_parser("record-release-policy"); rp.add_argument("--production", required=True); rp.add_argument("--content-id", required=True)
+    rp.add_argument("--media-sha256", required=True); rp.add_argument("--record", required=True); rp.add_argument("--run-id", required=True)
+    rp.add_argument("--policy", required=True); rp.add_argument("--token", required=True); rp.add_argument("--evaluation-sha256", required=True)
+    re_ = sub.add_parser("record-editorial"); re_.add_argument("--production", required=True); re_.add_argument("--evaluation", required=True)
+    re_.add_argument("--run-id", required=True)
     a = ap.parse_args(argv)
     now = datetime.now(UTC)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -323,6 +381,22 @@ def main(argv=None) -> int:
                 for c, r in sorted(prod.get("produced", {}).items())
                 if c not in have and r.get("media_sha256") and r.get("run_id") and c not in (prod.get("released") or {})]
         print(json.dumps({"include": todo}))
+        return 0
+    if a.cmd == "auto-candidates":
+        prod = _load(a.production, {})
+        files = sorted(str(x) for x in Path(REQ_DIR).glob("*.json"))
+        print(json.dumps({"include": auto_candidates(prod, open_request_cids(files, prod))}))
+        return 0
+    if a.cmd == "record-release-policy":
+        prod = _load(a.production, {})
+        record_release_policy(prod, a.content_id, a.media_sha256, json.loads(Path(a.record).read_text()), a.run_id, stamp,
+                              policy=a.policy, token=a.token, evaluation_sha256=a.evaluation_sha256)
+        _save(a.production, prod)
+        return 0
+    if a.cmd == "record-editorial":
+        prod, ev = _load(a.production, {}), json.loads(Path(a.evaluation).read_text())
+        print(json.dumps({"quarantined": record_editorial(prod, ev["results"], a.run_id, stamp, ev["policy"])}))
+        _save(a.production, prod)
         return 0
     if a.cmd == "record-release":
         prod = _load(a.production, {})
