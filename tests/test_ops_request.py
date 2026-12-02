@@ -279,7 +279,8 @@ def test_release_job_waits_for_the_environment_reviewer_and_refuses_an_unprotect
     gate = W["jobs"]["gate"]
     assert gate["environment"] == "omega-release" and "environment" not in job       # one approval click per run
     assert job["needs"] == ["resolve", "gate"] and "needs.gate.result == 'success'" in job["if"]
-    first = job["steps"][0]["run"]
+    assert str(job["steps"][0].get("uses", "")).startswith("actions/checkout")   # code first, then the check
+    first = next(st["run"] for st in job["steps"] if "run" in st)                  # the first command is the reviewer check
     assert "required_reviewers" in first and '[ "$n" -ge 1 ]' in first and "/approvals" in first
     rec = next(s for s in job["steps"] if s.get("name", "").startswith("Record approval"))["run"]
     assert '--approvals "$RUNNER_TEMP/approvals.json"' in rec
@@ -346,3 +347,15 @@ def test_preserve_workflow_verifies_bytes_and_keeps_90_days_and_release_falls_ba
     r = yaml.safe_load(Path(".github/workflows/omega-render-requests.yml").read_text())
     up = next(s for s in r["jobs"]["produce"]["steps"] if "produced-${{ matrix.content_id }}" in str(s.get("with", {}).get("name", "")))
     assert up["with"]["retention-days"] == 90
+
+
+def test_every_step_using_repo_code_runs_after_checkout():
+    # regression: run 46780026753 checked the reviewer approval before checkout -> ModuleNotFoundError on every release
+    for name, job in W["jobs"].items():
+        seen = False
+        for st in job.get("steps", []):
+            if str(st.get("uses", "")).startswith("actions/checkout"):
+                seen = True
+            body = st.get("run", "")
+            if ("cimos_control" in body or "ledger_sync.sh" in body) and not seen:
+                raise AssertionError(f"{name}: step '{st.get('name', body[:40])}' uses repo code before actions/checkout")
