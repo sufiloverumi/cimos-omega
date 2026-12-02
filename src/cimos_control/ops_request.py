@@ -24,6 +24,7 @@ branch omega-archive instead, but only if its bytes hash to the same approved SH
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -40,13 +41,16 @@ OID = re.compile(r"^O-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 AI_NAMES = re.compile(r"chat\s*gpt|\bgpt\b|claude|openai|anthropic|\bbot\b|\bai\b|assistant|agent|cimos|omega", re.IGNORECASE)
-KEYS = {"release": {"request_id", "action", "requested_by", "content_id", "approval", "archive", "notes"},
+KEYS = {"release": {"request_id", "action", "requested_by", "content_id", "approval", "archive", "notes", "description_append"},
         "reconcile": {"request_id", "action", "requested_by", "notes"},
         "recover": {"request_id", "action", "requested_by", "channel_key", "content_id", "released_by", "reason", "notes"},
         "release_batch": {"request_id", "action", "requested_by", "approval", "items", "notes"}}
 BATCH_MAX = 24
 BATCH_APPROVAL_KEYS = {"approved_by", "approved_at", "notes"}
 APPROVAL_KEYS = {"approved_by", "approved_at", "media_sha256", "notes"}
+# The only metadata a human release may correct without a re-render: an educational disclosure appended to the description
+# (description text is not in the video bytes). Exactly the strings editorial-v1 proposes; nothing else is accepted.
+DISCLOSURES = (" Education only.", " Education only, not investment advice.")
 
 
 def _ts(v: str) -> datetime | None:
@@ -149,6 +153,9 @@ def validate(req: object, path: str, production: dict, publish: dict, now: datet
             p.append("APPROVED_BEFORE_THE_VIDEO_EXISTED")
         if not isinstance(a.get("notes"), str) or len(a["notes"].strip()) < 10:
             p.append("APPROVAL_NOTES_REQUIRED (what was watched and checked)")
+        dap = req.get("description_append")
+        if dap is not None and dap not in DISCLOSURES:
+            p.append(f"DESCRIPTION_APPEND_MUST_BE_ONE_OF {list(DISCLOSURES)}")
         arc = req.get("archive")
         if arc is not None and (not isinstance(arc, dict) or set(arc) != {"path"} or arc.get("path") != f"media/{cid}/"):
             p.append(f"ARCHIVE_MUST_BE {{'path': 'media/{cid}/'}} (branch omega-archive)")
@@ -203,7 +210,8 @@ def resolve(files: list[str], production: dict, publish: dict, now: datetime) ->
                 prod = production["produced"][one["content_id"]]
                 out["release"].append({"request_id": key, "content_id": one["content_id"], "run_id": str(prod["run_id"]),
                                        "artifact": artifact_name(one["content_id"], prod), "media_sha256": prod["media_sha256"],
-                                       "approval": one["approval"], "archive_path": (one.get("archive") or {}).get("path", "")})
+                                       "approval": one["approval"], "archive_path": (one.get("archive") or {}).get("path", ""),
+                                       "description_append": one.get("description_append") or ""})
         else:
             out[req["action"]].append({**req, "request_id": key})
     return out
@@ -230,13 +238,23 @@ def record_release(production: dict, item: dict, delivered: dict, run_id: str, n
         raise RuntimeError("DELIVERY_NOT_VERIFIED_FOR_APPROVED_MEDIA")
     if not gh_approval or not gh_approval.get("reviewer"):
         raise RuntimeError("NO_GITHUB_ENVIRONMENT_APPROVAL_FOR_THIS_RUN")
+    desc, dap, corrected = delivered["description"], item.get("description_append") or "", None
+    if dap:
+        if dap not in DISCLOSURES:
+            raise RuntimeError("DESCRIPTION_APPEND_NOT_ALLOWED")
+        if dap.strip().lower() not in desc.lower():
+            corrected = {"append": dap, "original_description_sha256": hashlib.sha256(desc.encode()).hexdigest(),
+                         "by_request": item["request_id"]}
+            desc = desc.rstrip() + dap
     production.setdefault("released", {})[item["content_id"]] = {
         "stage": "DELIVERED", "channel_key": delivered["channel_key"], "approved_by": a["approved_by"], "approved_at": a["approved_at"],
         "approval_notes": a["notes"], "approved_media_sha256": a["media_sha256"], "request_id": item["request_id"],
         "media_url": d["media_url"], "metadata_url": d.get("metadata_url"), "verified_sha256": d["verified_sha256"],
-        "delivered_at": now, "deliver_run_id": run_id, "title": delivered["title"], "description": delivered["description"],
+        "delivered_at": now, "deliver_run_id": run_id, "title": delivered["title"], "description": desc,
         "bytes": delivered.get("bytes"), "duration_s": delivered.get("duration_s"), "github_approval": gh_approval,
         "media_source": source}
+    if corrected:
+        production["released"][item["content_id"]]["description_corrected"] = corrected
 
 
 def auto_candidates(production: dict, open_request_cids: set[str]) -> list[dict]:
