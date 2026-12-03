@@ -1,0 +1,882 @@
+{
+  "experiment": "E4",
+  "format": "short_30_45",
+  "created": "2026-12-03",
+  "items": [
+    {
+      "content_id": "FAC-20261203-101",
+      "channel_key": "DAAS-FACTS",
+      "title": "The Shortest Day Isn't the Coldest. Here's Why",
+      "script": "The shortest day of the year is not the coldest one. In much of the country, the worst cold usually arrives about a month later. The reason is stored heat. Land and oceans soak up sunlight all summer and give that heat back slowly. Water holds about four times more heat than air, so the sea keeps warming the air long after the days shrink. Ocean water is warmest in late August and coldest in late January. So the solstice is where winter's slide begins, not where it bottoms out. Follow DAAS Facts for the science behind the season.",
+      "scenes": [
+        {
+          "text": "Shortest day is not the coldest day",
+          "visual_intent": "hook contrast solstice vs coldest stretch",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Solstice",
+              "points": [
+                "least daylight"
+              ]
+            },
+            "right": {
+              "title": "Coldest stretch",
+              "points": [
+                "usually weeks later"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The worst cold often comes about a month later",
+          "visual_intent": "lag big number",
+          "visual": {
+            "kind": "number",
+            "value": "~1 month",
+            "label": "typical lag after the solstice"
+          }
+        },
+        {
+          "text": "Land and oceans store summer heat",
+          "visual_intent": "heat storage flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Summer sun",
+              "Land and ocean absorb",
+              "Heat released slowly",
+              "Air stays milder"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Water holds about 4 times more heat than air",
+          "visual_intent": "heat capacity bars",
+          "visual": {
+            "kind": "bars",
+            "title": "Heat held, relative",
+            "items": [
+              [
+                "Water",
+                4
+              ],
+              [
+                "Air",
+                1
+              ]
+            ],
+            "unit": "x",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Oceans: warmest late August, coldest late January",
+          "visual_intent": "ocean temperature timing",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Warmest sea",
+              "points": [
+                "late August"
+              ]
+            },
+            "right": {
+              "title": "Coldest sea",
+              "points": [
+                "late January"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Stored heat runs down after the solstice",
+          "visual_intent": "drawdown checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Days lengthen slowly",
+              "Stored heat runs down",
+              "Coldest air lags behind"
+            ]
+          }
+        },
+        {
+          "text": "The solstice starts winter's slide",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Shortest day: the solstice",
+              "Coldest stretch: weeks later",
+              "Cause: stored heat"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aip.org/inside-science/solstice-shmolstice-why-the-coldest-days-are-still-to-come",
+          "title": "AIP Inside Science: Solstice, Shmolstice - Why the Coldest Days Are Still to Come",
+          "supports": "It is usually another month before winter's worst freezes; the lag occurs primarily because land and oceans absorb some of the sun's energy and release it slowly over time; water holds about four times more heat than air; the warmest ocean temperatures are in late August and ocean water is coldest in late January; NOAA's rule of thumb looks 45 days either side of the local coldest day."
+        },
+        {
+          "url": "https://www.livescience.com/planet-earth/weather/why-isnt-the-darkest-time-of-the-year-also-the-coldest",
+          "title": "Live Science: Why isn't the darkest time of the year also the coldest?",
+          "supports": "The coldest time of the year is typically about one month after the winter solstice, around the middle of January in the Northern Hemisphere; this seasonal lag happens because lakes, oceans and the ground hold on to warmth from summer and fall longer than the air does; it takes about four times as much energy to raise the temperature of water as rock."
+        }
+      ],
+      "primary_query": "why is the coldest day after the winter solstice",
+      "hashtags": [
+        "#DAASFacts",
+        "#WinterSolstice",
+        "#Science",
+        "#Weather"
+      ],
+      "tags": [
+        "winter solstice",
+        "coldest day of the year",
+        "seasonal lag",
+        "why january is colder",
+        "weather science"
+      ],
+      "description": "Why the coldest weeks usually arrive about a month after the shortest day: land and oceans release stored summer heat slowly. Source: AIP Inside Science (NOAA interview).",
+      "factors": [
+        17,
+        18,
+        17,
+        14,
+        17,
+        14,
+        18
+      ],
+      "rationale": "Seasonal search spike in December; competitors answer it with long explainers, this gives the mechanism and the ocean timing in under 45 seconds. E4 short-format pilot.",
+      "hypothesis": "A short, myth-busting seasonal fact holds a higher share of viewers to the end than the 55 s format."
+    },
+    {
+      "content_id": "TEC-20261203-101",
+      "channel_key": "DAAS-TECH",
+      "title": "128 GB Phone Shows 119? Gigabytes vs Gibibytes",
+      "script": "Your phone box says one hundred twenty eight gigabytes, but a computer may report about one hundred nineteen. Nothing was stolen. It is two different units. Storage makers use giga in the decimal sense, one billion bytes. Many operating systems count in powers of two, where one gibibyte is a little more than a billion bytes. Divide one hundred twenty eight billion bytes by that larger unit and you get about one hundred nineteen. Same bytes, different ruler. Follow DAAS Tech for the math inside your devices.",
+      "scenes": [
+        {
+          "text": "128 GB on the box. About 119 on screen.",
+          "visual_intent": "hook storage mismatch number",
+          "visual": {
+            "kind": "number",
+            "value": "128 → 119",
+            "label": "same storage, two units"
+          }
+        },
+        {
+          "text": "Decimal giga: one billion bytes",
+          "visual_intent": "decimal unit card",
+          "visual": {
+            "kind": "number",
+            "value": "1 GB = 10^9 B",
+            "label": "giga (decimal)"
+          }
+        },
+        {
+          "text": "Binary gibi: 1,073,741,824 bytes",
+          "visual_intent": "binary unit card",
+          "visual": {
+            "kind": "number",
+            "value": "1 GiB = 2^30 B",
+            "label": "gibi (binary)"
+          }
+        },
+        {
+          "text": "Same bytes, bigger ruler",
+          "visual_intent": "unit comparison",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "GB (decimal)",
+              "points": [
+                "printed on the box",
+                "10^9 bytes"
+              ]
+            },
+            "right": {
+              "title": "GiB (binary)",
+              "points": [
+                "used by many systems",
+                "2^30 bytes"
+              ]
+            }
+          }
+        },
+        {
+          "text": "128 billion bytes is about 119 GiB",
+          "visual_intent": "division steps",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "128,000,000,000 bytes",
+              "divide by 1,073,741,824",
+              "about 119.2 GiB"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Two names, two sizes",
+          "visual_intent": "prefix pairs",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "giga (GB) = 10^9 bytes",
+              "gibi (GiB) = 2^30 bytes",
+              "IEC named the binary set"
+            ]
+          }
+        },
+        {
+          "text": "Nothing missing: different ruler",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Box: decimal GB",
+              "Screen: often binary GiB",
+              "Same bytes either way"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html",
+          "title": "NIST Reference on Constants, Units and Uncertainty: Prefixes for binary multiples",
+          "supports": "One gibibyte, 1 GiB, is 2^30 bytes = 1 073 741 824 bytes, while one gigabyte, 1 GB, is 10^9 bytes = 1 000 000 000 bytes (one billion bytes); the International Electrotechnical Commission (IEC) approved names and symbols for prefixes for binary multiples (kibi, mebi, gibi) in December 1998; they are not part of the SI."
+        },
+        {
+          "url": "https://www.hpe.com/psnow/resources/ebooks/a00113994en_us_v2/Prefixes_for_Binary_and_Decimal_Multiples.html",
+          "title": "HPE: Prefixes for Binary and Decimal Multiples",
+          "supports": "giga (GB) is 10^9 = 1,000,000,000 bytes and gibi (GiB) is 2^30 = 1,073,741,824 bytes; decimal SI prefixes are often used interchangeably and incorrectly for decimal and binary values; the International Electrotechnical Commission (IEC) adopted a standard of prefixes for binary multiples for information technology."
+        }
+      ],
+      "computed": [
+        {
+          "expr": "128e9/2**30",
+          "states": 119,
+          "what": "128 decimal gigabytes expressed in gibibytes"
+        }
+      ],
+      "primary_query": "why does 128gb show less storage",
+      "hashtags": [
+        "#DAASTech",
+        "#Storage",
+        "#TechExplained",
+        "#Smartphone"
+      ],
+      "tags": [
+        "gb vs gib",
+        "why phone storage is less than advertised",
+        "gibibyte",
+        "storage units",
+        "tech explained"
+      ],
+      "description": "Why storage sold as 128 GB can show about 119: decimal gigabytes versus binary gibibytes, with the arithmetic. Source: NIST.",
+      "factors": [
+        18,
+        18,
+        16,
+        14,
+        18,
+        13,
+        18
+      ],
+      "rationale": "Evergreen high-search confusion; most answers blame system files only and skip the unit math. This shows the division on screen. E4 short-format pilot.",
+      "hypothesis": "A concrete-number mystery resolved in under 45 s keeps more viewers to the payoff than the 55 s format."
+    },
+    {
+      "content_id": "FIN-20261203-101",
+      "channel_key": "DAAS-FINANCE",
+      "title": "FSA Deadline: Use It, Carry It Over, or Lose It",
+      "script": "Money left in a health care flexible spending account can be forfeited when the plan year ends. That is the use-it-or-lose-it rule. The IRS later let plans soften it in one of two ways: a grace period of up to two and a half months to keep spending, or a carryover of a limited amount into the next plan year. Your plan picks its rule, and carryover covers health care accounts, not dependent care. Check your balance before the year ends. This is education, not investment advice. Follow DAAS Finance for year-end money rules.",
+      "scenes": [
+        {
+          "text": "Unspent FSA money can be forfeited",
+          "visual_intent": "hook stakes card",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Spent in time",
+              "points": [
+                "reimbursed"
+              ]
+            },
+            "right": {
+              "title": "Left over",
+              "points": [
+                "can be forfeited"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The original rule: use it or lose it",
+          "visual_intent": "old rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Plan year ends",
+              "Unclaimed funds forfeited"
+            ]
+          }
+        },
+        {
+          "text": "Plans may now soften it, one of two ways",
+          "visual_intent": "two options",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Grace period",
+              "points": [
+                "extra time to spend"
+              ]
+            },
+            "right": {
+              "title": "Carryover",
+              "points": [
+                "limited amount rolls over"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Grace period: up to 2.5 months",
+          "visual_intent": "grace period number",
+          "visual": {
+            "kind": "number",
+            "value": "2.5 months",
+            "label": "maximum grace period"
+          }
+        },
+        {
+          "text": "Carryover: health care FSAs only",
+          "visual_intent": "scope of carryover",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Health care FSA",
+              "points": [
+                "carryover allowed"
+              ]
+            },
+            "right": {
+              "title": "Dependent care FSA",
+              "points": [
+                "no carryover"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Your plan chooses the rule",
+          "visual_intent": "plan document",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Read plan document",
+              "Find your rule",
+              "Check balance",
+              "Spend or plan"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check before the plan year ends",
+          "visual_intent": "takeaway checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know your deadline",
+              "Know your rule",
+              "Education, not advice"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.opm.gov/frequently-asked-questions/insure-faq/flexible-spending-account/what-was-the-old-irs-rule-regarding-flexible-spending-account-use-it-or-lose-it/",
+          "title": "OPM: What was the old IRS rule regarding flexible spending account use it or lose it?",
+          "supports": "Prior to October 2013 the IRS required FSA enrollees to forfeit all funds left unclaimed at the end of the benefit year, which may include up to a 2-1/2 month (two and a half months) grace period if written in the plan document; this is the use it or lose it rule."
+        },
+        {
+          "url": "https://www.opm.gov/frequently-asked-questions/insure-faq/flexible-spending-account/what-is-the-irs-rule-on-carry-over/",
+          "title": "OPM: What is the IRS rule on carry over?",
+          "supports": "FSA programs may allow participants to carry over a limited amount of unused health care FSA funds to the next plan year OR allow enrollees up to a 2-1/2 month (two and a half months) grace period; the carryover applies only to health care FSAs, not dependent care FSAs."
+        }
+      ],
+      "primary_query": "fsa use it or lose it grace period carryover",
+      "hashtags": [
+        "#DAASFinance",
+        "#FSA",
+        "#PersonalFinance",
+        "#YearEnd"
+      ],
+      "tags": [
+        "fsa use it or lose it",
+        "fsa grace period",
+        "fsa carryover",
+        "flexible spending account",
+        "year end money tips"
+      ],
+      "description": "How the FSA use-it-or-lose-it rule works and the two ways a plan may soften it: a grace period of up to 2.5 months or a limited carryover for health care FSAs. Your plan document decides. Sources: U.S. Office of Personnel Management. Education only, not investment advice.",
+      "factors": [
+        17,
+        17,
+        16,
+        14,
+        17,
+        15,
+        18
+      ],
+      "rationale": "December deadline with real money at stake; many viewers do not know their plan picks one option. No dollar figure is given because the carryover cap changes yearly. E4 short-format pilot.",
+      "hypothesis": "A deadline-stakes hook in a 40 s format earns more engaged views per impression than the 55 s format."
+    },
+    {
+      "content_id": "BIZ-20261203-101",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Paid a Freelancer? The January 31 Form 1099-NEC Deadline",
+      "script": "Paid a freelancer for work this year? The last day of January is the date that matters. It is the deadline to file the nonemployee compensation return, the NEC, with the IRS and to furnish a copy to the person you paid. Employee wage statements on Form W-2 share the same deadline. An extension request does not extend the copy you owe the worker, and there is no automatic extension to file the NEC. Late or inaccurate filings can bring penalties. Collect contractor details now. General information, not tax advice. Follow DAAS Business before the January rush.",
+      "scenes": [
+        {
+          "text": "Paid a freelancer? Mark January 31",
+          "visual_intent": "hook date card",
+          "visual": {
+            "kind": "number",
+            "value": "Jan 31",
+            "label": "1099-NEC deadline"
+          }
+        },
+        {
+          "text": "File 1099-NEC with the IRS",
+          "visual_intent": "filing step",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pay contractor",
+              "Prepare 1099-NEC",
+              "File with IRS",
+              "Copy to contractor"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Furnish the contractor's copy too",
+          "visual_intent": "two recipients",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "IRS",
+              "points": [
+                "file by Jan 31"
+              ]
+            },
+            "right": {
+              "title": "Contractor",
+              "points": [
+                "copy by Jan 31"
+              ]
+            }
+          }
+        },
+        {
+          "text": "W-2 shares the same date",
+          "visual_intent": "same deadline forms",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Form 1099-NEC",
+              "Form W-2",
+              "Same Jan 31 date"
+            ]
+          }
+        },
+        {
+          "text": "An extension won't move the worker's copy",
+          "visual_intent": "extension limit",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Extension request",
+              "points": [
+                "may extend filing"
+              ]
+            },
+            "right": {
+              "title": "Worker's copy",
+              "points": [
+                "still due on time"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Late or wrong filings can bring penalties",
+          "visual_intent": "penalty warning",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Late",
+              "Inaccurate",
+              "Improperly submitted"
+            ]
+          }
+        },
+        {
+          "text": "Collect contractor details now",
+          "visual_intent": "takeaway checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Name and address",
+              "Tax ID",
+              "Total paid this year"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-reminder-wage-statements-and-certain-information-returns-due-by-jan-31",
+          "title": "IRS: Wage statements and certain information returns due by Jan. 31",
+          "supports": "January 31 (Jan. 31) is the deadline for payers filing Form 1099-NEC, Nonemployee Compensation, with the IRS and for furnishing copies of W-2, Form 1099-NEC and other information returns to recipients; Form W-2 is due the same date; an extension (Form 8809) does not extend the deadline for furnishing information returns to payees; penalties may apply to filings that are untimely, inaccurate or improperly submitted."
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/how-to-report-nonemployee-compensation-and-backup-withholding",
+          "title": "IRS Tax Tip: How to report nonemployee compensation and backup withholding",
+          "supports": "Payers use Form 1099-NEC to report nonemployee compensation; generally payers must file Form 1099-NEC by January 31; there is no automatic 30-day extension to file Form 1099-NEC."
+        }
+      ],
+      "primary_query": "1099-nec due date",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Taxes",
+        "#Freelance"
+      ],
+      "tags": [
+        "1099-nec due date",
+        "1099 deadline january 31",
+        "paying contractors",
+        "small business taxes",
+        "information returns"
+      ],
+      "description": "1099-NEC due date: file the nonemployee compensation return with the IRS and send the contractor's copy by January 31; W-2 shares the date, and an extension does not move the copy you owe. General information, not tax advice. Sources: IRS.",
+      "factors": [
+        17,
+        18,
+        16,
+        14,
+        18,
+        15,
+        18
+      ],
+      "rationale": "Seasonal compliance deadline with clear stakes for small businesses; most videos cover who gets a 1099, not the date and the extension trap. E4 short-format pilot.",
+      "hypothesis": "A dated deadline hook in a 40 s format earns more 72 h views than the 55 s format."
+    },
+    {
+      "content_id": "MON-20261203-101",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Escrow Shortage Letter? The 12-Month Repayment Rule",
+      "script": "An escrow shortage can raise your mortgage payment even when your interest rate never changed. Escrow pays property taxes and insurance from part of each monthly payment, and those bills change from year to year. Your servicer must analyze the account every year. If it is short by less than one month's escrow payment, the servicer may let it be, ask for repayment within thirty days, or spread it over at least twelve months. A larger shortage is either left alone or spread over at least twelve months. Follow The Money Systems before your next escrow statement arrives.",
+      "scenes": [
+        {
+          "text": "Same rate, higher payment? Check escrow",
+          "visual_intent": "hook stakes card",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Interest rate",
+              "points": [
+                "unchanged"
+              ]
+            },
+            "right": {
+              "title": "Monthly payment",
+              "points": [
+                "can still rise"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Escrow pays taxes and insurance",
+          "visual_intent": "escrow flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Monthly payment",
+              "Escrow portion",
+              "Property taxes",
+              "Insurance"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Those bills change year to year",
+          "visual_intent": "changing bills",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Property tax changes",
+              "Insurance premium changes",
+              "Escrow payment follows"
+            ]
+          }
+        },
+        {
+          "text": "Servicers must analyze escrow every year",
+          "visual_intent": "annual analysis",
+          "visual": {
+            "kind": "number",
+            "value": "Every year",
+            "label": "escrow account analysis"
+          }
+        },
+        {
+          "text": "Short by less than 1 month: 3 options",
+          "visual_intent": "small shortage options",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Let it be",
+              "Repay within 30 days",
+              "Spread over 12+ months"
+            ]
+          }
+        },
+        {
+          "text": "Short by 1 month or more: 12+ months",
+          "visual_intent": "large shortage options",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Option 1",
+              "points": [
+                "leave it alone"
+              ]
+            },
+            "right": {
+              "title": "Option 2",
+              "points": [
+                "equal payments, 12+ months"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Read your annual escrow statement",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Find the shortage amount",
+              "Check the repayment plan",
+              "Ask your servicer"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/",
+          "title": "CFPB: What is an escrow or impound account?",
+          "supports": "An escrow account is set up by your mortgage lender to pay certain property-related expenses such as taxes and insurance; the money comes from a portion of your monthly mortgage payment; property taxes and insurance premiums can change from year to year, and your escrow payment and total monthly payment change accordingly."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/rules-policy/regulations/1024/17/",
+          "title": "CFPB: 12 CFR 1024.17 Escrow accounts (Regulation X)",
+          "supports": "The servicer must conduct an escrow account analysis at the completion of each escrow account computation year (every year); if the analysis shows a shortage of less than one month's escrow payment the servicer may allow it, require repayment within 30 days (thirty days), or require equal monthly payments over at least a 12-month period (twelve months); if the shortage is greater than or equal to one month's payment the servicer may allow it or require equal monthly payments over at least a 12-month period."
+        }
+      ],
+      "primary_query": "escrow shortage explained",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Mortgage",
+        "#Escrow",
+        "#PersonalFinance"
+      ],
+      "tags": [
+        "escrow shortage",
+        "why did my mortgage payment go up",
+        "escrow analysis",
+        "mortgage escrow",
+        "money systems"
+      ],
+      "description": "Escrow shortage explained: why a mortgage payment can rise without a rate change, and the federal repayment rules (30 days or at least 12 months for a small shortage; at least 12 months for a larger one). Sources: Consumer Financial Protection Bureau (Regulation X). Education only.",
+      "factors": [
+        17,
+        18,
+        16,
+        14,
+        17,
+        15,
+        18
+      ],
+      "rationale": "Escrow statements arrive around year end and surprise homeowners; most content explains escrow, few explain the Regulation X shortage repayment options. Replaces a grace-period topic that duplicated MON-20261120-002. E4 short-format pilot.",
+      "hypothesis": "A stakes hook with a federal rule most homeowners never heard of keeps more viewers in a 40 s format than the 55 s format."
+    },
+    {
+      "content_id": "LUX-20261203-101",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Only About 5% of Swiss Watches Are COSC Chronometers",
+      "script": "Only about five percent of Swiss watches made each year are certified chronometers. Here is what that label demands. Each movement spends fifteen days at the official Swiss chronometer testing institute, known as COSC. It is checked in five positions and at three temperatures, from eight to thirty eight degrees Celsius. To pass, its average daily rate must stay between four seconds slow and six seconds fast. Most Swiss movements never go through it. So the word chronometer is a measured promise about accuracy, not just a luxury badge. Follow DAAS Luxury for the craft behind the price.",
+      "scenes": [
+        {
+          "text": "Only about 5% are certified chronometers",
+          "visual_intent": "hook share number",
+          "visual": {
+            "kind": "number",
+            "value": "~5%",
+            "label": "of annual Swiss watch production"
+          }
+        },
+        {
+          "text": "COSC: the official Swiss testing institute",
+          "visual_intent": "institution card",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Controle Officiel Suisse des Chronometres",
+              "Tests each movement",
+              "Founded 1973"
+            ]
+          }
+        },
+        {
+          "text": "15 days of testing per movement",
+          "visual_intent": "test duration",
+          "visual": {
+            "kind": "number",
+            "value": "15 days",
+            "label": "per movement"
+          }
+        },
+        {
+          "text": "5 positions, 3 temperatures",
+          "visual_intent": "test conditions",
+          "visual": {
+            "kind": "bars",
+            "title": "Test temperatures",
+            "items": [
+              [
+                "8 °C",
+                8
+              ],
+              [
+                "23 °C",
+                23
+              ],
+              [
+                "38 °C",
+                38
+              ]
+            ],
+            "unit": "°C",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Average daily rate: -4 to +6 seconds",
+          "visual_intent": "tolerance band",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Slowest allowed",
+              "points": [
+                "4 s per day slow"
+              ]
+            },
+            "right": {
+              "title": "Fastest allowed",
+              "points": [
+                "6 s per day fast"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Most movements are never tested",
+          "visual_intent": "share comparison",
+          "visual": {
+            "kind": "bars",
+            "title": "Swiss production",
+            "items": [
+              [
+                "Certified",
+                5
+              ],
+              [
+                "Not certified",
+                95
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Chronometer: a measured promise",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Independent test",
+              "Strict daily tolerance",
+              "Not just a badge"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://timeandtidewatches.com/what-is-cosc-certification/",
+          "title": "Time+Tide: Everything you need to know about COSC",
+          "supports": "The Controle Officiel Suisse des Chronometres (COSC), the Official Swiss Chronometer Testing Institute founded in 1973, certifies each movement by testing it for a total of 15 days (fifteen days) across 5 positions (five positions) and 3 temperatures (three temperatures: 8, 23 and 38 degrees C, eight to thirty eight degrees Celsius); the average daily rate must be within -4/+6 seconds (four seconds slow to six seconds fast); COSC-certified chronometers make up approximately 5% (five percent) of annual Swiss watch production, leaving 95% untested."
+        },
+        {
+          "url": "https://www.mrporter.com/en-kw/journal/watches/guide-to-chronometer-precision-accuracy-cosc-testing-1341344",
+          "title": "MR PORTER: What Is A Chronometer And Why Does It Matter?",
+          "supports": "COSC tests a particularly precise movement, not the entire watch, over 15 days (fifteen days) in five orientations at 23 degrees C with days at 8 and 38 degrees C (eight and thirty eight degrees); the required daily rate is -4/+6 seconds (four seconds slow to six seconds fast)."
+        }
+      ],
+      "primary_query": "what is a cosc certified chronometer",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Watches",
+        "#Chronometer",
+        "#SwissWatches"
+      ],
+      "tags": [
+        "cosc certified",
+        "what is a chronometer",
+        "swiss watch accuracy",
+        "cosc test",
+        "luxury watches"
+      ],
+      "description": "What a COSC-certified chronometer must pass: 15 days of testing in 5 positions and 3 temperatures, with an average daily rate of -4 to +6 seconds. Only about 5% of Swiss watches carry it. Source: Time+Tide Watches.",
+      "factors": [
+        16,
+        18,
+        16,
+        15,
+        17,
+        15,
+        18
+      ],
+      "rationale": "Buyers see 'chronometer' on dials without knowing the test; most explainers are long-form. A rare-number hook plus the exact tolerance fits under 45 s. E4 short-format pilot.",
+      "hypothesis": "A scarcity-number hook in a 40 s format earns more 72 h views than the 55 s format."
+    }
+  ]
+}

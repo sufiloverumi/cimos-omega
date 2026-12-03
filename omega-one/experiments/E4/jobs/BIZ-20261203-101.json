@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261203-101",
+  "channel_key": "DAAS-BUSINESS",
+  "format": "short_30_45",
+  "title": "Paid a Freelancer? The January 31 Form 1099-NEC Deadline",
+  "description": "1099-NEC due date: file the nonemployee compensation return with the IRS and send the contractor's copy by January 31; W-2 shares the date, and an extension does not move the copy you owe. General information, not tax advice. Sources: IRS.",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Taxes",
+    "#Freelance"
+  ],
+  "tags": [
+    "1099-nec due date",
+    "1099 deadline january 31",
+    "paying contractors",
+    "small business taxes",
+    "information returns"
+  ],
+  "script": "Paid a freelancer for work this year? The last day of January is the date that matters. It is the deadline to file the nonemployee compensation return, the NEC, with the IRS and to furnish a copy to the person you paid. Employee wage statements on Form W-2 share the same deadline. An extension request does not extend the copy you owe the worker, and there is no automatic extension to file the NEC. Late or inaccurate filings can bring penalties. Collect contractor details now. General information, not tax advice. Follow DAAS Business before the January rush.",
+  "scenes": [
+    {
+      "text": "Paid a freelancer? Mark January 31",
+      "visual_intent": "hook date card",
+      "visual": {
+        "kind": "number",
+        "value": "Jan 31",
+        "label": "1099-NEC deadline"
+      }
+    },
+    {
+      "text": "File 1099-NEC with the IRS",
+      "visual_intent": "filing step",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay contractor",
+          "Prepare 1099-NEC",
+          "File with IRS",
+          "Copy to contractor"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Furnish the contractor's copy too",
+      "visual_intent": "two recipients",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "IRS",
+          "points": [
+            "file by Jan 31"
+          ]
+        },
+        "right": {
+          "title": "Contractor",
+          "points": [
+            "copy by Jan 31"
+          ]
+        }
+      }
+    },
+    {
+      "text": "W-2 shares the same date",
+      "visual_intent": "same deadline forms",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Form 1099-NEC",
+          "Form W-2",
+          "Same Jan 31 date"
+        ]
+      }
+    },
+    {
+      "text": "An extension won't move the worker's copy",
+      "visual_intent": "extension limit",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Extension request",
+          "points": [
+            "may extend filing"
+          ]
+        },
+        "right": {
+          "title": "Worker's copy",
+          "points": [
+            "still due on time"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Late or wrong filings can bring penalties",
+      "visual_intent": "penalty warning",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Late",
+          "Inaccurate",
+          "Improperly submitted"
+        ]
+      }
+    },
+    {
+      "text": "Collect contractor details now",
+      "visual_intent": "takeaway checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Name and address",
+          "Tax ID",
+          "Total paid this year"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/irs-reminder-wage-statements-and-certain-information-returns-due-by-jan-31",
+      "title": "IRS: Wage statements and certain information returns due by Jan. 31",
+      "supports": "January 31 (Jan. 31) is the deadline for payers filing Form 1099-NEC, Nonemployee Compensation, with the IRS and for furnishing copies of W-2, Form 1099-NEC and other information returns to recipients; Form W-2 is due the same date; an extension (Form 8809) does not extend the deadline for furnishing information returns to payees; penalties may apply to filings that are untimely, inaccurate or improperly submitted.",
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/how-to-report-nonemployee-compensation-and-backup-withholding",
+      "title": "IRS Tax Tip: How to report nonemployee compensation and backup withholding",
+      "supports": "Payers use Form 1099-NEC to report nonemployee compensation; generally payers must file Form 1099-NEC by January 31; there is no automatic 30-day extension to file Form 1099-NEC.",
+      "retrieved_on": "2026-12-03"
+    }
+  ],
+  "seo": {
+    "primary_query": "1099-nec due date"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-biz-20261203-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-03 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Seasonal compliance deadline with clear stakes for small businesses; most videos cover who gets a 1099, not the date and the extension trap. E4 short-format pilot.",
+    "hook": "Paid a freelancer for work this year?",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Paid a freelancer? Mark January 31'",
+    "cta": "Follow DAAS Business before the January rush.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dated deadline hook in a 40 s format earns more 72 h views than the 55 s format.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 18,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 18,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

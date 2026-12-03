@@ -1,0 +1,47 @@
+{
+  "version": "editorial-v3",
+  "status": "PROPOSED - inactive until the owner sets repository variable OMEGA_AUTO_EDITORIAL to this file's token (see omega-one/experiments/E4_SHORT_FORMAT.md). Setting the v2 token again reverts to editorial-v2 at once.",
+  "supersedes": "editorial-v2",
+  "change_from_v2": "Adds allowed_formats: short_30_45, so growth experiment E4 videos (30-45 s, 78-100 words) can pass the duration gate inside their own profile. Every other rule, tier, check and escalation is identical to editorial-v2. Standard videos are unaffected.",
+  "allowed_formats": [
+    "short_30_45"
+  ],
+  "auto_pass_tiers": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tiers": {
+    "A": "DAAS-Facts, DAAS-Tech, DAAS-Luxury: all mandatory checks pass; benign audio warnings and unverified non-finance figures are warnings, not blocks",
+    "B": "DAAS-Business: as tier A",
+    "C": "DAAS-Finance, The Money Systems (enhanced): every material figure verified against a cited source or re-computed, at least one regulator or .gov source, spoken disclaimer on DAAS-Finance, 'Education only' in the description, no prohibited finance language (guarantees, risk-free, get-rich), zero warnings of any kind"
+  },
+  "sample_one_in": {
+    "A": 10,
+    "B": 5,
+    "C": 3
+  },
+  "sample_mode": {
+    "A": "post_publication",
+    "B": "post_publication",
+    "C": "post_publication"
+  },
+  "post_publication_audit": "Automated: every cycle reconciles the published title and description against the approved record and tracks public metrics. Samples are listed for optional review and never block publishing.",
+  "escalation_triggers": [
+    "any unverified material figure on a tier-C channel",
+    "no regulator or .gov source on a tier-C channel",
+    "missing spoken disclaimer (DAAS-Finance) or missing 'Education only' (tier C)",
+    "prohibited finance language",
+    "any audio, caption or media QA warning on a tier-C channel",
+    "duplicate or near-duplicate topic, script or title",
+    "metadata fix that needs a re-render record",
+    "any mandatory technical gate failure"
+  ],
+  "escalation": "Any ESCALATE item is quarantined for human review. A viewer-reported error, correction or platform warning suspends auto-pass for that channel until the owner re-enables it.",
+  "never_automated": [
+    "changing a script after render",
+    "spoken-disclaimer changes",
+    "re-render decisions after a factual escalation",
+    "policy changes (any edit changes the token and revokes authorization)"
+  ]
+}

@@ -39,6 +39,8 @@ def final_av_gate(
     duration_seconds: float,
     width: int,
     height: int,
+    min_duration_s: float = 50.0,
+    max_duration_s: float = 60.0,
 ) -> str:
     passed = (
         fps >= 24.0
@@ -48,7 +50,7 @@ def final_av_gate(
         and visual_motion_status == "PASS"
         and caption_safe_zone == "PASS"
         and media_integrity_status == "PASS"
-        and 50.0 <= duration_seconds <= 60.0
+        and min_duration_s <= duration_seconds <= max_duration_s
         and width == 1080
         and height == 1920
     )
@@ -104,7 +106,8 @@ def _visual_motion_status(path: Path) -> str:
     return "FAIL" if "freeze_start:" in completed.stderr else "PASS"
 
 
-def analyze_final_av(path: Path, evidence: RenderEvidence, *, caption_safe_zone: str) -> dict[str, object]:
+def analyze_final_av(path: Path, evidence: RenderEvidence, *, caption_safe_zone: str,
+                     duration_window: tuple[float, float] = (50.0, 60.0)) -> dict[str, object]:
     fps = _measure_fps(path)
     integrated_lufs = _measure_lufs(path)
     clipping_fraction = _measure_clipping_fraction(path)
@@ -123,6 +126,8 @@ def analyze_final_av(path: Path, evidence: RenderEvidence, *, caption_safe_zone:
         duration_seconds=evidence.duration_seconds,
         width=evidence.width,
         height=evidence.height,
+        min_duration_s=duration_window[0],
+        max_duration_s=duration_window[1],
     )
     return {
         "final_av_qa_status": final_status,

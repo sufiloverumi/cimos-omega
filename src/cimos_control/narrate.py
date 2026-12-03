@@ -41,8 +41,9 @@ def word_bounds(channel_key: str, config_dir: Path = Path("config/channels")) ->
 
 
 def narrate(script: str, out_wav: Path, channel_key: str, *, synth: Callable[[str, Path, str], None] = synthesize_voice,
-            check: Callable[[], list[str]] = preflight, config_dir: Path = Path("config/channels")) -> dict:
-    lo, hi = word_bounds(channel_key, config_dir)
+            check: Callable[[], list[str]] = preflight, config_dir: Path = Path("config/channels"),
+            words: tuple[int, int] | None = None) -> dict:
+    lo, hi = words or word_bounds(channel_key, config_dir)   # words: a non-standard duration profile (duration_profile)
     words = len(script.split())
     if not lo <= words <= hi:
         raise ValueError(f"SCRIPT_WORD_COUNT {words} outside {lo}-{hi} for {channel_key}")

@@ -70,3 +70,49 @@ def test_cli_report_and_lint(tmp_path):
                           "--out-json", str(tmp_path / "r.json")], env=env, capture_output=True, text=True)
     assert out.returncode == 0 and "growth report" in (tmp_path / "r.md").read_text() and json.loads((tmp_path / "r.json").read_text())["schema"] == 1
     assert subprocess.run([sys.executable, "-m", "cimos_control.growth", "lint", str(jd)], env=env, capture_output=True).returncode == 1
+
+
+def test_plan_batch_exploits_winner_in_half_and_explores_the_rest():
+    none = g.plan_batch({})
+    assert none["hook_type"]["winner"] is None and none["hook_type"]["min_count"] == {} and len(none["hook_type"]["slots"]) == 4
+    f = {"72": {"hook_type": {"verdict": {"status": "WINNER", "arm": "stakes"}}}, "24": {"hook_type": {"verdict": {"status": "WINNER", "arm": "number"}}}}
+    p = g.plan_batch(f)
+    assert p["hook_type"]["winner"] == "stakes" and p["hook_type"]["slots"][:2] == ["stakes", "stakes"] and p["hook_type"]["min_count"] == {"stakes": 2}
+    jobs = [{"channel_key": "DAAS-TECH", "title": "T", "script": "Your card can cost you more. X."},
+            {"channel_key": "DAAS-TECH", "title": "T", "script": "Fifty percent of it. X."}]
+    assert g.check_plan(jobs, p) == ["PLAN_MISMATCH DAAS-TECH hook_type=stakes 1/2"]
+    jobs[1]["script"] = "A scam can cost you. X."
+    assert g.check_plan(jobs, p) == []
+
+
+def _r(ch, day, fmt, v):
+    return {"channel": ch, "published": f"2026-12-{day:02d}T10:00:00+00:00", "features": {"format": fmt}, "views": {"72": v}}
+
+
+def test_compare_paired_sign_test_needs_pairs_on_same_channel_and_day():
+    rs = [_r("DAAS-FACTS", d, "short_30_45", 9) for d in range(1, 11)] + [_r("DAAS-FACTS", d, "standard", 3) for d in range(1, 11)]
+    out = g.compare_paired(rs, "72")
+    assert out["pairs"] == 10 and out["short_30_45_wins"] == 10 and out["status"] == "WINNER short_30_45" and out["p_value"] < 0.01
+    few = g.compare_paired(rs[:5] + rs[10:15], "72")
+    assert few["status"] == "INSUFFICIENT_DATA"
+    mixed = [_r("DAAS-TECH", d, "short_30_45", 5 + (d % 2) * 2) for d in range(1, 13)] + [_r("DAAS-TECH", d, "standard", 6) for d in range(1, 13)]
+    assert g.compare_paired(mixed, "72")["status"] == "NO_CLEAR_DIFFERENCE"
+    unpaired = [_r("DAAS-TECH", 1, "short_30_45", 9), _r("DAAS-LUXURY", 1, "standard", 1)]
+    assert g.compare_paired(unpaired, "72")["pairs"] == 0
+
+
+def test_youtube_analytics_adds_retention_per_arm_and_unknown_without_it():
+    a = {"videos": {f"v{i}": _rec(5, "Sinking funds") for i in range(3)}}
+    yt = {"channels": {"DAAS-FACTS": {"status": "OK", "videos": {"v0": {"averageViewPercentage": 70.0, "subscribersGained": 1},
+                                                                  "v1": {"averageViewPercentage": 50.0}}},
+                       "DAAS-TECH": {"status": "NOT_AUTHORIZED"}}}
+    rs = g.rows(a, {"items": {}}, {}, yt)
+    assert [r["retention_pct"] for r in rs] == [70.0, 50.0, None] and rs[0]["subscribers_gained"] == 1
+    f = g.learn(rs)
+    assert f["retention_pct"]["title_style"]["arms"]["bare_label"] == {"n": 2, "median": 60.0}
+    assert "UNKNOWN until the owner" in g.report_md(g.rows(a, {"items": {}}, {}), g.learn(g.rows(a, {"items": {}}, {})), "now")
+
+
+def test_job_index_includes_experiment_jobs():
+    idx = g.job_index()
+    assert "FAC-20261203-101" in idx and idx["FAC-20261203-101"]["format"] == "short_30_45" and "FAC-20261202-001" in idx

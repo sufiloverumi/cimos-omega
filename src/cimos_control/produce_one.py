@@ -29,7 +29,7 @@ from .media_verify import sha256_file
 from .narrate import narrate
 from .recovery_controller import Step, atomic_write_json, run
 from .recovery_manifest import CHANNELS, R2_PUBLIC_BASE
-from . import job_spec
+from . import duration_profile, job_spec
 from .voice_qa import analyze_voice_naturalness
 
 
@@ -67,6 +67,12 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
     if "schema_version" in job:  # structured spec: strict validation, then map to the produce job
         job = job_spec.to_produce_job(job_spec.load_valid(job_path, known=known, allow_fixture=allow_fixture))
     validate_job(job)
+    prof = duration_profile.profile_for(job)          # standard unless the spec declares an experiment format
+
+    def narrate_job(script: str, wav_path: Path) -> dict:
+        if prof.words:                                # only non-standard formats pass explicit word bounds
+            return deps.narrator(script, wav_path, job["channel_key"], words=prof.words)
+        return deps.narrator(script, wav_path, job["channel_key"])
     out.mkdir(parents=True, exist_ok=True)
     rec_path = out / "record.json"
     if rec_path.exists() and json.loads(rec_path.read_text())["status"] != "FAILED_QA":
@@ -77,19 +83,19 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
         if voice_wav is not None:
             wav.write_bytes(voice_wav.read_bytes()); info = {"source": "supplied"}
         else:
-            info = deps.narrator(job["script"], wav, job["channel_key"])
+            info = narrate_job(job["script"], wav)
         vq = deps.voice_qa(wav)
         if not vq.passed:
             raise RuntimeError(f"VOICE_QA_FAILED {vq}")
-        if voice_wav is None and not 50.0 <= vq.duration_seconds <= 59.0:
+        if voice_wav is None and not prof.voice_min_s <= vq.duration_seconds <= prof.voice_max_s:
             # ONE bounded re-narration: Kokoro length scales ~1/speed, so aim for 54.5 s, clamped to the allowed 0.80-1.10 range.
             prior = os.environ.get("CIMOS_KOKORO_SPEED")
             old = float(prior or "0.92")
-            new = round(min(1.10, max(0.80, old * vq.duration_seconds / 54.5)), 3)
+            new = round(min(1.10, max(0.80, old * vq.duration_seconds / prof.voice_target_s)), 3)
             if new != old:
                 os.environ["CIMOS_KOKORO_SPEED"] = str(new)
                 try:
-                    info = deps.narrator(job["script"], wav, job["channel_key"])
+                    info = narrate_job(job["script"], wav)
                 finally:   # restore exactly what was there (unset stays unset)
                     if prior is None:
                         os.environ.pop("CIMOS_KOKORO_SPEED", None)
@@ -100,8 +106,8 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
                 if not vq.passed:
                     raise RuntimeError(f"VOICE_QA_FAILED_AFTER_SPEED_ADJUST {vq}")
                 info = {**info, "speed_adjusted": {"from": old, "to": new, "first_duration_s": first}}
-        if not 50.0 <= vq.duration_seconds <= 59.0:   # fail before spending render time on a video that cannot pass the 50-60 s gate
-            raise RuntimeError(f"VOICE_DURATION_{vq.duration_seconds:.1f}s_OUTSIDE_50_59: shorten/lengthen the script or set CIMOS_KOKORO_SPEED (default 0.92)")
+        if not prof.voice_min_s <= vq.duration_seconds <= prof.voice_max_s:   # fail before spending render time on a video that cannot pass the gate
+            raise RuntimeError(f"VOICE_DURATION_{vq.duration_seconds:.1f}s_OUTSIDE_{prof.voice_min_s:.0f}_{prof.voice_max_s:.0f}: shorten/lengthen the script or set CIMOS_KOKORO_SPEED (default 0.92)")
         return {**info, "voice_duration_s": round(vq.duration_seconds, 2)}
 
     def s_render(ctx):
@@ -112,7 +118,7 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
     def s_qa(ctx):
         # the renderer measures caption glyph boxes against the safe zone; pass that measurement on instead of assuming PASS
         safe = (ctx.get("data", {}).get("render") or {}).get("caption_safe_zone", "FAIL")
-        qa = run_checks(out / "video.mp4", caption_safe_zone=safe)
+        qa = run_checks(out / "video.mp4", caption_safe_zone=safe, duration_window=(prof.min_s, prof.max_s))
         return {"verdict": qa["verdict"], "final_av": qa["final_av"], "technical": qa["technical"], "duration_s": qa.get("duration_s"),
                 "audio_qa": qa.get("audio_qa")}   # keep the narration measurements for the reviewer and the evidence record
 

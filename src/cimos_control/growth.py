@@ -72,10 +72,10 @@ def length_bucket(script: str) -> str:
     return "unknown" if not n else "<110w" if n < 110 else "110-129w" if n < 130 else "130-138w" if n <= 138 else ">138w"
 
 
-def features(title: str, script: str | None, channel_key: str) -> dict:
+def features(title: str, script: str | None, channel_key: str, fmt: str | None = None) -> dict:
     f = {"channel": channel_key, "title_style": title_style(title)}
     if script:
-        f.update(hook_type=hook_type(script), length=length_bucket(script))
+        f.update(hook_type=hook_type(script), length=length_bucket(script), format=fmt or "standard")
     return f
 
 
@@ -118,9 +118,9 @@ def lint_batch(jobs: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ measure + learn
-def job_index(pattern: str = "omega-one/batch-*/jobs/*.json") -> dict[str, dict]:
+def job_index(pattern: str = "omega-one/batch-*/jobs/*.json|omega-one/experiments/*/jobs/*.json") -> dict[str, dict]:
     out = {}
-    for p in sorted(glob.glob(pattern)):
+    for p in sorted(x for g in pattern.split("|") for x in glob.glob(g)):
         try:
             j = json.loads(Path(p).read_text())
         except (OSError, json.JSONDecodeError):
@@ -130,7 +130,8 @@ def job_index(pattern: str = "omega-one/batch-*/jobs/*.json") -> dict[str, dict]
     return out
 
 
-def rows(analytics: dict, publish: dict, jobs: dict[str, dict]) -> list[dict]:
+def rows(analytics: dict, publish: dict, jobs: dict[str, dict], youtube: dict | None = None) -> list[dict]:
+    yt = {v: m for ch in (youtube or {}).get("channels", {}).values() if ch.get("status") == "OK" for v, m in ch.get("videos", {}).items()}
     by_vid = {it["youtube_video_id"]: it for it in publish.get("items", {}).values() if it.get("youtube_video_id")}
     out = []
     for vid, rec in sorted(analytics.get("videos", {}).items(), key=lambda x: x[1].get("published", "")):
@@ -139,9 +140,11 @@ def rows(analytics: dict, publish: dict, jobs: dict[str, dict]) -> list[dict]:
         ms = rec.get("milestones", {})
         out.append({"video_id": vid, "content_id": it.get("content_id"), "channel": rec.get("channel_key"), "title": rec.get("title", ""),
                     "published": rec.get("published"), "omega": bool(job),
-                    "features": features(rec.get("title", ""), job.get("script"), rec.get("channel_key", "")),
+                    "features": features(rec.get("title", ""), job.get("script"), rec.get("channel_key", ""), job.get("format")),
                     "views": {h: (ms.get(h) or {}).get("views") for h in MILESTONES},
-                    "latest_views": (rec.get("samples") or [{}])[-1].get("views")})
+                    "latest_views": (rec.get("samples") or [{}])[-1].get("views"),
+                    "retention_pct": (yt.get(vid) or {}).get("averageViewPercentage"),
+                    "subscribers_gained": (yt.get(vid) or {}).get("subscribersGained")})
     return out
 
 
@@ -174,6 +177,12 @@ def learn(rs: list[dict]) -> dict:
                     verdict = {"status": "NO_CLEAR_DIFFERENCE"}
             res[dim] = {"arms": stats, "verdict": verdict}
         out[h] = res
+    ret: dict = {}                                    # YouTube Analytics (owner-authorized): average percentage viewed per arm
+    for r in rs:
+        if r.get("retention_pct") is not None:
+            for dim, arm in r["features"].items():
+                ret.setdefault(dim, {}).setdefault(arm, []).append(r["retention_pct"])
+    out["retention_pct"] = {d: {"arms": {a: {"n": len(v), "median": _median(v)} for a, v in arms.items()}} for d, arms in ret.items()}
     return out
 
 
@@ -188,9 +197,79 @@ def guidance(findings: dict) -> list[str]:
                          "use it in 2 of 4 scripts per channel, keep 2 exploring other arms")
         if g:
             break
+    p = plan_batch(findings)
+    g.append("Batch plan (growth.plan_batch, enforced by check_plan): " + "; ".join(
+        f"{d} winner={v['winner'] or 'none'} slots={v['slots']}" for d, v in p.items()))
     g.append("Every batch: no hook type or title style in more than half the batch (lint_batch); no bare-label titles; "
              "first sentence is the surprising fact, stake or number, under 20 words; the payoff is delivered in the video")
     return g
+
+
+PLAN_DIMS = ("hook_type", "title_style")
+EXPLORE = {"hook_type": ["number", "stakes", "contrast", "statement"], "title_style": ["number", "payoff", "question", "descriptive"]}
+
+
+def winners(findings: dict) -> dict[str, str]:
+    """Winning arm per plannable dimension, preferring the 72 h verdict over the 24 h one."""
+    out: dict[str, str] = {}
+    for h in ("168", "72", "24"):
+        for dim in PLAN_DIMS:
+            v = findings.get(h, {}).get(dim, {}).get("verdict", {})
+            if dim not in out and v.get("status") == "WINNER":
+                out[dim] = v["arm"]
+    return out
+
+
+def plan_batch(findings: dict, per_channel: int = 4) -> dict:
+    """Arm quota per channel for the next batch: each measured winner fills 2 of 4 slots (exploit); the other slots
+    rotate through the remaining arms (explore). Without a winner every slot explores."""
+    plan = {}
+    for dim in PLAN_DIMS:
+        win = winners(findings).get(dim)
+        explore = [a for a in EXPLORE[dim] if a != win]
+        slots = ([win] * (per_channel // 2) if win else []) + explore
+        plan[dim] = {"winner": win, "min_count": {win: per_channel // 2} if win else {}, "slots": slots[:per_channel]}
+    return plan
+
+
+def check_plan(jobs: list[dict], plan: dict) -> list[str]:
+    """PLAN_MISMATCH when a channel's scripts under-use a measured winner (fewer than its exploit quota)."""
+    out = []
+    by_ch: dict[str, list[dict]] = {}
+    for j in jobs:
+        by_ch.setdefault(j.get("channel_key", "?"), []).append(j)
+    for ch, js in sorted(by_ch.items()):
+        for dim, p in plan.items():
+            for arm, need in p["min_count"].items():
+                fn = hook_type if dim == "hook_type" else title_style
+                have = sum(fn(j.get("script" if dim == "hook_type" else "title", "")) == arm for j in js)
+                if have < min(need, len(js)):
+                    out.append(f"PLAN_MISMATCH {ch} {dim}={arm} {have}/{need}")
+    return out
+
+
+def compare_paired(rs: list[dict], hours: str, arm_key: str = "format", a: str = "short_30_45", b: str = "standard",
+                   min_pairs: int = 10, alpha: float = 0.05) -> dict:
+    """E4-style comparison at ONE milestone: pair an `a` video with a `b` video on the same channel and same Pacific
+    day, compare views at the same age, and apply an exact two-sided sign test. Ties are dropped."""
+    from collections import defaultdict
+    from math import comb
+    cells: dict[tuple, dict[str, list[int]]] = defaultdict(lambda: {a: [], b: []})
+    for r in rs:
+        arm, v = r["features"].get(arm_key), r["views"].get(hours)
+        if arm in (a, b) and v is not None and r.get("published"):
+            cells[(r["channel"], r["published"][:10])][arm].append(v)
+    pairs = []
+    for key, c in sorted(cells.items()):
+        for x, y in zip(sorted(c[a]), sorted(c[b])):
+            pairs.append({"cell": list(key), a: x, b: y})
+    wins = sum(p[a] > p[b] for p in pairs); losses = sum(p[a] < p[b] for p in pairs); n = wins + losses
+    p_value = min(1.0, 2 * sum(comb(n, k) for k in range(max(wins, losses), n + 1)) / 2 ** n) if n else None
+    out = {"milestone_h": hours, "pairs": len(pairs), "decisive": n, f"{a}_wins": wins, f"{b}_wins": losses, "p_value": p_value,
+           "median_diff": _median([p[a] - p[b] for p in pairs]), "status": "INSUFFICIENT_DATA"}
+    if len(pairs) >= min_pairs and p_value is not None:
+        out["status"] = (f"WINNER {a}" if wins > losses else f"WINNER {b}") if p_value < alpha else "NO_CLEAR_DIFFERENCE"
+    return out
 
 
 def report_md(rs: list[dict], findings: dict, now: str) -> str:
@@ -198,6 +277,11 @@ def report_md(rs: list[dict], findings: dict, now: str) -> str:
          "Correlations from small samples, not proof. Public feed only: 30-day views and retention are UNKNOWN.", ""]
     om = [r for r in rs if r["omega"]]
     L += ["## Experiment arms by milestone", ""]
+    ret = findings.get("retention_pct", {})
+    L.append("### Average percentage viewed (YouTube Analytics)")
+    L += [f"- **{d}**: " + ", ".join(f"{a} n={s['n']} median={s['median']}%" for a, s in sorted(v["arms"].items())) for d, v in sorted(ret.items())] \
+        or ["- UNKNOWN until the owner completes omega-one/YOUTUBE_ANALYTICS_SETUP.md"]
+    L.append("")
     for h in MILESTONES:
         L.append(f"### {h} h")
         any_ = False
@@ -224,7 +308,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("report"); r.add_argument("--analytics", required=True); r.add_argument("--publish", required=True)
-    r.add_argument("--jobs", default="omega-one/batch-*/jobs/*.json"); r.add_argument("--out-md"); r.add_argument("--out-json")
+    r.add_argument("--jobs", default="omega-one/batch-*/jobs/*.json|omega-one/experiments/*/jobs/*.json"); r.add_argument("--youtube"); r.add_argument("--out-md"); r.add_argument("--out-json")
     li = sub.add_parser("lint"); li.add_argument("jobs_dir")
     a = ap.parse_args(argv)
     if a.cmd == "lint":
@@ -232,7 +316,8 @@ def main(argv=None) -> int:
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
         return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC")) for w in ws) for ws in res["jobs"].values()) else 0
-    rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs))
+    yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
+    rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt)
     findings = learn(rs)
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     if a.out_json:

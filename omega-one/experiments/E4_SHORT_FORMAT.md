@@ -1,0 +1,58 @@
+# Experiment E4: 30-45 s Shorts vs the 50-60 s format
+
+Status: **PREPARED AND VALIDATED OFFLINE. Waiting for one owner decision (the policy switch below).** Nothing has
+been rendered or published.
+
+## Question
+Do 30-45 s videos earn more views per video at equal age than our 50-60 s videos on the same channel? Once YouTube
+Analytics is authorized, the comparison also covers percentage viewed and subscribers gained.
+
+## Design
+- **Arms:** `short_30_45` (78-100 words, about 32-41 s at Kokoro speed 0.92) vs `standard` (130-138 words, 50-60 s).
+- **Pairing:** each short video is paired with a standard video on the **same channel and the same Pacific day**.
+  Each channel keeps 2 slots per day, so one slot carries the short and the other the regular video. This controls
+  for channel, topic season and day-to-day traffic.
+- **Size:** 2 waves of 6 (one per channel), giving 12 pairs. A verdict needs at least 10 pairs observed at the same
+  milestone.
+- **Judgement:** `growth.compare_paired` compares views at the same age (24 h, then 72 h, then 7 d). It uses an
+  exact two-sided sign test with alpha 0.05; ties are dropped. Short wins only if it beats its pair clearly more often
+  than chance. Otherwise the result is NO_CLEAR_DIFFERENCE and the standard format stays.
+- **Content:** each pilot script follows every growth rule (fact, stake or number hook; payoff title; specific follow
+  line) and is fully sourced. The format is the only planned difference; topic differences are balanced by pairing
+  within a channel and day.
+
+## Wave 1 (prepared 2026-12-03; `omega-one/experiments/E4/jobs/`)
+| Content | Channel | Title | Words |
+|---|---|---|---|
+| FAC-20261203-101 | DAAS-Facts | The Shortest Day Isn't the Coldest. Here's Why | 99 |
+| TEC-20261203-101 | DAAS-Tech | 128 GB Phone Shows 119? Gigabytes vs Gibibytes | 87 |
+| FIN-20261203-101 | DAAS-Finance | FSA Deadline: Use It, Carry It Over, or Lose It | 94 |
+| BIZ-20261203-101 | DAAS-Business | Paid a Freelancer? The January 31 Form 1099-NEC Deadline | 97 |
+| MON-20261203-101 | Money Systems | Escrow Shortage Letter? The 12-Month Repayment Rule | 98 |
+| LUX-20261203-101 | DAAS-Luxury | Only About 5% of Swiss Watches Are COSC Chronometers | 98 |
+
+Every source was fetched on 2026-12-03 (NIST, IRS, OPM, CFPB and Regulation X, AIP, Live Science, HPE, Time+Tide,
+MR PORTER). `build_pilot.py --lint` results:
+- job spec, content-intel package, duplicate audit and growth lint: 0 problems;
+- editorial screening against the **active** policy: blocked only by `FORMAT_NOT_AUTHORIZED_BY_POLICY` (fail-closed proven);
+- editorial screening with the format allowed in memory: 6/6 AUTO_PASS, 0 warnings.
+
+## Safety
+- Code: `cimos_control/duration_profile.py`. Standard videos keep exactly the 50-60 s gate (full test suite unchanged).
+- The pilot jobs are in no batch manifest, so automatic replenishment can never render them. A test enforces this.
+- A short video can never be released, scheduled or published unless the active editorial policy lists the format.
+
+## The owner decision (one setting, reversible)
+`omega-one/policy/editorial_policy_v3.json` is identical to editorial-v2 except `allowed_formats: ["short_30_45"]`.
+A script check confirms every other rule matches v2.
+- **To start E4:** set repository variable `OMEGA_AUTO_EDITORIAL` to `v3:f475f7378310` (Settings → Secrets and
+  variables → Actions → Variables).
+- **To stop E4 at any time:** set it back to `v2:fbec29816dd0`. Every standard video is unaffected either way.
+
+## After the switch (automatic, no further approvals)
+1. The scheduled operations run files one render request listing the 6 wave-1 jobs by path, then a reconcile.
+   Editorial-v3 screens them, and they take normal FIFO slots on their channels.
+2. It prepares wave 2 (6 more) with the same builder.
+3. Daily: `growth.compare_paired` at 24 h / 72 h / 7 d. You are notified only when a verdict is reached.
+4. If short wins, a PR proposes making it a regular format share; that change is yours. If not, E4 closes and the
+   pilot jobs stay as evidence.

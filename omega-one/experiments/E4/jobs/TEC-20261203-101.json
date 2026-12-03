@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261203-101",
+  "channel_key": "DAAS-TECH",
+  "format": "short_30_45",
+  "title": "128 GB Phone Shows 119? Gigabytes vs Gibibytes",
+  "description": "Why storage sold as 128 GB can show about 119: decimal gigabytes versus binary gibibytes, with the arithmetic. Source: NIST.",
+  "hashtags": [
+    "#DAASTech",
+    "#Storage",
+    "#TechExplained",
+    "#Smartphone"
+  ],
+  "tags": [
+    "gb vs gib",
+    "why phone storage is less than advertised",
+    "gibibyte",
+    "storage units",
+    "tech explained"
+  ],
+  "script": "Your phone box says one hundred twenty eight gigabytes, but a computer may report about one hundred nineteen. Nothing was stolen. It is two different units. Storage makers use giga in the decimal sense, one billion bytes. Many operating systems count in powers of two, where one gibibyte is a little more than a billion bytes. Divide one hundred twenty eight billion bytes by that larger unit and you get about one hundred nineteen. Same bytes, different ruler. Follow DAAS Tech for the math inside your devices.",
+  "scenes": [
+    {
+      "text": "128 GB on the box. About 119 on screen.",
+      "visual_intent": "hook storage mismatch number",
+      "visual": {
+        "kind": "number",
+        "value": "128 → 119",
+        "label": "same storage, two units"
+      }
+    },
+    {
+      "text": "Decimal giga: one billion bytes",
+      "visual_intent": "decimal unit card",
+      "visual": {
+        "kind": "number",
+        "value": "1 GB = 10^9 B",
+        "label": "giga (decimal)"
+      }
+    },
+    {
+      "text": "Binary gibi: 1,073,741,824 bytes",
+      "visual_intent": "binary unit card",
+      "visual": {
+        "kind": "number",
+        "value": "1 GiB = 2^30 B",
+        "label": "gibi (binary)"
+      }
+    },
+    {
+      "text": "Same bytes, bigger ruler",
+      "visual_intent": "unit comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "GB (decimal)",
+          "points": [
+            "printed on the box",
+            "10^9 bytes"
+          ]
+        },
+        "right": {
+          "title": "GiB (binary)",
+          "points": [
+            "used by many systems",
+            "2^30 bytes"
+          ]
+        }
+      }
+    },
+    {
+      "text": "128 billion bytes is about 119 GiB",
+      "visual_intent": "division steps",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "128,000,000,000 bytes",
+          "divide by 1,073,741,824",
+          "about 119.2 GiB"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Two names, two sizes",
+      "visual_intent": "prefix pairs",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "giga (GB) = 10^9 bytes",
+          "gibi (GiB) = 2^30 bytes",
+          "IEC named the binary set"
+        ]
+      }
+    },
+    {
+      "text": "Nothing missing: different ruler",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Box: decimal GB",
+          "Screen: often binary GiB",
+          "Same bytes either way"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html",
+      "title": "NIST Reference on Constants, Units and Uncertainty: Prefixes for binary multiples",
+      "supports": "One gibibyte, 1 GiB, is 2^30 bytes = 1 073 741 824 bytes, while one gigabyte, 1 GB, is 10^9 bytes = 1 000 000 000 bytes (one billion bytes); the International Electrotechnical Commission (IEC) approved names and symbols for prefixes for binary multiples (kibi, mebi, gibi) in December 1998; they are not part of the SI.",
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "url": "https://www.hpe.com/psnow/resources/ebooks/a00113994en_us_v2/Prefixes_for_Binary_and_Decimal_Multiples.html",
+      "title": "HPE: Prefixes for Binary and Decimal Multiples",
+      "supports": "giga (GB) is 10^9 = 1,000,000,000 bytes and gibi (GiB) is 2^30 = 1,073,741,824 bytes; decimal SI prefixes are often used interchangeably and incorrectly for decimal and binary values; the International Electrotechnical Commission (IEC) adopted a standard of prefixes for binary multiples for information technology.",
+      "retrieved_on": "2026-12-03"
+    }
+  ],
+  "seo": {
+    "primary_query": "why does 128gb show less storage"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-tec-20261203-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-03 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Evergreen high-search confusion; most answers blame system files only and skip the unit math. This shows the division on screen. E4 short-format pilot.",
+    "hook": "Your phone box says one hundred twenty eight gigabytes, but a computer may report about one hundred nineteen.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '128 GB on the box. About 119 on screen.'",
+    "cta": "Follow DAAS Tech for the math inside your devices.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A concrete-number mystery resolved in under 45 s keeps more viewers to the payoff than the 55 s format.",
+    "factors": {
+      "audience_demand": 18,
+      "hook_strength": 18,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 18,
+      "monetization_potential": 13,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}
