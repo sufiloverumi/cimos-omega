@@ -190,6 +190,13 @@
       "run_id": "47011347697",
       "warnings": []
     },
+    "FIN-20261202-004": {
+      "at": "2026-12-03T01:29:17Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "47011347697"
+    },
     "LUX-20261120-001": {
       "at": "2026-12-02T17:04:28Z",
       "decision": "AUTO_PASS",
@@ -1529,6 +1536,30 @@
       "stage": "DELIVERED",
       "title": "The Rule of 72",
       "verified_sha256": "94b57daf6081c2203ed859a4560c86fb8a4c64b6decfff61c7680be67b4d6915"
+    },
+    "FIN-20261202-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
+      "approved_at": "2026-12-03T01:29:10.130406+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "1c968a4215ed537158fc6d0120398b95aed01695391d6183cb6b92246f894c0f",
+      "bytes": 3862643,
+      "channel_key": "DAAS-FINANCE",
+      "deliver_run_id": "47011347697",
+      "delivered_at": "2026-12-03T01:29:17Z",
+      "description": "How compound interest earns interest on interest, shown with a hypothetical $4,000 deposit at 3% over ten years. Education only, not investment advice. Sources: CFPB; SEC Investor.gov.\n\n#CompoundInterest #Saving #Investing101 #DAASFinance",
+      "duration_s": 53.63,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261202-004/1c968a4215ed/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261202-004/1c968a4215ed/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47011347697",
+      "stage": "DELIVERED",
+      "title": "How compound interest builds over time",
+      "verified_sha256": "1c968a4215ed537158fc6d0120398b95aed01695391d6183cb6b92246f894c0f"
     },
     "LUX-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
