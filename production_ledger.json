@@ -180,13 +180,11 @@
       "run_id": "46954139377"
     },
     "FIN-20261202-001": {
-      "at": "2026-12-03T01:26:14Z",
-      "blocking": [],
-      "decision": "SAMPLE_PRE_RELEASE",
-      "next": "human release request (release / release_batch) or fix and re-render",
-      "policy": "editorial-v1",
-      "run_id": "47011347697",
-      "warnings": []
+      "at": "2026-12-03T04:51:22Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47038010673"
     },
     "FIN-20261202-004": {
       "at": "2026-12-03T01:29:17Z",
@@ -1604,6 +1602,30 @@
       "stage": "DELIVERED",
       "title": "The Rule of 72",
       "verified_sha256": "94b57daf6081c2203ed859a4560c86fb8a4c64b6decfff61c7680be67b4d6915"
+    },
+    "FIN-20261202-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 5a9d8919ca9da547bdd0b5a18648c1d02452156b9adf00cd53dee43d96b24ea9",
+      "approved_at": "2026-12-03T04:51:13.894744+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "29af95d7bdbb88567b555ed30915a9c598d70cdf7377f31672be9a20a0e07a04",
+      "bytes": 3682480,
+      "channel_key": "DAAS-FINANCE",
+      "deliver_run_id": "47038010673",
+      "delivered_at": "2026-12-03T04:51:22Z",
+      "description": "How index funds and actively managed funds differ in goals, costs, taxes and flexibility, and why an index fund can still trail its index. Education only, not investment advice. Sources: SEC Investor.gov; FINRA.\n\n#IndexFunds #PassiveInvesting #Investing101 #DAASFinance",
+      "duration_s": 52.83,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261202-001/29af95d7bdbb/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261202-001/29af95d7bdbb/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47038010673",
+      "stage": "DELIVERED",
+      "title": "Index funds versus active funds",
+      "verified_sha256": "29af95d7bdbb88567b555ed30915a9c598d70cdf7377f31672be9a20a0e07a04"
     },
     "FIN-20261202-004": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
