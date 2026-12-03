@@ -79,3 +79,13 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Replenishment: 15 rendered (runs 47005055945, 47008032693); ops run 47011347697 auto-released 13; 47 videos now SCHEDULED through Mon Dec 7 03:00 PT.
 - Held for the owner (T14): FIN-20261201-002, FIN-20261202-001, MON-20261201-004, selected as tier-C pre-release samples (AUTO_PASS, no findings).
 - 11 batch-30 scripts remain unrendered; batch 31 is due on the next operator run.
+
+## 2026-12-03 05:20 UTC: certification complete
+- 5/5 consecutive live cycles verified (runs 46940443265, 46974499839, 46996290178, 47038010673, 47041009096):
+  6 published with YouTube IDs, 0 failures, 0 duplicate publications, $0 spend.
+- Persistence: Claude operator (twice daily) ran unattended on 2026-12-03 00:38 UTC (batch 30, 15 renders, 13
+  releases); ops heartbeat task every 3 h. GitHub native schedules still not delivered (T02, GitHub-side), covered
+  by the heartbeat.
+- editorial-v2 active (owner token); routine release approvals eliminated. Legacy drafts (7) retired, held duplicate
+  retired; records preserved. Report: omega-ledger/REPORT.md shows no exceptions.
+- Status: AUTOMODE (exception-only owner involvement). Focus moves to audience growth and monetization.

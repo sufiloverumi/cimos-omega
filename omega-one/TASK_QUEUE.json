@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-03T05:00:00Z",
+ "updated": "2026-12-03T05:20:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -91,13 +91,14 @@
    "p": 1,
    "title": "Five consecutive live end-to-end cycles across all six channels",
    "executor": "automation",
-   "status": "in_progress",
+   "status": "done",
    "depends_on": [
     "T01",
     "T02"
    ],
    "value": "AUTOMODE certification",
-   "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). cycle 3: run 46996290178 verified eK-YHs6-OoA (LUX-20261120-001). 4 live, 0 failures, 0 overdue. cycle 4: run 47038010673 (editorial-v2 auto-release + duplicate auto-retire), 5 live, 0 exceptions."
+   "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). cycle 3: run 46996290178 verified eK-YHs6-OoA (LUX-20261120-001). 4 live, 0 failures, 0 overdue. cycle 4: run 47038010673 (editorial-v2 auto-release + duplicate auto-retire), 5 live, 0 exceptions. cycle 5: run 47041009096 verified YuycGUU34hg (FIN-20261120-003, first DAAS-Finance publication). 5/5 consecutive live cycles, 6 published, 0 failures, 0 duplicates, $0.",
+   "next_action": "none"
   },
   {
    "id": "T09",
@@ -169,10 +170,10 @@
    "id": "T15",
    "title": "Owner activation package (OWNER_DEPENDENCY_AUDIT.md)",
    "executor": "owner",
-   "status": "ready",
+   "status": "done",
    "priority": 1,
-   "next_action": "1) DONE editorial-v2 active (verified run 47038010673). 2) owner: legacy recovered drafts retire or keep. 3) optional: GitHub Support ticket, YouTube OAuth re-authorization.",
-   "evidence": "PR #124 merged: editorial-v2 + duplicate auto-resolution; audit lists 19 touchpoints"
+   "next_action": "Optional only: GitHub Support ticket (cron), YouTube OAuth re-authorization (retention/CTR).",
+   "evidence": "editorial-v2 active (run 47038010673); 7 legacy drafts retired after live verification (PR #125, run 47041009096): RETIRED_LEGACY, Buffer drafts and Drive originals preserved"
   }
  ],
  "done": [
