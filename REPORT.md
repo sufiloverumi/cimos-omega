@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T01:29:48Z (deterministic, from omega-ledger). Verified publications to date: **4**.
+Generated 2026-12-03T01:30:28Z (deterministic, from omega-ledger). Verified publications to date: **4**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED 001_llc_vs_s_corp.mp4 (MONEY-SYSTEMS): DUPLICATE_DRAFT_HELD: same file as DAAS-BUSINESS draft 6af52c4b3d8c751bfd0e9baf (live reconcile 2026-11-27 row 8, action HOLD_DUPLICATE_HUMAN_DECIDES); a named human decides
