@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T01:35:08Z (deterministic, from omega-ledger). Verified publications to date: **4**.
+Generated 2026-12-03T01:35:11Z (deterministic, from omega-ledger). Verified publications to date: **4**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED 001_llc_vs_s_corp.mp4 (MONEY-SYSTEMS): DUPLICATE_DRAFT_HELD: same file as DAAS-BUSINESS draft 6af52c4b3d8c751bfd0e9baf (live reconcile 2026-11-27 row 8, action HOLD_DUPLICATE_HUMAN_DECIDES); a named human decides
@@ -12,7 +12,7 @@ Generated 2026-12-03T01:35:08Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | 0 | 7 | Sat Dec 05 21:00 PT | 0 | 2 | 20 |
 | DAAS-BUSINESS | 1 | 8 | Sun Dec 06 10:00 PT | 0 | 2 | 133 |
 | MONEY-SYSTEMS | 1 | 6 | Sat Dec 05 12:00 PT | 0 | 3 | 161 |
-| DAAS-FACTS | 1 | 8 | Sun Dec 06 13:00 PT | 0 | 2 | 246 |
+| DAAS-FACTS | 1 | 8 | Sun Dec 06 13:00 PT | 0 | 2 | 245 |
 
 ## Published in the last 24 h
 - Wed Dec 02 10:00 PT DAAS-BUSINESS BIZ-20261120-001: https://www.youtube.com/watch?v=R__60-CeeeI
@@ -37,4 +37,4 @@ Generated 2026-12-03T01:35:08Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-03T00:40:55Z
+- Public metrics updated: 2026-12-03T01:35:10Z
