@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from . import channel_registry as cr
+from . import duration_profile
 from .narrate import word_bounds
 from .scene_diagrams import validate_visual
 
@@ -53,7 +54,11 @@ def validate_job(job: dict, registry: dict, *, known: dict | None = None, allow_
     if not isinstance(tags, list) or len(tags) > 5 or any(not re.fullmatch(r"#\w{1,29}", str(t)) for t in tags):
         p.append("HASHTAGS_MAX_5_FORMAT")
     script = str(job.get("script", ""))
-    lo, hi = word_bounds(key)
+    try:
+        prof = duration_profile.profile_for(job)
+    except duration_profile.FormatUnknown as e:
+        p.append(str(e)); prof = duration_profile.PROFILES["standard"]
+    lo, hi = prof.words or word_bounds(key)
     n = len(script.split())
     if not lo <= n <= hi:
         p.append(f"SCRIPT_WORDS {n} outside {lo}-{hi}")
@@ -100,7 +105,8 @@ def to_produce_job(job: dict) -> dict:
     return {"content_id": job["content_id"], "channel_key": job["channel_key"], "title": job["title"], "description": desc,
             "script": job["script"], "scenes": job["scenes"],
             "spec": {"sources": job["sources"], "tags": job.get("tags", []), "seo": job["seo"], "ai_disclosure": job["ai_disclosure"],
-                     "generated_by": job["generated_by"], "script_sha256": script_hash(job["script"]), "is_fixture": bool(job.get("is_fixture"))}}
+                     "generated_by": job["generated_by"], "script_sha256": script_hash(job["script"]), "is_fixture": bool(job.get("is_fixture"))},
+            **({"format": job["format"]} if job.get("format") else {})}
 
 
 def main(argv=None) -> int:

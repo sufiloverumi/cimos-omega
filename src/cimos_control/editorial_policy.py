@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 
 from . import content_dedupe as cd
 from . import content_intel as ci
+from . import duration_profile
 from . import job_spec as js
 
 POLICY_PATH = Path("omega-one/policy/editorial_policy_v1.json")
@@ -212,6 +213,8 @@ def review(job: dict, *, policy: dict, all_jobs: list[dict], evidence: dict, pro
     tier = TIER.get(key, "C")
     block, warn, fix = [], [], []
     ev = evidence.get(cid, {})
+    if not duration_profile.policy_allows(policy, job.get("format")):
+        block.append(f"FORMAT_NOT_AUTHORIZED_BY_POLICY {job.get('format')}")   # experiment formats need the owner's policy
 
     # identity and spec
     prefix = {"DAAS-FACTS": "FAC", "DAAS-TECH": "TEC", "DAAS-LUXURY": "LUX", "DAAS-BUSINESS": "BIZ", "DAAS-FINANCE": "FIN",
@@ -311,7 +314,11 @@ def review(job: dict, *, policy: dict, all_jobs: list[dict], evidence: dict, pro
         if produced.get("script_sha256") and produced["script_sha256"] != js.script_hash(job.get("script", "")):
             block.append("RENDER_SCRIPT_HASH_MISMATCH (script changed after render)")
         d = produced.get("duration_s")
-        if d is None or not 50 <= d <= 60:
+        try:
+            prof = duration_profile.profile_for(job)
+        except duration_profile.FormatUnknown as e:
+            block.append(str(e)); prof = duration_profile.PROFILES["standard"]
+        if d is None or not prof.min_s <= d <= prof.max_s:
             block.append(f"DURATION_OUT_OF_GATE {d}")
         if record:
             qa = record.get("qa") or {}
