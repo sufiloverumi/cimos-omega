@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261202-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "What a diamond cut grade means",
+  "description": "What a diamond cut grade measures, how it differs from shape, and why only round brilliants get an overall cut grade. Sources: GIA; GIA 4Cs.",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds",
+    "#DiamondCut",
+    "#FineJewelry",
+    "#Gemology"
+  ],
+  "tags": [
+    "diamond cut grade",
+    "diamond cut meaning",
+    "GIA cut scale",
+    "diamond sparkle",
+    "fine jewelry"
+  ],
+  "script": "Two diamonds can share the same weight and color, so why does one sparkle more? Very often, the answer is cut. Cut is not the same thing as shape. Shape is the outline, such as round, oval or pear. Cut describes how the facets are arranged and proportioned. GIA grades the cut of standard round brilliant diamonds on five levels, from Excellent down to Poor. A round brilliant has fifty-seven or fifty-eight facets. The grade weighs three appearance factors. Brightness is the white light reflected back. Fire is light dispersed into spectral colors. Scintillation is the sparkle and pattern of light and dark when the stone moves. Design and craftsmanship count too, through weight ratio, durability, polish and symmetry. Fancy shapes receive polish and symmetry grades, but no overall cut grade. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "Same weight, same color. Why more sparkle?",
+      "visual_intent": "hook comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Stone A",
+          "points": [
+            "Same weight",
+            "Same color"
+          ]
+        },
+        "right": {
+          "title": "Stone B",
+          "points": [
+            "Same weight",
+            "More sparkle"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Cut is not the same as shape",
+      "visual_intent": "definition contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Shape",
+          "points": [
+            "The outline",
+            "Round, oval, pear"
+          ]
+        },
+        "right": {
+          "title": "Cut",
+          "points": [
+            "Facet arrangement",
+            "Proportions"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Five cut grades, Excellent to Poor",
+      "visual_intent": "grade scale",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Excellent",
+          "Very Good",
+          "Good",
+          "Fair",
+          "Poor"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A round brilliant has 57 or 58 facets",
+      "visual_intent": "facet count",
+      "visual": {
+        "kind": "number",
+        "value": "57–58",
+        "label": "facets on a round brilliant"
+      }
+    },
+    {
+      "text": "Brightness, fire and scintillation",
+      "visual_intent": "appearance factors",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Brightness: white light",
+          "Fire: spectral colors",
+          "Scintillation: sparkle"
+        ]
+      }
+    },
+    {
+      "text": "Weight ratio, durability, polish, symmetry",
+      "visual_intent": "design factors",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Weight ratio",
+          "Durability",
+          "Polish",
+          "Symmetry"
+        ]
+      }
+    },
+    {
+      "text": "Fancy shapes: no overall cut grade",
+      "visual_intent": "scope note",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Round brilliant",
+          "points": [
+            "Overall cut grade"
+          ]
+        },
+        "right": {
+          "title": "Fancy shapes",
+          "points": [
+            "Polish and symmetry only"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gia.edu/gia-about/4Cs-Cut",
+      "title": "GIA: 4Cs Cut",
+      "supports": "Cut refers to the facet arrangement rather than shape; GIA's cut grade for standard round brilliants runs from Excellent to Poor; a round brilliant has 57 or 58 facets; seven components are assessed: brightness (total light reflected), fire (light dispersed into spectral colors), scintillation (sparkle and pattern of light and dark), weight ratio, durability, polish and symmetry.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://4cs.gia.edu/en-us/blog/gia-diamond-cut-grade-six-things-to-know/",
+      "title": "GIA 4Cs: GIA Diamond Cut Grade, six things to know",
+      "supports": "Five cut grades: Excellent, Very Good, Good, Fair, Poor; seven factors evaluated; only standard round brilliant diamonds receive an overall cut grade, while fancy shapes are evaluated for polish and symmetry only; GIA spent 15 years developing the system.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://4cs.gia.edu/en-us/blog/gia-diamond-grading-reports-understanding-diamond-cut-grades/",
+      "title": "GIA 4Cs: Understanding diamond cut grades",
+      "supports": "The overall cut grade has five levels from Excellent to Poor and applies to standard round brilliants in the D-to-Z color range; it reflects brightness, fire and scintillation plus design and craftsmanship; a round brilliant has 57 or 58 facets.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "diamond cut grade meaning"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-lux-20261202-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Cut is the least understood of the 4Cs yet drives visible sparkle, making it a high-intent luxury search topic.",
+    "hook": "Two diamonds can share the same weight and color, so why does one sparkle more?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Same weight, same color. Why more sparkle?'",
+    "cta": "Follow DAAS Luxury for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The cut-versus-shape contrast should lift early retention and comment engagement from jewelry shoppers.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 64,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

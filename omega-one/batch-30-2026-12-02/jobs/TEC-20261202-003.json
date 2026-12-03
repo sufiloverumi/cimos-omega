@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261202-003",
+  "channel_key": "DAAS-TECH",
+  "title": "Why phone batteries wear out",
+  "description": "Why lithium-ion phone batteries lose capacity over time, and which habits (heat, full charge, deep drains) speed it up. Sources: Battery University; Apple Support; The Electrochemical Society.",
+  "hashtags": [
+    "#DAASTech",
+    "#Battery",
+    "#LithiumIon",
+    "#PhoneTips"
+  ],
+  "tags": [
+    "why phone batteries wear out",
+    "phone battery",
+    "lithium-ion battery",
+    "battery health",
+    "charging tips"
+  ],
+  "script": "Why does a phone that once lasted all day now need a charger by lunch? The answer is chemistry. Inside a lithium-ion battery, a thin protective layer forms on the graphite electrode. It lets lithium ions pass, but it also traps some of them, and trapped lithium can no longer carry charge. Three stresses speed this up: charge cycles, heat, and sitting at full voltage. In one battery guide's storage estimate, a cell kept a year at full charge in mild room heat retained about eighty percent, while one stored near forty percent kept about ninety six percent. One major phone maker rates recent models to keep eighty percent of original capacity after one thousand complete cycles under ideal conditions. So avoid hot cars and constant deep drains; partial top-ups are fine. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "All-day battery now dies by lunch?",
+      "visual_intent": "Hook: battery icon draining",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "New phone",
+          "points": [
+            "Lasts all day"
+          ]
+        },
+        "right": {
+          "title": "Later",
+          "points": [
+            "Charger by lunch"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A protective layer forms on the graphite",
+      "visual_intent": "Cross-section of battery electrode",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Layer forms",
+          "Traps lithium",
+          "Less charge held"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Three stresses speed up wear",
+      "visual_intent": "Three icons",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Charge cycles",
+          "Heat",
+          "Sitting at full voltage"
+        ]
+      }
+    },
+    {
+      "text": "Stored one year at room heat",
+      "visual_intent": "Storage estimate chart",
+      "visual": {
+        "kind": "bars",
+        "title": "Capacity after a year (25°C)",
+        "items": [
+          [
+            "40% charge",
+            96
+          ],
+          [
+            "Full charge",
+            80
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Rated: eighty percent after one thousand full cycles",
+      "visual_intent": "Rating card",
+      "visual": {
+        "kind": "number",
+        "value": "80% @ 1000",
+        "label": "Capacity after complete cycles, ideal conditions"
+      }
+    },
+    {
+      "text": "Heat and full charge together are worst",
+      "visual_intent": "Phone in hot car",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Avoid hot cars",
+          "Avoid long full-charge heat"
+        ]
+      }
+    },
+    {
+      "text": "Partial top-ups are fine",
+      "visual_intent": "Phone charging briefly",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Skip constant deep drains",
+          "Top up often"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries",
+      "title": "Battery University: BU-808: How to Prolong Lithium-based Batteries",
+      "supports": "Capacity loss comes from cycling, heat and high voltage; estimated recoverable capacity after one year of storage at 25°C is 96% at 40% charge versus 80% at 100% charge (at 40°C: 85% versus 65%); holding full charge at high temperature is the worst case; partial discharges are fine and shallow discharges extend cycle life.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://support.apple.com/en-sa/106348",
+      "title": "Apple Support: About the battery and performance of iPhone 11 and later",
+      "supports": "Batteries chemically age; iPhone 15 and later batteries are designed to retain 80 percent of original capacity at 1000 complete charge cycles under ideal conditions (iPhone 14 and earlier: 80 percent at 500 cycles); exact capacity depends on use and charging.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.electrochem.org/why-your-battery-doesnt-last-forever",
+      "title": "The Electrochemical Society: Why Your Battery Doesn't Last Forever",
+      "supports": "Degradation is mainly lithium loss at the solid electrolyte interphase on the graphite negative electrode: the layer protects the graphite and lets lithium ions pass but traps some of them, so the battery holds less charge over time.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "why phone batteries wear out"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-tec-20261202-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Battery decline is a near-universal smartphone frustration with high search demand and clear, sourced habits viewers can apply.",
+    "hook": "Why does a phone that once lasted all day now need a charger by lunch?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'All-day battery now dies by lunch?'",
+    "cta": "Follow DAAS Tech for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The relatable hook plus concrete storage numbers should give strong retention and comment engagement about charging habits.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 68,
+      "originality": 60,
+      "seo_discoverability": 80,
+      "monetization_potential": 60,
+      "production_efficiency": 85
+    },
+    "opportunity_score": 72.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

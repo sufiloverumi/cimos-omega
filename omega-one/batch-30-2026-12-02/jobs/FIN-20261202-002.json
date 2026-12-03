@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261202-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "What the price-to-earnings ratio tells you",
+  "description": "What the price-to-earnings ratio measures, a hypothetical worked example, and why industry context and distortions matter. Education only, not investment advice. Sources: FINRA; Charles Schwab.",
+  "hashtags": [
+    "#PERatio",
+    "#StockValuation",
+    "#Investing101",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "price to earnings ratio",
+    "P/E ratio",
+    "earnings per share",
+    "stock valuation",
+    "investing education"
+  ],
+  "script": "Is a stock with a higher share price more expensive? Not necessarily, and the price-to-earnings ratio shows why. Divide the current share price by earnings per share, usually from the past twelve months. Take a hypothetical stock at forty-five dollars with three dollars of yearly earnings per share. Its P/E is fifteen, so buyers pay fifteen dollars for each dollar of annual earnings. FINRA notes that a company with a P/E of twenty-five costs more per dollar of earnings than one at twenty. A high ratio may reflect strong growth expectations, not just overvaluation, and averages vary widely across industries, so compare within a sector. Buybacks, one-time items and debt can distort it, and a company with negative earnings has no useful P/E. This is education, not investment advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Higher share price, more expensive stock?",
+      "visual_intent": "hook question card",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Share price",
+          "points": [
+            "What one share costs"
+          ]
+        },
+        "right": {
+          "title": "P/E ratio",
+          "points": [
+            "Price per dollar earned"
+          ]
+        }
+      }
+    },
+    {
+      "text": "P/E = share price ÷ earnings per share",
+      "visual_intent": "formula card",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "P/E = Price ÷ EPS",
+          "EPS: past 12 months"
+        ]
+      }
+    },
+    {
+      "text": "Hypothetical: $45 price, $3 earnings per share",
+      "visual_intent": "worked example formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$45 ÷ $3 = 15"
+        ]
+      }
+    },
+    {
+      "text": "$15 paid for each $1 of earnings",
+      "visual_intent": "big number result",
+      "visual": {
+        "kind": "number",
+        "value": "15×",
+        "label": "price per $1 of yearly earnings"
+      }
+    },
+    {
+      "text": "P/E of 25 versus 20",
+      "visual_intent": "bar comparison from FINRA example",
+      "visual": {
+        "kind": "bars",
+        "title": "P/E comparison",
+        "items": [
+          [
+            "Company A",
+            25
+          ],
+          [
+            "Company B",
+            20
+          ]
+        ],
+        "unit": "",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Compare within the same industry",
+      "visual_intent": "checklist of context",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Growth expectations",
+          "Industry averages",
+          "Same sector peers"
+        ]
+      }
+    },
+    {
+      "text": "Buybacks, one-time items and debt can distort",
+      "visual_intent": "limitations checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Buybacks",
+          "One-time items",
+          "Debt",
+          "Negative earnings"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.finra.org/investors/learn-to-invest/types-investments/stocks/evaluating-stocks",
+      "title": "FINRA: Evaluating stocks",
+      "supports": "P/E is current stock price divided by earnings per share (EPS) and shows how much investors pay for each dollar of earnings; a company with a P/E of 25 means investors pay more per dollar of earnings than for a company with a P/E of 20; compare P/E with the market and the company's industry because average ratios vary significantly across industries; EPS is total earnings divided by number of shares",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.schwab.com/learn/story/stock-analysis-using-pe-ratio",
+      "title": "Charles Schwab: Stock analysis using the P/E ratio",
+      "supports": "P/E is the current stock price divided by EPS over the previous 12 months (trailing P/E); forward P/E uses estimates for the next 12 months; a high P/E is sometimes read as overvaluation but strong growth expectations can justify it; P/E can be distorted by buybacks, one-time items, leverage and economic cycles; flat or negative EPS gives an N/A, and negative P/E is not useful for valuation",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is price to earnings ratio"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-fin-20261202-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "P/E is one of the most quoted valuation numbers, and a simple worked example makes it usable for beginners.",
+    "hook": "Is a stock with a higher share price more expensive?",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Higher share price, more expensive stock?'",
+    "cta": "Follow DAAS Finance for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "Challenging the price-equals-expensive assumption in the hook should lift early retention versus a definition opening.",
+    "factors": {
+      "audience_demand": 74,
+      "hook_strength": 70,
+      "retention_potential": 66,
+      "originality": 66,
+      "seo_discoverability": 78,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 71.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,648 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Markup versus margin",
+      "script": "If you add thirty percent to your cost, is your profit margin thirty percent? No, and that gap trips up many sellers. Markup is profit measured against cost. Margin is profit measured against the selling price. Suppose a product costs you forty dollars and you add a thirty percent markup. That is twelve dollars, so the price is fifty two dollars. But twelve divided by fifty two is a margin of only about twenty three percent. Penn State Extension warns this mix-up delivers less margin than planned. To hit a true thirty percent margin, divide your cost by one minus the margin. Forty divided by point seven is about fifty seven dollars and fourteen cents. So before setting any price, always ask whether the percentage is on cost or on price. Follow DAAS Business for more.",
+      "scenes": [
+        {
+          "text": "30% markup is not a 30% margin",
+          "visual_intent": "two percentages side by side",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Markup",
+              "points": [
+                "Profit ÷ cost"
+              ]
+            },
+            "right": {
+              "title": "Margin",
+              "points": [
+                "Profit ÷ price"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Markup is measured against cost",
+          "visual_intent": "markup formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Markup % = Profit ÷ Cost"
+            ]
+          }
+        },
+        {
+          "text": "Margin is measured against price",
+          "visual_intent": "margin formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Margin % = Profit ÷ Price"
+            ]
+          }
+        },
+        {
+          "text": "$40 cost + 30% markup = $52",
+          "visual_intent": "worked example",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$40 × 30% = $12",
+              "$40 + $12 = $52 price"
+            ]
+          }
+        },
+        {
+          "text": "$12 ÷ $52 ≈ 23% margin",
+          "visual_intent": "margin falls short of plan",
+          "visual": {
+            "kind": "bars",
+            "title": "Same $12 profit",
+            "items": [
+              [
+                "Markup on cost",
+                30
+              ],
+              [
+                "Margin on price",
+                23
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Target margin: cost ÷ (1 − margin)",
+          "visual_intent": "correct pricing formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Price = Cost ÷ (1 − Margin)",
+              "$40 ÷ 0.7 ≈ $57.14"
+            ]
+          }
+        },
+        {
+          "text": "Ask: percent of cost, or of price?",
+          "visual_intent": "pricing checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know your cost",
+              "Pick a target margin",
+              "Divide by 1 − margin"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://extension.psu.edu/retail-farm-market-pricing",
+          "title": "Penn State Extension: Retail farm market pricing",
+          "supports": "cost plus markup equals selling price; markup should be expressed as a percentage of the selling price; a common incorrect method adds 20% to a $1.00 cost to get $1.20, which yields only about a 16% gross margin instead of the planned 20%; the correct price for a 20% margin is $1.25",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://courses.lumenlearning.com/wm-managerialaccounting/chapter/cost-plus-pricing/",
+          "title": "Lumen Learning Managerial Accounting: Cost-plus pricing",
+          "supports": "margin is based on sales price and markup is based on cost; many companies price at cost plus a target markup; a $1,000 ring with a 57% markup sells for $1,570, which is only a 36.31% margin; margin = markup / (1 + markup)",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "markup vs margin pricing",
+      "hashtags": [
+        "#Markup",
+        "#ProfitMargin",
+        "#Pricing",
+        "#SmallBusiness",
+        "#DAASBusiness"
+      ],
+      "tags": [
+        "markup vs margin",
+        "markup",
+        "profit margin",
+        "pricing",
+        "small business pricing"
+      ],
+      "description": "Why a thirty percent markup is not a thirty percent margin, with a worked pricing example and the formula for hitting a target margin. Sources: Penn State Extension; Lumen Learning.",
+      "factors": [
+        80,
+        85,
+        80,
+        75,
+        85,
+        75,
+        95
+      ],
+      "rationale": "Markup-versus-margin confusion is a common, searchable pricing mistake with a clear worked example and direct profit impact for small sellers.",
+      "hypothesis": "The contrast hook plus a concrete twelve-dollar gap should hold viewers through the corrected formula and earn saves from small sellers.",
+      "computed": [
+        {
+          "expr": "40*30/100",
+          "states": 12,
+          "what": "hypothetical 30% markup on a $40 cost"
+        },
+        {
+          "expr": "40+12",
+          "states": 52,
+          "what": "hypothetical price after markup"
+        },
+        {
+          "expr": "12/52*100",
+          "states": 23,
+          "what": "resulting margin on price (about 23%)"
+        },
+        {
+          "expr": "40/(1-0.3)",
+          "states": 57.14,
+          "what": "price needed for a true 30% margin"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Cash versus accrual accounting",
+      "script": "Did you earn that money in December, or in January? Under cash and accrual accounting, the answer can differ. The IRS explains that under the cash method, you generally report income in the year you receive it and deduct expenses in the year you pay them. Under an accrual method, you report income when you earn it and deduct expenses when you incur them, regardless of when cash moves. Picture an eight thousand dollar job finished in late December but paid in early January. Cash accounting records it next year. Accrual accounting records it this year. Cash is simpler, but it can blur profitability, because income and the costs that produced it may land in different periods. Accrual matches them. IRS rules also limit who may use the cash method. Follow DAAS Business for more.",
+      "scenes": [
+        {
+          "text": "December or January income?",
+          "visual_intent": "calendar flip across year end",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "December",
+              "points": [
+                "Work finished"
+              ]
+            },
+            "right": {
+              "title": "January",
+              "points": [
+                "Payment received"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Cash method: when money moves",
+          "visual_intent": "cash method rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Income when received",
+              "Expenses when paid"
+            ]
+          }
+        },
+        {
+          "text": "Accrual method: when it's earned",
+          "visual_intent": "accrual method rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Income when earned",
+              "Expenses when incurred"
+            ]
+          }
+        },
+        {
+          "text": "$8,000 job: done December, paid January",
+          "visual_intent": "worked example timeline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Job done: Dec",
+              "Invoice sent",
+              "Paid: Jan"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Same job, different tax year",
+          "visual_intent": "two methods compared",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Cash",
+              "points": [
+                "Next year"
+              ]
+            },
+            "right": {
+              "title": "Accrual",
+              "points": [
+                "This year"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Accrual matches income with its costs",
+          "visual_intent": "matching principle",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Costs incurred",
+              "Income earned",
+              "Same period"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check IRS rules before choosing",
+          "visual_intent": "rule check",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Business type",
+              "Gross receipts",
+              "Inventory"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/publications/p538",
+          "title": "IRS: Publication 538, Accounting Periods and Methods",
+          "supports": "under the cash method you generally report income in the tax year you receive it and deduct expenses in the tax year you pay them; under an accrual method you generally report income in the year you earn it regardless of when payment is received and deduct expenses when incurred; certain corporations and partnerships generally cannot use the cash method unless they meet a gross receipts test, and businesses that must account for inventory face accrual rules unless a small business exception applies",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://site.extension.uga.edu/aaecext/?p=119",
+          "title": "UGA Cooperative Extension: Use accrual accounting to better gauge farm profitability",
+          "supports": "cash-basis records income when cash is received and does not count receivables, inventory or payables until cash changes hands; it can be useful for managing taxes but does not give a clear picture of financial health; accrual records transactions when incurred and matches income earned to expenses incurred",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://accountingtools.com/articles/cash-basis-vs-accrual-basis-accounting.html",
+          "title": "AccountingTools: Cash basis vs. accrual basis accounting",
+          "supports": "cash basis recognizes revenue when cash is received and expenses when cash is paid; accrual basis recognizes revenue when earned and expenses when incurred, following the matching principle and giving a more accurate picture of financial health; example: a sale made in March and paid in April is recorded in April under cash basis and March under accrual",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "cash vs accrual accounting",
+      "hashtags": [
+        "#Accounting",
+        "#Bookkeeping",
+        "#SmallBusiness",
+        "#BusinessTaxes",
+        "#DAASBusiness"
+      ],
+      "tags": [
+        "cash vs accrual accounting",
+        "cash method",
+        "accrual method",
+        "bookkeeping",
+        "small business accounting"
+      ],
+      "description": "How cash and accrual accounting record the same job in different years, and why accrual gives a clearer view of profit. Sources: IRS; UGA Cooperative Extension; AccountingTools.",
+      "factors": [
+        80,
+        80,
+        75,
+        70,
+        85,
+        75,
+        95
+      ],
+      "rationale": "Choosing an accounting method is a foundational, high-search small-business decision with direct tax timing consequences.",
+      "hypothesis": "A year-end timing example should make the abstract difference concrete and lift completion versus a definitions-only explainer.",
+      "computed": [
+        {
+          "expr": "8000*1",
+          "states": 8000,
+          "what": "hypothetical job value finished in December, paid in January"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Quarterly estimated taxes",
+      "script": "Nobody withholds tax from your business profit, so who pays it during the year? You do, through quarterly estimated taxes. The IRS says sole proprietors, partners and S corporation shareholders generally must pay estimated tax if they expect to owe one thousand dollars or more when they file. For corporations, it's five hundred dollars. The year is split into four payment periods. Payments are generally due April fifteen, June fifteen, September fifteen, and January fifteen of the next year. The periods are uneven: the June payment covers just two months. To avoid an underpayment penalty, you generally need to pay at least ninety percent of this year's tax, or one hundred percent of last year's; higher earners need more. Late payments can trigger a penalty even if you get a refund. Follow DAAS Business for more.",
+      "scenes": [
+        {
+          "text": "Who pays tax on business profit?",
+          "visual_intent": "paycheck with no withholding",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employee",
+              "points": [
+                "Tax withheld"
+              ]
+            },
+            "right": {
+              "title": "Business owner",
+              "points": [
+                "Pays estimates"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Owe $1,000 or more? Pay estimates",
+          "visual_intent": "individual threshold",
+          "visual": {
+            "kind": "number",
+            "value": "$1,000+",
+            "label": "Expected tax owed, individuals"
+          }
+        },
+        {
+          "text": "Corporations: $500 or more",
+          "visual_intent": "corporate threshold",
+          "visual": {
+            "kind": "number",
+            "value": "$500+",
+            "label": "Expected tax owed, corporations"
+          }
+        },
+        {
+          "text": "Four payment periods each year",
+          "visual_intent": "due date timeline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Apr 15",
+              "Jun 15",
+              "Sep 15",
+              "Jan 15"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The June payment covers two months",
+          "visual_intent": "uneven periods",
+          "visual": {
+            "kind": "bars",
+            "title": "Months per period",
+            "items": [
+              [
+                "Apr 15",
+                3
+              ],
+              [
+                "Jun 15",
+                2
+              ],
+              [
+                "Sep 15",
+                3
+              ],
+              [
+                "Jan 15",
+                4
+              ]
+            ],
+            "unit": "",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Pay 90% this year or 100% last year",
+          "visual_intent": "safe harbor rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "This year",
+              "points": [
+                "Pay at least 90%"
+              ]
+            },
+            "right": {
+              "title": "Last year",
+              "points": [
+                "Pay 100%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Late can mean a penalty, even with refund",
+          "visual_intent": "penalty warning",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Pay on time",
+              "Pay enough",
+              "Keep records"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
+          "title": "IRS: Estimated taxes",
+          "supports": "individuals, including sole proprietors, partners and S corporation shareholders, generally must make estimated tax payments if they expect to owe $1,000 (one thousand dollars) or more when their return is filed; corporations generally must if they expect to owe $500 (five hundred dollars) or more; the year is divided into four payment periods each with a due date; you may avoid the underpayment penalty if you paid at least 90% (ninety percent) of the current year's tax or 100% (one hundred percent) of the prior year's tax, whichever is smaller; you may owe a penalty if payments are late even if you are due a refund",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.irs.gov/faqs/estimated-tax",
+          "title": "IRS: Top frequently asked questions for estimated tax",
+          "supports": "payment periods and due dates: Jan 1 to March 31 due April 15; April 1 to May 31 (two months) due June 15; June 1 to Aug 31 due Sept 15; Sept 1 to Dec 31 due Jan 15 of the following year",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "quarterly estimated taxes business",
+      "hashtags": [
+        "#EstimatedTaxes",
+        "#SmallBusiness",
+        "#SelfEmployed",
+        "#BusinessTaxes",
+        "#DAASBusiness"
+      ],
+      "tags": [
+        "quarterly estimated taxes",
+        "estimated tax payments",
+        "self employed taxes",
+        "business taxes",
+        "underpayment penalty"
+      ],
+      "description": "Who must pay quarterly estimated taxes, when the four payments are due, and how to avoid the underpayment penalty. General information, not tax advice. Sources: IRS; IRS FAQ.",
+      "factors": [
+        85,
+        85,
+        80,
+        70,
+        85,
+        80,
+        95
+      ],
+      "rationale": "Estimated taxes are a recurring, deadline-driven pain point for new business owners with high search demand and official IRS sourcing.",
+      "hypothesis": "The uneven June period is a memorable twist that should lift retention and saves ahead of the January deadline."
+    },
+    {
+      "n": 4,
+      "title": "Employee or independent contractor",
+      "script": "Is a worker a contractor just because you call them one? No. The IRS looks at the whole relationship, not the label. It groups the evidence into three categories. Behavioral control: do you direct when, where and how the work is done? Financial control: who invests in equipment, covers expenses, and has a chance at profit or loss? Relationship of the parties: are there benefits like insurance or paid leave, and is the work ongoing? The answer matters. For employees, a business generally withholds income tax and pays Social Security, Medicare and unemployment taxes. For contractors, it generally does not. The Labor Department adds that a signed contractor agreement does not by itself make someone a contractor under federal wage law. If you are unsure, the IRS can determine status through Form SS-8. Follow DAAS Business for more.",
+      "scenes": [
+        {
+          "text": "A label doesn't decide status",
+          "visual_intent": "name tag crossed out",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Label",
+              "points": [
+                "What you call it"
+              ]
+            },
+            "right": {
+              "title": "Facts",
+              "points": [
+                "What really happens"
+              ]
+            }
+          }
+        },
+        {
+          "text": "IRS: three categories of evidence",
+          "visual_intent": "three pillars",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Behavioral control",
+              "Financial control",
+              "Relationship of the parties"
+            ]
+          }
+        },
+        {
+          "text": "Behavioral: who directs the work?",
+          "visual_intent": "instructions on when, where, how",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "When",
+              "Where",
+              "How"
+            ]
+          }
+        },
+        {
+          "text": "Financial: investment, expenses, profit or loss",
+          "visual_intent": "money flow",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Own equipment",
+              "Unreimbursed expenses",
+              "Profit or loss"
+            ]
+          }
+        },
+        {
+          "text": "Relationship: benefits and permanence",
+          "visual_intent": "ongoing relationship",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employee signals",
+              "points": [
+                "Benefits",
+                "Ongoing"
+              ]
+            },
+            "right": {
+              "title": "Contractor signals",
+              "points": [
+                "Per project",
+                "Own business"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Employees: business withholds and pays taxes",
+          "visual_intent": "tax duties compared",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employee",
+              "points": [
+                "Withholding",
+                "Payroll taxes"
+              ]
+            },
+            "right": {
+              "title": "Contractor",
+              "points": [
+                "Generally none"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Unsure? IRS Form SS-8",
+          "visual_intent": "determination request",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Gather facts",
+              "File Form SS-8",
+              "IRS decides"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/taxtopics/tc762",
+          "title": "IRS: Topic no. 762, Independent contractor vs. employee",
+          "supports": "the facts that show whether a worker is an employee or independent contractor fall into three categories: behavioral control, financial control and relationship of the parties; to have the IRS determine a specific worker's status, file Form SS-8",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/understanding-employee-vs-contractor-designation",
+          "title": "IRS: Understanding employee vs. contractor designation (FS-2017-09)",
+          "supports": "classification determines whether an employer must withhold income taxes and pay Social Security, Medicare and unemployment taxes; businesses normally do not withhold or pay taxes on payments to independent contractors; evidence includes instructions on when, where and how to work, investment in equipment, unreimbursed expenses, opportunity for profit or loss, benefits such as insurance, pension, vacation or sick pay, and whether the relationship is ongoing; status depends on all the facts",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.dol.gov/agencies/whd/fact-sheets/13-flsa-employment-relationship",
+          "title": "U.S. Department of Labor: Fact Sheet 13, Employment relationship under the FLSA",
+          "supports": "what a worker is called is not relevant; signing an independent contractor agreement does not make a worker an independent contractor under the FLSA, and receiving a 1099 does not necessarily make one a contractor; status turns on economic reality factors and the totality of the circumstances",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "employee vs independent contractor",
+      "hashtags": [
+        "#WorkerClassification",
+        "#SmallBusiness",
+        "#Payroll",
+        "#Contractors",
+        "#DAASBusiness"
+      ],
+      "tags": [
+        "employee vs independent contractor",
+        "worker classification",
+        "Form SS-8",
+        "payroll taxes",
+        "small business hiring"
+      ],
+      "description": "How the IRS weighs behavioral control, financial control and the relationship to decide whether a worker is an employee or a contractor. General information, not legal or tax advice. Sources: IRS; U.S. Department of Labor.",
+      "factors": [
+        80,
+        85,
+        75,
+        70,
+        85,
+        75,
+        95
+      ],
+      "rationale": "Worker misclassification is a costly, common small-business risk with clear official guidance from the IRS and Labor Department.",
+      "hypothesis": "The 'label versus facts' hook should resonate with owners hiring their first helpers and drive comments and shares."
+    }
+  ]
+}

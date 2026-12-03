@@ -1,0 +1,613 @@
+{
+ "channel_key": "DAAS-TECH",
+ "items": [
+  {
+   "n": 1,
+   "title": "How authenticator app codes work",
+   "script": "How can an offline app show the code your bank expects? It shares a secret, and it reads the clock. When you scan the setup QR code, your phone and the service each store the same secret key. Every thirty seconds, both sides count how many time steps have passed since a fixed starting moment. They feed that count and the secret into a keyed hash function, then trim the result to a short code, often six digits. Because both sides run identical math, the codes match without any message being sent. Servers usually accept a nearby time step to allow for clock drift, and a valid code should be accepted only once. Still, a fake login page can still trick you into typing a code, so check the web address first. Follow DAAS Tech for more.",
+   "scenes": [
+    {
+     "text": "How does an offline app know your code?",
+     "visual_intent": "Hook: phone showing a six-digit code",
+     "visual": {
+      "kind": "number",
+      "value": "6 digits",
+      "label": "Typical one-time code"
+     }
+    },
+    {
+     "text": "Setup shares one secret key",
+     "visual_intent": "QR scan stores the same key on both sides",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Scan QR",
+       "Phone stores key",
+       "Service stores key"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "A new time step every thirty seconds",
+     "visual_intent": "Clock ticking in 30-second steps",
+     "visual": {
+      "kind": "number",
+      "value": "30 s",
+      "label": "Default time step (RFC 6238)"
+     }
+    },
+    {
+     "text": "Secret plus time count become a code",
+     "visual_intent": "Hash diagram",
+     "visual": {
+      "kind": "formula",
+      "lines": [
+       "Code = HMAC(secret, time step)",
+       "then truncate to digits"
+      ]
+     }
+    },
+    {
+     "text": "Both sides compute it, nothing is sent",
+     "visual_intent": "Phone and server side by side",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Your phone",
+       "points": [
+        "Same key",
+        "Same clock"
+       ]
+      },
+      "right": {
+       "title": "The server",
+       "points": [
+        "Same key",
+        "Same clock"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Small clock drift allowed, each code used once",
+     "visual_intent": "Server checking adjacent step",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Nearby step accepted",
+       "Code accepted only once"
+      ]
+     }
+    },
+    {
+     "text": "Codes can still be phished: check the address",
+     "visual_intent": "Browser address bar highlight",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Check the web address",
+       "Never read codes to callers"
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.rfc-editor.org/rfc/rfc6238",
+     "title": "IETF RFC Editor: RFC 6238 TOTP: Time-Based One-Time Password Algorithm",
+     "supports": "Defines TOTP = HOTP(K, T), where T is the number of time steps since T0 (default the Unix epoch) with a default time step X of 30 seconds; HOTP uses HMAC-SHA-1 truncated to a short value; prover and verifier must share the same secret; recommends allowing at most one time step for network delay and a policy for clock drift; a verifier must not accept the same OTP again after a successful validation.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+     "title": "NIST: SP 800-63B Digital Identity Guidelines, Authentication",
+     "supports": "OTP authenticators hold an embedded secret used as the seed for generating OTPs, and the verifier holds the same symmetric key; output may be truncated to as few as six decimal digits; time-based OTPs have a lifetime set by expected clock drift; verifiers accept a given OTP only once; OTP authentication is not phishing-resistant.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+     "title": "FTC Consumer Advice: How To Recognize and Avoid Phishing Scams",
+     "supports": "Recommends protecting accounts with multi-factor authentication, noting that a scammer with your password would still need a second credential such as a one-time code.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "how authenticator app codes work",
+   "hashtags": [
+    "#DAASTech",
+    "#Cybersecurity",
+    "#TwoFactor",
+    "#TOTP"
+   ],
+   "tags": [
+    "how authenticator app codes work",
+    "authenticator app",
+    "TOTP",
+    "two-factor authentication",
+    "one-time codes"
+   ],
+   "description": "How authenticator apps generate matching one-time codes from a shared secret and the clock, and why you still need to check the web address. Sources: IETF RFC Editor; NIST; FTC.",
+   "factors": [
+    72,
+    74,
+    68,
+    70,
+    70,
+    55,
+    85
+   ],
+   "rationale": "Two-factor codes are used daily by most account holders, yet few viewers know how an offline app produces a matching code.",
+   "hypothesis": "A curiosity hook about offline codes should hold viewers through the explanation and drive saves from security-minded viewers."
+  },
+  {
+   "n": 2,
+   "title": "How to spot a phishing message",
+   "script": "Would you spot a fake message if its spelling were perfect? Clean grammar no longer proves anything. First, pressure: urgent or emotional language that threatens consequences if you do not act right now. Second, the request: anything asking for passwords, personal details, or payment information. Third, the link: shortened addresses, or lookalike domains with one letter swapped. Scam messages also tell familiar stories, like suspicious login attempts, a billing problem, an invoice you never ordered, a government refund, or a free prize. Legitimate companies do not text or email a link asking you to update payment details. If a message might be real, ignore its links and phone numbers. Type the company's address yourself, or contact the person another way. Then report it, delete it, and turn on multi-factor authentication. Follow DAAS Tech for more.",
+   "scenes": [
+    {
+     "text": "Perfect spelling no longer proves a message is real",
+     "visual_intent": "Hook: polished-looking email",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Old tell",
+       "points": [
+        "Typos",
+        "Bad grammar"
+       ]
+      },
+      "right": {
+       "title": "Now",
+       "points": [
+        "Clean text",
+        "Same tricks"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Sign one: urgency and threats",
+     "visual_intent": "Countdown warning",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Act now",
+       "Account will close",
+       "Dire consequences"
+      ]
+     }
+    },
+    {
+     "text": "Sign two: asks for passwords or payment",
+     "visual_intent": "Form requesting card details",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Passwords",
+       "Personal details",
+       "Payment info"
+      ]
+     }
+    },
+    {
+     "text": "Sign three: shortened or lookalike links",
+     "visual_intent": "Domain with swapped letter",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Real",
+       "points": [
+        "example.com"
+       ]
+      },
+      "right": {
+       "title": "Lookalike",
+       "points": [
+        "examp1e.com"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Familiar scam stories to watch for",
+     "visual_intent": "List of common pretexts",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Suspicious login",
+       "Billing problem",
+       "Unknown invoice",
+       "Government refund",
+       "Free prize"
+      ]
+     }
+    },
+    {
+     "text": "Verify another way, never through the message",
+     "visual_intent": "Typing address manually",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Ignore links",
+       "Type address yourself",
+       "Contact another way"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "Report, delete, turn on multi-factor",
+     "visual_intent": "Three-step finish",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Report",
+       "Delete",
+       "Enable MFA"
+      ],
+      "loop": false
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+     "title": "CISA: Recognize and Report Phishing",
+     "supports": "Signs include urgent or emotionally charged language threatening consequences, requests for personal or financial information, untrusted shortened URLs, and incorrect lookalike addresses; perfect grammar no longer rules out phishing; three tips: recognize, resist, delete; report via the report option, delete without replying or using unsubscribe links; if it might be real, do not use its links or numbers but type the address yourself or contact the person another way.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+     "title": "FTC Consumer Advice: How To Recognize and Avoid Phishing Scams",
+     "supports": "Phishing messages claim suspicious activity or log-in attempts, a problem with account or payment information, an invoice you do not recognize, a government refund, or a free coupon or prize; legitimate companies will not email or text a link to update payment information; recommends multi-factor authentication, automatic updates and backups.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://cisa.gov/avoid-phishing-attempts",
+     "title": "CISA: Avoid Phishing Attempts",
+     "supports": "Repeats recognize, resist, delete: watch for urgent language, requests for personal or financial information, shortened URLs and lookalike spellings; AI can produce emails with perfect grammar and spelling; verify through the company's own website or by contacting the person another way.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "how to spot a phishing message",
+   "hashtags": [
+    "#DAASTech",
+    "#Phishing",
+    "#Cybersecurity",
+    "#ScamAwareness"
+   ],
+   "tags": [
+    "how to spot a phishing message",
+    "phishing",
+    "phishing signs",
+    "scam emails",
+    "cybersecurity tips"
+   ],
+   "description": "Three warning signs of a phishing message, the stories scammers use, and how to verify safely now that perfect grammar proves nothing. Sources: CISA; FTC.",
+   "factors": [
+    80,
+    76,
+    66,
+    62,
+    78,
+    58,
+    88
+   ],
+   "rationale": "Phishing is the most common everyday cyber threat and official guidance just changed to note that clean grammar is no longer a reliable tell.",
+   "hypothesis": "A practical checklist format should earn above-channel-average saves and shares, since viewers forward scam advice to family."
+  },
+  {
+   "n": 3,
+   "title": "Why phone batteries wear out",
+   "script": "Why does a phone that once lasted all day now need a charger by lunch? The answer is chemistry. Inside a lithium-ion battery, a thin protective layer forms on the graphite electrode. It lets lithium ions pass, but it also traps some of them, and trapped lithium can no longer carry charge. Three stresses speed this up: charge cycles, heat, and sitting at full voltage. In one battery guide's storage estimate, a cell kept a year at full charge in mild room heat retained about eighty percent, while one stored near forty percent kept about ninety six percent. One major phone maker rates recent models to keep eighty percent of original capacity after one thousand complete cycles under ideal conditions. So avoid hot cars and constant deep drains; partial top-ups are fine. Follow DAAS Tech for more.",
+   "scenes": [
+    {
+     "text": "All-day battery now dies by lunch?",
+     "visual_intent": "Hook: battery icon draining",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "New phone",
+       "points": [
+        "Lasts all day"
+       ]
+      },
+      "right": {
+       "title": "Later",
+       "points": [
+        "Charger by lunch"
+       ]
+      }
+     }
+    },
+    {
+     "text": "A protective layer forms on the graphite",
+     "visual_intent": "Cross-section of battery electrode",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Layer forms",
+       "Traps lithium",
+       "Less charge held"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "Three stresses speed up wear",
+     "visual_intent": "Three icons",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Charge cycles",
+       "Heat",
+       "Sitting at full voltage"
+      ]
+     }
+    },
+    {
+     "text": "Stored one year at room heat",
+     "visual_intent": "Storage estimate chart",
+     "visual": {
+      "kind": "bars",
+      "title": "Capacity after a year (25°C)",
+      "items": [
+       [
+        "40% charge",
+        96
+       ],
+       [
+        "Full charge",
+        80
+       ]
+      ],
+      "unit": "%",
+      "highlight": 1
+     }
+    },
+    {
+     "text": "Rated: eighty percent after one thousand full cycles",
+     "visual_intent": "Rating card",
+     "visual": {
+      "kind": "number",
+      "value": "80% @ 1000",
+      "label": "Capacity after complete cycles, ideal conditions"
+     }
+    },
+    {
+     "text": "Heat and full charge together are worst",
+     "visual_intent": "Phone in hot car",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Avoid hot cars",
+       "Avoid long full-charge heat"
+      ]
+     }
+    },
+    {
+     "text": "Partial top-ups are fine",
+     "visual_intent": "Phone charging briefly",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Skip constant deep drains",
+       "Top up often"
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries",
+     "title": "Battery University: BU-808: How to Prolong Lithium-based Batteries",
+     "supports": "Capacity loss comes from cycling, heat and high voltage; estimated recoverable capacity after one year of storage at 25°C is 96% at 40% charge versus 80% at 100% charge (at 40°C: 85% versus 65%); holding full charge at high temperature is the worst case; partial discharges are fine and shallow discharges extend cycle life.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://support.apple.com/en-sa/106348",
+     "title": "Apple Support: About the battery and performance of iPhone 11 and later",
+     "supports": "Batteries chemically age; iPhone 15 and later batteries are designed to retain 80 percent of original capacity at 1000 complete charge cycles under ideal conditions (iPhone 14 and earlier: 80 percent at 500 cycles); exact capacity depends on use and charging.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.electrochem.org/why-your-battery-doesnt-last-forever",
+     "title": "The Electrochemical Society: Why Your Battery Doesn't Last Forever",
+     "supports": "Degradation is mainly lithium loss at the solid electrolyte interphase on the graphite negative electrode: the layer protects the graphite and lets lithium ions pass but traps some of them, so the battery holds less charge over time.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "why phone batteries wear out",
+   "hashtags": [
+    "#DAASTech",
+    "#Battery",
+    "#LithiumIon",
+    "#PhoneTips"
+   ],
+   "tags": [
+    "why phone batteries wear out",
+    "phone battery",
+    "lithium-ion battery",
+    "battery health",
+    "charging tips"
+   ],
+   "description": "Why lithium-ion phone batteries lose capacity over time, and which habits (heat, full charge, deep drains) speed it up. Sources: Battery University; Apple Support; The Electrochemical Society.",
+   "factors": [
+    82,
+    78,
+    68,
+    60,
+    80,
+    60,
+    85
+   ],
+   "rationale": "Battery decline is a near-universal smartphone frustration with high search demand and clear, sourced habits viewers can apply.",
+   "hypothesis": "The relatable hook plus concrete storage numbers should give strong retention and comment engagement about charging habits."
+  },
+  {
+   "n": 4,
+   "title": "2.4 GHz versus 5 GHz Wi-Fi",
+   "script": "Why can the same router feel fast in one room and painfully slow in another? It is broadcasting on two different radio bands. The two point four gigahertz band travels farther and gets through walls and floors better. But it is crowded: older devices, Bluetooth gadgets, and even microwave ovens share that space, and one router maker counts only eleven channels there. Typical top speed is up to one hundred megabits per second. The five gigahertz band is far quicker, reaching up to one gigabit per second, with twenty three channels and less interference. The trade-off is range, because higher frequencies lose more strength through solid objects. A simple rule: use five gigahertz near the router for streaming and calls, and two point four for distant rooms or smart-home gadgets. Follow DAAS Tech for more.",
+   "scenes": [
+    {
+     "text": "Fast in one room, slow in another?",
+     "visual_intent": "Hook: speed meter in two rooms",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Near router",
+       "points": [
+        "Fast"
+       ]
+      },
+      "right": {
+       "title": "Far room",
+       "points": [
+        "Slow"
+       ]
+      }
+     }
+    },
+    {
+     "text": "2.4 GHz reaches farther through walls",
+     "visual_intent": "Signal passing walls",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Router",
+       "Wall",
+       "Floor",
+       "Still connected"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "But 2.4 GHz is crowded",
+     "visual_intent": "Many devices sharing band",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Older devices",
+       "Bluetooth gadgets",
+       "Microwave ovens"
+      ]
+     }
+    },
+    {
+     "text": "Top speeds compared",
+     "visual_intent": "Speed bars",
+     "visual": {
+      "kind": "bars",
+      "title": "Typical max speed",
+      "items": [
+       [
+        "2.4 GHz",
+        100
+       ],
+       [
+        "5 GHz",
+        1000
+       ]
+      ],
+      "unit": "Mbps",
+      "highlight": 1
+     }
+    },
+    {
+     "text": "5 GHz: more channels, less interference",
+     "visual_intent": "Channel count",
+     "visual": {
+      "kind": "bars",
+      "title": "Channels (one router maker)",
+      "items": [
+       [
+        "2.4 GHz",
+        11
+       ],
+       [
+        "5 GHz",
+        23
+       ]
+      ],
+      "unit": "",
+      "highlight": 1
+     }
+    },
+    {
+     "text": "Trade-off: 5 GHz fades through solid objects",
+     "visual_intent": "Signal weakening at wall",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "2.4 GHz",
+       "points": [
+        "More range",
+        "Slower"
+       ]
+      },
+      "right": {
+       "title": "5 GHz",
+       "points": [
+        "Less range",
+        "Faster"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Near router: 5 GHz. Far rooms: 2.4 GHz",
+     "visual_intent": "Simple rule card",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Streaming near router: 5 GHz",
+       "Distant rooms: 2.4 GHz",
+       "Smart-home gadgets: 2.4 GHz"
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html",
+     "title": "Intel: 2.4 GHz vs. 5 GHz Wi-Fi",
+     "supports": "2.4 GHz has the longest range and wall-penetration capability, with a typical over-the-air max speed of up to 100 megabits per second (Mbps); 5 GHz can deliver up to 1 gigabit per second (Gbps); 2.4 GHz is crowded because most legacy devices use it.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.netgear.com/hub/wifi/routers/difference-2-4-ghz-5-ghz-and-6-ghz/",
+     "title": "NETGEAR: Difference Between 2.4 GHz, 5 GHz, and 6 GHz Wireless Frequencies",
+     "supports": "2.4 GHz reaches farther while higher-frequency 5 GHz signals have more difficulty penetrating walls and floors; 5 GHz transmits faster; 2.4 GHz is more prone to interference from microwaves, garage door openers and Bluetooth; 2.4 GHz has only 11 channels while 5 GHz has 23 available channels.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "2.4 GHz vs 5 GHz Wi-Fi",
+   "hashtags": [
+    "#DAASTech",
+    "#WiFi",
+    "#HomeNetwork",
+    "#TechTips"
+   ],
+   "tags": [
+    "2.4 GHz vs 5 GHz Wi-Fi",
+    "Wi-Fi bands",
+    "5 GHz Wi-Fi",
+    "router tips",
+    "home network"
+   ],
+   "description": "How the 2.4 GHz and 5 GHz Wi-Fi bands trade range for speed, and a simple rule for which to use where. Sources: Intel; NETGEAR.",
+   "factors": [
+    80,
+    72,
+    66,
+    58,
+    82,
+    58,
+    86
+   ],
+   "rationale": "Choosing a Wi-Fi band is a common, high-search home networking question with a clear practical answer.",
+   "hypothesis": "A practical rule at the end should drive saves; search traffic for the band comparison should sustain long-tail views."
+  }
+ ]
+}

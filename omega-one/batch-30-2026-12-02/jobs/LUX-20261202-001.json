@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261202-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "What the Swiss Made watch label requires",
+  "description": "What the Swiss Made label on a watch legally requires: the 60% cost rule, the Swiss movement tests, and where casing, inspection and development must happen. Sources: Swiss Federal Institute of Intellectual Property; Federation of the Swiss Watch Industry FH.",
+  "hashtags": [
+    "#DAASLuxury",
+    "#SwissMade",
+    "#Watches",
+    "#Horology",
+    "#WatchCollector"
+  ],
+  "tags": [
+    "swiss made watch",
+    "swiss made label requirements",
+    "watch regulations",
+    "horology",
+    "swiss watch industry"
+  ],
+  "script": "What does the small Swiss Made line on a watch dial legally promise? Under the revised Swiss ordinance, at least sixty percent of the manufacturing costs of the whole watch must arise in Switzerland. Before that revision, the sixty percent test applied only to the movement. The movement itself must still pass two tests. At least half of its value must come from Swiss components, and at least sixty percent of its manufacturing costs must be Swiss. The movement must be cased up in Switzerland, and the final inspection must happen there as well. Technical development of both the watch and the movement must also take place in Switzerland. So the label is a measured legal threshold, not a promise that every single screw was made in one valley. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "What does Swiss Made legally promise?",
+      "visual_intent": "title card question",
+      "visual": {
+        "kind": "number",
+        "value": "Swiss Made",
+        "label": "a legal threshold, not a slogan"
+      }
+    },
+    {
+      "text": "At least 60% of watch manufacturing costs",
+      "visual_intent": "whole-watch cost rule",
+      "visual": {
+        "kind": "number",
+        "value": "≥ 60%",
+        "label": "whole-watch costs in Switzerland"
+      }
+    },
+    {
+      "text": "Earlier, the 60% test covered only the movement",
+      "visual_intent": "before vs after revision",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "60% rule: movement only"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "60% rule: whole watch"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The movement must pass two tests",
+      "visual_intent": "movement tests",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "≥ 50% value from Swiss parts",
+          "≥ 60% costs in Switzerland"
+        ]
+      }
+    },
+    {
+      "text": "Casing and final inspection happen in Switzerland",
+      "visual_intent": "process steps",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Swiss movement",
+          "Casing up",
+          "Final inspection"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Technical development must also be Swiss",
+      "visual_intent": "development requirement",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Watch developed in Switzerland",
+          "Movement developed in Switzerland"
+        ]
+      }
+    },
+    {
+      "text": "A measured threshold, not every screw",
+      "visual_intent": "closing summary",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum Swiss share",
+        "items": [
+          [
+            "Watch costs",
+            60
+          ],
+          [
+            "Movement costs",
+            60
+          ],
+          [
+            "Movement parts value",
+            50
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ige.ch/en/law-and-policy/national-ip-law/indications-of-source/swiss-indications-of-source/industry-ordinances/revision-of-the-ordinance-on-the-use-of-swiss-for-watches",
+      "title": "Swiss Federal Institute of Intellectual Property: Revision of the ordinance on the use of 'Swiss' for watches",
+      "supports": "Revised ordinance in force 1 January 2017: at least 60% of the manufacturing costs of the complete watch must arise in Switzerland (previously the 60% rule applied only to the movement); the movement must still have at least half of its value from Swiss components and at least 60% of its manufacturing costs in Switzerland; technical development of watch and movement must take place in Switzerland; smart watches are included.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.fhs.swiss/eng/strengthening.html",
+      "title": "Federation of the Swiss Watch Industry FH: The criteria for strengthening the Swiss made label",
+      "supports": "A Swiss made watch must have a minimum of 60% Swiss value for the whole watch; incorporation of the Swiss movement, casing-up and final inspection must take place in Switzerland; a Swiss movement requires a minimum Swiss value of 60%, up from 50%; R&D and certification costs count toward Swiss value.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.fhs.swiss/eng/2016_06_24_Swissmade.html",
+      "title": "Federation of the Swiss Watch Industry FH: The Federal Council strengthens Swiss made",
+      "supports": "The revised ordinance adds that a minimum of 60% of the cost price of the watch and movement must be generated in Switzerland, and that technical development of the watch and movement must take place in Switzerland; adopted 17 June 2016, effective 1 January 2017.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "swiss made watch label requirements"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-lux-20261202-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Swiss Made is the most visible luxury watch claim, and most buyers do not know the legal criteria behind it.",
+    "hook": "What does the small Swiss Made line on a watch dial legally promise?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'What does Swiss Made legally promise?'",
+    "cta": "Follow DAAS Luxury for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A clear 'what the label really means' framing should drive above-channel-average retention through the numeric reveal in the first ten seconds.",
+    "factors": {
+      "audience_demand": 72,
+      "hook_strength": 74,
+      "retention_potential": 66,
+      "originality": 70,
+      "seo_discoverability": 74,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 70.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

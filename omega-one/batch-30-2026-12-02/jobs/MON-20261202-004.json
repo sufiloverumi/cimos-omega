@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261202-004",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Debt avalanche versus debt snowball",
+  "description": "How the debt snowball and debt avalanche methods differ, with a simple interest example. Education only. Sources: Consumer Financial Protection Bureau; Wells Fargo; Experian.",
+  "hashtags": [
+    "#DebtPayoff",
+    "#DebtSnowball",
+    "#DebtAvalanche",
+    "#TheMoneySystems"
+  ],
+  "tags": [
+    "debt avalanche versus debt snowball",
+    "debt snowball",
+    "debt avalanche",
+    "pay off debt",
+    "personal finance"
+  ],
+  "script": "Should you pay off your smallest debt first, or your most expensive one? You keep making the minimum payment on every debt, then send any extra money to one target. The snowball method targets the smallest balance, so you clear an account quickly and stay motivated. The avalanche method targets the highest interest rate, which usually costs less over time. Picture a four hundred dollar bill at zero interest and a three thousand dollar card at twenty four percent. Snowball pays the bill first. Avalanche attacks the card, which could cost around seven hundred twenty dollars a year in interest at a steady balance. The Consumer Financial Protection Bureau notes snowball may cost more in the long run. The right plan is the one you keep following. Follow The Money Systems for more.",
+  "scenes": [
+    {
+      "text": "Smallest debt first, or most expensive?",
+      "visual_intent": "two payoff paths",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Snowball",
+          "points": [
+            "Smallest balance first"
+          ]
+        },
+        "right": {
+          "title": "Avalanche",
+          "points": [
+            "Highest rate first"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Minimums on all, extra to one",
+      "visual_intent": "shared starting rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay every minimum",
+          "Extra to one target",
+          "Roll it to the next"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Snowball: quick wins, motivation",
+      "visual_intent": "small debts dropping away",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Target smallest balance",
+          "Clear an account fast",
+          "Build momentum"
+        ]
+      }
+    },
+    {
+      "text": "Avalanche: usually less interest",
+      "visual_intent": "highest rate targeted",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Target highest rate",
+          "Costliest debt first",
+          "Usually less interest"
+        ]
+      }
+    },
+    {
+      "text": "$400 at 0% vs $3,000 at 24%",
+      "visual_intent": "two hypothetical debts",
+      "visual": {
+        "kind": "bars",
+        "title": "Hypothetical debts",
+        "items": [
+          [
+            "Bill at 0%",
+            400
+          ],
+          [
+            "Card at 24%",
+            3000
+          ]
+        ],
+        "unit": "USD",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "About $720 a year in interest",
+      "visual_intent": "interest arithmetic",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$3,000 × 24% ≈ $720 a year"
+        ]
+      }
+    },
+    {
+      "text": "The right plan is one you follow",
+      "visual_intent": "closing takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "1 plan",
+        "label": "that you actually stick with"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/about-us/blog/how-reduce-your-debt",
+      "title": "CFPB: How to reduce your debt",
+      "supports": "the highest interest rate method pays off the costliest debt first; the snowball method focuses on the smallest debt while you keep making minimum payments on all debts and put extra funds toward the smallest; with snowball you may end up paying more in the long run",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://wellsfargo.com/goals-credit/smarter-credit/manage-your-debt/snowball-vs-avalanche-paydown",
+      "title": "Wells Fargo: Snowball vs. avalanche paydown",
+      "supports": "snowball pays the smallest balance first and small wins can be motivating; avalanche pays the highest interest rate first and you should pay less over time; there is no universally right choice",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.experian.com/blogs/ask-experian/avalanche-vs-snowball-which-repayment-strategy-is-best",
+      "title": "Experian: Debt Snowball vs. Debt Avalanche Method",
+      "supports": "snowball gets rid of the smallest debt first and rolls its payment to the next; avalanche directs extra money to the highest-rate debt; motivation may be harder with avalanche because the first balance can take a while to clear",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "debt avalanche versus debt snowball"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-mon-20261202-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Snowball versus avalanche is a high-demand debt payoff comparison that suits a short, two-sided explainer.",
+    "hook": "Should you pay off your smallest debt first, or your most expensive one?",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Smallest debt first, or most expensive?'",
+    "cta": "Follow The Money Systems for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The two-path contrast hook should hold viewers to the worked example and drive comments about which method they use.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 58,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

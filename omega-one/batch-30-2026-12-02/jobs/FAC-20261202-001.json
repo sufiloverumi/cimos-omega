@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261202-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why the ocean is salty",
+  "description": "Where the ocean's salt comes from, why rivers stay fresh, and why the sea is probably not getting saltier today. Sources: NOAA Ocean Service; Woods Hole Oceanographic Institution.",
+  "hashtags": [
+    "#DAASFacts",
+    "#Ocean",
+    "#Science",
+    "#EarthScience",
+    "#Shorts"
+  ],
+  "tags": [
+    "why is the ocean salty",
+    "ocean salt",
+    "seawater salinity",
+    "earth science",
+    "ocean facts"
+  ],
+  "script": "If rivers taste fresh, why is the ocean salty? Rainwater is slightly acidic, so over time it breaks down rock on land. Rivers carry dissolved minerals to the sea, an estimated four billion tons of salts every year. Openings in the seafloor add more, as heated seawater dissolves minerals from hot rock. Rivers stay fresh because rain keeps refilling them. The ocean collects everything. Water leaves by evaporation, but the salts are left behind, so they built up. Today seawater averages about thirty five parts per thousand, roughly three point five percent salt by weight. Sodium and chloride make up about eighty five percent of the dissolved ions. Here is the twist: about as much salt now settles to the seafloor as arrives, so the sea is probably not getting saltier. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "Rivers are fresh. So why is the sea salty?",
+      "visual_intent": "hook contrast card river vs ocean",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "River",
+          "points": [
+            "tastes fresh",
+            "refilled by rain"
+          ]
+        },
+        "right": {
+          "title": "Ocean",
+          "points": [
+            "salty",
+            "collects minerals"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Slightly acidic rain slowly breaks down rock",
+      "visual_intent": "rain to rock to river path",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Acidic rain",
+          "Rock breaks down",
+          "Rivers carry ions",
+          "Ocean"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Seafloor vents add dissolved minerals too",
+      "visual_intent": "hydrothermal vent source diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Seawater seeps in",
+          "Heated by hot rock",
+          "Minerals dissolve",
+          "Returns to sea"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Water evaporates. The salt stays behind.",
+      "visual_intent": "evaporation leaves salt",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Leaves",
+          "points": [
+            "water vapor"
+          ]
+        },
+        "right": {
+          "title": "Stays",
+          "points": [
+            "dissolved salts"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Average seawater: about 35 parts per thousand",
+      "visual_intent": "salinity big number",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 3.5%",
+        "label": "salt by weight (35 ‰)"
+      }
+    },
+    {
+      "text": "Sodium and chloride dominate the mix",
+      "visual_intent": "ion share bars",
+      "visual": {
+        "kind": "bars",
+        "title": "Share of dissolved ions",
+        "items": [
+          [
+            "Sodium + chloride",
+            85
+          ],
+          [
+            "Magnesium + sulfate",
+            10
+          ],
+          [
+            "Everything else",
+            5
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Salt in roughly equals salt out today",
+      "visual_intent": "balance takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Rivers deliver salts",
+          "Some settles to the seafloor",
+          "Saltiness likely stable now"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+      "title": "NOAA Ocean Service: Why is the ocean salty?",
+      "supports": "Salt comes from runoff from the land and from openings in the seafloor; slightly acidic rain erodes rocks and releases ions carried by rivers to the ocean; seawater heated in seafloor cracks picks up minerals. Average salinity is about 35 parts per thousand, about 3.5 percent of seawater weight. Chloride and sodium make up around 85 percent of dissolved ions; magnesium and sulfate another 10 percent.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://oceanservice.noaa.gov/facts/riversnotsalty.html",
+      "title": "NOAA Ocean Service: Why are rivers not salty?",
+      "supports": "Rain replenishes freshwater in rivers so they do not taste salty, while the ocean collects the salt and minerals from all the rivers flowing into it. Rivers worldwide carry an estimated four billion tons of dissolved salts to the ocean annually, and about the same tonnage is probably deposited as sediment on the ocean bottom, so the ocean is probably no longer getting saltier.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/",
+      "title": "Woods Hole Oceanographic Institution: What makes the ocean salty?",
+      "supports": "As water evaporates, salts are left behind, and because they are left behind, levels of salt in the ocean have built up over time; sodium and chloride are not taken up by organisms the way some other elements are. Seawater contains about 3.5 percent salt on average.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is the ocean salty"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-fac-20261202-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "A classic high-search curiosity question with clear official answers and an under-known twist about salt balance.",
+    "hook": "If rivers taste fresh, why is the ocean salty?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Rivers are fresh. So why is the sea salty?'",
+    "cta": "Follow DAAS Facts for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The river-versus-ocean contrast hook and the 'not getting saltier' twist should lift average view duration above the channel baseline.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 62,
+      "seo_discoverability": 85,
+      "monetization_potential": 60,
+      "production_efficiency": 90
+    },
+    "opportunity_score": 74.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}
