@@ -1,0 +1,641 @@
+{
+ "channel_key": "DAAS-LUXURY",
+ "items": [
+  {
+   "n": 1,
+   "title": "What the Swiss Made watch label requires",
+   "script": "What does the small Swiss Made line on a watch dial legally promise? Under the revised Swiss ordinance, at least sixty percent of the manufacturing costs of the whole watch must arise in Switzerland. Before that revision, the sixty percent test applied only to the movement. The movement itself must still pass two tests. At least half of its value must come from Swiss components, and at least sixty percent of its manufacturing costs must be Swiss. The movement must be cased up in Switzerland, and the final inspection must happen there as well. Technical development of both the watch and the movement must also take place in Switzerland. So the label is a measured legal threshold, not a promise that every single screw was made in one valley. Follow DAAS Luxury for more.",
+   "scenes": [
+    {
+     "text": "What does Swiss Made legally promise?",
+     "visual_intent": "title card question",
+     "visual": {
+      "kind": "number",
+      "value": "Swiss Made",
+      "label": "a legal threshold, not a slogan"
+     }
+    },
+    {
+     "text": "At least 60% of watch manufacturing costs",
+     "visual_intent": "whole-watch cost rule",
+     "visual": {
+      "kind": "number",
+      "value": "≥ 60%",
+      "label": "whole-watch costs in Switzerland"
+     }
+    },
+    {
+     "text": "Earlier, the 60% test covered only the movement",
+     "visual_intent": "before vs after revision",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Before",
+       "points": [
+        "60% rule: movement only"
+       ]
+      },
+      "right": {
+       "title": "Now",
+       "points": [
+        "60% rule: whole watch"
+       ]
+      }
+     }
+    },
+    {
+     "text": "The movement must pass two tests",
+     "visual_intent": "movement tests",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "≥ 50% value from Swiss parts",
+       "≥ 60% costs in Switzerland"
+      ]
+     }
+    },
+    {
+     "text": "Casing and final inspection happen in Switzerland",
+     "visual_intent": "process steps",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Swiss movement",
+       "Casing up",
+       "Final inspection"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "Technical development must also be Swiss",
+     "visual_intent": "development requirement",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Watch developed in Switzerland",
+       "Movement developed in Switzerland"
+      ]
+     }
+    },
+    {
+     "text": "A measured threshold, not every screw",
+     "visual_intent": "closing summary",
+     "visual": {
+      "kind": "bars",
+      "title": "Minimum Swiss share",
+      "items": [
+       [
+        "Watch costs",
+        60
+       ],
+       [
+        "Movement costs",
+        60
+       ],
+       [
+        "Movement parts value",
+        50
+       ]
+      ],
+      "unit": "%",
+      "highlight": 0
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ige.ch/en/law-and-policy/national-ip-law/indications-of-source/swiss-indications-of-source/industry-ordinances/revision-of-the-ordinance-on-the-use-of-swiss-for-watches",
+     "title": "Swiss Federal Institute of Intellectual Property: Revision of the ordinance on the use of 'Swiss' for watches",
+     "supports": "Revised ordinance in force 1 January 2017: at least 60% of the manufacturing costs of the complete watch must arise in Switzerland (previously the 60% rule applied only to the movement); the movement must still have at least half of its value from Swiss components and at least 60% of its manufacturing costs in Switzerland; technical development of watch and movement must take place in Switzerland; smart watches are included.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.fhs.swiss/eng/strengthening.html",
+     "title": "Federation of the Swiss Watch Industry FH: The criteria for strengthening the Swiss made label",
+     "supports": "A Swiss made watch must have a minimum of 60% Swiss value for the whole watch; incorporation of the Swiss movement, casing-up and final inspection must take place in Switzerland; a Swiss movement requires a minimum Swiss value of 60%, up from 50%; R&D and certification costs count toward Swiss value.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.fhs.swiss/eng/2016_06_24_Swissmade.html",
+     "title": "Federation of the Swiss Watch Industry FH: The Federal Council strengthens Swiss made",
+     "supports": "The revised ordinance adds that a minimum of 60% of the cost price of the watch and movement must be generated in Switzerland, and that technical development of the watch and movement must take place in Switzerland; adopted 17 June 2016, effective 1 January 2017.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "swiss made watch label requirements",
+   "hashtags": [
+    "#DAASLuxury",
+    "#SwissMade",
+    "#Watches",
+    "#Horology",
+    "#WatchCollector"
+   ],
+   "tags": [
+    "swiss made watch",
+    "swiss made label requirements",
+    "watch regulations",
+    "horology",
+    "swiss watch industry"
+   ],
+   "description": "What the Swiss Made label on a watch legally requires: the 60% cost rule, the Swiss movement tests, and where casing, inspection and development must happen. Sources: Swiss Federal Institute of Intellectual Property; Federation of the Swiss Watch Industry FH.",
+   "factors": [
+    72,
+    74,
+    66,
+    70,
+    74,
+    62,
+    88
+   ],
+   "rationale": "Swiss Made is the most visible luxury watch claim, and most buyers do not know the legal criteria behind it.",
+   "hypothesis": "A clear 'what the label really means' framing should drive above-channel-average retention through the numeric reveal in the first ten seconds.",
+   "computed": []
+  },
+  {
+   "n": 2,
+   "title": "How gold karats measure purity",
+   "script": "Is eighteen karat gold mostly gold, or mostly something else? The answer is a simple fraction. Karats measure gold in twenty-four parts. Twenty-four karat gold is typically around ninety-nine point nine percent pure. Eighteen karat means eighteen parts gold out of twenty-four, which is seventy-five percent gold and twenty-five percent other metals. Ten karat gold is only about forty-two percent gold, with roughly fifty-eight percent other metals. In the United States, the Federal Trade Commission jewelry guides say the word gold on its own implies fine, twenty-four karat gold throughout, so any alloy should carry its karat mark. Federal stamping law also limits how far a marked gold piece may fall below its stated fineness, measured in thousandths. So read a karat stamp as a fraction of twenty-four, not as a rank. Follow DAAS Luxury for more.",
+   "scenes": [
+    {
+     "text": "Is 18K gold mostly gold?",
+     "visual_intent": "hook question",
+     "visual": {
+      "kind": "number",
+      "value": "18K",
+      "label": "how much is gold?"
+     }
+    },
+    {
+     "text": "Karats are measured in 24ths",
+     "visual_intent": "fraction rule",
+     "visual": {
+      "kind": "formula",
+      "lines": [
+       "Gold share = karat ÷ 24"
+      ]
+     }
+    },
+    {
+     "text": "24K is about 99.9% pure",
+     "visual_intent": "pure gold reference",
+     "visual": {
+      "kind": "number",
+      "value": "≈ 99.9%",
+      "label": "24 karat gold"
+     }
+    },
+    {
+     "text": "18K is 75% gold, 25% other metals",
+     "visual_intent": "18k breakdown",
+     "visual": {
+      "kind": "formula",
+      "lines": [
+       "18 ÷ 24 = 75% gold",
+       "6 ÷ 24 = 25% other"
+      ]
+     }
+    },
+    {
+     "text": "10K is about 42% gold",
+     "visual_intent": "karat comparison",
+     "visual": {
+      "kind": "bars",
+      "title": "Gold content",
+      "items": [
+       [
+        "24K",
+        99.9
+       ],
+       [
+        "18K",
+        75
+       ],
+       [
+        "10K",
+        42
+       ]
+      ],
+      "unit": "%",
+      "highlight": 2
+     }
+    },
+    {
+     "text": "FTC: plain 'gold' implies 24 karat",
+     "visual_intent": "labeling rule",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "'Gold' alone implies 24K",
+       "Alloys carry a karat mark",
+       "Stamping law sets tolerances"
+      ]
+     }
+    },
+    {
+     "text": "Read the stamp as a fraction",
+     "visual_intent": "closing",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Read karat stamp",
+       "Divide by 24",
+       "Know gold share"
+      ],
+      "loop": false
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.mint.ca/en/lets-talk-bullion/what-are-gold-karats",
+     "title": "Royal Canadian Mint: What are gold karats?",
+     "supports": "Karats are measured in 24ths; 24-karat gold is typically around 99.9% pure; 18-karat gold is 18/24 (75%) gold and 6/24 (25%) other metals; 10-karat gold is about 42% gold and 58% other metals.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23",
+     "title": "eCFR (FTC): 16 CFR Part 23, Guides for the Jewelry, Precious Metals, and Pewter Industries",
+     "supports": "Section 23.3 says it is unfair or deceptive to use the unqualified word 'Gold' for a product not composed throughout of fine (24 karat) gold; alloys may be described with a karat designation such as '14 Karat Gold'; markings are subject to the tolerances of the National Stamping Act.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/15/295",
+     "title": "Cornell LII: 15 U.S. Code § 295, gold articles fineness tolerances",
+     "supports": "For gold articles marked with a fineness, actual fineness may not be less than the marked fineness by more than three one-thousandth parts; when tested with solder, the allowed deviation is three one-thousandths for watchcases and flatware and seven one-thousandth parts for other articles.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "gold karats purity explained",
+   "hashtags": [
+    "#DAASLuxury",
+    "#Gold",
+    "#FineJewelry",
+    "#Jewelry",
+    "#GoldKarat"
+   ],
+   "tags": [
+    "gold karats",
+    "gold purity",
+    "18k gold",
+    "karat explained",
+    "fine jewelry"
+   ],
+   "description": "How gold karats measure purity in 24ths, what 24K, 18K and 10K contain, and how US rules govern gold markings. Sources: Royal Canadian Mint; FTC Jewelry Guides (eCFR); Cornell LII.",
+   "factors": [
+    80,
+    72,
+    68,
+    62,
+    82,
+    66,
+    90
+   ],
+   "rationale": "Karat purity is a high-search, evergreen jewelry question with clear official sourcing.",
+   "hypothesis": "The fraction reveal in the first scenes should keep viewers through the comparison bar chart and attract steady search traffic.",
+   "computed": [
+    {
+     "expr": "18/24*100",
+     "states": 75,
+     "what": "share of gold in 18 karat"
+    },
+    {
+     "expr": "6/24*100",
+     "states": 25,
+     "what": "share of other metals in 18 karat"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "What a diamond cut grade means",
+   "script": "Two diamonds can share the same weight and color, so why does one sparkle more? Very often, the answer is cut. Cut is not the same thing as shape. Shape is the outline, such as round, oval or pear. Cut describes how the facets are arranged and proportioned. GIA grades the cut of standard round brilliant diamonds on five levels, from Excellent down to Poor. A round brilliant has fifty-seven or fifty-eight facets. The grade weighs three appearance factors. Brightness is the white light reflected back. Fire is light dispersed into spectral colors. Scintillation is the sparkle and pattern of light and dark when the stone moves. Design and craftsmanship count too, through weight ratio, durability, polish and symmetry. Fancy shapes receive polish and symmetry grades, but no overall cut grade. Follow DAAS Luxury for more.",
+   "scenes": [
+    {
+     "text": "Same weight, same color. Why more sparkle?",
+     "visual_intent": "hook comparison",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Stone A",
+       "points": [
+        "Same weight",
+        "Same color"
+       ]
+      },
+      "right": {
+       "title": "Stone B",
+       "points": [
+        "Same weight",
+        "More sparkle"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Cut is not the same as shape",
+     "visual_intent": "definition contrast",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Shape",
+       "points": [
+        "The outline",
+        "Round, oval, pear"
+       ]
+      },
+      "right": {
+       "title": "Cut",
+       "points": [
+        "Facet arrangement",
+        "Proportions"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Five cut grades, Excellent to Poor",
+     "visual_intent": "grade scale",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Excellent",
+       "Very Good",
+       "Good",
+       "Fair",
+       "Poor"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "A round brilliant has 57 or 58 facets",
+     "visual_intent": "facet count",
+     "visual": {
+      "kind": "number",
+      "value": "57–58",
+      "label": "facets on a round brilliant"
+     }
+    },
+    {
+     "text": "Brightness, fire and scintillation",
+     "visual_intent": "appearance factors",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Brightness: white light",
+       "Fire: spectral colors",
+       "Scintillation: sparkle"
+      ]
+     }
+    },
+    {
+     "text": "Weight ratio, durability, polish, symmetry",
+     "visual_intent": "design factors",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Weight ratio",
+       "Durability",
+       "Polish",
+       "Symmetry"
+      ]
+     }
+    },
+    {
+     "text": "Fancy shapes: no overall cut grade",
+     "visual_intent": "scope note",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Round brilliant",
+       "points": [
+        "Overall cut grade"
+       ]
+      },
+      "right": {
+       "title": "Fancy shapes",
+       "points": [
+        "Polish and symmetry only"
+       ]
+      }
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.gia.edu/gia-about/4Cs-Cut",
+     "title": "GIA: 4Cs Cut",
+     "supports": "Cut refers to the facet arrangement rather than shape; GIA's cut grade for standard round brilliants runs from Excellent to Poor; a round brilliant has 57 or 58 facets; seven components are assessed: brightness (total light reflected), fire (light dispersed into spectral colors), scintillation (sparkle and pattern of light and dark), weight ratio, durability, polish and symmetry.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://4cs.gia.edu/en-us/blog/gia-diamond-cut-grade-six-things-to-know/",
+     "title": "GIA 4Cs: GIA Diamond Cut Grade, six things to know",
+     "supports": "Five cut grades: Excellent, Very Good, Good, Fair, Poor; seven factors evaluated; only standard round brilliant diamonds receive an overall cut grade, while fancy shapes are evaluated for polish and symmetry only; GIA spent 15 years developing the system.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://4cs.gia.edu/en-us/blog/gia-diamond-grading-reports-understanding-diamond-cut-grades/",
+     "title": "GIA 4Cs: Understanding diamond cut grades",
+     "supports": "The overall cut grade has five levels from Excellent to Poor and applies to standard round brilliants in the D-to-Z color range; it reflects brightness, fire and scintillation plus design and craftsmanship; a round brilliant has 57 or 58 facets.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "diamond cut grade meaning",
+   "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds",
+    "#DiamondCut",
+    "#FineJewelry",
+    "#Gemology"
+   ],
+   "tags": [
+    "diamond cut grade",
+    "diamond cut meaning",
+    "GIA cut scale",
+    "diamond sparkle",
+    "fine jewelry"
+   ],
+   "description": "What a diamond cut grade measures, how it differs from shape, and why only round brilliants get an overall cut grade. Sources: GIA; GIA 4Cs.",
+   "factors": [
+    78,
+    76,
+    70,
+    64,
+    80,
+    70,
+    88
+   ],
+   "rationale": "Cut is the least understood of the 4Cs yet drives visible sparkle, making it a high-intent luxury search topic.",
+   "hypothesis": "The cut-versus-shape contrast should lift early retention and comment engagement from jewelry shoppers.",
+   "computed": []
+  },
+  {
+   "n": 4,
+   "title": "Why Champagne is more than sparkling wine",
+   "script": "Every Champagne is a sparkling wine, so why isn't every sparkling wine Champagne? The answer is written into French appellation rules. The grapes must come from a strictly defined area, and only authorized grape varieties are allowed. Yields per hectare are limited and set each year before harvest. The bubbles must come from a second fermentation inside the bottle itself. Non-vintage Champagne needs at least fifteen months of cellar ageing, and vintage Champagne needs at least thirty-six months, which is three years. In the United States, Champagne is listed among the semi-generic wine names restricted under an agreement with the European Union. Older American labels were grandfathered, but new brands cannot use the name on wine from outside the Union. So Champagne names a protected place and process, not a style. Follow DAAS Luxury for more.",
+   "scenes": [
+    {
+     "text": "Why isn't all sparkling wine Champagne?",
+     "visual_intent": "hook question",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Sparkling wine",
+       "points": [
+        "Any region"
+       ]
+      },
+      "right": {
+       "title": "Champagne",
+       "points": [
+        "Protected appellation"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Grapes from a strictly defined area",
+     "visual_intent": "area rule",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Defined geographic area",
+       "Authorized varieties only",
+       "Yields set each year"
+      ]
+     }
+    },
+    {
+     "text": "Second fermentation inside the bottle",
+     "visual_intent": "process",
+     "visual": {
+      "kind": "flow",
+      "steps": [
+       "Base wine",
+       "Bottled",
+       "Second fermentation",
+       "Bubbles"
+      ],
+      "loop": false
+     }
+    },
+    {
+     "text": "Non-vintage: at least 15 months",
+     "visual_intent": "aging minimums",
+     "visual": {
+      "kind": "bars",
+      "title": "Minimum cellar ageing",
+      "items": [
+       [
+        "Non-vintage",
+        15
+       ],
+       [
+        "Vintage",
+        36
+       ]
+      ],
+      "unit": " mo",
+      "highlight": -1
+     }
+    },
+    {
+     "text": "Vintage: at least 36 months",
+     "visual_intent": "vintage rule",
+     "visual": {
+      "kind": "number",
+      "value": "36 mo",
+      "label": "minimum for vintage Champagne"
+     }
+    },
+    {
+     "text": "US: a restricted semi-generic name",
+     "visual_intent": "US labeling",
+     "visual": {
+      "kind": "compare",
+      "left": {
+       "title": "Grandfathered",
+       "points": [
+        "Older existing brands"
+       ]
+      },
+      "right": {
+       "title": "New brands",
+       "points": [
+        "Name not allowed"
+       ]
+      }
+     }
+    },
+    {
+     "text": "A protected place and process",
+     "visual_intent": "closing",
+     "visual": {
+      "kind": "checklist",
+      "items": [
+       "Place",
+       "Process",
+       "Time"
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.champagne.education/sites/default/files/2026-08/Factsheet%20-%20The%20Champagne%20Appellation%20%28AOC%29.pdf",
+     "title": "Champagne Education (Comité Champagne): Factsheet, The Champagne Appellation (AOC)",
+     "supports": "AOC Champagne requires a strictly defined geographical area, authorised grape varieties, yields per hectare limited and set each year before harvest, limited pressing yields, second fermentation in the bottle (prise de mousse), and cellar ageing of at least 15 months for non-vintage and at least 36 months (3 years) for vintage.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://champagne.education/sites/default/files/2024-05/Factsheet-Presentation-AOC-Champagne-EN.pdf",
+     "title": "Champagne Education (Comité Champagne): Factsheet, Presentation of AOC Champagne",
+     "supports": "The 1936 decree recognised AOC Champagne; second fermentation in the bottle is required; cellar ageing minimums are 15 months for non-vintage and 36 months (3 years) for vintage.",
+     "retrieved_on": "2026-12-02"
+    },
+    {
+     "url": "https://www.ttb.gov/public-information/industry-circulars/archives/2006/06-01",
+     "title": "TTB: Industry Circular 2006-01, semi-generic wine names",
+     "supports": "Lists Champagne (France) among semi-generic names; under the US-EC agreement of March 10, 2006, non-EU wine may continue to use such a name only on labels bearing the same brand name as a label approved before that date, and must show the true place of origin.",
+     "retrieved_on": "2026-12-02"
+    }
+   ],
+   "primary_query": "champagne vs sparkling wine rules",
+   "hashtags": [
+    "#DAASLuxury",
+    "#Champagne",
+    "#SparklingWine",
+    "#Wine",
+    "#Sommelier"
+   ],
+   "tags": [
+    "champagne vs sparkling wine",
+    "champagne rules",
+    "champagne appellation",
+    "sparkling wine",
+    "wine labels"
+   ],
+   "description": "Why only some sparkling wine can be called Champagne: the defined area, bottle fermentation, minimum ageing, and US label limits. Sources: Comité Champagne (Champagne Education); TTB.",
+   "factors": [
+    82,
+    78,
+    68,
+    64,
+    84,
+    68,
+    88
+   ],
+   "rationale": "Champagne versus sparkling wine is a perennial, high-volume luxury question with authoritative primary sources.",
+   "hypothesis": "The everyday-confusion hook should earn strong viewed-versus-swiped rates, especially around holiday season.",
+   "computed": [
+    {
+     "expr": "36/12",
+     "states": 3,
+     "what": "months to years for vintage minimum"
+    }
+   ]
+  }
+ ]
+}

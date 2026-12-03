@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261202-004",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Why Champagne is more than sparkling wine",
+  "description": "Why only some sparkling wine can be called Champagne: the defined area, bottle fermentation, minimum ageing, and US label limits. Sources: Comité Champagne (Champagne Education); TTB.",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Champagne",
+    "#SparklingWine",
+    "#Wine",
+    "#Sommelier"
+  ],
+  "tags": [
+    "champagne vs sparkling wine",
+    "champagne rules",
+    "champagne appellation",
+    "sparkling wine",
+    "wine labels"
+  ],
+  "script": "Every Champagne is a sparkling wine, so why isn't every sparkling wine Champagne? The answer is written into French appellation rules. The grapes must come from a strictly defined area, and only authorized grape varieties are allowed. Yields per hectare are limited and set each year before harvest. The bubbles must come from a second fermentation inside the bottle itself. Non-vintage Champagne needs at least fifteen months of cellar ageing, and vintage Champagne needs at least thirty-six months, which is three years. In the United States, Champagne is listed among the semi-generic wine names restricted under an agreement with the European Union. Older American labels were grandfathered, but new brands cannot use the name on wine from outside the Union. So Champagne names a protected place and process, not a style. Follow DAAS Luxury for more.",
+  "scenes": [
+    {
+      "text": "Why isn't all sparkling wine Champagne?",
+      "visual_intent": "hook question",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sparkling wine",
+          "points": [
+            "Any region"
+          ]
+        },
+        "right": {
+          "title": "Champagne",
+          "points": [
+            "Protected appellation"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Grapes from a strictly defined area",
+      "visual_intent": "area rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Defined geographic area",
+          "Authorized varieties only",
+          "Yields set each year"
+        ]
+      }
+    },
+    {
+      "text": "Second fermentation inside the bottle",
+      "visual_intent": "process",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Base wine",
+          "Bottled",
+          "Second fermentation",
+          "Bubbles"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Non-vintage: at least 15 months",
+      "visual_intent": "aging minimums",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum cellar ageing",
+        "items": [
+          [
+            "Non-vintage",
+            15
+          ],
+          [
+            "Vintage",
+            36
+          ]
+        ],
+        "unit": " mo",
+        "highlight": -1
+      }
+    },
+    {
+      "text": "Vintage: at least 36 months",
+      "visual_intent": "vintage rule",
+      "visual": {
+        "kind": "number",
+        "value": "36 mo",
+        "label": "minimum for vintage Champagne"
+      }
+    },
+    {
+      "text": "US: a restricted semi-generic name",
+      "visual_intent": "US labeling",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Grandfathered",
+          "points": [
+            "Older existing brands"
+          ]
+        },
+        "right": {
+          "title": "New brands",
+          "points": [
+            "Name not allowed"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A protected place and process",
+      "visual_intent": "closing",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Place",
+          "Process",
+          "Time"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.champagne.education/sites/default/files/2026-08/Factsheet%20-%20The%20Champagne%20Appellation%20%28AOC%29.pdf",
+      "title": "Champagne Education (Comité Champagne): Factsheet, The Champagne Appellation (AOC)",
+      "supports": "AOC Champagne requires a strictly defined geographical area, authorised grape varieties, yields per hectare limited and set each year before harvest, limited pressing yields, second fermentation in the bottle (prise de mousse), and cellar ageing of at least 15 months for non-vintage and at least 36 months (3 years) for vintage.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://champagne.education/sites/default/files/2024-05/Factsheet-Presentation-AOC-Champagne-EN.pdf",
+      "title": "Champagne Education (Comité Champagne): Factsheet, Presentation of AOC Champagne",
+      "supports": "The 1936 decree recognised AOC Champagne; second fermentation in the bottle is required; cellar ageing minimums are 15 months for non-vintage and 36 months (3 years) for vintage.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.ttb.gov/public-information/industry-circulars/archives/2006/06-01",
+      "title": "TTB: Industry Circular 2006-01, semi-generic wine names",
+      "supports": "Lists Champagne (France) among semi-generic names; under the US-EC agreement of March 10, 2006, non-EU wine may continue to use such a name only on labels bearing the same brand name as a label approved before that date, and must show the true place of origin.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "champagne vs sparkling wine rules"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-lux-20261202-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Champagne versus sparkling wine is a perennial, high-volume luxury question with authoritative primary sources.",
+    "hook": "Every Champagne is a sparkling wine, so why isn't every sparkling wine Champagne?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Why isn't all sparkling wine Champagne?'",
+    "cta": "Follow DAAS Luxury for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The everyday-confusion hook should earn strong viewed-versus-swiped rates, especially around holiday season.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 68,
+      "originality": 64,
+      "seo_discoverability": 84,
+      "monetization_potential": 68,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 74.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

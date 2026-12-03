@@ -1,0 +1,651 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Credit utilization explained",
+      "script": "Why can paying on time still leave your credit score lower than expected? Your balances may be eating your available credit. Credit utilization is your total card balances divided by your total credit limits. The Consumer Financial Protection Bureau says keeping it under thirty percent shows lenders you have room to spare. Two cards with limits of three thousand and five thousand dollars give you eight thousand in total credit. Carry a balance of two thousand four hundred dollars, and you are at thirty percent. Now close the larger card while keeping the same balance. Utilization jumps to eighty percent. Timing matters, because issuers usually report the balance on your statement, not the day you pay. Paying down before the statement closes keeps the reported number lower. Follow The Money Systems for more.",
+      "scenes": [
+        {
+          "text": "On-time payments, but a lower score?",
+          "visual_intent": "question card about credit score",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Paid on time",
+              "points": [
+                "Good habit"
+              ]
+            },
+            "right": {
+              "title": "High balances",
+              "points": [
+                "Can still weigh on score"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Utilization = balances ÷ limits",
+          "visual_intent": "utilization formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Utilization = balances ÷ limits",
+              "× 100 for a percentage"
+            ]
+          }
+        },
+        {
+          "text": "CFPB: keep it under 30%",
+          "visual_intent": "threshold number card",
+          "visual": {
+            "kind": "number",
+            "value": "< 30%",
+            "label": "CFPB guidance on utilization"
+          }
+        },
+        {
+          "text": "$3,000 + $5,000 limits = $8,000",
+          "visual_intent": "two card limits added",
+          "visual": {
+            "kind": "bars",
+            "title": "Credit limits",
+            "items": [
+              [
+                "Card A",
+                3000
+              ],
+              [
+                "Card B",
+                5000
+              ],
+              [
+                "Total",
+                8000
+              ]
+            ],
+            "unit": "USD",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "$2,400 balance = 30% utilization",
+          "visual_intent": "worked utilization arithmetic",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$2,400 ÷ $8,000 = 30%"
+            ]
+          }
+        },
+        {
+          "text": "Close the bigger card: 80%",
+          "visual_intent": "before and after closing a card",
+          "visual": {
+            "kind": "bars",
+            "title": "Utilization",
+            "items": [
+              [
+                "Both cards open",
+                30
+              ],
+              [
+                "Larger card closed",
+                80
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Pay before the statement closes",
+          "visual_intent": "reporting timing flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pay down balance",
+              "Statement closes",
+              "Lower balance reported"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/",
+          "title": "CFPB: Credit score myths that might be holding you back from improving your credit",
+          "supports": "part of your score depends on credit used versus credit available; get the ratio by dividing total credit card balances by credit limits; keeping utilization under 30 percent shows lenders you have available credit; closing cards while holding the same balance raises the percentage of total limit used",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/will-paying-off-my-credit-card-balance-every-month-improve-my-score-en-1293/",
+          "title": "CFPB: Will paying off my credit card balance every month improve my credit score?",
+          "supports": "lenders compare the balance you owe to your available credit; do not get close to your limit; if your score is calculated on a day you have a high balance, that can affect your score",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://experian.com/blogs/ask-experian/credit-education/score-basics/credit-utilization-rate/",
+          "title": "Experian: What Is a Credit Utilization Rate?",
+          "supports": "divide total revolving balances by total credit limits and multiply by 100; around 30 percent the negative effect becomes more pronounced; issuers generally report balances at the end of each statement period, so paying before the statement closes may lower the reported balance",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "credit utilization explained",
+      "hashtags": [
+        "#CreditScore",
+        "#CreditUtilization",
+        "#PersonalFinance",
+        "#TheMoneySystems"
+      ],
+      "tags": [
+        "credit utilization explained",
+        "credit utilization ratio",
+        "credit score",
+        "credit card balance",
+        "personal finance"
+      ],
+      "description": "How credit utilization is calculated, why closing a card can raise it, and why statement timing matters. Education only. Sources: Consumer Financial Protection Bureau; Experian.",
+      "factors": [
+        82,
+        74,
+        70,
+        64,
+        80,
+        72,
+        88
+      ],
+      "rationale": "Credit utilization is a high-search, often misunderstood score factor that fits the channel's household credit focus.",
+      "hypothesis": "The close-a-card twist (thirty to eighty percent) should lift retention past the midpoint versus a definition-only explainer.",
+      "computed": [
+        {
+          "expr": "3000+5000",
+          "states": 8000,
+          "what": "hypothetical combined credit limit"
+        },
+        {
+          "expr": "2400/8000*100",
+          "states": 30,
+          "what": "utilization with both cards open"
+        },
+        {
+          "expr": "2400/3000*100",
+          "states": 80,
+          "what": "utilization after closing the larger card"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "FDIC insurance ownership categories",
+      "script": "Is all your money protected if your bank fails? Up to a limit, set by how accounts are owned. The FDIC insures deposits up to two hundred fifty thousand dollars per depositor, per insured bank, for each ownership category. Single accounts at the same bank are added together. Say you hold one hundred eighty thousand dollars in savings and a one hundred twenty thousand dollar certificate of deposit, both in your name. That totals three hundred thousand dollars, so fifty thousand dollars sits above the limit. A joint account is a separate category, covered up to two hundred fifty thousand dollars per co-owner. Stocks, bonds, mutual funds and crypto are not deposits, so FDIC insurance does not cover them. Confirm your bank with the FDIC BankFind tool. Follow The Money Systems for more.",
+      "scenes": [
+        {
+          "text": "Is all your money insured?",
+          "visual_intent": "question card over bank deposit",
+          "visual": {
+            "kind": "number",
+            "value": "$250,000",
+            "label": "standard FDIC insurance amount"
+          }
+        },
+        {
+          "text": "Per depositor, per bank, per ownership category",
+          "visual_intent": "three-part rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Per depositor",
+              "Per insured bank",
+              "Per ownership category"
+            ]
+          }
+        },
+        {
+          "text": "Your single accounts at one bank are combined",
+          "visual_intent": "accounts adding together",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Savings",
+              "CD",
+              "One single-account total"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$180,000 savings + $120,000 CD",
+          "visual_intent": "worked aggregation example",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$180,000 + $120,000 = $300,000",
+              "$300,000 − $250,000 = $50,000"
+            ]
+          }
+        },
+        {
+          "text": "$50,000 above the limit",
+          "visual_intent": "insured versus uninsured bars",
+          "visual": {
+            "kind": "bars",
+            "title": "Single-account deposits",
+            "items": [
+              [
+                "Insured",
+                250000
+              ],
+              [
+                "Uninsured",
+                50000
+              ]
+            ],
+            "unit": "USD",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Joint accounts: a separate category",
+          "visual_intent": "single versus joint comparison",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Single",
+              "points": [
+                "Up to $250,000 per owner"
+              ]
+            },
+            "right": {
+              "title": "Joint",
+              "points": [
+                "Up to $250,000 per co-owner"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Stocks, bonds, funds, crypto: not covered",
+          "visual_intent": "not-insured checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Stocks",
+              "Bonds",
+              "Mutual funds",
+              "Crypto assets"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance",
+          "title": "FDIC: Deposit Insurance at a Glance",
+          "supports": "the standard insurance amount is $250,000 per depositor, per insured bank, for each account ownership category; categories include single and joint accounts; joint accounts are covered at $250,000 per co-owner; stocks, bonds, mutual funds and crypto assets are not FDIC-insured",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.fdic.gov/deposit/diguidebankers/single-accounts.html",
+          "title": "FDIC: Financial Institution Employee's Guide to Deposit Insurance, Single Accounts",
+          "supports": "all single accounts owned by the same depositor at the same bank are added together and insured up to $250,000; example of savings, a sole proprietorship account and a CD totaling $280,000 with only $250,000 insured",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+          "title": "FDIC: Understanding Deposit Insurance",
+          "supports": "FDIC insures deposits to at least $250,000 per depositor, per ownership category at each FDIC-insured bank; make sure your bank is FDIC-insured using the BankFind Suite search tool",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "fdic insurance ownership categories",
+      "hashtags": [
+        "#FDIC",
+        "#Banking",
+        "#Savings",
+        "#TheMoneySystems"
+      ],
+      "tags": [
+        "fdic insurance ownership categories",
+        "fdic insurance limit",
+        "deposit insurance",
+        "joint account",
+        "banking"
+      ],
+      "description": "How the FDIC deposit insurance limit applies per depositor, per bank and per ownership category, with a worked example. Education only. Sources: FDIC.",
+      "factors": [
+        78,
+        76,
+        70,
+        66,
+        78,
+        74,
+        88
+      ],
+      "rationale": "Deposit insurance limits are a recurring household banking question and the ownership-category rule is commonly misunderstood.",
+      "hypothesis": "A concrete over-the-limit example should drive saves and comments from viewers checking their own balances.",
+      "computed": [
+        {
+          "expr": "180000+120000",
+          "states": 300000,
+          "what": "hypothetical single-account deposits at one bank"
+        },
+        {
+          "expr": "300000-250000",
+          "states": 50000,
+          "what": "amount above the standard insurance limit"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Checking your credit report for errors",
+      "script": "When did you last read your own credit report? Mistakes there can quietly cost you when you borrow. You can check reports from all three credit bureaus free every week at AnnualCreditReport dot com, and checking your own report does not lower your score. Look for the kinds of errors the Consumer Financial Protection Bureau lists. Identity errors, like a wrong address or another person's account. Status errors, like a closed account shown as open or a payment wrongly marked late. Data errors, like an incorrect balance or credit limit. If you find one, dispute it in writing with each bureau showing the mistake, and with the company that supplied it. Keep copies of everything. The Federal Trade Commission says the bureau has thirty days to investigate. Follow The Money Systems for more.",
+      "scenes": [
+        {
+          "text": "When did you last read your credit report?",
+          "visual_intent": "question card over a report outline",
+          "visual": {
+            "kind": "number",
+            "value": "3",
+            "label": "national credit bureaus"
+          }
+        },
+        {
+          "text": "Free weekly reports, no score impact",
+          "visual_intent": "free report facts",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "All three bureaus",
+              "Free every week",
+              "Checking your own report: no score drop"
+            ]
+          }
+        },
+        {
+          "text": "Identity errors",
+          "visual_intent": "identity error examples",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Wrong name or address",
+              "Someone else's account",
+              "Identity theft accounts"
+            ]
+          }
+        },
+        {
+          "text": "Account status errors",
+          "visual_intent": "status error examples",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Closed shown as open",
+              "Wrongly marked late",
+              "Same debt listed twice"
+            ]
+          }
+        },
+        {
+          "text": "Balance and limit errors",
+          "visual_intent": "data error examples",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Report says",
+              "points": [
+                "Wrong balance",
+                "Wrong limit"
+              ]
+            },
+            "right": {
+              "title": "Your records",
+              "points": [
+                "Actual balance",
+                "Actual limit"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Dispute with the bureau and the company",
+          "visual_intent": "dispute flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Find the error",
+              "Write to each bureau",
+              "Write to the furnisher",
+              "Keep copies"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Bureau has 30 days to investigate",
+          "visual_intent": "investigation window",
+          "visual": {
+            "kind": "number",
+            "value": "30 days",
+            "label": "to investigate a dispute (FTC)"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports?topic_id=1040200",
+          "title": "FTC: Disputing Errors on Your Credit Reports",
+          "supports": "free reports from each of the three major bureaus are available at AnnualCreditReport.com, where you can check weekly for free; dispute in writing with each bureau that has the mistake and with the business that supplied it; keep copies of everything; the credit bureau has 30 days to investigate",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-common-credit-report-errors-that-i-should-look-for-on-my-credit-report-en-313/",
+          "title": "CFPB: What are common credit report errors that I should look for on my credit report?",
+          "supports": "identity errors such as wrong name, phone or address and accounts belonging to another person; incorrect account status such as closed accounts reported as open or accounts incorrectly reported as late; data management errors such as incorrect balance or credit limit",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/",
+          "title": "CFPB: Credit score myths that might be holding you back from improving your credit",
+          "supports": "requesting your own free credit reports will not affect your credit score; reviewing reports regularly helps you identify and fix inaccurate information",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+          "title": "CFPB: How do I dispute an error on my credit report?",
+          "supports": "fixing an error generally means contacting both the credit reporting company and the company that provided the information",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "check credit report for errors",
+      "hashtags": [
+        "#CreditReport",
+        "#CreditScore",
+        "#PersonalFinance",
+        "#TheMoneySystems"
+      ],
+      "tags": [
+        "check credit report for errors",
+        "credit report errors",
+        "free credit report",
+        "credit dispute",
+        "personal finance"
+      ],
+      "description": "How to get free credit reports, the three kinds of errors to look for, and how to dispute them. Education only. Sources: Federal Trade Commission; Consumer Financial Protection Bureau.",
+      "factors": [
+        80,
+        72,
+        72,
+        62,
+        80,
+        68,
+        90
+      ],
+      "rationale": "Free weekly reports and error disputes are evergreen, actionable household credit tasks with strong official sourcing.",
+      "hypothesis": "A checklist structure should earn above-average saves because viewers can act on it immediately."
+    },
+    {
+      "n": 4,
+      "title": "Debt avalanche versus debt snowball",
+      "script": "Should you pay off your smallest debt first, or your most expensive one? You keep making the minimum payment on every debt, then send any extra money to one target. The snowball method targets the smallest balance, so you clear an account quickly and stay motivated. The avalanche method targets the highest interest rate, which usually costs less over time. Picture a four hundred dollar bill at zero interest and a three thousand dollar card at twenty four percent. Snowball pays the bill first. Avalanche attacks the card, which could cost around seven hundred twenty dollars a year in interest at a steady balance. The Consumer Financial Protection Bureau notes snowball may cost more in the long run. The right plan is the one you keep following. Follow The Money Systems for more.",
+      "scenes": [
+        {
+          "text": "Smallest debt first, or most expensive?",
+          "visual_intent": "two payoff paths",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Snowball",
+              "points": [
+                "Smallest balance first"
+              ]
+            },
+            "right": {
+              "title": "Avalanche",
+              "points": [
+                "Highest rate first"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Minimums on all, extra to one",
+          "visual_intent": "shared starting rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pay every minimum",
+              "Extra to one target",
+              "Roll it to the next"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Snowball: quick wins, motivation",
+          "visual_intent": "small debts dropping away",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Target smallest balance",
+              "Clear an account fast",
+              "Build momentum"
+            ]
+          }
+        },
+        {
+          "text": "Avalanche: usually less interest",
+          "visual_intent": "highest rate targeted",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Target highest rate",
+              "Costliest debt first",
+              "Usually less interest"
+            ]
+          }
+        },
+        {
+          "text": "$400 at 0% vs $3,000 at 24%",
+          "visual_intent": "two hypothetical debts",
+          "visual": {
+            "kind": "bars",
+            "title": "Hypothetical debts",
+            "items": [
+              [
+                "Bill at 0%",
+                400
+              ],
+              [
+                "Card at 24%",
+                3000
+              ]
+            ],
+            "unit": "USD",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "About $720 a year in interest",
+          "visual_intent": "interest arithmetic",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$3,000 × 24% ≈ $720 a year"
+            ]
+          }
+        },
+        {
+          "text": "The right plan is one you follow",
+          "visual_intent": "closing takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "1 plan",
+            "label": "that you actually stick with"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/about-us/blog/how-reduce-your-debt",
+          "title": "CFPB: How to reduce your debt",
+          "supports": "the highest interest rate method pays off the costliest debt first; the snowball method focuses on the smallest debt while you keep making minimum payments on all debts and put extra funds toward the smallest; with snowball you may end up paying more in the long run",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://wellsfargo.com/goals-credit/smarter-credit/manage-your-debt/snowball-vs-avalanche-paydown",
+          "title": "Wells Fargo: Snowball vs. avalanche paydown",
+          "supports": "snowball pays the smallest balance first and small wins can be motivating; avalanche pays the highest interest rate first and you should pay less over time; there is no universally right choice",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.experian.com/blogs/ask-experian/avalanche-vs-snowball-which-repayment-strategy-is-best",
+          "title": "Experian: Debt Snowball vs. Debt Avalanche Method",
+          "supports": "snowball gets rid of the smallest debt first and rolls its payment to the next; avalanche directs extra money to the highest-rate debt; motivation may be harder with avalanche because the first balance can take a while to clear",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "debt avalanche versus debt snowball",
+      "hashtags": [
+        "#DebtPayoff",
+        "#DebtSnowball",
+        "#DebtAvalanche",
+        "#TheMoneySystems"
+      ],
+      "tags": [
+        "debt avalanche versus debt snowball",
+        "debt snowball",
+        "debt avalanche",
+        "pay off debt",
+        "personal finance"
+      ],
+      "description": "How the debt snowball and debt avalanche methods differ, with a simple interest example. Education only. Sources: Consumer Financial Protection Bureau; Wells Fargo; Experian.",
+      "factors": [
+        84,
+        78,
+        72,
+        58,
+        84,
+        72,
+        88
+      ],
+      "rationale": "Snowball versus avalanche is a high-demand debt payoff comparison that suits a short, two-sided explainer.",
+      "hypothesis": "The two-path contrast hook should hold viewers to the worked example and drive comments about which method they use.",
+      "computed": [
+        {
+          "expr": "3000*24/100",
+          "states": 720,
+          "what": "one year of simple interest on a hypothetical $3,000 balance at 24%"
+        },
+        {
+          "expr": "3000+400",
+          "states": 3400,
+          "what": "total of the two hypothetical debts"
+        }
+      ]
+    }
+  ]
+}

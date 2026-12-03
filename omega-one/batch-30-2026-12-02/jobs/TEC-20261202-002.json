@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261202-002",
+  "channel_key": "DAAS-TECH",
+  "title": "How to spot a phishing message",
+  "description": "Three warning signs of a phishing message, the stories scammers use, and how to verify safely now that perfect grammar proves nothing. Sources: CISA; FTC.",
+  "hashtags": [
+    "#DAASTech",
+    "#Phishing",
+    "#Cybersecurity",
+    "#ScamAwareness"
+  ],
+  "tags": [
+    "how to spot a phishing message",
+    "phishing",
+    "phishing signs",
+    "scam emails",
+    "cybersecurity tips"
+  ],
+  "script": "Would you spot a fake message if its spelling were perfect? Clean grammar no longer proves anything. First, pressure: urgent or emotional language that threatens consequences if you do not act right now. Second, the request: anything asking for passwords, personal details, or payment information. Third, the link: shortened addresses, or lookalike domains with one letter swapped. Scam messages also tell familiar stories, like suspicious login attempts, a billing problem, an invoice you never ordered, a government refund, or a free prize. Legitimate companies do not text or email a link asking you to update payment details. If a message might be real, ignore its links and phone numbers. Type the company's address yourself, or contact the person another way. Then report it, delete it, and turn on multi-factor authentication. Follow DAAS Tech for more.",
+  "scenes": [
+    {
+      "text": "Perfect spelling no longer proves a message is real",
+      "visual_intent": "Hook: polished-looking email",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old tell",
+          "points": [
+            "Typos",
+            "Bad grammar"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "Clean text",
+            "Same tricks"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Sign one: urgency and threats",
+      "visual_intent": "Countdown warning",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Act now",
+          "Account will close",
+          "Dire consequences"
+        ]
+      }
+    },
+    {
+      "text": "Sign two: asks for passwords or payment",
+      "visual_intent": "Form requesting card details",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Passwords",
+          "Personal details",
+          "Payment info"
+        ]
+      }
+    },
+    {
+      "text": "Sign three: shortened or lookalike links",
+      "visual_intent": "Domain with swapped letter",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Real",
+          "points": [
+            "example.com"
+          ]
+        },
+        "right": {
+          "title": "Lookalike",
+          "points": [
+            "examp1e.com"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Familiar scam stories to watch for",
+      "visual_intent": "List of common pretexts",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Suspicious login",
+          "Billing problem",
+          "Unknown invoice",
+          "Government refund",
+          "Free prize"
+        ]
+      }
+    },
+    {
+      "text": "Verify another way, never through the message",
+      "visual_intent": "Typing address manually",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ignore links",
+          "Type address yourself",
+          "Contact another way"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Report, delete, turn on multi-factor",
+      "visual_intent": "Three-step finish",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Report",
+          "Delete",
+          "Enable MFA"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+      "title": "CISA: Recognize and Report Phishing",
+      "supports": "Signs include urgent or emotionally charged language threatening consequences, requests for personal or financial information, untrusted shortened URLs, and incorrect lookalike addresses; perfect grammar no longer rules out phishing; three tips: recognize, resist, delete; report via the report option, delete without replying or using unsubscribe links; if it might be real, do not use its links or numbers but type the address yourself or contact the person another way.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+      "title": "FTC Consumer Advice: How To Recognize and Avoid Phishing Scams",
+      "supports": "Phishing messages claim suspicious activity or log-in attempts, a problem with account or payment information, an invoice you do not recognize, a government refund, or a free coupon or prize; legitimate companies will not email or text a link to update payment information; recommends multi-factor authentication, automatic updates and backups.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://cisa.gov/avoid-phishing-attempts",
+      "title": "CISA: Avoid Phishing Attempts",
+      "supports": "Repeats recognize, resist, delete: watch for urgent language, requests for personal or financial information, shortened URLs and lookalike spellings; AI can produce emails with perfect grammar and spelling; verify through the company's own website or by contacting the person another way.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "how to spot a phishing message"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-tec-20261202-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Phishing is the most common everyday cyber threat and official guidance just changed to note that clean grammar is no longer a reliable tell.",
+    "hook": "Would you spot a fake message if its spelling were perfect?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Perfect spelling no longer proves a message is real'",
+    "cta": "Follow DAAS Tech for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A practical checklist format should earn above-channel-average saves and shares, since viewers forward scam advice to family.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 66,
+      "originality": 62,
+      "seo_discoverability": 78,
+      "monetization_potential": 58,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 71.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

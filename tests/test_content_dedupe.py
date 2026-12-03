@@ -21,6 +21,18 @@ class RepoAudit(unittest.TestCase):
         self.assertGreaterEqual(len(jobs), 43)
         self.assertEqual(cd.audit(jobs), [])
 
+    def test_batch30_files_match_source_and_pass_editorial(self):
+        # --check rebuilds in memory: job_spec, package, duplicate audit, word window and editorial-v1 AUTO_PASS (no warnings)
+        r = subprocess.run([sys.executable, "omega-one/batch-30-2026-12-02/build_batch.py", "--check"], cwd=ROOT,
+                           env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        m = json.loads((ROOT / "omega-one/batch-30-2026-12-02/batch_30_jobs_manifest.json").read_text())
+        keys = [i["channel_key"] for i in m["items"]]
+        self.assertEqual({k: keys.count(k) for k in set(keys)}, {k: 4 for k in set(keys)})
+        self.assertEqual(len(set(keys)), 6)
+        self.assertEqual(len(set(keys[:6])), 6)
+        self.assertFalse(m["publish_authorized"])
+
     def test_batch24_files_match_source(self):
         r = subprocess.run([sys.executable, "omega-one/batch-24-2026-12-01/build_batch.py", "--check"], cwd=ROOT,
                            env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)

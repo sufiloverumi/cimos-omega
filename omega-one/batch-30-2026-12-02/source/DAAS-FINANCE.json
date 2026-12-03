@@ -1,0 +1,625 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "Index funds versus active funds",
+      "script": "Should a fund try to beat the market, or simply match it? That choice separates index funds from actively managed funds. An index fund follows a passive style. It tracks a benchmark, trades infrequently, and aims to match market performance. An active fund pays managers and analysts to pick securities and trade more often, trying to outperform. Because index managers are not picking securities, costs may be lower, and fewer trades can mean simpler taxes in a taxable account. But the SEC warns that not every index fund is cheaper, and an index fund can trail its own index because of fees, trading costs and tracking error. Active funds offer more flexibility, yet returns can land above or below the market. Compare the actual costs before choosing. This is education, not investment advice. Follow DAAS Finance for more.",
+      "scenes": [
+        {
+          "text": "Beat the market, or match it?",
+          "visual_intent": "title card contrasting two fund goals",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Index fund",
+              "points": [
+                "Match the market"
+              ]
+            },
+            "right": {
+              "title": "Active fund",
+              "points": [
+                "Try to beat it"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Index funds follow a passive style",
+          "visual_intent": "flow of passive approach",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pick a benchmark",
+              "Hold its securities",
+              "Trade rarely"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Active funds pay people to pick and trade",
+          "visual_intent": "flow of active approach",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Research",
+              "Pick securities",
+              "Trade often"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "No stock picking can mean lower costs",
+          "visual_intent": "checklist of passive advantages",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fewer analysts",
+              "Fewer trades",
+              "Simpler taxes in taxable accounts"
+            ]
+          }
+        },
+        {
+          "text": "Not every index fund is cheaper",
+          "visual_intent": "caution card",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fees and expenses",
+              "Trading costs",
+              "Tracking error"
+            ]
+          }
+        },
+        {
+          "text": "Active funds: more flexibility, results vary",
+          "visual_intent": "compare flexibility and outcome",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Passive",
+              "points": [
+                "Less flexible",
+                "Tracks index"
+              ]
+            },
+            "right": {
+              "title": "Active",
+              "points": [
+                "More flexible",
+                "Above or below market"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Compare actual costs before choosing",
+          "visual_intent": "closing takeaway",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Know the cost",
+              "before you choose"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.investor.gov/introduction-investing/basics/investment-products/index-funds",
+          "title": "SEC Investor.gov: Index funds",
+          "supports": "Index funds have generally followed a passive rather than active style, minimizing trading; an actively managed fund often seeks to outperform a market through more frequent trading; index fund managers are not actively picking securities, so costs may be lower, but not all index funds have lower costs than actively managed funds; an index fund may underperform its index because of fees and expenses, trading costs and tracking error; understand the actual cost of any fund before investing",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-26",
+          "title": "SEC Investor.gov: Investor Bulletin on index funds",
+          "supports": "Index fund managers do not need research analysts to pick securities, which could mean lower costs; an index fund may not perfectly track its index (tracking error); index funds may have less flexibility than non-index funds to respond to price declines; not all index funds cost less than active funds",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.finra.org/investors/insights/active-passive-investing",
+          "title": "FINRA: Active vs. passive investing",
+          "supports": "Active investing tries to beat the market; passive investing aims to recreate market performance over time; passive investors may have lower costs because they do not pay for research; fewer transactions can mean less complicated taxes in taxable accounts; active investors have more flexibility to change holdings; strong returns are not guaranteed and returns could be higher or lower than market indexes",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "index funds vs actively managed funds",
+      "hashtags": [
+        "#IndexFunds",
+        "#PassiveInvesting",
+        "#Investing101",
+        "#DAASFinance"
+      ],
+      "tags": [
+        "index funds",
+        "actively managed funds",
+        "passive investing",
+        "active investing",
+        "investing education"
+      ],
+      "description": "How index funds and actively managed funds differ in goals, costs, taxes and flexibility, and why an index fund can still trail its index. Education only, not investment advice. Sources: SEC Investor.gov; FINRA.",
+      "factors": [
+        78,
+        72,
+        66,
+        64,
+        76,
+        70,
+        86
+      ],
+      "rationale": "Index versus active is a core retail-investing decision with steady search demand and clear regulator guidance.",
+      "hypothesis": "A match-or-beat contrast hook should hold early viewers better than a definition-first opening."
+    },
+    {
+      "n": 2,
+      "title": "What the price-to-earnings ratio tells you",
+      "script": "Is a stock with a higher share price more expensive? Not necessarily, and the price-to-earnings ratio shows why. Divide the current share price by earnings per share, usually from the past twelve months. Take a hypothetical stock at forty-five dollars with three dollars of yearly earnings per share. Its P/E is fifteen, so buyers pay fifteen dollars for each dollar of annual earnings. FINRA notes that a company with a P/E of twenty-five costs more per dollar of earnings than one at twenty. A high ratio may reflect strong growth expectations, not just overvaluation, and averages vary widely across industries, so compare within a sector. Buybacks, one-time items and debt can distort it, and a company with negative earnings has no useful P/E. This is education, not investment advice. Follow DAAS Finance for more.",
+      "scenes": [
+        {
+          "text": "Higher share price, more expensive stock?",
+          "visual_intent": "hook question card",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Share price",
+              "points": [
+                "What one share costs"
+              ]
+            },
+            "right": {
+              "title": "P/E ratio",
+              "points": [
+                "Price per dollar earned"
+              ]
+            }
+          }
+        },
+        {
+          "text": "P/E = share price ÷ earnings per share",
+          "visual_intent": "formula card",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "P/E = Price ÷ EPS",
+              "EPS: past 12 months"
+            ]
+          }
+        },
+        {
+          "text": "Hypothetical: $45 price, $3 earnings per share",
+          "visual_intent": "worked example formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$45 ÷ $3 = 15"
+            ]
+          }
+        },
+        {
+          "text": "$15 paid for each $1 of earnings",
+          "visual_intent": "big number result",
+          "visual": {
+            "kind": "number",
+            "value": "15×",
+            "label": "price per $1 of yearly earnings"
+          }
+        },
+        {
+          "text": "P/E of 25 versus 20",
+          "visual_intent": "bar comparison from FINRA example",
+          "visual": {
+            "kind": "bars",
+            "title": "P/E comparison",
+            "items": [
+              [
+                "Company A",
+                25
+              ],
+              [
+                "Company B",
+                20
+              ]
+            ],
+            "unit": "",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Compare within the same industry",
+          "visual_intent": "checklist of context",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Growth expectations",
+              "Industry averages",
+              "Same sector peers"
+            ]
+          }
+        },
+        {
+          "text": "Buybacks, one-time items and debt can distort",
+          "visual_intent": "limitations checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Buybacks",
+              "One-time items",
+              "Debt",
+              "Negative earnings"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.finra.org/investors/learn-to-invest/types-investments/stocks/evaluating-stocks",
+          "title": "FINRA: Evaluating stocks",
+          "supports": "P/E is current stock price divided by earnings per share (EPS) and shows how much investors pay for each dollar of earnings; a company with a P/E of 25 means investors pay more per dollar of earnings than for a company with a P/E of 20; compare P/E with the market and the company's industry because average ratios vary significantly across industries; EPS is total earnings divided by number of shares",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.schwab.com/learn/story/stock-analysis-using-pe-ratio",
+          "title": "Charles Schwab: Stock analysis using the P/E ratio",
+          "supports": "P/E is the current stock price divided by EPS over the previous 12 months (trailing P/E); forward P/E uses estimates for the next 12 months; a high P/E is sometimes read as overvaluation but strong growth expectations can justify it; P/E can be distorted by buybacks, one-time items, leverage and economic cycles; flat or negative EPS gives an N/A, and negative P/E is not useful for valuation",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "what is price to earnings ratio",
+      "hashtags": [
+        "#PERatio",
+        "#StockValuation",
+        "#Investing101",
+        "#DAASFinance"
+      ],
+      "tags": [
+        "price to earnings ratio",
+        "P/E ratio",
+        "earnings per share",
+        "stock valuation",
+        "investing education"
+      ],
+      "computed": [
+        {
+          "expr": "45/3",
+          "states": 15,
+          "what": "hypothetical P/E: $45 share price divided by $3 trailing EPS"
+        }
+      ],
+      "description": "What the price-to-earnings ratio measures, a hypothetical worked example, and why industry context and distortions matter. Education only, not investment advice. Sources: FINRA; Charles Schwab.",
+      "factors": [
+        74,
+        70,
+        66,
+        66,
+        78,
+        72,
+        86
+      ],
+      "rationale": "P/E is one of the most quoted valuation numbers, and a simple worked example makes it usable for beginners.",
+      "hypothesis": "Challenging the price-equals-expensive assumption in the hook should lift early retention versus a definition opening."
+    },
+    {
+      "n": 3,
+      "title": "Portfolio rebalancing explained",
+      "script": "What happens to your mix of stocks and bonds if you never touch it? It drifts. Rebalancing brings a portfolio back to its original asset allocation. Investor.gov gives an example: a portfolio set at eighty percent stocks and twenty percent bonds becomes eighty-five percent stocks and fifteen percent bonds after a year. To return to the target, you could move five percent of the portfolio from stocks into bonds. FINRA describes a gentler option too: direct new contributions to the lagging asset class until the mix is restored. Many professionals recommend rebalancing every six to twelve months, and FINRA suggests an annual review. Before selling, check fees and taxes, because selling appreciated holdings in a taxable account can trigger capital gains. This is education, not investment advice. Follow DAAS Finance for more.",
+      "scenes": [
+        {
+          "text": "Never touch your mix? It drifts.",
+          "visual_intent": "hook card",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Set a mix",
+              "Markets move",
+              "Mix drifts"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Rebalancing restores your original allocation",
+          "visual_intent": "definition flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Target mix",
+              "Drift",
+              "Rebalance"
+            ],
+            "loop": true
+          }
+        },
+        {
+          "text": "Target: 80% stocks, 20% bonds",
+          "visual_intent": "bars of target mix",
+          "visual": {
+            "kind": "bars",
+            "title": "Target mix",
+            "items": [
+              [
+                "Stocks",
+                80
+              ],
+              [
+                "Bonds",
+                20
+              ]
+            ],
+            "unit": "%",
+            "highlight": -1
+          }
+        },
+        {
+          "text": "After a year: 85% stocks, 15% bonds",
+          "visual_intent": "bars of drifted mix",
+          "visual": {
+            "kind": "bars",
+            "title": "After a year",
+            "items": [
+              [
+                "Stocks",
+                85
+              ],
+              [
+                "Bonds",
+                15
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Move 5% from stocks to bonds",
+          "visual_intent": "compare before and after",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Drifted",
+              "points": [
+                "85% stocks",
+                "15% bonds"
+              ]
+            },
+            "right": {
+              "title": "Restored",
+              "points": [
+                "80% stocks",
+                "20% bonds"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Or direct new money to the lagging asset",
+          "visual_intent": "checklist of methods",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Sell some winners",
+              "Add to laggards",
+              "Review every 6 to 12 months"
+            ]
+          }
+        },
+        {
+          "text": "Check fees and taxes before selling",
+          "visual_intent": "caution checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Sales charges",
+              "Capital gains in taxable accounts"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.investor.gov/additional-resources/spotlight/directors-take/rebalancing-your-investment-portfolio",
+          "title": "SEC Investor.gov: Is it time to rebalance your investment portfolio?",
+          "supports": "Example: a portfolio at 80% stocks and 20% bonds becomes 85% stocks and 15% bonds after a year; to return to 80/20 you could sell five percent (5%) of stocks and buy bonds; many professionals recommend rebalancing typically every six to 12 months (6 to 12 months); check fees and tax implications before rebalancing",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing",
+          "title": "SEC Investor.gov glossary: Rebalancing",
+          "supports": "Rebalancing brings a portfolio back to its original asset allocation mix, because over time some investments grow faster than others and holdings drift out of alignment with goals",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.finra.org/investors/learn-to-invest/key-investing-concepts/rebalancing-your-portfolio",
+          "title": "FINRA: Rebalancing your portfolio",
+          "supports": "No official timeline, but consider rebalancing once a year as part of an annual review; options include directing new contributions to lagging asset classes or selling some outperforming holdings and reinvesting; selling appreciated holdings in a taxable account could mean capital gains taxes; sales charges and fees may apply",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "how to rebalance a portfolio",
+      "hashtags": [
+        "#Rebalancing",
+        "#AssetAllocation",
+        "#Investing101",
+        "#DAASFinance"
+      ],
+      "tags": [
+        "portfolio rebalancing",
+        "rebalance portfolio",
+        "asset allocation",
+        "stocks and bonds",
+        "investing education"
+      ],
+      "description": "How a stock and bond mix drifts, how rebalancing restores it using the SEC's 80/20 example, and the fee and tax checks to make first. Education only, not investment advice. Sources: SEC Investor.gov; FINRA.",
+      "factors": [
+        70,
+        68,
+        64,
+        62,
+        74,
+        68,
+        86
+      ],
+      "rationale": "Rebalancing is a practical maintenance habit that regulator pages explain with a clear numeric example.",
+      "hypothesis": "A concrete eighty-twenty drift example should keep viewers through the midpoint better than abstract allocation talk."
+    },
+    {
+      "n": 4,
+      "title": "How compound interest builds over time",
+      "script": "Why does saved money grow faster in later years than in the first? Compound interest. The CFPB defines it as earning interest on your savings and on the interest you earned along the way. Here is a hypothetical example. Deposit four thousand dollars at three percent a year, compounded annually. Year one adds one hundred twenty dollars. Year two adds about one hundred twenty-four dollars, because interest is now earned on four thousand one hundred twenty dollars. After ten years, the balance is about five thousand three hundred seventy-six dollars, with no extra deposits. Growth speeds up with more time, a higher rate, more frequent compounding, or added contributions. Real investment returns are not fixed and can be negative. Investor.gov's free calculator lets you test numbers. This is education, not investment advice. Follow DAAS Finance for more.",
+      "scenes": [
+        {
+          "text": "Why later years grow faster",
+          "visual_intent": "hook card",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Savings",
+              "Interest",
+              "Interest on interest"
+            ],
+            "loop": true
+          }
+        },
+        {
+          "text": "Interest on savings plus earlier interest",
+          "visual_intent": "definition formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "New balance =",
+              "balance × (1 + rate)"
+            ]
+          }
+        },
+        {
+          "text": "Hypothetical: $4,000 at 3% a year",
+          "visual_intent": "number card",
+          "visual": {
+            "kind": "number",
+            "value": "$4,000",
+            "label": "at 3% a year, compounded annually"
+          }
+        },
+        {
+          "text": "Year one +$120, year two about +$124",
+          "visual_intent": "bars of yearly interest",
+          "visual": {
+            "kind": "bars",
+            "title": "Interest earned",
+            "items": [
+              [
+                "Year 1",
+                120
+              ],
+              [
+                "Year 2",
+                124
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "After ten years: about $5,376",
+          "visual_intent": "big result number",
+          "visual": {
+            "kind": "number",
+            "value": "≈ $5,376",
+            "label": "after 10 years, no extra deposits"
+          }
+        },
+        {
+          "text": "Time, rate, frequency and contributions matter",
+          "visual_intent": "checklist of drivers",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "More time",
+              "Higher rate",
+              "More frequent compounding",
+              "Added contributions"
+            ]
+          }
+        },
+        {
+          "text": "Real returns vary; test your own numbers",
+          "visual_intent": "closing caution",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Hypothetical only",
+              "Returns are not fixed"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-compound-interest-en-1683/",
+          "title": "CFPB: What is compound interest?",
+          "supports": "Compound interest is when you earn interest on the money you have saved and on the interest you earn along the way; example of $1,000 at 5 percent compounded once a year; savings grow faster by compounding more often, a higher interest rate, or adding to principal; suggests the SEC Investor.gov compound interest calculator",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+          "title": "SEC Investor.gov: Compound interest calculator",
+          "supports": "Free calculator to see how money can grow with compound interest, using initial investment, monthly contribution, length of time in years, estimated annual interest rate and compounding frequency (annually, semiannually, quarterly, monthly or daily)",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "how compound interest works",
+      "hashtags": [
+        "#CompoundInterest",
+        "#Saving",
+        "#Investing101",
+        "#DAASFinance"
+      ],
+      "tags": [
+        "compound interest",
+        "how compound interest works",
+        "interest on interest",
+        "saving money",
+        "investing education"
+      ],
+      "computed": [
+        {
+          "expr": "4000*3/100",
+          "states": 120,
+          "what": "hypothetical year-one interest on $4,000 at 3%"
+        },
+        {
+          "expr": "4000+4000*3/100",
+          "states": 4120,
+          "what": "hypothetical balance after year one"
+        },
+        {
+          "expr": "4120*3/100",
+          "states": 124,
+          "what": "hypothetical year-two interest (123.60, rounded)"
+        },
+        {
+          "expr": "4000*(1+3/100)**10",
+          "states": 5376,
+          "what": "hypothetical balance after 10 years, annual compounding (5,375.67, rounded)"
+        }
+      ],
+      "description": "How compound interest earns interest on interest, shown with a hypothetical $4,000 deposit at 3% over ten years. Education only, not investment advice. Sources: CFPB; SEC Investor.gov.",
+      "factors": [
+        80,
+        70,
+        66,
+        58,
+        80,
+        70,
+        88
+      ],
+      "rationale": "Compound interest is a high-demand beginner concept, and a fresh year-by-year example makes the mechanism visible.",
+      "hypothesis": "Showing the second-year interest exceed the first should improve retention through the worked example."
+    }
+  ]
+}

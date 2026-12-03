@@ -1,0 +1,631 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Why the ocean is salty",
+      "script": "If rivers taste fresh, why is the ocean salty? Rainwater is slightly acidic, so over time it breaks down rock on land. Rivers carry dissolved minerals to the sea, an estimated four billion tons of salts every year. Openings in the seafloor add more, as heated seawater dissolves minerals from hot rock. Rivers stay fresh because rain keeps refilling them. The ocean collects everything. Water leaves by evaporation, but the salts are left behind, so they built up. Today seawater averages about thirty five parts per thousand, roughly three point five percent salt by weight. Sodium and chloride make up about eighty five percent of the dissolved ions. Here is the twist: about as much salt now settles to the seafloor as arrives, so the sea is probably not getting saltier. Follow DAAS Facts for more.",
+      "scenes": [
+        {
+          "text": "Rivers are fresh. So why is the sea salty?",
+          "visual_intent": "hook contrast card river vs ocean",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "River",
+              "points": [
+                "tastes fresh",
+                "refilled by rain"
+              ]
+            },
+            "right": {
+              "title": "Ocean",
+              "points": [
+                "salty",
+                "collects minerals"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Slightly acidic rain slowly breaks down rock",
+          "visual_intent": "rain to rock to river path",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Acidic rain",
+              "Rock breaks down",
+              "Rivers carry ions",
+              "Ocean"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Seafloor vents add dissolved minerals too",
+          "visual_intent": "hydrothermal vent source diagram",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Seawater seeps in",
+              "Heated by hot rock",
+              "Minerals dissolve",
+              "Returns to sea"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Water evaporates. The salt stays behind.",
+          "visual_intent": "evaporation leaves salt",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Leaves",
+              "points": [
+                "water vapor"
+              ]
+            },
+            "right": {
+              "title": "Stays",
+              "points": [
+                "dissolved salts"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Average seawater: about 35 parts per thousand",
+          "visual_intent": "salinity big number",
+          "visual": {
+            "kind": "number",
+            "value": "≈ 3.5%",
+            "label": "salt by weight (35 ‰)"
+          }
+        },
+        {
+          "text": "Sodium and chloride dominate the mix",
+          "visual_intent": "ion share bars",
+          "visual": {
+            "kind": "bars",
+            "title": "Share of dissolved ions",
+            "items": [
+              [
+                "Sodium + chloride",
+                85
+              ],
+              [
+                "Magnesium + sulfate",
+                10
+              ],
+              [
+                "Everything else",
+                5
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Salt in roughly equals salt out today",
+          "visual_intent": "balance takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Rivers deliver salts",
+              "Some settles to the seafloor",
+              "Saltiness likely stable now"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+          "title": "NOAA Ocean Service: Why is the ocean salty?",
+          "supports": "Salt comes from runoff from the land and from openings in the seafloor; slightly acidic rain erodes rocks and releases ions carried by rivers to the ocean; seawater heated in seafloor cracks picks up minerals. Average salinity is about 35 parts per thousand, about 3.5 percent of seawater weight. Chloride and sodium make up around 85 percent of dissolved ions; magnesium and sulfate another 10 percent.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://oceanservice.noaa.gov/facts/riversnotsalty.html",
+          "title": "NOAA Ocean Service: Why are rivers not salty?",
+          "supports": "Rain replenishes freshwater in rivers so they do not taste salty, while the ocean collects the salt and minerals from all the rivers flowing into it. Rivers worldwide carry an estimated four billion tons of dissolved salts to the ocean annually, and about the same tonnage is probably deposited as sediment on the ocean bottom, so the ocean is probably no longer getting saltier.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/",
+          "title": "Woods Hole Oceanographic Institution: What makes the ocean salty?",
+          "supports": "As water evaporates, salts are left behind, and because they are left behind, levels of salt in the ocean have built up over time; sodium and chloride are not taken up by organisms the way some other elements are. Seawater contains about 3.5 percent salt on average.",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "why is the ocean salty",
+      "hashtags": [
+        "#DAASFacts",
+        "#Ocean",
+        "#Science",
+        "#EarthScience",
+        "#Shorts"
+      ],
+      "tags": [
+        "why is the ocean salty",
+        "ocean salt",
+        "seawater salinity",
+        "earth science",
+        "ocean facts"
+      ],
+      "description": "Where the ocean's salt comes from, why rivers stay fresh, and why the sea is probably not getting saltier today. Sources: NOAA Ocean Service; Woods Hole Oceanographic Institution.",
+      "factors": [
+        82,
+        78,
+        72,
+        62,
+        85,
+        60,
+        90
+      ],
+      "rationale": "A classic high-search curiosity question with clear official answers and an under-known twist about salt balance.",
+      "hypothesis": "The river-versus-ocean contrast hook and the 'not getting saltier' twist should lift average view duration above the channel baseline."
+    },
+    {
+      "n": 2,
+      "title": "Why we always see the same side of the Moon",
+      "script": "Why does the Moon always show us the same face, even though it spins? It does spin, just slowly. The Moon turns once on its axis in the same time it takes to orbit Earth, roughly twenty seven days. That match is called tidal locking. Long ago, the young Moon spun faster. Earth's gravity stretched and flexed it, and that flexing turned spin energy into heat. The spin slowed until one rotation took exactly as long as one orbit. Now the near side always faces us. Yet we still glimpse a little more. Because the orbit is an oval, the Moon's speed changes and it appears to rock slightly. Over time, we see about fifty nine percent of its surface. And the Moon is still drifting away, about four centimeters every year. Follow DAAS Facts for more.",
+      "scenes": [
+        {
+          "text": "Same face, every night. But the Moon spins.",
+          "visual_intent": "hook card moon face",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "What we see",
+              "points": [
+                "one face"
+              ]
+            },
+            "right": {
+              "title": "What happens",
+              "points": [
+                "the Moon spins"
+              ]
+            }
+          }
+        },
+        {
+          "text": "One spin equals one orbit",
+          "visual_intent": "rotation equals orbit formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "1 rotation = 1 orbit",
+              "≈ 27 days each"
+            ]
+          }
+        },
+        {
+          "text": "This match is called tidal locking",
+          "visual_intent": "term card",
+          "visual": {
+            "kind": "number",
+            "value": "≈ 27 days",
+            "label": "spin = orbit"
+          }
+        },
+        {
+          "text": "Earth's gravity flexed the young Moon",
+          "visual_intent": "how locking happened",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Fast young spin",
+              "Earth flexes Moon",
+              "Energy lost as heat",
+              "Spin matches orbit"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "An oval orbit makes the Moon seem to rock",
+          "visual_intent": "libration explainer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Orbit is elliptical",
+              "Speed changes",
+              "Moon appears to rock"
+            ]
+          }
+        },
+        {
+          "text": "We see about 59% of its surface",
+          "visual_intent": "visible surface bars",
+          "visual": {
+            "kind": "bars",
+            "title": "Lunar surface seen from Earth",
+            "items": [
+              [
+                "One instant",
+                50
+              ],
+              [
+                "Over time",
+                59
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Still drifting away: about 4 cm a year",
+          "visual_intent": "recession takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "≈ 4 cm",
+            "label": "farther each year"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/moon/tidal-locking/",
+          "title": "NASA Science: Tidal Locking",
+          "supports": "It takes precisely as long for the Moon to spin on its axis as to complete its orbit around Earth, so it never turns its back to us (synchronous tidal locking). Energy from the Moon's flexing under Earth's gravity was released as heat, slowing its spin until one spin took as long as one trip around Earth. The Moon recedes from Earth at about an inch and a half (4 cm) per year.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://svs.gsfc.nasa.gov/10836",
+          "title": "NASA Scientific Visualization Studio: Moon Wobble",
+          "supports": "The Moon spins once on its axis during its roughly 27-day orbit of Earth. Because its orbit is elliptical, its speed changes and alters that synchronicity, producing an apparent rocking (libration), so over time observers see about 59 percent of the lunar surface.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://manoa.hawaii.edu/exploringourfluidearth/physical/tides/tidal-movements/weird-science-tidal-locking-why-man-moon-can-always-see-you",
+          "title": "University of Hawaii, Exploring Our Fluid Earth: Tidal Locking",
+          "supports": "The Moon and Earth are tidally locked; the Moon takes the same time to rotate once on its axis as to orbit Earth, just under four weeks, so the same near side always faces Earth. Most major moons in the solar system rotate synchronously with their planets.",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "why we always see the same side of the moon",
+      "hashtags": [
+        "#DAASFacts",
+        "#Moon",
+        "#Space",
+        "#Astronomy",
+        "#Shorts"
+      ],
+      "tags": [
+        "same side of the moon",
+        "tidal locking",
+        "moon facts",
+        "libration",
+        "astronomy"
+      ],
+      "description": "Why the Moon keeps one face toward Earth, how tidal locking happened, and why we still see a bit more than half of it. Sources: NASA Science; NASA Scientific Visualization Studio; University of Hawaii.",
+      "factors": [
+        84,
+        80,
+        74,
+        60,
+        84,
+        62,
+        90
+      ],
+      "rationale": "Evergreen space question with strong NASA sourcing and a concrete number twist (59 percent visible).",
+      "hypothesis": "The 'it does spin' correction in the first seconds should reduce swipe-aways versus a plain definition opener."
+    },
+    {
+      "n": 3,
+      "title": "Why leaves change color in autumn",
+      "script": "Are autumn leaves turning yellow, or were they yellow all along? Mostly, all along. Leaves hold three main pigment groups. Green chlorophyll powers photosynthesis, and all summer it hides yellow and orange carotenoids. As autumn nights grow longer, trees slow chlorophyll production, and the green breaks down. The hidden yellows are unmasked. Reds work differently. Most anthocyanins are made fresh in autumn, in response to bright light and extra sugar in the leaf. At Harvard Forest, about seventy percent of trees and shrubs produce them, making red the most common fall color there. Weather sets the intensity. A run of warm, sunny days and cool but not freezing nights gives the brightest displays. Meanwhile, a layer of cells forms at the base of each leaf, sealing it off so it can fall. Follow DAAS Facts for more.",
+      "scenes": [
+        {
+          "text": "Turning yellow, or yellow all along?",
+          "visual_intent": "hook contrast card",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Summer",
+              "points": [
+                "green on top",
+                "yellow hidden"
+              ]
+            },
+            "right": {
+              "title": "Autumn",
+              "points": [
+                "green fades",
+                "yellow shows"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Three pigment groups share every leaf",
+          "visual_intent": "pigment checklist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Chlorophyll: green",
+              "Carotenoids: yellow, orange",
+              "Anthocyanins: red, purple"
+            ]
+          }
+        },
+        {
+          "text": "Longer nights slow chlorophyll production",
+          "visual_intent": "night length trigger flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Longer nights",
+              "Less chlorophyll",
+              "Green breaks down",
+              "Yellow unmasked"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Reds are made fresh in autumn",
+          "visual_intent": "anthocyanin formation",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Bright light",
+              "Extra sugar",
+              "Anthocyanins made"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "About 70% of Harvard Forest species make reds",
+          "visual_intent": "share big number",
+          "visual": {
+            "kind": "number",
+            "value": "≈ 70%",
+            "label": "trees and shrubs making red pigment"
+          }
+        },
+        {
+          "text": "Warm days and cool nights brighten color",
+          "visual_intent": "weather recipe",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Brightest",
+              "points": [
+                "warm sunny days",
+                "cool, not freezing nights"
+              ]
+            },
+            "right": {
+              "title": "Effect",
+              "points": [
+                "sugar stays in leaf",
+                "more red"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A cell layer seals the leaf before it falls",
+          "visual_intent": "abscission takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cell layer forms at base",
+              "Leaf is sealed off",
+              "Leaf drops"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mass.gov/doc/why-leaves-change-color/download",
+          "title": "Mass.gov (Commonwealth of Massachusetts): Why Leaves Change Color",
+          "supports": "Timing of color change is primarily regulated by lengthening nights; chlorophyll production slows and the chlorophyll is destroyed, unmasking yellow and orange carotenoids present all season. Most anthocyanins are produced in autumn in response to bright light and excess plant sugars. A succession of warm, sunny days and cool, crisp but not freezing nights gives the most spectacular color. A layer of cells forms at the base of each leaf and seals it before it falls.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://harvardforest.fas.harvard.edu/leaf-process",
+          "title": "Harvard Forest, Harvard University: The Process of Leaf Color Change",
+          "supports": "Leaves lose chlorophyll during the season and the loss accelerates before leaf fall; remaining carotenoids give yellow colors; red comes from anthocyanin made just before leaves fall. About 70% of shrubs and trees at Harvard Forest produce anthocyanins during senescence, making red the most common autumn color there.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.fs.usda.gov/visit/fall-colors/joy-and-science",
+          "title": "USDA Forest Service: The Joy and Science of Fall Colors",
+          "supports": "As night length increases in autumn, chlorophyll production slows and is eventually destroyed, unmasking carotenoids and anthocyanins; three chemical compounds are involved: chlorophyll (green), carotenoids (yellow, orange, brown) and anthocyanins (red, purple).",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "why leaves change color in autumn",
+      "hashtags": [
+        "#DAASFacts",
+        "#FallColors",
+        "#Nature",
+        "#Science",
+        "#Shorts"
+      ],
+      "tags": [
+        "why leaves change color",
+        "autumn leaves",
+        "fall colors",
+        "chlorophyll",
+        "plant science"
+      ],
+      "description": "Why autumn leaves turn yellow, orange and red, and how night length and weather shape the display. Sources: USDA Forest Service; Harvard Forest.",
+      "factors": [
+        78,
+        80,
+        72,
+        62,
+        82,
+        58,
+        90
+      ],
+      "rationale": "Seasonal-evergreen science question with a strong 'yellow all along' reveal and solid Forest Service and Harvard sourcing.",
+      "hypothesis": "The reveal that yellow was hidden all summer should drive replays and comments, though search demand peaks seasonally."
+    },
+    {
+      "n": 4,
+      "title": "How lightning makes thunder",
+      "script": "Why does a silent flash of light end in a crash of sound? Because lightning heats air faster than air can get out of the way. A lightning channel can heat the surrounding air as high as fifty thousand degrees Fahrenheit, about five times hotter than the surface of the Sun. That air expands violently, then cools and contracts just as fast. The sudden push creates a shock wave, and we hear it as thunder. Up close, it cracks. Far away, it rumbles, because high pitches fade sooner and sound from different parts of the bolt arrives at different times. You can use the delay. Light arrives almost instantly, but thunder takes about five seconds to travel one mile. Count the seconds, then divide by five. Fifteen seconds means roughly three miles. Follow DAAS Facts for more.",
+      "scenes": [
+        {
+          "text": "A silent flash, then a crash. Why?",
+          "visual_intent": "hook card",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Flash",
+              "points": [
+                "arrives first"
+              ]
+            },
+            "right": {
+              "title": "Thunder",
+              "points": [
+                "arrives later"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Lightning can heat air to 50,000°F",
+          "visual_intent": "temperature big number",
+          "visual": {
+            "kind": "number",
+            "value": "≈ 50,000 °F",
+            "label": "peak air temperature (NWS)"
+          }
+        },
+        {
+          "text": "About five times hotter than the Sun's surface",
+          "visual_intent": "comparison card",
+          "visual": {
+            "kind": "number",
+            "value": "5×",
+            "label": "hotter than the Sun's surface"
+          }
+        },
+        {
+          "text": "Air expands, then contracts: a shock wave",
+          "visual_intent": "mechanism flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Lightning heats air",
+              "Air expands fast",
+              "Air cools, contracts",
+              "Shock wave = thunder"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Close: a crack. Far: a rumble.",
+          "visual_intent": "near vs far",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Close",
+              "points": [
+                "sharp crack"
+              ]
+            },
+            "right": {
+              "title": "Far",
+              "points": [
+                "low rumble",
+                "high pitches fade"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Count seconds, divide by five",
+          "visual_intent": "distance formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "miles ≈ seconds ÷ 5"
+            ]
+          }
+        },
+        {
+          "text": "15 seconds means roughly 3 miles",
+          "visual_intent": "worked example bars",
+          "visual": {
+            "kind": "bars",
+            "title": "Delay to distance",
+            "items": [
+              [
+                "5 s",
+                1
+              ],
+              [
+                "15 s",
+                3
+              ]
+            ],
+            "unit": " mi",
+            "highlight": 1
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.weather.gov/safety/lightning-science-thunder",
+          "title": "National Weather Service: Understanding Lightning: Thunder",
+          "supports": "Thunder is created when lightning passes through the air; the discharge heats the air rapidly, which may reach as high as 50,000 degrees Fahrenheit, 5 times hotter than the surface of the sun, causing it to expand; immediately after, the air cools and contracts quickly, creating a sound wave. It takes thunder about 5 seconds to travel a mile: count seconds and divide by 5; 5 seconds = 1 mile, 15 seconds = 3 miles.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/",
+          "title": "NOAA National Severe Storms Laboratory: Severe Weather 101, Lightning",
+          "supports": "Energy from a lightning channel heats the air, causing it to rapidly expand and create a sound wave known as thunder. Close by you hear a sharp click or crack; far away thunder is a low rumble because high-pitched frequencies are absorbed more easily and sound waves arrive at different times.",
+          "retrieved_on": "2026-12-02"
+        },
+        {
+          "url": "https://scied.ucar.edu/shortcontent/thunder-and-lightning",
+          "title": "UCAR Center for Science Education: Thunder and Lightning",
+          "supports": "Lightning heats the air so quickly that it expands explosively, creating a shock wave heard as thunder; light travels much faster than sound, so the flash is seen before the thunder is heard.",
+          "retrieved_on": "2026-12-02"
+        }
+      ],
+      "primary_query": "how lightning makes thunder",
+      "hashtags": [
+        "#DAASFacts",
+        "#Lightning",
+        "#Weather",
+        "#Science",
+        "#Shorts"
+      ],
+      "tags": [
+        "how lightning makes thunder",
+        "thunder",
+        "lightning",
+        "weather science",
+        "storm facts"
+      ],
+      "description": "How lightning heats air into a shock wave we hear as thunder, and how to estimate a storm's distance by counting. Sources: National Weather Service; NOAA NSSL; UCAR.",
+      "factors": [
+        80,
+        82,
+        76,
+        60,
+        82,
+        60,
+        90
+      ],
+      "rationale": "High-curiosity weather question with official NWS figures and a practical counting takeaway viewers can use.",
+      "hypothesis": "The practical 'divide by five' takeaway near the end should improve completion rate and shares versus pure-explainer Facts videos."
+    }
+  ]
+}

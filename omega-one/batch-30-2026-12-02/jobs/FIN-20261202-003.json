@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261202-003",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Portfolio rebalancing explained",
+  "description": "How a stock and bond mix drifts, how rebalancing restores it using the SEC's 80/20 example, and the fee and tax checks to make first. Education only, not investment advice. Sources: SEC Investor.gov; FINRA.",
+  "hashtags": [
+    "#Rebalancing",
+    "#AssetAllocation",
+    "#Investing101",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "portfolio rebalancing",
+    "rebalance portfolio",
+    "asset allocation",
+    "stocks and bonds",
+    "investing education"
+  ],
+  "script": "What happens to your mix of stocks and bonds if you never touch it? It drifts. Rebalancing brings a portfolio back to its original asset allocation. Investor.gov gives an example: a portfolio set at eighty percent stocks and twenty percent bonds becomes eighty-five percent stocks and fifteen percent bonds after a year. To return to the target, you could move five percent of the portfolio from stocks into bonds. FINRA describes a gentler option too: direct new contributions to the lagging asset class until the mix is restored. Many professionals recommend rebalancing every six to twelve months, and FINRA suggests an annual review. Before selling, check fees and taxes, because selling appreciated holdings in a taxable account can trigger capital gains. This is education, not investment advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Never touch your mix? It drifts.",
+      "visual_intent": "hook card",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Set a mix",
+          "Markets move",
+          "Mix drifts"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Rebalancing restores your original allocation",
+      "visual_intent": "definition flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Target mix",
+          "Drift",
+          "Rebalance"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "Target: 80% stocks, 20% bonds",
+      "visual_intent": "bars of target mix",
+      "visual": {
+        "kind": "bars",
+        "title": "Target mix",
+        "items": [
+          [
+            "Stocks",
+            80
+          ],
+          [
+            "Bonds",
+            20
+          ]
+        ],
+        "unit": "%",
+        "highlight": -1
+      }
+    },
+    {
+      "text": "After a year: 85% stocks, 15% bonds",
+      "visual_intent": "bars of drifted mix",
+      "visual": {
+        "kind": "bars",
+        "title": "After a year",
+        "items": [
+          [
+            "Stocks",
+            85
+          ],
+          [
+            "Bonds",
+            15
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Move 5% from stocks to bonds",
+      "visual_intent": "compare before and after",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Drifted",
+          "points": [
+            "85% stocks",
+            "15% bonds"
+          ]
+        },
+        "right": {
+          "title": "Restored",
+          "points": [
+            "80% stocks",
+            "20% bonds"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Or direct new money to the lagging asset",
+      "visual_intent": "checklist of methods",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Sell some winners",
+          "Add to laggards",
+          "Review every 6 to 12 months"
+        ]
+      }
+    },
+    {
+      "text": "Check fees and taxes before selling",
+      "visual_intent": "caution checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Sales charges",
+          "Capital gains in taxable accounts"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.investor.gov/additional-resources/spotlight/directors-take/rebalancing-your-investment-portfolio",
+      "title": "SEC Investor.gov: Is it time to rebalance your investment portfolio?",
+      "supports": "Example: a portfolio at 80% stocks and 20% bonds becomes 85% stocks and 15% bonds after a year; to return to 80/20 you could sell five percent (5%) of stocks and buy bonds; many professionals recommend rebalancing typically every six to 12 months (6 to 12 months); check fees and tax implications before rebalancing",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing",
+      "title": "SEC Investor.gov glossary: Rebalancing",
+      "supports": "Rebalancing brings a portfolio back to its original asset allocation mix, because over time some investments grow faster than others and holdings drift out of alignment with goals",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.finra.org/investors/learn-to-invest/key-investing-concepts/rebalancing-your-portfolio",
+      "title": "FINRA: Rebalancing your portfolio",
+      "supports": "No official timeline, but consider rebalancing once a year as part of an annual review; options include directing new contributions to lagging asset classes or selling some outperforming holdings and reinvesting; selling appreciated holdings in a taxable account could mean capital gains taxes; sales charges and fees may apply",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "how to rebalance a portfolio"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-fin-20261202-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Rebalancing is a practical maintenance habit that regulator pages explain with a clear numeric example.",
+    "hook": "What happens to your mix of stocks and bonds if you never touch it?",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Never touch your mix? It drifts.'",
+    "cta": "Follow DAAS Finance for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A concrete eighty-twenty drift example should keep viewers through the midpoint better than abstract allocation talk.",
+    "factors": {
+      "audience_demand": 70,
+      "hook_strength": 68,
+      "retention_potential": 64,
+      "originality": 62,
+      "seo_discoverability": 74,
+      "monetization_potential": 68,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 68.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

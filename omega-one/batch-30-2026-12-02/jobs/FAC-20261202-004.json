@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261202-004",
+  "channel_key": "DAAS-FACTS",
+  "title": "How lightning makes thunder",
+  "description": "How lightning heats air into a shock wave we hear as thunder, and how to estimate a storm's distance by counting. Sources: National Weather Service; NOAA NSSL; UCAR.",
+  "hashtags": [
+    "#DAASFacts",
+    "#Lightning",
+    "#Weather",
+    "#Science",
+    "#Shorts"
+  ],
+  "tags": [
+    "how lightning makes thunder",
+    "thunder",
+    "lightning",
+    "weather science",
+    "storm facts"
+  ],
+  "script": "Why does a silent flash of light end in a crash of sound? Because lightning heats air faster than air can get out of the way. A lightning channel can heat the surrounding air as high as fifty thousand degrees Fahrenheit, about five times hotter than the surface of the Sun. That air expands violently, then cools and contracts just as fast. The sudden push creates a shock wave, and we hear it as thunder. Up close, it cracks. Far away, it rumbles, because high pitches fade sooner and sound from different parts of the bolt arrives at different times. You can use the delay. Light arrives almost instantly, but thunder takes about five seconds to travel one mile. Count the seconds, then divide by five. Fifteen seconds means roughly three miles. Follow DAAS Facts for more.",
+  "scenes": [
+    {
+      "text": "A silent flash, then a crash. Why?",
+      "visual_intent": "hook card",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Flash",
+          "points": [
+            "arrives first"
+          ]
+        },
+        "right": {
+          "title": "Thunder",
+          "points": [
+            "arrives later"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Lightning can heat air to 50,000°F",
+      "visual_intent": "temperature big number",
+      "visual": {
+        "kind": "number",
+        "value": "≈ 50,000 °F",
+        "label": "peak air temperature (NWS)"
+      }
+    },
+    {
+      "text": "About five times hotter than the Sun's surface",
+      "visual_intent": "comparison card",
+      "visual": {
+        "kind": "number",
+        "value": "5×",
+        "label": "hotter than the Sun's surface"
+      }
+    },
+    {
+      "text": "Air expands, then contracts: a shock wave",
+      "visual_intent": "mechanism flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Lightning heats air",
+          "Air expands fast",
+          "Air cools, contracts",
+          "Shock wave = thunder"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Close: a crack. Far: a rumble.",
+      "visual_intent": "near vs far",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Close",
+          "points": [
+            "sharp crack"
+          ]
+        },
+        "right": {
+          "title": "Far",
+          "points": [
+            "low rumble",
+            "high pitches fade"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Count seconds, divide by five",
+      "visual_intent": "distance formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "miles ≈ seconds ÷ 5"
+        ]
+      }
+    },
+    {
+      "text": "15 seconds means roughly 3 miles",
+      "visual_intent": "worked example bars",
+      "visual": {
+        "kind": "bars",
+        "title": "Delay to distance",
+        "items": [
+          [
+            "5 s",
+            1
+          ],
+          [
+            "15 s",
+            3
+          ]
+        ],
+        "unit": " mi",
+        "highlight": 1
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.weather.gov/safety/lightning-science-thunder",
+      "title": "National Weather Service: Understanding Lightning: Thunder",
+      "supports": "Thunder is created when lightning passes through the air; the discharge heats the air rapidly, which may reach as high as 50,000 degrees Fahrenheit, 5 times hotter than the surface of the sun, causing it to expand; immediately after, the air cools and contracts quickly, creating a sound wave. It takes thunder about 5 seconds to travel a mile: count seconds and divide by 5; 5 seconds = 1 mile, 15 seconds = 3 miles.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/",
+      "title": "NOAA National Severe Storms Laboratory: Severe Weather 101, Lightning",
+      "supports": "Energy from a lightning channel heats the air, causing it to rapidly expand and create a sound wave known as thunder. Close by you hear a sharp click or crack; far away thunder is a low rumble because high-pitched frequencies are absorbed more easily and sound waves arrive at different times.",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://scied.ucar.edu/shortcontent/thunder-and-lightning",
+      "title": "UCAR Center for Science Education: Thunder and Lightning",
+      "supports": "Lightning heats the air so quickly that it expands explosively, creating a shock wave heard as thunder; light travels much faster than sound, so the flash is seen before the thunder is heard.",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "how lightning makes thunder"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-fac-20261202-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "High-curiosity weather question with official NWS figures and a practical counting takeaway viewers can use.",
+    "hook": "Why does a silent flash of light end in a crash of sound?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'A silent flash, then a crash. Why?'",
+    "cta": "Follow DAAS Facts for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The practical 'divide by five' takeaway near the end should improve completion rate and shares versus pure-explainer Facts videos.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 82,
+      "retention_potential": 76,
+      "originality": 60,
+      "seo_discoverability": 82,
+      "monetization_potential": 60,
+      "production_efficiency": 90
+    },
+    "opportunity_score": 75.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

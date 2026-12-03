@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261202-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Markup versus margin",
+  "description": "Why a thirty percent markup is not a thirty percent margin, with a worked pricing example and the formula for hitting a target margin. Sources: Penn State Extension; Lumen Learning.",
+  "hashtags": [
+    "#Markup",
+    "#ProfitMargin",
+    "#Pricing",
+    "#SmallBusiness",
+    "#DAASBusiness"
+  ],
+  "tags": [
+    "markup vs margin",
+    "markup",
+    "profit margin",
+    "pricing",
+    "small business pricing"
+  ],
+  "script": "If you add thirty percent to your cost, is your profit margin thirty percent? No, and that gap trips up many sellers. Markup is profit measured against cost. Margin is profit measured against the selling price. Suppose a product costs you forty dollars and you add a thirty percent markup. That is twelve dollars, so the price is fifty two dollars. But twelve divided by fifty two is a margin of only about twenty three percent. Penn State Extension warns this mix-up delivers less margin than planned. To hit a true thirty percent margin, divide your cost by one minus the margin. Forty divided by point seven is about fifty seven dollars and fourteen cents. So before setting any price, always ask whether the percentage is on cost or on price. Follow DAAS Business for more.",
+  "scenes": [
+    {
+      "text": "30% markup is not a 30% margin",
+      "visual_intent": "two percentages side by side",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Markup",
+          "points": [
+            "Profit ÷ cost"
+          ]
+        },
+        "right": {
+          "title": "Margin",
+          "points": [
+            "Profit ÷ price"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Markup is measured against cost",
+      "visual_intent": "markup formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Markup % = Profit ÷ Cost"
+        ]
+      }
+    },
+    {
+      "text": "Margin is measured against price",
+      "visual_intent": "margin formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Margin % = Profit ÷ Price"
+        ]
+      }
+    },
+    {
+      "text": "$40 cost + 30% markup = $52",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$40 × 30% = $12",
+          "$40 + $12 = $52 price"
+        ]
+      }
+    },
+    {
+      "text": "$12 ÷ $52 ≈ 23% margin",
+      "visual_intent": "margin falls short of plan",
+      "visual": {
+        "kind": "bars",
+        "title": "Same $12 profit",
+        "items": [
+          [
+            "Markup on cost",
+            30
+          ],
+          [
+            "Margin on price",
+            23
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Target margin: cost ÷ (1 − margin)",
+      "visual_intent": "correct pricing formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Price = Cost ÷ (1 − Margin)",
+          "$40 ÷ 0.7 ≈ $57.14"
+        ]
+      }
+    },
+    {
+      "text": "Ask: percent of cost, or of price?",
+      "visual_intent": "pricing checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Know your cost",
+          "Pick a target margin",
+          "Divide by 1 − margin"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://extension.psu.edu/retail-farm-market-pricing",
+      "title": "Penn State Extension: Retail farm market pricing",
+      "supports": "cost plus markup equals selling price; markup should be expressed as a percentage of the selling price; a common incorrect method adds 20% to a $1.00 cost to get $1.20, which yields only about a 16% gross margin instead of the planned 20%; the correct price for a 20% margin is $1.25",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://courses.lumenlearning.com/wm-managerialaccounting/chapter/cost-plus-pricing/",
+      "title": "Lumen Learning Managerial Accounting: Cost-plus pricing",
+      "supports": "margin is based on sales price and markup is based on cost; many companies price at cost plus a target markup; a $1,000 ring with a 57% markup sells for $1,570, which is only a 36.31% margin; margin = markup / (1 + markup)",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "markup vs margin pricing"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-biz-20261202-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Markup-versus-margin confusion is a common, searchable pricing mistake with a clear worked example and direct profit impact for small sellers.",
+    "hook": "If you add thirty percent to your cost, is your profit margin thirty percent?",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '30% markup is not a 30% margin'",
+    "cta": "Follow DAAS Business for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The contrast hook plus a concrete twelve-dollar gap should hold viewers through the corrected formula and earn saves from small sellers.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 85,
+      "retention_potential": 80,
+      "originality": 75,
+      "seo_discoverability": 85,
+      "monetization_potential": 75,
+      "production_efficiency": 95
+    },
+    "opportunity_score": 81.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}

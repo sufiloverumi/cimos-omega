@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261202-004",
+  "channel_key": "DAAS-FINANCE",
+  "title": "How compound interest builds over time",
+  "description": "How compound interest earns interest on interest, shown with a hypothetical $4,000 deposit at 3% over ten years. Education only, not investment advice. Sources: CFPB; SEC Investor.gov.",
+  "hashtags": [
+    "#CompoundInterest",
+    "#Saving",
+    "#Investing101",
+    "#DAASFinance"
+  ],
+  "tags": [
+    "compound interest",
+    "how compound interest works",
+    "interest on interest",
+    "saving money",
+    "investing education"
+  ],
+  "script": "Why does saved money grow faster in later years than in the first? Compound interest. The CFPB defines it as earning interest on your savings and on the interest you earned along the way. Here is a hypothetical example. Deposit four thousand dollars at three percent a year, compounded annually. Year one adds one hundred twenty dollars. Year two adds about one hundred twenty-four dollars, because interest is now earned on four thousand one hundred twenty dollars. After ten years, the balance is about five thousand three hundred seventy-six dollars, with no extra deposits. Growth speeds up with more time, a higher rate, more frequent compounding, or added contributions. Real investment returns are not fixed and can be negative. Investor.gov's free calculator lets you test numbers. This is education, not investment advice. Follow DAAS Finance for more.",
+  "scenes": [
+    {
+      "text": "Why later years grow faster",
+      "visual_intent": "hook card",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Savings",
+          "Interest",
+          "Interest on interest"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "Interest on savings plus earlier interest",
+      "visual_intent": "definition formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "New balance =",
+          "balance × (1 + rate)"
+        ]
+      }
+    },
+    {
+      "text": "Hypothetical: $4,000 at 3% a year",
+      "visual_intent": "number card",
+      "visual": {
+        "kind": "number",
+        "value": "$4,000",
+        "label": "at 3% a year, compounded annually"
+      }
+    },
+    {
+      "text": "Year one +$120, year two about +$124",
+      "visual_intent": "bars of yearly interest",
+      "visual": {
+        "kind": "bars",
+        "title": "Interest earned",
+        "items": [
+          [
+            "Year 1",
+            120
+          ],
+          [
+            "Year 2",
+            124
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "After ten years: about $5,376",
+      "visual_intent": "big result number",
+      "visual": {
+        "kind": "number",
+        "value": "≈ $5,376",
+        "label": "after 10 years, no extra deposits"
+      }
+    },
+    {
+      "text": "Time, rate, frequency and contributions matter",
+      "visual_intent": "checklist of drivers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "More time",
+          "Higher rate",
+          "More frequent compounding",
+          "Added contributions"
+        ]
+      }
+    },
+    {
+      "text": "Real returns vary; test your own numbers",
+      "visual_intent": "closing caution",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Hypothetical only",
+          "Returns are not fixed"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-compound-interest-en-1683/",
+      "title": "CFPB: What is compound interest?",
+      "supports": "Compound interest is when you earn interest on the money you have saved and on the interest you earn along the way; example of $1,000 at 5 percent compounded once a year; savings grow faster by compounding more often, a higher interest rate, or adding to principal; suggests the SEC Investor.gov compound interest calculator",
+      "retrieved_on": "2026-12-02"
+    },
+    {
+      "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+      "title": "SEC Investor.gov: Compound interest calculator",
+      "supports": "Free calculator to see how money can grow with compound interest, using initial investment, monthly contribution, length of time in years, estimated annual interest rate and compounding frequency (annually, semiannually, quarterly, monthly or daily)",
+      "retrieved_on": "2026-12-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "how compound interest works"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch30-fin-20261202-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-02 (batch 30, scheduled operations run)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Compound interest is a high-demand beginner concept, and a fresh year-by-year example makes the mechanism visible.",
+    "hook": "Why does saved money grow faster in later years than in the first?",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Why later years grow faster'",
+    "cta": "Follow DAAS Finance for more.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-02); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "Showing the second-year interest exceed the first should improve retention through the worked example.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 70,
+      "retention_potential": 66,
+      "originality": 58,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 71.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-02): no 24h/72h milestones existed when this batch was written; recalibrate from analytics"
+  }
+}
