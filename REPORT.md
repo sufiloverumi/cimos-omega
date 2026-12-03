@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T20:25:58Z (deterministic, from omega-ledger). Verified publications to date: **13**.
+Generated 2026-12-03T21:27:34Z (deterministic, from omega-ledger). Verified publications to date: **13**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FIN-20261201-004 (DAAS-FINANCE): BUFFER_STATUS_MISSING
@@ -25,10 +25,9 @@ Generated 2026-12-03T20:25:58Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | 1 | 3 | Sun Dec 06 21:00 PT | 0 | 2 | 25 |
 | DAAS-BUSINESS | 3 | 6 | Sun Dec 06 10:00 PT | 0 | 2 | 149 |
 | MONEY-SYSTEMS | 3 | 5 | Sun Dec 06 00:00 PT | 0 | 3 | 165 |
-| DAAS-FACTS | 2 | 7 | Sun Dec 06 13:00 PT | 0 | 2 | 254 |
+| DAAS-FACTS | 2 | 6 | Sun Dec 06 13:00 PT | 0 | 2 | 254 |
 
 ## Published in the last 24 h
-- Wed Dec 02 13:00 PT DAAS-FACTS FAC-20261120-001: https://www.youtube.com/watch?v=ADCMRh9iZUI
 - Wed Dec 02 15:00 PT DAAS-LUXURY LUX-20261120-001: https://www.youtube.com/watch?v=eK-YHs6-OoA
 - Wed Dec 02 18:00 PT DAAS-TECH TEC-20261120-001: https://www.youtube.com/watch?v=2d6NIP3Q4sc
 - Wed Dec 02 21:00 PT DAAS-FINANCE FIN-20261120-003: https://www.youtube.com/watch?v=YuycGUU34hg
@@ -39,15 +38,16 @@ Generated 2026-12-03T20:25:58Z (deterministic, from omega-ledger). Verified publ
 - Thu Dec 03 06:00 PT DAAS-TECH TEC-20261120-002: https://www.youtube.com/watch?v=FfkWAxI0-v4
 - Thu Dec 03 10:00 PT DAAS-BUSINESS BIZ-20261120-003: https://www.youtube.com/watch?v=hY3BbtQDbUE
 - Thu Dec 03 12:00 PT MONEY-SYSTEMS MON-20261120-001: https://www.youtube.com/watch?v=ugbp_HNE0lg
+- awaiting confirmation (due within 2 h): FAC-20261120-003
 
 ## Next 24 h
-- Thu Dec 03 13:00 PT DAAS-FACTS FAC-20261120-003
 - Thu Dec 03 21:00 PT DAAS-FINANCE FIN-20261201-003
 - Thu Dec 03 22:00 PT DAAS-BUSINESS BIZ-20261201-001
 - Fri Dec 04 00:00 PT MONEY-SYSTEMS MON-20261120-002
 - Fri Dec 04 01:00 PT DAAS-FACTS FAC-20261201-001
 - Fri Dec 04 10:00 PT DAAS-BUSINESS BIZ-20261201-002
 - Fri Dec 04 12:00 PT MONEY-SYSTEMS MON-20261120-003
+- Fri Dec 04 13:00 PT DAAS-FACTS FAC-20261201-002
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
