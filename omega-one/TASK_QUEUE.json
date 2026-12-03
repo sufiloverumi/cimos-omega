@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-03T05:30:00Z",
+ "updated": "2026-12-03T05:00:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -97,7 +97,7 @@
     "T02"
    ],
    "value": "AUTOMODE certification",
-   "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). cycle 3: run 46996290178 verified eK-YHs6-OoA (LUX-20261120-001). 4 live, 0 failures, 0 overdue."
+   "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). cycle 3: run 46996290178 verified eK-YHs6-OoA (LUX-20261120-001). 4 live, 0 failures, 0 overdue. cycle 4: run 47038010673 (editorial-v2 auto-release + duplicate auto-retire), 5 live, 0 exceptions."
   },
   {
    "id": "T09",
@@ -157,13 +157,13 @@
    "id": "T14",
    "p": 1,
    "title": "Owner review of 3 tier-C pre-release samples: FIN-20261201-002, FIN-20261202-001, MON-20261201-004",
-   "executor": "owner",
-   "status": "blocked",
+   "executor": "policy",
+   "status": "done",
    "depends_on": [],
    "blocker": "editorial-v1 AUTO_PASS but selected as tier-C 1-in-3 pre_release samples (policy sample_mode C=pre_release); quarantined by ops run 47011347697",
    "value": "3 more publications (finance channels)",
-   "next_action": "Resolved automatically once the owner sets OMEGA_AUTO_EDITORIAL=v2:fbec29816dd0 (PR #124): the 3 v1 sample holds are re-checked under editorial-v2 and released if they pass. Otherwise owner releases them as with T03.",
-   "evidence": "local re-run of editorial_policy evaluate against the production ledger: decision AUTO_PASS, blocking [], warnings [], sample pre_release for all 3"
+   "next_action": "none",
+   "evidence": "run 47038010673: owner-activated editorial-v2 (token v2:fbec29816dd0) re-checked the 3 v1 sample holds; all AUTO_PASS, released by policy:editorial-v2, scheduled Sun Dec 6 00:00/09:00/21:00 PT"
   },
   {
    "id": "T15",
@@ -171,7 +171,7 @@
    "executor": "owner",
    "status": "ready",
    "priority": 1,
-   "next_action": "1) set OMEGA_AUTO_EDITORIAL=v2:fbec29816dd0; 2) decide legacy recovered drafts: retire (recommended) or keep; 3) optional: GitHub Support ticket, YouTube OAuth re-authorization",
+   "next_action": "1) DONE editorial-v2 active (verified run 47038010673). 2) owner: legacy recovered drafts retire or keep. 3) optional: GitHub Support ticket, YouTube OAuth re-authorization.",
    "evidence": "PR #124 merged: editorial-v2 + duplicate auto-resolution; audit lists 19 touchpoints"
   }
  ],
