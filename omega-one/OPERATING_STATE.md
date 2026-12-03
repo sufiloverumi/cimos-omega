@@ -71,3 +71,11 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Merged #118 (allowlisted disclosure on human release) and #119 (ops cycle every 3 h).
 - Cron root cause identified (workflow files last committed by non-collaborator account `claude`); owner one-commit touch in CRON_RECOVERY.md. GitHub Actions incident 16:26-~19:05 UTC delayed runs today.
 - Held: 4 tier-C samples (review complete, owner release) and MON-20261120-003 (disclosure path ready).
+
+## 2026-12-03 01:40 UTC (Claude scheduled operations run)
+- Publications verified: 4 live, 0 overdue: R__60-CeeeI (BIZ), WWaSoWvjbyc (MON), ADCMRh9iZUI (FAC), eK-YHs6-OoA (LUX, cycle 3, run 46996290178). Public views at 00:40 UTC: 0-1 each (first hours, no milestones yet).
+- Cron: still no event=schedule run after the owner touch (00:17 UTC ops cycle missed). Heartbeat O-20261203-001 ran (47005055872).
+- Script supply: batch 30 written and merged (PR #123, 24 scripts, all sources fetched, editorial-v1 24/24 AUTO_PASS pre-render).
+- Replenishment: 15 rendered (runs 47005055945, 47008032693); ops run 47011347697 auto-released 13; 47 videos now SCHEDULED through Mon Dec 7 03:00 PT.
+- Held for the owner (T14): FIN-20261201-002, FIN-20261202-001, MON-20261201-004, selected as tier-C pre-release samples (AUTO_PASS, no findings).
+- 11 batch-30 scripts remain unrendered; batch 31 is due on the next operator run.

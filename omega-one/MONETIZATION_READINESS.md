@@ -18,10 +18,10 @@ why editorial-v1 enforces original scripts, in-house visuals, sources and duplic
 |---|---|---|---|---|---|---|
 | DAAS-Business | 1 (R__60-CeeeI) | UNKNOWN | UNKNOWN | ≥1 | UNKNOWN | UNKNOWN |
 | DAAS-Finance | 0 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
-| The Money Systems | 0 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
-| DAAS-Facts | 0 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| The Money Systems | 1 (WWaSoWvjbyc) | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| DAAS-Facts | 1 (ADCMRh9iZUI) | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 | DAAS-Tech | 0 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
-| DAAS-Luxury | 0 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| DAAS-Luxury | 1 (eK-YHs6-OoA) | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
 
 Upload counts come from the publish ledger. Subscribers and views need an analytics access path (T10).
 
