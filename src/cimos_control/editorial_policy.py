@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import os
 import json
 import operator
 import re
@@ -180,12 +181,28 @@ def figure_coverage(job: dict, evidence: dict) -> tuple[list[str], list[str]]:
 
 
 # ---- the review -----------------------------------------------------------------------------------------------------
-def load_policy(path: Path = POLICY_PATH) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+def _token_for(path: Path) -> str:
+    m = re.search(r"_v(\d+)\.json$", path.name)
+    return f"v{m.group(1) if m else 1}:" + hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
-def policy_token(path: Path = POLICY_PATH) -> str:
-    return "v1:" + hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+def active_policy_path() -> Path:
+    """The policy file the owner's authorization token signs. The workflow exports the repository variable
+    OMEGA_AUTO_EDITORIAL as AUTH. If no policy file matches, v1 is returned, whose token then fails the workflow's
+    equality check (fail closed). An edit to any policy file changes its token and revokes its authorization."""
+    auth = os.environ.get("AUTH") or os.environ.get("OMEGA_AUTO_EDITORIAL") or ""
+    for f in sorted(POLICY_PATH.parent.glob("editorial_policy_v*.json")):
+        if auth and _token_for(f) == auth:
+            return f
+    return POLICY_PATH
+
+
+def load_policy(path: Path | None = None) -> dict:
+    return json.loads((path or active_policy_path()).read_text(encoding="utf-8"))
+
+
+def policy_token(path: Path | None = None) -> str:
+    return _token_for(path or active_policy_path())
 
 
 def review(job: dict, *, policy: dict, all_jobs: list[dict], evidence: dict, produced: dict | None = None,

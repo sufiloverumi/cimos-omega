@@ -1,0 +1,27 @@
+{
+  "version": "editorial-v2",
+  "status": "PROPOSED - inactive until the owner sets repository variable OMEGA_AUTO_EDITORIAL to this file's token (AUTH=<token> python -m cimos_control.editorial_policy token prints it; see omega-one/policy/EDITORIAL_V2.md). Setting the v1 token again reverts to editorial-v1.",
+  "supersedes": "editorial-v1",
+  "change_from_v1": "Tier C no longer holds a random 1-in-3 sample for pre-release human review. Every mandatory tier-C check is unchanged; a tier-C video is released only when all of them pass, and anything that fails any check is escalated to the owner exactly as before.",
+  "auto_pass_tiers": ["A", "B", "C"],
+  "tiers": {
+    "A": "DAAS-Facts, DAAS-Tech, DAAS-Luxury: all mandatory checks pass; benign audio warnings and unverified non-finance figures are warnings, not blocks",
+    "B": "DAAS-Business: as tier A",
+    "C": "DAAS-Finance, The Money Systems (enhanced): every material figure verified against a cited source or re-computed, at least one regulator or .gov source, spoken disclaimer on DAAS-Finance, 'Education only' in the description, no prohibited finance language (guarantees, risk-free, get-rich), zero warnings of any kind"
+  },
+  "sample_one_in": {"A": 10, "B": 5, "C": 3},
+  "sample_mode": {"A": "post_publication", "B": "post_publication", "C": "post_publication"},
+  "post_publication_audit": "Automated: every cycle reconciles the published title and description against the approved record and tracks public metrics. Samples are listed for optional review and never block publishing.",
+  "escalation_triggers": [
+    "any unverified material figure on a tier-C channel",
+    "no regulator or .gov source on a tier-C channel",
+    "missing spoken disclaimer (DAAS-Finance) or missing 'Education only' (tier C)",
+    "prohibited finance language",
+    "any audio, caption or media QA warning on a tier-C channel",
+    "duplicate or near-duplicate topic, script or title",
+    "metadata fix that needs a re-render record",
+    "any mandatory technical gate failure"
+  ],
+  "escalation": "Any ESCALATE item is quarantined for human review. A viewer-reported error, correction or platform warning suspends auto-pass for that channel until the owner re-enables it.",
+  "never_automated": ["changing a script after render", "spoken-disclaimer changes", "re-render decisions after a factual escalation", "policy changes (any edit changes the token and revokes authorization)"]
+}

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import resource
 import subprocess
@@ -181,8 +182,9 @@ def approve(record: Path, *, human: str, notes: str, deps: Deps) -> dict:
 def approve_policy(record: Path, *, policy: str, token: str, evaluation_sha256: str, deps: Deps) -> dict:
     """Automated approval under an owner-authorized editorial policy. Recorded as the policy, never as a human."""
     rec = _load(record)
-    if not policy.startswith("editorial-") or not token.startswith("v1:") or len(evaluation_sha256) != 64:
+    if not policy.startswith("editorial-") or not re.fullmatch(r"v\d+:[0-9a-f]{12}", token) or len(evaluation_sha256) != 64:
         raise ValueError("POLICY_APPROVAL_REQUIRES_POLICY_TOKEN_AND_EVALUATION")
+    policy = "editorial-" + token.split(":")[0]          # the label follows the authorized token, never the caller
     if rec["status"] != "HOLD_EDITORIAL_REVIEW":
         raise RuntimeError(f"NOT_APPROVABLE status={rec['status']}")
     _check_unchanged(record, rec)
