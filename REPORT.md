@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T20:25:51Z (deterministic, from omega-ledger). Verified publications to date: **13**.
+Generated 2026-12-03T20:25:54Z (deterministic, from omega-ledger). Verified publications to date: **13**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FIN-20261201-004 (DAAS-FINANCE): BUFFER_STATUS_MISSING
