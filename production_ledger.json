@@ -112,6 +112,13 @@
       "released": true,
       "run_id": "46954139377"
     },
+    "FAC-20261202-002": {
+      "at": "2026-12-03T01:28:08Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "47011347697"
+    },
     "FIN-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
       "blocking": [],
@@ -1323,6 +1330,30 @@
       "stage": "DELIVERED",
       "title": "How capillary action works",
       "verified_sha256": "38af80cec7c3e7b9089d0630dd38e71f0f56f41653a91db95577ce7cec875741"
+    },
+    "FAC-20261202-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
+      "approved_at": "2026-12-03T01:28:02.736550+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "696feeb315aa559f06ba9947604ab0a61b364b55d23d8fefe419b098002ed1b6",
+      "bytes": 3616644,
+      "channel_key": "DAAS-FACTS",
+      "deliver_run_id": "47011347697",
+      "delivered_at": "2026-12-03T01:28:08Z",
+      "description": "Why the Moon keeps one face toward Earth, how tidal locking happened, and why we still see a bit more than half of it. Sources: NASA Science; NASA Scientific Visualization Studio; University of Hawaii.\n\n#DAASFacts #Moon #Space #Astronomy #Shorts",
+      "duration_s": 51.77,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261202-002/696feeb315aa/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261202-002/696feeb315aa/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47011347697",
+      "stage": "DELIVERED",
+      "title": "Why we always see the same side of the Moon",
+      "verified_sha256": "696feeb315aa559f06ba9947604ab0a61b364b55d23d8fefe419b098002ed1b6"
     },
     "FIN-20261120-001": {
       "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
