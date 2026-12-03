@@ -247,6 +247,13 @@
       "released": true,
       "run_id": "46930216259"
     },
+    "MON-20261201-002": {
+      "at": "2026-12-03T01:26:38Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "47011347697"
+    },
     "MON-20261201-003": {
       "at": "2026-12-02T19:45:45Z",
       "decision": "AUTO_PASS",
@@ -1667,6 +1674,30 @@
       "stage": "DELIVERED",
       "title": "Sinking funds",
       "verified_sha256": "49ded38bb48de342fe8bb84fb393cc4ade509fff337de03f8ac3818088cc8844"
+    },
+    "MON-20261201-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
+      "approved_at": "2026-12-03T01:26:33.620961+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "9760eb1a8b70bed92ffed583e51c4df53e4404684610f69659c256148c303c90",
+      "bytes": 3708277,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "47011347697",
+      "delivered_at": "2026-12-03T01:26:38Z",
+      "description": "The difference between APR and APY, why compounding matters, and which number to compare for loans versus savings. Education only. Sources: CFPB; Experian; Bankrate.\n\n#APR #APY #PersonalFinance #TheMoneySystems",
+      "duration_s": 51.47,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-002/9760eb1a8b70/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-002/9760eb1a8b70/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47011347697",
+      "stage": "DELIVERED",
+      "title": "APR versus APY",
+      "verified_sha256": "9760eb1a8b70bed92ffed583e51c4df53e4404684610f69659c256148c303c90"
     },
     "MON-20261201-003": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 427a4e418854f92d1e3604f2ee9aa2e393e5629a72404fa59258e8e0b3fdda1a",
