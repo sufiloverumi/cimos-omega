@@ -35,3 +35,23 @@ silently stops its schedule. After any such merge, the operator re-raises this t
 schedule run is verified, the heartbeat fallback stays on: when no schedule run has happened for 14 h, the operator
 pushes `ops/ops-requests/O-<date>-NNN-heartbeat.json`. That was proven on 2026-12-02 by run 46940443265, which
 verified the first YouTube ID.
+
+## Update 2026-12-03: the touch did not restore schedules
+- The owner's direct commits (06c06bd, f23bc4e) are the last commits on all three files, but no `schedule` run followed:
+  00:17 and 03:17 UTC ops slots and the 01:41 UTC render slot all passed without one.
+- Every push-triggered run shows `sufiloverumi` as actor, including Claude's pushes, which also weakens the actor
+  hypothesis. Ruled out: default branch (`main`), visibility (public), workflow state (active), repository activity
+  (commits today), YAML validity, last cron editor (owner).
+- Conclusion: a GitHub-side scheduler problem for this repository. **Owner action:** open a ticket at
+  https://support.github.com/contact with the text below.
+- Fallback in place: Claude scheduled task "OMEGA ONE ops heartbeat (every 3 h)" pushes a reconcile request only
+  when no ops run happened in the last 150 minutes, so it does nothing once schedules work.
+
+### Support ticket text (copy as is)
+> Repository sufiloverumi/cimos-omega (public, default branch main). Scheduled workflows never trigger: no
+> `schedule` event run since 2026-09-28. Affected: .github/workflows/omega-ops-requests.yml (`17 */3 * * *`),
+> omega-render-requests.yml (`41 1,13 * * *`), omega-preserve.yml (`23 15 * * *`). The workflows are active,
+> push-triggered runs of the same workflows succeed, the repository has daily commits, and I committed directly to
+> all three files on 2026-12-02 (06c06bd, f23bc4e). Missed since then, for example: 2026-12-03 00:17 UTC and
+> 03:17 UTC (ops) and 01:41 UTC (render). Please check whether scheduled events are suppressed for this
+> repository or account.
