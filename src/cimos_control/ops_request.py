@@ -257,9 +257,17 @@ def record_release(production: dict, item: dict, delivered: dict, run_id: str, n
         production["released"][item["content_id"]]["description_corrected"] = corrected
 
 
-def auto_candidates(production: dict, open_request_cids: set[str]) -> list[dict]:
-    """Rendered, not released, not already decided by the editorial policy, and not inside an open human request."""
-    done = set(production.get("released") or {}) | set(production.get("editorial") or {}) | open_request_cids
+def auto_candidates(production: dict, open_request_cids: set[str], active_policy: str | None = None) -> list[dict]:
+    """Rendered, not released, not already decided by the editorial policy, and not inside an open human request.
+
+    Exception: a SAMPLE_PRE_RELEASE hold recorded under a different policy version than the active one is evaluated
+    again (a random sample hold is a policy artefact, not a finding). ESCALATE decisions are never re-evaluated."""
+    if active_policy is None:
+        from . import editorial_policy as ep
+        active_policy = ep.load_policy().get("version")
+    ed = production.get("editorial") or {}
+    decided = {c for c, e in ed.items() if not (e.get("decision") == "SAMPLE_PRE_RELEASE" and e.get("policy") != active_policy)}
+    done = set(production.get("released") or {}) | decided | open_request_cids
     return [{"content_id": c, "run_id": str(r["run_id"]), "artifact": artifact_name(c, r), "media_sha256": r["media_sha256"]}
             for c, r in sorted(production.get("produced", {}).items()) if c not in done and r.get("media_sha256") and r.get("run_id")]
 
@@ -284,6 +292,7 @@ def record_release_policy(production: dict, cid: str, media_sha256: str, deliver
     ed = delivered.get("editorial") or {}
     if delivered.get("status") != "DELIVERED" or d.get("verified_sha256") != media_sha256 or delivered.get("sha256") != media_sha256:
         raise RuntimeError("DELIVERY_NOT_VERIFIED_FOR_APPROVED_MEDIA")
+    policy = "editorial-" + token.split(":")[0] if ":" in token else policy   # label follows the token (v1 or v2)
     if ed.get("by") != f"policy:{policy}" or (ed.get("authorization") or {}).get("token") != token:
         raise RuntimeError("RECORD_NOT_APPROVED_BY_THIS_POLICY_AUTHORIZATION")
     production.setdefault("released", {})[cid] = {
@@ -445,8 +454,11 @@ def main(argv=None) -> int:
         _save(a.publish, ledger)
         if os.environ.get("CIMOS_LEDGER_PUSH_CMD"):
             subprocess.run(os.environ["CIMOS_LEDGER_PUSH_CMD"], shell=True, check=True)
+    retired = pl.auto_resolve_duplicates(pub, datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    if retired:
+        save(pub)
     deps = bp._live_deps()
-    report = {"reconcile": bp.reconcile_scheduled(pub, deps, save)}
+    report = {"retired_duplicates": retired, "reconcile": bp.reconcile_scheduled(pub, deps, save)}
     try:
         channels = bp.discover_channels_with_org(deps.call)
     except Exception as e:                                           # noqa: BLE001
