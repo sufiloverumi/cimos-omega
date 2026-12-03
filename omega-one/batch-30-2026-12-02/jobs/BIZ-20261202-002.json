@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_id": "BIZ-20261202-002",
   "channel_key": "DAAS-BUSINESS",
-  "title": "Cash versus accrual accounting",
+  "title": "Cash vs Accrual: One $8,000 Job, Two Possible Tax Years",
   "description": "How cash and accrual accounting record the same job in different years, and why accrual gives a clearer view of profit. Sources: IRS; UGA Cooperative Extension; AccountingTools.",
   "hashtags": [
     "#Accounting",
@@ -18,10 +18,10 @@
     "bookkeeping",
     "small business accounting"
   ],
-  "script": "Did you earn that money in December, or in January? Under cash and accrual accounting, the answer can differ. The IRS explains that under the cash method, you generally report income in the year you receive it and deduct expenses in the year you pay them. Under an accrual method, you report income when you earn it and deduct expenses when you incur them, regardless of when cash moves. Picture an eight thousand dollar job finished in late December but paid in early January. Cash accounting records it next year. Accrual accounting records it this year. Cash is simpler, but it can blur profitability, because income and the costs that produced it may land in different periods. Accrual matches them. IRS rules also limit who may use the cash method. Follow DAAS Business for more.",
+  "script": "An eight thousand dollar job can count in two different tax years. Your accounting method decides which. The IRS explains that under the cash method, you generally report income in the year you receive it and deduct expenses in the year you pay them. Under an accrual method, you report income when you earn it and deduct expenses when you incur them, regardless of when cash moves. Picture an eight thousand dollar job finished in late December but paid in early January. Cash accounting records it next year. Accrual accounting records it this year. Cash is simpler, but it can blur profitability, because income and the costs that produced it may land in different periods. Accrual matches them. IRS rules also limit who may use the cash method. Follow DAAS Business for more.",
   "scenes": [
     {
-      "text": "December or January income?",
+      "text": "$8,000 job. Which tax year?",
       "visual_intent": "calendar flip across year end",
       "visual": {
         "kind": "compare",
@@ -151,10 +151,10 @@
   "intelligence": {
     "audience": "Small business owners, founders and operators who need practical finance and operations basics",
     "rationale": "Choosing an accounting method is a foundational, high-search small-business decision with direct tax timing consequences.",
-    "hook": "Did you earn that money in December, or in January?",
+    "hook": "An eight thousand dollar job can count in two different tax years.",
     "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
     "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
-    "cover_frame": "Scene 1 title card: 'December or January income?'",
+    "cover_frame": "Scene 1 title card: '$8,000 job. Which tax year?'",
     "cta": "Follow DAAS Business for more.",
     "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
     "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",

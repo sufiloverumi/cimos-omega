@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_id": "TEC-20261202-004",
   "channel_key": "DAAS-TECH",
-  "title": "2.4 GHz versus 5 GHz Wi-Fi",
+  "title": "2.4 GHz vs 5 GHz Wi-Fi: Which Band to Use in Each Room",
   "description": "How the 2.4 GHz and 5 GHz Wi-Fi bands trade range for speed, and a simple rule for which to use where. Sources: Intel; NETGEAR.",
   "hashtags": [
     "#DAASTech",
@@ -17,10 +17,10 @@
     "router tips",
     "home network"
   ],
-  "script": "Why can the same router feel fast in one room and painfully slow in another? It is broadcasting on two different radio bands. The two point four gigahertz band travels farther and gets through walls and floors better. But it is crowded: older devices, Bluetooth gadgets, and even microwave ovens share that space, and one router maker counts only eleven channels there. Typical top speed is up to one hundred megabits per second. The five gigahertz band is far quicker, reaching up to one gigabit per second, with twenty three channels and less interference. The trade-off is range, because higher frequencies lose more strength through solid objects. A simple rule: use five gigahertz near the router for streaming and calls, and two point four for distant rooms or smart-home gadgets. Follow DAAS Tech for more.",
+  "script": "Slow Wi-Fi in one room often comes down to which of your router's two radio bands you are on. The two point four gigahertz band travels farther and gets through walls and floors better. But it is crowded: older devices, Bluetooth gadgets, and even microwave ovens share that space, and one router maker counts only eleven channels there. Typical top speed is up to one hundred megabits per second. The five gigahertz band is far quicker, reaching up to one gigabit per second, with twenty three channels and less interference. The trade-off is range, because higher frequencies lose more strength through solid objects. A simple rule: use five gigahertz near the router for streaming and calls, and two point four for distant rooms or smart-home gadgets. Follow DAAS Tech for more.",
   "scenes": [
     {
-      "text": "Fast in one room, slow in another?",
+      "text": "Slow room? Check the band.",
       "visual_intent": "Hook: speed meter in two rooms",
       "visual": {
         "kind": "compare",
@@ -164,10 +164,10 @@
   "intelligence": {
     "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
     "rationale": "Choosing a Wi-Fi band is a common, high-search home networking question with a clear practical answer.",
-    "hook": "Why can the same router feel fast in one room and painfully slow in another?",
+    "hook": "Slow Wi-Fi in one room often comes down to which of your router's two radio bands you are on.",
     "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
     "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
-    "cover_frame": "Scene 1 title card: 'Fast in one room, slow in another?'",
+    "cover_frame": "Scene 1 title card: 'Slow room? Check the band.'",
     "cta": "Follow DAAS Tech for more.",
     "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
     "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",

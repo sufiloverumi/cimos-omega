@@ -3,11 +3,11 @@
   "items": [
     {
       "n": 1,
-      "title": "Credit utilization explained",
-      "script": "Why can paying on time still leave your credit score lower than expected? Your balances may be eating your available credit. Credit utilization is your total card balances divided by your total credit limits. The Consumer Financial Protection Bureau says keeping it under thirty percent shows lenders you have room to spare. Two cards with limits of three thousand and five thousand dollars give you eight thousand in total credit. Carry a balance of two thousand four hundred dollars, and you are at thirty percent. Now close the larger card while keeping the same balance. Utilization jumps to eighty percent. Timing matters, because issuers usually report the balance on your statement, not the day you pay. Paying down before the statement closes keeps the reported number lower. Follow The Money Systems for more.",
+      "title": "Closing a Credit Card Can Push Utilization From 30% to 80%",
+      "script": "Closing one credit card can push your utilization from thirty percent to eighty, without spending a cent more. Credit utilization is your total card balances divided by your total credit limits. The Consumer Financial Protection Bureau says keeping it under thirty percent shows lenders you have room to spare. Two cards with limits of three thousand and five thousand dollars give you eight thousand in total credit. Carry a balance of two thousand four hundred dollars, and you are at thirty percent. Now close the larger card while keeping the same balance. Utilization jumps to eighty percent. Timing matters, because issuers usually report the balance on your statement, not the day you pay. Paying down before the statement closes keeps the reported number lower. Follow The Money Systems for more.",
       "scenes": [
         {
-          "text": "On-time payments, but a lower score?",
+          "text": "Close one card: 30% becomes 80%",
           "visual_intent": "question card about credit score",
           "visual": {
             "kind": "compare",
@@ -179,11 +179,11 @@
     },
     {
       "n": 2,
-      "title": "FDIC insurance ownership categories",
-      "script": "Is all your money protected if your bank fails? Up to a limit, set by how accounts are owned. The FDIC insures deposits up to two hundred fifty thousand dollars per depositor, per insured bank, for each ownership category. Single accounts at the same bank are added together. Say you hold one hundred eighty thousand dollars in savings and a one hundred twenty thousand dollar certificate of deposit, both in your name. That totals three hundred thousand dollars, so fifty thousand dollars sits above the limit. A joint account is a separate category, covered up to two hundred fifty thousand dollars per co-owner. Stocks, bonds, mutual funds and crypto are not deposits, so FDIC insurance does not cover them. Confirm your bank with the FDIC BankFind tool. Follow The Money Systems for more.",
+      "title": "FDIC Insurance: Why $50,000 of This $300,000 Isn't Covered",
+      "script": "Keep three hundred thousand dollars at one bank in your name alone, and fifty thousand of it can be uninsured. The FDIC insures deposits up to two hundred fifty thousand dollars per depositor, per insured bank, for each ownership category. Single accounts at the same bank are added together. Say you hold one hundred eighty thousand dollars in savings and a one hundred twenty thousand dollar certificate of deposit, both in your name. That totals three hundred thousand dollars, so fifty thousand dollars sits above the limit. A joint account is a separate category, covered up to two hundred fifty thousand dollars per co-owner. Stocks, bonds, mutual funds and crypto are not deposits, so FDIC insurance does not cover them. Confirm your bank with the FDIC BankFind tool. Follow The Money Systems for more.",
       "scenes": [
         {
-          "text": "Is all your money insured?",
+          "text": "$300,000 at one bank. $50,000 uninsured.",
           "visual_intent": "question card over bank deposit",
           "visual": {
             "kind": "number",
@@ -341,11 +341,11 @@
     },
     {
       "n": 3,
-      "title": "Checking your credit report for errors",
-      "script": "When did you last read your own credit report? Mistakes there can quietly cost you when you borrow. You can check reports from all three credit bureaus free every week at AnnualCreditReport dot com, and checking your own report does not lower your score. Look for the kinds of errors the Consumer Financial Protection Bureau lists. Identity errors, like a wrong address or another person's account. Status errors, like a closed account shown as open or a payment wrongly marked late. Data errors, like an incorrect balance or credit limit. If you find one, dispute it in writing with each bureau showing the mistake, and with the company that supplied it. Keep copies of everything. The Federal Trade Commission says the bureau has thirty days to investigate. Follow The Money Systems for more.",
+      "title": "Free Weekly Credit Reports: 3 Errors to Look For",
+      "script": "You can check all three of your credit reports free every week, and it will not lower your score. The site to use is AnnualCreditReport dot com. Mistakes there can quietly cost you when you apply for a loan or a credit card. Look for the kinds of errors the Consumer Financial Protection Bureau lists. Identity errors, like a wrong address or another person's account. Status errors, like a closed account shown as open or a payment wrongly marked late. Data errors, like an incorrect balance or credit limit. If you find one, dispute it in writing with each bureau showing the mistake, and with the company that supplied it. Keep copies of everything. The Federal Trade Commission says the bureau has thirty days to investigate. Follow The Money Systems for more.",
       "scenes": [
         {
-          "text": "When did you last read your credit report?",
+          "text": "Free credit reports, every week",
           "visual_intent": "question card over a report outline",
           "visual": {
             "kind": "number",
