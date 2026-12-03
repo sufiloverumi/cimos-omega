@@ -30,6 +30,7 @@ NEXT = {
     "PUBLISHED": "none (collect analytics)",
     "BLOCKED": "human: read the ledger reason; release only after checking Buffer/YouTube for a duplicate",
     "BUFFER_DRAFT": "recovered draft in Buffer without a slot: editorial QA, then schedule via the recovery route",
+    "RETIRED": "none (terminal: retired duplicate or legacy draft; media and Buffer draft preserved)",
 }
 
 
