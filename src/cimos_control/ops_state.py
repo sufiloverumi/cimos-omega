@@ -49,7 +49,13 @@ def _publish_stage(it: dict) -> str:
 def free_slots(registry: dict, publish: dict, now: datetime, hours: int = 48) -> dict[str, list[str]]:
     """Registry slots in the next `hours` that no live publish-ledger item occupies (ledger view; Buffer is the authority)."""
     tz = ZoneInfo(registry["timezone"])
-    taken = {(i.get("channel_key"), i.get("due_at")) for i in publish.get("items", {}).values() if i.get("state") != pl.RELEASED}
+    def _norm(ts):   # Buffer stores "...:00.000Z"; slots are "...:00Z". Compare instants, not strings.
+        try:
+            return datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except ValueError:
+            return ts
+    taken = {(i.get("channel_key"), _norm(i.get("due_at"))) for i in publish.get("items", {}).values()
+             if i.get("state") != pl.RELEASED and i.get("due_at")}
     out: dict[str, list[str]] = {}
     end = now + timedelta(hours=hours)
     for c in registry["channels"]:
