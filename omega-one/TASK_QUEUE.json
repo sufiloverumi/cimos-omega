@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-03T01:40:00Z",
+ "updated": "2026-12-03T05:30:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -162,8 +162,17 @@
    "depends_on": [],
    "blocker": "editorial-v1 AUTO_PASS but selected as tier-C 1-in-3 pre_release samples (policy sample_mode C=pre_release); quarantined by ops run 47011347697",
    "value": "3 more publications (finance channels)",
-   "next_action": "owner reviews the 3 MP4s and, if satisfied, releases them through the omega-release approval as with T03",
+   "next_action": "Resolved automatically once the owner sets OMEGA_AUTO_EDITORIAL=v2:fbec29816dd0 (PR #124): the 3 v1 sample holds are re-checked under editorial-v2 and released if they pass. Otherwise owner releases them as with T03.",
    "evidence": "local re-run of editorial_policy evaluate against the production ledger: decision AUTO_PASS, blocking [], warnings [], sample pre_release for all 3"
+  },
+  {
+   "id": "T15",
+   "title": "Owner activation package (OWNER_DEPENDENCY_AUDIT.md)",
+   "executor": "owner",
+   "status": "ready",
+   "priority": 1,
+   "next_action": "1) set OMEGA_AUTO_EDITORIAL=v2:fbec29816dd0; 2) decide legacy recovered drafts: retire (recommended) or keep; 3) optional: GitHub Support ticket, YouTube OAuth re-authorization",
+   "evidence": "PR #124 merged: editorial-v2 + duplicate auto-resolution; audit lists 19 touchpoints"
   }
  ],
  "done": [
