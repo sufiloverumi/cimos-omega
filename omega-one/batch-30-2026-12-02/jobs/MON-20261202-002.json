@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_id": "MON-20261202-002",
   "channel_key": "MONEY-SYSTEMS",
-  "title": "FDIC insurance ownership categories",
+  "title": "FDIC Insurance: Why $50,000 of This $300,000 Isn't Covered",
   "description": "How the FDIC deposit insurance limit applies per depositor, per bank and per ownership category, with a worked example. Education only. Sources: FDIC.",
   "hashtags": [
     "#FDIC",
@@ -17,10 +17,10 @@
     "joint account",
     "banking"
   ],
-  "script": "Is all your money protected if your bank fails? Up to a limit, set by how accounts are owned. The FDIC insures deposits up to two hundred fifty thousand dollars per depositor, per insured bank, for each ownership category. Single accounts at the same bank are added together. Say you hold one hundred eighty thousand dollars in savings and a one hundred twenty thousand dollar certificate of deposit, both in your name. That totals three hundred thousand dollars, so fifty thousand dollars sits above the limit. A joint account is a separate category, covered up to two hundred fifty thousand dollars per co-owner. Stocks, bonds, mutual funds and crypto are not deposits, so FDIC insurance does not cover them. Confirm your bank with the FDIC BankFind tool. Follow The Money Systems for more.",
+  "script": "Keep three hundred thousand dollars at one bank in your name alone, and fifty thousand of it can be uninsured. The FDIC insures deposits up to two hundred fifty thousand dollars per depositor, per insured bank, for each ownership category. Single accounts at the same bank are added together. Say you hold one hundred eighty thousand dollars in savings and a one hundred twenty thousand dollar certificate of deposit, both in your name. That totals three hundred thousand dollars, so fifty thousand dollars sits above the limit. A joint account is a separate category, covered up to two hundred fifty thousand dollars per co-owner. Stocks, bonds, mutual funds and crypto are not deposits, so FDIC insurance does not cover them. Confirm your bank with the FDIC BankFind tool. Follow The Money Systems for more.",
   "scenes": [
     {
-      "text": "Is all your money insured?",
+      "text": "$300,000 at one bank. $50,000 uninsured.",
       "visual_intent": "question card over bank deposit",
       "visual": {
         "kind": "number",
@@ -149,10 +149,10 @@
   "intelligence": {
     "audience": "US households building budgeting, credit and savings systems",
     "rationale": "Deposit insurance limits are a recurring household banking question and the ownership-category rule is commonly misunderstood.",
-    "hook": "Is all your money protected if your bank fails?",
+    "hook": "Keep three hundred thousand dollars at one bank in your name alone, and fifty thousand of it can be uninsured.",
     "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
     "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
-    "cover_frame": "Scene 1 title card: 'Is all your money insured?'",
+    "cover_frame": "Scene 1 title card: '$300,000 at one bank. $50,000 uninsured.'",
     "cta": "Follow The Money Systems for more.",
     "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
     "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",

@@ -3,11 +3,11 @@
  "items": [
   {
    "n": 1,
-   "title": "How authenticator app codes work",
-   "script": "How can an offline app show the code your bank expects? It shares a secret, and it reads the clock. When you scan the setup QR code, your phone and the service each store the same secret key. Every thirty seconds, both sides count how many time steps have passed since a fixed starting moment. They feed that count and the secret into a keyed hash function, then trim the result to a short code, often six digits. Because both sides run identical math, the codes match without any message being sent. Servers usually accept a nearby time step to allow for clock drift, and a valid code should be accepted only once. Still, a fake login page can still trick you into typing a code, so check the web address first. Follow DAAS Tech for more.",
+   "title": "How Authenticator Apps Make Codes Without the Internet",
+   "script": "Your authenticator app makes the right code without ever messaging your bank. It shares a secret, and it reads the clock. When you scan the setup QR code, your phone and the service each store the same secret key. Every thirty seconds, both sides count how many time steps have passed since a fixed starting moment. They feed that count and the secret into a keyed hash function, then trim the result to a short code, often six digits. Because both sides run identical math, the codes match without any message being sent. Servers usually accept a nearby time step to allow for clock drift, and a valid code should be accepted only once. Still, a fake login page can still trick you into typing a code, so check the web address first. Follow DAAS Tech for more.",
    "scenes": [
     {
-     "text": "How does an offline app know your code?",
+     "text": "No internet. Still the right code.",
      "visual_intent": "Hook: phone showing a six-digit code",
      "visual": {
       "kind": "number",
@@ -446,11 +446,11 @@
   },
   {
    "n": 4,
-   "title": "2.4 GHz versus 5 GHz Wi-Fi",
-   "script": "Why can the same router feel fast in one room and painfully slow in another? It is broadcasting on two different radio bands. The two point four gigahertz band travels farther and gets through walls and floors better. But it is crowded: older devices, Bluetooth gadgets, and even microwave ovens share that space, and one router maker counts only eleven channels there. Typical top speed is up to one hundred megabits per second. The five gigahertz band is far quicker, reaching up to one gigabit per second, with twenty three channels and less interference. The trade-off is range, because higher frequencies lose more strength through solid objects. A simple rule: use five gigahertz near the router for streaming and calls, and two point four for distant rooms or smart-home gadgets. Follow DAAS Tech for more.",
+   "title": "2.4 GHz vs 5 GHz Wi-Fi: Which Band to Use in Each Room",
+   "script": "Slow Wi-Fi in one room often comes down to which of your router's two radio bands you are on. The two point four gigahertz band travels farther and gets through walls and floors better. But it is crowded: older devices, Bluetooth gadgets, and even microwave ovens share that space, and one router maker counts only eleven channels there. Typical top speed is up to one hundred megabits per second. The five gigahertz band is far quicker, reaching up to one gigabit per second, with twenty three channels and less interference. The trade-off is range, because higher frequencies lose more strength through solid objects. A simple rule: use five gigahertz near the router for streaming and calls, and two point four for distant rooms or smart-home gadgets. Follow DAAS Tech for more.",
    "scenes": [
     {
-     "text": "Fast in one room, slow in another?",
+     "text": "Slow room? Check the band.",
      "visual_intent": "Hook: speed meter in two rooms",
      "visual": {
       "kind": "compare",

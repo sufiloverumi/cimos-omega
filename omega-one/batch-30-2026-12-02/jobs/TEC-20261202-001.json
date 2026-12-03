@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_id": "TEC-20261202-001",
   "channel_key": "DAAS-TECH",
-  "title": "How authenticator app codes work",
+  "title": "How Authenticator Apps Make Codes Without the Internet",
   "description": "How authenticator apps generate matching one-time codes from a shared secret and the clock, and why you still need to check the web address. Sources: IETF RFC Editor; NIST; FTC.",
   "hashtags": [
     "#DAASTech",
@@ -17,10 +17,10 @@
     "two-factor authentication",
     "one-time codes"
   ],
-  "script": "How can an offline app show the code your bank expects? It shares a secret, and it reads the clock. When you scan the setup QR code, your phone and the service each store the same secret key. Every thirty seconds, both sides count how many time steps have passed since a fixed starting moment. They feed that count and the secret into a keyed hash function, then trim the result to a short code, often six digits. Because both sides run identical math, the codes match without any message being sent. Servers usually accept a nearby time step to allow for clock drift, and a valid code should be accepted only once. Still, a fake login page can still trick you into typing a code, so check the web address first. Follow DAAS Tech for more.",
+  "script": "Your authenticator app makes the right code without ever messaging your bank. It shares a secret, and it reads the clock. When you scan the setup QR code, your phone and the service each store the same secret key. Every thirty seconds, both sides count how many time steps have passed since a fixed starting moment. They feed that count and the secret into a keyed hash function, then trim the result to a short code, often six digits. Because both sides run identical math, the codes match without any message being sent. Servers usually accept a nearby time step to allow for clock drift, and a valid code should be accepted only once. Still, a fake login page can still trick you into typing a code, so check the web address first. Follow DAAS Tech for more.",
   "scenes": [
     {
-      "text": "How does an offline app know your code?",
+      "text": "No internet. Still the right code.",
       "visual_intent": "Hook: phone showing a six-digit code",
       "visual": {
         "kind": "number",
@@ -137,10 +137,10 @@
   "intelligence": {
     "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
     "rationale": "Two-factor codes are used daily by most account holders, yet few viewers know how an offline app produces a matching code.",
-    "hook": "How can an offline app show the code your bank expects?",
+    "hook": "Your authenticator app makes the right code without ever messaging your bank.",
     "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
     "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
-    "cover_frame": "Scene 1 title card: 'How does an offline app know your code?'",
+    "cover_frame": "Scene 1 title card: 'No internet. Still the right code.'",
     "cta": "Follow DAAS Tech for more.",
     "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
     "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",

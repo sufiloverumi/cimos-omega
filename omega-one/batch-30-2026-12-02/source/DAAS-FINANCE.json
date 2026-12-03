@@ -157,11 +157,11 @@
     },
     {
       "n": 2,
-      "title": "What the price-to-earnings ratio tells you",
-      "script": "Is a stock with a higher share price more expensive? Not necessarily, and the price-to-earnings ratio shows why. Divide the current share price by earnings per share, usually from the past twelve months. Take a hypothetical stock at forty-five dollars with three dollars of yearly earnings per share. Its P/E is fifteen, so buyers pay fifteen dollars for each dollar of annual earnings. FINRA notes that a company with a P/E of twenty-five costs more per dollar of earnings than one at twenty. A high ratio may reflect strong growth expectations, not just overvaluation, and averages vary widely across industries, so compare within a sector. Buybacks, one-time items and debt can distort it, and a company with negative earnings has no useful P/E. This is education, not investment advice. Follow DAAS Finance for more.",
+      "title": "P/E Ratio: Why a Share Price Alone Says Little",
+      "script": "Paying forty-five dollars for a share tells you almost nothing about whether it is expensive. The price-to-earnings ratio tells you more. Divide the current share price by earnings per share, usually from the past twelve months. Take a hypothetical stock at forty-five dollars with three dollars of yearly earnings per share. Its P/E is fifteen, so buyers pay fifteen dollars for each dollar of annual earnings. FINRA notes that a company with a P/E of twenty-five costs more per dollar of earnings than one at twenty. A high ratio may reflect strong growth expectations, not just overvaluation, and averages vary widely across industries, so compare within a sector. Buybacks, one-time items and debt can distort it, and a company with negative earnings has no useful P/E. This is education, not investment advice. Follow DAAS Finance for more.",
       "scenes": [
         {
-          "text": "Higher share price, more expensive stock?",
+          "text": "$45 a share. Expensive or not?",
           "visual_intent": "hook question card",
           "visual": {
             "kind": "compare",
@@ -305,11 +305,11 @@
     },
     {
       "n": 3,
-      "title": "Portfolio rebalancing explained",
-      "script": "What happens to your mix of stocks and bonds if you never touch it? It drifts. Rebalancing brings a portfolio back to its original asset allocation. Investor.gov gives an example: a portfolio set at eighty percent stocks and twenty percent bonds becomes eighty-five percent stocks and fifteen percent bonds after a year. To return to the target, you could move five percent of the portfolio from stocks into bonds. FINRA describes a gentler option too: direct new contributions to the lagging asset class until the mix is restored. Many professionals recommend rebalancing every six to twelve months, and FINRA suggests an annual review. Before selling, check fees and taxes, because selling appreciated holdings in a taxable account can trigger capital gains. This is education, not investment advice. Follow DAAS Finance for more.",
+      "title": "Your 80/20 Portfolio Can Drift to 85/15: Rebalancing",
+      "script": "In an SEC example, a portfolio set at eighty percent stocks drifted to eighty-five percent after a year. Nobody bought or sold anything. Rebalancing brings a portfolio back to its original asset allocation. That drift happens because some investments grow faster than others, pulling your holdings out of line with your goals. To return to the target, you could move five percent of the portfolio from stocks into bonds. FINRA describes a gentler option too: direct new contributions to the lagging asset class until the mix is restored. Many professionals recommend rebalancing every six to twelve months, and FINRA suggests an annual review. Before selling, check fees and taxes, because selling appreciated holdings in a taxable account can trigger capital gains. This is education, not investment advice. Follow DAAS Finance for more.",
       "scenes": [
         {
-          "text": "Never touch your mix? It drifts.",
+          "text": "80/20 became 85/15 in one year",
           "visual_intent": "hook card",
           "visual": {
             "kind": "flow",

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_id": "MON-20261202-001",
   "channel_key": "MONEY-SYSTEMS",
-  "title": "Credit utilization explained",
+  "title": "Closing a Credit Card Can Push Utilization From 30% to 80%",
   "description": "How credit utilization is calculated, why closing a card can raise it, and why statement timing matters. Education only. Sources: Consumer Financial Protection Bureau; Experian.",
   "hashtags": [
     "#CreditScore",
@@ -17,10 +17,10 @@
     "credit card balance",
     "personal finance"
   ],
-  "script": "Why can paying on time still leave your credit score lower than expected? Your balances may be eating your available credit. Credit utilization is your total card balances divided by your total credit limits. The Consumer Financial Protection Bureau says keeping it under thirty percent shows lenders you have room to spare. Two cards with limits of three thousand and five thousand dollars give you eight thousand in total credit. Carry a balance of two thousand four hundred dollars, and you are at thirty percent. Now close the larger card while keeping the same balance. Utilization jumps to eighty percent. Timing matters, because issuers usually report the balance on your statement, not the day you pay. Paying down before the statement closes keeps the reported number lower. Follow The Money Systems for more.",
+  "script": "Closing one credit card can push your utilization from thirty percent to eighty, without spending a cent more. Credit utilization is your total card balances divided by your total credit limits. The Consumer Financial Protection Bureau says keeping it under thirty percent shows lenders you have room to spare. Two cards with limits of three thousand and five thousand dollars give you eight thousand in total credit. Carry a balance of two thousand four hundred dollars, and you are at thirty percent. Now close the larger card while keeping the same balance. Utilization jumps to eighty percent. Timing matters, because issuers usually report the balance on your statement, not the day you pay. Paying down before the statement closes keeps the reported number lower. Follow The Money Systems for more.",
   "scenes": [
     {
-      "text": "On-time payments, but a lower score?",
+      "text": "Close one card: 30% becomes 80%",
       "visual_intent": "question card about credit score",
       "visual": {
         "kind": "compare",
@@ -158,10 +158,10 @@
   "intelligence": {
     "audience": "US households building budgeting, credit and savings systems",
     "rationale": "Credit utilization is a high-search, often misunderstood score factor that fits the channel's household credit focus.",
-    "hook": "Why can paying on time still leave your credit score lower than expected?",
+    "hook": "Closing one credit card can push your utilization from thirty percent to eighty, without spending a cent more.",
     "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
     "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
-    "cover_frame": "Scene 1 title card: 'On-time payments, but a lower score?'",
+    "cover_frame": "Scene 1 title card: 'Close one card: 30% becomes 80%'",
     "cta": "Follow The Money Systems for more.",
     "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
     "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",

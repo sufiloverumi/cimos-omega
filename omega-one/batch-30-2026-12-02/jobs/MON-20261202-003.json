@@ -2,7 +2,7 @@
   "schema_version": 1,
   "content_id": "MON-20261202-003",
   "channel_key": "MONEY-SYSTEMS",
-  "title": "Checking your credit report for errors",
+  "title": "Free Weekly Credit Reports: 3 Errors to Look For",
   "description": "How to get free credit reports, the three kinds of errors to look for, and how to dispute them. Education only. Sources: Federal Trade Commission; Consumer Financial Protection Bureau.",
   "hashtags": [
     "#CreditReport",
@@ -17,10 +17,10 @@
     "credit dispute",
     "personal finance"
   ],
-  "script": "When did you last read your own credit report? Mistakes there can quietly cost you when you borrow. You can check reports from all three credit bureaus free every week at AnnualCreditReport dot com, and checking your own report does not lower your score. Look for the kinds of errors the Consumer Financial Protection Bureau lists. Identity errors, like a wrong address or another person's account. Status errors, like a closed account shown as open or a payment wrongly marked late. Data errors, like an incorrect balance or credit limit. If you find one, dispute it in writing with each bureau showing the mistake, and with the company that supplied it. Keep copies of everything. The Federal Trade Commission says the bureau has thirty days to investigate. Follow The Money Systems for more.",
+  "script": "You can check all three of your credit reports free every week, and it will not lower your score. The site to use is AnnualCreditReport dot com. Mistakes there can quietly cost you when you apply for a loan or a credit card. Look for the kinds of errors the Consumer Financial Protection Bureau lists. Identity errors, like a wrong address or another person's account. Status errors, like a closed account shown as open or a payment wrongly marked late. Data errors, like an incorrect balance or credit limit. If you find one, dispute it in writing with each bureau showing the mistake, and with the company that supplied it. Keep copies of everything. The Federal Trade Commission says the bureau has thirty days to investigate. Follow The Money Systems for more.",
   "scenes": [
     {
-      "text": "When did you last read your credit report?",
+      "text": "Free credit reports, every week",
       "visual_intent": "question card over a report outline",
       "visual": {
         "kind": "number",
@@ -147,10 +147,10 @@
   "intelligence": {
     "audience": "US households building budgeting, credit and savings systems",
     "rationale": "Free weekly reports and error disputes are evergreen, actionable household credit tasks with strong official sourcing.",
-    "hook": "When did you last read your own credit report?",
+    "hook": "You can check all three of your credit reports free every week, and it will not lower your score.",
     "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
     "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
-    "cover_frame": "Scene 1 title card: 'When did you last read your credit report?'",
+    "cover_frame": "Scene 1 title card: 'Free credit reports, every week'",
     "cta": "Follow The Money Systems for more.",
     "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
     "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",

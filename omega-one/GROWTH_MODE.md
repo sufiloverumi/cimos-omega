@@ -1,0 +1,101 @@
+# OMEGA ONE — GROWTH MODE (permanent)
+
+Activated 2026-12-03 by owner directive. Priority: subscribers, qualified (engaged) views, retention and monetization
+readiness over raw volume. Same six channels, same slots, same editorial gates, same $10/month ceiling, no paid tools,
+no artificial engagement, no misleading clickbait (every hook's payoff is delivered in the video).
+
+## 1. Measured baseline (public feed, 2026-12-03 20:25 UTC)
+
+- OMEGA publications: 13 verified at 20:25 UTC; on the public feed they total 63 views and 2 likes (about 4.8 views
+  each). Owner-reported, consistent with the feed.
+- 13 of the 14 uploads since 2026-12-02 use **bare topic-label titles** ("Sinking funds", "Contribution margin"):
+  average 4.3 views. The 41 older channel videos with **specific titles** ("$4.80 vs. $6: Which Grocery Pack Is Cheaper
+  per Ounce?", "Your Eyes Saw It, Your Brain Deleted It") average 20.6 (median 8); older bare-label titles average 6.6.
+  Confounded by age and sample size: a hypothesis, not proof.
+- Batch 24: 18/24 hooks are the same "question? answer." shape, 21/24 titles are bare labels, 24/24 end on
+  "Follow <channel> for more" (`python -m cimos_control.growth lint`).
+
+## 2. Diagnosis
+
+1. **The seed test is failing in the first seconds.** Shorts are tested on a small feed audience first. Feed viewers
+   decide in about one second, and the question-then-answer opener gives no reason to stay.
+2. **Titles carry no promise.** Bare labels say nothing to feed or search viewers.
+3. **Sameness is a policy risk.** YouTube's inauthentic-content policy (renamed July 2025, clarified July 2026) targets
+   "AI-generated content made with generic or unoriginal templates giving the impression of mass production". The rule
+   is about sameness, not the AI voice, so hook, title and CTA shape must vary across each batch.
+
+## 3. Rules every new batch must meet (enforced by `cimos_control.growth.lint_batch`)
+
+- First sentence is the surprising fact, the stake, or the concrete number, at most 20 words; never a bare
+  "Why/How/Is…?" question without a number. Scene 1's on-screen text echoes it.
+- Title: keyword first, at most 60 characters, states the payoff or the surprising number; never a 1-4 word label.
+- No hook type, title style or CTA line in more than half the batch.
+- End on the payoff or a specific reason to follow, not the same "Follow X for more" line in every script.
+- Descriptions: first line = keyword plus the claim; then sources; 2-4 hashtags.
+- Finance and Money Systems: narrator explains sourced facts, never a persona giving advice (policy names
+  "AI podcast host offering financial guidance" as ineligible).
+
+`build_batch.py` for batch 31 onward runs `growth.lint_batch` and fails on any batch-level warning,
+`TITLE_BARE_LABEL` or `HOOK_GENERIC_QUESTION`.
+
+## 4. Experiments
+
+| ID | Variable | Arms | Status | Read at |
+|---|---|---|---|---|
+| E1 | Title style + hook | bare label / question hook (batch 24 + first 12 of batch 30) vs payoff or number title + fact/stake hook (12 rewritten batch-30 jobs) | **RUNNING**: 12 unrendered jobs rewritten 2026-12-03, no re-render | 24 h and 72 h, 5+ per arm |
+| E2 | Hook type | number / stakes / contrast / question-with-number, rotated within each channel | batch 31 | 24 h / 72 h |
+| E3 | Ending | payoff line vs channel-specific follow reason vs generic follow | batch 31 | subscribers gained (needs YouTube Analytics) and 72 h views |
+| E4 | Length | 30-45 s vs current 50-60 s | **OWNER DECISION**: the 50-60 s duration gate lives in the editorial policy, which only the owner may change | 72 h views and percentage viewed |
+| E5 | Topic cluster | seasonal (year-end tax deadlines, holiday scams, winter science) vs evergreen | batch 31 | 72 h / 7 d |
+
+Not tested: publishing time. YouTube says time of day does not matter for Shorts except news, so the slots stay fixed.
+
+A winner needs 5 or more videos in each arm, a median 1.5 times or more the next arm, and a gap of at least 3 views.
+A winner is used in 2 of the 4 scripts per channel. The other 2 keep exploring, so one lucky result can't lock the
+factory into a new template.
+
+## 5. Measurement
+
+- `public_metrics` (every ops cycle) freezes views and likes at **24 h, 72 h and 7 d** per video.
+- `python -m cimos_control.growth report` joins them with the publish ledger and the job specs, tags each video's
+  arms and writes `omega-one/GROWTH_REPORT.md` + `omega-one/growth_findings.json`.
+- **30-day views, retention ("stayed to watch"), average percentage viewed and subscribers gained are UNKNOWN** from
+  the public feed. The feed lists only the 15 newest videos, about 7.5 days at 2 per day. These are the metrics that
+  matter most for Shorts and YPP. They need YouTube Analytics access, which only the owner can authorize.
+- YPP counts engaged views, not the raw views the feed shows (view counting changed on 2025-03-31).
+
+## 6. The loop (no owner involvement)
+
+1. Every ops cycle: metrics sampled, milestones frozen (existing automation).
+2. Daily (scheduled operations run): regenerate the growth report and commit it if it changed.
+3. Each new batch: read `guidance` from `growth_findings.json`, choose topics from the backlog below and the
+   winning arms, write original scripts with every source fetched, pass `growth.lint_batch` and editorial screening, merge.
+4. When 10 or more videos per channel have 72 h milestones: propose recalibrated `content_intel` weights in a PR.
+
+## 7. Topic backlog from research (2026-12-03). Every figure must be verified on the primary source before scripting
+
+- Luxury: COSC chronometer test; hand vs machine saddle stitching; Champagne appellation (December); EU ban on
+  destroying unsold textiles; cashmere fibre micron grades.
+- Tech: delivery-scam texts in December (FTC); GB vs GiB storage gap; gift-card scams (FTC); eSIM; public USB charging
+  advisories (FCC/FBI).
+- Finance: year-end RMD deadline; FSA grace period vs carryover; wash-sale rule (IRS Pub 550); annual gift tax
+  exclusion; new-year 401(k)/IRA limits (IRS announcement).
+- Business: 1099-NEC due Jan 31; Q4 estimated tax in January; break-even in one example; holiday inventory and cash
+  flow; current BOI reporting status (FinCEN).
+- Money Systems: statement date vs due date (CFPB); buy-now-pay-later in a budget (CFPB); escrow shortage letters;
+  January subscription audit; emergency fund for irregular income.
+- Facts: winter solstice vs coldest day; why breath is visible in the cold; leap seconds ending (NIST/BIPM); the
+  Gregorian calendar's skipped days; Moon illusion near the horizon.
+
+## Sources
+
+- YouTube Help, Shorts views and engaged views: https://support.google.com/youtube/answer/12220281
+- TechCrunch, Shorts view counting change (2025-03-26): https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted
+- TechCrunch, Shorts algorithm Q&A with the Shorts product lead (2023-08-25): https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/
+- YouTube Help, Shorts up to 3 minutes: https://support.google.com/youtube/answer/15424877
+- YouTube blog, Shorts deep dive: https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/
+- YouTube Help, YPP monetization policies: https://support.google.com/youtube/answer/1311392
+- YouTube Help, hashtags: https://support.google.com/youtube/answer/6390658
+- TechCrunch, AI slop policy clarification (2026-07-20): https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/
+- Tubefilter, inauthentic content update (2026-07-13): https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
+- Social Media Today, inauthentic content rename (2025): https://www.socialmediatoday.com/news/youtube-clarifies-monetization-update-inauthentic-repeated-content/752892/
