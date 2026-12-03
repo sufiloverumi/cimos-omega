@@ -72,7 +72,12 @@ factory into a new template.
 ## 6. The loop (no owner involvement)
 
 1. Every ops cycle: metrics sampled, milestones frozen (existing automation).
-2. Daily (scheduled operations run): regenerate the growth report and commit it if it changed.
+2. Daily (scheduled operations run):
+   - push `ops/analytics-requests/A-<yyyymmdd>-<nnn>.json` = `{"request_id", "requested_by"}` to run the read-only analytics collector;
+   - run `growth report` with `--youtube youtube_analytics.json` when that file exists on the ledger branch;
+   - commit the report only if it changed.
+   `NOT_AUTHORIZED` is expected until the owner's one-time setup and is not an exception. A channel that was `OK` and turns
+   `AUTH_EXPIRED`, `SCOPE_MISSING` or `WRONG_CHANNEL` is reported to the owner once.
 3. Weekly: competitor and trend research (`omega-one/research/competitors.json` gives `research/LATEST.md`), adding gaps to the backlog.
 4. Each new batch: read `guidance` from `growth_findings.json`, choose topics from the backlog below and the
    winning arms, write original scripts with every source fetched, pass `growth.lint_batch` and editorial screening, merge.
