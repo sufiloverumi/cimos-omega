@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T01:35:05Z (deterministic, from omega-ledger). Verified publications to date: **4**.
+Generated 2026-12-03T01:35:07Z (deterministic, from omega-ledger). Verified publications to date: **4**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED 001_llc_vs_s_corp.mp4 (MONEY-SYSTEMS): DUPLICATE_DRAFT_HELD: same file as DAAS-BUSINESS draft 6af52c4b3d8c751bfd0e9baf (live reconcile 2026-11-27 row 8, action HOLD_DUPLICATE_HUMAN_DECIDES); a named human decides
@@ -8,7 +8,7 @@ Generated 2026-12-03T01:35:05Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |
 |---|---|---|---|---|---|---|
 | DAAS-LUXURY | 1 | 9 | Mon Dec 07 03:00 PT | 0 | 1 | 224 |
-| DAAS-TECH | 0 | 8 | Sun Dec 06 06:00 PT | 0 | 2 | 107 |
+| DAAS-TECH | 0 | 9 | Sun Dec 06 18:00 PT | 0 | 2 | 107 |
 | DAAS-FINANCE | 0 | 7 | Sat Dec 05 21:00 PT | 0 | 2 | 20 |
 | DAAS-BUSINESS | 1 | 8 | Sun Dec 06 10:00 PT | 0 | 2 | 133 |
 | MONEY-SYSTEMS | 1 | 6 | Sat Dec 05 12:00 PT | 0 | 3 | 161 |
