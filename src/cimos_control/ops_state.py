@@ -39,7 +39,7 @@ def _publish_stage(it: dict) -> str:
         return "PUBLISHED"
     if st == "QUARANTINED":
         return "BLOCKED"
-    if st == pl.RETIRED:
+    if str(st).startswith("RETIRED"):
         return "RETIRED"
     if st == "INTENT":
         return "SCHEDULING"

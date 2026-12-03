@@ -459,6 +459,11 @@ def main(argv=None) -> int:
         save(pub)
     deps = bp._live_deps()
     report = {"retired_duplicates": retired, "reconcile": bp.reconcile_scheduled(pub, deps, save)}
+    approved = set(prod.get("released") or {}) | {c for c, e in (prod.get("editorial") or {}).items() if e.get("decision") == "AUTO_PASS"}
+    report["retired_legacy"] = pl.retire_legacy_drafts(pub, datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                                       set(report["reconcile"].get("still_pending", [])), approved)
+    if report["retired_legacy"]:
+        save(pub)
     try:
         channels = bp.discover_channels_with_org(deps.call)
     except Exception as e:                                           # noqa: BLE001
