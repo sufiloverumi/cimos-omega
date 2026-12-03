@@ -118,9 +118,9 @@ def lint_batch(jobs: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ measure + learn
-def job_index(pattern: str = "omega-one/batch-*/jobs/*.json") -> dict[str, dict]:
+def job_index(pattern: str = "omega-one/batch-*/jobs/*.json|omega-one/experiments/*/jobs/*.json") -> dict[str, dict]:
     out = {}
-    for p in sorted(glob.glob(pattern)):
+    for p in sorted(x for g in pattern.split("|") for x in glob.glob(g)):
         try:
             j = json.loads(Path(p).read_text())
         except (OSError, json.JSONDecodeError):
@@ -130,7 +130,8 @@ def job_index(pattern: str = "omega-one/batch-*/jobs/*.json") -> dict[str, dict]
     return out
 
 
-def rows(analytics: dict, publish: dict, jobs: dict[str, dict]) -> list[dict]:
+def rows(analytics: dict, publish: dict, jobs: dict[str, dict], youtube: dict | None = None) -> list[dict]:
+    yt = {v: m for ch in (youtube or {}).get("channels", {}).values() if ch.get("status") == "OK" for v, m in ch.get("videos", {}).items()}
     by_vid = {it["youtube_video_id"]: it for it in publish.get("items", {}).values() if it.get("youtube_video_id")}
     out = []
     for vid, rec in sorted(analytics.get("videos", {}).items(), key=lambda x: x[1].get("published", "")):
@@ -141,7 +142,9 @@ def rows(analytics: dict, publish: dict, jobs: dict[str, dict]) -> list[dict]:
                     "published": rec.get("published"), "omega": bool(job),
                     "features": features(rec.get("title", ""), job.get("script"), rec.get("channel_key", ""), job.get("format")),
                     "views": {h: (ms.get(h) or {}).get("views") for h in MILESTONES},
-                    "latest_views": (rec.get("samples") or [{}])[-1].get("views")})
+                    "latest_views": (rec.get("samples") or [{}])[-1].get("views"),
+                    "retention_pct": (yt.get(vid) or {}).get("averageViewPercentage"),
+                    "subscribers_gained": (yt.get(vid) or {}).get("subscribersGained")})
     return out
 
 
@@ -174,6 +177,12 @@ def learn(rs: list[dict]) -> dict:
                     verdict = {"status": "NO_CLEAR_DIFFERENCE"}
             res[dim] = {"arms": stats, "verdict": verdict}
         out[h] = res
+    ret: dict = {}                                    # YouTube Analytics (owner-authorized): average percentage viewed per arm
+    for r in rs:
+        if r.get("retention_pct") is not None:
+            for dim, arm in r["features"].items():
+                ret.setdefault(dim, {}).setdefault(arm, []).append(r["retention_pct"])
+    out["retention_pct"] = {d: {"arms": {a: {"n": len(v), "median": _median(v)} for a, v in arms.items()}} for d, arms in ret.items()}
     return out
 
 
@@ -268,6 +277,11 @@ def report_md(rs: list[dict], findings: dict, now: str) -> str:
          "Correlations from small samples, not proof. Public feed only: 30-day views and retention are UNKNOWN.", ""]
     om = [r for r in rs if r["omega"]]
     L += ["## Experiment arms by milestone", ""]
+    ret = findings.get("retention_pct", {})
+    L.append("### Average percentage viewed (YouTube Analytics)")
+    L += [f"- **{d}**: " + ", ".join(f"{a} n={s['n']} median={s['median']}%" for a, s in sorted(v["arms"].items())) for d, v in sorted(ret.items())] \
+        or ["- UNKNOWN until the owner completes omega-one/YOUTUBE_ANALYTICS_SETUP.md"]
+    L.append("")
     for h in MILESTONES:
         L.append(f"### {h} h")
         any_ = False
@@ -294,7 +308,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("report"); r.add_argument("--analytics", required=True); r.add_argument("--publish", required=True)
-    r.add_argument("--jobs", default="omega-one/batch-*/jobs/*.json"); r.add_argument("--out-md"); r.add_argument("--out-json")
+    r.add_argument("--jobs", default="omega-one/batch-*/jobs/*.json|omega-one/experiments/*/jobs/*.json"); r.add_argument("--youtube"); r.add_argument("--out-md"); r.add_argument("--out-json")
     li = sub.add_parser("lint"); li.add_argument("jobs_dir")
     a = ap.parse_args(argv)
     if a.cmd == "lint":
@@ -302,7 +316,8 @@ def main(argv=None) -> int:
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
         return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC")) for w in ws) for ws in res["jobs"].values()) else 0
-    rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs))
+    yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
+    rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt)
     findings = learn(rs)
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     if a.out_json:

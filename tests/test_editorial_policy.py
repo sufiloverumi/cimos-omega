@@ -37,7 +37,10 @@ def run(job, jobs, **kw):
 
 def test_current_batch_baseline(jobs):
     res = ep.review_all(jobs, {}, POLICY, EVIDENCE)
-    esc = {r["content_id"] for r in res if r["decision"] == "ESCALATE"}
+    experiments = {j["content_id"] for j in jobs if j.get("format")}            # E4 pilot: fail-closed until the owner's policy allows it
+    assert experiments and all(r["blocking"] == [f"FORMAT_NOT_AUTHORIZED_BY_POLICY {j['format']}"]
+                               for r in res for j in jobs if r["content_id"] == j["content_id"] and j["content_id"] in experiments)
+    esc = {r["content_id"] for r in res if r["decision"] == "ESCALATE"} - experiments
     assert esc <= {"MON-20261120-003", "FAC-20261128-001"}, esc      # known, genuine findings only
     assert sum(r["decision"] == "AUTO_PASS" for r in res) >= 40
 

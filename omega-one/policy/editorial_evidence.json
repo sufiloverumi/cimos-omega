@@ -39,5 +39,6 @@
   "BIZ-20261202-002": {"computed": [{"expr": "8000*1", "states": 8000, "what": "hypothetical job value finished in December, paid in January"}]},
   "MON-20261202-001": {"computed": [{"expr": "3000+5000", "states": 8000, "what": "hypothetical combined credit limit"}, {"expr": "2400/8000*100", "states": 30, "what": "utilization with both cards open"}, {"expr": "2400/3000*100", "states": 80, "what": "utilization after closing the larger card"}]},
   "MON-20261202-002": {"computed": [{"expr": "180000+120000", "states": 300000, "what": "hypothetical single-account deposits at one bank"}, {"expr": "300000-250000", "states": 50000, "what": "amount above the standard insurance limit"}]},
-  "MON-20261202-004": {"computed": [{"expr": "3000*24/100", "states": 720, "what": "one year of simple interest on a hypothetical $3,000 balance at 24%"}, {"expr": "3000+400", "states": 3400, "what": "total of the two hypothetical debts"}]}
+  "MON-20261202-004": {"computed": [{"expr": "3000*24/100", "states": 720, "what": "one year of simple interest on a hypothetical $3,000 balance at 24%"}, {"expr": "3000+400", "states": 3400, "what": "total of the two hypothetical debts"}]},
+  "TEC-20261203-101": {"computed": [{"expr": "128e9/2**30", "states": 119, "what": "128 decimal gigabytes expressed in gibibytes"}]}
 }

@@ -30,13 +30,15 @@ no artificial engagement, no misleading clickbait (every hook's payoff is delive
   "Why/How/Is…?" question without a number. Scene 1's on-screen text echoes it.
 - Title: keyword first, at most 60 characters, states the payoff or the surprising number; never a 1-4 word label.
 - No hook type, title style or CTA line in more than half the batch.
-- End on the payoff or a specific reason to follow, not the same "Follow X for more" line in every script.
+- Editorial requires the channel follow line ("Follow <channel>"). Make it specific ("Follow DAAS Facts for the science behind
+  the season"), never the bare "Follow X for more."; no ending in more than half the batch.
 - Descriptions: first line = keyword plus the claim; then sources; 2-4 hashtags.
 - Finance and Money Systems: narrator explains sourced facts, never a persona giving advice (policy names
   "AI podcast host offering financial guidance" as ineligible).
 
-`build_batch.py` for batch 31 onward runs `growth.lint_batch` and fails on any batch-level warning,
-`TITLE_BARE_LABEL` or `HOOK_GENERIC_QUESTION`.
+`build_batch.py` for batch 31 onward runs `growth.lint_batch` and `growth.check_plan(jobs, growth.plan_batch(findings))`,
+and fails on any batch-level warning, `TITLE_BARE_LABEL`, `HOOK_GENERIC_QUESTION` or `PLAN_MISMATCH`. That is how measured
+winners reach production automatically.
 
 ## 4. Experiments
 
@@ -45,7 +47,7 @@ no artificial engagement, no misleading clickbait (every hook's payoff is delive
 | E1 | Title style + hook | bare label / question hook (batch 24 + first 12 of batch 30) vs payoff or number title + fact/stake hook (12 rewritten batch-30 jobs) | **RUNNING**: 12 unrendered jobs rewritten 2026-12-03, no re-render | 24 h and 72 h, 5+ per arm |
 | E2 | Hook type | number / stakes / contrast / question-with-number, rotated within each channel | batch 31 | 24 h / 72 h |
 | E3 | Ending | payoff line vs channel-specific follow reason vs generic follow | batch 31 | subscribers gained (needs YouTube Analytics) and 72 h views |
-| E4 | Length | 30-45 s vs current 50-60 s | **OWNER DECISION**: the 50-60 s duration gate lives in the editorial policy, which only the owner may change | 72 h views and percentage viewed |
+| E4 | Length | 30-45 s vs 50-60 s, paired by channel and day | **PREPARED + VALIDATED OFFLINE** (6 wave-1 jobs, fail-closed). Starts when the owner sets `OMEGA_AUTO_EDITORIAL` to `v3:f475f7378310`; see `omega-one/experiments/E4_SHORT_FORMAT.md` | sign test, at least 10 pairs at the same milestone |
 | E5 | Topic cluster | seasonal (year-end tax deadlines, holiday scams, winter science) vs evergreen | batch 31 | 72 h / 7 d |
 
 Not tested: publishing time. YouTube says time of day does not matter for Shorts except news, so the slots stay fixed.
@@ -63,14 +65,18 @@ factory into a new template.
   the public feed. The feed lists only the 15 newest videos, about 7.5 days at 2 per day. These are the metrics that
   matter most for Shorts and YPP. They need YouTube Analytics access, which only the owner can authorize.
 - YPP counts engaged views, not the raw views the feed shows (view counting changed on 2025-03-31).
+- **Retention and subscribers:** `.github/workflows/omega-analytics.yml` (read-only) writes `omega-ledger/youtube_analytics.json`
+  once the owner completes the one-time `omega-one/YOUTUBE_ANALYTICS_SETUP.md`. `growth report --youtube` then adds
+  percentage viewed per arm.
 
 ## 6. The loop (no owner involvement)
 
 1. Every ops cycle: metrics sampled, milestones frozen (existing automation).
 2. Daily (scheduled operations run): regenerate the growth report and commit it if it changed.
-3. Each new batch: read `guidance` from `growth_findings.json`, choose topics from the backlog below and the
+3. Weekly: competitor and trend research (`omega-one/research/competitors.json` gives `research/LATEST.md`), adding gaps to the backlog.
+4. Each new batch: read `guidance` from `growth_findings.json`, choose topics from the backlog below and the
    winning arms, write original scripts with every source fetched, pass `growth.lint_batch` and editorial screening, merge.
-4. When 10 or more videos per channel have 72 h milestones: propose recalibrated `content_intel` weights in a PR.
+5. When 10 or more videos per channel have 72 h milestones: propose recalibrated `content_intel` weights in a PR.
 
 ## 7. Topic backlog from research (2026-12-03). Every figure must be verified on the primary source before scripting
 

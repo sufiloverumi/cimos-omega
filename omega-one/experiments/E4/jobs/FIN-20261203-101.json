@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261203-101",
+  "channel_key": "DAAS-FINANCE",
+  "format": "short_30_45",
+  "title": "FSA Deadline: Use It, Carry It Over, or Lose It",
+  "description": "How the FSA use-it-or-lose-it rule works and the two ways a plan may soften it: a grace period of up to 2.5 months or a limited carryover for health care FSAs. Your plan document decides. Sources: U.S. Office of Personnel Management. Education only, not investment advice.",
+  "hashtags": [
+    "#DAASFinance",
+    "#FSA",
+    "#PersonalFinance",
+    "#YearEnd"
+  ],
+  "tags": [
+    "fsa use it or lose it",
+    "fsa grace period",
+    "fsa carryover",
+    "flexible spending account",
+    "year end money tips"
+  ],
+  "script": "Money left in a health care flexible spending account can be forfeited when the plan year ends. That is the use-it-or-lose-it rule. The IRS later let plans soften it in one of two ways: a grace period of up to two and a half months to keep spending, or a carryover of a limited amount into the next plan year. Your plan picks its rule, and carryover covers health care accounts, not dependent care. Check your balance before the year ends. This is education, not investment advice. Follow DAAS Finance for year-end money rules.",
+  "scenes": [
+    {
+      "text": "Unspent FSA money can be forfeited",
+      "visual_intent": "hook stakes card",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Spent in time",
+          "points": [
+            "reimbursed"
+          ]
+        },
+        "right": {
+          "title": "Left over",
+          "points": [
+            "can be forfeited"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The original rule: use it or lose it",
+      "visual_intent": "old rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Plan year ends",
+          "Unclaimed funds forfeited"
+        ]
+      }
+    },
+    {
+      "text": "Plans may now soften it, one of two ways",
+      "visual_intent": "two options",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Grace period",
+          "points": [
+            "extra time to spend"
+          ]
+        },
+        "right": {
+          "title": "Carryover",
+          "points": [
+            "limited amount rolls over"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Grace period: up to 2.5 months",
+      "visual_intent": "grace period number",
+      "visual": {
+        "kind": "number",
+        "value": "2.5 months",
+        "label": "maximum grace period"
+      }
+    },
+    {
+      "text": "Carryover: health care FSAs only",
+      "visual_intent": "scope of carryover",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Health care FSA",
+          "points": [
+            "carryover allowed"
+          ]
+        },
+        "right": {
+          "title": "Dependent care FSA",
+          "points": [
+            "no carryover"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Your plan chooses the rule",
+      "visual_intent": "plan document",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Read plan document",
+          "Find your rule",
+          "Check balance",
+          "Spend or plan"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check before the plan year ends",
+      "visual_intent": "takeaway checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Know your deadline",
+          "Know your rule",
+          "Education, not advice"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.opm.gov/frequently-asked-questions/insure-faq/flexible-spending-account/what-was-the-old-irs-rule-regarding-flexible-spending-account-use-it-or-lose-it/",
+      "title": "OPM: What was the old IRS rule regarding flexible spending account use it or lose it?",
+      "supports": "Prior to October 2013 the IRS required FSA enrollees to forfeit all funds left unclaimed at the end of the benefit year, which may include up to a 2-1/2 month (two and a half months) grace period if written in the plan document; this is the use it or lose it rule.",
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "url": "https://www.opm.gov/frequently-asked-questions/insure-faq/flexible-spending-account/what-is-the-irs-rule-on-carry-over/",
+      "title": "OPM: What is the IRS rule on carry over?",
+      "supports": "FSA programs may allow participants to carry over a limited amount of unused health care FSA funds to the next plan year OR allow enrollees up to a 2-1/2 month (two and a half months) grace period; the carryover applies only to health care FSAs, not dependent care FSAs.",
+      "retrieved_on": "2026-12-03"
+    }
+  ],
+  "seo": {
+    "primary_query": "fsa use it or lose it grace period carryover"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-fin-20261203-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-03 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "December deadline with real money at stake; many viewers do not know their plan picks one option. No dollar figure is given because the carryover cap changes yearly. E4 short-format pilot.",
+    "hook": "Money left in a health care flexible spending account can be forfeited when the plan year ends.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Unspent FSA money can be forfeited'",
+    "cta": "Follow DAAS Finance for year-end money rules.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A deadline-stakes hook in a 40 s format earns more engaged views per impression than the 55 s format.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 17,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .job_spec import script_hash
 
-JOB_GLOBS = ("omega-one/batch-*/jobs/*.json", "omega-one/recovery-2026-11-27/jobs/*.json")
+JOB_GLOBS = ("omega-one/batch-*/jobs/*.json", "omega-one/recovery-2026-11-27/jobs/*.json", "omega-one/experiments/*/jobs/*.json")
 SCRIPT_SIM_MAX = 0.20      # trigram Jaccard; unrelated scripts in this repo score < 0.05
 TOPIC_SIM_MAX = 0.60       # token Jaccard of title + primary query, stopwords removed
 NUM_WORDS = set(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "

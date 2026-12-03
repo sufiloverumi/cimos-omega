@@ -99,3 +99,20 @@ def test_compare_paired_sign_test_needs_pairs_on_same_channel_and_day():
     assert g.compare_paired(mixed, "72")["status"] == "NO_CLEAR_DIFFERENCE"
     unpaired = [_r("DAAS-TECH", 1, "short_30_45", 9), _r("DAAS-LUXURY", 1, "standard", 1)]
     assert g.compare_paired(unpaired, "72")["pairs"] == 0
+
+
+def test_youtube_analytics_adds_retention_per_arm_and_unknown_without_it():
+    a = {"videos": {f"v{i}": _rec(5, "Sinking funds") for i in range(3)}}
+    yt = {"channels": {"DAAS-FACTS": {"status": "OK", "videos": {"v0": {"averageViewPercentage": 70.0, "subscribersGained": 1},
+                                                                  "v1": {"averageViewPercentage": 50.0}}},
+                       "DAAS-TECH": {"status": "NOT_AUTHORIZED"}}}
+    rs = g.rows(a, {"items": {}}, {}, yt)
+    assert [r["retention_pct"] for r in rs] == [70.0, 50.0, None] and rs[0]["subscribers_gained"] == 1
+    f = g.learn(rs)
+    assert f["retention_pct"]["title_style"]["arms"]["bare_label"] == {"n": 2, "median": 60.0}
+    assert "UNKNOWN until the owner" in g.report_md(g.rows(a, {"items": {}}, {}), g.learn(g.rows(a, {"items": {}}, {})), "now")
+
+
+def test_job_index_includes_experiment_jobs():
+    idx = g.job_index()
+    assert "FAC-20261203-101" in idx and idx["FAC-20261203-101"]["format"] == "short_30_45" and "FAC-20261202-001" in idx

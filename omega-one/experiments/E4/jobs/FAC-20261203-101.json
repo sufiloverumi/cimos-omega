@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261203-101",
+  "channel_key": "DAAS-FACTS",
+  "format": "short_30_45",
+  "title": "The Shortest Day Isn't the Coldest. Here's Why",
+  "description": "Why the coldest weeks usually arrive about a month after the shortest day: land and oceans release stored summer heat slowly. Source: AIP Inside Science (NOAA interview).",
+  "hashtags": [
+    "#DAASFacts",
+    "#WinterSolstice",
+    "#Science",
+    "#Weather"
+  ],
+  "tags": [
+    "winter solstice",
+    "coldest day of the year",
+    "seasonal lag",
+    "why january is colder",
+    "weather science"
+  ],
+  "script": "The shortest day of the year is not the coldest one. In much of the country, the worst cold usually arrives about a month later. The reason is stored heat. Land and oceans soak up sunlight all summer and give that heat back slowly. Water holds about four times more heat than air, so the sea keeps warming the air long after the days shrink. Ocean water is warmest in late August and coldest in late January. So the solstice is where winter's slide begins, not where it bottoms out. Follow DAAS Facts for the science behind the season.",
+  "scenes": [
+    {
+      "text": "Shortest day is not the coldest day",
+      "visual_intent": "hook contrast solstice vs coldest stretch",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Solstice",
+          "points": [
+            "least daylight"
+          ]
+        },
+        "right": {
+          "title": "Coldest stretch",
+          "points": [
+            "usually weeks later"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The worst cold often comes about a month later",
+      "visual_intent": "lag big number",
+      "visual": {
+        "kind": "number",
+        "value": "~1 month",
+        "label": "typical lag after the solstice"
+      }
+    },
+    {
+      "text": "Land and oceans store summer heat",
+      "visual_intent": "heat storage flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Summer sun",
+          "Land and ocean absorb",
+          "Heat released slowly",
+          "Air stays milder"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Water holds about 4 times more heat than air",
+      "visual_intent": "heat capacity bars",
+      "visual": {
+        "kind": "bars",
+        "title": "Heat held, relative",
+        "items": [
+          [
+            "Water",
+            4
+          ],
+          [
+            "Air",
+            1
+          ]
+        ],
+        "unit": "x",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Oceans: warmest late August, coldest late January",
+      "visual_intent": "ocean temperature timing",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Warmest sea",
+          "points": [
+            "late August"
+          ]
+        },
+        "right": {
+          "title": "Coldest sea",
+          "points": [
+            "late January"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Stored heat runs down after the solstice",
+      "visual_intent": "drawdown checklist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Days lengthen slowly",
+          "Stored heat runs down",
+          "Coldest air lags behind"
+        ]
+      }
+    },
+    {
+      "text": "The solstice starts winter's slide",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Shortest day: the solstice",
+          "Coldest stretch: weeks later",
+          "Cause: stored heat"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.aip.org/inside-science/solstice-shmolstice-why-the-coldest-days-are-still-to-come",
+      "title": "AIP Inside Science: Solstice, Shmolstice - Why the Coldest Days Are Still to Come",
+      "supports": "It is usually another month before winter's worst freezes; the lag occurs primarily because land and oceans absorb some of the sun's energy and release it slowly over time; water holds about four times more heat than air; the warmest ocean temperatures are in late August and ocean water is coldest in late January; NOAA's rule of thumb looks 45 days either side of the local coldest day.",
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "url": "https://www.livescience.com/planet-earth/weather/why-isnt-the-darkest-time-of-the-year-also-the-coldest",
+      "title": "Live Science: Why isn't the darkest time of the year also the coldest?",
+      "supports": "The coldest time of the year is typically about one month after the winter solstice, around the middle of January in the Northern Hemisphere; this seasonal lag happens because lakes, oceans and the ground hold on to warmth from summer and fall longer than the air does; it takes about four times as much energy to raise the temperature of water as rock.",
+      "retrieved_on": "2026-12-03"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is the coldest day after the winter solstice"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-fac-20261203-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-03 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Seasonal search spike in December; competitors answer it with long explainers, this gives the mechanism and the ocean timing in under 45 seconds. E4 short-format pilot.",
+    "hook": "The shortest day of the year is not the coldest one.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Shortest day is not the coldest day'",
+    "cta": "Follow DAAS Facts for the science behind the season.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A short, myth-busting seasonal fact holds a higher share of viewers to the end than the 55 s format.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 18,
+      "retention_potential": 17,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 14,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

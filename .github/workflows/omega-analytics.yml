@@ -1,0 +1,52 @@
+# Read-only YouTube Analytics collection (retention, watch time, subscribers gained per video) for the six channels.
+# Inert until the owner completes omega-one/YOUTUBE_ANALYTICS_SETUP.md once (secrets YT_ANALYTICS_CLIENT_ID, YT_ANALYTICS_CLIENT_SECRET and
+# YT_ANALYTICS_REFRESH_<CHANNEL>); until then every channel is reported NOT_AUTHORIZED and nothing else happens.
+# Trigger: a push to main adding ops/analytics-requests/*.json (the scheduled operations run files one per day), or manual.
+# Writes only omega-ledger/youtube_analytics.json (compare-and-swap push, one retry). Never writes to YouTube. Free minutes
+# (public repository); standard library only, no package installs.
+name: OMEGA Analytics (read-only)
+on:
+  push:
+    branches: [main]
+    paths: ['ops/analytics-requests/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: omega-ops             # same lease as the ops cycle: never races a ledger write
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      YT_ANALYTICS_CLIENT_ID: ${{ secrets.YT_ANALYTICS_CLIENT_ID }}
+      YT_ANALYTICS_CLIENT_SECRET: ${{ secrets.YT_ANALYTICS_CLIENT_SECRET }}
+      YT_ANALYTICS_REFRESH_DAAS_LUXURY: ${{ secrets.YT_ANALYTICS_REFRESH_DAAS_LUXURY }}
+      YT_ANALYTICS_REFRESH_DAAS_TECH: ${{ secrets.YT_ANALYTICS_REFRESH_DAAS_TECH }}
+      YT_ANALYTICS_REFRESH_DAAS_FINANCE: ${{ secrets.YT_ANALYTICS_REFRESH_DAAS_FINANCE }}
+      YT_ANALYTICS_REFRESH_DAAS_BUSINESS: ${{ secrets.YT_ANALYTICS_REFRESH_DAAS_BUSINESS }}
+      YT_ANALYTICS_REFRESH_MONEY_SYSTEMS: ${{ secrets.YT_ANALYTICS_REFRESH_MONEY_SYSTEMS }}
+      YT_ANALYTICS_REFRESH_DAAS_FACTS: ${{ secrets.YT_ANALYTICS_REFRESH_DAAS_FACTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and store
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          python3 -m cimos_control.analytics_collect --registry omega-one/recovery-2026-11-27/channels/six_channel_registry.json --out youtube_analytics.json
+          for attempt in 1 2; do
+            rm -rf ledger && git clone --quiet --depth 1 --branch omega-ledger "$URL" ledger
+            cp youtube_analytics.json ledger/youtube_analytics.json
+            cd ledger
+            git add youtube_analytics.json
+            if git diff --cached --quiet; then echo "unchanged"; exit 0; fi
+            git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "analytics: ${GITHUB_RUN_ID}"
+            if git push -q origin HEAD:omega-ledger; then exit 0; fi
+            cd ..
+          done
+          echo "ledger push rejected twice (another run won the compare-and-swap); next request retries" >&2
+          exit 1

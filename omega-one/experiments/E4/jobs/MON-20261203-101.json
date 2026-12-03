@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261203-101",
+  "channel_key": "MONEY-SYSTEMS",
+  "format": "short_30_45",
+  "title": "Escrow Shortage Letter? The 12-Month Repayment Rule",
+  "description": "Escrow shortage explained: why a mortgage payment can rise without a rate change, and the federal repayment rules (30 days or at least 12 months for a small shortage; at least 12 months for a larger one). Sources: Consumer Financial Protection Bureau (Regulation X). Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage",
+    "#Escrow",
+    "#PersonalFinance"
+  ],
+  "tags": [
+    "escrow shortage",
+    "why did my mortgage payment go up",
+    "escrow analysis",
+    "mortgage escrow",
+    "money systems"
+  ],
+  "script": "An escrow shortage can raise your mortgage payment even when your interest rate never changed. Escrow pays property taxes and insurance from part of each monthly payment, and those bills change from year to year. Your servicer must analyze the account every year. If it is short by less than one month's escrow payment, the servicer may let it be, ask for repayment within thirty days, or spread it over at least twelve months. A larger shortage is either left alone or spread over at least twelve months. Follow The Money Systems before your next escrow statement arrives.",
+  "scenes": [
+    {
+      "text": "Same rate, higher payment? Check escrow",
+      "visual_intent": "hook stakes card",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Interest rate",
+          "points": [
+            "unchanged"
+          ]
+        },
+        "right": {
+          "title": "Monthly payment",
+          "points": [
+            "can still rise"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Escrow pays taxes and insurance",
+      "visual_intent": "escrow flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Monthly payment",
+          "Escrow portion",
+          "Property taxes",
+          "Insurance"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Those bills change year to year",
+      "visual_intent": "changing bills",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Property tax changes",
+          "Insurance premium changes",
+          "Escrow payment follows"
+        ]
+      }
+    },
+    {
+      "text": "Servicers must analyze escrow every year",
+      "visual_intent": "annual analysis",
+      "visual": {
+        "kind": "number",
+        "value": "Every year",
+        "label": "escrow account analysis"
+      }
+    },
+    {
+      "text": "Short by less than 1 month: 3 options",
+      "visual_intent": "small shortage options",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Let it be",
+          "Repay within 30 days",
+          "Spread over 12+ months"
+        ]
+      }
+    },
+    {
+      "text": "Short by 1 month or more: 12+ months",
+      "visual_intent": "large shortage options",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Option 1",
+          "points": [
+            "leave it alone"
+          ]
+        },
+        "right": {
+          "title": "Option 2",
+          "points": [
+            "equal payments, 12+ months"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Read your annual escrow statement",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Find the shortage amount",
+          "Check the repayment plan",
+          "Ask your servicer"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/",
+      "title": "CFPB: What is an escrow or impound account?",
+      "supports": "An escrow account is set up by your mortgage lender to pay certain property-related expenses such as taxes and insurance; the money comes from a portion of your monthly mortgage payment; property taxes and insurance premiums can change from year to year, and your escrow payment and total monthly payment change accordingly.",
+      "retrieved_on": "2026-12-03"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1024/17/",
+      "title": "CFPB: 12 CFR 1024.17 Escrow accounts (Regulation X)",
+      "supports": "The servicer must conduct an escrow account analysis at the completion of each escrow account computation year (every year); if the analysis shows a shortage of less than one month's escrow payment the servicer may allow it, require repayment within 30 days (thirty days), or require equal monthly payments over at least a 12-month period (twelve months); if the shortage is greater than or equal to one month's payment the servicer may allow it or require equal monthly payments over at least a 12-month period.",
+      "retrieved_on": "2026-12-03"
+    }
+  ],
+  "seo": {
+    "primary_query": "escrow shortage explained"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-mon-20261203-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-03 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Escrow statements arrive around year end and surprise homeowners; most content explains escrow, few explain the Regulation X shortage repayment options. Replaces a grace-period topic that duplicated MON-20261120-002. E4 short-format pilot.",
+    "hook": "An escrow shortage can raise your mortgage payment even when your interest rate never changed.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Same rate, higher payment? Check escrow'",
+    "cta": "Follow The Money Systems before your next escrow statement arrives.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a federal rule most homeowners never heard of keeps more viewers in a 40 s format than the 55 s format.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 18,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}
