@@ -388,6 +388,13 @@
       "policy": "editorial-v1",
       "released": true,
       "run_id": "47011347697"
+    },
+    "TEC-20261202-003": {
+      "at": "2026-12-03T01:33:26Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "47011347697"
     }
   },
   "ops_requests": {
@@ -2200,6 +2207,30 @@
       "stage": "DELIVERED",
       "title": "How to spot a phishing message",
       "verified_sha256": "ada795db918622c4a5be1cd3473bcd3a58c99ddbec85365271dde8e8c65bdfdf"
+    },
+    "TEC-20261202-003": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
+      "approved_at": "2026-12-03T01:33:17.298608+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "2ba3f0de567264ba5d2173f25d58aa9e98298c17f216dd96360d6382e2b32734",
+      "bytes": 3663649,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "47011347697",
+      "delivered_at": "2026-12-03T01:33:26Z",
+      "description": "Why lithium-ion phone batteries lose capacity over time, and which habits (heat, full charge, deep drains) speed it up. Sources: Battery University; Apple Support; The Electrochemical Society.\n\n#DAASTech #Battery #LithiumIon #PhoneTips",
+      "duration_s": 53.97,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261202-003/2ba3f0de5672/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261202-003/2ba3f0de5672/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47011347697",
+      "stage": "DELIVERED",
+      "title": "Why phone batteries wear out",
+      "verified_sha256": "2ba3f0de567264ba5d2173f25d58aa9e98298c17f216dd96360d6382e2b32734"
     }
   },
   "requests": {
