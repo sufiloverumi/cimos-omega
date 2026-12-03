@@ -157,3 +157,11 @@ def test_free_slots_match_buffer_millisecond_timestamps():
     # 12-02T09:00Z is taken by "b" (millisecond format); RELEASED "r" does not occupy 12-02T21:00Z
     assert free["DAAS-FACTS"] == ["2026-12-01T21:00:00Z", "2026-12-02T21:00:00Z", "2026-12-03T09:00:00Z"]
     assert len(free["DAAS-TECH"]) == 4                                               # an item without due_at occupies nothing
+
+
+def test_retired_items_have_a_next_action():
+    """2026-12-03 regression: KeyError 'RETIRED' stopped state.json from refreshing in every ops cycle."""
+    pub = {"items": {"r": {"channel_key": "DAAS-TECH", "content_id": "001_llc.mp4", "media_sha256": "NAME:x", "state": "RETIRED_LEGACY"},
+                     "d": {"channel_key": "DAAS-FACTS", "content_id": "002_x.mp4", "media_sha256": "NAME:y", "state": "RETIRED_DUPLICATE"}}}
+    s = os_.build([MAN], {"produced": {}}, pub, REG, NOW)
+    assert {x["stage"] for x in s["items"] if x["content_id"].endswith(".mp4")} == {"RETIRED"} and all(x["next_action"] for x in s["items"])

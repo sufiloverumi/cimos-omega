@@ -225,10 +225,36 @@ def youtube_video_id(link: str) -> str | None:
     return m.group(1) if m else None
 
 
+def _requalify_missing(k: str, it: dict, deps: Deps, out: dict) -> None:
+    """Read-only re-check of an item quarantined only because a lookup returned nothing. Its own Buffer post id is the
+    identity: if Buffer returns that exact post as sent (with a link) or still pending, the quarantine was a lookup
+    artefact and the item resumes; nothing is ever re-posted. Anything else leaves it quarantined."""
+    try:
+        got = deps.get_post(it["provider_post_id"]) or {}
+    except Exception:
+        out["unknown"].append(k); return
+    if got.get("id") not in (None, it["provider_post_id"]):
+        return
+    st = str(got.get("status", "")).upper()
+    if st in SENT_OK and got.get("externalLink"):
+        pl.confirm({"items": {k: it}}, k, it["provider_post_id"])
+        it["external_link"] = got["externalLink"]
+        vid = youtube_video_id(got["externalLink"])
+        if vid:
+            it["youtube_video_id"] = vid
+    elif st in PENDING:
+        it.update(state=pl.SUBMITTED, buffer_status=st)
+    else:
+        return
+    it["requalified_from"] = it.pop("reason"); out["requalified"].append(k)
+
+
 def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) -> dict:
     """Read-only lookups for every SUBMITTED/QUARANTINED-with-id item. SENT -> CONFIRMED; failed -> QUARANTINED; pending untouched."""
-    out = {"confirmed": [], "still_pending": [], "quarantined": [], "unknown": []}
+    out = {"confirmed": [], "still_pending": [], "quarantined": [], "unknown": [], "requalified": []}
     for k, it in ledger.get("items", {}).items():
+        if it["state"] == pl.QUARANTINED and it.get("reason") == "BUFFER_STATUS_MISSING" and it.get("provider_post_id"):
+            _requalify_missing(k, it, deps, out); continue
         if it["state"] not in (pl.SUBMITTED, pl.INTENT) or not it.get("provider_post_id"):
             if it["state"] == pl.INTENT:
                 it["state"] = pl.QUARANTINED; it["reason"] = "INTENT_WITHOUT_POST_ID"; out["quarantined"].append(k)
@@ -390,13 +416,18 @@ class MultiKeyBuffer:
 
     def get_post(self, post_id: str) -> dict:
         q = f'query GetPost {{ post(input: {{ id: "{_esc(post_id)}" }}) {{ id text status externalLink channelId dueAt }} }}'
+        errors = []
         for k in self.keys:                              # read-only lookup: try each account until one owns the post
             try:
                 got = self.raw(q, k).get("post") or {}
-            except RuntimeError:
+            except RuntimeError as exc:
+                if not re.match(r"BUFFER_GRAPHQL_ERROR\b.*\bnot[ _-]?found", str(exc), re.IGNORECASE | re.DOTALL):
+                    errors.append(str(exc)[:200])        # a clean GraphQL "not found" answers the question; anything else does not
                 continue
             if got:
                 return got
+        if errors:                                       # an account could not answer: "not found" is unproven (2026-12-03:
+            raise RuntimeError("BUFFER_POST_LOOKUP_INCOMPLETE " + " | ".join(errors))   # 14 live posts were marked MISSING)
         return {}
 
 

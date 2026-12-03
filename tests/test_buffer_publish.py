@@ -257,3 +257,43 @@ def test_intent_durably_records_approval_and_delivery_url_before_the_call():
     assert first["state"] == pl.INTENT and first["media_url"] == "https://pub.example/v.mp4"
     assert first["approved_by"] == "Editor Name" and first["approved_at"] == "2026-12-01T18:00:00+00:00"
     assert out["status"] == "SCHEDULED_VERIFIED"
+
+
+def test_multikey_get_post_lookup_error_is_not_missing():
+    """2026-12-03 regression: one account erroring made 14 live posts look MISSING and they were quarantined."""
+    def raw(q, k):
+        if k == "k2":
+            raise RuntimeError("BUFFER_HTTP_ERROR status=503")
+        if k == "k3":
+            raise RuntimeError("BUFFER_GRAPHQL_ERROR Post not found")
+        return {"post": None}
+    m = bp.MultiKeyBuffer(["k1", "k2"], raw)
+    with pytest.raises(RuntimeError, match="BUFFER_POST_LOOKUP_INCOMPLETE"):
+        m.get_post("P1")
+    assert bp.MultiKeyBuffer(["k1", "k2"], lambda q, k: {"post": None}).get_post("P1") == {}
+    assert bp.MultiKeyBuffer(["k1", "k3"], raw).get_post("P1") == {}      # GraphQL "not found" is a clean answer
+    assert bp.MultiKeyBuffer(["k1", "k2"], lambda q, k: {"post": {"id": "P1", "status": "scheduled"}} if k == "k2" else {"post": None}).get_post("P1")["id"] == "P1"
+    L = {"items": {}}; k = pl.begin(L, channel_key="DAAS-TECH", content_id="TEC-20261203-001", media_sha256="7" * 64); pl.mark_submitted(L, k, "P1")
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=m.get_post), lambda l: None)
+    assert out["unknown"] == [k] and L["items"][k]["state"] == pl.SUBMITTED
+
+
+def test_missing_quarantine_is_requalified_only_from_its_own_post():
+    L = {"items": {}}
+    for i in range(5):
+        kk = pl.begin(L, channel_key="DAAS-FINANCE", content_id=f"FIN-20261203-00{i}", media_sha256=f"{i}" * 64); pl.mark_submitted(L, kk, f"P{i}")
+        L["items"][kk].update(state=pl.QUARANTINED, reason="BUFFER_STATUS_MISSING")
+    ks = list(L["items"])
+    L["items"][ks[4]]["reason"] = "READBACK_MISMATCH TEXT"          # other reasons are never auto-released
+    posts = {"P0": {"id": "P0", "status": "sent", "externalLink": "https://www.youtube.com/watch?v=rUEICVTcAGA"},
+             "P1": {"id": "P1", "status": "scheduled"}, "P2": {}, "P4": {"id": "P4", "status": "scheduled"}}
+    def get(p):
+        if p == "P3":
+            raise RuntimeError("BUFFER_POST_LOOKUP_INCOMPLETE")
+        return posts[p]
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=get), lambda l: None)
+    it = [L["items"][x] for x in ks]
+    assert it[0]["state"] == pl.CONFIRMED and it[0]["youtube_video_id"] == "rUEICVTcAGA" and it[0]["requalified_from"] == "BUFFER_STATUS_MISSING"
+    assert it[1]["state"] == pl.SUBMITTED and it[1]["buffer_status"] == "SCHEDULED" and "reason" not in it[1]
+    assert it[2]["state"] == pl.QUARANTINED and it[3]["state"] == pl.QUARANTINED and it[4]["state"] == pl.QUARANTINED
+    assert out["requalified"] == ks[:2] and ks[3] in out["unknown"]
