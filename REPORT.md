@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T17:25:34Z (deterministic, from omega-ledger). Verified publications to date: **11**.
+Generated 2026-12-03T17:25:39Z (deterministic, from omega-ledger). Verified publications to date: **11**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FIN-20261201-004 (DAAS-FINANCE): BUFFER_STATUS_MISSING
@@ -21,11 +21,11 @@ Generated 2026-12-03T17:25:34Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |
 |---|---|---|---|---|---|---|
 | DAAS-LUXURY | 2 | 4 | Sun Dec 06 15:00 PT | 0 | 1 | 240 |
-| DAAS-TECH | 2 | 2 | Sun Dec 06 06:00 PT | 0 | 2 | 111 |
+| DAAS-TECH | 2 | 2 | Sun Dec 06 06:00 PT | 0 | 2 | 117 |
 | DAAS-FINANCE | 1 | 3 | Sun Dec 06 21:00 PT | 0 | 2 | 24 |
-| DAAS-BUSINESS | 2 | 7 | Sun Dec 06 10:00 PT | 0 | 2 | 142 |
+| DAAS-BUSINESS | 2 | 7 | Sun Dec 06 10:00 PT | 0 | 2 | 147 |
 | MONEY-SYSTEMS | 2 | 6 | Sun Dec 06 00:00 PT | 0 | 3 | 165 |
-| DAAS-FACTS | 2 | 7 | Sun Dec 06 13:00 PT | 0 | 2 | 253 |
+| DAAS-FACTS | 2 | 7 | Sun Dec 06 13:00 PT | 0 | 2 | 254 |
 
 ## Published in the last 24 h
 - Wed Dec 02 10:00 PT DAAS-BUSINESS BIZ-20261120-001: https://www.youtube.com/watch?v=R__60-CeeeI
@@ -52,4 +52,4 @@ Generated 2026-12-03T17:25:34Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-03T14:26:05Z
+- Public metrics updated: 2026-12-03T17:25:37Z
