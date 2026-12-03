@@ -159,13 +159,11 @@
       "run_id": "46930216259"
     },
     "FIN-20261201-002": {
-      "at": "2026-12-03T01:26:14Z",
-      "blocking": [],
-      "decision": "SAMPLE_PRE_RELEASE",
-      "next": "human release request (release / release_batch) or fix and re-render",
-      "policy": "editorial-v1",
-      "run_id": "47011347697",
-      "warnings": []
+      "at": "2026-12-03T04:50:04Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47038010673"
     },
     "FIN-20261201-003": {
       "at": "2026-12-02T19:42:45Z",
@@ -1536,6 +1534,30 @@
       "stage": "DELIVERED",
       "title": "Expense ratios over time",
       "verified_sha256": "43337dd4066af93b09d5b3e566048348cfbba10122ef989b0f959259c08635fc"
+    },
+    "FIN-20261201-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 5a9d8919ca9da547bdd0b5a18648c1d02452156b9adf00cd53dee43d96b24ea9",
+      "approved_at": "2026-12-03T04:49:55.879864+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "5e652144a5d8e941592400a94eb45abd1fc251e7d6f576eac18a4881ba58a25e",
+      "bytes": 3724735,
+      "channel_key": "DAAS-FINANCE",
+      "deliver_run_id": "47038010673",
+      "delivered_at": "2026-12-03T04:50:04Z",
+      "description": "What liquidity risk is, why wide bid-ask spreads and market stress matter, and how to match investments to cash needs. Education only, not investment advice. Sources: FINRA.\n\n#LiquidityRisk #Investing101 #RiskManagement #DAASFinance",
+      "duration_s": 52.07,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261201-002/5e652144a5d8/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261201-002/5e652144a5d8/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47038010673",
+      "stage": "DELIVERED",
+      "title": "Liquidity risk",
+      "verified_sha256": "5e652144a5d8e941592400a94eb45abd1fc251e7d6f576eac18a4881ba58a25e"
     },
     "FIN-20261201-003": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 427a4e418854f92d1e3604f2ee9aa2e393e5629a72404fa59258e8e0b3fdda1a",
