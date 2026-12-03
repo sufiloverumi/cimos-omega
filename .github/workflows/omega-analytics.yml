@@ -50,3 +50,33 @@ jobs:
           done
           echo "ledger push rejected twice (another run won the compare-and-swap); next request retries" >&2
           exit 1
+  comments:
+    # Public comment monitoring for the Community pilot channels. Least privilege: this job sees ONLY the API key (no OAuth,
+    # no write scope); the collect job above sees only the read-only Analytics tokens. Inert (NOT_CONFIGURED) without the key.
+    needs: collect
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public comment threads and store the inbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2; do
+            rm -rf ledger && git clone --quiet --depth 1 --branch omega-ledger "$URL" ledger
+            python3 -m cimos_control.engagement monitor --registry omega-one/recovery-2026-11-27/channels/six_channel_registry.json --inbox ledger/comments_inbox.json
+            cd ledger
+            git add comments_inbox.json
+            if git diff --cached --quiet; then echo "unchanged"; exit 0; fi
+            git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "comments: ${GITHUB_RUN_ID}"
+            if git push -q origin HEAD:omega-ledger; then exit 0; fi
+            cd ..
+          done
+          echo "ledger push rejected twice; next request retries" >&2
+          exit 1

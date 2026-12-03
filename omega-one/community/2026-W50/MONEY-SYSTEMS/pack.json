@@ -1,0 +1,285 @@
+{
+ "schema": 1,
+ "channel_key": "MONEY-SYSTEMS",
+ "week": "2026-W50",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "MON-P-2026W50-01",
+   "day": "2026-12-07",
+   "time_local": "16:30",
+   "type": "image",
+   "text": "Closing an old credit card can raise your utilization even if you don't spend a cent more.\n\nExample: limits of $3,000 and $5,000 with a $2,400 balance is 30%. Close the $5,000 card and the same balance is 80% of your remaining limit.\n\nEducation only. Sources: CFPB, Experian.",
+   "image": {
+    "headline": "Same balance, 30% → 80%",
+    "visual": {
+     "kind": "compare",
+     "left": {
+      "title": "Both cards open",
+      "points": [
+       "$8,000 limit",
+       "30% used"
+      ]
+     },
+     "right": {
+      "title": "Close the $5,000 card",
+      "points": [
+       "$3,000 limit",
+       "80% used"
+      ]
+     }
+    }
+   },
+   "computed": [
+    {
+     "expr": "3000+5000",
+     "states": 8000
+    },
+    {
+     "expr": "2400/8000*100",
+     "states": 30
+    },
+    {
+     "expr": "2400/3000*100",
+     "states": 80
+    }
+   ],
+   "hashtags": [
+    "#TheMoneySystems",
+    "#CreditScore",
+    "#MoneyTips"
+   ],
+   "sources": [
+    {
+     "url": "https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/",
+     "title": "CFPB: Credit score myths that might be holding you back from improving your credit",
+     "supports": "part of your score depends on credit used versus credit available; get the ratio by dividing total credit card balances by credit limits; keeping utilization under 30 percent shows lenders you have available credit; closing cards while holding the same balance raises the percentage of total limit used",
+     "via_job": "MON-20261202-001"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/ask-cfpb/will-paying-off-my-credit-card-balance-every-month-improve-my-score-en-1293/",
+     "title": "CFPB: Will paying off my credit card balance every month improve my credit score?",
+     "supports": "lenders compare the balance you owe to your available credit; do not get close to your limit; if your score is calculated on a day you have a high balance, that can affect your score",
+     "via_job": "MON-20261202-001"
+    },
+    {
+     "url": "https://experian.com/blogs/ask-experian/credit-education/score-basics/credit-utilization-rate/",
+     "title": "Experian: What Is a Credit Utilization Rate?",
+     "supports": "divide total revolving balances by total credit limits and multiply by 100; around 30 percent the negative effect becomes more pronounced; issuers generally report balances at the end of each statement period, so paying before the statement closes may lower the reported balance",
+     "via_job": "MON-20261202-001"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2026W50-02",
+   "day": "2026-12-08",
+   "time_local": "16:30",
+   "type": "quiz",
+   "text": "You keep $300,000 at one bank, all in single accounts in your name. How much is FDIC-insured?",
+   "quiz": {
+    "options": [
+     "All $300,000",
+     "$250,000",
+     "$150,000",
+     "None of it"
+    ],
+    "correct": 1,
+    "explanation": "Single accounts at the same bank are added together and insured up to $250,000 per depositor, per bank, per ownership category, so $50,000 would sit above the limit. Education only (FDIC)."
+   },
+   "computed": [
+    {
+     "expr": "180000+120000",
+     "states": 300000
+    },
+    {
+     "expr": "300000-250000",
+     "states": 50000
+    }
+   ],
+   "hashtags": [
+    "#TheMoneySystems",
+    "#FDIC"
+   ],
+   "sources": [
+    {
+     "url": "https://fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance",
+     "title": "FDIC: Deposit Insurance at a Glance",
+     "supports": "the standard insurance amount is $250,000 per depositor, per insured bank, for each account ownership category; categories include single and joint accounts; joint accounts are covered at $250,000 per co-owner; stocks, bonds, mutual funds and crypto assets are not FDIC-insured",
+     "via_job": "MON-20261202-002"
+    },
+    {
+     "url": "https://www.fdic.gov/deposit/diguidebankers/single-accounts.html",
+     "title": "FDIC: Financial Institution Employee's Guide to Deposit Insurance, Single Accounts",
+     "supports": "all single accounts owned by the same depositor at the same bank are added together and insured up to $250,000; example of savings, a sole proprietorship account and a CD totaling $280,000 with only $250,000 insured",
+     "via_job": "MON-20261202-002"
+    },
+    {
+     "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+     "title": "FDIC: Understanding Deposit Insurance",
+     "supports": "FDIC insures deposits to at least $250,000 per depositor, per ownership category at each FDIC-insured bank; make sure your bank is FDIC-insured using the BankFind Suite search tool",
+     "via_job": "MON-20261202-002"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2026W50-03",
+   "day": "2026-12-09",
+   "time_local": "16:30",
+   "type": "poll",
+   "text": "You choose our next money Short. Which rule should we break down? Education only.",
+   "poll": {
+    "options": [
+     "Escrow shortage letters",
+     "Pay-later plans in a budget",
+     "Statement date vs due date"
+    ]
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#PersonalFinance"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "MON-P-2026W50-04",
+   "day": "2026-12-10",
+   "time_local": "16:30",
+   "type": "promo",
+   "video_id": "ugbp_HNE0lg",
+   "text": "How big should an emergency fund be? The answer depends on your monthly costs, not a magic number.",
+   "hashtags": [
+    "#TheMoneySystems",
+    "#EmergencyFund"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "MON-P-2026W50-05",
+   "day": "2026-12-11",
+   "time_local": "16:30",
+   "type": "image",
+   "text": "Mistakes on a credit report can quietly cost you when you borrow. The CFPB lists three kinds to look for.\n\nYou can check your reports from all three bureaus free every week at AnnualCreditReport.com, and checking your own report does not lower your score.\n\nEducation only. Sources: FTC, CFPB.",
+   "image": {
+    "headline": "3 credit report errors to check",
+    "visual": {
+     "kind": "checklist",
+     "items": [
+      "Identity: wrong name, address or someone else's account",
+      "Status: closed shown open, or a false late payment",
+      "Data: wrong balance or credit limit"
+     ]
+    }
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#CreditReport"
+   ],
+   "sources": [
+    {
+     "url": "https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports?topic_id=1040200",
+     "title": "FTC: Disputing Errors on Your Credit Reports",
+     "supports": "free reports from each of the three major bureaus are available at AnnualCreditReport.com, where you can check weekly for free; dispute in writing with each bureau that has the mistake and with the business that supplied it; keep copies of everything; the credit bureau has 30 days to investigate",
+     "via_job": "MON-20261202-003"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-common-credit-report-errors-that-i-should-look-for-on-my-credit-report-en-313/",
+     "title": "CFPB: What are common credit report errors that I should look for on my credit report?",
+     "supports": "identity errors such as wrong name, phone or address and accounts belonging to another person; incorrect account status such as closed accounts reported as open or accounts incorrectly reported as late; data management errors such as incorrect balance or credit limit",
+     "via_job": "MON-20261202-003"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/",
+     "title": "CFPB: Credit score myths that might be holding you back from improving your credit",
+     "supports": "requesting your own free credit reports will not affect your credit score; reviewing reports regularly helps you identify and fix inaccurate information",
+     "via_job": "MON-20261202-003"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+     "title": "CFPB: How do I dispute an error on my credit report?",
+     "supports": "fixing an error generally means contacting both the credit reporting company and the company that provided the information",
+     "via_job": "MON-20261202-003"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2026W50-06",
+   "day": "2026-12-12",
+   "time_local": "16:30",
+   "type": "quiz",
+   "text": "Your escrow account comes up short by less than one month's escrow payment. Which of these can your servicer NOT require?",
+   "quiz": {
+    "options": [
+     "Repay the shortage within 30 days",
+     "Spread it over at least 12 months",
+     "Pay it all at once next week"
+    ],
+    "correct": 2,
+    "explanation": "Under Regulation X, for a shortage under one month's escrow payment the servicer may let it be, ask for repayment within 30 days, or spread it in equal payments over at least 12 months. Education only (CFPB)."
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1024/17/",
+     "title": "CFPB: 12 CFR 1024.17 Escrow accounts (Regulation X)",
+     "supports": "The servicer must conduct an escrow account analysis at the completion of each escrow account computation year (every year); if the analysis shows a shortage of less than one month's escrow payment the servicer may allow it, require repayment within 30 days (thirty days), or require equal monthly payments over at least a 12-month period (twelve months); if the shortage is greater than or equal to one month's payment the servicer may allow it or require equal monthly payments over at least a 12-month period.",
+     "via_job": "MON-20261203-101"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2026W50-07",
+   "day": "2026-12-13",
+   "time_local": "16:30",
+   "type": "image",
+   "text": "Smallest debt first, or most expensive first? Both work if you keep making every minimum payment.\n\nAvalanche targets the highest interest rate and usually costs less over time. Snowball clears the smallest balance first for quick wins. No method is right for everyone.\n\nEducation only. Practical money rules, one at a time: follow The Money Systems.",
+   "image": {
+    "headline": "Avalanche or snowball?",
+    "visual": {
+     "kind": "compare",
+     "left": {
+      "title": "Avalanche",
+      "points": [
+       "highest rate first",
+       "usually costs less"
+      ]
+     },
+     "right": {
+      "title": "Snowball",
+      "points": [
+       "smallest balance first",
+       "quick wins"
+      ]
+     }
+    }
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#DebtFree",
+    "#MoneyTips"
+   ],
+   "sources": [
+    {
+     "url": "https://www.consumerfinance.gov/about-us/blog/how-reduce-your-debt",
+     "title": "CFPB: How to reduce your debt",
+     "supports": "the highest interest rate method pays off the costliest debt first; the snowball method focuses on the smallest debt while you keep making minimum payments on all debts and put extra funds toward the smallest; with snowball you may end up paying more in the long run",
+     "via_job": "MON-20261202-004"
+    },
+    {
+     "url": "https://wellsfargo.com/goals-credit/smarter-credit/manage-your-debt/snowball-vs-avalanche-paydown",
+     "title": "Wells Fargo: Snowball vs. avalanche paydown",
+     "supports": "snowball pays the smallest balance first and small wins can be motivating; avalanche pays the highest interest rate first and you should pay less over time; there is no universally right choice",
+     "via_job": "MON-20261202-004"
+    },
+    {
+     "url": "https://www.experian.com/blogs/ask-experian/avalanche-vs-snowball-which-repayment-strategy-is-best",
+     "title": "Experian: Debt Snowball vs. Debt Avalanche Method",
+     "supports": "snowball gets rid of the smallest debt first and rolls its payment to the next; avalanche directs extra money to the highest-rate debt; motivation may be harder with avalanche because the first balance can take a while to clear",
+     "via_job": "MON-20261202-004"
+    }
+   ]
+  }
+ ]
+}

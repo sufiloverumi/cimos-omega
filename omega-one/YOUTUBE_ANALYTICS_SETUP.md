@@ -61,3 +61,19 @@ Each status is limited to its own channel; the others keep working.
 
 Once data flows, the growth report adds percentage viewed and subscribers gained per experiment arm. E4 and topic
 selection then optimize for retention and subscribers, not raw views.
+
+## E. Public comment monitoring: an API key, no OAuth (5 minutes)
+
+This is a separate, least-privilege credential (owner-approved review, 2026-12-03). It can only read public data. The
+collector job that uses it sees no OAuth token, and the analytics job never sees the key.
+
+1. Google Cloud → APIs & Services → **Credentials → Create credentials → API key**.
+2. **Edit the key → API restrictions → Restrict key → YouTube Data API v3** only, then save.
+3. GitHub secret `YOUTUBE_API_KEY` = that key.
+
+The `comments` job in `omega-analytics.yml` then reads public comment threads on the pilot channels' videos into
+`omega-ledger/comments_inbox.json` (about 3 quota units a channel a day). Reply drafts are prepared from it.
+
+**Comment write access is deliberately not part of this setup.** Posting replies needs a separate `youtube.force-ssl`
+authorization. That is requested only when the owner explicitly authorizes automated replies; there is no automatic
+switch-over after any number of days.
