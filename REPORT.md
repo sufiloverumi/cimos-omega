@@ -1,9 +1,8 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T04:51:56Z (deterministic, from omega-ledger). Verified publications to date: **4**.
+Generated 2026-12-03T04:51:58Z (deterministic, from omega-ledger). Verified publications to date: **4**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE TEC-20261120-001 (DAAS-TECH) due Wed Dec 02 18:00 PT: no YouTube ID after 2 h
-- OWNER DECISION: QUARANTINED 001_llc_vs_s_corp.mp4 (MONEY-SYSTEMS): DUPLICATE_DRAFT_HELD: same file as DAAS-BUSINESS draft 6af52c4b3d8c751bfd0e9baf (live reconcile 2026-11-27 row 8, action HOLD_DUPLICATE_HUMAN_DECIDES); a named human decides
 
 ## Channels
 | Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |
