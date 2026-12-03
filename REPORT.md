@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T04:52:25Z (deterministic, from omega-ledger). Verified publications to date: **5**.
+Generated 2026-12-03T04:52:27Z (deterministic, from omega-ledger). Verified publications to date: **5**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - none
@@ -12,7 +12,7 @@ Generated 2026-12-03T04:52:25Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | 0 | 9 | Sun Dec 06 21:00 PT | 0 | 2 | 20 |
 | DAAS-BUSINESS | 1 | 8 | Sun Dec 06 10:00 PT | 0 | 2 | 133 |
 | MONEY-SYSTEMS | 1 | 7 | Sun Dec 06 00:00 PT | 0 | 3 | 161 |
-| DAAS-FACTS | 1 | 8 | Sun Dec 06 13:00 PT | 0 | 2 | 245 |
+| DAAS-FACTS | 1 | 8 | Sun Dec 06 13:00 PT | 0 | 2 | 246 |
 
 ## Published in the last 24 h
 - Wed Dec 02 10:00 PT DAAS-BUSINESS BIZ-20261120-001: https://www.youtube.com/watch?v=R__60-CeeeI
@@ -38,4 +38,4 @@ Generated 2026-12-03T04:52:25Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-03T01:35:10Z
+- Public metrics updated: 2026-12-03T04:52:26Z
