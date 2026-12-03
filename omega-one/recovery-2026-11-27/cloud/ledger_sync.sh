@@ -45,6 +45,13 @@ case "${1:-}" in
     else
       rm -f state.json.tmp; echo "state.json not refreshed (ledger push continues)" >&2
     fi
+    # one consolidated human/operator report (deterministic, offline); a failure here never blocks the ledger push
+    # shellcheck disable=SC2086
+    if PYTHONPATH=../src python3 -m cimos_control.ops_report $ARGS $MAN --analytics analytics.json --out REPORT.md.tmp; then
+      mv REPORT.md.tmp REPORT.md; git add REPORT.md
+    else
+      rm -f REPORT.md.tmp; echo "REPORT.md not refreshed (ledger push continues)" >&2
+    fi
     git diff --cached --quiet && exit 0
     git -c user.name=omega-ledger -c user.email=omega-ledger@users.noreply.github.com commit -q -m "ledger: ${GITHUB_RUN_ID:-local} $(date -u +%FT%TZ)"
     git push -q origin "HEAD:$BR"

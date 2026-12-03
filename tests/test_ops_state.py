@@ -146,3 +146,14 @@ def test_check_command_reports_stale_and_fresh(tmp_path):
     assert os_.main(args) == 1
     (tmp_path / "s.json").write_text("{broken")
     assert os_.main(args) == 1
+
+
+def test_free_slots_match_buffer_millisecond_timestamps():
+    # Buffer/ledger store "2026-12-02T09:00:00.000Z"; the slot grid is "2026-12-02T09:00:00Z". They are the same instant.
+    pub = {"items": {"b": {"channel_key": "DAAS-FACTS", "content_id": "FAC-1", "state": "SUBMITTED", "due_at": "2026-12-02T09:00:00.000Z"},
+                     "r": {"channel_key": "DAAS-FACTS", "content_id": "FAC-2", "state": os_.pl.RELEASED, "due_at": "2026-12-02T21:00:00.000Z"},
+                     "n": {"channel_key": "DAAS-TECH", "content_id": "TEC-1", "state": "SUBMITTED"}}}
+    free = os_.free_slots(REG, pub, NOW)
+    # 12-02T09:00Z is taken by "b" (millisecond format); RELEASED "r" does not occupy 12-02T21:00Z
+    assert free["DAAS-FACTS"] == ["2026-12-01T21:00:00Z", "2026-12-02T21:00:00Z", "2026-12-03T09:00:00Z"]
+    assert len(free["DAAS-TECH"]) == 4                                               # an item without due_at occupies nothing
