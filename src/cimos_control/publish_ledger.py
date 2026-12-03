@@ -6,6 +6,12 @@ from typing import Callable
 
 INTENT, SUBMITTED, CONFIRMED, QUARANTINED, RELEASED = "INTENT", "SUBMITTED", "CONFIRMED", "QUARANTINED", "RELEASED_ABSENT"
 RETIRED = "RETIRED_DUPLICATE"   # terminal: a held cross-channel duplicate whose identical media is live/queued elsewhere
+RETIRED_LEGACY = "RETIRED_LEGACY"   # terminal: pre-OMEGA recovered Buffer draft retired by owner directive
+# Owner directive 2026-12-02 20:54 PT: retire the legacy recovered drafts after verifying they hold no unique approved
+# content and no active scheduled publication; preserve records and recoverable assets. Buffer post ids (2026-11-27 reconcile).
+LEGACY_RETIRE_POST_IDS = frozenset({"6af52c4b3d8c751bfd0e9baf", "6af52c77cb4c7286fd0d6ffa", "6af52c80bc9f3773a1b851ef",
+                                    "6af52c792f7f0a6952e8870f", "6af52c822f7f0a6952e888bc", "6af52c7b2f7f0a6952e88805",
+                                    "6af52c84bfa789f62104833e"})
 
 
 class DuplicatePublish(RuntimeError):
@@ -84,5 +90,23 @@ def auto_resolve_duplicates(ledger: dict, now: str) -> list[str]:
         if len(keep) == 1:
             it.update(state=RETIRED, retired_at=now, resolution=f"KEPT {keep[0]['channel_key']} copy "
                       f"(state {keep[0]['state']}); this duplicate is never scheduled; provider untouched")
+            out.append(k)
+    return out
+
+
+def retire_legacy_drafts(ledger: dict, now: str, live_pending: set[str], approved_ids: set[str]) -> list[str]:
+    """Retire the owner-listed legacy drafts, each only when this cycle's read-only Buffer lookup still shows it as a
+    DRAFT (key in live_pending and buffer_status DRAFT), it has no due time, no YouTube ID, and its content id was
+    never approved or released. Nothing is sent to Buffer: the draft itself stays there untouched, the ledger record
+    is kept (state RETIRED_LEGACY), and the original media stays in Google Drive (see
+    omega-one/recovery-2026-11-27/drive_media_candidates_2026-11-27.json). Retired items are no longer polled."""
+    out = []
+    for k, it in ledger.get("items", {}).items():
+        if (it.get("provider_post_id") in LEGACY_RETIRE_POST_IDS and it.get("state") == SUBMITTED and k in live_pending
+                and str(it.get("buffer_status", "")).upper() == "DRAFT" and not it.get("due_at")
+                and not it.get("youtube_video_id") and it.get("content_id") not in approved_ids):
+            it.update(state=RETIRED_LEGACY, retired_at=now,
+                      resolution="owner directive 2026-12-02: legacy recovered draft retired; verified live DRAFT, never "
+                                 "scheduled, published or approved; Buffer draft and Drive original preserved")
             out.append(k)
     return out
