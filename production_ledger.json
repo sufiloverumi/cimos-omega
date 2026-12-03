@@ -326,6 +326,13 @@
       "run_id": "47011347697",
       "warnings": []
     },
+    "MON-20261202-004": {
+      "at": "2026-12-03T01:31:56Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v1",
+      "released": true,
+      "run_id": "47011347697"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -1970,6 +1977,30 @@
       "stage": "DELIVERED",
       "title": "Subscription cost audit",
       "verified_sha256": "e528e5d271726a4ea0884e0af61bf9cca1c3877533fc5ec4628485169104e685"
+    },
+    "MON-20261202-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
+      "approved_at": "2026-12-03T01:31:47.634869+00:00",
+      "approved_by": "policy:editorial-v1",
+      "approved_media_sha256": "a6bf360f8b87052ca136c46aaa3c01279f5ceb8ca2e802d5fa15b12726361ace",
+      "bytes": 3976478,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "47011347697",
+      "delivered_at": "2026-12-03T01:31:56Z",
+      "description": "How the debt snowball and debt avalanche methods differ, with a simple interest example. Education only. Sources: Consumer Financial Protection Bureau; Wells Fargo; Experian.\n\n#DebtPayoff #DebtSnowball #DebtAvalanche #TheMoneySystems",
+      "duration_s": 53.7,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261202-004/a6bf360f8b87/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261202-004/a6bf360f8b87/metadata.json",
+      "policy_authorization": {
+        "token": "v1:eeb6d2e42fe4",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47011347697",
+      "stage": "DELIVERED",
+      "title": "Debt avalanche versus debt snowball",
+      "verified_sha256": "a6bf360f8b87052ca136c46aaa3c01279f5ceb8ca2e802d5fa15b12726361ace"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
