@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-03T05:14:56Z (deterministic, from omega-ledger). Verified publications to date: **6**.
+Generated 2026-12-03T05:15:00Z (deterministic, from omega-ledger). Verified publications to date: **6**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - none
@@ -39,4 +39,4 @@ Generated 2026-12-03T05:14:56Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-03T04:52:26Z
+- Public metrics updated: 2026-12-03T05:14:58Z
