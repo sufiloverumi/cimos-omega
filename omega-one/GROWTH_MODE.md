@@ -36,6 +36,8 @@ no artificial engagement, no misleading clickbait (every hook's payoff is delive
 - Packaging (`packaging_score`, enforced by `growth.lint_batch`): every number in a title is spoken in the narration; a power word
   (Secret, Hidden, Warning, Mistakes...) only when the script supports it; no clickbait phrases, no engagement bait; write 3-5
   `title_candidates` per job and ship the best accurate one. Hashtags 2-4 and description keyword-first are advice.
+- CTAs (`packaging_score.classify_cta`, YouTube fake-engagement policy 3399767): specific, context-aware asks are encouraged;
+  generic "like and subscribe" is allowed but advised against; incentivized engagement, sub4sub and giveaways block the batch.
 - Finance and Money Systems: narrator explains sourced facts, never a persona giving advice (policy names
   "AI podcast host offering financial guidance" as ineligible).
 
@@ -53,6 +55,7 @@ winners reach production automatically.
 | E4 | Length | 30-45 s vs 50-60 s, paired by channel and day | **PREPARED + VALIDATED OFFLINE** (6 wave-1 jobs, fail-closed). Starts when the owner sets `OMEGA_AUTO_EDITORIAL` to `v3:f475f7378310`; see `omega-one/experiments/E4_SHORT_FORMAT.md` | sign test, at least 10 pairs at the same milestone |
 | E5 | Topic cluster | seasonal (year-end tax deadlines, holiday scams, winter science) vs evergreen | batch 31 | 72 h / 7 d |
 | E6 | Music bed | original in-repo synthesized, mood-matched, ducked bed vs narration only (50/50 by content-id hash, `omega-one/policy/music_policy.json`) | **RUNNING** from the next render (2026-12-04); arm recorded in the production ledger | 72 h views now; % viewed per arm with YouTube Analytics |
+| E7 | Ending | loop (the last content sentence calls back to the hook) vs payoff vs question; measured by `growth.ending_type` | **MEASURING**: batches 24/30/31 are 59 payoff, 1 loop. Batch 32+ writes 1 loop ending per channel (content-true, before the required follow line) | 72 h views and, with YouTube Analytics, % viewed (>100 % = replays) |
 
 Not tested: publishing time. YouTube says time of day does not matter for Shorts except news, so the slots stay fixed.
 
