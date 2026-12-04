@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261204-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Missed Delivery Text? Don't Click: The Package Scam",
+  "description": "How fake missed-delivery texts work and the FTC's simple rule: don't click, check your order on the store's own site. Sources: FTC consumer alerts. Question for you: what's the most convincing scam text you've received?",
+  "hashtags": [
+    "#DAASTech",
+    "#ScamAlert",
+    "#CyberSecurity",
+    "#Shorts"
+  ],
+  "tags": [
+    "package delivery scam text",
+    "missed delivery text scam",
+    "smishing",
+    "holiday scams",
+    "ftc scam alert"
+  ],
+  "script": "That missed delivery text could be a scam built to steal your details. Scammers send messages claiming a package could not be delivered, with a link to reschedule or update your delivery preferences. Some even include a fake tracking code so the message looks real. The link can lead to a fake website built to collect your personal or payment details. The Federal Trade Commission's advice is short. If you get an unexpected message about a package that tells you to click a link, do not click. Instead, go to the site where you actually bought the item, and look up the shipping and delivery status there, or open the carrier's own app. Delete the message. Scam texts blend in during the holiday season, when real deliveries are everywhere. Follow DAAS Tech to stay a step ahead.",
+  "scenes": [
+    {
+      "text": "Missed delivery text? Pause.",
+      "visual_intent": "hook phone text",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Looks like",
+          "points": [
+            "a courier text"
+          ]
+        },
+        "right": {
+          "title": "Might be",
+          "points": [
+            "a scam"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The message asks you to click a link",
+      "visual_intent": "scam flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Missed delivery claim",
+          "Link to reschedule",
+          "Fake website"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Fake tracking codes add realism",
+      "visual_intent": "fake code",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fake tracking code",
+          "Urgent wording",
+          "Unfamiliar link"
+        ]
+      }
+    },
+    {
+      "text": "The goal: your details",
+      "visual_intent": "data theft",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Fake site",
+          "Asks for details",
+          "Data stolen"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "FTC: don't click the link",
+      "visual_intent": "advice",
+      "visual": {
+        "kind": "number",
+        "value": "Don't click",
+        "label": "unexpected package link"
+      }
+    },
+    {
+      "text": "Check where you bought it",
+      "visual_intent": "safe path",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Open the store's site",
+          "Find your order",
+          "Check delivery status"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Delete it and stay alert",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Don't click",
+          "Check the real site",
+          "Delete the text"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/fake-shipping-notification-emails-text-messages-what-you-need-know-holiday-season",
+      "title": "FTC Consumer Alert: Fake shipping notification emails and text messages",
+      "supports": "Fake messages may say you missed a delivery attempt and ask you to click a link to re-schedule; if a message about an unexpected package delivery tells you to click a link, don't click; go to the site where you bought the item and look up the shipping and delivery status there. Holiday season alert.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2020/02/text-message-about-your-fedex-package-really-scam",
+      "title": "FTC Consumer Alert: Is that text message about your FedEx package really a scam?",
+      "supports": "Scammers send a text message with a fake shipment tracking code and a link to update delivery preferences; in one version the link leads to a fake website; if you get an unexpected text message, don't click on any links.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "package delivery text scam"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-tec-20261204-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Peak-season scam with high search demand; competitors list red flags, ours leads with the single FTC rule and the safe alternative path.",
+    "hook": "That missed delivery text could be a scam built to steal your details.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Missed delivery text? Pause.'",
+    "cta": "Follow DAAS Tech to stay a step ahead.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook on a timely scam earns more 24 h views than evergreen Tech explainers.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 82,
+      "retention_potential": 74,
+      "originality": 68,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 78.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

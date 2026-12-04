@@ -1,0 +1,294 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "Wash Sale Rule: Why a $250 Loss Can't Be Deducted Yet",
+      "script": "Sell at a loss and rebuy within thirty days, and the I R S won't let you deduct it. That is the wash sale rule. A wash sale happens when you sell or trade securities at a loss and, within thirty days before or after the sale, you buy substantially identical securities. In an I R S training example, a taxpayer loses two hundred fifty dollars on a sale, then buys the same stock inside that window for eight hundred dollars. The loss is disallowed for now, but it is added to the cost of the new shares, so their basis becomes one thousand fifty dollars. The rule covers your accounts, including I R As, and even a spouse's. This is education, not investment advice. Follow DAAS Finance for year-end tax rules.",
+      "scenes": [
+        {
+          "text": "Sell at a loss, rebuy too soon?",
+          "visual_intent": "hook warning",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "You expect",
+              "points": [
+                "a deductible loss"
+              ]
+            },
+            "right": {
+              "title": "Wash sale",
+              "points": [
+                "loss disallowed for now"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The 30-day window, both directions",
+          "visual_intent": "window timeline",
+          "visual": {
+            "kind": "timeline",
+            "segments": [
+              "30 days before",
+              "Sale at a loss",
+              "30 days after"
+            ]
+          }
+        },
+        {
+          "text": "Substantially identical securities",
+          "visual_intent": "identical rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Same stock",
+              "Substantially identical",
+              "Inside the window"
+            ]
+          }
+        },
+        {
+          "text": "IRS example: a $250 loss",
+          "visual_intent": "loss number",
+          "visual": {
+            "kind": "number",
+            "value": "$250",
+            "label": "loss on the sale (IRS example)"
+          }
+        },
+        {
+          "text": "Rebuy for $800 inside the window",
+          "visual_intent": "rebuy",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Sell at a $250 loss",
+              "Rebuy for $800",
+              "Loss disallowed now"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "New basis: $1,050",
+          "visual_intent": "basis math",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$800 + $250 = $1,050",
+              "basis of the new shares"
+            ]
+          }
+        },
+        {
+          "text": "Applies across accounts",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "All your accounts",
+              "IRAs too",
+              "Spouse's accounts too"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/wash-sales",
+          "title": "Investor.gov (SEC): Wash Sales",
+          "supports": "A wash sale occurs when you sell or trade securities at a loss and within 30 days (thirty days) before or after the sale you buy substantially identical securities; IRS rules prohibit deducting losses related to wash sales.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://apps.irs.gov/app/vita/content/10s/10_04_011.jsp",
+          "title": "IRS Link & Learn Taxes: Wash Sales case study",
+          "supports": "Acquiring substantially identical securities within 30 days of the sale date, before or after, makes it a wash sale; the taxpayer cannot deduct the loss of $250, adds the disallowed loss to the cost of the new stock, $800, to obtain a basis of $1,050.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.schwab.com/learn/story/primer-on-wash-sales",
+          "title": "Charles Schwab: Watch Out for Wash Sales",
+          "supports": "Buying the same or a substantially identical security within 30 calendar days before or after the sale triggers the rule; the loss is added to the cost basis of the replacement; the rule applies across all your accounts, including IRAs, and extends to your spouse's accounts.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "800+250",
+          "states": 1050,
+          "what": "basis of the new shares in the IRS example: cost plus disallowed loss"
+        }
+      ],
+      "primary_query": "wash sale rule explained",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#Investing101",
+        "#Shorts"
+      ],
+      "tags": [
+        "wash sale rule",
+        "tax loss harvesting",
+        "30 day rule",
+        "cost basis",
+        "year end tax"
+      ],
+      "description": "The wash sale rule in one IRS example: a $250 loss is disallowed for now and added to the new shares' basis. Education only, not investment advice. Sources: Investor.gov (SEC); IRS Link & Learn; Charles Schwab. Question for you: which year-end tax rule confuses you most?",
+      "factors": [
+        80,
+        80,
+        72,
+        72,
+        82,
+        78,
+        84
+      ],
+      "rationale": "December tax-loss season; competitors state the 30-day rule, ours shows the IRS worked example and the basis adjustment most videos skip.",
+      "hypothesis": "A number title with an official worked example lifts Finance past its weak baseline."
+    },
+    {
+      "n": 2,
+      "title": "RMDs at 73: Miss One and the IRS Tax Is 25%",
+      "script": "Miss a required retirement withdrawal, and the I R S can charge a twenty five percent tax. Required minimum distributions are the withdrawals the tax code requires from many retirement accounts once you reach age seventy three. They must usually be taken by the end of the year. If you fix the shortfall in time, generally within two years, the tax drops to ten percent, and the I R S may even waive it for a reasonable error. Watch out for old articles. Earlier I R S reminders mention age seventy two and a fifty percent tax, and those figures have changed. Check the current I R S guidance, or ask a tax professional, before your deadline. This is education, not investment advice. Follow DAAS Finance before your next deadline.",
+      "scenes": [
+        {
+          "text": "Miss an RMD: a 25% excise tax",
+          "visual_intent": "hook penalty",
+          "visual": {
+            "kind": "number",
+            "value": "25%",
+            "label": "excise tax on the amount not taken"
+          }
+        },
+        {
+          "text": "Required withdrawals start at 73",
+          "visual_intent": "age rule",
+          "visual": {
+            "kind": "number",
+            "value": "73",
+            "label": "age RMDs generally start"
+          }
+        },
+        {
+          "text": "Usually due by the end of the year",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "timeline",
+            "segments": [
+              "January",
+              "Mid-year",
+              "Year-end deadline"
+            ]
+          }
+        },
+        {
+          "text": "Fix it in time: 10%",
+          "visual_intent": "correction",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Not corrected",
+              "points": [
+                "25% tax"
+              ]
+            },
+            "right": {
+              "title": "Corrected in time",
+              "points": [
+                "10% tax"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Reasonable error? A waiver may apply",
+          "visual_intent": "waiver",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Reasonable error",
+              "Corrected",
+              "IRS may waive"
+            ]
+          }
+        },
+        {
+          "text": "Old articles say 72 and 50%",
+          "visual_intent": "outdated figures",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Old rules",
+              "points": [
+                "age 72",
+                "50% tax"
+              ]
+            },
+            "right": {
+              "title": "Current IRS FAQ",
+              "points": [
+                "age 73",
+                "25% or 10%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Check current IRS guidance",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know your age rule",
+              "Mark the deadline",
+              "Check IRS guidance"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+          "title": "IRS: Retirement plan and IRA required minimum distributions FAQs",
+          "supports": "RMDs generally begin when you reach age 73 (seventy three); failing to take an RMD can mean an excise tax of 25% (twenty five percent), 10% (ten percent) if the RMD is timely corrected within two years; the tax may be waived for reasonable error.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/most-retirees-must-take-required-minimum-distributions-by-dec-31",
+          "title": "IRS news release (2021, historical): Most retirees must take required minimum distributions by Dec. 31",
+          "supports": "Required minimum distributions must usually be taken by December 31; this historical release cites the older age 72 (seventy two) and a 50% (fifty percent) excise tax, figures since changed.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "required minimum distribution penalty",
+      "hashtags": [
+        "#DAASFinance",
+        "#Retirement",
+        "#Taxes",
+        "#Shorts"
+      ],
+      "tags": [
+        "required minimum distribution",
+        "rmd deadline",
+        "rmd penalty",
+        "retirement accounts",
+        "year end tax"
+      ],
+      "description": "RMDs in one minute: age 73, the year-end deadline, and the 25% tax (10% if corrected in time), plus why older articles show 72 and 50%. Education only, not investment advice. Sources: IRS RMD FAQs; IRS news release (historical). Question for you: what retirement rule would you like us to explain next?",
+      "factors": [
+        78,
+        82,
+        70,
+        74,
+        82,
+        80,
+        84
+      ],
+      "rationale": "December deadline with high stakes; differentiation is flagging the outdated 72/50% figures that still circulate.",
+      "hypothesis": "A stakes number hook beats question hooks on Finance at 72 h."
+    }
+  ]
+}

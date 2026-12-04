@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261204-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Real Cashmere Has a Legal Width Limit: 19 Microns",
+  "description": "What the word cashmere legally means in the US: the goat's fine undercoat, an average of 19 microns or less, and at most 3% coarse fibers. Sources: 16 CFR 300.19; FTC. Question for you: which luxury label claim should we fact-check next?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Cashmere",
+    "#LuxuryFashion",
+    "#Shorts"
+  ],
+  "tags": [
+    "real cashmere",
+    "cashmere microns",
+    "cashmere label law",
+    "luxury fabrics",
+    "wool labeling"
+  ],
+  "script": "In the United States, a sweater can only be labeled cashmere if its fibers pass a legal fineness test. Under the Federal Trade Commission's wool labeling rules, cashmere must be the fine, dehaired undercoat fibers of a cashmere goat. The average fiber diameter cannot exceed nineteen microns. And no more than three percent of the cashmere fibers, by weight, may average over thirty microns, which keeps coarse hair out of the blend. That is why dehairing matters: it separates the soft undercoat from the coarser outer hair. The same rules require wool product labels to disclose the fiber content and the maker or marketer. So the word cashmere on a tag is not a mood or a marketing flourish. It is a measured legal standard. Follow DAAS Luxury for the craft behind the price.",
+  "scenes": [
+    {
+      "text": "Cashmere is a legal standard",
+      "visual_intent": "hook label",
+      "visual": {
+        "kind": "number",
+        "value": "19 µm",
+        "label": "maximum average fiber diameter"
+      }
+    },
+    {
+      "text": "Undercoat of the cashmere goat",
+      "visual_intent": "source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cashmere goat",
+          "Fine undercoat",
+          "Dehaired fiber"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Average diameter: 19 microns max",
+      "visual_intent": "limit",
+      "visual": {
+        "kind": "bars",
+        "title": "Fiber diameter limits",
+        "items": [
+          [
+            "Average max",
+            19
+          ],
+          [
+            "Coarse cutoff",
+            30
+          ]
+        ],
+        "unit": "µm",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "At most 3% coarse fibers",
+      "visual_intent": "coarse rule",
+      "visual": {
+        "kind": "number",
+        "value": "3%",
+        "label": "max weight of fibers averaging over 30 microns"
+      }
+    },
+    {
+      "text": "Dehairing removes coarse hair",
+      "visual_intent": "dehairing",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Undercoat",
+          "points": [
+            "fine",
+            "soft"
+          ]
+        },
+        "right": {
+          "title": "Outer hair",
+          "points": [
+            "coarse",
+            "removed"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Labels must show fiber content",
+      "visual_intent": "label rules",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fiber content",
+          "Maker or marketer",
+          "Accurate terms"
+        ]
+      }
+    },
+    {
+      "text": "A measured standard, not a mood",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fine undercoat",
+          "19 micron average",
+          "3% coarse limit"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/16/300.19",
+      "title": "16 CFR 300.19 (FTC Wool Products Labeling Rules): Use of terms mohair and cashmere",
+      "supports": "Cashmere must consist of the fine (dehaired) undercoat fibers produced by a cashmere goat; the average diameter of the fiber does not exceed 19 microns (nineteen microns); and it may contain no more than 3 percent (three percent) by weight of cashmere fibers with average diameters that exceed 30 microns (thirty microns).",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/rules/wool-products-labeling-rules",
+      "title": "FTC: Wool Products Labeling Rules",
+      "supports": "The rules require labels on wool products disclosing the manufacturer's or marketer's name and information about the fiber content.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "what makes cashmere real"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-lux-20261204-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Gift season for knitwear; competitors talk feel and price, ours gives the legal numbers that define the word.",
+    "hook": "In the United States, a sweater can only be labeled cashmere if its fibers pass a legal fineness test.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Cashmere is a legal standard'",
+    "cta": "Follow DAAS Luxury for the craft behind the price.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A legal-number hook outperforms craft-story hooks on Luxury.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 82,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 78,
+      "monetization_potential": 74,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 78.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

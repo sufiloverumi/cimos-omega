@@ -1,0 +1,291 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Self-Employed? Your Q4 Estimated Tax Is Due January 15",
+      "script": "If you work for yourself, one more tax payment is due in January for income you earned this fall. The I R S says you generally must pay estimated tax if you expect to owe at least one thousand dollars after withholding and refundable credits. The year is split into four payment periods, and income from the last four months of the year is due in mid January. You can usually avoid an underpayment penalty by paying at least ninety percent of this year's tax, or one hundred percent of last year's. If last year's adjusted gross income was over one hundred fifty thousand dollars, that second figure is one hundred ten percent. Missed a payment? Paying soon usually lessens the penalty. This is general information, not tax advice. Follow DAAS Business before the January rush.",
+      "scenes": [
+        {
+          "text": "Self-employed? One more payment is due",
+          "visual_intent": "hook calendar",
+          "visual": {
+            "kind": "number",
+            "value": "Jan 15",
+            "label": "last estimated payment for the year"
+          }
+        },
+        {
+          "text": "Owe $1,000 or more? Estimated tax applies",
+          "visual_intent": "threshold",
+          "visual": {
+            "kind": "number",
+            "value": "$1,000",
+            "label": "expected tax owed, after withholding"
+          }
+        },
+        {
+          "text": "Four payment periods a year",
+          "visual_intent": "periods",
+          "visual": {
+            "kind": "timeline",
+            "segments": [
+              "April",
+              "June",
+              "September",
+              "January"
+            ]
+          }
+        },
+        {
+          "text": "Safe harbor: 90% of this year",
+          "visual_intent": "safe harbor 1",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "This year",
+              "points": [
+                "pay 90%"
+              ]
+            },
+            "right": {
+              "title": "Last year",
+              "points": [
+                "pay 100%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "High earners: 110% of last year",
+          "visual_intent": "safe harbor 2",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "AGI over $150,000",
+              "points": [
+                "110% of last year"
+              ]
+            },
+            "right": {
+              "title": "Otherwise",
+              "points": [
+                "100% of last year"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Late? Pay soon to cut the penalty",
+          "visual_intent": "late payment",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Missed payment",
+              "Pay soon",
+              "Smaller penalty"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Mark mid-January now",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Estimate fall income",
+              "Check safe harbor",
+              "Pay by the deadline"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/faqs/estimated-tax",
+          "title": "IRS FAQs: Estimated tax",
+          "supports": "You must generally make estimated tax payments if you expect to owe at least $1,000 (one thousand dollars) after withholding and refundable credits; income from Sept. 1 to Dec. 31 is due Jan. 15 of the following year; four payment periods; safe harbor of 90% (ninety percent) of current-year tax or 100% (one hundred percent) of prior-year tax, 110% (one hundred ten percent) if prior-year AGI was over $150,000 (one hundred fifty thousand dollars).",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/irs-reminder-final-2024-quarterly-estimated-tax-payment-due-jan-15",
+          "title": "IRS news release IR-2025-02 (historical): Final quarterly estimated tax payment due Jan. 15",
+          "supports": "Taxpayers who earn or receive income not subject to withholding make quarterly estimated payments; the final quarterly payment is due Jan. 15; making a payment soon to cover missed payments will usually lessen and may even eliminate any possible penalty.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "estimated tax due january 15",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Taxes",
+        "#Shorts"
+      ],
+      "tags": [
+        "estimated tax payment",
+        "quarterly taxes self employed",
+        "january 15 tax deadline",
+        "safe harbor rule",
+        "small business taxes"
+      ],
+      "description": "Self-employed? The last estimated tax payment for the year is due January 15. Who must pay ($1,000 rule) and the 90/100/110% safe harbors. General information, not tax advice. Sources: IRS. Question for you: do you pay estimated taxes quarterly or all at once?",
+      "factors": [
+        80,
+        80,
+        72,
+        70,
+        84,
+        78,
+        86
+      ],
+      "rationale": "Hard deadline next month for the channel's core audience; we add the exact safe-harbor percentages most quick videos omit.",
+      "hypothesis": "A dated-deadline title earns more 72 h views on Business than concept explainers."
+    },
+    {
+      "n": 2,
+      "title": "The $2,500 Rule: Deduct Small Equipment Right Away",
+      "script": "Small businesses can often deduct equipment up to two thousand five hundred dollars in the year they buy it. That is the de minimis safe harbor in the I R S tangible property rules. If you do not have an applicable financial statement, which describes most small businesses, you may deduct amounts up to two thousand five hundred dollars per invoice or per item. Businesses that do have an applicable financial statement get a higher limit of five thousand dollars. The threshold used to be five hundred dollars before the I R S raised it. It is an election made on your tax return, so confirm the details with a tax professional before relying on it. This is general information, not tax advice. Follow DAAS Business for rules that save real money.",
+      "scenes": [
+        {
+          "text": "Deduct $2,500 equipment this year",
+          "visual_intent": "hook equipment",
+          "visual": {
+            "kind": "number",
+            "value": "$2,500",
+            "label": "per invoice or item"
+          }
+        },
+        {
+          "text": "The de minimis safe harbor",
+          "visual_intent": "rule name",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS tangible property rules",
+              "Small purchases",
+              "Deduct this year"
+            ]
+          }
+        },
+        {
+          "text": "No financial statement: $2,500",
+          "visual_intent": "limit 1",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "No AFS",
+              "points": [
+                "$2,500 per item"
+              ]
+            },
+            "right": {
+              "title": "With AFS",
+              "points": [
+                "$5,000 per item"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Most small businesses: no AFS",
+          "visual_intent": "who",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Small business",
+              "No audited statement",
+              "$2,500 limit"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "It used to be $500",
+          "visual_intent": "history",
+          "visual": {
+            "kind": "bars",
+            "title": "Threshold without an AFS",
+            "items": [
+              [
+                "Before",
+                500
+              ],
+              [
+                "Now",
+                2500
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "It's an election on your return",
+          "visual_intent": "election",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Elect it on the return",
+              "Keep invoices",
+              "Ask a tax pro"
+            ]
+          }
+        },
+        {
+          "text": "Small purchases, faster deductions",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Buy equipment",
+              "Check the limit",
+              "Deduct this year"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+          "title": "IRS: Tangible property final regulations",
+          "supports": "Without an applicable financial statement you may use the de minimis safe harbor to deduct amounts up to $2,500 (two thousand five hundred dollars; $500 prior to Jan. 1, 2016) per invoice or item; with an applicable financial statement, up to $5,000 (five thousand dollars) per invoice or item.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/for-small-businesses-irs-raises-tangible-property-expensing-threshold-to-2500-simplifies-filing-and-recordkeeping",
+          "title": "IRS news release IR-2015-133 (historical): IRS raises tangible property expensing threshold to $2,500",
+          "supports": "The IRS raised the safe harbor threshold for deducting certain capital items from $500 (five hundred dollars) to $2,500, starting with tax year 2016; for taxpayers with an applicable financial statement the threshold remains $5,000.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "de minimis safe harbor 2500",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#TaxTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "de minimis safe harbor",
+        "2500 rule",
+        "deduct equipment",
+        "small business deductions",
+        "irs tangible property"
+      ],
+      "description": "The IRS de minimis safe harbor: deduct up to $2,500 per invoice or item this year ($5,000 with an applicable financial statement). General information, not tax advice. Sources: IRS. Question for you: what's the biggest equipment purchase you made for your business this year?",
+      "factors": [
+        78,
+        80,
+        72,
+        76,
+        80,
+        80,
+        86
+      ],
+      "rationale": "Year-end purchase decisions; the $2,500 number is concrete and under-explained compared with Section 179 content.",
+      "hypothesis": "A dollar-number title lifts Business 24 h views versus its baseline."
+    }
+  ]
+}

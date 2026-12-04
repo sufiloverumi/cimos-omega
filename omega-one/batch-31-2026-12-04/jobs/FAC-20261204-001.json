@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261204-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Your Breath Is Invisible Until the Air Turns Cold",
+  "description": "Why your breath turns into a visible cloud on cold days: water vapor condenses into tiny droplets, the same way fog forms. Sources: University of Illinois Physics Van; NSTA. Question for you: what everyday winter mystery should we explain next?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Winter",
+    "#Shorts"
+  ],
+  "tags": [
+    "why can you see your breath",
+    "condensation",
+    "water vapor",
+    "winter science",
+    "science facts"
+  ],
+  "script": "Every breath you exhale holds water, yet you only see it on cold days. Inside your lungs it is very damp, so your breath carries plenty of water vapor. That vapor is a gas, and like the water vapor all around you, it is invisible. In warm air, it simply mixes in and disappears. In cold air, your warm, moist breath cools the moment it leaves your mouth. Some of the vapor condenses, changing from a gas into tiny liquid droplets. Those droplets are what you see, a small patch of fog, made the same way fog forms over a lake. So that puff is not smoke, and it is not your body heat. It is a miniature cloud you made yourself, one breath at a time. Follow DAAS Facts for more winter science.",
+  "scenes": [
+    {
+      "text": "Your breath is always full of water",
+      "visual_intent": "hook breath cloud",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Warm day",
+          "points": [
+            "breath invisible"
+          ]
+        },
+        "right": {
+          "title": "Cold day",
+          "points": [
+            "breath visible"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Lungs are damp, so breath carries vapor",
+      "visual_intent": "lungs to breath",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Damp lungs",
+          "Moist breath",
+          "Water vapor out"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Water vapor is an invisible gas",
+      "visual_intent": "invisible vapor",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Water vapor is a gas",
+          "It is invisible",
+          "It is all around you"
+        ]
+      }
+    },
+    {
+      "text": "Warm air: the vapor just mixes in",
+      "visual_intent": "warm air mixing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Breath out",
+          "Mixes with warm air",
+          "Stays invisible"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Cold air: breath cools fast",
+      "visual_intent": "cold air cooling",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Warm moist breath",
+          "Hits cold air",
+          "Cools quickly"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Vapor condenses into tiny droplets",
+      "visual_intent": "condensation",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "gas",
+            "invisible"
+          ]
+        },
+        "right": {
+          "title": "After",
+          "points": [
+            "liquid droplets",
+            "visible fog"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A tiny cloud you made yourself",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not smoke",
+          "Not body heat",
+          "A miniature cloud"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://van.physics.illinois.edu/ask/listing/738",
+      "title": "Physics Van, University of Illinois: Seeing Your Breath",
+      "supports": "What you see is the water vapor in your breath: the inside of your lungs is very damp, so exhaled breath carries a lot of water, and in cold air that vapor condenses from a gas into tiny liquid water droplets.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.nsta.org/science-and-children/science-and-children-january-2020/q-why-can-i-see-my-breath-cold-days",
+      "title": "NSTA Science and Children: Why Can I See My Breath on Cold Days?",
+      "supports": "Water vapor is invisible; on cold days the water in moist breath changes from a gas to liquid droplets, which form a fog that you can see as fog or mist.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "why can you see your breath when it's cold"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-fac-20261204-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Seasonal December search question and a Community poll candidate; competitors explain it in long videos, this gives the mechanism in under a minute with sources on screen.",
+    "hook": "Every breath you exhale holds water, yet you only see it on cold days.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Your breath is always full of water'",
+    "cta": "Follow DAAS Facts for more winter science.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook on a seasonal everyday question earns more 72 h views than the Facts baseline.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 70,
+      "seo_discoverability": 80,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

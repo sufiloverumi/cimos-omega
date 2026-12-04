@@ -1,0 +1,321 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Pay-Later Loans: Zero Interest Doesn't Mean Zero Risk",
+      "script": "Splitting a purchase into a few payments can feel free, but pay-later loans still carry costs. A B N P L loan is a type of installment loan that lets you get something now and pay over time. Many don't charge interest, but most charge late fees for missed payments. They also don't offer the same dispute protections as credit cards if an item turns out to be faulty or a scam. And most of this credit is not reported to the credit bureaus, so paying on time may not build your score. The Consumer Financial Protection Bureau's advice is simple. Make sure you can afford every payment before you check out, and set up a way to pay each one on time. Education only. Follow The Money Systems for clear money rules.",
+      "scenes": [
+        {
+          "text": "Zero interest is not zero risk",
+          "visual_intent": "hook compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Feels like",
+              "points": [
+                "free money"
+              ]
+            },
+            "right": {
+              "title": "Can cost",
+              "points": [
+                "late fees",
+                "fewer protections"
+              ]
+            }
+          }
+        },
+        {
+          "text": "An installment loan in disguise",
+          "visual_intent": "what it is",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Get it now",
+              "Split the cost",
+              "Pay over time"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Many: no interest. Most: late fees.",
+          "visual_intent": "fees",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Often no interest",
+              "Late fees common",
+              "Missed payment costs"
+            ]
+          }
+        },
+        {
+          "text": "Weaker dispute protections",
+          "visual_intent": "disputes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Credit card",
+              "points": [
+                "dispute protections"
+              ]
+            },
+            "right": {
+              "title": "Pay-later loan",
+              "points": [
+                "not the same"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Often not reported to credit bureaus",
+          "visual_intent": "credit",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pay on time",
+              "Often not reported",
+              "Score may not grow"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check you can afford every payment",
+          "visual_intent": "advice",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Add up all plans",
+              "Confirm each due date",
+              "Automate payments"
+            ]
+          }
+        },
+        {
+          "text": "Use it on purpose, not by default",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know the fees",
+              "Know the protections",
+              "Pay on time"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2119/",
+          "title": "CFPB: What is a Buy Now, Pay Later (BNPL) loan?",
+          "supports": "BNPL is a type of installment loan that typically allows you to purchase something immediately and pay over time; many BNPL loans don't charge interest, but most do charge late fees for missed payments; ensure you can afford the payments and set up a way to make each payment on time.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/about-us/blog/should-you-buy-now-and-pay-later",
+          "title": "CFPB blog: Should you buy now and pay later?",
+          "supports": "BNPL companies don't offer the same dispute protections as credit cards if the item is faulty or a scam; most BNPL credit is not reported to the credit bureaus.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "pay later loans risks",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#MoneyTips",
+        "#HolidayShopping",
+        "#Shorts"
+      ],
+      "tags": [
+        "pay later loans",
+        "bnpl risks",
+        "installment loans",
+        "holiday spending",
+        "money systems"
+      ],
+      "description": "Pay-later loans explained: often no interest, but late fees, weaker dispute protections and usually no credit-score benefit. Education only. Sources: CFPB. Question for you: have you used a pay-later plan for holiday shopping?",
+      "factors": [
+        80,
+        82,
+        72,
+        72,
+        80,
+        74,
+        86
+      ],
+      "rationale": "Holiday checkout season; most content is pro or anti, ours lists the three regulator-documented trade-offs.",
+      "hypothesis": "A contrast title on a seasonal decision beats evergreen Money Systems topics at 72 h."
+    },
+    {
+      "n": 2,
+      "title": "Minimum Payments: Why Your Card Balance Barely Moves",
+      "script": "Paying only the minimum keeps your card in good standing, but it can leave your balance barely moving. Here is a hypothetical. A two thousand dollar balance at twenty four percent a year costs about forty dollars in interest in the first month. Pay a fifty dollar minimum, and only about ten dollars reduces what you owe. Pay one hundred fifty, and about one hundred ten goes to the balance. Once you carry a balance past the due date, interest is charged on the unpaid portion, so the leftover feeds next month's interest. The Consumer Financial Protection Bureau's point is simple: the more you pay each month, the less you will pay over time. Even a small amount above the minimum helps. Education only. Follow The Money Systems for clear money rules.",
+      "scenes": [
+        {
+          "text": "Paying the minimum? Watch the balance",
+          "visual_intent": "hook",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Minimum payment",
+              "points": [
+                "stays current"
+              ]
+            },
+            "right": {
+              "title": "Balance",
+              "points": [
+                "barely moves"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Hypothetical: $2,000 at 24%",
+          "visual_intent": "setup",
+          "visual": {
+            "kind": "number",
+            "value": "$2,000",
+            "label": "balance at 24% a year (hypothetical)"
+          }
+        },
+        {
+          "text": "About $40 of interest in month one",
+          "visual_intent": "interest math",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$2,000 × 24% ÷ 12",
+              "≈ $40 interest"
+            ]
+          }
+        },
+        {
+          "text": "Pay $50: about $10 hits the balance",
+          "visual_intent": "min pay",
+          "visual": {
+            "kind": "bars",
+            "title": "Of a $50 payment",
+            "items": [
+              [
+                "Interest",
+                40
+              ],
+              [
+                "Balance",
+                10
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Pay $150: about $110 hits the balance",
+          "visual_intent": "bigger pay",
+          "visual": {
+            "kind": "bars",
+            "title": "Of a $150 payment",
+            "items": [
+              [
+                "Interest",
+                40
+              ],
+              [
+                "Balance",
+                110
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Unpaid balance keeps charging interest",
+          "visual_intent": "carry",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Carry a balance",
+              "Interest on unpaid part",
+              "Next bill grows"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Pay more than the minimum",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know your interest",
+              "Pay above minimum",
+              "Pay less over time"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/teach/activities/understanding-minimum-payments/",
+          "title": "CFPB: Understanding minimum payments",
+          "supports": "Learn how long it takes to pay off a credit balance when making only the minimum payment; the more you pay on your credit card bill each month, the less you will pay over time.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
+          "title": "CFPB: What is a grace period for a credit card?",
+          "supports": "If you lose your grace period by not paying your balance in full by the due date, you will be charged interest on the unpaid portion of the balance.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "2000*24/100/12",
+          "states": 40,
+          "what": "first-month interest on a hypothetical $2,000 balance at 24% APR"
+        },
+        {
+          "expr": "50-40",
+          "states": 10,
+          "what": "part of a $50 payment that reduces the balance"
+        },
+        {
+          "expr": "150-40",
+          "states": 110,
+          "what": "part of a $150 payment that reduces the balance"
+        }
+      ],
+      "primary_query": "credit card minimum payment explained",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CreditCards",
+        "#DebtFree",
+        "#Shorts"
+      ],
+      "tags": [
+        "credit card minimum payment",
+        "credit card interest",
+        "pay off credit card",
+        "debt tips",
+        "money systems"
+      ],
+      "description": "Why minimum payments barely move a card balance, with a hypothetical $2,000 at 24% example. Education only. Sources: CFPB. Question for you: what payment amount would help your balance move faster?",
+      "factors": [
+        80,
+        80,
+        74,
+        70,
+        82,
+        74,
+        86
+      ],
+      "rationale": "Post-holiday card balances; the worked split of interest versus principal is the angle competitors skip.",
+      "hypothesis": "A computed worked example lifts retention on Money Systems."
+    }
+  ]
+}

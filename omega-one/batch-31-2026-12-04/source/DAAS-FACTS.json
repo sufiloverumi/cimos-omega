@@ -1,0 +1,299 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Your Breath Is Invisible Until the Air Turns Cold",
+      "script": "Every breath you exhale holds water, yet you only see it on cold days. Inside your lungs it is very damp, so your breath carries plenty of water vapor. That vapor is a gas, and like the water vapor all around you, it is invisible. In warm air, it simply mixes in and disappears. In cold air, your warm, moist breath cools the moment it leaves your mouth. Some of the vapor condenses, changing from a gas into tiny liquid droplets. Those droplets are what you see, a small patch of fog, made the same way fog forms over a lake. So that puff is not smoke, and it is not your body heat. It is a miniature cloud you made yourself, one breath at a time. Follow DAAS Facts for more winter science.",
+      "scenes": [
+        {
+          "text": "Your breath is always full of water",
+          "visual_intent": "hook breath cloud",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Warm day",
+              "points": [
+                "breath invisible"
+              ]
+            },
+            "right": {
+              "title": "Cold day",
+              "points": [
+                "breath visible"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Lungs are damp, so breath carries vapor",
+          "visual_intent": "lungs to breath",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Damp lungs",
+              "Moist breath",
+              "Water vapor out"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Water vapor is an invisible gas",
+          "visual_intent": "invisible vapor",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Water vapor is a gas",
+              "It is invisible",
+              "It is all around you"
+            ]
+          }
+        },
+        {
+          "text": "Warm air: the vapor just mixes in",
+          "visual_intent": "warm air mixing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Breath out",
+              "Mixes with warm air",
+              "Stays invisible"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Cold air: breath cools fast",
+          "visual_intent": "cold air cooling",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Warm moist breath",
+              "Hits cold air",
+              "Cools quickly"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Vapor condenses into tiny droplets",
+          "visual_intent": "condensation",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "gas",
+                "invisible"
+              ]
+            },
+            "right": {
+              "title": "After",
+              "points": [
+                "liquid droplets",
+                "visible fog"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A tiny cloud you made yourself",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not smoke",
+              "Not body heat",
+              "A miniature cloud"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://van.physics.illinois.edu/ask/listing/738",
+          "title": "Physics Van, University of Illinois: Seeing Your Breath",
+          "supports": "What you see is the water vapor in your breath: the inside of your lungs is very damp, so exhaled breath carries a lot of water, and in cold air that vapor condenses from a gas into tiny liquid water droplets.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.nsta.org/science-and-children/science-and-children-january-2020/q-why-can-i-see-my-breath-cold-days",
+          "title": "NSTA Science and Children: Why Can I See My Breath on Cold Days?",
+          "supports": "Water vapor is invisible; on cold days the water in moist breath changes from a gas to liquid droplets, which form a fog that you can see as fog or mist.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "why can you see your breath when it's cold",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Winter",
+        "#Shorts"
+      ],
+      "tags": [
+        "why can you see your breath",
+        "condensation",
+        "water vapor",
+        "winter science",
+        "science facts"
+      ],
+      "description": "Why your breath turns into a visible cloud on cold days: water vapor condenses into tiny droplets, the same way fog forms. Sources: University of Illinois Physics Van; NSTA. Question for you: what everyday winter mystery should we explain next?",
+      "factors": [
+        80,
+        78,
+        72,
+        70,
+        80,
+        62,
+        88
+      ],
+      "rationale": "Seasonal December search question and a Community poll candidate; competitors explain it in long videos, this gives the mechanism in under a minute with sources on screen.",
+      "hypothesis": "A contrast hook on a seasonal everyday question earns more 72 h views than the Facts baseline."
+    },
+    {
+      "n": 2,
+      "title": "The Horizon Moon Isn't Bigger. Your Brain Is Fooled",
+      "script": "The giant Moon rising over the horizon is not actually bigger. Photographs prove it is the same width near the horizon as it is high in the sky. If anything, the rising Moon is slightly farther from you, by about one Earth radius, because you look across the curve of the planet to see it. So why does it look enormous? NASA's honest answer is that nobody knows for sure. It is an effect created by your brain, not by the atmosphere. One idea is the Ponzo illusion, where lines that seem to meet in the distance make objects near them look larger. Another is that we picture the sky as a flattened bowl, so the horizon feels far away. Even astronauts in orbit report seeing the effect. Follow DAAS Facts for more sky mysteries.",
+      "scenes": [
+        {
+          "text": "The horizon Moon is not bigger",
+          "visual_intent": "hook moon comparison",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Low Moon",
+              "points": [
+                "looks huge"
+              ]
+            },
+            "right": {
+              "title": "High Moon",
+              "points": [
+                "looks small"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Photos show the same width",
+          "visual_intent": "photo proof",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Same width in photos",
+              "Near the horizon",
+              "High in the sky"
+            ]
+          }
+        },
+        {
+          "text": "The low Moon is slightly farther away",
+          "visual_intent": "distance diagram",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "You",
+              "Across Earth's curve",
+              "About one Earth radius farther"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "NASA: nobody knows for sure",
+          "visual_intent": "open question",
+          "visual": {
+            "kind": "number",
+            "value": "?",
+            "label": "an illusion made by the brain"
+          }
+        },
+        {
+          "text": "Idea 1: the Ponzo illusion",
+          "visual_intent": "ponzo lines",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Converging lines",
+              "Seem far away",
+              "Object looks larger"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Idea 2: a flattened sky bowl",
+          "visual_intent": "flattened sky",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Overhead",
+              "points": [
+                "feels close"
+              ]
+            },
+            "right": {
+              "title": "Horizon",
+              "points": [
+                "feels far"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Even astronauts see it",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not the atmosphere",
+              "Not a bigger Moon",
+              "Your brain at work"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/solar-system/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/",
+          "title": "NASA Science: The Moon Illusion",
+          "supports": "Photographs prove that the Moon is the same width near the horizon as when it is high in the sky; scientists don't really know why it looks bigger; it is a perception effect rather than an effect of the atmosphere; explanations include the Ponzo illusion; astronauts in orbit also report the illusion.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.livescience.com/32494-why-does-the-moon-look-bigger-on-the-horizon.html",
+          "title": "Live Science: Why does the moon look larger when it's on the horizon?",
+          "supports": "To see the Moon at the horizon you look across the distance of the Earth, so it is about one Earth radius farther away; refraction actually makes it look slightly squished; explanations include Emmert's law, the sky seen as a flattened bowl and the Ponzo illusion.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "why does the moon look bigger near the horizon",
+      "hashtags": [
+        "#DAASFacts",
+        "#Moon",
+        "#Space",
+        "#Shorts"
+      ],
+      "tags": [
+        "moon illusion",
+        "why does the moon look bigger",
+        "ponzo illusion",
+        "space facts",
+        "astronomy"
+      ],
+      "description": "Why the rising Moon looks huge even though photos show it is the same size, and is actually a little farther away. Sources: NASA Science; Live Science. Question for you: have you ever seen the Moon illusion, and where were you?",
+      "factors": [
+        82,
+        82,
+        74,
+        70,
+        82,
+        62,
+        86
+      ],
+      "rationale": "Evergreen high-search sky question; most videos give one confident answer, ours is the honest NASA framing (unknown) plus the counterintuitive distance fact.",
+      "hypothesis": "A myth-bust hook with an honest open question holds viewers longer than a settled-answer explainer."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261204-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Champagne on a US Label: Why the Name Is Restricted",
+  "description": "Why Champagne is a restricted name on US wine labels: semi-generic status, strict conditions, and the 2006 US-EU wine agreement. Sources: 27 CFR 4.24; TTB Industry Circular 2006-1. Question for you: Champagne or sparkling wine for New Year's Eve?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Champagne",
+    "#Wine",
+    "#Shorts"
+  ],
+  "tags": [
+    "champagne name rules",
+    "semi generic wine names",
+    "champagne vs sparkling wine",
+    "wine labels",
+    "luxury wine"
+  ],
+  "script": "Champagne is a place in France before it is a wine. United States label law treats the name with special care. Federal wine labeling rules sort place names into three groups: generic, semi-generic and non-generic. Champagne is listed as semi-generic, alongside Burgundy and Port. A semi-generic name may appear on wine from somewhere else only if specific legal conditions are met. In two thousand six, a wine agreement between the United States and the European Union changed who may use these semi-generic names on new labels, as a federal Treasury circular explains. So when you see the word Champagne on a bottle, the name is doing legal work, and the bottle's label tells you where the wine really comes from. Read it closely. Follow DAAS Luxury for the rules behind luxury names.",
+  "scenes": [
+    {
+      "text": "Champagne is a place first",
+      "visual_intent": "hook map",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Champagne",
+          "points": [
+            "a region of France"
+          ]
+        },
+        "right": {
+          "title": "On a label",
+          "points": [
+            "a regulated name"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Three groups of place names",
+      "visual_intent": "categories",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Generic",
+          "Semi-generic",
+          "Non-generic"
+        ]
+      }
+    },
+    {
+      "text": "Champagne is semi-generic",
+      "visual_intent": "list",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Champagne (France)",
+          "Burgundy (France)",
+          "Port (Portugal)"
+        ]
+      }
+    },
+    {
+      "text": "Use elsewhere only under conditions",
+      "visual_intent": "conditions",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Wine from elsewhere",
+          "Strict conditions",
+          "Otherwise not allowed"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "2006: a US and EU wine agreement",
+      "visual_intent": "agreement",
+      "visual": {
+        "kind": "timeline",
+        "segments": [
+          "Before 2006",
+          "US-EU agreement",
+          "New labels restricted"
+        ]
+      }
+    },
+    {
+      "text": "A Treasury circular explains it",
+      "visual_intent": "ttb",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "TTB circular",
+          "Who may use names",
+          "New label approvals"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The label tells the true origin",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Read the origin",
+          "Know the name rules",
+          "Champagne means a place"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/27/4.24",
+      "title": "27 CFR 4.24: Generic, semi-generic, and non-generic designations of geographic significance",
+      "supports": "Names of geographic significance are generic, semi-generic or non-generic; semi-generic designations may be used to designate wines of an origin other than that indicated by the name only if specific conditions are met; non-generic names may be used only for wines of the indicated origin.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.ttb.gov/public-information/industry-circulars/archives/2006/06-01",
+      "title": "TTB Industry Circular 2006-1: Impact of the U.S./EU Wine Agreement on labels with a semi-generic name",
+      "supports": "Dated March 10, 2006 (2006, two thousand six); explains the intended change regarding who may use semi-generic names on wine labels under the U.S./EU wine agreement; semi-generic names listed include Burgundy (France), Champagne (France) and Port (Portugal).",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "can american sparkling wine be called champagne"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-lux-20261204-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "New Year's demand peak for 'champagne vs sparkling wine'; ours cites the actual US regulation instead of repeating the French appellation story.",
+    "hook": "Champagne is a place in France before it is a wine.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Champagne is a place first'",
+    "cta": "Follow DAAS Luxury for the rules behind luxury names.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A seasonal luxury topic with a legal angle beats evergreen craft topics at 24 h.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
