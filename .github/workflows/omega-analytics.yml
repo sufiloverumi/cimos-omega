@@ -63,6 +63,11 @@ jobs:
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5        # engagement imports the editorial stack (Pillow); the bare runner python has none
+        with:
+          python-version: '3.12'
+      - name: Install the package (Pillow, numpy; no secrets in this step)
+        run: python -m pip install -q -e .
       - name: Read public comment threads and store the inbox
         shell: bash
         run: |
@@ -70,7 +75,7 @@ jobs:
           URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for attempt in 1 2; do
             rm -rf ledger && git clone --quiet --depth 1 --branch omega-ledger "$URL" ledger
-            python3 -m cimos_control.engagement monitor --registry omega-one/recovery-2026-11-27/channels/six_channel_registry.json --inbox ledger/comments_inbox.json
+            python -m cimos_control.engagement monitor --registry omega-one/recovery-2026-11-27/channels/six_channel_registry.json --inbox ledger/comments_inbox.json
             cd ledger
             git add comments_inbox.json
             if git diff --cached --quiet; then echo "unchanged"; exit 0; fi

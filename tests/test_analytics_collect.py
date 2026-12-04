@@ -50,5 +50,5 @@ def test_wrong_channel_and_expired_token_are_reported_not_read():
     seen = []
     out = ac.collect(REG, env, NOW, opener=opener_for("UCsomeoneelse", seen))
     assert out["channels"]["DAAS-FACTS"]["status"] == "WRONG_CHANNEL"
-    assert out["channels"]["DAAS-TECH"]["status"] == "AUTH_EXPIRED"
+    assert out["channels"]["DAAS-TECH"]["status"] == "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT" and out["channels"]["DAAS-TECH"]["fix"]
     assert not any("youtubeanalytics" in u for u in seen)          # no report is read for a mismatched channel
