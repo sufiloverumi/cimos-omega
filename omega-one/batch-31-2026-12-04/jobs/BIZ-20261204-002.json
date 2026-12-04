@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261204-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "The $2,500 Rule: Deduct Small Equipment Right Away",
+  "description": "The IRS de minimis safe harbor: deduct up to $2,500 per invoice or item this year ($5,000 with an applicable financial statement). General information, not tax advice. Sources: IRS. Question for you: what's the biggest equipment purchase you made for your business this year?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#TaxTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "de minimis safe harbor",
+    "2500 rule",
+    "deduct equipment",
+    "small business deductions",
+    "irs tangible property"
+  ],
+  "script": "Small businesses can often deduct equipment up to two thousand five hundred dollars in the year they buy it. That is the de minimis safe harbor in the I R S tangible property rules. If you do not have an applicable financial statement, which describes most small businesses, you may deduct amounts up to two thousand five hundred dollars per invoice or per item. Businesses that do have an applicable financial statement get a higher limit of five thousand dollars. The threshold used to be five hundred dollars before the I R S raised it. It is an election made on your tax return, so confirm the details with a tax professional before relying on it. This is general information, not tax advice. Follow DAAS Business for rules that save real money.",
+  "scenes": [
+    {
+      "text": "Deduct $2,500 equipment this year",
+      "visual_intent": "hook equipment",
+      "visual": {
+        "kind": "number",
+        "value": "$2,500",
+        "label": "per invoice or item"
+      }
+    },
+    {
+      "text": "The de minimis safe harbor",
+      "visual_intent": "rule name",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS tangible property rules",
+          "Small purchases",
+          "Deduct this year"
+        ]
+      }
+    },
+    {
+      "text": "No financial statement: $2,500",
+      "visual_intent": "limit 1",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "No AFS",
+          "points": [
+            "$2,500 per item"
+          ]
+        },
+        "right": {
+          "title": "With AFS",
+          "points": [
+            "$5,000 per item"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Most small businesses: no AFS",
+      "visual_intent": "who",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Small business",
+          "No audited statement",
+          "$2,500 limit"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "It used to be $500",
+      "visual_intent": "history",
+      "visual": {
+        "kind": "bars",
+        "title": "Threshold without an AFS",
+        "items": [
+          [
+            "Before",
+            500
+          ],
+          [
+            "Now",
+            2500
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "It's an election on your return",
+      "visual_intent": "election",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Elect it on the return",
+          "Keep invoices",
+          "Ask a tax pro"
+        ]
+      }
+    },
+    {
+      "text": "Small purchases, faster deductions",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Buy equipment",
+          "Check the limit",
+          "Deduct this year"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+      "title": "IRS: Tangible property final regulations",
+      "supports": "Without an applicable financial statement you may use the de minimis safe harbor to deduct amounts up to $2,500 (two thousand five hundred dollars; $500 prior to Jan. 1, 2016) per invoice or item; with an applicable financial statement, up to $5,000 (five thousand dollars) per invoice or item.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/for-small-businesses-irs-raises-tangible-property-expensing-threshold-to-2500-simplifies-filing-and-recordkeeping",
+      "title": "IRS news release IR-2015-133 (historical): IRS raises tangible property expensing threshold to $2,500",
+      "supports": "The IRS raised the safe harbor threshold for deducting certain capital items from $500 (five hundred dollars) to $2,500, starting with tax year 2016; for taxpayers with an applicable financial statement the threshold remains $5,000.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "de minimis safe harbor 2500"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-biz-20261204-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Year-end purchase decisions; the $2,500 number is concrete and under-explained compared with Section 179 content.",
+    "hook": "Small businesses can often deduct equipment up to two thousand five hundred dollars in the year they buy it.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Deduct $2,500 equipment this year'",
+    "cta": "Follow DAAS Business for rules that save real money.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dollar-number title lifts Business 24 h views versus its baseline.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 80,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

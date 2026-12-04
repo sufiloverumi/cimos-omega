@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_31",
+  "created": "2026-12-04",
+  "source_manifest": "original Claude scripts in omega-one/batch-31-2026-12-04/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings on 2026-12-04 had no measured winner yet. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "LUX-20261204-001",
+      "draft_id": "claude-batch31-lux-20261204-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Real Cashmere Has a Legal Width Limit: 19 Microns",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 78.0,
+      "script_sha256": "4e1c99275884f6a2e79ed6d8352ded2f2966da94c2af87fbcac4d676be52416b",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261204-001",
+      "draft_id": "claude-batch31-tec-20261204-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Missed Delivery Text? Don't Click: The Package Scam",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 78.0,
+      "script_sha256": "cb114698631206ed338e9f745b8a8ea08cf8e29982a28822a95f4f7f67cfa5df",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261204-002",
+      "draft_id": "claude-batch31-fin-20261204-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "RMDs at 73: Miss One and the IRS Tax Is 25%",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 77.5,
+      "script_sha256": "e260320b3d600fbe6677ba341a2b1ea9f7904fab29955f3a991405527519cd64",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261204-002",
+      "draft_id": "claude-batch31-biz-20261204-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "The $2,500 Rule: Deduct Small Equipment Right Away",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 77.7,
+      "script_sha256": "1343df11a2a2175b5dcf69b89047ed320fc7d466b4f20e95cb9b4e590d44654e",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261204-001",
+      "draft_id": "claude-batch31-mon-20261204-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Pay-Later Loans: Zero Interest Doesn't Mean Zero Risk",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 77.3,
+      "script_sha256": "d6a02c7a8a503c144ef37bb67dbc9ccdb4473de00751d237e2f24c703b8eb8b1",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261204-002",
+      "draft_id": "claude-batch31-fac-20261204-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "The Horizon Moon Isn't Bigger. Your Brain Is Fooled",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.8,
+      "script_sha256": "ecd6984bf6987a5014c38b2b49eeae872eb5d9e8193d763fd3ca643198b4e315",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261204-002",
+      "draft_id": "claude-batch31-lux-20261204-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Champagne on a US Label: Why the Name Is Restricted",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 77.1,
+      "script_sha256": "9c02871eacd35f0746fe9f54cea18c537ace86ce48e131a7418d9784cebd76f1",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261204-002",
+      "draft_id": "claude-batch31-tec-20261204-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Juice Jacking: Is Public USB Charging Really Dangerous?",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 77.7,
+      "script_sha256": "d5d3a2c94000a9ff96754a6157fb1291cbefd553438e1b8731ef8b199f5d75e0",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261204-001",
+      "draft_id": "claude-batch31-fin-20261204-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Wash Sale Rule: Why a $250 Loss Can't Be Deducted Yet",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "7cf36a882b924888e80bb3f6de7d70416c1b8cfd548a43f698c0cfb50cd7ff07",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261204-001",
+      "draft_id": "claude-batch31-biz-20261204-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Self-Employed? Your Q4 Estimated Tax Is Due January 15",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "35a5a0680a2d80aca08c75e4f6df3187ba3455c728d497c4fc2d58bdb22c8597",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261204-002",
+      "draft_id": "claude-batch31-mon-20261204-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Minimum Payments: Why Your Card Balance Barely Moves",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "04a932514152f83fc6d0e364ad01261e7a2318ee5ecec1bd447a0b12c0174f52",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261204-001",
+      "draft_id": "claude-batch31-fac-20261204-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Your Breath Is Invisible Until the Air Turns Cold",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 75.1,
+      "script_sha256": "8dc7ffe215f0594a32db53b959e11f977513c385bc481d4e58654600373db913",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

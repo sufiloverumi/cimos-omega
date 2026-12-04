@@ -33,6 +33,17 @@ class RepoAudit(unittest.TestCase):
         self.assertEqual(len(set(keys[:6])), 6)
         self.assertFalse(m["publish_authorized"])
 
+    def test_batch31_files_match_source_and_pass_editorial_and_growth(self):
+        # --check also runs the growth-mode gates: hook/title/CTA lint, sameness, winner quota, viewer question
+        r = subprocess.run([sys.executable, "omega-one/batch-31-2026-12-04/build_batch.py", "--check"], cwd=ROOT,
+                           env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        m = json.loads((ROOT / "omega-one/batch-31-2026-12-04/batch_31_jobs_manifest.json").read_text())
+        keys = [i["channel_key"] for i in m["items"]]
+        self.assertEqual(len(keys), 12)
+        self.assertEqual(len(set(keys[:6])), 6)
+        self.assertFalse(m["publish_authorized"])
+
     def test_batch24_files_match_source(self):
         r = subprocess.run([sys.executable, "omega-one/batch-24-2026-12-01/build_batch.py", "--check"], cwd=ROOT,
                            env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"}, capture_output=True, text=True)

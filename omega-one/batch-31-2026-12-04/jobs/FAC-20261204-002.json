@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261204-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "The Horizon Moon Isn't Bigger. Your Brain Is Fooled",
+  "description": "Why the rising Moon looks huge even though photos show it is the same size, and is actually a little farther away. Sources: NASA Science; Live Science. Question for you: have you ever seen the Moon illusion, and where were you?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Moon",
+    "#Space",
+    "#Shorts"
+  ],
+  "tags": [
+    "moon illusion",
+    "why does the moon look bigger",
+    "ponzo illusion",
+    "space facts",
+    "astronomy"
+  ],
+  "script": "The giant Moon rising over the horizon is not actually bigger. Photographs prove it is the same width near the horizon as it is high in the sky. If anything, the rising Moon is slightly farther from you, by about one Earth radius, because you look across the curve of the planet to see it. So why does it look enormous? NASA's honest answer is that nobody knows for sure. It is an effect created by your brain, not by the atmosphere. One idea is the Ponzo illusion, where lines that seem to meet in the distance make objects near them look larger. Another is that we picture the sky as a flattened bowl, so the horizon feels far away. Even astronauts in orbit report seeing the effect. Follow DAAS Facts for more sky mysteries.",
+  "scenes": [
+    {
+      "text": "The horizon Moon is not bigger",
+      "visual_intent": "hook moon comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Low Moon",
+          "points": [
+            "looks huge"
+          ]
+        },
+        "right": {
+          "title": "High Moon",
+          "points": [
+            "looks small"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Photos show the same width",
+      "visual_intent": "photo proof",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Same width in photos",
+          "Near the horizon",
+          "High in the sky"
+        ]
+      }
+    },
+    {
+      "text": "The low Moon is slightly farther away",
+      "visual_intent": "distance diagram",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "You",
+          "Across Earth's curve",
+          "About one Earth radius farther"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "NASA: nobody knows for sure",
+      "visual_intent": "open question",
+      "visual": {
+        "kind": "number",
+        "value": "?",
+        "label": "an illusion made by the brain"
+      }
+    },
+    {
+      "text": "Idea 1: the Ponzo illusion",
+      "visual_intent": "ponzo lines",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Converging lines",
+          "Seem far away",
+          "Object looks larger"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Idea 2: a flattened sky bowl",
+      "visual_intent": "flattened sky",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Overhead",
+          "points": [
+            "feels close"
+          ]
+        },
+        "right": {
+          "title": "Horizon",
+          "points": [
+            "feels far"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Even astronauts see it",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not the atmosphere",
+          "Not a bigger Moon",
+          "Your brain at work"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://science.nasa.gov/solar-system/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/",
+      "title": "NASA Science: The Moon Illusion",
+      "supports": "Photographs prove that the Moon is the same width near the horizon as when it is high in the sky; scientists don't really know why it looks bigger; it is a perception effect rather than an effect of the atmosphere; explanations include the Ponzo illusion; astronauts in orbit also report the illusion.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.livescience.com/32494-why-does-the-moon-look-bigger-on-the-horizon.html",
+      "title": "Live Science: Why does the moon look larger when it's on the horizon?",
+      "supports": "To see the Moon at the horizon you look across the distance of the Earth, so it is about one Earth radius farther away; refraction actually makes it look slightly squished; explanations include Emmert's law, the sky seen as a flattened bowl and the Ponzo illusion.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "why does the moon look bigger near the horizon"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-fac-20261204-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Evergreen high-search sky question; most videos give one confident answer, ours is the honest NASA framing (unknown) plus the counterintuitive distance fact.",
+    "hook": "The giant Moon rising over the horizon is not actually bigger.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'The horizon Moon is not bigger'",
+    "cta": "Follow DAAS Facts for more sky mysteries.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A myth-bust hook with an honest open question holds viewers longer than a settled-answer explainer.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 82,
+      "retention_potential": 74,
+      "originality": 70,
+      "seo_discoverability": 82,
+      "monetization_potential": 62,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

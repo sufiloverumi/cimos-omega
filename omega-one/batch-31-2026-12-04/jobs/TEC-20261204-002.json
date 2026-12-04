@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261204-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Juice Jacking: Is Public USB Charging Really Dangerous?",
+  "description": "Juice jacking warnings versus what security experts actually see, and four cheap ways to charge safely in public. Sources: Sophos; AARP; NPR. Question for you: do you use public USB chargers when you travel?",
+  "hashtags": [
+    "#DAASTech",
+    "#CyberSecurity",
+    "#TechTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "juice jacking",
+    "public usb charging safe",
+    "phone security",
+    "travel tech tips",
+    "data blocker"
+  ],
+  "script": "The FBI and FCC warn about juice jacking, but experts say real attacks at public chargers are hard to find. The warning is that a rigged USB port could slip malware or monitoring software onto your phone while it charges. Here is the context. Modern phones from Apple and Google now ask before trusting a connected device, and locking your phone shuts off data over the USB port. Several security experts told AARP they have yet to see the threat at public charging stations. Still, the fixes are cheap and easy. Plug your own charger into a wall outlet, carry a power bank, or use a charge-only cable or data blocker. And if a kiosk ever asks you to trust a device, say no. Follow DAAS Tech for calm, practical security.",
+  "scenes": [
+    {
+      "text": "Juice jacking: real risk or rare?",
+      "visual_intent": "hook question",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Warnings",
+          "points": [
+            "FBI",
+            "FCC"
+          ]
+        },
+        "right": {
+          "title": "Experts",
+          "points": [
+            "attacks hard to find"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The fear: malware through the port",
+      "visual_intent": "threat flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Rigged USB port",
+          "Data connection",
+          "Malware risk"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Phones now ask before trusting",
+      "visual_intent": "trust prompt",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Trust prompt on connect",
+          "Locked phone blocks data",
+          "Defaults got safer"
+        ]
+      }
+    },
+    {
+      "text": "Experts have yet to see it in the wild",
+      "visual_intent": "evidence",
+      "visual": {
+        "kind": "number",
+        "value": "Rare",
+        "label": "real attacks reported at public chargers"
+      }
+    },
+    {
+      "text": "Use your own charger and outlet",
+      "visual_intent": "safe charging",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Own charger",
+          "Wall outlet",
+          "No data link"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Or a power bank or charge-only cable",
+      "visual_intent": "options",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Power bank",
+          "Charge-only cable",
+          "Data blocker"
+        ]
+      }
+    },
+    {
+      "text": "Never tap Trust at a kiosk",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Lock your phone",
+          "Say no to Trust",
+          "Charge with confidence"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sophos.com/en-us/blog/fbi-and-fcc-warn-about-juicejacking-but-just-how-useful-is-their-advice",
+      "title": "Sophos: FBI and FCC warn about Juicejacking, but just how useful is their advice?",
+      "supports": "FBI Denver warned bad actors could use public USB ports to introduce malware and monitoring software; the author argues you can't easily get juicejacked any more because Apple and Google adopted safer defaults; advice: avoid unknown connectors, lock or turn off your phone before connecting, consider a power-only USB cable.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.aarp.org/personal-technology/public-charging-protection/",
+      "title": "AARP: The FBI Is Warning About Juice Jacking. Are Public Charging Stations Safe?",
+      "supports": "Several security experts say they have yet to see the threat at public charging stations; locking your phone shuts off data over the USB port; plug your own charger into an electrical outlet; consider a USB data blocker cable.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.npr.org/2023/04/14/1169462974/need-to-charge-your-phone-think-twice-juice-jackers-might-come-for-you",
+      "title": "NPR: Need to charge your phone? Think twice",
+      "supports": "The FBI and the FCC are warning the public about juice jacking; carry a portable battery charger, use a data blocker, or use the wall plug-in socket.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "is juice jacking real"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-tec-20261204-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Holiday travel season; most coverage repeats the scare, ours gives the balanced evidence plus fixes, which differentiates and builds trust.",
+    "hook": "The FBI and FCC warn about juice jacking, but experts say real attacks at public chargers are hard to find.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Juice jacking: real risk or rare?'",
+    "cta": "Follow DAAS Tech for calm, practical security.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A question title with a balanced, myth-busting answer earns more comments than alarm-style Tech videos.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Missed Delivery Text? Don't Click: The Package Scam",
+      "script": "That missed delivery text could be a scam built to steal your details. Scammers send messages claiming a package could not be delivered, with a link to reschedule or update your delivery preferences. Some even include a fake tracking code so the message looks real. The link can lead to a fake website built to collect your personal or payment details. The Federal Trade Commission's advice is short. If you get an unexpected message about a package that tells you to click a link, do not click. Instead, go to the site where you actually bought the item, and look up the shipping and delivery status there, or open the carrier's own app. Delete the message. Scam texts blend in during the holiday season, when real deliveries are everywhere. Follow DAAS Tech to stay a step ahead.",
+      "scenes": [
+        {
+          "text": "Missed delivery text? Pause.",
+          "visual_intent": "hook phone text",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Looks like",
+              "points": [
+                "a courier text"
+              ]
+            },
+            "right": {
+              "title": "Might be",
+              "points": [
+                "a scam"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The message asks you to click a link",
+          "visual_intent": "scam flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Missed delivery claim",
+              "Link to reschedule",
+              "Fake website"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Fake tracking codes add realism",
+          "visual_intent": "fake code",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fake tracking code",
+              "Urgent wording",
+              "Unfamiliar link"
+            ]
+          }
+        },
+        {
+          "text": "The goal: your details",
+          "visual_intent": "data theft",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Fake site",
+              "Asks for details",
+              "Data stolen"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "FTC: don't click the link",
+          "visual_intent": "advice",
+          "visual": {
+            "kind": "number",
+            "value": "Don't click",
+            "label": "unexpected package link"
+          }
+        },
+        {
+          "text": "Check where you bought it",
+          "visual_intent": "safe path",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Open the store's site",
+              "Find your order",
+              "Check delivery status"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Delete it and stay alert",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Don't click",
+              "Check the real site",
+              "Delete the text"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/fake-shipping-notification-emails-text-messages-what-you-need-know-holiday-season",
+          "title": "FTC Consumer Alert: Fake shipping notification emails and text messages",
+          "supports": "Fake messages may say you missed a delivery attempt and ask you to click a link to re-schedule; if a message about an unexpected package delivery tells you to click a link, don't click; go to the site where you bought the item and look up the shipping and delivery status there. Holiday season alert.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2020/02/text-message-about-your-fedex-package-really-scam",
+          "title": "FTC Consumer Alert: Is that text message about your FedEx package really a scam?",
+          "supports": "Scammers send a text message with a fake shipment tracking code and a link to update delivery preferences; in one version the link leads to a fake website; if you get an unexpected text message, don't click on any links.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "package delivery text scam",
+      "hashtags": [
+        "#DAASTech",
+        "#ScamAlert",
+        "#CyberSecurity",
+        "#Shorts"
+      ],
+      "tags": [
+        "package delivery scam text",
+        "missed delivery text scam",
+        "smishing",
+        "holiday scams",
+        "ftc scam alert"
+      ],
+      "description": "How fake missed-delivery texts work and the FTC's simple rule: don't click, check your order on the store's own site. Sources: FTC consumer alerts. Question for you: what's the most convincing scam text you've received?",
+      "factors": [
+        84,
+        82,
+        74,
+        68,
+        84,
+        70,
+        88
+      ],
+      "rationale": "Peak-season scam with high search demand; competitors list red flags, ours leads with the single FTC rule and the safe alternative path.",
+      "hypothesis": "A stakes hook on a timely scam earns more 24 h views than evergreen Tech explainers."
+    },
+    {
+      "n": 2,
+      "title": "Juice Jacking: Is Public USB Charging Really Dangerous?",
+      "script": "The FBI and FCC warn about juice jacking, but experts say real attacks at public chargers are hard to find. The warning is that a rigged USB port could slip malware or monitoring software onto your phone while it charges. Here is the context. Modern phones from Apple and Google now ask before trusting a connected device, and locking your phone shuts off data over the USB port. Several security experts told AARP they have yet to see the threat at public charging stations. Still, the fixes are cheap and easy. Plug your own charger into a wall outlet, carry a power bank, or use a charge-only cable or data blocker. And if a kiosk ever asks you to trust a device, say no. Follow DAAS Tech for calm, practical security.",
+      "scenes": [
+        {
+          "text": "Juice jacking: real risk or rare?",
+          "visual_intent": "hook question",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Warnings",
+              "points": [
+                "FBI",
+                "FCC"
+              ]
+            },
+            "right": {
+              "title": "Experts",
+              "points": [
+                "attacks hard to find"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The fear: malware through the port",
+          "visual_intent": "threat flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Rigged USB port",
+              "Data connection",
+              "Malware risk"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Phones now ask before trusting",
+          "visual_intent": "trust prompt",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Trust prompt on connect",
+              "Locked phone blocks data",
+              "Defaults got safer"
+            ]
+          }
+        },
+        {
+          "text": "Experts have yet to see it in the wild",
+          "visual_intent": "evidence",
+          "visual": {
+            "kind": "number",
+            "value": "Rare",
+            "label": "real attacks reported at public chargers"
+          }
+        },
+        {
+          "text": "Use your own charger and outlet",
+          "visual_intent": "safe charging",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Own charger",
+              "Wall outlet",
+              "No data link"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Or a power bank or charge-only cable",
+          "visual_intent": "options",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Power bank",
+              "Charge-only cable",
+              "Data blocker"
+            ]
+          }
+        },
+        {
+          "text": "Never tap Trust at a kiosk",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Lock your phone",
+              "Say no to Trust",
+              "Charge with confidence"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sophos.com/en-us/blog/fbi-and-fcc-warn-about-juicejacking-but-just-how-useful-is-their-advice",
+          "title": "Sophos: FBI and FCC warn about Juicejacking, but just how useful is their advice?",
+          "supports": "FBI Denver warned bad actors could use public USB ports to introduce malware and monitoring software; the author argues you can't easily get juicejacked any more because Apple and Google adopted safer defaults; advice: avoid unknown connectors, lock or turn off your phone before connecting, consider a power-only USB cable.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.aarp.org/personal-technology/public-charging-protection/",
+          "title": "AARP: The FBI Is Warning About Juice Jacking. Are Public Charging Stations Safe?",
+          "supports": "Several security experts say they have yet to see the threat at public charging stations; locking your phone shuts off data over the USB port; plug your own charger into an electrical outlet; consider a USB data blocker cable.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.npr.org/2023/04/14/1169462974/need-to-charge-your-phone-think-twice-juice-jackers-might-come-for-you",
+          "title": "NPR: Need to charge your phone? Think twice",
+          "supports": "The FBI and the FCC are warning the public about juice jacking; carry a portable battery charger, use a data blocker, or use the wall plug-in socket.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "is juice jacking real",
+      "hashtags": [
+        "#DAASTech",
+        "#CyberSecurity",
+        "#TechTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "juice jacking",
+        "public usb charging safe",
+        "phone security",
+        "travel tech tips",
+        "data blocker"
+      ],
+      "description": "Juice jacking warnings versus what security experts actually see, and four cheap ways to charge safely in public. Sources: Sophos; AARP; NPR. Question for you: do you use public USB chargers when you travel?",
+      "factors": [
+        80,
+        80,
+        74,
+        76,
+        80,
+        72,
+        86
+      ],
+      "rationale": "Holiday travel season; most coverage repeats the scare, ours gives the balanced evidence plus fixes, which differentiates and builds trust.",
+      "hypothesis": "A question title with a balanced, myth-busting answer earns more comments than alarm-style Tech videos."
+    }
+  ]
+}

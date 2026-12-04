@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261204-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Wash Sale Rule: Why a $250 Loss Can't Be Deducted Yet",
+  "description": "The wash sale rule in one IRS example: a $250 loss is disallowed for now and added to the new shares' basis. Education only, not investment advice. Sources: Investor.gov (SEC); IRS Link & Learn; Charles Schwab. Question for you: which year-end tax rule confuses you most?",
+  "hashtags": [
+    "#DAASFinance",
+    "#Taxes",
+    "#Investing101",
+    "#Shorts"
+  ],
+  "tags": [
+    "wash sale rule",
+    "tax loss harvesting",
+    "30 day rule",
+    "cost basis",
+    "year end tax"
+  ],
+  "script": "Sell at a loss and rebuy within thirty days, and the I R S won't let you deduct it. That is the wash sale rule. A wash sale happens when you sell or trade securities at a loss and, within thirty days before or after the sale, you buy substantially identical securities. In an I R S training example, a taxpayer loses two hundred fifty dollars on a sale, then buys the same stock inside that window for eight hundred dollars. The loss is disallowed for now, but it is added to the cost of the new shares, so their basis becomes one thousand fifty dollars. The rule covers your accounts, including I R As, and even a spouse's. This is education, not investment advice. Follow DAAS Finance for year-end tax rules.",
+  "scenes": [
+    {
+      "text": "Sell at a loss, rebuy too soon?",
+      "visual_intent": "hook warning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "You expect",
+          "points": [
+            "a deductible loss"
+          ]
+        },
+        "right": {
+          "title": "Wash sale",
+          "points": [
+            "loss disallowed for now"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The 30-day window, both directions",
+      "visual_intent": "window timeline",
+      "visual": {
+        "kind": "timeline",
+        "segments": [
+          "30 days before",
+          "Sale at a loss",
+          "30 days after"
+        ]
+      }
+    },
+    {
+      "text": "Substantially identical securities",
+      "visual_intent": "identical rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Same stock",
+          "Substantially identical",
+          "Inside the window"
+        ]
+      }
+    },
+    {
+      "text": "IRS example: a $250 loss",
+      "visual_intent": "loss number",
+      "visual": {
+        "kind": "number",
+        "value": "$250",
+        "label": "loss on the sale (IRS example)"
+      }
+    },
+    {
+      "text": "Rebuy for $800 inside the window",
+      "visual_intent": "rebuy",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sell at a $250 loss",
+          "Rebuy for $800",
+          "Loss disallowed now"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "New basis: $1,050",
+      "visual_intent": "basis math",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$800 + $250 = $1,050",
+          "basis of the new shares"
+        ]
+      }
+    },
+    {
+      "text": "Applies across accounts",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "All your accounts",
+          "IRAs too",
+          "Spouse's accounts too"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/wash-sales",
+      "title": "Investor.gov (SEC): Wash Sales",
+      "supports": "A wash sale occurs when you sell or trade securities at a loss and within 30 days (thirty days) before or after the sale you buy substantially identical securities; IRS rules prohibit deducting losses related to wash sales.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://apps.irs.gov/app/vita/content/10s/10_04_011.jsp",
+      "title": "IRS Link & Learn Taxes: Wash Sales case study",
+      "supports": "Acquiring substantially identical securities within 30 days of the sale date, before or after, makes it a wash sale; the taxpayer cannot deduct the loss of $250, adds the disallowed loss to the cost of the new stock, $800, to obtain a basis of $1,050.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.schwab.com/learn/story/primer-on-wash-sales",
+      "title": "Charles Schwab: Watch Out for Wash Sales",
+      "supports": "Buying the same or a substantially identical security within 30 calendar days before or after the sale triggers the rule; the loss is added to the cost basis of the replacement; the rule applies across all your accounts, including IRAs, and extends to your spouse's accounts.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "wash sale rule explained"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-fin-20261204-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "December tax-loss season; competitors state the 30-day rule, ours shows the IRS worked example and the basis adjustment most videos skip.",
+    "hook": "Sell at a loss and rebuy within thirty days, and the I R S won't let you deduct it.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Sell at a loss, rebuy too soon?'",
+    "cta": "Follow DAAS Finance for year-end tax rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number title with an official worked example lifts Finance past its weak baseline.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 78,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

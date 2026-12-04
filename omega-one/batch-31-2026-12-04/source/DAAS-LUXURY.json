@@ -1,0 +1,288 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "Real Cashmere Has a Legal Width Limit: 19 Microns",
+      "script": "In the United States, a sweater can only be labeled cashmere if its fibers pass a legal fineness test. Under the Federal Trade Commission's wool labeling rules, cashmere must be the fine, dehaired undercoat fibers of a cashmere goat. The average fiber diameter cannot exceed nineteen microns. And no more than three percent of the cashmere fibers, by weight, may average over thirty microns, which keeps coarse hair out of the blend. That is why dehairing matters: it separates the soft undercoat from the coarser outer hair. The same rules require wool product labels to disclose the fiber content and the maker or marketer. So the word cashmere on a tag is not a mood or a marketing flourish. It is a measured legal standard. Follow DAAS Luxury for the craft behind the price.",
+      "scenes": [
+        {
+          "text": "Cashmere is a legal standard",
+          "visual_intent": "hook label",
+          "visual": {
+            "kind": "number",
+            "value": "19 µm",
+            "label": "maximum average fiber diameter"
+          }
+        },
+        {
+          "text": "Undercoat of the cashmere goat",
+          "visual_intent": "source",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Cashmere goat",
+              "Fine undercoat",
+              "Dehaired fiber"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Average diameter: 19 microns max",
+          "visual_intent": "limit",
+          "visual": {
+            "kind": "bars",
+            "title": "Fiber diameter limits",
+            "items": [
+              [
+                "Average max",
+                19
+              ],
+              [
+                "Coarse cutoff",
+                30
+              ]
+            ],
+            "unit": "µm",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "At most 3% coarse fibers",
+          "visual_intent": "coarse rule",
+          "visual": {
+            "kind": "number",
+            "value": "3%",
+            "label": "max weight of fibers averaging over 30 microns"
+          }
+        },
+        {
+          "text": "Dehairing removes coarse hair",
+          "visual_intent": "dehairing",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Undercoat",
+              "points": [
+                "fine",
+                "soft"
+              ]
+            },
+            "right": {
+              "title": "Outer hair",
+              "points": [
+                "coarse",
+                "removed"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Labels must show fiber content",
+          "visual_intent": "label rules",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fiber content",
+              "Maker or marketer",
+              "Accurate terms"
+            ]
+          }
+        },
+        {
+          "text": "A measured standard, not a mood",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fine undercoat",
+              "19 micron average",
+              "3% coarse limit"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.law.cornell.edu/cfr/text/16/300.19",
+          "title": "16 CFR 300.19 (FTC Wool Products Labeling Rules): Use of terms mohair and cashmere",
+          "supports": "Cashmere must consist of the fine (dehaired) undercoat fibers produced by a cashmere goat; the average diameter of the fiber does not exceed 19 microns (nineteen microns); and it may contain no more than 3 percent (three percent) by weight of cashmere fibers with average diameters that exceed 30 microns (thirty microns).",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.ftc.gov/legal-library/browse/rules/wool-products-labeling-rules",
+          "title": "FTC: Wool Products Labeling Rules",
+          "supports": "The rules require labels on wool products disclosing the manufacturer's or marketer's name and information about the fiber content.",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "what makes cashmere real",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Cashmere",
+        "#LuxuryFashion",
+        "#Shorts"
+      ],
+      "tags": [
+        "real cashmere",
+        "cashmere microns",
+        "cashmere label law",
+        "luxury fabrics",
+        "wool labeling"
+      ],
+      "description": "What the word cashmere legally means in the US: the goat's fine undercoat, an average of 19 microns or less, and at most 3% coarse fibers. Sources: 16 CFR 300.19; FTC. Question for you: which luxury label claim should we fact-check next?",
+      "factors": [
+        80,
+        82,
+        72,
+        78,
+        78,
+        74,
+        86
+      ],
+      "rationale": "Gift season for knitwear; competitors talk feel and price, ours gives the legal numbers that define the word.",
+      "hypothesis": "A legal-number hook outperforms craft-story hooks on Luxury."
+    },
+    {
+      "n": 2,
+      "title": "Champagne on a US Label: Why the Name Is Restricted",
+      "script": "Champagne is a place in France before it is a wine. United States label law treats the name with special care. Federal wine labeling rules sort place names into three groups: generic, semi-generic and non-generic. Champagne is listed as semi-generic, alongside Burgundy and Port. A semi-generic name may appear on wine from somewhere else only if specific legal conditions are met. In two thousand six, a wine agreement between the United States and the European Union changed who may use these semi-generic names on new labels, as a federal Treasury circular explains. So when you see the word Champagne on a bottle, the name is doing legal work, and the bottle's label tells you where the wine really comes from. Read it closely. Follow DAAS Luxury for the rules behind luxury names.",
+      "scenes": [
+        {
+          "text": "Champagne is a place first",
+          "visual_intent": "hook map",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Champagne",
+              "points": [
+                "a region of France"
+              ]
+            },
+            "right": {
+              "title": "On a label",
+              "points": [
+                "a regulated name"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Three groups of place names",
+          "visual_intent": "categories",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Generic",
+              "Semi-generic",
+              "Non-generic"
+            ]
+          }
+        },
+        {
+          "text": "Champagne is semi-generic",
+          "visual_intent": "list",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Champagne (France)",
+              "Burgundy (France)",
+              "Port (Portugal)"
+            ]
+          }
+        },
+        {
+          "text": "Use elsewhere only under conditions",
+          "visual_intent": "conditions",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Wine from elsewhere",
+              "Strict conditions",
+              "Otherwise not allowed"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "2006: a US and EU wine agreement",
+          "visual_intent": "agreement",
+          "visual": {
+            "kind": "timeline",
+            "segments": [
+              "Before 2006",
+              "US-EU agreement",
+              "New labels restricted"
+            ]
+          }
+        },
+        {
+          "text": "A Treasury circular explains it",
+          "visual_intent": "ttb",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "TTB circular",
+              "Who may use names",
+              "New label approvals"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The label tells the true origin",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Read the origin",
+              "Know the name rules",
+              "Champagne means a place"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.law.cornell.edu/cfr/text/27/4.24",
+          "title": "27 CFR 4.24: Generic, semi-generic, and non-generic designations of geographic significance",
+          "supports": "Names of geographic significance are generic, semi-generic or non-generic; semi-generic designations may be used to designate wines of an origin other than that indicated by the name only if specific conditions are met; non-generic names may be used only for wines of the indicated origin.",
+          "retrieved_on": "2026-12-04"
+        },
+        {
+          "url": "https://www.ttb.gov/public-information/industry-circulars/archives/2006/06-01",
+          "title": "TTB Industry Circular 2006-1: Impact of the U.S./EU Wine Agreement on labels with a semi-generic name",
+          "supports": "Dated March 10, 2006 (2006, two thousand six); explains the intended change regarding who may use semi-generic names on wine labels under the U.S./EU wine agreement; semi-generic names listed include Burgundy (France), Champagne (France) and Port (Portugal).",
+          "retrieved_on": "2026-12-04"
+        }
+      ],
+      "primary_query": "can american sparkling wine be called champagne",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Champagne",
+        "#Wine",
+        "#Shorts"
+      ],
+      "tags": [
+        "champagne name rules",
+        "semi generic wine names",
+        "champagne vs sparkling wine",
+        "wine labels",
+        "luxury wine"
+      ],
+      "description": "Why Champagne is a restricted name on US wine labels: semi-generic status, strict conditions, and the 2006 US-EU wine agreement. Sources: 27 CFR 4.24; TTB Industry Circular 2006-1. Question for you: Champagne or sparkling wine for New Year's Eve?",
+      "factors": [
+        80,
+        78,
+        72,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "New Year's demand peak for 'champagne vs sparkling wine'; ours cites the actual US regulation instead of repeating the French appellation story.",
+      "hypothesis": "A seasonal luxury topic with a legal angle beats evergreen craft topics at 24 h."
+    }
+  ]
+}

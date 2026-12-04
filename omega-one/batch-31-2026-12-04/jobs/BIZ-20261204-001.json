@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261204-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Self-Employed? Your Q4 Estimated Tax Is Due January 15",
+  "description": "Self-employed? The last estimated tax payment for the year is due January 15. Who must pay ($1,000 rule) and the 90/100/110% safe harbors. General information, not tax advice. Sources: IRS. Question for you: do you pay estimated taxes quarterly or all at once?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Taxes",
+    "#Shorts"
+  ],
+  "tags": [
+    "estimated tax payment",
+    "quarterly taxes self employed",
+    "january 15 tax deadline",
+    "safe harbor rule",
+    "small business taxes"
+  ],
+  "script": "If you work for yourself, one more tax payment is due in January for income you earned this fall. The I R S says you generally must pay estimated tax if you expect to owe at least one thousand dollars after withholding and refundable credits. The year is split into four payment periods, and income from the last four months of the year is due in mid January. You can usually avoid an underpayment penalty by paying at least ninety percent of this year's tax, or one hundred percent of last year's. If last year's adjusted gross income was over one hundred fifty thousand dollars, that second figure is one hundred ten percent. Missed a payment? Paying soon usually lessens the penalty. This is general information, not tax advice. Follow DAAS Business before the January rush.",
+  "scenes": [
+    {
+      "text": "Self-employed? One more payment is due",
+      "visual_intent": "hook calendar",
+      "visual": {
+        "kind": "number",
+        "value": "Jan 15",
+        "label": "last estimated payment for the year"
+      }
+    },
+    {
+      "text": "Owe $1,000 or more? Estimated tax applies",
+      "visual_intent": "threshold",
+      "visual": {
+        "kind": "number",
+        "value": "$1,000",
+        "label": "expected tax owed, after withholding"
+      }
+    },
+    {
+      "text": "Four payment periods a year",
+      "visual_intent": "periods",
+      "visual": {
+        "kind": "timeline",
+        "segments": [
+          "April",
+          "June",
+          "September",
+          "January"
+        ]
+      }
+    },
+    {
+      "text": "Safe harbor: 90% of this year",
+      "visual_intent": "safe harbor 1",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "This year",
+          "points": [
+            "pay 90%"
+          ]
+        },
+        "right": {
+          "title": "Last year",
+          "points": [
+            "pay 100%"
+          ]
+        }
+      }
+    },
+    {
+      "text": "High earners: 110% of last year",
+      "visual_intent": "safe harbor 2",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "AGI over $150,000",
+          "points": [
+            "110% of last year"
+          ]
+        },
+        "right": {
+          "title": "Otherwise",
+          "points": [
+            "100% of last year"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Late? Pay soon to cut the penalty",
+      "visual_intent": "late payment",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Missed payment",
+          "Pay soon",
+          "Smaller penalty"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Mark mid-January now",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Estimate fall income",
+          "Check safe harbor",
+          "Pay by the deadline"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/faqs/estimated-tax",
+      "title": "IRS FAQs: Estimated tax",
+      "supports": "You must generally make estimated tax payments if you expect to owe at least $1,000 (one thousand dollars) after withholding and refundable credits; income from Sept. 1 to Dec. 31 is due Jan. 15 of the following year; four payment periods; safe harbor of 90% (ninety percent) of current-year tax or 100% (one hundred percent) of prior-year tax, 110% (one hundred ten percent) if prior-year AGI was over $150,000 (one hundred fifty thousand dollars).",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/irs-reminder-final-2024-quarterly-estimated-tax-payment-due-jan-15",
+      "title": "IRS news release IR-2025-02 (historical): Final quarterly estimated tax payment due Jan. 15",
+      "supports": "Taxpayers who earn or receive income not subject to withholding make quarterly estimated payments; the final quarterly payment is due Jan. 15; making a payment soon to cover missed payments will usually lessen and may even eliminate any possible penalty.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "estimated tax due january 15"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-biz-20261204-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Hard deadline next month for the channel's core audience; we add the exact safe-harbor percentages most quick videos omit.",
+    "hook": "If you work for yourself, one more tax payment is due in January for income you earned this fall.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Self-employed? One more payment is due'",
+    "cta": "Follow DAAS Business before the January rush.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dated-deadline title earns more 72 h views on Business than concept explainers.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 70,
+      "seo_discoverability": 84,
+      "monetization_potential": 78,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

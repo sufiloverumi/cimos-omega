@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261204-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Pay-Later Loans: Zero Interest Doesn't Mean Zero Risk",
+  "description": "Pay-later loans explained: often no interest, but late fees, weaker dispute protections and usually no credit-score benefit. Education only. Sources: CFPB. Question for you: have you used a pay-later plan for holiday shopping?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#MoneyTips",
+    "#HolidayShopping",
+    "#Shorts"
+  ],
+  "tags": [
+    "pay later loans",
+    "bnpl risks",
+    "installment loans",
+    "holiday spending",
+    "money systems"
+  ],
+  "script": "Splitting a purchase into a few payments can feel free, but pay-later loans still carry costs. A B N P L loan is a type of installment loan that lets you get something now and pay over time. Many don't charge interest, but most charge late fees for missed payments. They also don't offer the same dispute protections as credit cards if an item turns out to be faulty or a scam. And most of this credit is not reported to the credit bureaus, so paying on time may not build your score. The Consumer Financial Protection Bureau's advice is simple. Make sure you can afford every payment before you check out, and set up a way to pay each one on time. Education only. Follow The Money Systems for clear money rules.",
+  "scenes": [
+    {
+      "text": "Zero interest is not zero risk",
+      "visual_intent": "hook compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Feels like",
+          "points": [
+            "free money"
+          ]
+        },
+        "right": {
+          "title": "Can cost",
+          "points": [
+            "late fees",
+            "fewer protections"
+          ]
+        }
+      }
+    },
+    {
+      "text": "An installment loan in disguise",
+      "visual_intent": "what it is",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Get it now",
+          "Split the cost",
+          "Pay over time"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Many: no interest. Most: late fees.",
+      "visual_intent": "fees",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Often no interest",
+          "Late fees common",
+          "Missed payment costs"
+        ]
+      }
+    },
+    {
+      "text": "Weaker dispute protections",
+      "visual_intent": "disputes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Credit card",
+          "points": [
+            "dispute protections"
+          ]
+        },
+        "right": {
+          "title": "Pay-later loan",
+          "points": [
+            "not the same"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Often not reported to credit bureaus",
+      "visual_intent": "credit",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay on time",
+          "Often not reported",
+          "Score may not grow"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check you can afford every payment",
+      "visual_intent": "advice",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Add up all plans",
+          "Confirm each due date",
+          "Automate payments"
+        ]
+      }
+    },
+    {
+      "text": "Use it on purpose, not by default",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Know the fees",
+          "Know the protections",
+          "Pay on time"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2119/",
+      "title": "CFPB: What is a Buy Now, Pay Later (BNPL) loan?",
+      "supports": "BNPL is a type of installment loan that typically allows you to purchase something immediately and pay over time; many BNPL loans don't charge interest, but most do charge late fees for missed payments; ensure you can afford the payments and set up a way to make each payment on time.",
+      "retrieved_on": "2026-12-04"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/about-us/blog/should-you-buy-now-and-pay-later",
+      "title": "CFPB blog: Should you buy now and pay later?",
+      "supports": "BNPL companies don't offer the same dispute protections as credit cards if the item is faulty or a scam; most BNPL credit is not reported to the credit bureaus.",
+      "retrieved_on": "2026-12-04"
+    }
+  ],
+  "seo": {
+    "primary_query": "pay later loans risks"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch31-mon-20261204-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-04 (batch 31, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday checkout season; most content is pro or anti, ours lists the three regulator-documented trade-offs.",
+    "hook": "Splitting a purchase into a few payments can feel free, but pay-later loans still carry costs.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Zero interest is not zero risk'",
+    "cta": "Follow The Money Systems for clear money rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-03/04); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast title on a seasonal decision beats evergreen Money Systems topics at 72 h.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 82,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 74,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-04): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
