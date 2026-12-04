@@ -424,6 +424,13 @@
       "policy": "editorial-v1",
       "released": true,
       "run_id": "47011347697"
+    },
+    "TEC-20261202-004": {
+      "at": "2026-12-04T22:34:25Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47438722290"
     }
   },
   "ops_requests": {
@@ -2644,6 +2651,30 @@
       "stage": "DELIVERED",
       "title": "Why phone batteries wear out",
       "verified_sha256": "2ba3f0de567264ba5d2173f25d58aa9e98298c17f216dd96360d6382e2b32734"
+    },
+    "TEC-20261202-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation f90c6de129dd3d272f81f5546cad1ad866507ca308078b7ace2b74dd94d7201b",
+      "approved_at": "2026-12-04T22:34:16.338962+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "c215a7d6925e23be56249e7a3a2be520a619b7ae957178a67d5a072d3d72f472",
+      "bytes": 3784547,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "47438722290",
+      "delivered_at": "2026-12-04T22:34:25Z",
+      "description": "How the 2.4 GHz and 5 GHz Wi-Fi bands trade range for speed, and a simple rule for which to use where. Sources: Intel; NETGEAR.\n\n#DAASTech #WiFi #HomeNetwork #TechTips",
+      "duration_s": 54.87,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261202-004/c215a7d6925e/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261202-004/c215a7d6925e/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47438722290",
+      "stage": "DELIVERED",
+      "title": "2.4 GHz vs 5 GHz Wi-Fi: Which Band to Use in Each Room",
+      "verified_sha256": "c215a7d6925e23be56249e7a3a2be520a619b7ae957178a67d5a072d3d72f472"
     }
   },
   "requests": {
