@@ -46,3 +46,37 @@ def test_existing_batches_still_pass_the_tightened_lint():
     for b in ("batch-30-2026-12-02", "batch-31-2026-12-04"):
         jobs = [json.loads(p.read_text()) for p in sorted(Path(f"omega-one/{b}/jobs").glob("*.json"))]
         assert not any(w.startswith("HOOK_CHANNEL_GREETING") for j in jobs for w in g.lint_job(j))
+
+
+# Directive section 5 examples are genuine CTAs; YouTube's fake-engagement policy (answer 3399767) allows encouraging
+# likes, subscribes, shares and comments, and prohibits incentivized engagement, sub4sub and metric-inflation services.
+GENUINE = ["Which one surprised you the most?", "Would you try this? Tell us below.", "Save this before you need it.",
+           "If this helped, subscribe for more.", "What would you do differently?", "Share this with someone who needs to know.",
+           "Follow along for the next part.", "Follow DAAS Facts for the science behind the season."]
+GENERIC = ["Like and subscribe!", "Smash that like button.", "Don't forget to subscribe."]
+PROHIBITED = ["Sub4sub, comment and I'll sub back.", "Subscribe for subscribe!", "Comment below to win a free iPhone.",
+              "Like and share for a chance to win $100.", "First 50 commenters get a free guide.", "Buy cheap subscribers at our link.",
+              "Huge giveaway for subscribers this week."]
+
+
+def test_cta_classification_matches_youtube_policy_and_directive():
+    assert [ps.classify_cta(x) for x in GENUINE] == ["genuine"] * len(GENUINE)
+    assert [ps.classify_cta(x) for x in GENERIC] == ["generic"] * len(GENERIC)
+    assert [ps.classify_cta(x) for x in PROHIBITED] == ["prohibited"] * len(PROHIBITED)
+
+
+def test_only_prohibited_engagement_blocks_a_batch():
+    base = {"title": "FDIC Insurance Limit: Why $50,000 Isn't Covered", "seo": {"primary_query": "fdic insurance limit"},
+            "script": "Keep three hundred thousand dollars at one bank and fifty thousand can be uninsured. Would you split it?",
+            "description": "FDIC insurance limit, explained. Sources: FDIC.", "hashtags": ["#FDIC", "#Banking"]}
+    for cta in GENUINE + GENERIC:
+        assert not any("ENGAGEMENT" in w for w in g.lint_job({**base, "description": base["description"] + " " + cta})), cta
+    for cta in PROHIBITED:
+        assert any(w.startswith("PKG_ENGAGEMENT_BAIT") for w in g.lint_job({**base, "description": base["description"] + " " + cta})), cta
+
+
+def test_published_and_queued_batches_contain_no_prohibited_engagement():
+    for b in ("batch-24-2026-12-01", "batch-30-2026-12-02", "batch-31-2026-12-04"):
+        for p in Path(f"omega-one/{b}/jobs").glob("*.json"):
+            j = json.loads(p.read_text())
+            assert ps.classify_cta(j["script"] + " " + j["description"]) != "prohibited", p.name

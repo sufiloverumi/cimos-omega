@@ -17,7 +17,8 @@ Thresholds (YouTube Help 72851 and 13429240, checked 2026-12-04):
   Expanded YPP: 500 subscribers + 3 public uploads in 90 days + (3M qualified Shorts views in 90 days or 3,000 long-form watch hours in 12 months)
   Full YPP:     1,000 subscribers + (10M qualified Shorts views in 90 days or 4,000 long-form watch hours in 12 months)
   From 2027-02-01 a share of the Shorts Creator Pool also needs 10M qualified Shorts views in the last 90 days, each month
-  (YouTube Help 12504220, checked 2026-12-04).
+  (YouTube Help 12504220, checked 2026-12-04). YouTube Help 72851: updated YPP terms start 2027-02-01; a channel already in
+  YPP must accept them in YouTube Studio by 2027-01-31 to keep full monetization (none of the six is in YPP today).
 
   PYTHONPATH=src python -m cimos_control.channel_dashboard --publish P --analytics A --youtube Y --out-md omega-one/CHANNEL_DASHBOARD.md --out-json omega-one/channel_dashboard.json
 """

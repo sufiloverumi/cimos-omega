@@ -49,3 +49,41 @@ days. This is now noted in `channel_dashboard`.
 - New tests: `tests/test_youtube_skill_techniques.py` (5).
 - Batches 30 and 31 still pass the tightened lint, with no greeting openers.
 - Full suite result is in the PR.
+
+## Merge conditions (owner, 2026-12-04 12:09 PT)
+
+### 1. Monetization requirements, re-verified on official sources (2026-12-04)
+- **YouTube Help 72851** (YPP overview): both thresholds need 1,000 subscribers, plus either 4,000 qualified long-form
+  watch hours in 12 months or 10M qualified Shorts views in 90 days. Updated YPP terms start **2027-02-01**. A channel
+  already in YPP must accept them in YouTube Studio by **2027-01-31** to keep full monetization. None of our six channels
+  is in YPP, so nothing is due now. Recorded in `channel_dashboard`.
+- **YouTube Help 13429240** (expanded YPP, checked earlier today): 500 subscribers, 3 valid public uploads in 90 days,
+  and either 3,000 watch hours or 3M qualified Shorts views. Unchanged.
+- **YouTube Help 12504220** (Shorts monetization):
+  - Creators keep 45 % of their Creator Pool allocation.
+  - Only music from YouTube's music-industry partners (or Dream Track) diverts revenue to licensing: 1 track sends half,
+    2 tracks send two thirds.
+  - Starting 2027-02-01, a Creator Pool share needs 10M qualified Shorts views in the last 90 days.
+  
+  E6's in-repo beds are neither partner music nor Dream Track. `music_policy.json` now states the source rule.
+
+### 2. Genuine CTAs vs prohibited engagement bait
+**YouTube Help 3399767** (fake engagement policy):
+- Allowed: encouraging viewers to subscribe, hit the like button, share, or leave a comment.
+- Prohibited: content that solely exists to incentivize engagement, sub4sub, and promoting metric-inflation services.
+
+The first version of `packaging_score` (merged in #132) treated "like and subscribe" as blocking. That is stricter than
+the policy, and it was wrong. `classify_cta` now uses three levels:
+
+| Class | Examples | Effect |
+|---|---|---|
+| genuine | directive §5 lines ("Which one surprised you the most?", "If this helped, subscribe for more.", "Share this with someone who needs to know."), specific follow lines | none |
+| generic (allowed) | "Like and subscribe!", "Smash that like button" | advice: make it specific to the video |
+| prohibited | sub4sub, "comment to win", "first 50 commenters get…", giveaways, buying or getting free subscribers/views | **blocks the batch** |
+
+Giveaways tied to engagement are an OMEGA rule (directive: no fake incentives). The YouTube page does not mention them.
+Tests cover every example above. Batches 24, 30 and 31 contain no prohibited engagement.
+
+### 3. Regression
+The full local suite and an independent hosted run on the exact commit (`ci-verify.yml`, $0 on a public repository) are
+recorded in PR #133 before merge.

@@ -83,8 +83,12 @@ def test_best_candidate_and_engagement_bait_reach_the_batch_lint():
     assert ps.best_title(job)["title"].startswith("FDIC Insurance: Why")
     w = g.lint_job(job)
     assert any(x.startswith("PKG_TITLE_NOT_BEST_CANDIDATE") for x in w)
-    bait = {**JOB, "title": "FDIC Insurance: Why $50,000 of This $300,000 Isn't Covered", "description": JOB["description"] + " Like and subscribe!"}
-    assert "PKG_ENGAGEMENT_BAIT" in g.lint_job(bait)
+    title = "FDIC Insurance: Why $50,000 of This $300,000 Isn't Covered"
+    bait = {**JOB, "title": title, "description": JOB["description"] + " Subscribe and comment to win a $50 gift card!"}
+    assert any(w.startswith("PKG_ENGAGEMENT_BAIT") for w in g.lint_job(bait))
+    generic = {**JOB, "title": title, "description": JOB["description"] + " Like and subscribe!"}   # allowed by YouTube: advice only
+    assert not any("ENGAGEMENT" in w for w in g.lint_job(generic))
+    assert any(w.startswith("CTA_GENERIC_ENGAGEMENT") for w in ps.check_description(generic))
 
 
 def test_current_batch_31_has_no_blocking_packaging_flags():
