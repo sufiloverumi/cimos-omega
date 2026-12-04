@@ -20,7 +20,8 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .youtube_analytics import YOUTUBE_ANALYTICS_API, YOUTUBE_DATA_API, _authorized_channel, _column_names, _json_request
-from .youtube_direct import ensure_authorized_channel, refresh_access_token
+from . import oauth_diagnostics as od
+from .youtube_direct import ensure_authorized_channel
 
 METRICS = "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes,shares"
 CHANNEL_90D = "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost,likes,comments,shares"
@@ -34,12 +35,17 @@ def secret_name(channel_key: str) -> str:
 
 def collect_channel(ch: dict, env: dict, today: datetime, *, opener: Callable[..., Any] | None = None, days: int = 35) -> dict:
     key, expected = ch["channel_key"], ch.get("youtube_channel_id", "")
-    refresh = env.get(secret_name(key), "")
-    if not refresh or not env.get("YT_ANALYTICS_CLIENT_ID") or not env.get("YT_ANALYTICS_CLIENT_SECRET"):
+    refresh = od.clean(env.get(secret_name(key), ""))        # paste artifacts (spaces, quotes, newlines) are stripped
+    cid, csec = od.clean(env.get("YT_ANALYTICS_CLIENT_ID")), od.clean(env.get("YT_ANALYTICS_CLIENT_SECRET"))
+    if not refresh or not cid or not csec:
         return {"status": "NOT_AUTHORIZED", "secret": secret_name(key)}
     kw = {"opener": opener} if opener else {}
+    ex = od.exchange(cid, csec, refresh, **kw)
+    if ex["status"] != "OK":                                  # precise cause + the one fix, never the credential
+        return {"status": ex["status"], "secret": secret_name(key), "error": ex.get("error", ""),
+                **({"missing_scopes": ex["missing_scopes"]} if ex.get("missing_scopes") else {}), "fix": od.FIX.get(ex["status"], "")}
+    token = ex["access_token"]
     try:
-        token = refresh_access_token(client_id=env["YT_ANALYTICS_CLIENT_ID"], client_secret=env["YT_ANALYTICS_CLIENT_SECRET"], refresh_token=refresh, **kw)
         ensure_authorized_channel(_authorized_channel(token, **kw), expected)
         q = urllib.parse.urlencode({"ids": "channel==MINE", "startDate": (today - timedelta(days=days)).strftime("%Y-%m-%d"),
                                     "endDate": today.strftime("%Y-%m-%d"), "metrics": METRICS, "dimensions": "video",
@@ -52,7 +58,7 @@ def collect_channel(ch: dict, env: dict, today: datetime, *, opener: Callable[..
                 msg += " " + exc.read().decode("utf-8", errors="replace")[:300]
             except Exception:  # noqa: BLE001
                 pass
-        status = ("AUTH_EXPIRED" if "invalid_grant" in msg else "SCOPE_MISSING" if "ANALYTICS_AUTH_REQUIRED" in msg
+        status = ("TOKEN_REVOKED_OR_EXPIRED" if "invalid_grant" in msg else "SCOPE_MISSING" if "ANALYTICS_AUTH_REQUIRED" in msg
                   else "WRONG_CHANNEL" if "channel mismatch" in msg else "ERROR")
         return {"status": status, "error": msg[:300]}
     cols = _column_names(payload)
@@ -110,9 +116,17 @@ def _int(v):
 
 def collect(registry: dict, env: dict, now: datetime | None = None, **kw) -> dict:
     now = now or datetime.now(UTC)
+    channels = {c["channel_key"]: collect_channel(c, env, now, **kw) for c in registry["channels"]}
+    for ch in channels.values():
+        if ch.get("status") == "WRONG_CHANNEL":
+            ch["fix"] = od.FIX["WRONG_CHANNEL"]
+    diag = od.credential_report(env, {c["channel_key"]: secret_name(c["channel_key"]) for c in registry["channels"]})
+    if any(ch.get("status") != "OK" for ch in channels.values()) and diag["client_id"]["cleaned_length"]:
+        diag["client_probe"] = od.probe_client(od.clean(env.get("YT_ANALYTICS_CLIENT_ID")), od.clean(env.get("YT_ANALYTICS_CLIENT_SECRET")), **kw)
+    ok = sum(ch.get("status") == "OK" for ch in channels.values())
     return {"schema": 1, "collected_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "metrics": METRICS.split(","),
             "note": "YouTube Analytics data is delayed by up to about 2 days; values are cumulative over the window.",
-            "channels": {c["channel_key"]: collect_channel(c, env, now, **kw) for c in registry["channels"]}}
+            "authenticated": f"{ok}/{len(channels)}", "channels": channels, "diagnostics": diag}
 
 
 def main(argv=None) -> int:
@@ -120,7 +134,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     out = collect(json.loads(Path(a.registry).read_text()), dict(os.environ))
     Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({k: v["status"] for k, v in out["channels"].items()}))
+    print(json.dumps({"authenticated": out["authenticated"], **{k: v["status"] for k, v in out["channels"].items()},
+                      "client_probe": out["diagnostics"].get("client_probe", "not run")}))
     return 0
 
 
