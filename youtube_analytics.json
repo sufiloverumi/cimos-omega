@@ -1,31 +1,128 @@
 {
+ "authenticated": "0/6",
  "channels": {
   "DAAS-BUSINESS": {
-   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
-   "status": "AUTH_EXPIRED"
+   "error": "invalid_grant: Bad Request",
+   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
+   "secret": "YT_ANALYTICS_REFRESH_DAAS_BUSINESS",
+   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   },
   "DAAS-FACTS": {
-   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
-   "status": "AUTH_EXPIRED"
+   "error": "invalid_grant: Bad Request",
+   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
+   "secret": "YT_ANALYTICS_REFRESH_DAAS_FACTS",
+   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   },
   "DAAS-FINANCE": {
-   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
-   "status": "AUTH_EXPIRED"
+   "error": "invalid_grant: Bad Request",
+   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
+   "secret": "YT_ANALYTICS_REFRESH_DAAS_FINANCE",
+   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   },
   "DAAS-LUXURY": {
-   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
-   "status": "AUTH_EXPIRED"
+   "error": "invalid_grant: Bad Request",
+   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
+   "secret": "YT_ANALYTICS_REFRESH_DAAS_LUXURY",
+   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   },
   "DAAS-TECH": {
-   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
-   "status": "AUTH_EXPIRED"
+   "error": "invalid_grant: Bad Request",
+   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
+   "secret": "YT_ANALYTICS_REFRESH_DAAS_TECH",
+   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   },
   "MONEY-SYSTEMS": {
-   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
-   "status": "AUTH_EXPIRED"
+   "error": "invalid_grant: Bad Request",
+   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
+   "secret": "YT_ANALYTICS_REFRESH_MONEY_SYSTEMS",
+   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   }
  },
- "collected_at": "2026-12-04T21:23:39Z",
+ "collected_at": "2026-12-04T22:59:49Z",
+ "diagnostics": {
+  "client_id": {
+   "cleaned_length": 72,
+   "format_ok": true,
+   "inner_whitespace": false,
+   "length": 72,
+   "outer_whitespace": false,
+   "wrapping_quotes": false
+  },
+  "client_probe": "CLIENT_ACCEPTED",
+  "client_secret": {
+   "cleaned_length": 35,
+   "format_ok": true,
+   "inner_whitespace": false,
+   "length": 35,
+   "outer_whitespace": false,
+   "wrapping_quotes": false
+  },
+  "identical_refresh_tokens": [
+   [
+    "DAAS-TECH",
+    "DAAS-FINANCE",
+    "DAAS-BUSINESS",
+    "MONEY-SYSTEMS",
+    "DAAS-FACTS"
+   ]
+  ],
+  "refresh_tokens": {
+   "DAAS-BUSINESS": {
+    "cleaned_length": 72,
+    "inner_whitespace": false,
+    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
+    "length": 72,
+    "outer_whitespace": false,
+    "secret": "YT_ANALYTICS_REFRESH_DAAS_BUSINESS",
+    "wrapping_quotes": false
+   },
+   "DAAS-FACTS": {
+    "cleaned_length": 72,
+    "inner_whitespace": false,
+    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
+    "length": 72,
+    "outer_whitespace": false,
+    "secret": "YT_ANALYTICS_REFRESH_DAAS_FACTS",
+    "wrapping_quotes": false
+   },
+   "DAAS-FINANCE": {
+    "cleaned_length": 72,
+    "inner_whitespace": false,
+    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
+    "length": 72,
+    "outer_whitespace": false,
+    "secret": "YT_ANALYTICS_REFRESH_DAAS_FINANCE",
+    "wrapping_quotes": false
+   },
+   "DAAS-LUXURY": {
+    "cleaned_length": 73,
+    "inner_whitespace": false,
+    "kind": "AUTHORIZATION_CODE (single-use code from Step 1, not the refresh token from Step 2)",
+    "length": 73,
+    "outer_whitespace": false,
+    "secret": "YT_ANALYTICS_REFRESH_DAAS_LUXURY",
+    "wrapping_quotes": false
+   },
+   "DAAS-TECH": {
+    "cleaned_length": 72,
+    "inner_whitespace": false,
+    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
+    "length": 72,
+    "outer_whitespace": false,
+    "secret": "YT_ANALYTICS_REFRESH_DAAS_TECH",
+    "wrapping_quotes": false
+   },
+   "MONEY-SYSTEMS": {
+    "cleaned_length": 72,
+    "inner_whitespace": false,
+    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
+    "length": 72,
+    "outer_whitespace": false,
+    "secret": "YT_ANALYTICS_REFRESH_MONEY_SYSTEMS",
+    "wrapping_quotes": false
+   }
+  }
+ },
  "metrics": [
   "views",
   "estimatedMinutesWatched",
