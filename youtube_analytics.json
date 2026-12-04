@@ -1,31 +1,31 @@
 {
  "channels": {
   "DAAS-BUSINESS": {
-   "error": "HTTP Error 401: Unauthorized {\n  \"error\": \"invalid_client\",\n  \"error_description\": \"The provided client secret is invalid.\"\n}",
-   "status": "ERROR"
+   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+   "status": "AUTH_EXPIRED"
   },
   "DAAS-FACTS": {
-   "error": "HTTP Error 401: Unauthorized {\n  \"error\": \"invalid_client\",\n  \"error_description\": \"The provided client secret is invalid.\"\n}",
-   "status": "ERROR"
+   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+   "status": "AUTH_EXPIRED"
   },
   "DAAS-FINANCE": {
-   "error": "HTTP Error 401: Unauthorized {\n  \"error\": \"invalid_client\",\n  \"error_description\": \"The provided client secret is invalid.\"\n}",
-   "status": "ERROR"
+   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+   "status": "AUTH_EXPIRED"
   },
   "DAAS-LUXURY": {
-   "error": "HTTP Error 401: Unauthorized {\n  \"error\": \"invalid_client\",\n  \"error_description\": \"The provided client secret is invalid.\"\n}",
-   "status": "ERROR"
+   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+   "status": "AUTH_EXPIRED"
   },
   "DAAS-TECH": {
-   "error": "HTTP Error 401: Unauthorized {\n  \"error\": \"invalid_client\",\n  \"error_description\": \"The provided client secret is invalid.\"\n}",
-   "status": "ERROR"
+   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+   "status": "AUTH_EXPIRED"
   },
   "MONEY-SYSTEMS": {
-   "error": "HTTP Error 401: Unauthorized {\n  \"error\": \"invalid_client\",\n  \"error_description\": \"The provided client secret is invalid.\"\n}",
-   "status": "ERROR"
+   "error": "HTTP Error 400: Bad Request {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+   "status": "AUTH_EXPIRED"
   }
  },
- "collected_at": "2026-12-04T21:06:16Z",
+ "collected_at": "2026-12-04T21:08:52Z",
  "metrics": [
   "views",
   "estimatedMinutesWatched",
