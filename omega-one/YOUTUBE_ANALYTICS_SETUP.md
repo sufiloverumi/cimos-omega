@@ -1,5 +1,18 @@
 # YouTube Analytics: one-time owner authorization (about 20 minutes, browser only)
 
+> **Diagnosis 2026-12-04 (run 47442982798, `diagnostics` in `omega-ledger/youtube_analytics.json`).**
+> Google accepts the Client ID and Client secret: `client_probe: CLIENT_ACCEPTED`, so the secret fix worked. The
+> `invalid_grant` comes from the six refresh-token secrets, and **none of them holds a refresh token**:
+> - **Five secrets hold the Client ID itself.** DAAS-Tech, DAAS-Finance, DAAS-Business, The Money Systems and DAAS-Facts
+>   share one identical 72-character value that ends in `.apps.googleusercontent.com`.
+> - **`YT_ANALYTICS_REFRESH_DAAS_LUXURY` holds an authorization code** (starts with `4/`). That code is single-use and expires in minutes.
+>
+> Fix: steps B and C below, once per channel. Section A is already done; don't repeat it. In OAuth Playground the
+> right value is the **Refresh token** shown after Step 2's "Exchange authorization code for tokens". It **starts with
+> `1//`** and is roughly 100 characters long. Do not copy the Authorization code (`4/…`), the Access token (`ya29.…`),
+> or the Client ID. After saving the six secrets, nothing else is needed: the next daily run (06:47 PT) or
+> **Actions → OMEGA Analytics (read-only) → Run workflow** shows each channel as `OK`, or names the exact problem.
+
 **Why:** the public feed cannot show the metrics that decide Shorts growth and YPP: percentage viewed (retention),
 watch time, subscribers gained per video, and anything older than the feed's 15 newest videos. Every stored YouTube
 refresh token was rejected (`invalid_grant`, `ops/youtube_auth_audit.json`, 2026-09-21). The usual cause is a Google
@@ -53,7 +66,11 @@ The scheduled operations run files `ops/analytics-requests/A-<date>-<nnn>.json` 
 **Actions → OMEGA Analytics (read-only) → Run workflow**. In `youtube_analytics.json` on the `omega-ledger` branch,
 each channel should show `"status": "OK"`. Other statuses:
 - `NOT_AUTHORIZED`: secret missing.
-- `AUTH_EXPIRED`: the token was revoked, or the app was still in Testing.
+- `TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT`: the secret holds something other than this client's refresh token
+  (`diagnostics.refresh_tokens.<channel>.kind` says what it holds).
+- `TOKEN_REVOKED_OR_EXPIRED`: the token was revoked, or it was issued while the app was in Testing.
+- `TOKEN_FOREIGN_CLIENT`: the token was issued to another OAuth client ("Use your own OAuth credentials" was not ticked).
+- `CLIENT_REJECTED`: the Client ID and secret do not belong together.
 - `SCOPE_MISSING`: a scope was not ticked.
 - `WRONG_CHANNEL`: the token was issued for another channel.
 
