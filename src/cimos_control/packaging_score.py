@@ -32,6 +32,8 @@ BAIT = re.compile(r"\b(?:sub(?:scribe)?\s*4\s*sub|sub for sub|like and subscribe
 NUM = re.compile(r"(?<![A-Za-z0-9])\$?\d[\d,]*(?:\.\d+)?%?(?![A-Za-z0-9])")   # "Q4", "401k", "B2B" are names, not claims
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 STOP = set("a an the of to in on for and or is are your you it its this that with by at as be from how why what when do does can".split())
+VISIBLE_TITLE_CHARS = 40       # Shorts title truncation (AgriciDaniel/claude-youtube shorts playbook); advice, not a gate
+DESC_PREVIEW_CHARS = 125       # description preview length (same source); the keyword belongs inside it
 BLOCKING = ("NUMBER_NOT_IN_SCRIPT", "POWER_WORD_UNSUPPORTED", "MISLEADING_RISK", "ENGAGEMENT_BAIT")
 
 
@@ -97,8 +99,10 @@ def score_title(title: str, job: dict) -> dict:
     else:
         comp["payoff"] = 15 if re.search(r"[:?]|\b(?:vs\.?|than|why|how|until|before|after|without|instead)\b", t, re.I) else 8
     q = _tokens(query)[:4]
-    head = " ".join(_tokens(" ".join(words[:6])))
+    head = " ".join(_tokens(t[:VISIBLE_TITLE_CHARS]))   # the Shorts feed shows about the first 40 characters
     comp["keyword"] = 20 if q and sum(k in head for k in q) >= max(1, len(q) // 2) else 10 if q and any(k in " ".join(_tokens(t)) for k in q) else 0
+    if q and comp["keyword"] < 20:
+        flags.append(f"KEYWORD_AFTER_FIRST_{VISIBLE_TITLE_CHARS}_CHARS")
     nums = NUM.findall(t)
     comp["number"] = 15 if nums else 0
     script_nums = spoken_numbers(script + " " + desc)
@@ -140,10 +144,10 @@ def best_title(job: dict) -> dict | None:
 
 def check_description(job: dict) -> list[str]:
     desc, out = job.get("description", ""), []
-    first = desc.strip().split("\n")[0]
+    first = desc.strip()[:DESC_PREVIEW_CHARS]
     q = _tokens((job.get("seo") or {}).get("primary_query", ""))[:4]
     if q and not any(k in _tokens(first) for k in q):
-        out.append("DESC_FIRST_LINE_MISSING_KEYWORD")
+        out.append(f"DESC_KEYWORD_NOT_IN_FIRST_{DESC_PREVIEW_CHARS}_CHARS")
     toks = _tokens(desc)
     if len(toks) >= 20:
         top = max(set(toks), key=toks.count)

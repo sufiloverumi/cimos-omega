@@ -28,6 +28,9 @@ NUMBER = re.compile(rf"\d|\$|%|\b{NUM_WORDS}\b", re.I)
 QUESTION_OPENER = re.compile(r"^(?:why|how|what|is|are|do|does|did|can|could|should|would|when|where|who|if|which|have|has|ever)\b", re.I)
 CONTRAST = re.compile(r"\b(?:not|isn't|doesn't|don't|never|nothing|wrong|myth|actually|all along|hidden|without|yet|but|instead)\b", re.I)
 STAKES = re.compile(r"\b(?:cost|costs|penalt\w*|lose|loses|lost|uninsured|risk\w*|fine|fines|deadline|mistake\w*|scam\w*)\b", re.I)
+# channel-first openers lose the feed viewer before the payoff (technique adopted from AgriciDaniel/claude-youtube, MIT, 84c3fa6)
+GREETING = re.compile(r"^(?:hey|hi|hello|welcome|what's up|whats up)\b|^(?:in this (?:video|short)|today (?:we|i)(?:'re| are|'ll| will)? ?(?:going to |gonna )?(?:talk|look|discuss))", re.I)
+STOPWORDS = set("a an the of to in on for and or is are was it its this that with by at as be you your we our".split())
 GENERIC_CTA = re.compile(r"^follow (?:daas|the money systems)[\w ]* for more\.?$", re.I)
 
 
@@ -67,6 +70,20 @@ def title_style(title: str) -> str:
     return "descriptive"
 
 
+def ending_type(script: str) -> str:
+    """E7 (measured, not mandated): 'loop' when the last sentence calls back to the hook (shared content words), so a replay
+    reads as continuous; otherwise 'payoff', 'follow' or 'question'."""
+    s = [x for x in re.split(r"(?<=[.?!])\s+", (script or "").strip()) if x]
+    if len(s) < 2:
+        return "unknown"
+    words = lambda x: {w for w in re.findall(r"[a-z]{4,}", x.lower()) if w not in STOPWORDS}
+    # editorial requires a closing "Follow <channel>..." line, so the content ending is the sentence before it
+    follow = bool(re.match(r"^(?:follow|subscribe)\b", s[-1], re.I))
+    last = s[-2] if follow and len(s) >= 3 else s[-1]
+    kind = "loop" if len(words(s[0]) & words(last)) >= 2 else "question" if last.endswith("?") else "payoff"
+    return kind
+
+
 def length_bucket(script: str) -> str:
     n = len((script or "").split())
     return "unknown" if not n else "<110w" if n < 110 else "110-129w" if n < 130 else "130-138w" if n <= 138 else ">138w"
@@ -75,7 +92,7 @@ def length_bucket(script: str) -> str:
 def features(title: str, script: str | None, channel_key: str, fmt: str | None = None) -> dict:
     f = {"channel": channel_key, "title_style": title_style(title)}
     if script:
-        f.update(hook_type=hook_type(script), length=length_bucket(script), format=fmt or "standard")
+        f.update(hook_type=hook_type(script), length=length_bucket(script), format=fmt or "standard", ending=ending_type(script))
     return f
 
 
@@ -93,6 +110,8 @@ def lint_job(job: dict) -> list[str]:
         out.append("HOOK_GENERIC_QUESTION (open on the surprising fact, stake or number instead)")
     if len(hook.split()) > 20:
         out.append("HOOK_OVER_20_WORDS")
+    if GREETING.match(hook.strip()):
+        out.append("HOOK_CHANNEL_GREETING (open on the fact, stake or number; no greeting or 'in this video')")
     sentences = re.split(r"(?<=[.?!])\s+", script.strip())
     if sentences and GENERIC_CTA.match(sentences[-1]):
         out.append("CTA_GENERIC (end on the payoff or a reason to follow)")
@@ -326,7 +345,7 @@ def main(argv=None) -> int:
         jobs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(Path(a.jobs_dir) / "*.json")))]
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
-        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC", "PKG_")) for w in ws) for ws in res["jobs"].values()) else 0
+        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_")) for w in ws) for ws in res["jobs"].values()) else 0
     yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
     prod = json.loads(Path(a.production).read_text()).get("produced", {}) if a.production and Path(a.production).is_file() else None
     rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt, prod)
