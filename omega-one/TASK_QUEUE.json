@@ -24,11 +24,11 @@
    "p": 0,
    "title": "Prove GitHub cron schedules fire (none had fired since the OMEGA workflows were added)",
    "executor": "owner",
-   "status": "blocked",
+   "status": "done",
    "depends_on": [],
    "value": "persistent execution without chats open",
-   "next_action": "GitHub-side: no event=schedule run since 2026-09-28 even after the owner touch (missed 00:17 and 03:17 UTC ops, 01:41 UTC render). All documented causes ruled out (public, default branch main, workflows active, repo active, push runs work, last cron editor = owner). Owner opens a GitHub Support ticket (text in omega-one/CRON_RECOVERY.md). Fallback: Claude scheduled task \"OMEGA ONE ops heartbeat (every 3 h)\" (trig_01Rp37TrZ5uXbVCNejeYg8up, :23 PT every 3 h) pushes a reconcile request only when no ops run happened in 150 min; operator twice daily covers renders and scripts.",
-   "evidence": "GET actions/runs?event=schedule at 2026-12-03 01:36 UTC: latest 2026-09-28 (none since the owner touch at 23:16 UTC)"
+   "next_action": "GitHub now delivers schedule events. Keep the 3 h heartbeat task as a safety net (it only pushes when no ops run happened in 150 min).",
+   "evidence": "First verified event=schedule runs since 2026-09-28: ops 47240303879 (2026-12-04 01:03 UTC, success), render 47252474031 (02:33 UTC; resolve failed on a transient API drop, fix PR #131), preserve 47300256013 (08:45 UTC, success). Earlier: GET actions/runs?event=schedule at 2026-12-03 01:36 UTC: latest 2026-09-28 (none since the owner touch at 23:16 UTC)"
   },
   {
    "id": "T03",

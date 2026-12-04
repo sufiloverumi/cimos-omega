@@ -89,3 +89,11 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - editorial-v2 active (owner token); routine release approvals eliminated. Legacy drafts (7) retired, held duplicate
   retired; records preserved. Report: omega-ledger/REPORT.md shows no exceptions.
 - Status: AUTOMODE (exception-only owner involvement). Focus moves to audience growth and monetization.
+
+## 2026-12-04 08:55 UTC (Claude scheduled operations run)
+- T02 done: GitHub delivers schedule events again: ops 47240303879 (01:03 UTC, success), render 47252474031
+  (02:33 UTC), preserve 47300256013 (08:45 UTC, success). The 3 h heartbeat stays as a safety net.
+- Render 47252474031 failed in resolve on one dropped GitHub API connection (RemoteDisconnected while summing
+  monthly minutes). Fix: bounded retry for transient read errors, still fail-closed on 4xx (PR #131).
+- REPORT.md: no exceptions, 20 verified publications, every channel covered to Sun Dec 6 or later, 0 free slots
+  in 48 h, 24 unrendered scripts.
