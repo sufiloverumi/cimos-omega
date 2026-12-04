@@ -33,6 +33,9 @@ no artificial engagement, no misleading clickbait (every hook's payoff is delive
 - Editorial requires the channel follow line ("Follow <channel>"). Make it specific ("Follow DAAS Facts for the science behind
   the season"), never the bare "Follow X for more."; no ending in more than half the batch.
 - Descriptions: first line = keyword plus the claim; then sources; 2-4 hashtags.
+- Packaging (`packaging_score`, enforced by `growth.lint_batch`): every number in a title is spoken in the narration; a power word
+  (Secret, Hidden, Warning, Mistakes...) only when the script supports it; no clickbait phrases, no engagement bait; write 3-5
+  `title_candidates` per job and ship the best accurate one. Hashtags 2-4 and description keyword-first are advice.
 - Finance and Money Systems: narrator explains sourced facts, never a persona giving advice (policy names
   "AI podcast host offering financial guidance" as ineligible).
 
@@ -49,6 +52,7 @@ winners reach production automatically.
 | E3 | Ending | payoff line vs channel-specific follow reason vs generic follow | batch 31 | subscribers gained (needs YouTube Analytics) and 72 h views |
 | E4 | Length | 30-45 s vs 50-60 s, paired by channel and day | **PREPARED + VALIDATED OFFLINE** (6 wave-1 jobs, fail-closed). Starts when the owner sets `OMEGA_AUTO_EDITORIAL` to `v3:f475f7378310`; see `omega-one/experiments/E4_SHORT_FORMAT.md` | sign test, at least 10 pairs at the same milestone |
 | E5 | Topic cluster | seasonal (year-end tax deadlines, holiday scams, winter science) vs evergreen | batch 31 | 72 h / 7 d |
+| E6 | Music bed | original in-repo synthesized, mood-matched, ducked bed vs narration only (50/50 by content-id hash, `omega-one/policy/music_policy.json`) | **RUNNING** from the next render (2026-12-04); arm recorded in the production ledger | 72 h views now; % viewed per arm with YouTube Analytics |
 
 Not tested: publishing time. YouTube says time of day does not matter for Shorts except news, so the slots stay fixed.
 

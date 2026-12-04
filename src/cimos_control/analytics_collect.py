@@ -19,10 +19,12 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable
 
-from .youtube_analytics import YOUTUBE_ANALYTICS_API, _authorized_channel, _column_names, _json_request
+from .youtube_analytics import YOUTUBE_ANALYTICS_API, YOUTUBE_DATA_API, _authorized_channel, _column_names, _json_request
 from .youtube_direct import ensure_authorized_channel, refresh_access_token
 
 METRICS = "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,likes,shares"
+CHANNEL_90D = "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,subscribersLost,likes,comments,shares"
+RETENTION_VIDEOS = 6           # per channel and run: the most-viewed videos get a drop-off curve (free quota, bounded)
 SCOPES = ("https://www.googleapis.com/auth/yt-analytics.readonly", "https://www.googleapis.com/auth/youtube.readonly")
 
 
@@ -60,7 +62,50 @@ def collect_channel(ch: dict, env: dict, today: datetime, *, opener: Callable[..
         vid = rec.pop("video", None)
         if vid:
             videos[vid] = rec
-    return {"status": "OK", "window_days": days, "videos": videos}
+    out = {"status": "OK", "window_days": days, "videos": videos}
+    # Dashboard and drop-off extras. Each is isolated: a failure is recorded on that extra only, never on the channel.
+    q90 = {"ids": "channel==MINE", "startDate": (today - timedelta(days=90)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d")}
+    out["channel_totals"] = _extra(lambda: _channel_totals(token, **kw))
+    out["window_90d"] = _extra(lambda: _single_row(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode({**q90, 'metrics': CHANNEL_90D})}", access_token=token, **kw)))
+    # engaged views are the closest API figure to YPP "qualified Shorts views"; asked separately so an unsupported metric cannot hide the rest
+    out["engaged_90d"] = _extra(lambda: _single_row(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode({**q90, 'metrics': 'engagedViews'})}", access_token=token, **kw)))
+    out["retention_curves"] = {}
+    for vid in list(videos)[:RETENTION_VIDEOS]:          # videos are sorted by views, most-viewed first
+        q = {"ids": "channel==MINE", "startDate": (today - timedelta(days=days)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d"),
+             "metrics": "audienceWatchRatio,relativeRetentionPerformance", "dimensions": "elapsedVideoTimeRatio", "filters": f"video=={vid}"}
+        out["retention_curves"][vid] = _extra(lambda q=q: _rows(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode(q)}", access_token=token, **kw)))
+    return out
+
+
+def _extra(fn) -> dict:
+    try:
+        return {"status": "OK", **fn()}
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "ERROR", "error": str(exc)[:200]}
+
+
+def _rows(payload: dict) -> dict:
+    return {"columns": _column_names(payload), "rows": payload.get("rows") or []}
+
+
+def _single_row(payload: dict) -> dict:
+    cols, rows = _column_names(payload), payload.get("rows") or []
+    return {"values": dict(zip(cols, rows[0])) if rows else {}}
+
+
+def _channel_totals(token: str, **kw) -> dict:
+    q = urllib.parse.urlencode({"part": "statistics", "mine": "true"})
+    items = _json_request(f"{YOUTUBE_DATA_API}/channels?{q}", access_token=token, **kw).get("items") or []
+    st = (items[0].get("statistics") or {}) if items else {}
+    return {"values": {"subscriberCount": None if st.get("hiddenSubscriberCount") else _int(st.get("subscriberCount")),
+                       "viewCount": _int(st.get("viewCount")), "videoCount": _int(st.get("videoCount"))}}
+
+
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def collect(registry: dict, env: dict, now: datetime | None = None, **kw) -> dict:
