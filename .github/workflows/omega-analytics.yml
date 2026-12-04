@@ -1,7 +1,7 @@
 # Read-only YouTube Analytics collection (retention, watch time, subscribers gained per video) for the six channels.
 # Inert until the owner completes omega-one/YOUTUBE_ANALYTICS_SETUP.md once (secrets YT_ANALYTICS_CLIENT_ID, YT_ANALYTICS_CLIENT_SECRET and
 # YT_ANALYTICS_REFRESH_<CHANNEL>); until then every channel is reported NOT_AUTHORIZED and nothing else happens.
-# Trigger: a push to main adding ops/analytics-requests/*.json (the scheduled operations run files one per day), or manual.
+# Trigger: daily schedule, a push to main adding ops/analytics-requests/*.json (fallback filed by the operations run), or manual.
 # Writes only omega-ledger/youtube_analytics.json (compare-and-swap push, one retry). Never writes to YouTube. Free minutes
 # (public repository); standard library only, no package installs.
 name: OMEGA Analytics (read-only)
@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths: ['ops/analytics-requests/*.json']
   workflow_dispatch:
+  schedule:
+    - cron: '47 14 * * *'      # daily 06:47 PT; the operations manager files a request if no run happened in 26 h (cron fallback)
 permissions:
   contents: write
 concurrency:
