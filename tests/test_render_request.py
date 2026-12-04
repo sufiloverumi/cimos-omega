@@ -340,3 +340,49 @@ def test_auto_all_queue_continues_into_the_next_batch_fifo_and_channel_fair(req)
     r2 = rr.resolve([req("R-20261201-902-auto.json", base(request_id="R-20261201-902", jobs="AUTO", max_jobs=6))], led, **ON,
                     reserve_cap=3)
     assert r2["include"] == []                                                  # reserve full: nothing renders until publishing frees slots
+
+
+def test_api_retries_transient_disconnect_then_succeeds(monkeypatch):
+    import http.client, io
+    monkeypatch.setenv("GH_TOKEN", "x")
+    calls = {"n": 0}
+
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def opener(req, timeout):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise http.client.RemoteDisconnected("Remote end closed connection without response")
+        return R(b'{"jobs": []}')
+    assert rr._api("repos/o/r/actions/runs", opener=opener, sleep=lambda s: None) == {"jobs": []}
+    assert calls["n"] == 2
+
+
+def test_api_does_not_retry_permanent_errors(monkeypatch):
+    import urllib.error
+    monkeypatch.setenv("GH_TOKEN", "x")
+    calls = {"n": 0}
+
+    def opener(req, timeout):
+        calls["n"] += 1
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+    import pytest
+    with pytest.raises(urllib.error.HTTPError):
+        rr._api("repos/o/r", opener=opener, sleep=lambda s: None)
+    assert calls["n"] == 1
+
+
+def test_api_gives_up_after_bounded_attempts(monkeypatch):
+    import http.client
+    monkeypatch.setenv("GH_TOKEN", "x")
+    calls = {"n": 0}
+
+    def opener(req, timeout):
+        calls["n"] += 1
+        raise http.client.RemoteDisconnected("drop")
+    import pytest
+    with pytest.raises(http.client.RemoteDisconnected):
+        rr._api("repos/o/r", opener=opener, sleep=lambda s: None)
+    assert calls["n"] == 3

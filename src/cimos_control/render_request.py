@@ -26,6 +26,7 @@ import math
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
@@ -289,11 +290,30 @@ def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: st
 
 
 # ---------------------------------------------------------------- CLI
-def _api(path: str) -> dict:
+def _transient(e: BaseException) -> bool:
+    """Connection drops, timeouts and 5xx/429 are transient; 4xx (auth, permission, not found) are not."""
+    import http.client
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500 or e.code == 429
+    return isinstance(e, (urllib.error.URLError, http.client.RemoteDisconnected, ConnectionError, TimeoutError))
+
+
+def _api(path: str, *, attempts: int = 3, opener=urllib.request.urlopen, sleep=None) -> dict:
+    """Read-only GitHub GET. A transient failure (one dropped connection broke the 2026-12-04 02:33 UTC scheduled
+    resolve, run 47252474031) is retried a bounded number of times; anything else, or a persistent failure, raises."""
+    import time
+    sleep = sleep or time.sleep
     req = urllib.request.Request(f"https://api.github.com/{path}", headers={
         "Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read())
+    for i in range(attempts):
+        try:
+            with opener(req, timeout=30) as r:
+                return json.loads(r.read())
+        except Exception as e:  # noqa: BLE001 - classified below
+            if i == attempts - 1 or not _transient(e):
+                raise
+            sleep(2 * (i + 1))
+    raise AssertionError("unreachable")
 
 
 def _load(path: str | None, default: dict) -> dict:
