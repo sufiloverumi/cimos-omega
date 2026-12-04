@@ -16,6 +16,9 @@ Rules:
 Thresholds (YouTube Help 72851 and 13429240, checked 2026-12-04):
   Expanded YPP: 500 subscribers + 3 public uploads in 90 days + (3M qualified Shorts views in 90 days or 3,000 long-form watch hours in 12 months)
   Full YPP:     1,000 subscribers + (10M qualified Shorts views in 90 days or 4,000 long-form watch hours in 12 months)
+  From 2027-02-01 a share of the Shorts Creator Pool also needs 10M qualified Shorts views in the last 90 days, each month
+  (YouTube Help 12504220, checked 2026-12-04). YouTube Help 72851: updated YPP terms start 2027-02-01; a channel already in
+  YPP must accept them in YouTube Studio by 2027-01-31 to keep full monetization (none of the six is in YPP today).
 
   PYTHONPATH=src python -m cimos_control.channel_dashboard --publish P --analytics A --youtube Y --out-md omega-one/CHANNEL_DASHBOARD.md --out-json omega-one/channel_dashboard.json
 """
@@ -111,8 +114,21 @@ def drop_off(curve: dict) -> dict | None:
         return round(min(pts, key=lambda q: abs(q[0] - p))[1], 3)
     drops = [(pts[i][0], pts[i - 1][1] - pts[i][1]) for i in range(1, len(pts))]
     worst = max(drops, key=lambda d: d[1])
-    return {"at_5pct": at(0.05), "at_25pct": at(0.25), "at_50pct": at(0.5), "at_90pct": at(0.9),
-            "steepest_drop_at": round(worst[0], 2), "steepest_drop": round(worst[1], 3)}
+    res = {"at_5pct": at(0.05), "at_25pct": at(0.25), "at_50pct": at(0.5), "at_90pct": at(0.9),
+           "steepest_drop_at": round(worst[0], 2), "steepest_drop": round(worst[1], 3)}
+    return {**res, "diagnosis": diagnose(res)}
+
+
+def diagnose(r: dict) -> str:
+    """Curve shape label (from the retention-graph patterns in AgriciDaniel/claude-youtube, MIT). Heuristic and UNCALIBRATED:
+    a label points the next batch at a fix to test, never a conclusion. Shorts watch ratio can exceed 1.0 when viewers replay."""
+    if r["at_90pct"] >= 1.0:
+        return "LOOPING (replays: keep the ending's callback)"
+    if r["at_25pct"] < 0.5 or (r["steepest_drop_at"] <= 0.15 and r["steepest_drop"] >= 0.2):
+        return "HOOK_CLIFF (rebuild the first sentence and scene 1)"
+    if 0.35 <= r["steepest_drop_at"] <= 0.65 and r["steepest_drop"] >= 0.1:
+        return "MID_VALLEY (pacing: add a visual change or reorder at the dip)"
+    return "STEADY_DECLINE (normal; optimize pacing)"
 
 
 def _f(v, suffix=""):
@@ -148,8 +164,8 @@ def report_md(d: dict, youtube: dict | None) -> str:
                 curves.append((key, vid, dd))
     L += ["## Drop-off (retention curves, most-viewed videos)", ""]
     if curves:
-        L += ["| Channel | Video | Watching at 5% | 25% | 50% | 90% | Steepest drop at |", "|---|---|---|---|---|---|---|"]
-        L += [f"| {k} | {v} | {d['at_5pct']} | {d['at_25pct']} | {d['at_50pct']} | {d['at_90pct']} | {int(d['steepest_drop_at'] * 100)}% (-{d['steepest_drop']}) |" for k, v, d in curves]
+        L += ["| Channel | Video | Watching at 5% | 25% | 50% | 90% | Steepest drop at | Shape (heuristic) |", "|---|---|---|---|---|---|---|---|"]
+        L += [f"| {k} | {v} | {d['at_5pct']} | {d['at_25pct']} | {d['at_50pct']} | {d['at_90pct']} | {int(d['steepest_drop_at'] * 100)}% (-{d['steepest_drop']}) | {d['diagnosis']} |" for k, v, d in curves]
     else:
         L.append("UNKNOWN until the owner completes `omega-one/YOUTUBE_ANALYTICS_SETUP.md` (read-only OAuth).")
     return "\n".join(L) + "\n"

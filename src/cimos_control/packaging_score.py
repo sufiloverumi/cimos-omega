@@ -28,10 +28,32 @@ POWER_SUPPORT = {"secret": ("secret", "little-known", "few people", "most people
                  "discover": ("discover", "found", "learn"), "powerful": ("power", "strong", "compound"), "surprising": ("surpris", "actually", "turns out", "not what", "unexpected"),
                  "must-know": ("deadline", "rule", "require", "must"), "truth": ("actually", "myth", "really"), "never": ("never",), "always": ("always",)}
 CLICKBAIT = re.compile(r"\b(?:you won'?t believe|shocking|insane|mind[- ]?blowing|gone wrong|doctors hate|this one trick|100% guaranteed|guaranteed returns?|get rich)\b", re.I)
-BAIT = re.compile(r"\b(?:sub(?:scribe)?\s*4\s*sub|sub for sub|like and subscribe|smash (?:that|the) like|comment .{0,20}to win|giveaway|free money|first \d+ (?:people|commenters))\b", re.I)
+# CTA classification (YouTube fake-engagement policy, support.google.com/youtube/answer/3399767, checked 2026-12-04):
+# YouTube ALLOWS encouraging viewers to subscribe, like, share or comment. It PROHIBITS content that solely exists to
+# incentivize engagement, sub4sub, and promoting services that inflate metrics. OMEGA adds one stricter rule of its own
+# (directive section 5, "no fake incentives"): no reward, prize or giveaway tied to an engagement action.
+PROHIBITED_ENGAGEMENT = re.compile(
+    r"\b(?:sub(?:scribe)?\s*(?:4|for)\s*sub(?:scribe)?|sub\s*4\s*sub|subscribe (?:to|and) (?:my|our) channel and i(?:'ll| will) subscribe"
+    r"|(?:buy|get) (?:cheap )?(?:views|subscribers|subs|likes)|free (?:views|subscribers|subs|likes)"
+    r"|(?:like|subscribe|comment|share)\w*[^.?!]{0,40}\b(?:to win|to be entered|for a chance|to get (?:a |your )?(?:free|prize|reward))"
+    r"|first \d+ (?:people|commenters|subscribers)[^.?!]{0,30}\b(?:get|win|receive)|giveaway|free money)\b", re.I)
+# allowed by YouTube, but generic: GROWTH MODE prefers a specific, context-aware CTA (advice only, never blocking)
+GENERIC_ENGAGEMENT = re.compile(r"\b(?:like and subscribe|smash (?:that|the) like(?: button)?|hit (?:that|the) (?:like|subscribe) button|don'?t forget to (?:like|subscribe))\b", re.I)
+BAIT = PROHIBITED_ENGAGEMENT   # backward-compatible name
+
+
+def classify_cta(text: str) -> str:
+    """'prohibited' (blocking), 'generic' (allowed, advice to make it specific) or 'genuine'."""
+    if PROHIBITED_ENGAGEMENT.search(text or ""):
+        return "prohibited"
+    if GENERIC_ENGAGEMENT.search(text or ""):
+        return "generic"
+    return "genuine"
 NUM = re.compile(r"(?<![A-Za-z0-9])\$?\d[\d,]*(?:\.\d+)?%?(?![A-Za-z0-9])")   # "Q4", "401k", "B2B" are names, not claims
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 STOP = set("a an the of to in on for and or is are your you it its this that with by at as be from how why what when do does can".split())
+VISIBLE_TITLE_CHARS = 40       # Shorts title truncation (AgriciDaniel/claude-youtube shorts playbook); advice, not a gate
+DESC_PREVIEW_CHARS = 125       # description preview length (same source); the keyword belongs inside it
 BLOCKING = ("NUMBER_NOT_IN_SCRIPT", "POWER_WORD_UNSUPPORTED", "MISLEADING_RISK", "ENGAGEMENT_BAIT")
 
 
@@ -97,8 +119,10 @@ def score_title(title: str, job: dict) -> dict:
     else:
         comp["payoff"] = 15 if re.search(r"[:?]|\b(?:vs\.?|than|why|how|until|before|after|without|instead)\b", t, re.I) else 8
     q = _tokens(query)[:4]
-    head = " ".join(_tokens(" ".join(words[:6])))
+    head = " ".join(_tokens(t[:VISIBLE_TITLE_CHARS]))   # the Shorts feed shows about the first 40 characters
     comp["keyword"] = 20 if q and sum(k in head for k in q) >= max(1, len(q) // 2) else 10 if q and any(k in " ".join(_tokens(t)) for k in q) else 0
+    if q and comp["keyword"] < 20:
+        flags.append(f"KEYWORD_AFTER_FIRST_{VISIBLE_TITLE_CHARS}_CHARS")
     nums = NUM.findall(t)
     comp["number"] = 15 if nums else 0
     script_nums = spoken_numbers(script + " " + desc)
@@ -140,17 +164,20 @@ def best_title(job: dict) -> dict | None:
 
 def check_description(job: dict) -> list[str]:
     desc, out = job.get("description", ""), []
-    first = desc.strip().split("\n")[0]
+    first = desc.strip()[:DESC_PREVIEW_CHARS]
     q = _tokens((job.get("seo") or {}).get("primary_query", ""))[:4]
     if q and not any(k in _tokens(first) for k in q):
-        out.append("DESC_FIRST_LINE_MISSING_KEYWORD")
+        out.append(f"DESC_KEYWORD_NOT_IN_FIRST_{DESC_PREVIEW_CHARS}_CHARS")
     toks = _tokens(desc)
     if len(toks) >= 20:
         top = max(set(toks), key=toks.count)
         if toks.count(top) >= 5 and toks.count(top) / len(toks) > 0.08:
             out.append(f"KEYWORD_STUFFING {top}")
-    if BAIT.search(desc) or BAIT.search(job.get("script", "")):
-        out.append("ENGAGEMENT_BAIT")
+    cta = max((classify_cta(desc), classify_cta(job.get("script", ""))), key=["genuine", "generic", "prohibited"].index)
+    if cta == "prohibited":
+        out.append("ENGAGEMENT_BAIT (incentivized engagement or sub4sub)")
+    elif cta == "generic":
+        out.append("CTA_GENERIC_ENGAGEMENT (allowed by YouTube; make it specific to the video)")
     if CLICKBAIT.search(desc):
         out.append("MISLEADING_RISK description")
     return out
