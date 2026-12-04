@@ -106,7 +106,7 @@ def to_produce_job(job: dict) -> dict:
             "script": job["script"], "scenes": job["scenes"],
             "spec": {"sources": job["sources"], "tags": job.get("tags", []), "seo": job["seo"], "ai_disclosure": job["ai_disclosure"],
                      "generated_by": job["generated_by"], "script_sha256": script_hash(job["script"]), "is_fixture": bool(job.get("is_fixture"))},
-            **({"format": job["format"]} if job.get("format") else {})}
+            **({"format": job["format"]} if job.get("format") else {}), **({"audio": job["audio"]} if job.get("audio") else {})}
 
 
 def main(argv=None) -> int:

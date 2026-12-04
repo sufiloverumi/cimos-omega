@@ -25,6 +25,8 @@ def opener_for(channel_id, seen):
             return Resp(b'{"access_token":"AT"}')
         if "/channels?" in url:
             return Resp(json.dumps({"items": [{"id": channel_id}]}).encode())
+        if "dimensions=video&" not in url and "dimensions=video" != url[-16:]:   # dashboard / drop-off extras (tested separately)
+            return Resp(b'{"columnHeaders": [], "rows": []}')
         assert "startDate=2026-10-29" in url and "endDate=2026-12-03" in url and "averageViewPercentage" in url
         return Resp(json.dumps({"columnHeaders": [{"name": n} for n in ["video", "views", "averageViewPercentage", "subscribersGained"]],
                                 "rows": [["vid1", 40, 61.5, 2], ["vid2", 3, 20.0, 0]]}).encode())

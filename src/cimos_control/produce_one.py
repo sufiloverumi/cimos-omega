@@ -29,7 +29,7 @@ from .media_verify import sha256_file
 from .narrate import narrate
 from .recovery_controller import Step, atomic_write_json, run
 from .recovery_manifest import CHANNELS, R2_PUBLIC_BASE
-from . import duration_profile, job_spec
+from . import duration_profile, job_spec, music_bed
 from .voice_qa import analyze_voice_naturalness
 
 
@@ -50,6 +50,7 @@ class Deps:
     opener: Callable = _http_get
     now: Callable = lambda: datetime.now(timezone.utc).isoformat()
     env: dict = field(default_factory=lambda: dict(os.environ))
+    music_policy: Callable = music_bed.load_policy   # E6: original music bed vs narration only (omega-one/policy/music_policy.json)
 
 
 def validate_job(job: dict) -> None:
@@ -113,7 +114,22 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
     def s_render(ctx):
         total = audio_duration(wav)
         durs = scene_durations(job["script"], len(job["scenes"]), wav, total)   # captions follow the narration, not equal slices
-        return render(job["scenes"], wav, out / "video.mp4", channel_key=job["channel_key"], work=out / "work", durations=durs)
+        policy = deps.music_policy()
+        arm = music_bed.arm_for(job, policy)
+        track, music = wav, {"arm": "none", "experiment": policy.get("experiment", "E6")}
+        if arm == "music":   # isolated: any music failure falls back to the narration-only track, never fails the video
+            mixed = out / "voice_music.wav"
+            try:
+                music = {**music_bed.mix(wav, job["channel_key"], mixed, seed=job["content_id"], work=out / "work" / "music",
+                                         gain_db=float(policy.get("gain_db", -14.0))), "experiment": policy.get("experiment", "E6")}
+            except Exception as exc:  # noqa: BLE001
+                music = {"arm": "music", "status": "MUSIC_DROPPED_ERROR", "error": str(exc)[:300], "experiment": policy.get("experiment", "E6")}
+            if music.get("status") == "MUSIC_MIXED":
+                track = mixed
+                total2 = audio_duration(mixed)   # keep scene timing aligned to the exact mixed length (same narration, +- a few samples)
+                durs = [d * total2 / total for d in durs]
+        res = render(job["scenes"], track, out / "video.mp4", channel_key=job["channel_key"], work=out / "work", durations=durs)
+        return {**res, "music": music}
 
     def s_qa(ctx):
         # the renderer measures caption glyph boxes against the safe zone; pass that measurement on instead of assuming PASS
@@ -144,7 +160,8 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
               "bytes": (out / "video.mp4").stat().st_size, "duration_s": qa["duration_s"], "qa": qa, "narration": ck["narrate"]["data"],
               "status": "HOLD_EDITORIAL_REVIEW" if qa["verdict"] == "ELIGIBLE_FOR_EDITORIAL_REVIEW" else "FAILED_QA",
               "editorial": {"approved": False}, "delivery": None, "created_at": deps.now(), "spec": job.get("spec"),
-              "metrics": _metrics(timings, t_start, cpu0, out, qa["duration_s"])}
+              "metrics": _metrics(timings, t_start, cpu0, out, qa["duration_s"]),
+              "music": (ck["render"]["data"] or {}).get("music")}
     atomic_write_json(rec_path, record)
     return {"status": record["status"], "record": str(rec_path)}
 

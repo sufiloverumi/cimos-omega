@@ -251,6 +251,13 @@ def fetch_usage(repo: str, month_start: dt.datetime, fetch: Callable[[str], dict
         page += 1
 
 
+def _music_summary(m: dict) -> dict:
+    """E6 evidence kept in the production ledger: the arm actually rendered and the licensing/ducking proof."""
+    arm = "music" if m.get("status") == "MUSIC_MIXED" else "none"
+    return {"arm": arm, "assigned": m.get("arm"), "status": m.get("status", "NARRATION_ONLY"), "experiment": m.get("experiment"),
+            "mood": (m.get("bed") or {}).get("mood"), "bed_sha256": m.get("bed_sha256"), "voice_over_bed_lu": m.get("voice_over_bed_lu")}
+
+
 def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: str) -> dict:
     """Add every QA-verified render of this run to the ledger and mark handled requests. Returns a summary.
     A render whose media hash already belongs to a different content_id is NOT recorded and is reported."""
@@ -268,7 +275,8 @@ def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: st
         req = next((x["request_id"] for x in resolved.get("include", []) if x["content_id"] == cid), "")
         ledger.setdefault("produced", {})[cid] = {"channel_key": r.get("channel_key"), "media_sha256": r.get("sha256"),
             "script_sha256": (r.get("spec") or {}).get("script_sha256"), "bytes": r.get("bytes"), "duration_s": r.get("duration_s"),
-            "run_id": run_id, "request_id": req, "at": now}
+            "run_id": run_id, "request_id": req, "at": now,
+            **({"music": _music_summary(r["music"])} if r.get("music") else {})}
         by_media[r.get("sha256")] = cid
         summary["recorded"].append(cid)
     reqs = ledger.setdefault("requests", {})
