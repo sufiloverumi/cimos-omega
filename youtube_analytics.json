@@ -1,5 +1,5 @@
 {
- "authenticated": "0/6",
+ "authenticated": "1/6",
  "channels": {
   "DAAS-BUSINESS": {
    "error": "invalid_grant: Bad Request",
@@ -20,10 +20,112 @@
    "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   },
   "DAAS-LUXURY": {
-   "error": "invalid_grant: Bad Request",
-   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
-   "secret": "YT_ANALYTICS_REFRESH_DAAS_LUXURY",
-   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
+   "channel_totals": {
+    "status": "OK",
+    "values": {
+     "subscriberCount": 0,
+     "videoCount": 9,
+     "viewCount": 256
+    }
+   },
+   "engaged_90d": {
+    "status": "OK",
+    "values": {
+     "engagedViews": 29
+    }
+   },
+   "retention_curves": {
+    "G_j8M0QN2QI": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "ZQxku1H_xqQ": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "mifsFbQPhl0": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "s3pJnCiBxGs": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    }
+   },
+   "status": "OK",
+   "videos": {
+    "G_j8M0QN2QI": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "ZQxku1H_xqQ": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "mifsFbQPhl0": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "s3pJnCiBxGs": {
+     "averageViewDuration": 10,
+     "averageViewPercentage": 22.89,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    }
+   },
+   "window_90d": {
+    "status": "OK",
+    "values": {
+     "averageViewDuration": 9,
+     "averageViewPercentage": 17.66,
+     "comments": 0,
+     "estimatedMinutesWatched": 6,
+     "likes": 2,
+     "shares": 0,
+     "subscribersGained": 3,
+     "subscribersLost": 3,
+     "views": 117
+    }
+   },
+   "window_days": 35
   },
   "DAAS-TECH": {
    "error": "invalid_grant: Bad Request",
@@ -38,7 +140,7 @@
    "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
   }
  },
- "collected_at": "2026-12-04T22:59:49Z",
+ "collected_at": "2026-12-04T23:52:49Z",
  "diagnostics": {
   "client_id": {
    "cleaned_length": 72,
@@ -95,10 +197,10 @@
     "wrapping_quotes": false
    },
    "DAAS-LUXURY": {
-    "cleaned_length": 73,
+    "cleaned_length": 253,
     "inner_whitespace": false,
-    "kind": "AUTHORIZATION_CODE (single-use code from Step 1, not the refresh token from Step 2)",
-    "length": 73,
+    "kind": "ACCESS_TOKEN (expires in 1 hour; the refresh token is the other field)",
+    "length": 253,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_DAAS_LUXURY",
     "wrapping_quotes": false
