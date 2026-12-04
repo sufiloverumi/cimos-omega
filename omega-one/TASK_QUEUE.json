@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-04T20:30:00Z",
+ "updated": "2026-12-05T00:15:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -183,6 +183,15 @@
    "priority": 2,
    "next_action": "Operator run on or after 2026-12-10: growth report with --production (E6 arm from produced.<id>.music), ending feature (E7), channel_dashboard; write omega-one/reviews/2026-12-10.md with n, median views at 24 h / 72 h / 7 d per arm, retention per arm if YouTube Analytics is authorized, verdicts only with n>=5 per arm, otherwise INSUFFICIENT_DATA",
    "evidence": "E6 merged in PR #132 (64f74bf), active from the next render; E7 measurement + policy-accurate CTA classification merged in PR #133 (1af4554), CI Verify run 47416025428: 997 passed"
+  },
+  {
+   "id": "T17",
+   "title": "YouTube Analytics 6/6 authenticated (read-only)",
+   "executor": "owner (Google sign-in) + claude (verification)",
+   "status": "blocked_owner",
+   "priority": 1,
+   "next_action": "Owner: OAuth Playground per channel with 'Use your own OAuth credentials' ticked; copy the Refresh token (starts 1//) into YT_ANALYTICS_REFRESH_<CHANNEL>; then Run workflow (or wait for 06:47 PT). Claude verifies n/6 and real values, then marks done.",
+   "evidence": "Run 47442982798 diagnostics: client_probe CLIENT_ACCEPTED (Client ID/secret valid); 5 refresh secrets contain the Client ID (identical, 72 chars, .apps.googleusercontent.com), DAAS-LUXURY contains an authorization code (4/). Token exchange code verified correct. PRs #135, #136."
   }
  ],
  "done": [
