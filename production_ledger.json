@@ -312,6 +312,13 @@
       "released": true,
       "run_id": "47011347697"
     },
+    "LUX-20261204-001": {
+      "at": "2026-12-05T14:27:16Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47530272289"
+    },
     "MON-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
       "blocking": [],
@@ -2435,6 +2442,30 @@
       "stage": "DELIVERED",
       "title": "Why Champagne is more than sparkling wine",
       "verified_sha256": "8014a623470942dcedddb521d43ae99e8e64e719b2d45d9421454cfdd1823e12"
+    },
+    "LUX-20261204-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 776c5939d830a96d1d8667bc857b8903f07e87663451c60fa625e9b79d91f73b",
+      "approved_at": "2026-12-05T14:27:09.817758+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "e04fad5843078d27d1f753d15d381bf5a115e9cbc5b4faedd73e8181309ded59",
+      "bytes": 3834740,
+      "channel_key": "DAAS-LUXURY",
+      "deliver_run_id": "47530272289",
+      "delivered_at": "2026-12-05T14:27:16Z",
+      "description": "What the word cashmere legally means in the US: the goat's fine undercoat, an average of 19 microns or less, and at most 3% coarse fibers. Sources: 16 CFR 300.19; FTC. Question for you: which luxury label claim should we fact-check next?\n\n#DAASLuxury #Cashmere #LuxuryFashion #Shorts",
+      "duration_s": 55.43,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261204-001/e04fad584307/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261204-001/e04fad584307/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47530272289",
+      "stage": "DELIVERED",
+      "title": "Real Cashmere Has a Legal Width Limit: 19 Microns",
+      "verified_sha256": "e04fad5843078d27d1f753d15d381bf5a115e9cbc5b4faedd73e8181309ded59"
     },
     "MON-20261120-001": {
       "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
