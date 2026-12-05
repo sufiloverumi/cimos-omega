@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-05T23:25:53Z (deterministic, from omega-ledger). Verified publications to date: **36**.
+Generated 2026-12-05T23:26:17Z (deterministic, from omega-ledger). Verified publications to date: **36**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FAC-20261201-004 (DAAS-FACTS) due Sat Dec 05 13:00 PT: no YouTube ID after 2 h
