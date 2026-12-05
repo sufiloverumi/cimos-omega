@@ -376,6 +376,13 @@
       "released": true,
       "run_id": "47438722290"
     },
+    "MON-20261202-002": {
+      "at": "2026-12-05T14:26:14Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47530272289"
+    },
     "MON-20261202-004": {
       "at": "2026-12-03T01:31:56Z",
       "decision": "AUTO_PASS",
@@ -2618,6 +2625,30 @@
       "stage": "DELIVERED",
       "title": "Closing a Credit Card Can Push Utilization From 30% to 80%",
       "verified_sha256": "39f146661be195f8a0d5cbc87be7714611572520e169a68f80896ecc11bcd363"
+    },
+    "MON-20261202-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 776c5939d830a96d1d8667bc857b8903f07e87663451c60fa625e9b79d91f73b",
+      "approved_at": "2026-12-05T14:26:07.259484+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "64382b75ed66f1bd684af6437b308be4eed569df59bc91c3d07888bf43f5f1fb",
+      "bytes": 3782521,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "47530272289",
+      "delivered_at": "2026-12-05T14:26:14Z",
+      "description": "How the FDIC deposit insurance limit applies per depositor, per bank and per ownership category, with a worked example. Education only. Sources: FDIC.\n\n#FDIC #Banking #Savings #TheMoneySystems",
+      "duration_s": 50.3,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261202-002/64382b75ed66/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261202-002/64382b75ed66/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47530272289",
+      "stage": "DELIVERED",
+      "title": "FDIC Insurance: Why $50,000 of This $300,000 Isn't Covered",
+      "verified_sha256": "64382b75ed66f1bd684af6437b308be4eed569df59bc91c3d07888bf43f5f1fb"
     },
     "MON-20261202-004": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation bce3ee4d193a49b2d396f86eee7780c374d81d98bcb2fc267bbddaec06274841",
