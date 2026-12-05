@@ -1,19 +1,39 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T21:30:41Z",
+ "generated_at": "2026-12-05T00:09:38Z",
  "findings": {
   "24": {
    "channel": {
     "arms": {
      "DAAS-BUSINESS": {
-      "n": 1,
+      "n": 3,
       "median": 9,
       "mean": 9.0
      },
      "MONEY-SYSTEMS": {
-      "n": 1,
-      "median": 0,
-      "mean": 0.0
+      "n": 3,
+      "median": 2,
+      "mean": 2.3
+     },
+     "DAAS-FACTS": {
+      "n": 3,
+      "median": 9,
+      "mean": 20.0
+     },
+     "DAAS-LUXURY": {
+      "n": 2,
+      "median": 10.0,
+      "mean": 10.0
+     },
+     "DAAS-TECH": {
+      "n": 2,
+      "median": 7.5,
+      "mean": 7.5
+     },
+     "DAAS-FINANCE": {
+      "n": 2,
+      "median": 7.5,
+      "mean": 7.5
      }
     },
     "verdict": {
@@ -23,9 +43,14 @@
    "title_style": {
     "arms": {
      "bare_label": {
+      "n": 13,
+      "median": 6,
+      "mean": 6.5
+     },
+     "descriptive": {
       "n": 2,
-      "median": 4.5,
-      "mean": 4.5
+      "median": 29.5,
+      "mean": 29.5
      }
     },
     "verdict": {
@@ -35,9 +60,19 @@
    "hook_type": {
     "arms": {
      "question": {
-      "n": 2,
-      "median": 4.5,
-      "mean": 4.5
+      "n": 13,
+      "median": 8,
+      "mean": 6.8
+     },
+     "stakes": {
+      "n": 1,
+      "median": 5,
+      "mean": 5.0
+     },
+     "statement": {
+      "n": 1,
+      "median": 50,
+      "mean": 50.0
      }
     },
     "verdict": {
@@ -47,9 +82,38 @@
    "length": {
     "arms": {
      "130-138w": {
-      "n": 2,
-      "median": 4.5,
-      "mean": 4.5
+      "n": 15,
+      "median": 8,
+      "mean": 9.6
+     }
+    },
+    "verdict": {
+     "status": "INSUFFICIENT_DATA"
+    }
+   },
+   "format": {
+    "arms": {
+     "standard": {
+      "n": 15,
+      "median": 8,
+      "mean": 9.6
+     }
+    },
+    "verdict": {
+     "status": "INSUFFICIENT_DATA"
+    }
+   },
+   "ending": {
+    "arms": {
+     "payoff": {
+      "n": 14,
+      "median": 7.0,
+      "mean": 9.6
+     },
+     "loop": {
+      "n": 1,
+      "median": 9,
+      "mean": 9.0
      }
     },
     "verdict": {
@@ -58,9 +122,96 @@
    }
   },
   "72": {},
-  "168": {}
+  "168": {},
+  "retention_pct": {
+   "channel": {
+    "arms": {
+     "DAAS-LUXURY": {
+      "n": 4,
+      "median": 0.0
+     },
+     "DAAS-TECH": {
+      "n": 2,
+      "median": 14.915
+     },
+     "DAAS-FACTS": {
+      "n": 14,
+      "median": 15.43
+     },
+     "MONEY-SYSTEMS": {
+      "n": 11,
+      "median": 11.35
+     },
+     "DAAS-BUSINESS": {
+      "n": 14,
+      "median": 12.96
+     },
+     "DAAS-FINANCE": {
+      "n": 1,
+      "median": 0
+     }
+    }
+   },
+   "title_style": {
+    "arms": {
+     "descriptive": {
+      "n": 19,
+      "median": 12.89
+     },
+     "number": {
+      "n": 9,
+      "median": 1.53
+     },
+     "payoff": {
+      "n": 5,
+      "median": 14.580000000000002
+     },
+     "bare_label": {
+      "n": 10,
+      "median": 7.94
+     },
+     "question": {
+      "n": 3,
+      "median": 75.88
+     }
+    }
+   },
+   "hook_type": {
+    "arms": {
+     "question": {
+      "n": 4,
+      "median": 0.0
+     }
+    }
+   },
+   "length": {
+    "arms": {
+     "130-138w": {
+      "n": 4,
+      "median": 0.0
+     }
+    }
+   },
+   "format": {
+    "arms": {
+     "standard": {
+      "n": 4,
+      "median": 0.0
+     }
+    }
+   },
+   "ending": {
+    "arms": {
+     "payoff": {
+      "n": 4,
+      "median": 0.0
+     }
+    }
+   }
+  }
  },
  "guidance": [
+  "Batch plan (growth.plan_batch, enforced by check_plan): hook_type winner=none slots=['number', 'stakes', 'contrast', 'statement']; title_style winner=none slots=['number', 'payoff', 'question', 'descriptive']",
   "Every batch: no hook type or title style in more than half the batch (lint_batch); no bare-label titles; first sentence is the surprising fact, stake or number, under 20 words; the payoff is delivered in the video"
  ],
  "videos": [
@@ -80,7 +231,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 67
+   "latest_views": 67,
+   "retention_pct": 22.89,
+   "subscribers_gained": 0
   },
   {
    "video_id": "G_j8M0QN2QI",
@@ -98,7 +251,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 42
+   "latest_views": 42,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "KVLq9eqCXQM",
@@ -116,7 +271,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 107
+   "latest_views": 107,
+   "retention_pct": 9.83,
+   "subscribers_gained": 0
   },
   {
    "video_id": "mifsFbQPhl0",
@@ -134,7 +291,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 65
+   "latest_views": 65,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "CsUMkGC2M0Q",
@@ -152,7 +311,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 20
+   "latest_views": 20,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "ZQxku1H_xqQ",
@@ -170,7 +331,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 50
+   "latest_views": 50,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "vsLE-zQ7pP8",
@@ -188,7 +351,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 100
+   "latest_views": 100,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "4tSsrq-5Tsc",
@@ -206,7 +371,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 4
+   "latest_views": 4,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "45wBtXRXb7k",
@@ -224,7 +391,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 2,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "wxQmHKhUGY0",
@@ -242,7 +411,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 4
+   "latest_views": 4,
+   "retention_pct": 6.41,
+   "subscribers_gained": 0
   },
   {
    "video_id": "GGvp_HCSQ7A",
@@ -260,7 +431,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 3
+   "latest_views": 3,
+   "retention_pct": 1.53,
+   "subscribers_gained": 0
   },
   {
    "video_id": "zs-oTBTOIw8",
@@ -278,7 +451,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 58
+   "latest_views": 58,
+   "retention_pct": 47.87,
+   "subscribers_gained": 0
   },
   {
    "video_id": "cS5PdqVVIkk",
@@ -296,7 +471,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 12
+   "latest_views": 12,
+   "retention_pct": 51.129999999999995,
+   "subscribers_gained": 0
   },
   {
    "video_id": "fa8z2cfxx9Y",
@@ -314,7 +491,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 4
+   "latest_views": 4,
+   "retention_pct": 76.65,
+   "subscribers_gained": 0
   },
   {
    "video_id": "gbbLxRNEOms",
@@ -332,7 +511,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 18
+   "latest_views": 18,
+   "retention_pct": 22.57,
+   "subscribers_gained": 0
   },
   {
    "video_id": "RsqCxW2l3PE",
@@ -350,7 +531,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 3
+   "latest_views": 3,
+   "retention_pct": 10.65,
+   "subscribers_gained": 0
   },
   {
    "video_id": "uECxUjmIfuQ",
@@ -368,7 +551,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 19
+   "latest_views": 19,
+   "retention_pct": 27.63,
+   "subscribers_gained": 0
   },
   {
    "video_id": "EHM4-pWavXg",
@@ -386,7 +571,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 17
+   "latest_views": 17,
+   "retention_pct": 251.22,
+   "subscribers_gained": 0
   },
   {
    "video_id": "XKdqgw1dyRk",
@@ -404,7 +591,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 5
+   "latest_views": 5,
+   "retention_pct": 17.97,
+   "subscribers_gained": 0
   },
   {
    "video_id": "1t_1vfvwh1I",
@@ -422,7 +611,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 10
+   "latest_views": 10,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "_Ndn0a_wf7w",
@@ -440,7 +631,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 8
+   "latest_views": 8,
+   "retention_pct": 14.580000000000002,
+   "subscribers_gained": 0
   },
   {
    "video_id": "-DbVvoLnmpI",
@@ -458,7 +651,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "Eaz7GZQZrz4",
@@ -476,7 +671,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 14
+   "latest_views": 14,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "Egs755meJAI",
@@ -494,7 +691,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 18
+   "latest_views": 18,
+   "retention_pct": 11.12,
+   "subscribers_gained": 0
   },
   {
    "video_id": "8P-FiKUmSUI",
@@ -512,7 +711,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 2,
+   "retention_pct": 29.04,
+   "subscribers_gained": 0
   },
   {
    "video_id": "0Ai9fvB5_5c",
@@ -530,7 +731,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 2,
+   "retention_pct": 53.26,
+   "subscribers_gained": 0
   },
   {
    "video_id": "UcRgt4ebQIw",
@@ -548,7 +751,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 6
+   "latest_views": 6,
+   "retention_pct": 11.35,
+   "subscribers_gained": 0
   },
   {
    "video_id": "RYo9XM6z5mE",
@@ -566,7 +771,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 10
+   "latest_views": 10,
+   "retention_pct": 12.89,
+   "subscribers_gained": 0
   },
   {
    "video_id": "U9_3DkrIgg4",
@@ -584,7 +791,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "whriuZN1fNk",
@@ -602,7 +811,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 8
+   "latest_views": 8,
+   "retention_pct": 75.88,
+   "subscribers_gained": 0
   },
   {
    "video_id": "yLmSmq51RDQ",
@@ -620,7 +831,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 5
+   "latest_views": 5,
+   "retention_pct": 16.45,
+   "subscribers_gained": 0
   },
   {
    "video_id": "TDjKpxv9iNo",
@@ -638,7 +851,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 2,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "GX08VZWnx7w",
@@ -656,7 +871,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 7
+   "latest_views": 7,
+   "retention_pct": 24.13,
+   "subscribers_gained": 0
   },
   {
    "video_id": "E9EXWYIw45g",
@@ -674,7 +891,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 2,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "HKOcXM-YUb8",
@@ -692,7 +911,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 104
+   "latest_views": 104,
+   "retention_pct": 123.44,
+   "subscribers_gained": 0
   },
   {
    "video_id": "hBEWNCtjJfU",
@@ -710,7 +931,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 3,
+   "retention_pct": 44.43,
+   "subscribers_gained": 0
   },
   {
    "video_id": "33JLqljtAO8",
@@ -728,7 +951,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 4
+   "latest_views": 4,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "srT88xJfXvU",
@@ -746,7 +971,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "_QwVbmN2d0Q",
@@ -764,7 +991,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 15
+   "latest_views": 15,
+   "retention_pct": 89.32,
+   "subscribers_gained": 0
   },
   {
    "video_id": "X0J-aHtM4kw",
@@ -782,7 +1011,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 11
+   "latest_views": 12,
+   "retention_pct": 48.12,
+   "subscribers_gained": 0
   },
   {
    "video_id": "Guuq6Vk5JpY",
@@ -800,7 +1031,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "enATasF1OYM",
@@ -818,7 +1051,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 21
+   "latest_views": 21,
+   "retention_pct": 9.47,
+   "subscribers_gained": 0
   },
   {
    "video_id": "PXSV0rT-bgA",
@@ -836,7 +1071,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 19
+   "latest_views": 19,
+   "retention_pct": 23.48,
+   "subscribers_gained": 0
   },
   {
    "video_id": "p5I0_oH2rRQ",
@@ -854,7 +1091,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 2,
+   "retention_pct": 4.74,
+   "subscribers_gained": 0
   },
   {
    "video_id": "cJta7d4k4vE",
@@ -872,7 +1111,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 6
+   "latest_views": 7,
+   "retention_pct": 19.48,
+   "subscribers_gained": 0
   },
   {
    "video_id": "AZ6b1XvdyGU",
@@ -890,7 +1131,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "8weGUvEazxY",
@@ -908,7 +1151,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 11
+   "latest_views": 11,
+   "retention_pct": 9.17,
+   "subscribers_gained": 0
   },
   {
    "video_id": "oUaNDUCckDs",
@@ -926,7 +1171,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 1
+   "latest_views": 2,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "R__60-CeeeI",
@@ -939,14 +1186,18 @@
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
     "24": 9,
     "72": null,
     "168": null
    },
-   "latest_views": 9
+   "latest_views": 11,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "WWaSoWvjbyc",
@@ -959,14 +1210,18 @@
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
     "24": 0,
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 4,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "ADCMRh9iZUI",
@@ -979,14 +1234,18 @@
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 1,
     "72": null,
     "168": null
    },
-   "latest_views": 1
+   "latest_views": 3,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "eK-YHs6-OoA",
@@ -999,14 +1258,18 @@
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 0,
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 1,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "2d6NIP3Q4sc",
@@ -1019,14 +1282,18 @@
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 6,
     "72": null,
     "168": null
    },
-   "latest_views": 6
+   "latest_views": 6,
+   "retention_pct": 20,
+   "subscribers_gained": 0
   },
   {
    "video_id": "YuycGUU34hg",
@@ -1039,14 +1306,18 @@
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 5,
     "72": null,
     "168": null
    },
-   "latest_views": 5
+   "latest_views": 5,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "9dgwcoUaZTI",
@@ -1059,14 +1330,18 @@
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 10,
     "72": null,
     "168": null
    },
-   "latest_views": 6
+   "latest_views": 10,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "9362xcTiudE",
@@ -1079,14 +1354,18 @@
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
     "hook_type": "stakes",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 5,
     "72": null,
     "168": null
    },
-   "latest_views": 4
+   "latest_views": 6,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "CDBheGp6CsY",
@@ -1099,14 +1378,18 @@
     "channel": "DAAS-FACTS",
     "title_style": "descriptive",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 9,
     "72": null,
     "168": null
    },
-   "latest_views": 7
+   "latest_views": 9,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "9e7E6jtXB9U",
@@ -1119,14 +1402,18 @@
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 20,
     "72": null,
     "168": null
    },
-   "latest_views": 19
+   "latest_views": 21,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "FfkWAxI0-v4",
@@ -1139,32 +1426,42 @@
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop"
    },
    "views": {
-    "24": null,
+    "24": 9,
     "72": null,
     "168": null
    },
-   "latest_views": 4
+   "latest_views": 9,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "rUEICVTcAGA",
-   "content_id": null,
+   "content_id": "FIN-20261201-001",
    "channel": "DAAS-FINANCE",
    "title": "Expense ratios over time",
    "published": "2026-12-03T17:04:46+00:00",
-   "omega": false,
+   "omega": true,
    "features": {
     "channel": "DAAS-FINANCE",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 10,
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 9,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "hY3BbtQDbUE",
@@ -1177,14 +1474,18 @@
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
-    "24": null,
+    "24": 8,
     "72": null,
     "168": null
    },
-   "latest_views": 2
+   "latest_views": 10,
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "ugbp_HNE0lg",
@@ -1197,14 +1498,330 @@
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
     "hook_type": "question",
-    "length": "130-138w"
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": 2,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 2,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "Xxvg1-NpZwc",
+   "content_id": "FAC-20261120-003",
+   "channel": "DAAS-FACTS",
+   "title": "Why metal feels colder than wood",
+   "published": "2026-12-03T21:02:22+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "descriptive",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": 50,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 50,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "ht_dZfaQUxQ",
+   "content_id": "LUX-20261120-003",
+   "channel": "DAAS-LUXURY",
+   "title": "Cashmere fiber grading",
+   "published": "2026-12-03T23:02:22+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "bare_label",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
    },
    "views": {
     "24": null,
     "72": null,
     "168": null
    },
-   "latest_views": 0
+   "latest_views": 13,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "WocPXy0adKU",
+   "content_id": "TEC-20261120-003",
+   "channel": "DAAS-TECH",
+   "title": "What edge computing means",
+   "published": "2026-12-04T02:01:48+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 14,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "lLBTkVnR5YQ",
+   "content_id": "FIN-20261201-003",
+   "channel": "DAAS-FINANCE",
+   "title": "Dollar cost averaging limitations",
+   "published": "2026-12-04T05:00:54+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 7,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "nivFZN-QTyw",
+   "content_id": "BIZ-20261201-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "Working capital",
+   "published": "2026-12-04T06:01:51+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 3,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "7JFaVrcdq0k",
+   "content_id": "MON-20261120-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Credit card grace periods",
+   "published": "2026-12-04T08:02:16+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": ">138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "DEdEM2cqH1w",
+   "content_id": "FAC-20261201-001",
+   "channel": "DAAS-FACTS",
+   "title": "How echoes work",
+   "published": "2026-12-04T09:02:42+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 18,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "pLtxbdRaQ6E",
+   "content_id": "LUX-20261201-001",
+   "channel": "DAAS-LUXURY",
+   "title": "Mechanical watch power reserve",
+   "published": "2026-12-04T11:02:32+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 642,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "851ilLUuZtM",
+   "content_id": "TEC-20261201-001",
+   "channel": "DAAS-TECH",
+   "title": "OLED pixel aging",
+   "published": "2026-12-04T14:03:26+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 23,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "4vtxe7sus4g",
+   "content_id": "FIN-20261201-004",
+   "channel": "DAAS-FINANCE",
+   "title": "The Rule of 72",
+   "published": "2026-12-04T17:06:05+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 4,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "zHxd1_hCzFU",
+   "content_id": "BIZ-20261201-002",
+   "channel": "DAAS-BUSINESS",
+   "title": "Customer acquisition payback",
+   "published": "2026-12-04T18:05:01+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 4,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "k0Bm3Gshyb0",
+   "content_id": "MON-20261120-003",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Comparing unit prices",
+   "published": "2026-12-04T20:02:50+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "JvIgJ3xxqGA",
+   "content_id": "FAC-20261201-002",
+   "channel": "DAAS-FACTS",
+   "title": "Why soap removes grease",
+   "published": "2026-12-04T21:02:50+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "bare_label",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
   }
  ]
 }

@@ -188,10 +188,10 @@
    "id": "T17",
    "title": "YouTube Analytics 6/6 authenticated (read-only)",
    "executor": "owner (Google sign-in) + claude (verification)",
-   "status": "blocked_owner",
+   "status": "done",
    "priority": 1,
-   "next_action": "Owner: OAuth Playground per channel with 'Use your own OAuth credentials' ticked; copy the Refresh token (starts 1//) into YT_ANALYTICS_REFRESH_<CHANNEL>; then Run workflow (or wait for 06:47 PT). Claude verifies n/6 and real values, then marks done.",
-   "evidence": "Run 47442982798 diagnostics: client_probe CLIENT_ACCEPTED (Client ID/secret valid); 5 refresh secrets contain the Client ID (identical, 72 chars, .apps.googleusercontent.com), DAAS-LUXURY contains an authorization code (4/). Token exchange code verified correct. PRs #135, #136."
+   "next_action": "None. Daily 06:47 PT collection; the operations run alerts on any channel leaving OK.",
+   "evidence": "Run 47452151410 (2026-12-05 00:08 UTC): authenticated 6/6, every secret kind=refresh_token, each token's channel id matched (no WRONG_CHANNEL), no duplicates. Real values for all six: subscribers, 90-day views, engaged views, watch time, average % viewed, likes/comments/shares, subscriber gains/losses. Retention curves: 25 of 25 requests OK; YouTube returned rows only for videos above its audience threshold (1 so far), others empty until views grow."
   }
  ],
  "done": [
