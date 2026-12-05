@@ -1,23 +1,1154 @@
 {
- "authenticated": "1/6",
+ "authenticated": "6/6",
  "channels": {
   "DAAS-BUSINESS": {
-   "error": "invalid_grant: Bad Request",
-   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
-   "secret": "YT_ANALYTICS_REFRESH_DAAS_BUSINESS",
-   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
+   "channel_totals": {
+    "status": "OK",
+    "values": {
+     "subscriberCount": 1,
+     "videoCount": 31,
+     "viewCount": 396
+    }
+   },
+   "engaged_90d": {
+    "status": "OK",
+    "values": {
+     "engagedViews": 58
+    }
+   },
+   "retention_curves": {
+    "Mb8I37dNoLY": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "PXSV0rT-bgA": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "X0pytA6NTmI": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "enATasF1OYM": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "gbbLxRNEOms": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "uECxUjmIfuQ": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    }
+   },
+   "status": "OK",
+   "videos": {
+    "1t_1vfvwh1I": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 10
+    },
+    "33JLqljtAO8": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 4
+    },
+    "8P-FiKUmSUI": {
+     "averageViewDuration": 17,
+     "averageViewPercentage": 29.04,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "8weGUvEazxY": {
+     "averageViewDuration": 7,
+     "averageViewPercentage": 9.17,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 11
+    },
+    "9dgwcoUaZTI": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 3
+    },
+    "E9EXWYIw45g": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "Mb8I37dNoLY": {
+     "averageViewDuration": 29,
+     "averageViewPercentage": 43.49,
+     "estimatedMinutesWatched": 3,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 21
+    },
+    "PXSV0rT-bgA": {
+     "averageViewDuration": 18,
+     "averageViewPercentage": 23.48,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 19
+    },
+    "Pkg7Q0KNkzs": {
+     "averageViewDuration": 11,
+     "averageViewPercentage": 17.99,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 11
+    },
+    "R__60-CeeeI": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    },
+    "X0pytA6NTmI": {
+     "averageViewDuration": 20,
+     "averageViewPercentage": 29.770000000000003,
+     "estimatedMinutesWatched": 2,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 21
+    },
+    "_QwVbmN2d0Q": {
+     "averageViewDuration": 65,
+     "averageViewPercentage": 89.32,
+     "estimatedMinutesWatched": 4,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 15
+    },
+    "bAUwbgBzXiw": {
+     "averageViewDuration": 36,
+     "averageViewPercentage": 50.71,
+     "estimatedMinutesWatched": 2,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 11
+    },
+    "cJta7d4k4vE": {
+     "averageViewDuration": 15,
+     "averageViewPercentage": 19.48,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 6
+    },
+    "enATasF1OYM": {
+     "averageViewDuration": 8,
+     "averageViewPercentage": 9.47,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 21
+    },
+    "gbbLxRNEOms": {
+     "averageViewDuration": 6,
+     "averageViewPercentage": 22.57,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 18
+    },
+    "p6uTiZF5F_0": {
+     "averageViewDuration": 42,
+     "averageViewPercentage": 63.93,
+     "estimatedMinutesWatched": 5,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 13
+    },
+    "uECxUjmIfuQ": {
+     "averageViewDuration": 8,
+     "averageViewPercentage": 27.63,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 19
+    },
+    "yLmSmq51RDQ": {
+     "averageViewDuration": 5,
+     "averageViewPercentage": 16.45,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    }
+   },
+   "window_90d": {
+    "status": "OK",
+    "values": {
+     "averageViewDuration": 24,
+     "averageViewPercentage": 37.1,
+     "comments": 0,
+     "estimatedMinutesWatched": 27,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "subscribersLost": 0,
+     "views": 224
+    }
+   },
+   "window_days": 35
   },
   "DAAS-FACTS": {
-   "error": "invalid_grant: Bad Request",
-   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
-   "secret": "YT_ANALYTICS_REFRESH_DAAS_FACTS",
-   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
+   "channel_totals": {
+    "status": "OK",
+    "values": {
+     "subscriberCount": 0,
+     "videoCount": 53,
+     "viewCount": 1084
+    }
+   },
+   "engaged_90d": {
+    "status": "OK",
+    "values": {
+     "engagedViews": 189
+    }
+   },
+   "retention_curves": {
+    "D8G-HdccuOU": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "EHM4-pWavXg": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "Eaz7GZQZrz4": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "RYo9XM6z5mE": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "cS5PdqVVIkk": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "zs-oTBTOIw8": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [
+      [
+       0.01,
+       1.1579000000000002,
+       0.48755
+      ],
+      [
+       0.02,
+       1.1579000000000002,
+       0.46755
+      ],
+      [
+       0.03,
+       1.1579000000000002,
+       0.4476
+      ],
+      [
+       0.04,
+       1.1579000000000002,
+       0.42845
+      ],
+      [
+       0.05,
+       1.1579000000000002,
+       0.41065
+      ],
+      [
+       0.06,
+       1.1579000000000002,
+       0.39465
+      ],
+      [
+       0.07,
+       1.1579000000000002,
+       0.38065
+      ],
+      [
+       0.08,
+       1.1579000000000002,
+       0.3688
+      ],
+      [
+       0.09,
+       1.1053,
+       0.359
+      ],
+      [
+       0.1,
+       1.1053,
+       0.351
+      ],
+      [
+       0.11,
+       1.1053,
+       0.3446
+      ],
+      [
+       0.12,
+       1.1053,
+       0.3395
+      ],
+      [
+       0.13,
+       1.1053,
+       0.33545
+      ],
+      [
+       0.14,
+       1.1053,
+       0.33225000000000005
+      ],
+      [
+       0.15,
+       1.0526,
+       0.3297
+      ],
+      [
+       0.16,
+       1.0526,
+       0.3277
+      ],
+      [
+       0.17,
+       0.9473999999999999,
+       0.32615
+      ],
+      [
+       0.18,
+       0.8946999999999999,
+       0.32484999999999997
+      ],
+      [
+       0.19,
+       0.7895,
+       0.32385
+      ],
+      [
+       0.2,
+       0.7368000000000001,
+       0.323
+      ],
+      [
+       0.21,
+       0.6842,
+       0.3222
+      ],
+      [
+       0.22,
+       0.6842,
+       0.3215
+      ],
+      [
+       0.23,
+       0.6842,
+       0.3207
+      ],
+      [
+       0.24,
+       0.6842,
+       0.31984999999999997
+      ],
+      [
+       0.25,
+       0.6842,
+       0.31885
+      ],
+      [
+       0.26,
+       0.6842,
+       0.3176
+      ],
+      [
+       0.27,
+       0.6842,
+       0.31620000000000004
+      ],
+      [
+       0.28,
+       0.6842,
+       0.3145
+      ],
+      [
+       0.29,
+       0.6315999999999999,
+       0.31255
+      ],
+      [
+       0.3,
+       0.5789,
+       0.31035
+      ],
+      [
+       0.31,
+       0.5789,
+       0.30789999999999995
+      ],
+      [
+       0.32,
+       0.5789,
+       0.3053
+      ],
+      [
+       0.33,
+       0.5263,
+       0.30255
+      ],
+      [
+       0.34,
+       0.47369999999999995,
+       0.29969999999999997
+      ],
+      [
+       0.35,
+       0.47369999999999995,
+       0.29675
+      ],
+      [
+       0.36,
+       0.4211,
+       0.29375
+      ],
+      [
+       0.37,
+       0.4211,
+       0.29079999999999995
+      ],
+      [
+       0.38,
+       0.4211,
+       0.2878
+      ],
+      [
+       0.39,
+       0.4211,
+       0.28485
+      ],
+      [
+       0.4,
+       0.4211,
+       0.28190000000000004
+      ],
+      [
+       0.41,
+       0.4211,
+       0.27885000000000004
+      ],
+      [
+       0.42,
+       0.4211,
+       0.27575
+      ],
+      [
+       0.43,
+       0.4211,
+       0.27249999999999996
+      ],
+      [
+       0.44,
+       0.4211,
+       0.26895
+      ],
+      [
+       0.45,
+       0.4211,
+       0.26505
+      ],
+      [
+       0.46,
+       0.4211,
+       0.26075
+      ],
+      [
+       0.47,
+       0.4211,
+       0.25595
+      ],
+      [
+       0.48,
+       0.4211,
+       0.2506
+      ],
+      [
+       0.49,
+       0.4211,
+       0.24464999999999998
+      ],
+      [
+       0.5,
+       0.4211,
+       0.23804999999999998
+      ],
+      [
+       0.51,
+       0.4211,
+       0.23085
+      ],
+      [
+       0.52,
+       0.4211,
+       0.22315000000000002
+      ],
+      [
+       0.53,
+       0.4211,
+       0.21495000000000003
+      ],
+      [
+       0.54,
+       0.36840000000000006,
+       0.20640000000000003
+      ],
+      [
+       0.55,
+       0.36840000000000006,
+       0.1976
+      ],
+      [
+       0.56,
+       0.31579999999999997,
+       0.18874999999999997
+      ],
+      [
+       0.57,
+       0.31579999999999997,
+       0.18
+      ],
+      [
+       0.58,
+       0.31579999999999997,
+       0.17145000000000005
+      ],
+      [
+       0.59,
+       0.31579999999999997,
+       0.16325
+      ],
+      [
+       0.6,
+       0.31579999999999997,
+       0.15545000000000003
+      ],
+      [
+       0.61,
+       0.2632,
+       0.14825000000000005
+      ],
+      [
+       0.62,
+       0.2632,
+       0.14159999999999995
+      ],
+      [
+       0.63,
+       0.2632,
+       0.13555
+      ],
+      [
+       0.64,
+       0.2632,
+       0.1301
+      ],
+      [
+       0.65,
+       0.2632,
+       0.12530000000000002
+      ],
+      [
+       0.66,
+       0.2632,
+       0.12104999999999999
+      ],
+      [
+       0.67,
+       0.2632,
+       0.11735000000000001
+      ],
+      [
+       0.68,
+       0.2632,
+       0.11420000000000002
+      ],
+      [
+       0.69,
+       0.2632,
+       0.11149999999999999
+      ],
+      [
+       0.7,
+       0.2632,
+       0.10920000000000002
+      ],
+      [
+       0.71,
+       0.2632,
+       0.10735
+      ],
+      [
+       0.72,
+       0.2632,
+       0.1058
+      ],
+      [
+       0.73,
+       0.2632,
+       0.10460000000000003
+      ],
+      [
+       0.74,
+       0.2632,
+       0.10365000000000002
+      ],
+      [
+       0.75,
+       0.2632,
+       0.10299999999999998
+      ],
+      [
+       0.76,
+       0.21050000000000002,
+       0.10255000000000003
+      ],
+      [
+       0.77,
+       0.21050000000000002,
+       0.10225000000000001
+      ],
+      [
+       0.78,
+       0.21050000000000002,
+       0.10215000000000002
+      ],
+      [
+       0.79,
+       0.21050000000000002,
+       0.10220000000000001
+      ],
+      [
+       0.8,
+       0.21050000000000002,
+       0.10240000000000005
+      ],
+      [
+       0.81,
+       0.21050000000000002,
+       0.10270000000000001
+      ],
+      [
+       0.82,
+       0.21050000000000002,
+       0.10314999999999996
+      ],
+      [
+       0.83,
+       0.21050000000000002,
+       0.10375000000000001
+      ],
+      [
+       0.84,
+       0.15789999999999998,
+       0.10450000000000004
+      ],
+      [
+       0.85,
+       0.15789999999999998,
+       0.10549999999999998
+      ],
+      [
+       0.86,
+       0.15789999999999998,
+       0.10670000000000002
+      ],
+      [
+       0.87,
+       0.15789999999999998,
+       0.10820000000000002
+      ],
+      [
+       0.88,
+       0.15789999999999998,
+       0.1099
+      ],
+      [
+       0.89,
+       0.15789999999999998,
+       0.11185
+      ],
+      [
+       0.9,
+       0.15789999999999998,
+       0.11399999999999999
+      ],
+      [
+       0.91,
+       0.15789999999999998,
+       0.11634999999999995
+      ],
+      [
+       0.92,
+       0.15789999999999998,
+       0.11875000000000002
+      ],
+      [
+       0.93,
+       0.15789999999999998,
+       0.12119999999999997
+      ],
+      [
+       0.94,
+       0.15789999999999998,
+       0.12359999999999999
+      ],
+      [
+       0.95,
+       0.15789999999999998,
+       0.12595
+      ],
+      [
+       0.96,
+       0.15789999999999998,
+       0.12810000000000005
+      ],
+      [
+       0.97,
+       0.15789999999999998,
+       0.13005
+      ],
+      [
+       0.98,
+       0.0526,
+       0.13179999999999997
+      ],
+      [
+       0.99,
+       0.0526,
+       0.13335000000000002
+      ],
+      [
+       1,
+       0.0526,
+       0.13465000000000005
+      ]
+     ],
+     "status": "OK"
+    }
+   },
+   "status": "OK",
+   "videos": {
+    "0VeXdfqIL8E": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "3N2O6perbmc": {
+     "averageViewDuration": 59,
+     "averageViewPercentage": 97.06,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 3
+    },
+    "45wBtXRXb7k": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "4tSsrq-5Tsc": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "63Qb06HJHF4": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "9hHBwLp4wCE": {
+     "averageViewDuration": 6,
+     "averageViewPercentage": 8.74,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 7
+    },
+    "CxEPsR8jbNQ": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "D8G-HdccuOU": {
+     "averageViewDuration": 14,
+     "averageViewPercentage": 18.74,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 11
+    },
+    "EHM4-pWavXg": {
+     "averageViewDuration": 77,
+     "averageViewPercentage": 251.22,
+     "estimatedMinutesWatched": 2,
+     "likes": 2,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 17
+    },
+    "Eaz7GZQZrz4": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 14
+    },
+    "GGvp_HCSQ7A": {
+     "averageViewDuration": 1,
+     "averageViewPercentage": 1.53,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 3
+    },
+    "GX08VZWnx7w": {
+     "averageViewDuration": 6,
+     "averageViewPercentage": 24.13,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 7
+    },
+    "KnlVF1-E4Jc": {
+     "averageViewDuration": 24,
+     "averageViewPercentage": 35.81,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "RYo9XM6z5mE": {
+     "averageViewDuration": 6,
+     "averageViewPercentage": 12.89,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 10
+    },
+    "XKdqgw1dyRk": {
+     "averageViewDuration": 5,
+     "averageViewPercentage": 17.97,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    },
+    "cS5PdqVVIkk": {
+     "averageViewDuration": 15,
+     "averageViewPercentage": 51.129999999999995,
+     "estimatedMinutesWatched": 1,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 12
+    },
+    "cT9bJhHs8I0": {
+     "averageViewDuration": 4,
+     "averageViewPercentage": 7.670000000000001,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "dxQR_0u-Coo": {
+     "averageViewDuration": 20,
+     "averageViewPercentage": 25.27,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "hBEWNCtjJfU": {
+     "averageViewDuration": 12,
+     "averageViewPercentage": 44.43,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "rCb9fMYJ7Po": {
+     "averageViewDuration": 3,
+     "averageViewPercentage": 5.76,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "vsLE-zQ7pP8": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "whriuZN1fNk": {
+     "averageViewDuration": 22,
+     "averageViewPercentage": 75.88,
+     "estimatedMinutesWatched": 1,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 8
+    },
+    "wxQmHKhUGY0": {
+     "averageViewDuration": 4,
+     "averageViewPercentage": 6.41,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 4
+    },
+    "yUbCfcreqK4": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 0
+    },
+    "yxN3cATCl7s": {
+     "averageViewDuration": 30,
+     "averageViewPercentage": 38.85,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "zeLoeUedjE0": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "zs-oTBTOIw8": {
+     "averageViewDuration": 13,
+     "averageViewPercentage": 47.87,
+     "estimatedMinutesWatched": 5,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 58
+    }
+   },
+   "window_90d": {
+    "status": "OK",
+    "values": {
+     "averageViewDuration": 28,
+     "averageViewPercentage": 46.96,
+     "comments": 0,
+     "estimatedMinutesWatched": 102,
+     "likes": 19,
+     "shares": 0,
+     "subscribersGained": 1,
+     "subscribersLost": 1,
+     "views": 820
+    }
+   },
+   "window_days": 35
   },
   "DAAS-FINANCE": {
-   "error": "invalid_grant: Bad Request",
-   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
-   "secret": "YT_ANALYTICS_REFRESH_DAAS_FINANCE",
-   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
+   "channel_totals": {
+    "status": "OK",
+    "values": {
+     "subscriberCount": 0,
+     "videoCount": 5,
+     "viewCount": 39
+    }
+   },
+   "engaged_90d": {
+    "status": "OK",
+    "values": {
+     "engagedViews": 5
+    }
+   },
+   "retention_curves": {
+    "YuycGUU34hg": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    }
+   },
+   "status": "OK",
+   "videos": {
+    "YuycGUU34hg": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 4
+    }
+   },
+   "window_90d": {
+    "status": "OK",
+    "values": {
+     "averageViewDuration": 27,
+     "averageViewPercentage": 47.96,
+     "comments": 0,
+     "estimatedMinutesWatched": 2,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 2,
+     "subscribersLost": 2,
+     "views": 24
+    }
+   },
+   "window_days": 35
   },
   "DAAS-LUXURY": {
    "channel_totals": {
@@ -128,19 +1259,322 @@
    "window_days": 35
   },
   "DAAS-TECH": {
-   "error": "invalid_grant: Bad Request",
-   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
-   "secret": "YT_ANALYTICS_REFRESH_DAAS_TECH",
-   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
+   "channel_totals": {
+    "status": "OK",
+    "values": {
+     "subscriberCount": 0,
+     "videoCount": 5,
+     "viewCount": 134
+    }
+   },
+   "engaged_90d": {
+    "status": "OK",
+    "values": {
+     "engagedViews": 46
+    }
+   },
+   "retention_curves": {
+    "2d6NIP3Q4sc": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "KVLq9eqCXQM": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    }
+   },
+   "status": "OK",
+   "videos": {
+    "2d6NIP3Q4sc": {
+     "averageViewDuration": 10,
+     "averageViewPercentage": 20,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 4
+    },
+    "KVLq9eqCXQM": {
+     "averageViewDuration": 5,
+     "averageViewPercentage": 9.83,
+     "estimatedMinutesWatched": 0,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    }
+   },
+   "window_90d": {
+    "status": "OK",
+    "values": {
+     "averageViewDuration": 9,
+     "averageViewPercentage": 16.47,
+     "comments": 0,
+     "estimatedMinutesWatched": 9,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 2,
+     "subscribersLost": 2,
+     "views": 111
+    }
+   },
+   "window_days": 35
   },
   "MONEY-SYSTEMS": {
-   "error": "invalid_grant: Bad Request",
-   "fix": "Re-issue in OAuth Playground with 'Use your own OAuth credentials' ticked (this client), copy the Refresh token (starts 1//) from Step 2",
-   "secret": "YT_ANALYTICS_REFRESH_MONEY_SYSTEMS",
-   "status": "TOKEN_NOT_A_REFRESH_TOKEN_FOR_THIS_CLIENT"
+   "channel_totals": {
+    "status": "OK",
+    "values": {
+     "subscriberCount": 1,
+     "videoCount": 30,
+     "viewCount": 238
+    }
+   },
+   "engaged_90d": {
+    "status": "OK",
+    "values": {
+     "engagedViews": 51
+    }
+   },
+   "retention_curves": {
+    "DTBRN0HOD6U": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "Egs755meJAI": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "HKOcXM-YUb8": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "X0J-aHtM4kw": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "XOYDrvx-HMI": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "_Ndn0a_wf7w": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    }
+   },
+   "status": "OK",
+   "videos": {
+    "0Ai9fvB5_5c": {
+     "averageViewDuration": 32,
+     "averageViewPercentage": 53.26,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "DTBRN0HOD6U": {
+     "averageViewDuration": 14,
+     "averageViewPercentage": 21.91,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 9
+    },
+    "Egs755meJAI": {
+     "averageViewDuration": 5,
+     "averageViewPercentage": 11.12,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 18
+    },
+    "Go0g-OHsGzE": {
+     "averageViewDuration": 6,
+     "averageViewPercentage": 8.66,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 4
+    },
+    "HKOcXM-YUb8": {
+     "averageViewDuration": 34,
+     "averageViewPercentage": 123.44,
+     "estimatedMinutesWatched": 6,
+     "likes": 1,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 104
+    },
+    "RBOJ6n9iPmg": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    },
+    "RsqCxW2l3PE": {
+     "averageViewDuration": 3,
+     "averageViewPercentage": 10.65,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 3
+    },
+    "TDjKpxv9iNo": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "UcRgt4ebQIw": {
+     "averageViewDuration": 5,
+     "averageViewPercentage": 11.35,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 6
+    },
+    "X0J-aHtM4kw": {
+     "averageViewDuration": 35,
+     "averageViewPercentage": 48.12,
+     "estimatedMinutesWatched": 2,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 11
+    },
+    "XOYDrvx-HMI": {
+     "averageViewDuration": 10,
+     "averageViewPercentage": 15.53,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 13
+    },
+    "_Ndn0a_wf7w": {
+     "averageViewDuration": 4,
+     "averageViewPercentage": 14.580000000000002,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 8
+    },
+    "fa8z2cfxx9Y": {
+     "averageViewDuration": 23,
+     "averageViewPercentage": 76.65,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 4
+    },
+    "ia8kPKF_Qjc": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "oUaNDUCckDs": {
+     "averageViewDuration": 0,
+     "averageViewPercentage": 0,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 1
+    },
+    "p5I0_oH2rRQ": {
+     "averageViewDuration": 3,
+     "averageViewPercentage": 4.74,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 2
+    },
+    "ty0MInIvIek": {
+     "averageViewDuration": 15,
+     "averageViewPercentage": 22.1,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    }
+   },
+   "window_90d": {
+    "status": "OK",
+    "values": {
+     "averageViewDuration": 18,
+     "averageViewPercentage": 36.11,
+     "comments": 5,
+     "estimatedMinutesWatched": 19,
+     "likes": 8,
+     "shares": 0,
+     "subscribersGained": 4,
+     "subscribersLost": 3,
+     "views": 222
+    }
+   },
+   "window_days": 35
   }
  },
- "collected_at": "2026-12-04T23:55:10Z",
+ "collected_at": "2026-12-05T00:08:26Z",
  "diagnostics": {
   "client_id": {
    "cleaned_length": 72,
@@ -150,7 +1584,6 @@
    "outer_whitespace": false,
    "wrapping_quotes": false
   },
-  "client_probe": "CLIENT_ACCEPTED",
   "client_secret": {
    "cleaned_length": 35,
    "format_ok": true,
@@ -159,66 +1592,58 @@
    "outer_whitespace": false,
    "wrapping_quotes": false
   },
-  "identical_refresh_tokens": [
-   [
-    "DAAS-TECH",
-    "DAAS-FINANCE",
-    "DAAS-BUSINESS",
-    "MONEY-SYSTEMS",
-    "DAAS-FACTS"
-   ]
-  ],
+  "identical_refresh_tokens": [],
   "refresh_tokens": {
    "DAAS-BUSINESS": {
-    "cleaned_length": 72,
+    "cleaned_length": 127,
     "inner_whitespace": false,
-    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
-    "length": 72,
+    "kind": "refresh_token",
+    "length": 127,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_DAAS_BUSINESS",
     "wrapping_quotes": false
    },
    "DAAS-FACTS": {
-    "cleaned_length": 72,
+    "cleaned_length": 127,
     "inner_whitespace": false,
-    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
-    "length": 72,
+    "kind": "refresh_token",
+    "length": 127,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_DAAS_FACTS",
     "wrapping_quotes": false
    },
    "DAAS-FINANCE": {
-    "cleaned_length": 72,
+    "cleaned_length": 127,
     "inner_whitespace": false,
-    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
-    "length": 72,
+    "kind": "refresh_token",
+    "length": 127,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_DAAS_FINANCE",
     "wrapping_quotes": false
    },
    "DAAS-LUXURY": {
-    "cleaned_length": 253,
+    "cleaned_length": 127,
     "inner_whitespace": false,
-    "kind": "ACCESS_TOKEN (expires in 1 hour; the refresh token is the other field)",
-    "length": 253,
+    "kind": "refresh_token",
+    "length": 127,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_DAAS_LUXURY",
     "wrapping_quotes": false
    },
    "DAAS-TECH": {
-    "cleaned_length": 72,
+    "cleaned_length": 127,
     "inner_whitespace": false,
-    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
-    "length": 72,
+    "kind": "refresh_token",
+    "length": 127,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_DAAS_TECH",
     "wrapping_quotes": false
    },
    "MONEY-SYSTEMS": {
-    "cleaned_length": 72,
+    "cleaned_length": 127,
     "inner_whitespace": false,
-    "kind": "CLIENT_CREDENTIAL (client id/secret pasted into a refresh-token secret)",
-    "length": 72,
+    "kind": "refresh_token",
+    "length": 127,
     "outer_whitespace": false,
     "secret": "YT_ANALYTICS_REFRESH_MONEY_SYSTEMS",
     "wrapping_quotes": false
