@@ -97,3 +97,12 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
   monthly minutes). Fix: bounded retry for transient read errors, still fail-closed on 4xx (PR #131).
 - REPORT.md: no exceptions, 20 verified publications, every channel covered to Sun Dec 6 or later, 0 free slots
   in 48 h, 24 unrendered scripts.
+
+## 2026-12-06 01:45 UTC (Claude scheduled operations run)
+- Publications: 40 verified with YouTube IDs, 12 in the last 24 h (2 per channel), 0 overdue. Analytics 6/6 (run 47574478915).
+- Render defects fixed (one fix each, regression tests, CI Verify, merged):
+  - PR #139: label-only timeline visuals crashed the renderer (FIN/LUX-20261204-002, run 47571624739). Both now render (run 47591563487).
+  - PR #141: caption safe zone measured by advance width, so an overhanging 'J' failed QA (TEC-20261204-002). FAC-20261204-001 narration was 49.5 s after the speed clamp, so its script went from 134 to 137 words.
+- Script supply: batch 32 (PR #140, 12 scripts, 2 per channel, sources fetched 2026-12-05, editorial 12/12 AUTO_PASS). Unrendered: 16.
+- Replenishment R-20261205-001: 4 rendered; reconcile O-20261205-004 scheduled them. All channels are covered through Tue Dec 08 PT with 0 free slots. REPORT.md exceptions: none.
+- Growth report and channel dashboard regenerated (c9a058f). E6: 0 MUSIC_DROPPED renders. Spend: $0.
