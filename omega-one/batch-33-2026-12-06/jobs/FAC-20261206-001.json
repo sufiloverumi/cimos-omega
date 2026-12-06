@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261206-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Earth Is Closest to the Sun in January. So Why Is It Cold?",
+  "title_candidates": [
+    "Earth Is Closest to the Sun in January. So Why Is It Cold?",
+    "Why Winter Happens When Earth Is Closest to the Sun",
+    "Perihelion: Earth Is 5 Million km Closer in January",
+    "Closest to the Sun in January: Why Distance Isn't Seasons"
+  ],
+  "description": "Earth is closest to the Sun in early January, about 5 million km closer than in July, yet it is winter up north because the axis tilt, not distance, sets the seasons. Sources: NASA APOD; EarthSky. Question for you: did you know Earth is closer to the Sun in winter?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Space",
+    "#Science",
+    "#Shorts"
+  ],
+  "tags": [
+    "perihelion",
+    "earth closest to the sun",
+    "why is winter cold",
+    "earth axis tilt",
+    "science facts"
+  ],
+  "script": "In early January, Earth is about 5 million kilometers closer to the Sun than in July. Earth's orbit is not a perfect circle. Its closest point, called perihelion, comes in early January. In 2025, NASA put Earth about 147 million kilometers from the Sun on January 4. At aphelion the July before, the distance was some 152 million kilometers. So why is January so cold up north? Because distance from the Sun does not set the seasons. The tilt of Earth's axis does. In January, the Northern Hemisphere leans away from the Sun, so sunlight arrives at a low angle and days are short. The Southern Hemisphere leans toward it and has summer. So when January feels endless, remember that Earth is about 5 million kilometers closer to the Sun. Follow DAAS Facts for more space surprises.",
+  "scenes": [
+    {
+      "text": "Closest to the Sun in January",
+      "visual_intent": "hook orbit",
+      "visual": {
+        "kind": "number",
+        "value": "5 million km",
+        "label": "closer to the Sun in January than in July"
+      }
+    },
+    {
+      "text": "The orbit is not a perfect circle",
+      "visual_intent": "orbit shape",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Perihelion",
+          "points": [
+            "early January"
+          ]
+        },
+        "right": {
+          "title": "Aphelion",
+          "points": [
+            "early July"
+          ]
+        }
+      }
+    },
+    {
+      "text": "147 vs 152 million km",
+      "visual_intent": "distances",
+      "visual": {
+        "kind": "bars",
+        "title": "Distance from the Sun (million km)",
+        "items": [
+          [
+            "Jan 4, 2025",
+            147
+          ],
+          [
+            "Jul 2024",
+            152
+          ]
+        ],
+        "unit": "million km",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "So why is January cold?",
+      "visual_intent": "question",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Closer to the Sun",
+          "Yet colder up north",
+          "Why?"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The tilt sets the seasons",
+      "visual_intent": "tilt",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Distance: not the cause",
+          "Axis tilt: the cause",
+          "Low Sun, short days"
+        ]
+      }
+    },
+    {
+      "text": "North leans away, south leans in",
+      "visual_intent": "hemispheres",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Northern Hemisphere",
+          "points": [
+            "winter in January"
+          ]
+        },
+        "right": {
+          "title": "Southern Hemisphere",
+          "points": [
+            "summer in January"
+          ]
+        }
+      }
+    },
+    {
+      "text": "5 million km closer, still winter",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "5 million km",
+        "label": "closer, and it is still winter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://science.nasa.gov/image-article/apod-2025-january-4-welcome-to-perihelion/",
+      "title": "NASA Astronomy Picture of the Day (January 4, 2025): Welcome to Perihelion",
+      "supports": "In 2025 perihelion was January 4 at 13:28 UTC; at perihelion the Earth was about 147 million kilometers from the Sun; at aphelion on the previous July 3 Earth was at its farthest distance, some 152 million kilometers away; distance from the Sun doesn't determine Earth's seasons.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "title": "EarthSky: Earth at perihelion, closest to sun, in early January",
+      "supports": "Earth is closest to the sun every year in early January (for 2027, January 3 at 2:33 UTC, 147,104,598 km); in early January we're about 3% closer to the sun than in early July; the tilt of our world's axis with respect to our orbit causes the seasons, and Earth's distance from the sun isn't the cause of the seasons.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is earth closest to the sun in january"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-fac-20261206-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Perihelion falls in early January every year; most Shorts state the fact, ours gives NASA's two distances and the tilt explanation in one minute.",
+    "hook": "In early January, Earth is about 5 million kilometers closer to the Sun than in July.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Closest to the Sun in January'",
+    "cta": "Follow DAAS Facts for more space surprises.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts versus question endings.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 84,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

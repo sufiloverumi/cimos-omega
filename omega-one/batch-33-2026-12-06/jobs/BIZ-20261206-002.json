@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261206-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Can You Deduct Client Gifts? Only $25 Each",
+  "title_candidates": [
+    "Can You Deduct Client Gifts? Only $25 Each",
+    "Business Gift Deduction: The $25 IRS Limit",
+    "Holiday Client Gifts: Why Only $25 Is Deductible",
+    "The IRS Rule for Business Gifts"
+  ],
+  "description": "Business gift deduction: the IRS limits it to $25 per recipient per tax year, so a $200 client gift yields a $25 deduction. General information, not tax advice. Example is hypothetical. Source: IRS FAQ (Publication 463). Question for you: do you give clients holiday gifts?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Taxes",
+    "#Shorts"
+  ],
+  "tags": [
+    "business gift deduction",
+    "client gifts tax deduction",
+    "25 dollar gift limit irs",
+    "holiday business gifts",
+    "small business taxes"
+  ],
+  "script": "Give a client a $200 holiday gift, and the IRS lets you deduct only $25, not $200. The rule: a business can deduct no more than $25 of business gifts to each person during the tax year. If you and your spouse both give gifts to the same person, you count as one taxpayer. Incidental costs such as engraving, packing or shipping don't count toward the $25, if they don't add substantial value. Items costing $4 or less with your business name permanently engraved, handed out regularly, aren't counted. And an item that could be a gift or entertainment is generally treated as entertainment, which can't be deducted. Keep records of the purpose, amount and date. So before buying that $200 client gift, remember only $25 of it is deductible. Follow DAAS Business for more year-end tax rules.",
+  "scenes": [
+    {
+      "text": "$200 gift, $25 deduction",
+      "visual_intent": "hook gift",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Gift cost",
+          "points": [
+            "$200"
+          ]
+        },
+        "right": {
+          "title": "Deductible",
+          "points": [
+            "$25"
+          ]
+        }
+      }
+    },
+    {
+      "text": "$25 per person per year",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "number",
+        "value": "$25",
+        "label": "deductible per recipient per tax year"
+      }
+    },
+    {
+      "text": "Spouses count as one",
+      "visual_intent": "spouse",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "You give a gift",
+          "Your spouse gives a gift",
+          "One $25 limit"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Engraving, packing, shipping",
+      "visual_intent": "incidental",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Engraving",
+          "Packing",
+          "Shipping: outside the $25"
+        ]
+      }
+    },
+    {
+      "text": "$4 branded items: not counted",
+      "visual_intent": "promo",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "$4 or less",
+          "Name permanently engraved",
+          "Handed out regularly"
+        ]
+      }
+    },
+    {
+      "text": "Gift or entertainment? Entertainment",
+      "visual_intent": "entertainment",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Gift",
+          "points": [
+            "up to $25"
+          ]
+        },
+        "right": {
+          "title": "Entertainment",
+          "points": [
+            "not deductible"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Keep the records",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Business purpose",
+          "Amount",
+          "Date"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/faqs/small-business-self-employed-other-business/income-expenses/income-expenses-8",
+      "title": "IRS FAQ: Are business gifts deductible? (Publication 463, Travel, Gift, and Car Expenses)",
+      "supports": "You deduct no more than $25 of the cost of business gifts you give directly or indirectly to each person during your tax year; if you and your spouse both give gifts to the same person, both of you are treated as one taxpayer; incidental costs such as engraving, packing or shipping aren't included in the $25 limit if they don't add substantial value to the gift; gifts costing $4 or less that have your business name permanently engraved and which you distribute on a regular basis are not considered; any item that could be considered either a gift or entertainment is generally considered entertainment and cannot be deducted; keep records of the business purpose, the amount and date of the gift.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://blog.turbotax.intuit.com/work/holiday-gift-giving-and-tax-deductions-for-business-gifts-15579/",
+      "title": "TurboTax: Holiday gift giving and tax deductions for business gifts",
+      "supports": "The business gift deduction limitation is $25 per recipient per year; the $25 limitation does not include incidental costs such as gift-wrapping, shipping and handling, or engraving.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "business gift deduction limit"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-biz-20261206-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Peak holiday client-gift season; few Shorts explain the spouse, incidental-cost and $4 rules alongside the $25 cap.",
+    "hook": "Give a client a $200 holiday gift, and the IRS lets you deduct only $25, not $200.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$200 gift, $25 deduction'",
+    "cta": "Follow DAAS Business for more year-end tax rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

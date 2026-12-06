@@ -1,0 +1,326 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "What XO Means on Cognac: At Least 10 Years",
+      "title_candidates": [
+        "Cognac VS, VSOP and XO: The Minimum Ages Behind the Letters",
+        "What XO Means on Cognac: At Least 10 Years",
+        "Cognac Grades: Why the Youngest Spirit Sets the Label",
+        "Cognac Labels Decoded"
+      ],
+      "script": "On a cognac label, the letters XO describe the youngest spirit in the bottle. A cognac grade is set by the youngest eau-de-vie in the blend, not the oldest. The trade body, the BNIC, tracks age through a system of counts. Cognac cannot be sold before it has aged at least two years, in oak. VS means at least 2 years. VSOP, at least 4. Napoléon, at least 6. Since April 2018, XO requires at least 10 years, up from six, and a newer grade, XXO, covers cognac aged 14 years or more. A blend may contain much older spirits, but the grade only promises the minimum. So when you buy an XO, the age on its label is a floor, set by the youngest spirit in the bottle. Follow DAAS Luxury for more labels decoded.",
+      "scenes": [
+        {
+          "text": "XO: the youngest spirit decides",
+          "visual_intent": "hook label",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cognac label",
+              "Letters XO",
+              "Youngest spirit decides"
+            ]
+          }
+        },
+        {
+          "text": "Youngest, not oldest",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Sets the grade",
+              "points": [
+                "youngest eau-de-vie"
+              ]
+            },
+            "right": {
+              "title": "Does not",
+              "points": [
+                "the oldest in the blend"
+              ]
+            }
+          }
+        },
+        {
+          "text": "BNIC tracks age in counts",
+          "visual_intent": "bnic",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Distilled",
+              "Aged in oak",
+              "Counted by the BNIC"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "VS 2, VSOP 4, Napoléon 6",
+          "visual_intent": "grades",
+          "visual": {
+            "kind": "bars",
+            "title": "Minimum age (years)",
+            "items": [
+              [
+                "VS",
+                2
+              ],
+              [
+                "VSOP",
+                4
+              ],
+              [
+                "Napoléon",
+                6
+              ],
+              [
+                "XO",
+                10
+              ],
+              [
+                "XXO",
+                14
+              ]
+            ],
+            "unit": "years",
+            "highlight": 3
+          }
+        },
+        {
+          "text": "XO: 10 years since 2018",
+          "visual_intent": "change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "XO before April 2018",
+              "points": [
+                "6 years"
+              ]
+            },
+            "right": {
+              "title": "XO since April 2018",
+              "points": [
+                "10 years"
+              ]
+            }
+          }
+        },
+        {
+          "text": "XXO: 14 years or more",
+          "visual_intent": "xxo",
+          "visual": {
+            "kind": "number",
+            "value": "14 years",
+            "label": "minimum for XXO"
+          }
+        },
+        {
+          "text": "The label is a floor",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Minimum age",
+              "Youngest spirit",
+              "Older may be blended in"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cognac.com/learn/cognac-ages-designations/",
+          "title": "Cognac.com: Cognac ages and designations",
+          "supports": "A grade is set by the youngest eau-de-vie in the blend, not the oldest; the BNIC tracks age through a system of counts (comptes) and checks ages; cognac cannot be sold before it has aged at least two years, without interruption and only in oak; minimum ages: VS 2 years, VSOP 4 years, Napoléon 6 years, XO 10 years, XXO 14 years; 2018: from 1 April the XO minimum rises from six to ten years, and the XXO term is added for cognac aged 14 years or more.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://www.diffordsguide.com/bws/1261/cognac/quality-age-classifications",
+          "title": "Difford's Guide: Cognac quality and age classifications",
+          "supports": "The BNIC monitors and certifies the age of cognacs using the comptes system; an eau-de-vie must spend a minimum of 2 years ageing before it can be termed cognac; the youngest eau-de-vie in a Napoléon blend must have been aged at least 6 years in oak; designations are based on the length of ageing of the youngest eau-de-vie in the blend.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "primary_query": "cognac vs vsop xo",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Cognac",
+        "#Spirits",
+        "#Shorts"
+      ],
+      "tags": [
+        "cognac vs vsop xo",
+        "what does xo mean cognac",
+        "cognac age",
+        "cognac labels",
+        "luxury spirits"
+      ],
+      "description": "Cognac VS, VSOP and XO: minimum ages of 2, 4 and (since April 2018) 10 years, set by the youngest eau-de-vie in the blend; XXO means 14 years or more. Sources: Cognac.com; Difford's Guide. Enjoy responsibly. Question for you: which cognac grade have you tried?",
+      "factors": [
+        78,
+        80,
+        74,
+        76,
+        76,
+        70,
+        86
+      ],
+      "rationale": "Spirits are a top December gift; most cognac videos stop at VS/VSOP/XO, ours adds the 2018 XO change, XXO and the youngest-spirit rule.",
+      "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury."
+    },
+    {
+      "n": 2,
+      "title": "Lab-Grown Diamonds: Can Ads Call Them Diamonds?",
+      "title_candidates": [
+        "Lab-Grown Diamonds: Can Ads Call Them Diamonds?",
+        "Lab-Grown vs Mined Diamonds: What the FTC Requires",
+        "Lab-Grown Diamond Labels: The FTC Jewelry Guides",
+        "Lab Diamonds and the Law"
+      ],
+      "script": "In US jewelry ads, a lab-grown diamond can be called a diamond, as long as its origin is made clear. The Federal Trade Commission updated its Jewelry Guides in July 2018. They cover jewelry made with mined, laboratory-created and simulated diamonds. For a lab-made stone, the Guides call for an equally conspicuous word right before the name, such as laboratory-grown, laboratory-created, or the maker's name plus created. Simulated stones, which only imitate a diamond, get words such as imitation or simulated. In 2019, FTC staff warned that an ad calling some stones cultured could create a false impression they were mined. So when a listing says diamond, read the word that comes right before it. Would you choose a mined or a lab-grown stone? Follow DAAS Luxury for more on how luxury is labelled.",
+      "scenes": [
+        {
+          "text": "Lab-grown: still a diamond?",
+          "visual_intent": "hook label",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Mined diamond",
+              "points": [
+                "from the earth"
+              ]
+            },
+            "right": {
+              "title": "Lab-grown diamond",
+              "points": [
+                "origin disclosed"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FTC Jewelry Guides, July 2018",
+          "visual_intent": "guides",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal Trade Commission",
+              "Jewelry Guides",
+              "Updated July 2018"
+            ]
+          }
+        },
+        {
+          "text": "Mined, lab-created, simulated",
+          "visual_intent": "scope",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Mined diamonds",
+              "Laboratory-created diamonds",
+              "Simulated diamonds"
+            ]
+          }
+        },
+        {
+          "text": "The word right before 'diamond'",
+          "visual_intent": "disclosure",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Laboratory-grown",
+              "Laboratory-created",
+              "[Maker]-created"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Simulated: imitation",
+          "visual_intent": "simulants",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Lab-grown",
+              "points": [
+                "a real diamond, disclosed"
+              ]
+            },
+            "right": {
+              "title": "Simulated",
+              "points": [
+                "imitation or simulated"
+              ]
+            }
+          }
+        },
+        {
+          "text": "2019: 'cultured' flagged",
+          "visual_intent": "warning",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "FTC warning letters",
+              "'Cultured' in an ad",
+              "Could imply mined"
+            ]
+          }
+        },
+        {
+          "text": "Read the word before 'diamond'",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Laboratory-grown",
+              "Laboratory-created",
+              "Imitation or simulated"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ftc.gov/business-guidance/blog/2019/04/warning-letters-re-mined-diamond-sellers-describe-products-accurately",
+          "title": "FTC Business Blog (April 2, 2019): Warning letters re: mined diamond sellers: Describe products accurately",
+          "supports": "In July 2018 the FTC issued updated Jewelry Guides, which cover jewelry made with mined, laboratory-created and simulated diamonds; consumers can choose simulated diamonds or diamonds created in a laboratory; for laboratory-created stones the name must be immediately preceded with equal conspicuousness by the word laboratory-grown, laboratory-created, [manufacturer name]-created or other word or phrase of like meaning, and simulated stones by imitation or simulated; in 2019 FTC staff sent warning letters, and one ad described some diamonds as cultured and others as lab grown, which could create a false impression in consumers' minds that the cultured diamonds are mined.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://www.jckonline.com/editorial-article/ftc-new-guides-jewelry-industry/",
+          "title": "JCK (July 25, 2018): FTC issues new Guides for jewelry industry",
+          "supports": "The July 2018 Guides still recommend the descriptions laboratory-created, laboratory-grown and [manufacturer-name]-created for lab-grown diamonds; the FTC removed the word natural from its description of a diamond; it still recommends against using the term cultured on its own.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "primary_query": "lab grown diamonds",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Diamonds",
+        "#Jewelry",
+        "#Shorts"
+      ],
+      "tags": [
+        "lab grown diamonds",
+        "lab grown vs mined diamonds",
+        "ftc jewelry guides",
+        "laboratory created diamond",
+        "diamond buying"
+      ],
+      "description": "Lab-grown diamonds: the FTC Jewelry Guides (updated July 2018) let ads call them diamonds only with a word such as laboratory-grown or laboratory-created right before it. Source: FTC. Question for you: would you choose a mined or a lab-grown stone?",
+      "factors": [
+        78,
+        80,
+        72,
+        76,
+        76,
+        70,
+        88
+      ],
+      "rationale": "Engagement-ring season peaks in December; most lab-grown videos debate price, ours explains the FTC disclosure rule buyers can check in any listing.",
+      "hypothesis": "A statement hook with a viewer-question ending earns more comments on Luxury."
+    }
+  ]
+}

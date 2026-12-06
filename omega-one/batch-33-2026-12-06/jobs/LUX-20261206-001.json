@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261206-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "What XO Means on Cognac: At Least 10 Years",
+  "title_candidates": [
+    "Cognac VS, VSOP and XO: The Minimum Ages Behind the Letters",
+    "What XO Means on Cognac: At Least 10 Years",
+    "Cognac Grades: Why the Youngest Spirit Sets the Label",
+    "Cognac Labels Decoded"
+  ],
+  "description": "Cognac VS, VSOP and XO: minimum ages of 2, 4 and (since April 2018) 10 years, set by the youngest eau-de-vie in the blend; XXO means 14 years or more. Sources: Cognac.com; Difford's Guide. Enjoy responsibly. Question for you: which cognac grade have you tried?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Cognac",
+    "#Spirits",
+    "#Shorts"
+  ],
+  "tags": [
+    "cognac vs vsop xo",
+    "what does xo mean cognac",
+    "cognac age",
+    "cognac labels",
+    "luxury spirits"
+  ],
+  "script": "On a cognac label, the letters XO describe the youngest spirit in the bottle. A cognac grade is set by the youngest eau-de-vie in the blend, not the oldest. The trade body, the BNIC, tracks age through a system of counts. Cognac cannot be sold before it has aged at least two years, in oak. VS means at least 2 years. VSOP, at least 4. Napoléon, at least 6. Since April 2018, XO requires at least 10 years, up from six, and a newer grade, XXO, covers cognac aged 14 years or more. A blend may contain much older spirits, but the grade only promises the minimum. So when you buy an XO, the age on its label is a floor, set by the youngest spirit in the bottle. Follow DAAS Luxury for more labels decoded.",
+  "scenes": [
+    {
+      "text": "XO: the youngest spirit decides",
+      "visual_intent": "hook label",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cognac label",
+          "Letters XO",
+          "Youngest spirit decides"
+        ]
+      }
+    },
+    {
+      "text": "Youngest, not oldest",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sets the grade",
+          "points": [
+            "youngest eau-de-vie"
+          ]
+        },
+        "right": {
+          "title": "Does not",
+          "points": [
+            "the oldest in the blend"
+          ]
+        }
+      }
+    },
+    {
+      "text": "BNIC tracks age in counts",
+      "visual_intent": "bnic",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Distilled",
+          "Aged in oak",
+          "Counted by the BNIC"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "VS 2, VSOP 4, Napoléon 6",
+      "visual_intent": "grades",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum age (years)",
+        "items": [
+          [
+            "VS",
+            2
+          ],
+          [
+            "VSOP",
+            4
+          ],
+          [
+            "Napoléon",
+            6
+          ],
+          [
+            "XO",
+            10
+          ],
+          [
+            "XXO",
+            14
+          ]
+        ],
+        "unit": "years",
+        "highlight": 3
+      }
+    },
+    {
+      "text": "XO: 10 years since 2018",
+      "visual_intent": "change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "XO before April 2018",
+          "points": [
+            "6 years"
+          ]
+        },
+        "right": {
+          "title": "XO since April 2018",
+          "points": [
+            "10 years"
+          ]
+        }
+      }
+    },
+    {
+      "text": "XXO: 14 years or more",
+      "visual_intent": "xxo",
+      "visual": {
+        "kind": "number",
+        "value": "14 years",
+        "label": "minimum for XXO"
+      }
+    },
+    {
+      "text": "The label is a floor",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Minimum age",
+          "Youngest spirit",
+          "Older may be blended in"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cognac.com/learn/cognac-ages-designations/",
+      "title": "Cognac.com: Cognac ages and designations",
+      "supports": "A grade is set by the youngest eau-de-vie in the blend, not the oldest; the BNIC tracks age through a system of counts (comptes) and checks ages; cognac cannot be sold before it has aged at least two years, without interruption and only in oak; minimum ages: VS 2 years, VSOP 4 years, Napoléon 6 years, XO 10 years, XXO 14 years; 2018: from 1 April the XO minimum rises from six to ten years, and the XXO term is added for cognac aged 14 years or more.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.diffordsguide.com/bws/1261/cognac/quality-age-classifications",
+      "title": "Difford's Guide: Cognac quality and age classifications",
+      "supports": "The BNIC monitors and certifies the age of cognacs using the comptes system; an eau-de-vie must spend a minimum of 2 years ageing before it can be termed cognac; the youngest eau-de-vie in a Napoléon blend must have been aged at least 6 years in oak; designations are based on the length of ageing of the youngest eau-de-vie in the blend.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "cognac vs vsop xo"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-lux-20261206-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Spirits are a top December gift; most cognac videos stop at VS/VSOP/XO, ours adds the 2018 XO change, XXO and the youngest-spirit rule.",
+    "hook": "On a cognac label, the letters XO describe the youngest spirit in the bottle.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'XO: the youngest spirit decides'",
+    "cta": "Follow DAAS Luxury for more labels decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 76,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

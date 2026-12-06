@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261206-002",
+  "channel_key": "DAAS-TECH",
+  "title": "11 Million Smart TVs Tracked: What the FTC Found",
+  "title_candidates": [
+    "Smart TV Tracking: The $2.2 Million VIZIO Case",
+    "Is Your Smart TV Watching What You Watch?",
+    "11 Million Smart TVs Tracked: What the FTC Found",
+    "Smart TV Privacy: Why Your Viewing History Is Data"
+  ],
+  "description": "Smart TV tracking: in 2017 VIZIO paid $2.2 million to settle FTC and New Jersey charges that it collected second-by-second viewing data on 11 million TVs without consent. Source: FTC press release. Question for you: have you checked your TV's privacy settings?",
+  "hashtags": [
+    "#DAASTech",
+    "#Privacy",
+    "#SmartTV",
+    "#Shorts"
+  ],
+  "tags": [
+    "smart tv tracking",
+    "smart tv privacy settings",
+    "vizio ftc settlement",
+    "tv viewing data",
+    "privacy tips"
+  ],
+  "script": "In 2017, one TV maker paid $2.2 million over tracking what 11 million TVs showed. The Federal Trade Commission and the State of New Jersey said VIZIO had installed software on its smart TVs that captured second-by-second information about what was on screen. That included cable, streaming devices, DVDs and over-the-air broadcasts. Demographic details such as sex, age and income were appended to the data, which was sold to third parties. The FTC said this happened without viewers' knowledge or consent. Under the settlement, VIZIO had to prominently disclose its data collection and get viewers' affirmative express consent. The lesson: viewing history is data. Open your TV's privacy settings, read what viewing data it collects, and switch off anything you don't want shared. Follow DAAS Tech for more privacy settings worth checking.",
+  "scenes": [
+    {
+      "text": "$2.2 million, 11 million TVs",
+      "visual_intent": "hook settlement",
+      "visual": {
+        "kind": "number",
+        "value": "$2.2 million",
+        "label": "settlement over tracking 11 million TVs"
+      }
+    },
+    {
+      "text": "Second-by-second tracking",
+      "visual_intent": "tracking",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Smart TV software",
+          "Captures what's on screen",
+          "Second by second"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Every source on screen",
+      "visual_intent": "sources",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cable",
+          "Streaming devices",
+          "DVDs and broadcasts"
+        ]
+      }
+    },
+    {
+      "text": "Sex, age, income added",
+      "visual_intent": "demographics",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Viewing data",
+          "Demographics added",
+          "Sold to third parties"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Without knowledge or consent",
+      "visual_intent": "consent",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "no informed consent"
+          ]
+        },
+        "right": {
+          "title": "Settlement",
+          "points": [
+            "affirmative express consent"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Viewing history is data",
+      "visual_intent": "lesson",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Smart TVs can collect it",
+          "It can be shared",
+          "Settings control it"
+        ]
+      }
+    },
+    {
+      "text": "Check your TV's privacy settings",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Open privacy settings",
+          "Read what is collected",
+          "Switch off sharing"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it-collected-viewing-histories-11-million",
+      "title": "FTC press release (February 6, 2017): VIZIO to Pay $2.2 Million to FTC, State of New Jersey to Settle Charges It Collected Viewing Histories on 11 Million Smart Televisions without Users' Consent",
+      "supports": "VIZIO agreed to pay $2.2 million to settle charges by the FTC and the New Jersey Attorney General that it installed software on its TVs to collect viewing data on 11 million consumer TVs without consumers' knowledge or consent; the software captured second-by-second information about video displayed, including from cable, broadband, set-top boxes, DVDs, over-the-air broadcasts and streaming devices; VIZIO facilitated appending demographic information such as sex, age and income and sold the data to third parties; the order requires VIZIO to prominently disclose and obtain affirmative express consent for its data collection and sharing practices.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://fortune.com/2017/02/06/vizio-smart-tv-ftc-fine/",
+      "title": "Fortune (Feb. 6, 2017): Vizio smart TV FTC fine",
+      "supports": "Vizio must pay a $2.2 million fine, with the New Jersey Attorney General, to settle charges it misled the public; its software tracked the viewing habits of some 11 million Internet-connected TV sets.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "smart tv tracking"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-tec-20261206-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "New TVs are a top holiday purchase; most smart-TV privacy videos are general, ours uses the documented FTC case with its exact figures.",
+    "hook": "In 2017, one TV maker paid $2.2 million over tracking what 11 million TVs showed.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$2.2 million, 11 million TVs'",
+    "cta": "Follow DAAS Tech for more privacy settings worth checking.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a payoff ending earns more 24 h views on Tech than question endings.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

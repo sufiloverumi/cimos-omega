@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261206-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Lab-Grown Diamonds: Can Ads Call Them Diamonds?",
+  "title_candidates": [
+    "Lab-Grown Diamonds: Can Ads Call Them Diamonds?",
+    "Lab-Grown vs Mined Diamonds: What the FTC Requires",
+    "Lab-Grown Diamond Labels: The FTC Jewelry Guides",
+    "Lab Diamonds and the Law"
+  ],
+  "description": "Lab-grown diamonds: the FTC Jewelry Guides (updated July 2018) let ads call them diamonds only with a word such as laboratory-grown or laboratory-created right before it. Source: FTC. Question for you: would you choose a mined or a lab-grown stone?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds",
+    "#Jewelry",
+    "#Shorts"
+  ],
+  "tags": [
+    "lab grown diamonds",
+    "lab grown vs mined diamonds",
+    "ftc jewelry guides",
+    "laboratory created diamond",
+    "diamond buying"
+  ],
+  "script": "In US jewelry ads, a lab-grown diamond can be called a diamond, as long as its origin is made clear. The Federal Trade Commission updated its Jewelry Guides in July 2018. They cover jewelry made with mined, laboratory-created and simulated diamonds. For a lab-made stone, the Guides call for an equally conspicuous word right before the name, such as laboratory-grown, laboratory-created, or the maker's name plus created. Simulated stones, which only imitate a diamond, get words such as imitation or simulated. In 2019, FTC staff warned that an ad calling some stones cultured could create a false impression they were mined. So when a listing says diamond, read the word that comes right before it. Would you choose a mined or a lab-grown stone? Follow DAAS Luxury for more on how luxury is labelled.",
+  "scenes": [
+    {
+      "text": "Lab-grown: still a diamond?",
+      "visual_intent": "hook label",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Mined diamond",
+          "points": [
+            "from the earth"
+          ]
+        },
+        "right": {
+          "title": "Lab-grown diamond",
+          "points": [
+            "origin disclosed"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FTC Jewelry Guides, July 2018",
+      "visual_intent": "guides",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal Trade Commission",
+          "Jewelry Guides",
+          "Updated July 2018"
+        ]
+      }
+    },
+    {
+      "text": "Mined, lab-created, simulated",
+      "visual_intent": "scope",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Mined diamonds",
+          "Laboratory-created diamonds",
+          "Simulated diamonds"
+        ]
+      }
+    },
+    {
+      "text": "The word right before 'diamond'",
+      "visual_intent": "disclosure",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Laboratory-grown",
+          "Laboratory-created",
+          "[Maker]-created"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Simulated: imitation",
+      "visual_intent": "simulants",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Lab-grown",
+          "points": [
+            "a real diamond, disclosed"
+          ]
+        },
+        "right": {
+          "title": "Simulated",
+          "points": [
+            "imitation or simulated"
+          ]
+        }
+      }
+    },
+    {
+      "text": "2019: 'cultured' flagged",
+      "visual_intent": "warning",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "FTC warning letters",
+          "'Cultured' in an ad",
+          "Could imply mined"
+        ]
+      }
+    },
+    {
+      "text": "Read the word before 'diamond'",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Laboratory-grown",
+          "Laboratory-created",
+          "Imitation or simulated"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/blog/2019/04/warning-letters-re-mined-diamond-sellers-describe-products-accurately",
+      "title": "FTC Business Blog (April 2, 2019): Warning letters re: mined diamond sellers: Describe products accurately",
+      "supports": "In July 2018 the FTC issued updated Jewelry Guides, which cover jewelry made with mined, laboratory-created and simulated diamonds; consumers can choose simulated diamonds or diamonds created in a laboratory; for laboratory-created stones the name must be immediately preceded with equal conspicuousness by the word laboratory-grown, laboratory-created, [manufacturer name]-created or other word or phrase of like meaning, and simulated stones by imitation or simulated; in 2019 FTC staff sent warning letters, and one ad described some diamonds as cultured and others as lab grown, which could create a false impression in consumers' minds that the cultured diamonds are mined.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.jckonline.com/editorial-article/ftc-new-guides-jewelry-industry/",
+      "title": "JCK (July 25, 2018): FTC issues new Guides for jewelry industry",
+      "supports": "The July 2018 Guides still recommend the descriptions laboratory-created, laboratory-grown and [manufacturer-name]-created for lab-grown diamonds; the FTC removed the word natural from its description of a diamond; it still recommends against using the term cultured on its own.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "lab grown diamonds"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-lux-20261206-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Engagement-ring season peaks in December; most lab-grown videos debate price, ours explains the FTC disclosure rule buyers can check in any listing.",
+    "hook": "In US jewelry ads, a lab-grown diamond can be called a diamond, as long as its origin is made clear.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Lab-grown: still a diamond?'",
+    "cta": "Follow DAAS Luxury for more on how luxury is labelled.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook with a viewer-question ending earns more comments on Luxury.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 76,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

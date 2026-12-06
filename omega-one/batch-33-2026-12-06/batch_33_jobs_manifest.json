@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_33",
+  "created": "2026-12-06",
+  "source_manifest": "original Claude scripts in omega-one/batch-33-2026-12-06/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings on 2026-12-06 had no measured winner yet. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "LUX-20261206-001",
+      "draft_id": "claude-batch33-lux-20261206-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "What XO Means on Cognac: At Least 10 Years",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.7,
+      "script_sha256": "57ecbc5d47e4deb9e42d4c1f24ac22e07cf293841e4ff44c14f345cc660f1745",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261206-001",
+      "draft_id": "claude-batch33-tec-20261206-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Fake QR Codes on Parking Meters: The FTC Warning",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "3a42f6c3a2d5fa4aba4f3bae298bfb5a3ec471a7d702b78336d64a9597f2c110",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261206-002",
+      "draft_id": "claude-batch33-fin-20261206-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Saver's Credit: Up to $1,000 for Retirement Savers",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "856a73d70ee1d50d8491f4e9aef3f868f56f67191b3edfdf52a4a3c4691381c6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261206-002",
+      "draft_id": "claude-batch33-biz-20261206-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Can You Deduct Client Gifts? Only $25 Each",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "12630f2ebd9ac6086116142ca2705f9e8cef66d957b0720978d0c53972f5baa4",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261206-001",
+      "draft_id": "claude-batch33-mon-20261206-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Do Gift Cards Expire? Not for at Least 5 Years",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "a6b86e7c3ca0d3c7f1e520000c243a2fe8f639909999956bf00da780fec8c8f5",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261206-001",
+      "draft_id": "claude-batch33-fac-20261206-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Earth Is Closest to the Sun in January. So Why Is It Cold?",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 77.0,
+      "script_sha256": "7cbfd14d36908e4015e00d64109ebafbd3117d88770c5a2822a30258991b0e31",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261206-002",
+      "draft_id": "claude-batch33-lux-20261206-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Lab-Grown Diamonds: Can Ads Call Them Diamonds?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "3c63b4209ae849d1f17b1e0dd52707848ae4a29bdb75f10ab10c9e3abfc788c9",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261206-002",
+      "draft_id": "claude-batch33-tec-20261206-002",
+      "channel_key": "DAAS-TECH",
+      "title": "11 Million Smart TVs Tracked: What the FTC Found",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "5c1cac87d76e38d48ab8f8137199160790817934bf3516a74f4ed188358569e9",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261206-001",
+      "draft_id": "claude-batch33-fin-20261206-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "I Bond Rules: $10,000 a Year, 1-Year Lock, 3-Month Penalty",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "45d17c0fcb61f6c8e75fb85019a1c78eb676194f140591fc681d75c1d6a4c5cd",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261206-001",
+      "draft_id": "claude-batch33-biz-20261206-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "IRS Mileage Rate 2026: Standard Rate or Actual Costs?",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "af9947e844bb3cb9ed85cc76c26c0520806a9a5e8b71b478b6bb726792cadf7c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261206-002",
+      "draft_id": "claude-batch33-mon-20261206-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Credit Card Dispute Deadline: 60 Days From the Bill",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.6,
+      "script_sha256": "34e81c1b25b2ae1993202ec5d3493c23e2bc0a1b795a227db6a071fc3628aeca",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261206-002",
+      "draft_id": "claude-batch33-fac-20261206-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Every Snowflake Has Six Sides: Blame the Water Molecule",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "bcfa703680ae0fb0c130df6dea10519105d9b65656b4474540085abd24003f82",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

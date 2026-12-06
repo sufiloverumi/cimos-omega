@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261206-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Saver's Credit: Up to $1,000 for Retirement Savers",
+  "title_candidates": [
+    "Saver's Credit Explained: Who Qualifies and How Much",
+    "Saver's Credit: Up to $1,000 for Retirement Savers",
+    "The IRS Saver's Credit: 50%, 20% or 10%",
+    "Retirement Savings Credit: The IRS Rules"
+  ],
+  "description": "Saver's Credit: the IRS credit is 50%, 20% or 10% of up to $2,000 of retirement contributions ($4,000 joint), so up to $1,000 ($2,000 joint). Education only, not investment advice. Source: IRS. Question for you: had you heard of the Saver's Credit before?",
+  "hashtags": [
+    "#DAASFinance",
+    "#Taxes",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "savers credit",
+    "retirement savings contributions credit",
+    "tax credit retirement",
+    "irs savers credit",
+    "tax tips"
+  ],
+  "script": "If you qualify but miss the Saver's Credit, you lose up to $1,000 off your tax bill. The IRS calls it the Retirement Savings Contributions Credit. It rewards contributions to an IRA or a workplace plan. Up to $2,000 of contributions count, or $4,000 if married filing jointly. The credit is 50%, 20% or 10% of that amount, depending on your adjusted gross income. So the maximum is $1,000, or $2,000 jointly. To qualify, you must be 18 or older, not a student, and not claimed as a dependent on another person's return. The income limits are set in an IRS table, so check the current one. This is education, not investment advice. If you qualify, claiming the Saver's Credit keeps up to $1,000 off your tax bill. Follow DAAS Finance for more tax credits explained.",
+  "scenes": [
+    {
+      "text": "Saver's Credit: up to $1,000",
+      "visual_intent": "hook credit",
+      "visual": {
+        "kind": "number",
+        "value": "$1,000",
+        "label": "maximum Saver's Credit ($2,000 joint)"
+      }
+    },
+    {
+      "text": "Retirement Savings Contributions Credit",
+      "visual_intent": "name",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS tax credit",
+          "IRA contributions",
+          "Workplace plan contributions"
+        ]
+      }
+    },
+    {
+      "text": "Up to $2,000 counts ($4,000 joint)",
+      "visual_intent": "base",
+      "visual": {
+        "kind": "bars",
+        "title": "Contributions that count",
+        "items": [
+          [
+            "Single",
+            2000
+          ],
+          [
+            "Married filing jointly",
+            4000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "50%, 20% or 10%",
+      "visual_intent": "rate",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$2,000 x 50% = $1,000",
+          "rate depends on adjusted gross income"
+        ]
+      }
+    },
+    {
+      "text": "Who qualifies",
+      "visual_intent": "eligibility",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Age 18 or older",
+          "Not a student",
+          "Not claimed as a dependent"
+        ]
+      }
+    },
+    {
+      "text": "Check the current IRS table",
+      "visual_intent": "limits",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Find your AGI",
+          "Check the IRS table",
+          "50%, 20%, 10% or 0%"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Up to $1,000 off your tax bill",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Contribute",
+          "Check eligibility",
+          "Education, not advice"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-savings-contributions-credit-savers-credit",
+      "title": "IRS: Retirement Savings Contributions Credit (Saver's Credit)",
+      "supports": "The maximum contribution amount that may qualify for the credit is $2,000 ($4,000 if married filing jointly), making the maximum credit $1,000 ($2,000 if married filing jointly); the amount of the credit is 50%, 20% or 10% of contributions depending on adjusted gross income, per the IRS table; you are eligible if you are age 18 or older, not claimed as a dependent on another person's return, and not a student.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://irs.gov/newsroom/save-for-retirement-now-get-a-tax-credit-later-savers-credit-can-help-low-and-moderate-income-taxpayers-save-more-in-2025",
+      "title": "IRS IR-2024-298 (Nov. 25, 2024): Saver's Credit can help low- and moderate-income taxpayers save more in 2025",
+      "supports": "The Saver's Credit is worth up to $1,000 ($2,000 for married couples) on the first $2,000 ($4,000 if married filing jointly) of contributions; eligible taxpayers are age 18 or older, not claimed as a dependent on another person's return, and not a full-time student.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "savers credit"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-fin-20261206-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Year-end retirement contributions and tax season ahead; most videos skip the eligibility tests, ours gives the IRS percentages and the three qualifying conditions.",
+    "hook": "If you qualify but miss the Saver's Credit, you lose up to $1,000 off your tax bill.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Saver's Credit: up to $1,000'",
+    "cta": "Follow DAAS Finance for more tax credits explained.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Finance.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 74,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

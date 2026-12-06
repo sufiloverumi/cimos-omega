@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261206-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Fake QR Codes on Parking Meters: The FTC Warning",
+  "title_candidates": [
+    "QR Code Scams: Check the Link Before You Scan",
+    "Fake QR Codes on Parking Meters: The FTC Warning",
+    "Is That QR Code a Scam? How to Check",
+    "QR Code Scam Stickers: What the FTC Says to Do"
+  ],
+  "description": "QR code scams: fake stickers on parking meters and codes in texts or emails lead to fake login pages or malware. The FTC says inspect the link first. Source: FTC consumer alert. Question for you: have you ever seen a QR code sticker that looked off?",
+  "hashtags": [
+    "#DAASTech",
+    "#Scams",
+    "#CyberSecurity",
+    "#Shorts"
+  ],
+  "tags": [
+    "qr code scam",
+    "parking meter qr code scam",
+    "quishing",
+    "ftc scam alert",
+    "cybersecurity tips"
+  ],
+  "script": "That QR code on a parking meter could be a scam sticker covering the real one. The Federal Trade Commission warned about this in December 2023. Scammers also send codes by text or email, with an urgent story: a missed package, an account problem, or a password reset. Scan it, and you may land on a fake site that captures your login, or install malware. The FTC's advice: if you see a QR code in an unexpected place, inspect the web address before you open it, and watch for misspellings. Don't scan codes in messages you weren't expecting. Keep your phone updated, and use strong passwords and multi-factor authentication. Before you pay at a parking meter, check that the QR code is not a scam sticker. Follow DAAS Tech for more scam warning signs.",
+  "scenes": [
+    {
+      "text": "A QR scam on a parking meter",
+      "visual_intent": "hook sticker",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Real code",
+          "points": [
+            "the meter's own"
+          ]
+        },
+        "right": {
+          "title": "Scam sticker",
+          "points": [
+            "covers the real one"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FTC warning, December 2023",
+      "visual_intent": "ftc",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal Trade Commission",
+          "December 2023",
+          "QR code scams"
+        ]
+      }
+    },
+    {
+      "text": "Stickers, texts and emails",
+      "visual_intent": "channels",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Stickers over real codes",
+          "Codes in texts",
+          "Codes in emails"
+        ]
+      }
+    },
+    {
+      "text": "Always urgent",
+      "visual_intent": "pretexts",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Missed package",
+          "Account problem",
+          "Password reset"
+        ]
+      }
+    },
+    {
+      "text": "Fake site or malware",
+      "visual_intent": "harm",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Scan the code",
+          "Fake login page",
+          "Login stolen"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Inspect the link first",
+      "visual_intent": "advice",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Read the web address",
+          "Watch for misspellings",
+          "Skip unexpected codes"
+        ]
+      }
+    },
+    {
+      "text": "Update, strong passwords, MFA",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Update your phone",
+          "Strong passwords",
+          "Multi-factor authentication"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information",
+      "title": "FTC Consumer Alert (December 6, 2023): Scammers hide harmful links in QR codes to steal your information",
+      "supports": "There are reports of scammers covering up QR codes on parking meters with a QR code of their own; scammers also send QR codes by text or email; they lie that they couldn't deliver your package, that there is a problem with your account, or that suspicious activity requires a password reset, to create a sense of urgency; the code can lead to a spoofed site that captures your login or install malware; if you see a QR code in an unexpected place, inspect the URL before you open it and look for misspellings; don't scan a QR code in an email or text message you weren't expecting; update your phone's operating system and protect accounts with strong passwords and multi-factor authentication.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.cnbc.com/2023/12/07/qr-codes-may-be-a-gateway-to-identity-theft-ftc-warns.html",
+      "title": "CNBC (Dec. 7, 2023): QR codes may be a gateway to identity theft, FTC warns",
+      "supports": "The FTC warned that some criminals cover up the QR codes on parking meters with a code of their own, or say a package couldn't be delivered; advice: inspect URLs, don't scan a QR code in an unexpected message, use strong passwords and multifactor authentication, keep the phone updated.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "qr code scam"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-tec-20261206-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Holiday shopping and travel season; most QR scam videos are generic, ours shows the FTC's three concrete checks and the parking-meter example.",
+    "hook": "That QR code on a parking meter could be a scam sticker covering the real one.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'A QR scam on a parking meter'",
+    "cta": "Follow DAAS Tech for more scam warning signs.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 78,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
