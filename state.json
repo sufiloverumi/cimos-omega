@@ -1,22 +1,19 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-06T23:27:41Z",
+  "generated_at": "2026-12-06T23:27:43Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "32c8ca48d8beef67f643c4dfe25092ab21fffe0f",
+    "ledger_parent_commit": "854a52210fbe601e796ad51c2a4eeb7f09a3a659",
     "production_ledger_sha256": "102fc8a78f1e7b1fd72241bec7b69a6e4851285951beebca01ebe2f6dd337850",
-    "publish_ledger_sha256": "21518fa5f5efba512b2cef67c510fa78c64d1faa1f5666bab863a5ebc8f1168b"
+    "publish_ledger_sha256": "c586b2f8a036574b6e3fc604390256baaa51a4b0291203cab894fb657f1245d0"
   },
   "counts": {
     "PLANNED": 17,
     "PUBLISHED": 52,
     "RETIRED": 8,
-    "SCHEDULED": 32,
-    "SCHEDULING": 1
+    "SCHEDULED": 33
   },
-  "unpublished_reserve_by_channel": {
-    "DAAS-TECH": 1
-  },
+  "unpublished_reserve_by_channel": {},
   "free_slots_next_48h_by_channel": {
     "DAAS-LUXURY": 0,
     "DAAS-TECH": 0,
@@ -1218,15 +1215,16 @@
     {
       "content_id": "TEC-20261205-001",
       "channel_key": "DAAS-TECH",
-      "stage": "SCHEDULING",
+      "stage": "SCHEDULED",
       "run_id": "47704230943",
       "media_sha256": "9e74fd2fc38516baf5f8c2e52e5b4321a1a9f1befd6b9a9f17f7f9a4c10ec65e",
       "produced_at": "2026-12-06T21:40:39+00:00",
       "approved_by": "policy:editorial-v2",
       "approved_at": "2026-12-06T23:26:26.272750+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261205-001/9e74fd2fc385/video.mp4",
+      "buffer_post_id": "6b15ef6fe73672f5f7ce748a",
       "due_at": "2026-12-09T14:00:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
       "content_id": "TEC-20261205-002",
