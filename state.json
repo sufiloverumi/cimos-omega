@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-06T11:25:28Z",
+  "generated_at": "2026-12-06T11:25:54Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "46c3b8dbe9e3eb563d690a49b902a710c5bb4c5d",
-    "production_ledger_sha256": "a3567738cf8766242dc596231b85b510b7550141932507d7eb3794ea181f291d",
+    "ledger_parent_commit": "6749a159fc8f8398721ec451c7c8aa1ab52cc538",
+    "production_ledger_sha256": "9f5849abe47fd1b9e01fcfe0645be5e30f84547f38ee79c3481f7cdd46fa02e1",
     "publish_ledger_sha256": "f69fcad6ed13726d4dfee3bf3c1ed4c096d1bd13adb51187b6e7c30e12ce9db5"
   },
   "counts": {
-    "DELIVERED": 2,
+    "DELIVERED": 3,
     "PLANNED": 10,
-    "PRODUCED": 4,
+    "PRODUCED": 3,
     "PUBLISHED": 43,
     "RETIRED": 8,
     "SCHEDULED": 31
@@ -1341,11 +1341,14 @@
     {
       "content_id": "MON-20261204-002",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "47633338290",
       "media_sha256": "f4be9391a21987a19189bac025a7ca748fa8be1741014ae781fefa5d53d0fd83",
       "produced_at": "2026-12-06T09:42:14+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v2",
+      "approved_at": "2026-12-06T11:25:44.160196+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261204-002/f4be9391a219/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "MON-20261205-001",
