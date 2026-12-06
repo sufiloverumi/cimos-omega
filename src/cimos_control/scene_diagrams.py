@@ -8,6 +8,7 @@ A scene may carry an optional structured "visual" object. When present it replac
   {"kind": "flow",      "steps": ["Evaporate", "Vapor moves", "Condense", "Wick returns"], "loop": true}
   {"kind": "compare",   "left": {"title": "Password", "points": [...]}, "right": {"title": "Passkey", "points": [...]}}
   {"kind": "timeline",  "segments": [["Inventory", 30], ["Collect", 20], ["Pay suppliers", -15]], "total": "35 days"}
+  {"kind": "timeline",  "segments": ["January", "Mid-year", "Year-end deadline"]}   (ordered phases, equal widths, no day counts)
   {"kind": "checklist", "items": ["...", "..."]}
 
 Layout: the diagram occupies the upper panel (y 170-1020); the caption layer is placed in a fixed band from y 1130 (inside the
@@ -58,7 +59,18 @@ def validate_visual(v: object) -> list[str]:
         p.append("VISUAL_FORMULA_MAX_3_LINES")
     if k == "timeline" and v.get("segments") and not 2 <= len(v["segments"]) <= 4:
         p.append("VISUAL_TIMELINE_NEED_2_TO_4")
+    if k == "timeline" and v.get("segments") and _timeline_mode(v["segments"]) is None:
+        p.append("VISUAL_TIMELINE_SEGMENTS_ALL_[label,number]_OR_ALL_LABELS")
     return p
+
+
+def _timeline_mode(segs) -> str | None:
+    """'span' for [label, signed days] pairs, 'phase' for plain labels, None for anything else (mixed/malformed)."""
+    if all(isinstance(s, (list, tuple)) and len(s) == 2 and isinstance(s[1], (int, float)) and not isinstance(s[1], bool) for s in segs):
+        return "span"
+    if all(isinstance(s, str) and s.strip() for s in segs):
+        return "phase"
+    return None
 
 
 def _fit(d: ImageDraw.ImageDraw, text: str, max_w: int, start: int, bold: bool = True, min_size: int = 26):
@@ -179,6 +191,8 @@ def _compare(d, v, ink, accent, light):
 
 
 def _timeline(d, v, ink, accent, light):
+    if _timeline_mode(v["segments"]) == "phase":
+        return _phases(d, v, ink, accent, light)
     segs = v["segments"]; total = sum(abs(s[1]) for s in segs) or 1
     x, y0, y1 = M, TOP + 300, TOP + 420
     span = W - 2 * M
@@ -195,6 +209,24 @@ def _timeline(d, v, ink, accent, light):
         x += w
     if v.get("total"):
         _center(d, TOP + 120, "= " + v["total"], _fit(d, "= " + v["total"], W - 2 * M, 96), accent)
+
+
+def _phases(d, v, ink, accent, light):
+    """Ordered phases on one bar: equal widths, step number inside, label below (no invented durations)."""
+    segs = v["segments"]; n = len(segs)
+    x, y0, y1 = M, TOP + 300, TOP + 420
+    w = (W - 2 * M) / n
+    nf = font(44, True)
+    for i, label in enumerate(segs):
+        d.rounded_rectangle((x, y0, x + w - 6, y1), radius=18, fill=accent if i == n - 1 else light, outline=ink, width=3)
+        num = str(i + 1)
+        d.text((x + (w - 6 - d.textlength(num, font=nf)) / 2, y0 + 34), num, font=nf, fill=(20, 20, 20))
+        lf2, lines = _fit_block(d, str(label), max(120, w - 10), 34, 3)
+        for j, ln in enumerate(lines):
+            d.text((x + 4, y1 + 22 + j * (lf2.size + 6)), ln, font=lf2, fill=ink)
+        x += w
+    if v.get("total"):
+        _center(d, TOP + 120, v["total"], _fit(d, v["total"], W - 2 * M, 96), accent)
 
 
 def _checklist(d, v, ink, accent, light):
