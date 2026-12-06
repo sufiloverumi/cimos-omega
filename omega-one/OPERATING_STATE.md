@@ -106,3 +106,9 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Script supply: batch 32 (PR #140, 12 scripts, 2 per channel, sources fetched 2026-12-05, editorial 12/12 AUTO_PASS). Unrendered: 16.
 - Replenishment R-20261205-001: 4 rendered; reconcile O-20261205-004 scheduled them. All channels are covered through Tue Dec 08 PT with 0 free slots. REPORT.md exceptions: none.
 - Growth report and channel dashboard regenerated (c9a058f). E6: 0 MUSIC_DROPPED renders. Spend: $0.
+
+## 2026-12-06 13:30 UTC (Claude scheduled operations run)
+- Publications: 46 verified with YouTube IDs, 12 in the last 24 h (2 per channel), 0 overdue. Analytics 6/6 (run 47574478915).
+- Only exception: LOW SCRIPTS (10 unrendered). Batch 33 (PR #142, 12 scripts, 2 per channel, sources fetched 2026-12-06, editorial 12/12 AUTO_PASS, CI Verify 47652014218). Unrendered: 22.
+- Render R-20261205-001 failures (TEC-20261204-002, FAC-20261204-001) were already fixed by PR #141; no open failures. Ops and render crons fired on schedule (47623059105, 47633338290).
+- All channels covered through Tue Dec 08 PT or later with 0 free slots in 48 h. Spend: $0.
