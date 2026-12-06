@@ -550,6 +550,13 @@
       "policy": "editorial-v2",
       "released": true,
       "run_id": "47582193439"
+    },
+    "TEC-20261204-002": {
+      "at": "2026-12-06T11:26:22Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47643610517"
     }
   },
   "ops_requests": {
@@ -3612,6 +3619,30 @@
       "stage": "DELIVERED",
       "title": "Missed Delivery Text? Don't Click: The Package Scam",
       "verified_sha256": "13d6e11351742c0856568267c0e90620b7698e960bacf3c8a7d79434e787337e"
+    },
+    "TEC-20261204-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 17c077b5e2489a221b76a30002212566869f2d3cfafcec4c046dfbef11b35244",
+      "approved_at": "2026-12-06T11:26:12.184078+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "afe16fd71e08f5eea2e577d5963cb57f6d6f0f26536d2fba26b13e1ff4633c0d",
+      "bytes": 3833788,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "47643610517",
+      "delivered_at": "2026-12-06T11:26:22Z",
+      "description": "Juice jacking warnings versus what security experts actually see, and four cheap ways to charge safely in public. Sources: Sophos; AARP; NPR. Question for you: do you use public USB chargers when you travel?\n\n#DAASTech #CyberSecurity #TechTips #Shorts",
+      "duration_s": 54.33,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261204-002/afe16fd71e08/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261204-002/afe16fd71e08/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47643610517",
+      "stage": "DELIVERED",
+      "title": "Juice Jacking: Is Public USB Charging Really Dangerous?",
+      "verified_sha256": "afe16fd71e08f5eea2e577d5963cb57f6d6f0f26536d2fba26b13e1ff4633c0d"
     }
   },
   "requests": {
