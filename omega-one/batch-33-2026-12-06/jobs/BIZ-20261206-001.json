@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261206-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "IRS Mileage Rate 2026: Standard Rate or Actual Costs?",
+  "title_candidates": [
+    "2026 Mileage Rate: 72.5 Cents per Business Mile",
+    "IRS Mileage Rate 2026: Standard Rate or Actual Costs?",
+    "Business Mileage Deduction 2026: The First-Year Rule",
+    "The 2026 Standard Mileage Rate"
+  ],
+  "description": "2026 mileage rate: the IRS business rate is 72.5 cents per mile, so 10,000 miles is $7,250, and owned vehicles must use it in the first year to keep the option. General information, not tax advice. Example is hypothetical. Source: IRS IR-2025-128. Question for you: which method does your business use?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Taxes",
+    "#Shorts"
+  ],
+  "tags": [
+    "2026 mileage rate",
+    "irs standard mileage rate",
+    "business mileage deduction",
+    "small business taxes",
+    "vehicle expenses"
+  ],
+  "script": "Every business mile you drive in 2026 can be deducted at 72.5 cents under the IRS standard rate. That is up 2.5 cents from 2025. The rate covers a car, van, pickup or panel truck. For example, 10,000 business miles at 72.5 cents comes to $7,250. Using the standard rate is optional. You can instead calculate your actual vehicle costs. But there is a timing rule. For a vehicle you own, you must choose the standard rate in the first year it is available for business use. In later years, you can pick either method. Leased vehicles keep it for the entire lease. Charity driving is 14 cents a mile, and medical driving 20.5 cents. General information, not tax advice. Which method does your business use? Follow DAAS Business for more tax rules owners can use.",
+  "scenes": [
+    {
+      "text": "2026: 72.5 cents per business mile",
+      "visual_intent": "hook rate",
+      "visual": {
+        "kind": "number",
+        "value": "72.5¢",
+        "label": "per business mile in 2026"
+      }
+    },
+    {
+      "text": "Up 2.5 cents from 2025",
+      "visual_intent": "change",
+      "visual": {
+        "kind": "bars",
+        "title": "Business rate (cents per mile)",
+        "items": [
+          [
+            "2025",
+            70
+          ],
+          [
+            "2026",
+            72.5
+          ]
+        ],
+        "unit": "¢",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "10,000 miles = $7,250",
+      "visual_intent": "example",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "10,000 miles x $0.725 = $7,250",
+          "hypothetical example"
+        ]
+      }
+    },
+    {
+      "text": "Standard rate or actual costs",
+      "visual_intent": "choice",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Standard rate",
+          "points": [
+            "72.5 cents a mile"
+          ]
+        },
+        "right": {
+          "title": "Actual costs",
+          "points": [
+            "your real vehicle costs"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Choose it in year one",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Owned vehicle",
+          "Standard rate in first year",
+          "Either method later"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Leased: keep it all lease",
+      "visual_intent": "lease",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Lease + standard rate",
+          "Keep it for the lease",
+          "Including renewals"
+        ]
+      }
+    },
+    {
+      "text": "Charity 14¢, medical 20.5¢",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "bars",
+        "title": "2026 rates (cents per mile)",
+        "items": [
+          [
+            "Charity",
+            14
+          ],
+          [
+            "Medical",
+            20.5
+          ],
+          [
+            "Business",
+            72.5
+          ]
+        ],
+        "unit": "¢",
+        "highlight": 2
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents",
+      "title": "IRS IR-2025-128 (Dec. 29, 2025): IRS sets 2026 business standard mileage rate at 72.5 cents per mile, up 2.5 cents",
+      "supports": "Beginning Jan. 1, 2026, the standard mileage rates for the use of a car, van, pickup or panel truck are 72.5 cents per mile driven for business use, up 2.5 cents from 2025 (70 cents); 20.5 cents per mile for medical purposes; 14 cents per mile driven in service of charitable organizations; use of the standard mileage rates is optional and taxpayers may instead calculate the actual costs of using their vehicle; for a vehicle they own, taxpayers must choose the standard rate in the first year the automobile is available for business use, then in later years can choose the standard rate or actual expenses; leased vehicles must use that method for the entire lease period, including renewals; Notice 2026-10.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.journalofaccountancy.com/news/2026/jan/business-standard-mileage-rate-increases-for-2026/",
+      "title": "Journal of Accountancy (Jan. 2, 2026): Business standard mileage rate increases for 2026",
+      "supports": "The 2026 business standard mileage rate is 72.5 cents per mile, up 2.5 cents from 2025; medical 20.5 cents; charitable 14 cents; Notice 2026-10.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "2026 mileage rate"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-biz-20261206-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Year-end mileage logs and January tax prep; most mileage videos give the rate only, ours adds a worked example and the first-year election rule.",
+    "hook": "Every business mile you drive in 2026 can be deducted at 72.5 cents under the IRS standard rate.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '2026: 72.5 cents per business mile'",
+    "cta": "Follow DAAS Business for more tax rules owners can use.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a viewer-question ending earns more comments on Business.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

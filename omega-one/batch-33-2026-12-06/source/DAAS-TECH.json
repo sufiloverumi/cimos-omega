@@ -1,0 +1,293 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Fake QR Codes on Parking Meters: The FTC Warning",
+      "title_candidates": [
+        "QR Code Scams: Check the Link Before You Scan",
+        "Fake QR Codes on Parking Meters: The FTC Warning",
+        "Is That QR Code a Scam? How to Check",
+        "QR Code Scam Stickers: What the FTC Says to Do"
+      ],
+      "script": "That QR code on a parking meter could be a scam sticker covering the real one. The Federal Trade Commission warned about this in December 2023. Scammers also send codes by text or email, with an urgent story: a missed package, an account problem, or a password reset. Scan it, and you may land on a fake site that captures your login, or install malware. The FTC's advice: if you see a QR code in an unexpected place, inspect the web address before you open it, and watch for misspellings. Don't scan codes in messages you weren't expecting. Keep your phone updated, and use strong passwords and multi-factor authentication. Before you pay at a parking meter, check that the QR code is not a scam sticker. Follow DAAS Tech for more scam warning signs.",
+      "scenes": [
+        {
+          "text": "A QR scam on a parking meter",
+          "visual_intent": "hook sticker",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Real code",
+              "points": [
+                "the meter's own"
+              ]
+            },
+            "right": {
+              "title": "Scam sticker",
+              "points": [
+                "covers the real one"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FTC warning, December 2023",
+          "visual_intent": "ftc",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal Trade Commission",
+              "December 2023",
+              "QR code scams"
+            ]
+          }
+        },
+        {
+          "text": "Stickers, texts and emails",
+          "visual_intent": "channels",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Stickers over real codes",
+              "Codes in texts",
+              "Codes in emails"
+            ]
+          }
+        },
+        {
+          "text": "Always urgent",
+          "visual_intent": "pretexts",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Missed package",
+              "Account problem",
+              "Password reset"
+            ]
+          }
+        },
+        {
+          "text": "Fake site or malware",
+          "visual_intent": "harm",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Scan the code",
+              "Fake login page",
+              "Login stolen"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Inspect the link first",
+          "visual_intent": "advice",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Read the web address",
+              "Watch for misspellings",
+              "Skip unexpected codes"
+            ]
+          }
+        },
+        {
+          "text": "Update, strong passwords, MFA",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Update your phone",
+              "Strong passwords",
+              "Multi-factor authentication"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information",
+          "title": "FTC Consumer Alert (December 6, 2023): Scammers hide harmful links in QR codes to steal your information",
+          "supports": "There are reports of scammers covering up QR codes on parking meters with a QR code of their own; scammers also send QR codes by text or email; they lie that they couldn't deliver your package, that there is a problem with your account, or that suspicious activity requires a password reset, to create a sense of urgency; the code can lead to a spoofed site that captures your login or install malware; if you see a QR code in an unexpected place, inspect the URL before you open it and look for misspellings; don't scan a QR code in an email or text message you weren't expecting; update your phone's operating system and protect accounts with strong passwords and multi-factor authentication.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://www.cnbc.com/2023/12/07/qr-codes-may-be-a-gateway-to-identity-theft-ftc-warns.html",
+          "title": "CNBC (Dec. 7, 2023): QR codes may be a gateway to identity theft, FTC warns",
+          "supports": "The FTC warned that some criminals cover up the QR codes on parking meters with a code of their own, or say a package couldn't be delivered; advice: inspect URLs, don't scan a QR code in an unexpected message, use strong passwords and multifactor authentication, keep the phone updated.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "primary_query": "qr code scam",
+      "hashtags": [
+        "#DAASTech",
+        "#Scams",
+        "#CyberSecurity",
+        "#Shorts"
+      ],
+      "tags": [
+        "qr code scam",
+        "parking meter qr code scam",
+        "quishing",
+        "ftc scam alert",
+        "cybersecurity tips"
+      ],
+      "description": "QR code scams: fake stickers on parking meters and codes in texts or emails lead to fake login pages or malware. The FTC says inspect the link first. Source: FTC consumer alert. Question for you: have you ever seen a QR code sticker that looked off?",
+      "factors": [
+        82,
+        80,
+        74,
+        72,
+        78,
+        70,
+        88
+      ],
+      "rationale": "Holiday shopping and travel season; most QR scam videos are generic, ours shows the FTC's three concrete checks and the parking-meter example.",
+      "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech."
+    },
+    {
+      "n": 2,
+      "title": "11 Million Smart TVs Tracked: What the FTC Found",
+      "title_candidates": [
+        "Smart TV Tracking: The $2.2 Million VIZIO Case",
+        "Is Your Smart TV Watching What You Watch?",
+        "11 Million Smart TVs Tracked: What the FTC Found",
+        "Smart TV Privacy: Why Your Viewing History Is Data"
+      ],
+      "script": "In 2017, one TV maker paid $2.2 million over tracking what 11 million TVs showed. The Federal Trade Commission and the State of New Jersey said VIZIO had installed software on its smart TVs that captured second-by-second information about what was on screen. That included cable, streaming devices, DVDs and over-the-air broadcasts. Demographic details such as sex, age and income were appended to the data, which was sold to third parties. The FTC said this happened without viewers' knowledge or consent. Under the settlement, VIZIO had to prominently disclose its data collection and get viewers' affirmative express consent. The lesson: viewing history is data. Open your TV's privacy settings, read what viewing data it collects, and switch off anything you don't want shared. Follow DAAS Tech for more privacy settings worth checking.",
+      "scenes": [
+        {
+          "text": "$2.2 million, 11 million TVs",
+          "visual_intent": "hook settlement",
+          "visual": {
+            "kind": "number",
+            "value": "$2.2 million",
+            "label": "settlement over tracking 11 million TVs"
+          }
+        },
+        {
+          "text": "Second-by-second tracking",
+          "visual_intent": "tracking",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Smart TV software",
+              "Captures what's on screen",
+              "Second by second"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Every source on screen",
+          "visual_intent": "sources",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cable",
+              "Streaming devices",
+              "DVDs and broadcasts"
+            ]
+          }
+        },
+        {
+          "text": "Sex, age, income added",
+          "visual_intent": "demographics",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Viewing data",
+              "Demographics added",
+              "Sold to third parties"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Without knowledge or consent",
+          "visual_intent": "consent",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "no informed consent"
+              ]
+            },
+            "right": {
+              "title": "Settlement",
+              "points": [
+                "affirmative express consent"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Viewing history is data",
+          "visual_intent": "lesson",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Smart TVs can collect it",
+              "It can be shared",
+              "Settings control it"
+            ]
+          }
+        },
+        {
+          "text": "Check your TV's privacy settings",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Open privacy settings",
+              "Read what is collected",
+              "Switch off sharing"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it-collected-viewing-histories-11-million",
+          "title": "FTC press release (February 6, 2017): VIZIO to Pay $2.2 Million to FTC, State of New Jersey to Settle Charges It Collected Viewing Histories on 11 Million Smart Televisions without Users' Consent",
+          "supports": "VIZIO agreed to pay $2.2 million to settle charges by the FTC and the New Jersey Attorney General that it installed software on its TVs to collect viewing data on 11 million consumer TVs without consumers' knowledge or consent; the software captured second-by-second information about video displayed, including from cable, broadband, set-top boxes, DVDs, over-the-air broadcasts and streaming devices; VIZIO facilitated appending demographic information such as sex, age and income and sold the data to third parties; the order requires VIZIO to prominently disclose and obtain affirmative express consent for its data collection and sharing practices.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://fortune.com/2017/02/06/vizio-smart-tv-ftc-fine/",
+          "title": "Fortune (Feb. 6, 2017): Vizio smart TV FTC fine",
+          "supports": "Vizio must pay a $2.2 million fine, with the New Jersey Attorney General, to settle charges it misled the public; its software tracked the viewing habits of some 11 million Internet-connected TV sets.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "primary_query": "smart tv tracking",
+      "hashtags": [
+        "#DAASTech",
+        "#Privacy",
+        "#SmartTV",
+        "#Shorts"
+      ],
+      "tags": [
+        "smart tv tracking",
+        "smart tv privacy settings",
+        "vizio ftc settlement",
+        "tv viewing data",
+        "privacy tips"
+      ],
+      "description": "Smart TV tracking: in 2017 VIZIO paid $2.2 million to settle FTC and New Jersey charges that it collected second-by-second viewing data on 11 million TVs without consent. Source: FTC press release. Question for you: have you checked your TV's privacy settings?",
+      "factors": [
+        78,
+        80,
+        72,
+        74,
+        78,
+        70,
+        88
+      ],
+      "rationale": "New TVs are a top holiday purchase; most smart-TV privacy videos are general, ours uses the documented FTC case with its exact figures.",
+      "hypothesis": "A number hook with a payoff ending earns more 24 h views on Tech than question endings."
+    }
+  ]
+}

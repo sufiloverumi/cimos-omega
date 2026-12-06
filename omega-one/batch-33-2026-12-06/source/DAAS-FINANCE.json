@@ -1,0 +1,308 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "I Bond Rules: $10,000 a Year, 1-Year Lock, 3-Month Penalty",
+      "title_candidates": [
+        "I Bonds: The $10,000 Limit and the Cash-Out Rule",
+        "I Bond Rules: $10,000 a Year, 1-Year Lock, 3-Month Penalty",
+        "How I Bonds Work: Limits and Penalties",
+        "I Bonds Explained by TreasuryDirect"
+      ],
+      "script": "You can buy at most $10,000 of electronic I bonds each calendar year. That cap comes from TreasuryDirect, the US Treasury's own site. Paper I bonds, bought with a tax refund, have a separate $5,000 limit. The minimum purchase for an electronic bond is $25. The interest rate combines a fixed rate with a semiannual inflation rate. Now the catch. You must hold an I bond for at least one year. Cash it before five years, and you forfeit the previous three months of interest. After five years, there is no penalty. A bond keeps earning for 30 years or until you cash it. So I bonds suit money you can leave alone for a while. This is education, not investment advice. Would a one-year lock fit your savings plan? Follow DAAS Finance for more savings rules explained.",
+      "scenes": [
+        {
+          "text": "I bonds: $10,000 a year",
+          "visual_intent": "hook limit",
+          "visual": {
+            "kind": "number",
+            "value": "$10,000",
+            "label": "electronic I bonds per calendar year"
+          }
+        },
+        {
+          "text": "Source: TreasuryDirect",
+          "visual_intent": "source",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "US Treasury",
+              "TreasuryDirect",
+              "Series I savings bonds"
+            ]
+          }
+        },
+        {
+          "text": "Paper bonds: $5,000 via tax refund",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "bars",
+            "title": "Yearly purchase limit",
+            "items": [
+              [
+                "Electronic",
+                10000
+              ],
+              [
+                "Paper (tax refund)",
+                5000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Fixed rate + inflation rate",
+          "visual_intent": "rate",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "fixed rate + semiannual inflation rate",
+              "minimum purchase $25"
+            ]
+          }
+        },
+        {
+          "text": "Hold at least 1 year",
+          "visual_intent": "lock",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Buy",
+              "Locked for 1 year",
+              "Can cash out"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Before 5 years: lose 3 months' interest",
+          "visual_intent": "penalty",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before 5 years",
+              "points": [
+                "forfeit 3 months of interest"
+              ]
+            },
+            "right": {
+              "title": "After 5 years",
+              "points": [
+                "no penalty"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Earns for up to 30 years",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "$10,000 yearly cap",
+              "1-year minimum",
+              "Education, not advice"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://treasurydirect.gov/indiv/products/prod_ibonds_glance.htm",
+          "title": "TreasuryDirect (US Department of the Treasury): I bonds at a glance",
+          "supports": "Maximum purchase per calendar year: electronic bonds $10,000, paper bonds $5,000 (bought with your tax refund); minimum purchase: electronic bond $25; minimum term of ownership: 1 year; before 5 years, forfeit interest from the previous 3 months; after 5 years, no penalty; interest-earning period: 30 years or until you cash them; I bonds have an annual interest rate derived from a fixed rate and a semiannual inflation rate.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://www.britannica.com/money/i-bonds-inflation-protection",
+          "title": "Britannica Money: I bonds and inflation protection",
+          "supports": "An individual can invest up to $10,000 in I bonds in a given year; you can't cash out before owning it for at least a year; cash out before five years and you lose your last three months of interest; you can keep the bond for up to 30 years; the rate combines a fixed rate and an inflation rate that changes every six months.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "primary_query": "i bonds limit",
+      "hashtags": [
+        "#DAASFinance",
+        "#IBonds",
+        "#Savings",
+        "#Shorts"
+      ],
+      "tags": [
+        "i bonds",
+        "i bond limit",
+        "i bond rules",
+        "treasurydirect",
+        "savings bonds"
+      ],
+      "description": "I bonds: up to $10,000 of electronic I bonds per calendar year, a 1-year minimum hold, and 3 months of interest forfeited if cashed before 5 years. Education only, not investment advice. Source: TreasuryDirect. Question for you: would a one-year lock fit your savings plan?",
+      "factors": [
+        80,
+        78,
+        72,
+        70,
+        82,
+        74,
+        88
+      ],
+      "rationale": "New calendar-year purchase limits reset in January; competitor videos chase the current rate, ours explains the limits and the cash-out penalty from TreasuryDirect.",
+      "hypothesis": "A number hook with a viewer-question ending earns more comments on Finance than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "Saver's Credit: Up to $1,000 for Retirement Savers",
+      "title_candidates": [
+        "Saver's Credit Explained: Who Qualifies and How Much",
+        "Saver's Credit: Up to $1,000 for Retirement Savers",
+        "The IRS Saver's Credit: 50%, 20% or 10%",
+        "Retirement Savings Credit: The IRS Rules"
+      ],
+      "script": "If you qualify but miss the Saver's Credit, you lose up to $1,000 off your tax bill. The IRS calls it the Retirement Savings Contributions Credit. It rewards contributions to an IRA or a workplace plan. Up to $2,000 of contributions count, or $4,000 if married filing jointly. The credit is 50%, 20% or 10% of that amount, depending on your adjusted gross income. So the maximum is $1,000, or $2,000 jointly. To qualify, you must be 18 or older, not a student, and not claimed as a dependent on another person's return. The income limits are set in an IRS table, so check the current one. This is education, not investment advice. If you qualify, claiming the Saver's Credit keeps up to $1,000 off your tax bill. Follow DAAS Finance for more tax credits explained.",
+      "scenes": [
+        {
+          "text": "Saver's Credit: up to $1,000",
+          "visual_intent": "hook credit",
+          "visual": {
+            "kind": "number",
+            "value": "$1,000",
+            "label": "maximum Saver's Credit ($2,000 joint)"
+          }
+        },
+        {
+          "text": "Retirement Savings Contributions Credit",
+          "visual_intent": "name",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS tax credit",
+              "IRA contributions",
+              "Workplace plan contributions"
+            ]
+          }
+        },
+        {
+          "text": "Up to $2,000 counts ($4,000 joint)",
+          "visual_intent": "base",
+          "visual": {
+            "kind": "bars",
+            "title": "Contributions that count",
+            "items": [
+              [
+                "Single",
+                2000
+              ],
+              [
+                "Married filing jointly",
+                4000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "50%, 20% or 10%",
+          "visual_intent": "rate",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$2,000 x 50% = $1,000",
+              "rate depends on adjusted gross income"
+            ]
+          }
+        },
+        {
+          "text": "Who qualifies",
+          "visual_intent": "eligibility",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Age 18 or older",
+              "Not a student",
+              "Not claimed as a dependent"
+            ]
+          }
+        },
+        {
+          "text": "Check the current IRS table",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Find your AGI",
+              "Check the IRS table",
+              "50%, 20%, 10% or 0%"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Up to $1,000 off your tax bill",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Contribute",
+              "Check eligibility",
+              "Education, not advice"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-savings-contributions-credit-savers-credit",
+          "title": "IRS: Retirement Savings Contributions Credit (Saver's Credit)",
+          "supports": "The maximum contribution amount that may qualify for the credit is $2,000 ($4,000 if married filing jointly), making the maximum credit $1,000 ($2,000 if married filing jointly); the amount of the credit is 50%, 20% or 10% of contributions depending on adjusted gross income, per the IRS table; you are eligible if you are age 18 or older, not claimed as a dependent on another person's return, and not a student.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://irs.gov/newsroom/save-for-retirement-now-get-a-tax-credit-later-savers-credit-can-help-low-and-moderate-income-taxpayers-save-more-in-2025",
+          "title": "IRS IR-2024-298 (Nov. 25, 2024): Saver's Credit can help low- and moderate-income taxpayers save more in 2025",
+          "supports": "The Saver's Credit is worth up to $1,000 ($2,000 for married couples) on the first $2,000 ($4,000 if married filing jointly) of contributions; eligible taxpayers are age 18 or older, not claimed as a dependent on another person's return, and not a full-time student.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "2000*0.5",
+          "states": 1000,
+          "what": "maximum credit: $2,000 of contributions at the 50% rate"
+        },
+        {
+          "expr": "4000*0.5",
+          "states": 2000,
+          "what": "maximum joint credit: $4,000 at the 50% rate"
+        }
+      ],
+      "primary_query": "savers credit",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "savers credit",
+        "retirement savings contributions credit",
+        "tax credit retirement",
+        "irs savers credit",
+        "tax tips"
+      ],
+      "description": "Saver's Credit: the IRS credit is 50%, 20% or 10% of up to $2,000 of retirement contributions ($4,000 joint), so up to $1,000 ($2,000 joint). Education only, not investment advice. Source: IRS. Question for you: had you heard of the Saver's Credit before?",
+      "factors": [
+        82,
+        78,
+        72,
+        72,
+        82,
+        74,
+        88
+      ],
+      "rationale": "Year-end retirement contributions and tax season ahead; most videos skip the eligibility tests, ours gives the IRS percentages and the three qualifying conditions.",
+      "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Finance."
+    }
+  ]
+}

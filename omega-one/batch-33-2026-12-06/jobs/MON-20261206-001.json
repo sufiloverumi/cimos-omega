@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261206-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Do Gift Cards Expire? Not for at Least 5 Years",
+  "title_candidates": [
+    "Do Gift Cards Expire? Not for at Least 5 Years",
+    "Gift Card Rules: 5-Year Expiry and 12-Month Fee Limit",
+    "Gift Card Fees and Expiry: The Federal Rules",
+    "Gift Card Expiration Law"
+  ],
+  "description": "Do gift cards expire? Federal law bars gift cards that expire in less than five years and limits inactivity fees for 12 months; reloadable prepaid cards are different. Education only. Source: CFPB. Question for you: do you have an unused gift card tucked away somewhere?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#GiftCards",
+    "#ConsumerRights",
+    "#Shorts"
+  ],
+  "tags": [
+    "do gift cards expire",
+    "gift card expiration law",
+    "gift card fees",
+    "cfpb gift cards",
+    "consumer rights"
+  ],
+  "script": "Gift card money doesn't vanish quickly: federal law bars cards that expire in under five years. The Consumer Financial Protection Bureau explains the rules. Under current federal law, a gift card cannot be sold that will expire in less than five years. If the card expires while money is still on it, a new card must be issued at no cost to you. Inactivity and service fees are limited too: gift cards cannot charge them for 12 months. The card should spell out what fees it charges, so read the fine print. Reloadable prepaid cards are different and may charge monthly fees right away. Your state may add more protection, so check the fees. Do you have an unused card tucked away somewhere? Follow The Money Systems for more consumer rights decoded.",
+  "scenes": [
+    {
+      "text": "Gift cards: at least 5 years",
+      "visual_intent": "hook expiry",
+      "visual": {
+        "kind": "number",
+        "value": "5 years",
+        "label": "minimum before a gift card can expire"
+      }
+    },
+    {
+      "text": "The CFPB explains",
+      "visual_intent": "source",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal law",
+          "Consumer Financial Protection Bureau",
+          "Gift card rules"
+        ]
+      }
+    },
+    {
+      "text": "Expired with money on it?",
+      "visual_intent": "replacement",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Card expires",
+          "Money still there",
+          "New card at no cost"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "No inactivity fees for 12 months",
+      "visual_intent": "fees",
+      "visual": {
+        "kind": "number",
+        "value": "12 months",
+        "label": "before inactivity or service fees"
+      }
+    },
+    {
+      "text": "Read the fine print",
+      "visual_intent": "disclosure",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fees spelled out",
+          "Expiry date shown",
+          "Read before buying"
+        ]
+      }
+    },
+    {
+      "text": "Reloadable prepaid cards differ",
+      "visual_intent": "prepaid",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Gift card",
+          "points": [
+            "5-year and 12-month rules"
+          ]
+        },
+        "right": {
+          "title": "Reloadable prepaid",
+          "points": [
+            "fees can start right away"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Check dates and fees",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Check the date",
+          "Check the fees",
+          "State law may add more"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/about-us/blog/giving-or-receiving-gift-cards-know-the-terms-and-avoid-surprises/",
+      "title": "CFPB blog: Giving or receiving gift cards? Know the terms and avoid surprises",
+      "supports": "Under current federal law, a gift card cannot be sold that will expire in less than five years (5); if funds are still available to you, a new card must be issued at no cost to you; federal rules say gift cards cannot charge inactivity or service charges for 12 months; gift cards should spell out what fees they charge, so read the fine print; reloadable prepaid cards are not covered by the gift card rules and the issuer might immediately start charging fees, like monthly service fees; your state may provide additional protections and rights.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20100323a.htm",
+      "title": "Federal Reserve press release (March 23, 2010): final rules restricting gift card fees and expiration dates",
+      "supports": "Gift card expiration must be at least five years after the date of issuance or after funds were last loaded; dormancy, inactivity and service fees are allowed only if the card has not been used for at least one year (12 months), no more than one such fee per month, with clear disclosure; effective August 22, 2010.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "do gift cards expire"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-mon-20261206-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Gift cards peak in December and January; most videos list tips, ours gives the two federal numbers and the prepaid-card exception from the CFPB.",
+    "hook": "Gift card money doesn't vanish quickly: federal law bars cards that expire in under five years.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Gift cards: at least 5 years'",
+    "cta": "Follow The Money Systems for more consumer rights decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a viewer-question ending earns more comments on Money Systems.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

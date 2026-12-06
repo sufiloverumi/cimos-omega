@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261206-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Credit Card Dispute Deadline: 60 Days From the Bill",
+  "title_candidates": [
+    "Credit Card Dispute Deadline: 60 Days From the Bill",
+    "How to Dispute a Credit Card Charge: The 60-Day Rule",
+    "Billing Error? The Fair Credit Billing Act Timeline",
+    "Credit Card Disputes Explained"
+  ],
+  "description": "Credit card dispute deadline: under the Fair Credit Billing Act your letter must reach the issuer within 60 days of the first bill with the error; the issuer acknowledges in 30 days and resolves in 90. Education only. Source: FTC. Question for you: have you ever disputed a card charge?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditCards",
+    "#ConsumerRights",
+    "#Shorts"
+  ],
+  "tags": [
+    "credit card dispute",
+    "fair credit billing act",
+    "billing error dispute",
+    "60 day dispute rule",
+    "credit card rights"
+  ],
+  "script": "A credit card billing error has a 60-day dispute deadline, and the clock starts with the bill. The Fair Credit Billing Act sets the rules, and the Federal Trade Commission explains them. Send a letter so it reaches the card issuer within 60 days after the first bill with the error was sent to you. Within 30 days, the issuer must acknowledge your complaint in writing. Within 90 days, it must resolve the dispute. Meanwhile, you can withhold payment on the disputed amount and related charges. For problems with goods, the purchase must have cost more than $5 and generally be made in your home state or within 100 miles of your billing address. Mark your calendar: the 60-day dispute deadline starts with the bill. Follow The Money Systems for more card rules decoded.",
+  "scenes": [
+    {
+      "text": "Billing error: 60-day deadline",
+      "visual_intent": "hook deadline",
+      "visual": {
+        "kind": "number",
+        "value": "60 days",
+        "label": "to dispute a credit card billing error"
+      }
+    },
+    {
+      "text": "Fair Credit Billing Act",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal law",
+          "Explained by the FTC",
+          "Covers billing errors"
+        ]
+      }
+    },
+    {
+      "text": "Write within 60 days",
+      "visual_intent": "letter",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "First bill with error",
+          "Your letter arrives",
+          "Within 60 days"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "30 days, then 90 days",
+      "visual_intent": "timeline",
+      "visual": {
+        "kind": "bars",
+        "title": "Issuer deadlines (days)",
+        "items": [
+          [
+            "Acknowledge",
+            30
+          ],
+          [
+            "Resolve",
+            90
+          ]
+        ],
+        "unit": "days",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Withhold the disputed amount",
+      "visual_intent": "withhold",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Disputed amount",
+          "Related charges",
+          "While it's investigated"
+        ]
+      }
+    },
+    {
+      "text": "Goods: over $5, within 100 miles",
+      "visual_intent": "goods",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cost more than $5",
+          "Home state or 100 miles",
+          "Try the seller first"
+        ]
+      }
+    },
+    {
+      "text": "The clock starts with the bill",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "60 days",
+        "label": "from the first bill with the error"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges",
+      "title": "FTC Consumer Advice: Using Credit Cards and Disputing Charges",
+      "supports": "Under the Fair Credit Billing Act, send your letter so that it reaches the issuer within 60 days after the first bill with the error was sent to you; within 30 days of getting your complaint the issuer must acknowledge it in writing; within 90 days of getting your complaint the issuer must resolve the dispute; you can withhold payment on the disputed amount and any finance and related charges; for disputes about the quality of goods or services, they must have cost more than $5 and you must have bought them in your home state or within 100 miles of your current billing address, and you must have tried to resolve the dispute with the seller first; in a few situations the dollar and distance limitations don't apply.",
+      "retrieved_on": "2026-12-06"
+    },
+    {
+      "url": "https://consumer.ftc.gov/sample-letter-disputing-credit-debit-card-charges",
+      "title": "FTC: Sample letter for disputing credit or debit card charges",
+      "supports": "You have to tell your card company about any error you're disputing within 60 days of when the first statement with the charge was sent to you; send the letter within 60 calendar days.",
+      "retrieved_on": "2026-12-06"
+    }
+  ],
+  "seo": {
+    "primary_query": "credit card dispute deadline"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch33-mon-20261206-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-06 (batch 33, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Post-holiday statements bring billing errors in January; most dispute videos skip the deadlines, ours gives all three FTC timelines.",
+    "hook": "A credit card billing error has a 60-day dispute deadline, and the clock starts with the bill.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Billing error: 60-day deadline'",
+    "cta": "Follow The Money Systems for more card rules decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-06); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-06): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

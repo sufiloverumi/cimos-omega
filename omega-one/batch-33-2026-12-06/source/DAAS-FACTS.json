@@ -1,0 +1,309 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Earth Is Closest to the Sun in January. So Why Is It Cold?",
+      "title_candidates": [
+        "Earth Is Closest to the Sun in January. So Why Is It Cold?",
+        "Why Winter Happens When Earth Is Closest to the Sun",
+        "Perihelion: Earth Is 5 Million km Closer in January",
+        "Closest to the Sun in January: Why Distance Isn't Seasons"
+      ],
+      "script": "In early January, Earth is about 5 million kilometers closer to the Sun than in July. Earth's orbit is not a perfect circle. Its closest point, called perihelion, comes in early January. In 2025, NASA put Earth about 147 million kilometers from the Sun on January 4. At aphelion the July before, the distance was some 152 million kilometers. So why is January so cold up north? Because distance from the Sun does not set the seasons. The tilt of Earth's axis does. In January, the Northern Hemisphere leans away from the Sun, so sunlight arrives at a low angle and days are short. The Southern Hemisphere leans toward it and has summer. So when January feels endless, remember that Earth is about 5 million kilometers closer to the Sun. Follow DAAS Facts for more space surprises.",
+      "scenes": [
+        {
+          "text": "Closest to the Sun in January",
+          "visual_intent": "hook orbit",
+          "visual": {
+            "kind": "number",
+            "value": "5 million km",
+            "label": "closer to the Sun in January than in July"
+          }
+        },
+        {
+          "text": "The orbit is not a perfect circle",
+          "visual_intent": "orbit shape",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Perihelion",
+              "points": [
+                "early January"
+              ]
+            },
+            "right": {
+              "title": "Aphelion",
+              "points": [
+                "early July"
+              ]
+            }
+          }
+        },
+        {
+          "text": "147 vs 152 million km",
+          "visual_intent": "distances",
+          "visual": {
+            "kind": "bars",
+            "title": "Distance from the Sun (million km)",
+            "items": [
+              [
+                "Jan 4, 2025",
+                147
+              ],
+              [
+                "Jul 2024",
+                152
+              ]
+            ],
+            "unit": "million km",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "So why is January cold?",
+          "visual_intent": "question",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Closer to the Sun",
+              "Yet colder up north",
+              "Why?"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The tilt sets the seasons",
+          "visual_intent": "tilt",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Distance: not the cause",
+              "Axis tilt: the cause",
+              "Low Sun, short days"
+            ]
+          }
+        },
+        {
+          "text": "North leans away, south leans in",
+          "visual_intent": "hemispheres",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Northern Hemisphere",
+              "points": [
+                "winter in January"
+              ]
+            },
+            "right": {
+              "title": "Southern Hemisphere",
+              "points": [
+                "summer in January"
+              ]
+            }
+          }
+        },
+        {
+          "text": "5 million km closer, still winter",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "5 million km",
+            "label": "closer, and it is still winter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/image-article/apod-2025-january-4-welcome-to-perihelion/",
+          "title": "NASA Astronomy Picture of the Day (January 4, 2025): Welcome to Perihelion",
+          "supports": "In 2025 perihelion was January 4 at 13:28 UTC; at perihelion the Earth was about 147 million kilometers from the Sun; at aphelion on the previous July 3 Earth was at its farthest distance, some 152 million kilometers away; distance from the Sun doesn't determine Earth's seasons.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+          "title": "EarthSky: Earth at perihelion, closest to sun, in early January",
+          "supports": "Earth is closest to the sun every year in early January (for 2027, January 3 at 2:33 UTC, 147,104,598 km); in early January we're about 3% closer to the sun than in early July; the tilt of our world's axis with respect to our orbit causes the seasons, and Earth's distance from the sun isn't the cause of the seasons.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "152-147",
+          "states": 5,
+          "what": "aphelion (July 2024) minus perihelion (January 2025) distance, million km"
+        }
+      ],
+      "primary_query": "why is earth closest to the sun in january",
+      "hashtags": [
+        "#DAASFacts",
+        "#Space",
+        "#Science",
+        "#Shorts"
+      ],
+      "tags": [
+        "perihelion",
+        "earth closest to the sun",
+        "why is winter cold",
+        "earth axis tilt",
+        "science facts"
+      ],
+      "description": "Earth is closest to the Sun in early January, about 5 million km closer than in July, yet it is winter up north because the axis tilt, not distance, sets the seasons. Sources: NASA APOD; EarthSky. Question for you: did you know Earth is closer to the Sun in winter?",
+      "factors": [
+        80,
+        84,
+        74,
+        72,
+        80,
+        62,
+        88
+      ],
+      "rationale": "Perihelion falls in early January every year; most Shorts state the fact, ours gives NASA's two distances and the tilt explanation in one minute.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts versus question endings."
+    },
+    {
+      "n": 2,
+      "title": "Why Every Snowflake Has Six Sides: Blame the Water Molecule",
+      "title_candidates": [
+        "Why Every Snowflake Has Six Sides: Blame the Water Molecule",
+        "Snowflakes Have Six Sides: The Molecule Behind It",
+        "Six-Sided Snowflakes: How Freezing Water Builds Them",
+        "Why Snowflakes Are Hexagons"
+      ],
+      "script": "No two snowflakes look alike, yet almost every one has six sides. The reason starts with water itself. Water molecules bond together in a tetrahedral shape, a four-sided pyramid. As water freezes, those units pack into a six-ring, or hexagonal, structure. The government science site SciJinks puts it simply: the crystal structure of frozen ice is six-sided, so an icy facet is six-sided as well. That is where a snowflake's symmetry comes from. So why are the patterns all different? Inside a cloud, temperature and moisture vary from place to place. Nearly imperceptible changes alter how the molecules condense onto the growing crystal. Each flake takes its own path down, so each one records a different history in its arms. Have you ever studied a snowflake on a dark glove? Follow DAAS Facts for more winter science.",
+      "scenes": [
+        {
+          "text": "Every snowflake: six sides",
+          "visual_intent": "hook snowflake",
+          "visual": {
+            "kind": "number",
+            "value": "6",
+            "label": "sides on almost every snowflake"
+          }
+        },
+        {
+          "text": "It starts with water",
+          "visual_intent": "molecule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Water molecules bond",
+              "Tetrahedral shape",
+              "Four-sided pyramid"
+            ]
+          }
+        },
+        {
+          "text": "Freezing makes a hexagon",
+          "visual_intent": "freezing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Liquid water",
+              "Molecules pack",
+              "Six-ring structure"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Six-sided ice, six-sided facets",
+          "visual_intent": "facet",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Ice crystal",
+              "points": [
+                "six-sided structure"
+              ]
+            },
+            "right": {
+              "title": "Snowflake",
+              "points": [
+                "six-sided symmetry"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Why patterns differ",
+          "visual_intent": "difference",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Temperature varies",
+              "Moisture varies",
+              "Molecules condense differently"
+            ]
+          }
+        },
+        {
+          "text": "Each flake, its own path",
+          "visual_intent": "path",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Forms in a cloud",
+              "Falls through new conditions",
+              "Unique arms"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Look closely on a dark glove",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Six sides",
+              "Different arms",
+              "Catch one and look"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://scijinks.gov/snowflakes",
+          "title": "SciJinks (NOAA/NASA): Snowflakes",
+          "supports": "The crystal structure of frozen ice is a six-sided shape, therefore an icy facet is six-sided as well; in ice crystals the shape mirrors the shape of the molecules forming the crystal, which is where the symmetry in a snowflake comes from; nearly imperceptible changes in temperature and the amount of water in the air change how the molecules act and how they condense; there are different temperatures and moisture levels in different parts of the cloud.",
+          "retrieved_on": "2026-12-06"
+        },
+        {
+          "url": "https://www.smithsonianmag.com/smart-news/snowflakes-may-have-different-designs-but-they-always-have-six-sides-172052136/",
+          "title": "Smithsonian Magazine: Snowflakes May Have Different Designs, But They Always Have Six Sides",
+          "supports": "Snowflakes' intricate patterns (almost) always have six sides because water molecules bonded together take on a tetrahedral (four-sided pyramid) shape; as the water freezes these tetrahedrons come closer together and crystallize into a six-ring or hexagonal structure; temperature shifts as the flake falls lend snowflakes their intricate patterns.",
+          "retrieved_on": "2026-12-06"
+        }
+      ],
+      "primary_query": "why do snowflakes have six sides",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Snow",
+        "#Shorts"
+      ],
+      "tags": [
+        "why snowflakes have six sides",
+        "snowflake science",
+        "hexagonal ice",
+        "winter science",
+        "science facts"
+      ],
+      "description": "Why snowflakes have six sides: frozen water forms a hexagonal crystal structure, and changing temperature and moisture in the cloud make every pattern different. Sources: SciJinks (NOAA/NASA); Smithsonian Magazine. Question for you: have you ever looked at a snowflake up close?",
+      "factors": [
+        80,
+        80,
+        76,
+        74,
+        76,
+        62,
+        88
+      ],
+      "rationale": "Peak winter search interest; many snowflake videos stop at 'no two are alike', ours links the six sides to the molecule and the differences to cloud conditions.",
+      "hypothesis": "A contrast hook with a viewer-question ending earns more comments than loop endings on Facts."
+    }
+  ]
+}
