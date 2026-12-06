@@ -24,11 +24,17 @@ def _font(size: int):
     return ImageFont.load_default(size)
 
 
+def _ink_w(d: ImageDraw.ImageDraw, text: str, font) -> float:
+    """Inked width: the glyph box, which can overhang the advance width (e.g. a leading 'J' has a negative left bearing)."""
+    l, _, r, _ = d.textbbox((0, 0), text, font=font)
+    return max(r, d.textlength(text, font=font)) - min(l, 0)
+
+
 def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[str]:
     lines, cur = [], ""
     for word in text.split():
         cand = (cur + " " + word).strip()
-        if cur and d.textlength(cand, font=font) > max_w:
+        if cur and _ink_w(d, cand, font) > max_w:
             lines.append(cur); cur = word
         else:
             cur = cand
@@ -49,7 +55,8 @@ def _caption(out_png: Path, text: str, top: int | None = None) -> bool:
     d.rectangle((SAFE_X - 20, y - 24, 1080 - SAFE_X + 20, y + h + 8), fill=(0, 0, 0, 255))
     ok = True
     for ln in lines:
-        x = (1080 - d.textlength(ln, font=font)) / 2
+        bl, _, br, _ = d.textbbox((0, 0), ln, font=font)
+        x = (1080 - (br - bl)) / 2 - bl      # centre the inked box, not the advance width, so overhanging glyphs stay inside
         l, t, r, b = d.textbbox((x, y), ln, font=font)
         ok = ok and l >= SAFE_X and r <= 1080 - SAFE_X and t >= SAFE_TOP and b <= SAFE_BOTTOM
         d.text((x, y), ln, font=font, fill=(255, 255, 255, 255))

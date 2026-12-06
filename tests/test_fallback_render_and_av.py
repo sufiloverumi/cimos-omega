@@ -81,3 +81,27 @@ def test_caption_safe_zone_is_measured_not_assumed(tmp_path):
     from cimos_control import fallback_render as fr
     assert fr._caption(tmp_path / "ok.png", "Real return: about 2%") is True
     assert fr._caption(tmp_path / "bad.png", "Supercalifragilisticexpialidocious-unbreakable-token") is False
+
+
+def test_overhanging_first_glyph_stays_in_safe_zone(tmp_path):
+    """Regression (run 47591563487, TEC-20261204-002 FAILED_QA): 'Juice jacking: real risk or rare?' wrapped by advance
+    width; the leading 'J' overhangs left, so its glyph box sat at x=87.95 < SAFE_X=90 and the safe-zone check failed."""
+    from cimos_control import fallback_render as fr
+    from cimos_control import scene_diagrams as sd
+    assert fr._caption(tmp_path / "j.png", "Juice jacking: real risk or rare?", sd.CAPTION_TOP) is True
+    assert fr._caption(tmp_path / "j2.png", "Juice jacking: real risk or rare?") is True
+
+
+def test_every_committed_scene_caption_fits_the_safe_zone(tmp_path):
+    import glob
+    import json
+    from cimos_control import fallback_render as fr
+    from cimos_control import scene_diagrams as sd
+    bad = []
+    for f in sorted(glob.glob("omega-one/batch-*/jobs/*.json")):
+        j = json.load(open(f))
+        for s in j.get("scenes", []):
+            top = sd.CAPTION_TOP if s.get("visual") else None
+            if not fr._caption(tmp_path / "c.png", s["text"], top):
+                bad.append((f, s["text"]))
+    assert not bad, bad
