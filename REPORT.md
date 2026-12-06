@@ -1,20 +1,18 @@
 # OMEGA ONE operations report
-Generated 2026-12-06T11:27:37Z (deterministic, from omega-ledger). Verified publications to date: **43**.
+Generated 2026-12-06T11:27:48Z (deterministic, from omega-ledger). Verified publications to date: **46**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE FAC-20261202-002 (DAAS-FACTS) due Sun Dec 06 01:00 PT: no YouTube ID after 2 h
-- OVERDUE MON-20261201-004 (MONEY-SYSTEMS) due Sun Dec 06 00:00 PT: no YouTube ID after 2 h
 - LOW SCRIPTS: 10 unrendered scripts left (< 12)
 
 ## Channels
 | Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |
 |---|---|---|---|---|---|---|
-| DAAS-LUXURY | 7 | 5 | Tue Dec 08 15:00 PT | 0 | 1 | 978 |
+| DAAS-LUXURY | 8 | 5 | Tue Dec 08 15:00 PT | 0 | 1 | 978 |
 | DAAS-TECH | 7 | 5 | Tue Dec 08 06:00 PT | 0 | 2 | 242 |
 | DAAS-FINANCE | 7 | 5 | Tue Dec 08 09:00 PT | 0 | 2 | 83 |
 | DAAS-BUSINESS | 8 | 5 | Tue Dec 08 10:00 PT | 0 | 1 | 188 |
-| MONEY-SYSTEMS | 7 | 4 | Tue Dec 08 00:00 PT | 0 | 2 | 175 |
-| DAAS-FACTS | 7 | 4 | Tue Dec 08 01:00 PT | 0 | 2 | 374 |
+| MONEY-SYSTEMS | 8 | 4 | Tue Dec 08 00:00 PT | 0 | 2 | 175 |
+| DAAS-FACTS | 8 | 4 | Tue Dec 08 01:00 PT | 0 | 2 | 374 |
 
 ## Published in the last 24 h
 - Sat Dec 05 06:00 PT DAAS-TECH TEC-20261201-003: https://www.youtube.com/watch?v=nJb8Y9m5p0M
@@ -26,7 +24,9 @@ Generated 2026-12-06T11:27:37Z (deterministic, from omega-ledger). Verified publ
 - Sat Dec 05 18:00 PT DAAS-TECH TEC-20261201-004: https://www.youtube.com/watch?v=XM99EnfYCME
 - Sat Dec 05 21:00 PT DAAS-FINANCE FIN-20261202-004: https://www.youtube.com/watch?v=H9pb_AtqKkE
 - Sat Dec 05 22:00 PT DAAS-BUSINESS BIZ-20261202-001: https://www.youtube.com/watch?v=kjqhnnX7Lwk
-- awaiting confirmation (due within 2 h): LUX-20261202-002
+- Sun Dec 06 00:00 PT MONEY-SYSTEMS MON-20261201-004: https://www.youtube.com/watch?v=nKX8uqNHeGw
+- Sun Dec 06 01:00 PT DAAS-FACTS FAC-20261202-002: https://www.youtube.com/watch?v=RRrZVklQ94Y
+- Sun Dec 06 03:00 PT DAAS-LUXURY LUX-20261202-002: https://www.youtube.com/watch?v=m_jFZuALCfI
 
 ## Next 24 h
 - Sun Dec 06 06:00 PT DAAS-TECH TEC-20261202-002

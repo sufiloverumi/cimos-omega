@@ -1,18 +1,18 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-06T11:27:37Z",
+  "generated_at": "2026-12-06T11:27:48Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "da681ceef15d4cd10228524f4a7f2b6064ecd464",
+    "ledger_parent_commit": "2c4e273f024850a316068ae313783363ac5fed10",
     "production_ledger_sha256": "cf5333e6faf5350654167a7fbce473c03a6375d2f638cbf06ff73fff867b0d32",
-    "publish_ledger_sha256": "f69fcad6ed13726d4dfee3bf3c1ed4c096d1bd13adb51187b6e7c30e12ce9db5"
+    "publish_ledger_sha256": "793530741467037f7f3e492813d6143d2a89d407e8536bdd09dc51740d131508"
   },
   "counts": {
     "DELIVERED": 6,
     "PLANNED": 10,
-    "PUBLISHED": 43,
+    "PUBLISHED": 46,
     "RETIRED": 8,
-    "SCHEDULED": 31
+    "SCHEDULED": 28
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -432,7 +432,7 @@
     {
       "content_id": "FAC-20261202-002",
       "channel_key": "DAAS-FACTS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "47008032693",
       "media_sha256": "696feeb315aa559f06ba9947604ab0a61b364b55d23d8fefe419b098002ed1b6",
       "produced_at": "2026-12-03T01:22:34+00:00",
@@ -441,7 +441,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261202-002/696feeb315aa/video.mp4",
       "buffer_post_id": "6b10c721248424e9d35112e5",
       "due_at": "2026-12-06T09:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/RRrZVklQ94Y",
+      "youtube_video_id": "RRrZVklQ94Y",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "FAC-20261202-003",
@@ -844,7 +846,7 @@
     {
       "content_id": "LUX-20261202-002",
       "channel_key": "DAAS-LUXURY",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "47008032693",
       "media_sha256": "9df80b84b210a6450e2d3f7315115ef72f775f502856aa7545687a224f3b99c1",
       "produced_at": "2026-12-03T01:22:34+00:00",
@@ -853,7 +855,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261202-002/9df80b84b210/video.mp4",
       "buffer_post_id": "6b10c731248424e9d3511d9e",
       "due_at": "2026-12-06T11:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/m_jFZuALCfI",
+      "youtube_video_id": "m_jFZuALCfI",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "LUX-20261202-003",
@@ -1263,7 +1267,7 @@
     {
       "content_id": "MON-20261201-004",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "47005055945",
       "media_sha256": "2bf291aafef98d9d75f4bb4b8c028cc15aff84c3cd8dfefe492b3818cc7b05cd",
       "produced_at": "2026-12-03T00:46:06+00:00",
@@ -1272,7 +1276,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261201-004/2bf291aafef9/video.mp4",
       "buffer_post_id": "6b10f580f0f85dd52c576c0c",
       "due_at": "2026-12-06T08:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/nKX8uqNHeGw",
+      "youtube_video_id": "nKX8uqNHeGw",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "MON-20261202-001",
