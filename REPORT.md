@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-06T14:24:34Z (deterministic, from omega-ledger). Verified publications to date: **46**.
+Generated 2026-12-06T14:24:45Z (deterministic, from omega-ledger). Verified publications to date: **47**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - none
@@ -8,7 +8,7 @@ Generated 2026-12-06T14:24:34Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |
 |---|---|---|---|---|---|---|
 | DAAS-LUXURY | 8 | 6 | Wed Dec 09 03:00 PT | 0 | 3 | 982 |
-| DAAS-TECH | 7 | 5 | Tue Dec 08 18:00 PT | 0 | 4 | 248 |
+| DAAS-TECH | 8 | 5 | Tue Dec 08 18:00 PT | 0 | 4 | 248 |
 | DAAS-FINANCE | 7 | 6 | Tue Dec 08 21:00 PT | 0 | 4 | 93 |
 | DAAS-BUSINESS | 8 | 6 | Tue Dec 08 22:00 PT | 0 | 3 | 191 |
 | MONEY-SYSTEMS | 8 | 5 | Tue Dec 08 12:00 PT | 0 | 4 | 176 |
@@ -26,7 +26,7 @@ Generated 2026-12-06T14:24:34Z (deterministic, from omega-ledger). Verified publ
 - Sun Dec 06 00:00 PT MONEY-SYSTEMS MON-20261201-004: https://www.youtube.com/watch?v=nKX8uqNHeGw
 - Sun Dec 06 01:00 PT DAAS-FACTS FAC-20261202-002: https://www.youtube.com/watch?v=RRrZVklQ94Y
 - Sun Dec 06 03:00 PT DAAS-LUXURY LUX-20261202-002: https://www.youtube.com/watch?v=m_jFZuALCfI
-- awaiting confirmation (due within 2 h): TEC-20261202-002
+- Sun Dec 06 06:00 PT DAAS-TECH TEC-20261202-002: https://www.youtube.com/watch?v=pfQqhENwjUc
 
 ## Next 24 h
 - Sun Dec 06 09:00 PT DAAS-FINANCE FIN-20261201-002
