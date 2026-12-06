@@ -1,0 +1,302 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Asked to Pay by Gift Card? The FTC Says It's a Scam",
+      "title_candidates": [
+        "Asked to Pay by Gift Card? The FTC Says It's a Scam",
+        "Gift Card Payment Demands Are a Scam Every Time",
+        "Gift Card Scams: The One Payment Rule to Remember",
+        "Why Scammers Want Gift Cards"
+      ],
+      "script": "Anyone who insists you pay with a gift card is a scammer, every time. That is the Federal Trade Commission's rule, whatever the story. The caller may claim to be from the government, with a problem with your Social Security number. Or you supposedly won a lottery or a prize. Others pose as a utility, a tech company or a charity, or call about a family emergency. Then comes the ask: put money on a gift card and give them the number on the back. The FTC's verdict: that's a scam. If you already paid, tell the company that issued the card right away, keep the card and the receipt, and report it to the FTC. A gift card is a gift, never a payment someone can insist on. Follow DAAS Tech for more scam warning signs.",
+      "scenes": [
+        {
+          "text": "Pay by gift card? It's a scam",
+          "visual_intent": "hook gift card",
+          "visual": {
+            "kind": "number",
+            "value": "Always",
+            "label": "a scam when someone insists on gift cards"
+          }
+        },
+        {
+          "text": "The FTC's rule",
+          "visual_intent": "ftc rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Insists on a gift card",
+              "Any story",
+              "It's a scammer"
+            ]
+          }
+        },
+        {
+          "text": "Fake government calls",
+          "visual_intent": "government pretext",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "'Government' call",
+              "Social Security problem",
+              "Pay by gift card"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Fake prizes and emergencies",
+          "visual_intent": "pretexts",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Lottery or prize",
+              "Utility or tech company",
+              "Family emergency"
+            ]
+          }
+        },
+        {
+          "text": "The ask: the number on the back",
+          "visual_intent": "the ask",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Buy a gift card",
+              "Read the number",
+              "Money gone to scammer"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Already paid? Act fast",
+          "visual_intent": "if you paid",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Tell the card company",
+              "Keep card and receipt",
+              "Report to the FTC"
+            ]
+          }
+        },
+        {
+          "text": "A gift card is a gift",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Gift card",
+              "points": [
+                "a present"
+              ]
+            },
+            "right": {
+              "title": "Payment demand",
+              "points": [
+                "a scam"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumer.ftc.gov/blog/2020/09/did-someone-tell-you-pay-gift-cards-its-scam",
+          "title": "FTC Consumer Alert: Did someone tell you to pay with gift cards? It's a scam",
+          "supports": "Anyone who insists that you pay by gift card is always a scammer; scammers claim to be from the government (for example a problem with your Social Security number) or say you won the lottery, a prize or sweepstakes; if you paid, tell the company that issued the card right away, keep the gift card itself and the gift card receipt, and report it to the FTC.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2022/04/how-do-you-spot-scam-listen-how-someone-tells-you-pay",
+          "title": "FTC Consumer Alert: How do you spot a scam? Listen to how someone tells you to pay",
+          "supports": "Scammers pretend to call from the government, a business, utility, tech company, or even a charity, or call about a family emergency; 'Pay us by putting money on a gift card and then give us the number on the back.' That's a scam; report them to the FTC at ReportFraud.ftc.gov.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "gift card scam",
+      "hashtags": [
+        "#DAASTech",
+        "#ScamAlert",
+        "#GiftCards",
+        "#Shorts"
+      ],
+      "tags": [
+        "gift card scam",
+        "pay with gift card scam",
+        "ftc scam alert",
+        "holiday scams",
+        "imposter scams"
+      ],
+      "description": "Why a request to pay with a gift card is always a scam, the stories scammers use, and what to do if you already paid. Sources: FTC consumer alerts. Question for you: has anyone ever asked you to pay with a gift card?",
+      "factors": [
+        84,
+        84,
+        74,
+        70,
+        84,
+        70,
+        88
+      ],
+      "rationale": "Backlog item, peak gift-card season; competitors list many red flags, ours leads with the FTC's single rule plus the recovery steps.",
+      "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech."
+    },
+    {
+      "n": 2,
+      "title": "Why Scammers Want Your Phone Number: SIM Swaps",
+      "title_candidates": [
+        "SIM Swap Fraud: How Scammers Take Your Phone Number",
+        "SIM Swapping Explained in Under a Minute",
+        "Why Scammers Want Your Phone Number: SIM Swaps",
+        "What Is a SIM Swap? Your Number Is the Key"
+      ],
+      "script": "Your mobile phone number may be the key to your most important financial accounts. Many banks send text messages to verify your identity. That is exactly why scammers want your number. In a SIM swap, they con your mobile phone company into believing the request comes from the real account holder. Then your number is ported to a device they possess. From that moment, the scammer can control your private texts and calls. Next, they may try to reset the credentials for your financial and social media accounts. The Federal Communications Commission says to alert your service provider if you see calls or charges you did not make. Lose control of your number, and your carrier is the first call. Follow DAAS Tech for more ways to lock down your accounts.",
+      "scenes": [
+        {
+          "text": "Your number unlocks your accounts",
+          "visual_intent": "hook phone key",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Phone number",
+              "points": [
+                "just a contact detail?"
+              ]
+            },
+            "right": {
+              "title": "Reality",
+              "points": [
+                "key to bank logins"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Banks text you to verify",
+          "visual_intent": "sms verify",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Login attempt",
+              "Bank sends text",
+              "Code proves it's you"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The con: fake account holder",
+          "visual_intent": "carrier con",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Scammer calls carrier",
+              "Poses as you",
+              "Number moved"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Your number on their device",
+          "visual_intent": "port out",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "your SIM"
+              ]
+            },
+            "right": {
+              "title": "After",
+              "points": [
+                "scammer's device"
+              ]
+            }
+          }
+        },
+        {
+          "text": "They see your texts and calls",
+          "visual_intent": "takeover",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Private texts",
+              "Calls",
+              "Verification messages"
+            ]
+          }
+        },
+        {
+          "text": "Then they reset your logins",
+          "visual_intent": "account reset",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Request reset",
+              "Code to your number",
+              "Account taken"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Odd calls or charges? Call your carrier",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Alert your provider",
+              "Then your bank",
+              "Act right away"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fcc.gov/sites/default/files/cell_phone_fraud.pdf",
+          "title": "FCC Consumer Guide: Cell Phone Fraud",
+          "supports": "Your mobile phone number may be the key to your most important financial accounts; banks use text messages to verify your identity; in SIM swapping scammers con the victim's mobile phone company into believing the request is from the authorized account holder and have the number ported to a device they possess; the scammer can gain control over the victim's private texts and calls and may then try to reset credentials for the victim's financial data and social media accounts; alert your service provider if you see unauthorized calls or charges on your account.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2023/12/08/2023-26338/protecting-consumers-from-sim-swap-and-port-out-fraud",
+          "title": "Federal Register (FCC): Protecting Consumers from SIM-Swap and Port-Out Fraud",
+          "supports": "The FCC adopted rules to protect consumers from SIM-swap and port-out fraud, in which bad actors take control of a consumer's phone account and number.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "sim swap fraud",
+      "hashtags": [
+        "#DAASTech",
+        "#CyberSecurity",
+        "#SIMSwap",
+        "#Shorts"
+      ],
+      "tags": [
+        "sim swap fraud",
+        "sim swapping",
+        "port out scam",
+        "phone number security",
+        "account takeover"
+      ],
+      "description": "How SIM swap fraud works: a scammer cons your carrier, moves your number, and uses your texts to reset accounts. Sources: FCC consumer guide; Federal Register. Question for you: does your bank still log you in with text codes?",
+      "factors": [
+        80,
+        82,
+        74,
+        74,
+        80,
+        70,
+        86
+      ],
+      "rationale": "Backlog-adjacent security gap (eSIM/SIM): most Shorts dramatize hacks; ours explains the carrier con step with the FCC's own wording.",
+      "hypothesis": "A statement hook about a hidden risk holds viewers as well as question hooks on Tech."
+    }
+  ]
+}

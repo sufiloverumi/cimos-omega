@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261205-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "The EU Unsold Clothes Ban Explained",
+  "title_candidates": [
+    "EU Ban on Destroying Unsold Clothes: What Changed",
+    "Why Fashion Brands Can't Destroy Unsold Clothes in the EU",
+    "The EU Unsold Clothes Ban Explained",
+    "EU Clothes Destruction Ban Starts for Big Brands"
+  ],
+  "description": "The EU ban on destroying unsold clothes, accessories and shoes: large companies since 19 July 2026, medium-sized expected in 2030, with narrow exceptions. Sources: European Commission. Question for you: will this change how luxury brands handle overstock?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Fashion",
+    "#Sustainability",
+    "#Shorts"
+  ],
+  "tags": [
+    "eu ban unsold clothes",
+    "destroying unsold clothes",
+    "espr",
+    "luxury fashion",
+    "fashion sustainability"
+  ],
+  "script": "Destroying unsold clothes is now banned for large companies across the EU, not just discouraged. Since 19 July 2026, they may not destroy unsold apparel, clothing accessories or footwear. Medium-sized companies are expected to follow in 2030. The European Commission estimates that 4 to 9 percent of unsold textiles in Europe are destroyed before ever being worn. That waste generates around 5.6 million tons of carbon dioxide emissions. The rule comes from the Ecodesign for Sustainable Products Regulation. Narrow exceptions exist, such as unsafe, damaged or counterfeit items, and companies must prove them. Large companies must also disclose the unsold products they discard. For premium labels, overstock becomes a planning problem rather than a bonfire. Will this change how luxury brands handle overstock? Follow DAAS Luxury for more on how fashion really works.",
+  "scenes": [
+    {
+      "text": "EU: no destroying unsold clothes",
+      "visual_intent": "hook ban",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "destruction allowed"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "banned for large companies"
+          ]
+        }
+      }
+    },
+    {
+      "text": "From 19 July 2026",
+      "visual_intent": "start",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Apparel",
+          "Clothing accessories",
+          "Footwear"
+        ]
+      }
+    },
+    {
+      "text": "Medium-sized companies: 2030",
+      "visual_intent": "phase-in",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Large companies",
+          "points": [
+            "from July 2026"
+          ]
+        },
+        "right": {
+          "title": "Medium-sized",
+          "points": [
+            "expected 2030"
+          ]
+        }
+      }
+    },
+    {
+      "text": "4-9% destroyed unworn",
+      "visual_intent": "scale",
+      "visual": {
+        "kind": "number",
+        "value": "4-9%",
+        "label": "of unsold textiles destroyed in Europe"
+      }
+    },
+    {
+      "text": "About 5.6 million tons of CO₂",
+      "visual_intent": "emissions",
+      "visual": {
+        "kind": "number",
+        "value": "5.6M tons",
+        "label": "of carbon dioxide emissions"
+      }
+    },
+    {
+      "text": "Narrow exceptions, with proof",
+      "visual_intent": "exceptions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Unsafe or damaged",
+          "Counterfeit",
+          "Rejected by charities"
+        ]
+      }
+    },
+    {
+      "text": "Overstock becomes a planning problem",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Better forecasting",
+          "Resale or donation",
+          "Disclose discards"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://environment.ec.europa.eu/news/new-eu-rules-stop-destruction-unsold-clothes-and-shoes-2026-02-09_en",
+      "title": "European Commission (9 February 2026): New EU rules to stop the destruction of unsold clothes and shoes",
+      "supports": "Every year in Europe an estimated 4-9% (4 to 9 percent) of unsold textiles are destroyed before ever being worn; this waste generates around 5.6 million tons of CO2 emissions; the ban on destruction of unsold apparel, clothing accessories and footwear will apply to large companies from 19 July 2026; medium-sized companies are expected to follow in 2030; the ESPR requires companies to disclose information on the unsold consumer products they discard.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en",
+      "title": "European Commission (17 July 2026): Ban on destruction of unsold clothes and shoes enters into application",
+      "supports": "From 19 July large companies across the EU are prohibited from destroying unsold clothes, clothing accessories and footwear under the Ecodesign for Sustainable Products Regulation (ESPR); medium-sized companies from 2030; destruction is allowed in limited cases such as when items are unsafe or damaged, counterfeit or infringing intellectual property rights, or rejected by charities, with proof required.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "eu ban destroying unsold clothes"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-lux-20261205-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Backlog item (EU ban on destroying unsold textiles), now in force; luxury channels rarely explain the rule and its exceptions with Commission figures.",
+    "hook": "Destroying unsold clothes is now banned for large companies across the EU, not just discouraged.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'EU: no destroying unsold clothes'",
+    "cta": "Follow DAAS Luxury for more on how fashion really works.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook on luxury-industry rules beats product explainers at 24 h.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 76,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261205-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Is Your Gold Hallmarked? The UK's 1 Gram Rule",
+  "title_candidates": [
+    "Is Your Gold Hallmarked? The UK's 1 Gram Rule",
+    "UK Hallmark Rules: Gold Over 1 Gram Must Be Marked",
+    "How to Read a UK Hallmark on Gold Jewellery",
+    "Hallmarks Explained for Gold and Silver"
+  ],
+  "description": "UK hallmark rules: gold and palladium over 1 gram, platinum over 0.5 gram and silver over 7.78 grams must be hallmarked, with 3 compulsory marks. Sources: GOV.UK; Hallmarking Act 1973. Question for you: have you ever checked the hallmark on your jewellery?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Gold",
+    "#Jewellery",
+    "#Shorts"
+  ],
+  "tags": [
+    "uk hallmark",
+    "gold hallmark",
+    "hallmarking act 1973",
+    "how to read a hallmark",
+    "luxury jewellery"
+  ],
+  "script": "In the UK, gold jewellery over 1 gram must carry a hallmark by law. The rule comes from the Hallmarking Act 1973. Every precious metal has its own weight limit. Gold and palladium: 1 gram. Platinum: just 0.5 gram. Silver: 7.78 grams. Items below those weights need not be hallmarked. Above them, a seller offering an unmarked piece of gold, silver, platinum or palladium jewellery is breaking the law. A complete hallmark has 3 compulsory marks. The sponsor's mark identifies the maker, with at least 2 letters. The fineness mark shows the metal and its purity. The Assay Office mark shows where it was tested. A date letter is optional. So before buying gold jewellery in the UK, look for the hallmark on anything over 1 gram. Follow DAAS Luxury for more ways to read precious metals.",
+  "scenes": [
+    {
+      "text": "UK gold over 1 gram: hallmark",
+      "visual_intent": "hook gram",
+      "visual": {
+        "kind": "number",
+        "value": "1 gram",
+        "label": "gold above this must be hallmarked"
+      }
+    },
+    {
+      "text": "Hallmarking Act 1973",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "UK law",
+          "Hallmarking Act 1973",
+          "Applies to sellers"
+        ]
+      }
+    },
+    {
+      "text": "Each metal has a weight limit",
+      "visual_intent": "limits",
+      "visual": {
+        "kind": "bars",
+        "title": "Exemption weight (grams)",
+        "items": [
+          [
+            "Platinum",
+            0.5
+          ],
+          [
+            "Gold",
+            1
+          ],
+          [
+            "Palladium",
+            1
+          ],
+          [
+            "Silver",
+            7.78
+          ]
+        ],
+        "unit": "g",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Unmarked over the limit? Illegal to sell",
+      "visual_intent": "offence",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Under the limit",
+          "points": [
+            "no hallmark needed"
+          ]
+        },
+        "right": {
+          "title": "Over the limit",
+          "points": [
+            "must be hallmarked"
+          ]
+        }
+      }
+    },
+    {
+      "text": "3 compulsory marks",
+      "visual_intent": "marks",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Sponsor's mark",
+          "Fineness mark",
+          "Assay Office mark"
+        ]
+      }
+    },
+    {
+      "text": "Sponsor, purity, assay office",
+      "visual_intent": "reading",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Who made it",
+          "Metal and purity",
+          "Where it was tested"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Look for it on anything over 1 gram",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Check the weight",
+          "Find 3 marks",
+          "Date letter optional"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary",
+      "title": "GOV.UK: Hallmarking is the law, guidance summary",
+      "supports": "Items below these weights need not be hallmarked: gold 1 gram, silver 7.78 grams, platinum 0.5 gram, palladium 1 gram; if you are sold an item made with gold, silver, platinum or palladium over the minimum weight and it is not hallmarked, the seller is breaking the law; a complete hallmark consists of 3 compulsory marks: the sponsor's or maker's mark (at least 2 letters in the UK), the metal and purity (fineness) mark and the Assay Office mark; the date letter is optional; the Hallmarking Act 1973.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1973/43/schedule/1/data.pdf",
+      "title": "legislation.gov.uk: Hallmarking Act 1973, Schedule 1",
+      "supports": "Schedule 1 of the Hallmarking Act 1973 sets out exempted articles, including articles below the minimum weights for each precious metal.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "uk hallmark rules gold"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-lux-20261205-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Gifting season for jewellery; most hallmark videos show symbols only, ours gives the legal weight thresholds and what each compulsory mark means.",
+    "hook": "In the UK, gold jewellery over 1 gram must carry a hallmark by law.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'UK gold over 1 gram: hallmark'",
+    "cta": "Follow DAAS Luxury for more ways to read precious metals.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 74,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 74,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

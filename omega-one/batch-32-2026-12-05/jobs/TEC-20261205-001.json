@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261205-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Asked to Pay by Gift Card? The FTC Says It's a Scam",
+  "title_candidates": [
+    "Asked to Pay by Gift Card? The FTC Says It's a Scam",
+    "Gift Card Payment Demands Are a Scam Every Time",
+    "Gift Card Scams: The One Payment Rule to Remember",
+    "Why Scammers Want Gift Cards"
+  ],
+  "description": "Why a request to pay with a gift card is always a scam, the stories scammers use, and what to do if you already paid. Sources: FTC consumer alerts. Question for you: has anyone ever asked you to pay with a gift card?",
+  "hashtags": [
+    "#DAASTech",
+    "#ScamAlert",
+    "#GiftCards",
+    "#Shorts"
+  ],
+  "tags": [
+    "gift card scam",
+    "pay with gift card scam",
+    "ftc scam alert",
+    "holiday scams",
+    "imposter scams"
+  ],
+  "script": "Anyone who insists you pay with a gift card is a scammer, every time. That is the Federal Trade Commission's rule, whatever the story. The caller may claim to be from the government, with a problem with your Social Security number. Or you supposedly won a lottery or a prize. Others pose as a utility, a tech company or a charity, or call about a family emergency. Then comes the ask: put money on a gift card and give them the number on the back. The FTC's verdict: that's a scam. If you already paid, tell the company that issued the card right away, keep the card and the receipt, and report it to the FTC. A gift card is a gift, never a payment someone can insist on. Follow DAAS Tech for more scam warning signs.",
+  "scenes": [
+    {
+      "text": "Pay by gift card? It's a scam",
+      "visual_intent": "hook gift card",
+      "visual": {
+        "kind": "number",
+        "value": "Always",
+        "label": "a scam when someone insists on gift cards"
+      }
+    },
+    {
+      "text": "The FTC's rule",
+      "visual_intent": "ftc rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Insists on a gift card",
+          "Any story",
+          "It's a scammer"
+        ]
+      }
+    },
+    {
+      "text": "Fake government calls",
+      "visual_intent": "government pretext",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "'Government' call",
+          "Social Security problem",
+          "Pay by gift card"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Fake prizes and emergencies",
+      "visual_intent": "pretexts",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Lottery or prize",
+          "Utility or tech company",
+          "Family emergency"
+        ]
+      }
+    },
+    {
+      "text": "The ask: the number on the back",
+      "visual_intent": "the ask",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Buy a gift card",
+          "Read the number",
+          "Money gone to scammer"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Already paid? Act fast",
+      "visual_intent": "if you paid",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Tell the card company",
+          "Keep card and receipt",
+          "Report to the FTC"
+        ]
+      }
+    },
+    {
+      "text": "A gift card is a gift",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Gift card",
+          "points": [
+            "a present"
+          ]
+        },
+        "right": {
+          "title": "Payment demand",
+          "points": [
+            "a scam"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumer.ftc.gov/blog/2020/09/did-someone-tell-you-pay-gift-cards-its-scam",
+      "title": "FTC Consumer Alert: Did someone tell you to pay with gift cards? It's a scam",
+      "supports": "Anyone who insists that you pay by gift card is always a scammer; scammers claim to be from the government (for example a problem with your Social Security number) or say you won the lottery, a prize or sweepstakes; if you paid, tell the company that issued the card right away, keep the gift card itself and the gift card receipt, and report it to the FTC.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2022/04/how-do-you-spot-scam-listen-how-someone-tells-you-pay",
+      "title": "FTC Consumer Alert: How do you spot a scam? Listen to how someone tells you to pay",
+      "supports": "Scammers pretend to call from the government, a business, utility, tech company, or even a charity, or call about a family emergency; 'Pay us by putting money on a gift card and then give us the number on the back.' That's a scam; report them to the FTC at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "gift card scam"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-tec-20261205-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Backlog item, peak gift-card season; competitors list many red flags, ours leads with the FTC's single rule plus the recovery steps.",
+    "hook": "Anyone who insists you pay with a gift card is a scammer, every time.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Pay by gift card? It's a scam'",
+    "cta": "Follow DAAS Tech for more scam warning signs.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 84,
+      "retention_potential": 74,
+      "originality": 70,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 78.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Why the Calendar Skipped 10 Days in 1582",
+      "title_candidates": [
+        "1582: The Year 10 Days Vanished From the Calendar",
+        "Why the Calendar Skipped 10 Days in 1582",
+        "October 4, 1582 Was Followed by October 15",
+        "The Calendar Lost 10 Days. Here's Why"
+      ],
+      "script": "In 1582, ten days vanished from the calendar overnight. The old Julian calendar made each year 11 minutes and 14 seconds longer than the real solar year. That sounds tiny, but it adds up to about one day every 314 years. Over the centuries, the spring equinox slipped from March 21 to around March 11, pushing Easter off course. Pope Gregory signed a papal bull in February 1582 to fix it. To pull the equinox back to March 21, ten days were simply dropped. The day after October 4, 1582 was October 15. Catholic countries switched first. Great Britain and its empire waited until 1752. Nobody lived a shorter life because of it. Those ten days vanished only from the calendar, never from anyone's life. Follow DAAS Facts for more strange calendar history.",
+      "scenes": [
+        {
+          "text": "1582: ten days vanished",
+          "visual_intent": "hook calendar jump",
+          "visual": {
+            "kind": "number",
+            "value": "10 days",
+            "label": "dropped from the calendar in 1582"
+          }
+        },
+        {
+          "text": "The Julian year ran 11 minutes long",
+          "visual_intent": "julian drift",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Julian year",
+              "points": [
+                "11 min 14 s too long"
+              ]
+            },
+            "right": {
+              "title": "Solar year",
+              "points": [
+                "the real season cycle"
+              ]
+            }
+          }
+        },
+        {
+          "text": "About one day every 314 years",
+          "visual_intent": "drift adds up",
+          "visual": {
+            "kind": "number",
+            "value": "1 day",
+            "label": "of drift about every 314 years"
+          }
+        },
+        {
+          "text": "The equinox slipped to March 11",
+          "visual_intent": "equinox drift",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Equinox March 21",
+              "Slow drift",
+              "Around March 11"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "A papal bull in February 1582",
+          "visual_intent": "papal fix",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Pope Gregory",
+              "Papal bull",
+              "Drop 10 days"
+            ]
+          }
+        },
+        {
+          "text": "October 4, then October 15",
+          "visual_intent": "the jump",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "October 4, 1582"
+              ]
+            },
+            "right": {
+              "title": "Next day",
+              "points": [
+                "October 15, 1582"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Britain waited until 1752",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Catholic countries first",
+              "Britain in 1752",
+              "No one lost a day of life"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.britannica.com/story/ten-days-that-vanished-the-switch-to-the-gregorian-calendar",
+          "title": "Britannica: Ten Days That Vanished: The Switch to the Gregorian Calendar",
+          "supports": "The Julian calendar was 11 minutes and 14 seconds longer than the tropical year, a drift of about one day (1) for every 314 years; the equinox had moved from March 21 to March 11, which affected the date of Easter; Pope Gregory XIII signed a papal bull in February 1582; 10 days were dropped, so October 4, 1582 was directly followed by October 15; Catholic countries adopted it first; Great Britain and the British Empire followed in 1752.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.britannica.com/topic/Gregorian-calendar",
+          "title": "Britannica: Gregorian calendar",
+          "supports": "The reform advanced the calendar 10 days after October 4, 1582, the day following being reckoned as October 15; the Julian error made the calendar dates of the seasons regress.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "why were 10 days skipped in 1582",
+      "hashtags": [
+        "#DAASFacts",
+        "#History",
+        "#Calendar",
+        "#Shorts"
+      ],
+      "tags": [
+        "gregorian calendar 1582",
+        "10 days skipped",
+        "julian calendar",
+        "history facts",
+        "calendar history"
+      ],
+      "description": "Why October 4, 1582 was followed by October 15: the Julian calendar drifted about one day every 314 years, so 10 days were dropped. Sources: Britannica. Question for you: which calendar oddity should we explain next?",
+      "factors": [
+        80,
+        84,
+        74,
+        72,
+        80,
+        62,
+        88
+      ],
+      "rationale": "New-year calendar curiosity from the backlog; most videos say 'ten days disappeared' without the 11-minute arithmetic, ours gives the cause in one number.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts versus payoff endings."
+    },
+    {
+      "n": 2,
+      "title": "Leap Seconds End by 2035: Earth's Spin Is Slowing",
+      "title_candidates": [
+        "Leap Seconds Are Ending. Why Did Clocks Need Them?",
+        "Leap Seconds End by 2035: Earth's Spin Is Slowing",
+        "Why Leap Seconds Are Being Retired",
+        "The Leap Second Is Going Away. Here's Why"
+      ],
+      "script": "Official clocks have been given an extra leap second 27 times, but that habit ends by 2035. Atomic clocks keep almost perfect time. Earth does not. Its spin is slowly dragging, piling up about one minute of delay each century. Leap seconds were the patch that kept atomic time in step with the planet. When the atomic time scale began, 10 seconds were added at once, and 27 more have followed. In November 2022, at a general conference in France, countries including the United States voted to retire the leap second. The new plan lets the gap grow to a minute or more, then corrects it perhaps once a century. Would you rather fix time every year or once a century? Follow DAAS Facts for more science behind everyday time.",
+      "scenes": [
+        {
+          "text": "Leap seconds end by 2035",
+          "visual_intent": "hook clock",
+          "visual": {
+            "kind": "number",
+            "value": "2035",
+            "label": "the year leap seconds are retired"
+          }
+        },
+        {
+          "text": "Atomic clocks: almost perfect",
+          "visual_intent": "atomic vs earth",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Atomic clock",
+              "points": [
+                "steady"
+              ]
+            },
+            "right": {
+              "title": "Earth's spin",
+              "points": [
+                "slowly dragging"
+              ]
+            }
+          }
+        },
+        {
+          "text": "About one minute of delay per century",
+          "visual_intent": "drift",
+          "visual": {
+            "kind": "number",
+            "value": "1 min",
+            "label": "of delay each century"
+          }
+        },
+        {
+          "text": "Leap seconds were the patch",
+          "visual_intent": "patch",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Earth lags",
+              "Add a leap second",
+              "Clocks match the Sun"
+            ],
+            "loop": true
+          }
+        },
+        {
+          "text": "10 at the start, 27 since",
+          "visual_intent": "count",
+          "visual": {
+            "kind": "bars",
+            "title": "Leap seconds added",
+            "items": [
+              [
+                "At the start",
+                10
+              ],
+              [
+                "Since then",
+                27
+              ]
+            ],
+            "unit": "seconds",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "2022 vote: retire the leap second",
+          "visual_intent": "vote",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "General conference in France",
+              "United States voted yes",
+              "Ends by 2035"
+            ]
+          }
+        },
+        {
+          "text": "Correct once a century instead",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Old way",
+              "points": [
+                "one second at a time"
+              ]
+            },
+            "right": {
+              "title": "New plan",
+              "points": [
+                "a minute or more, rarely"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.livescience.com/goodbye-leap-second-2035",
+          "title": "Live Science (24 November 2022): Pesky 'leap second' will be abolished by 2035",
+          "supports": "An international coalition voted to retire the leap second, which will officially end in 2035; the decision was made Nov. 18, 2022 during a general conference in France held by the International Bureau of Weights and Measures (BIPM); at the start 10 leap seconds were added to the atomic time scale and 27 more additions have been made since; as the Earth's rotation slows it accumulates one minute (1) of delay each century; the offset may be allowed to grow to a minute or more and corrected every century or more; the United States voted yes.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.space.com/goodbye-leap-second-2035",
+          "title": "Space.com: Pesky 'leap second' will be abolished by 2035",
+          "supports": "An international group of experts has voted to retire the leap second by 2035; the vote was made Nov. 18 at the BIPM general conference.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "why are leap seconds ending",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Time",
+        "#Shorts"
+      ],
+      "tags": [
+        "leap second",
+        "leap seconds ending 2035",
+        "atomic clock",
+        "earth rotation",
+        "science facts"
+      ],
+      "description": "Why clocks got 27 extra leap seconds and why the world voted in 2022 to stop by 2035. Sources: Live Science; Space.com. Question for you: would you rather fix time every year or once a century?",
+      "factors": [
+        78,
+        80,
+        72,
+        76,
+        76,
+        62,
+        88
+      ],
+      "rationale": "Backlog item (leap seconds ending); search interest rises around New Year's Eve when leap seconds were added; few Shorts explain the 2035 decision.",
+      "hypothesis": "A contrast hook with a viewer-question ending earns more comments than payoff endings on Facts."
+    }
+  ]
+}

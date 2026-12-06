@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261205-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Statement Date vs Due Date: The 21-Day Rule",
+  "title_candidates": [
+    "Credit Card Bills Must Arrive 21 Days Before Due",
+    "Statement Date vs Due Date: The 21-Day Rule",
+    "Credit Card Due Date Rules Explained",
+    "Closing Date or Due Date: Which One Matters?"
+  ],
+  "description": "Statement date vs due date: issuers must mail your bill at least 21 days before it is due, the due date is the same day each month, and payments count by 5 p.m. Education only. Sources: CFPB; HelpWithMyBank.gov (OCC); Chase. Question for you: which date do you track, closing or due?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditCards",
+    "#MoneyTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "credit card due date",
+    "statement date vs due date",
+    "closing date",
+    "21 day rule",
+    "credit card basics"
+  ],
+  "script": "Your card issuer must send your bill at least 21 days before the payment is due. The Consumer Financial Protection Bureau says statements must be mailed at least 21 days ahead. Two dates matter. The closing date is the final day of your billing cycle, when your statement balance is set. The due date comes later, often about a month after closing. The due date must also fall on the same day each month. A payment counts as on time if the issuer receives it by 5 p.m. on the due date. If a bill ever arrives much later than usual, contact the issuer. The rule exists so every bill arrives at least 21 days before the payment is due. Follow The Money Systems for more ways to stay on schedule.",
+  "scenes": [
+    {
+      "text": "Bills arrive 21 days before due",
+      "visual_intent": "hook 21 days",
+      "visual": {
+        "kind": "number",
+        "value": "21 days",
+        "label": "minimum between statement and due date"
+      }
+    },
+    {
+      "text": "The CFPB's 21-day rule",
+      "visual_intent": "cfpb",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Issuer procedures",
+          "Mail statements",
+          "21 days ahead"
+        ]
+      }
+    },
+    {
+      "text": "Closing date: cycle ends",
+      "visual_intent": "closing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Billing cycle",
+          "Closing date",
+          "Statement balance set"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Due date: about a month later",
+      "visual_intent": "due",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Closing date",
+          "points": [
+            "cycle ends"
+          ]
+        },
+        "right": {
+          "title": "Due date",
+          "points": [
+            "payment due"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Same day every month",
+      "visual_intent": "same day",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Same day each cycle",
+          "Easier to plan",
+          "Set a reminder"
+        ]
+      }
+    },
+    {
+      "text": "On time by 5 p.m.",
+      "visual_intent": "cutoff",
+      "visual": {
+        "kind": "number",
+        "value": "5 p.m.",
+        "label": "on the due date"
+      }
+    },
+    {
+      "text": "Late bill? Contact the issuer",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Know both dates",
+          "Pay by 5 p.m.",
+          "Late bill: call issuer"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/i-received-my-bill-this-month-and-the-payment-is-due-the-same-day-as-usual-but-the-bill-came-much-later-than-usual-can-i-get-more-time-to-pay-en-80/",
+      "title": "CFPB Ask CFPB: My bill came much later than usual. Can I get more time to pay?",
+      "supports": "A credit card issuer must establish procedures to ensure that statements are mailed to cardholders at least 21 days before a payment is due; the issuer needs to receive your payment by 5 p.m. on the date it's due; if your bill arrives late, contact the issuer.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://helpwithmybank.gov/help-topics/credit-cards/fees-terms/terms/terms-billing-cycle.html",
+      "title": "HelpWithMyBank.gov (OCC): Does the credit card billing cycle have to be 30 days?",
+      "supports": "The payment due date for your credit card must be the same day of the month for each billing cycle; your bank must mail or deliver your periodic statement at least 21 days prior to the payment due date.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.chase.com/personal/credit-cards/education/basics/what-is-a-closing-date-on-a-credit-card.html",
+      "title": "Chase: What is a credit card closing date?",
+      "supports": "Your credit card's closing date is the final day of your billing cycle; the due date is when a payment is due, usually about one month (1) after the closing date.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "credit card statement date vs due date"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-mon-20261205-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Backlog item (statement date vs due date, CFPB); most videos skip the legal 21-day rule and 5 p.m. cutoff, ours gives both from regulators.",
+    "hook": "Your card issuer must send your bill at least 21 days before the payment is due.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Bills arrive 21 days before due'",
+    "cta": "Follow The Money Systems for more ways to stay on schedule.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 70,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

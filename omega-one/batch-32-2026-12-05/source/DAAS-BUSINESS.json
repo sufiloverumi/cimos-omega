@@ -1,0 +1,326 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Do US Companies Still File BOI Reports?",
+      "title_candidates": [
+        "BOI Reporting: US Companies Are Now Exempt From FinCEN",
+        "Do US Companies Still File BOI Reports?",
+        "BOI Report Rule Change for US Small Businesses",
+        "FinCEN BOI Filing: Who Still Has to Report"
+      ],
+      "script": "US-created companies no longer report their owners to FinCEN, but some foreign companies still do. Under the Corporate Transparency Act, small businesses were told to file beneficial ownership information, or BOI. Then, on March 21, 2025, FinCEN issued an interim final rule. It removes the requirement for U.S. companies and U.S. persons to report. Every entity created in the United States is exempt. Foreign entities that meet the new definition of a reporting company, and qualify for no exemption, must still file under new deadlines. Even they do not have to report any U.S. persons as beneficial owners. FinCEN said it intended to finalize the rule, so check its website for the current status. Did your business file before the rule changed? Follow DAAS Business for more rule changes in plain English.",
+      "scenes": [
+        {
+          "text": "US companies: BOI not required",
+          "visual_intent": "hook exemption",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "US companies",
+              "points": [
+                "exempt"
+              ]
+            },
+            "right": {
+              "title": "Some foreign companies",
+              "points": [
+                "still report"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The BOI filing push",
+          "visual_intent": "background",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Corporate Transparency Act",
+              "BOI reports required",
+              "Rule changed"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "March 21, 2025: interim final rule",
+          "visual_intent": "rule date",
+          "visual": {
+            "kind": "number",
+            "value": "Mar 21, 2025",
+            "label": "FinCEN interim final rule"
+          }
+        },
+        {
+          "text": "US companies and US persons exempt",
+          "visual_intent": "exempt",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "US-created entities",
+              "Their beneficial owners",
+              "No BOI report"
+            ]
+          }
+        },
+        {
+          "text": "Some foreign entities still file",
+          "visual_intent": "foreign",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Foreign reporting company",
+              "No exemption",
+              "New deadlines"
+            ]
+          }
+        },
+        {
+          "text": "No US owners reported",
+          "visual_intent": "us owners",
+          "visual": {
+            "kind": "number",
+            "value": "0",
+            "label": "US persons foreign filers must report"
+          }
+        },
+        {
+          "text": "Check FinCEN for current status",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Interim rule",
+              "Final rule pending",
+              "Check FinCEN"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fincen.gov/news/news-releases/fincen-removes-beneficial-ownership-reporting-requirements-us-companies-and-us",
+          "title": "FinCEN (March 21, 2025): FinCEN Removes Beneficial Ownership Reporting Requirements for U.S. Companies and U.S. Persons",
+          "supports": "On March 21, 2025 FinCEN issued an interim final rule that removes the requirement for U.S. companies and U.S. persons to report beneficial ownership information (BOI); all entities created in the United States and their beneficial owners are exempt; foreign entities that meet the new definition of a reporting company and do not qualify for an exemption must report under new deadlines and will not be required to report any U.S. persons as beneficial owners; FinCEN intends to finalize the rule.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2025/03/26/2025-05199/beneficial-ownership-information-reporting-requirement-revision-and-deadline-extension",
+          "title": "Federal Register (March 26, 2025): Beneficial Ownership Information Reporting Requirement Revision and Deadline Extension",
+          "supports": "Interim final rule revising the beneficial ownership information reporting requirements under the Corporate Transparency Act to exempt domestic reporting companies.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "boi reporting requirements",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#LLC",
+        "#Shorts"
+      ],
+      "tags": [
+        "boi reporting",
+        "beneficial ownership information",
+        "fincen boi",
+        "corporate transparency act",
+        "small business compliance"
+      ],
+      "description": "BOI reporting update: FinCEN's March 21, 2025 interim final rule exempts companies created in the US; some foreign companies still report. General information, not legal advice. Sources: FinCEN; Federal Register. Question for you: did your business file a BOI report before the change?",
+      "factors": [
+        80,
+        80,
+        70,
+        74,
+        84,
+        72,
+        88
+      ],
+      "rationale": "Backlog item (current BOI status); many small owners still see old 'file now' content; ours states the current FinCEN position and says to check for finalization.",
+      "hypothesis": "A contrast hook on a rule change holds viewers on Business."
+    },
+    {
+      "n": 2,
+      "title": "Break-Even Point: Why This Shop Needs 400 Sales",
+      "title_candidates": [
+        "Break-Even Point: Why This Shop Needs 400 Sales",
+        "How to Find Your Break-Even Point in 1 Minute",
+        "Break-Even Formula Explained With One Example",
+        "The Sale That Finally Turns a Profit"
+      ],
+      "script": "Sell 400 mugs a month and this small shop finally covers every cost. That number comes from the Small Business Administration's break-even formula. Break-even equals fixed costs divided by the unit selling price minus variable costs. Fixed costs, like rent, do not change with sales. Say they total $6,000 a month. Variable costs move with each sale, like clay and glaze. Say each mug costs $10 to make and sells for $25. So each sale leaves $15 to pay toward fixed costs. Divide $6,000 by $15 and you get 400 mugs. Mug number 401 is the first that earns a profit. Raise the price to $30, and break-even drops to 300 mugs. Before chasing more sales, find the number of mugs that finally covers every cost. Follow DAAS Business for more numbers every owner should know.",
+      "scenes": [
+        {
+          "text": "400 mugs to cover every cost",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "400",
+            "label": "mugs a month to break even"
+          }
+        },
+        {
+          "text": "The SBA break-even formula",
+          "visual_intent": "formula",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "Break-even = fixed costs",
+              "÷ (price − variable cost)"
+            ]
+          }
+        },
+        {
+          "text": "Fixed costs: $6,000 a month",
+          "visual_intent": "fixed",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Rent",
+              "Insurance",
+              "$6,000 a month"
+            ]
+          }
+        },
+        {
+          "text": "Price $25, cost $10",
+          "visual_intent": "unit economics",
+          "visual": {
+            "kind": "bars",
+            "title": "Per mug",
+            "items": [
+              [
+                "Price",
+                25
+              ],
+              [
+                "Variable cost",
+                10
+              ],
+              [
+                "Left over",
+                15
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "$6,000 ÷ $15 = 400",
+          "visual_intent": "calculation",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$6,000 ÷ ($25 − $10)",
+              "= $6,000 ÷ $15 = 400 mugs"
+            ]
+          }
+        },
+        {
+          "text": "Mug 401 earns the first profit",
+          "visual_intent": "profit",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Mugs 1-400",
+              "points": [
+                "cover costs"
+              ]
+            },
+            "right": {
+              "title": "Mug 401",
+              "points": [
+                "first profit"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Price $30: break-even 300",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "bars",
+            "title": "Mugs to break even",
+            "items": [
+              [
+                "At $25",
+                400
+              ],
+              [
+                "At $30",
+                300
+              ]
+            ],
+            "unit": "mugs",
+            "highlight": 1
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://webarchive.library.unt.edu/web/20121001204834/http://www.sba.gov/content/breakeven-analysis",
+          "title": "U.S. Small Business Administration (archived): Breakeven Analysis",
+          "supports": "Breakeven point = fixed costs / (unit selling price - variable costs); fixed costs are expenses that do not vary with sales volume; variable costs fluctuate directly with sales volume.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.chase.com/business/knowledge-center/grow/how-to-calculate-break-even-point",
+          "title": "Chase for Business: How to calculate your break-even point",
+          "supports": "Break-even point in units equals fixed costs divided by the sales price per unit minus the variable cost per unit; at that point total revenue equals total costs.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "25-10",
+          "states": 15,
+          "what": "contribution per mug: price minus variable cost (hypothetical)"
+        },
+        {
+          "expr": "6000/(25-10)",
+          "states": 400,
+          "what": "break-even mugs at $25"
+        },
+        {
+          "expr": "6000/(25-10)+1",
+          "states": 401,
+          "what": "first profitable mug"
+        },
+        {
+          "expr": "6000/(30-10)",
+          "states": 300,
+          "what": "break-even mugs at $30"
+        }
+      ],
+      "primary_query": "break even point formula",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Entrepreneur",
+        "#Shorts"
+      ],
+      "tags": [
+        "break even point",
+        "break even formula",
+        "break even analysis",
+        "small business finance",
+        "pricing"
+      ],
+      "description": "The break-even point in one example: $6,000 fixed costs, a $25 mug that costs $10, so 400 mugs a month, or 300 at $30. Example is hypothetical. Sources: SBA; Chase. Question for you: how many sales does your business need to break even?",
+      "factors": [
+        80,
+        80,
+        76,
+        70,
+        82,
+        70,
+        88
+      ],
+      "rationale": "Backlog item (break-even in one example); competitors explain the formula abstractly, ours runs one worked example and a price lever.",
+      "hypothesis": "A computed worked example with a loop ending lifts retention on Business."
+    }
+  ]
+}

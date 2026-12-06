@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261205-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Leap Seconds End by 2035: Earth's Spin Is Slowing",
+  "title_candidates": [
+    "Leap Seconds Are Ending. Why Did Clocks Need Them?",
+    "Leap Seconds End by 2035: Earth's Spin Is Slowing",
+    "Why Leap Seconds Are Being Retired",
+    "The Leap Second Is Going Away. Here's Why"
+  ],
+  "description": "Why clocks got 27 extra leap seconds and why the world voted in 2022 to stop by 2035. Sources: Live Science; Space.com. Question for you: would you rather fix time every year or once a century?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Time",
+    "#Shorts"
+  ],
+  "tags": [
+    "leap second",
+    "leap seconds ending 2035",
+    "atomic clock",
+    "earth rotation",
+    "science facts"
+  ],
+  "script": "Official clocks have been given an extra leap second 27 times, but that habit ends by 2035. Atomic clocks keep almost perfect time. Earth does not. Its spin is slowly dragging, piling up about one minute of delay each century. Leap seconds were the patch that kept atomic time in step with the planet. When the atomic time scale began, 10 seconds were added at once, and 27 more have followed. In November 2022, at a general conference in France, countries including the United States voted to retire the leap second. The new plan lets the gap grow to a minute or more, then corrects it perhaps once a century. Would you rather fix time every year or once a century? Follow DAAS Facts for more science behind everyday time.",
+  "scenes": [
+    {
+      "text": "Leap seconds end by 2035",
+      "visual_intent": "hook clock",
+      "visual": {
+        "kind": "number",
+        "value": "2035",
+        "label": "the year leap seconds are retired"
+      }
+    },
+    {
+      "text": "Atomic clocks: almost perfect",
+      "visual_intent": "atomic vs earth",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Atomic clock",
+          "points": [
+            "steady"
+          ]
+        },
+        "right": {
+          "title": "Earth's spin",
+          "points": [
+            "slowly dragging"
+          ]
+        }
+      }
+    },
+    {
+      "text": "About one minute of delay per century",
+      "visual_intent": "drift",
+      "visual": {
+        "kind": "number",
+        "value": "1 min",
+        "label": "of delay each century"
+      }
+    },
+    {
+      "text": "Leap seconds were the patch",
+      "visual_intent": "patch",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Earth lags",
+          "Add a leap second",
+          "Clocks match the Sun"
+        ],
+        "loop": true
+      }
+    },
+    {
+      "text": "10 at the start, 27 since",
+      "visual_intent": "count",
+      "visual": {
+        "kind": "bars",
+        "title": "Leap seconds added",
+        "items": [
+          [
+            "At the start",
+            10
+          ],
+          [
+            "Since then",
+            27
+          ]
+        ],
+        "unit": "seconds",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "2022 vote: retire the leap second",
+      "visual_intent": "vote",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "General conference in France",
+          "United States voted yes",
+          "Ends by 2035"
+        ]
+      }
+    },
+    {
+      "text": "Correct once a century instead",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old way",
+          "points": [
+            "one second at a time"
+          ]
+        },
+        "right": {
+          "title": "New plan",
+          "points": [
+            "a minute or more, rarely"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.livescience.com/goodbye-leap-second-2035",
+      "title": "Live Science (24 November 2022): Pesky 'leap second' will be abolished by 2035",
+      "supports": "An international coalition voted to retire the leap second, which will officially end in 2035; the decision was made Nov. 18, 2022 during a general conference in France held by the International Bureau of Weights and Measures (BIPM); at the start 10 leap seconds were added to the atomic time scale and 27 more additions have been made since; as the Earth's rotation slows it accumulates one minute (1) of delay each century; the offset may be allowed to grow to a minute or more and corrected every century or more; the United States voted yes.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.space.com/goodbye-leap-second-2035",
+      "title": "Space.com: Pesky 'leap second' will be abolished by 2035",
+      "supports": "An international group of experts has voted to retire the leap second by 2035; the vote was made Nov. 18 at the BIPM general conference.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "why are leap seconds ending"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-fac-20261205-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Backlog item (leap seconds ending); search interest rises around New Year's Eve when leap seconds were added; few Shorts explain the 2035 decision.",
+    "hook": "Official clocks have been given an extra leap second 27 times, but that habit ends by 2035.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Leap seconds end by 2035'",
+    "cta": "Follow DAAS Facts for more science behind everyday time.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a viewer-question ending earns more comments than payoff endings on Facts.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 76,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
