@@ -16,6 +16,7 @@ SAMPLES = [
     {"kind": "flow", "steps": ["a", "b", "c"], "loop": True},
     {"kind": "compare", "left": {"title": "L", "points": ["x"]}, "right": {"title": "R", "points": ["Phishing-resistant"]}},
     {"kind": "timeline", "segments": [["Inventory", 30], ["Collect", 20], ["Pay", -15]], "total": "35 days"},
+    {"kind": "timeline", "segments": ["January", "Mid-year", "Year-end deadline"]},
     {"kind": "checklist", "items": ["one", "two"]},
 ]
 
@@ -38,6 +39,8 @@ def test_every_kind_validates_and_renders_inside_margins(v, tmp_path):
     ({"kind": "flow", "steps": ["1", "2", "3", "4", "5", "6"]}, "VISUAL_FLOW_NEED_2_TO_5"),
     ({"kind": "number", "value": "9%"}, "VISUAL_NUMBER_MISSING_LABEL"),
     ({"kind": "formula", "lines": ["a", "b", "c", "d"]}, "VISUAL_FORMULA_MAX_3_LINES"),
+    ({"kind": "timeline", "segments": ["a", ["b", 2]]}, "VISUAL_TIMELINE_SEGMENTS"),
+    ({"kind": "timeline", "segments": [["a", "x"], ["b", "y"]]}, "VISUAL_TIMELINE_SEGMENTS"),
 ])
 def test_bad_visuals_are_rejected(bad, code):
     assert any(p.startswith(code) for p in sd.validate_visual(bad))
@@ -82,3 +85,19 @@ def test_build_up_stages_cut_between_elements_and_end_on_the_full_diagram(tmp_pa
         ink = [sum(1 for px in im.tobytes() if px > 200) for im in imgs]
         assert ink == sorted(ink) and ink[0] < ink[-1], (name, ink)            # each stage adds content, never removes
     assert render_diagram("DAAS-FACTS", {"kind": "flow", "steps": ["a", "b"]}, 0, 1, tmp_path / "plain.png") == [tmp_path / "plain.png"]
+
+
+def test_every_committed_job_visual_validates_and_renders(tmp_path):
+    """Regression: batch-31 FIN-20261204-002 / LUX-20261204-002 used label-only timelines and crashed the renderer
+    (TypeError in _timeline, run 47571624739). Every committed job's visuals must validate AND draw."""
+    files = sorted(Path("omega-one").glob("batch-*/jobs/*.json"))
+    assert files
+    for f in files:
+        j = json.loads(f.read_text())
+        for i, s in enumerate(j.get("scenes", [])):
+            v = s.get("visual")
+            if v is None:
+                continue
+            assert sd.validate_visual(v) == [], (f.name, i)
+            if v["kind"] == "timeline":
+                sd.render_diagram(j.get("channel_key", "DAAS-FACTS"), v, i + 1, 7, tmp_path / "t.png")
