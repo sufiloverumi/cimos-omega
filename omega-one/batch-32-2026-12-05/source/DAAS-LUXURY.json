@@ -1,0 +1,309 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "The EU Unsold Clothes Ban Explained",
+      "title_candidates": [
+        "EU Ban on Destroying Unsold Clothes: What Changed",
+        "Why Fashion Brands Can't Destroy Unsold Clothes in the EU",
+        "The EU Unsold Clothes Ban Explained",
+        "EU Clothes Destruction Ban Starts for Big Brands"
+      ],
+      "script": "Destroying unsold clothes is now banned for large companies across the EU, not just discouraged. Since 19 July 2026, they may not destroy unsold apparel, clothing accessories or footwear. Medium-sized companies are expected to follow in 2030. The European Commission estimates that 4 to 9 percent of unsold textiles in Europe are destroyed before ever being worn. That waste generates around 5.6 million tons of carbon dioxide emissions. The rule comes from the Ecodesign for Sustainable Products Regulation. Narrow exceptions exist, such as unsafe, damaged or counterfeit items, and companies must prove them. Large companies must also disclose the unsold products they discard. For premium labels, overstock becomes a planning problem rather than a bonfire. Will this change how luxury brands handle overstock? Follow DAAS Luxury for more on how fashion really works.",
+      "scenes": [
+        {
+          "text": "EU: no destroying unsold clothes",
+          "visual_intent": "hook ban",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "destruction allowed"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "banned for large companies"
+              ]
+            }
+          }
+        },
+        {
+          "text": "From 19 July 2026",
+          "visual_intent": "start",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Apparel",
+              "Clothing accessories",
+              "Footwear"
+            ]
+          }
+        },
+        {
+          "text": "Medium-sized companies: 2030",
+          "visual_intent": "phase-in",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Large companies",
+              "points": [
+                "from July 2026"
+              ]
+            },
+            "right": {
+              "title": "Medium-sized",
+              "points": [
+                "expected 2030"
+              ]
+            }
+          }
+        },
+        {
+          "text": "4-9% destroyed unworn",
+          "visual_intent": "scale",
+          "visual": {
+            "kind": "number",
+            "value": "4-9%",
+            "label": "of unsold textiles destroyed in Europe"
+          }
+        },
+        {
+          "text": "About 5.6 million tons of CO₂",
+          "visual_intent": "emissions",
+          "visual": {
+            "kind": "number",
+            "value": "5.6M tons",
+            "label": "of carbon dioxide emissions"
+          }
+        },
+        {
+          "text": "Narrow exceptions, with proof",
+          "visual_intent": "exceptions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Unsafe or damaged",
+              "Counterfeit",
+              "Rejected by charities"
+            ]
+          }
+        },
+        {
+          "text": "Overstock becomes a planning problem",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Better forecasting",
+              "Resale or donation",
+              "Disclose discards"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://environment.ec.europa.eu/news/new-eu-rules-stop-destruction-unsold-clothes-and-shoes-2026-02-09_en",
+          "title": "European Commission (9 February 2026): New EU rules to stop the destruction of unsold clothes and shoes",
+          "supports": "Every year in Europe an estimated 4-9% (4 to 9 percent) of unsold textiles are destroyed before ever being worn; this waste generates around 5.6 million tons of CO2 emissions; the ban on destruction of unsold apparel, clothing accessories and footwear will apply to large companies from 19 July 2026; medium-sized companies are expected to follow in 2030; the ESPR requires companies to disclose information on the unsold consumer products they discard.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en",
+          "title": "European Commission (17 July 2026): Ban on destruction of unsold clothes and shoes enters into application",
+          "supports": "From 19 July large companies across the EU are prohibited from destroying unsold clothes, clothing accessories and footwear under the Ecodesign for Sustainable Products Regulation (ESPR); medium-sized companies from 2030; destruction is allowed in limited cases such as when items are unsafe or damaged, counterfeit or infringing intellectual property rights, or rejected by charities, with proof required.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "eu ban destroying unsold clothes",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Fashion",
+        "#Sustainability",
+        "#Shorts"
+      ],
+      "tags": [
+        "eu ban unsold clothes",
+        "destroying unsold clothes",
+        "espr",
+        "luxury fashion",
+        "fashion sustainability"
+      ],
+      "description": "The EU ban on destroying unsold clothes, accessories and shoes: large companies since 19 July 2026, medium-sized expected in 2030, with narrow exceptions. Sources: European Commission. Question for you: will this change how luxury brands handle overstock?",
+      "factors": [
+        76,
+        80,
+        72,
+        78,
+        76,
+        70,
+        86
+      ],
+      "rationale": "Backlog item (EU ban on destroying unsold textiles), now in force; luxury channels rarely explain the rule and its exceptions with Commission figures.",
+      "hypothesis": "A contrast hook on luxury-industry rules beats product explainers at 24 h."
+    },
+    {
+      "n": 2,
+      "title": "Is Your Gold Hallmarked? The UK's 1 Gram Rule",
+      "title_candidates": [
+        "Is Your Gold Hallmarked? The UK's 1 Gram Rule",
+        "UK Hallmark Rules: Gold Over 1 Gram Must Be Marked",
+        "How to Read a UK Hallmark on Gold Jewellery",
+        "Hallmarks Explained for Gold and Silver"
+      ],
+      "script": "In the UK, gold jewellery over 1 gram must carry a hallmark by law. The rule comes from the Hallmarking Act 1973. Every precious metal has its own weight limit. Gold and palladium: 1 gram. Platinum: just 0.5 gram. Silver: 7.78 grams. Items below those weights need not be hallmarked. Above them, a seller offering an unmarked piece of gold, silver, platinum or palladium jewellery is breaking the law. A complete hallmark has 3 compulsory marks. The sponsor's mark identifies the maker, with at least 2 letters. The fineness mark shows the metal and its purity. The Assay Office mark shows where it was tested. A date letter is optional. So before buying gold jewellery in the UK, look for the hallmark on anything over 1 gram. Follow DAAS Luxury for more ways to read precious metals.",
+      "scenes": [
+        {
+          "text": "UK gold over 1 gram: hallmark",
+          "visual_intent": "hook gram",
+          "visual": {
+            "kind": "number",
+            "value": "1 gram",
+            "label": "gold above this must be hallmarked"
+          }
+        },
+        {
+          "text": "Hallmarking Act 1973",
+          "visual_intent": "law",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "UK law",
+              "Hallmarking Act 1973",
+              "Applies to sellers"
+            ]
+          }
+        },
+        {
+          "text": "Each metal has a weight limit",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "bars",
+            "title": "Exemption weight (grams)",
+            "items": [
+              [
+                "Platinum",
+                0.5
+              ],
+              [
+                "Gold",
+                1
+              ],
+              [
+                "Palladium",
+                1
+              ],
+              [
+                "Silver",
+                7.78
+              ]
+            ],
+            "unit": "g",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Unmarked over the limit? Illegal to sell",
+          "visual_intent": "offence",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Under the limit",
+              "points": [
+                "no hallmark needed"
+              ]
+            },
+            "right": {
+              "title": "Over the limit",
+              "points": [
+                "must be hallmarked"
+              ]
+            }
+          }
+        },
+        {
+          "text": "3 compulsory marks",
+          "visual_intent": "marks",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Sponsor's mark",
+              "Fineness mark",
+              "Assay Office mark"
+            ]
+          }
+        },
+        {
+          "text": "Sponsor, purity, assay office",
+          "visual_intent": "reading",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Who made it",
+              "Metal and purity",
+              "Where it was tested"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Look for it on anything over 1 gram",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Check the weight",
+              "Find 3 marks",
+              "Date letter optional"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/publications/hallmarking-guidance-notes/hallmarking-is-the-law-guidance-summary",
+          "title": "GOV.UK: Hallmarking is the law, guidance summary",
+          "supports": "Items below these weights need not be hallmarked: gold 1 gram, silver 7.78 grams, platinum 0.5 gram, palladium 1 gram; if you are sold an item made with gold, silver, platinum or palladium over the minimum weight and it is not hallmarked, the seller is breaking the law; a complete hallmark consists of 3 compulsory marks: the sponsor's or maker's mark (at least 2 letters in the UK), the metal and purity (fineness) mark and the Assay Office mark; the date letter is optional; the Hallmarking Act 1973.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.legislation.gov.uk/ukpga/1973/43/schedule/1/data.pdf",
+          "title": "legislation.gov.uk: Hallmarking Act 1973, Schedule 1",
+          "supports": "Schedule 1 of the Hallmarking Act 1973 sets out exempted articles, including articles below the minimum weights for each precious metal.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "uk hallmark rules gold",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Gold",
+        "#Jewellery",
+        "#Shorts"
+      ],
+      "tags": [
+        "uk hallmark",
+        "gold hallmark",
+        "hallmarking act 1973",
+        "how to read a hallmark",
+        "luxury jewellery"
+      ],
+      "description": "UK hallmark rules: gold and palladium over 1 gram, platinum over 0.5 gram and silver over 7.78 grams must be hallmarked, with 3 compulsory marks. Sources: GOV.UK; Hallmarking Act 1973. Question for you: have you ever checked the hallmark on your jewellery?",
+      "factors": [
+        74,
+        80,
+        74,
+        76,
+        74,
+        70,
+        88
+      ],
+      "rationale": "Gifting season for jewellery; most hallmark videos show symbols only, ours gives the legal weight thresholds and what each compulsory mark means.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Luxury."
+    }
+  ]
+}

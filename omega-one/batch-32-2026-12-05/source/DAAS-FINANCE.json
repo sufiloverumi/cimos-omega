@@ -1,0 +1,322 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "How Much Can You Put in a 401(k) in 2027?",
+      "title_candidates": [
+        "2027 401(k) Limit Rises to $25,500, Plus Catch-Ups",
+        "401(k) Limit 2027: $25,500, IRA Stays $7,500",
+        "New 401(k) Limits for 2027 Explained",
+        "How Much Can You Put in a 401(k) in 2027?"
+      ],
+      "script": "In 2027, you can put up to $25,500 into a 401(k), $1,000 more than in 2026. The IRS announced the new limits in November. If you are 50 or older, the regular catch-up rises to $8,500, up from $8,000, so the total can reach $34,000. Between ages 60 and 63, a higher catch-up applies: $11,750 instead of $8,500. Individual Retirement Accounts stay the same. The IRA limit remains $7,500, and the IRA catch-up for people 50 and older remains $1,100. The same deferral limit covers 403(b) plans, most 457 plans and the federal Thrift Savings Plan. These are ceilings, not targets, and your plan's own rules still apply. This is education, not investment advice. Which of these limits matters most for you next year? Follow DAAS Finance for more retirement rules explained.",
+      "scenes": [
+        {
+          "text": "2027 401(k) limit: $25,500",
+          "visual_intent": "hook limit",
+          "visual": {
+            "kind": "number",
+            "value": "$25,500",
+            "label": "2027 401(k) limit, up $1,000"
+          }
+        },
+        {
+          "text": "Up from $24,500 in 2026",
+          "visual_intent": "change",
+          "visual": {
+            "kind": "bars",
+            "title": "401(k) limit",
+            "items": [
+              [
+                "2026",
+                24500
+              ],
+              [
+                "2027",
+                25500
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Age 50+: catch-up $8,500",
+          "visual_intent": "catch up",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$25,500 + $8,500 = $34,000",
+              "age 50 and older, 2027"
+            ]
+          }
+        },
+        {
+          "text": "Ages 60 to 63: $11,750",
+          "visual_intent": "super catch-up",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Age 50+",
+              "points": [
+                "$8,500 catch-up"
+              ]
+            },
+            "right": {
+              "title": "Ages 60-63",
+              "points": [
+                "$11,750 catch-up"
+              ]
+            }
+          }
+        },
+        {
+          "text": "IRA limit stays $7,500",
+          "visual_intent": "ira",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRA limit $7,500",
+              "IRA catch-up $1,100",
+              "Unchanged for 2027"
+            ]
+          }
+        },
+        {
+          "text": "Also 403(b), 457 and TSP",
+          "visual_intent": "plans",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "403(b) plans",
+              "Most 457 plans",
+              "Thrift Savings Plan"
+            ]
+          }
+        },
+        {
+          "text": "Ceilings, not targets",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know the limit",
+              "Check your plan's rules",
+              "Education, not advice"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "title": "IRS IR-2026-136 (Nov. 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+          "supports": "The 2027 limit for employees in 401(k), 403(b), most 457 plans and the federal government's Thrift Savings Plan is increased to $25,500, up from $24,500 for 2026; the IRA limit remains $7,500; the IRA catch-up for individuals age 50 and over remains $1,100; the catch-up for employees 50 and over increases to $8,500, up from $8,000 for 2026, so they can contribute up to $34,000 starting in 2027; for ages 60-63 (60, 61, 62 and 63) the higher catch-up limit is $11,750 instead of $8,500.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.hrdive.com/news/annual-401k-limit-pushed-to-25500-for-2027-irs/874668/",
+          "title": "HR Dive (Nov. 13, 2026): Annual 401(k) limit pushed to $25,500 for 2027, IRS says",
+          "supports": "The annual contribution limit for employees enrolled in 401(k) plans is $25,500 for 2027; the IRA limit is unchanged from 2026 at $7,500; catch-up contributions rise to $8,500.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "25500-24500",
+          "states": 1000,
+          "what": "2027 vs 2026 401(k) limit increase"
+        },
+        {
+          "expr": "25500+8500",
+          "states": 34000,
+          "what": "total for age 50+ in 2027"
+        }
+      ],
+      "primary_query": "401k limit 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#401k",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "401k limit 2027",
+        "2027 contribution limits",
+        "ira limit 2027",
+        "catch up contributions",
+        "retirement savings"
+      ],
+      "description": "The 2027 401(k) limit is $25,500 ($1,000 more than 2026), catch-ups rise, and the IRA limit stays $7,500. Education only, not investment advice. Sources: IRS IR-2026-136; HR Dive. Question for you: which limit matters most for you next year?",
+      "factors": [
+        86,
+        82,
+        72,
+        70,
+        88,
+        76,
+        88
+      ],
+      "rationale": "Backlog item (new-year 401(k)/IRA limits) with fresh IRS release from 2026-11-12; high December search demand; ours gives all four numbers with the IRS release on screen.",
+      "hypothesis": "A number hook on fresh official figures earns more 24 h views on Finance than evergreen concepts."
+    },
+    {
+      "n": 2,
+      "title": "How Much Can You Gift in 2026? $19,000",
+      "title_candidates": [
+        "Gift Tax Exclusion 2026: Still $19,000 Per Recipient",
+        "The 2026 Gift Tax Limit Explained",
+        "How Much Can You Gift in 2026? $19,000",
+        "Annual Gift Exclusion 2026: What the IRS Says"
+      ],
+      "script": "The annual gift exclusion did not rise for 2026, so it stays at $19,000. The IRS confirmed it in its 2026 inflation adjustments. It is the amount you can give each recipient in a year under this allowance, separate from the much larger lifetime amount. For example, a parent giving three children $19,000 each, $57,000 in all, stays within the annual exclusion. For people who die in 2026, the basic exclusion amount for estates is $15,000,000, up from $13,990,000 in 2025. Gifts to a spouse who is not a US citizen have their own annual figure: $194,000 for 2026. Gift rules get technical, so check IRS guidance or a tax professional. This is education, not investment advice. For 2026, the annual gift exclusion simply stays where it was. Follow DAAS Finance for more tax rules made clear.",
+      "scenes": [
+        {
+          "text": "Gift exclusion 2026: still $19,000",
+          "visual_intent": "hook gift",
+          "visual": {
+            "kind": "number",
+            "value": "$19,000",
+            "label": "annual gift exclusion, 2026"
+          }
+        },
+        {
+          "text": "Confirmed in the IRS 2026 adjustments",
+          "visual_intent": "irs",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS inflation adjustments",
+              "Tax year 2026",
+              "Exclusion unchanged"
+            ]
+          }
+        },
+        {
+          "text": "Per recipient, per year",
+          "visual_intent": "per recipient",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "You",
+              "Each recipient",
+              "Up to $19,000 a year"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Lifetime amount: $15,000,000",
+          "visual_intent": "lifetime",
+          "visual": {
+            "kind": "bars",
+            "title": "Basic exclusion for estates",
+            "items": [
+              [
+                "2025",
+                13990000
+              ],
+              [
+                "2026",
+                15000000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Non-citizen spouse: $194,000",
+          "visual_intent": "spouse",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Most recipients",
+              "points": [
+                "$19,000"
+              ]
+            },
+            "right": {
+              "title": "Non-citizen spouse",
+              "points": [
+                "$194,000"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Rules can get technical",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Annual vs lifetime",
+              "Check IRS guidance",
+              "Ask a tax professional"
+            ]
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "$19,000 per recipient",
+              "Unchanged for 2026",
+              "Education, not advice"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+          "title": "IRS IR-2025-103 (Oct. 9, 2025): IRS releases tax inflation adjustments for tax year 2026",
+          "supports": "For tax year 2026, the annual exclusion for gifts remains at $19,000; the annual exclusion for gifts to a spouse who is not a U.S. citizen is $194,000 for calendar year 2026; estates of decedents who die during 2026 have a basic exclusion amount of $15,000,000, up from a total of $13,990,000 for estates of decedents who died in 2025; Revenue Procedure 2025-32.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/irs-increases-2027-gift-tax-exclusion",
+          "title": "Kiplinger (Dec. 2026): IRS updates gift tax exclusion for 2027",
+          "supports": "Taxpayers can generally give up to a set amount per recipient each year under the annual gift exclusion; the 2026 amount is $19,000.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "19000*3",
+          "states": 57000,
+          "what": "three recipients at the 2026 annual exclusion (hypothetical)"
+        }
+      ],
+      "primary_query": "gift tax exclusion 2026",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#GiftTax",
+        "#Shorts"
+      ],
+      "tags": [
+        "gift tax exclusion 2026",
+        "annual gift exclusion",
+        "gift tax limit",
+        "estate tax exemption 2026",
+        "year end tax"
+      ],
+      "description": "The 2026 annual gift exclusion stays at $19,000 per recipient; the estate basic exclusion is $15,000,000 and the non-citizen spouse figure is $194,000. Education only, not investment advice. Sources: IRS IR-2025-103; Kiplinger. Question for you: what year-end money rule should we explain next?",
+      "factors": [
+        82,
+        76,
+        72,
+        72,
+        84,
+        74,
+        88
+      ],
+      "rationale": "Backlog item (annual gift tax exclusion) at peak holiday-gifting season; competitors mix up annual and lifetime limits, ours separates them with IRS figures.",
+      "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Finance."
+    }
+  ]
+}

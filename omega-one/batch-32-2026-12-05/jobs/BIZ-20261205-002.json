@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261205-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Break-Even Point: Why This Shop Needs 400 Sales",
+  "title_candidates": [
+    "Break-Even Point: Why This Shop Needs 400 Sales",
+    "How to Find Your Break-Even Point in 1 Minute",
+    "Break-Even Formula Explained With One Example",
+    "The Sale That Finally Turns a Profit"
+  ],
+  "description": "The break-even point in one example: $6,000 fixed costs, a $25 mug that costs $10, so 400 mugs a month, or 300 at $30. Example is hypothetical. Sources: SBA; Chase. Question for you: how many sales does your business need to break even?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Entrepreneur",
+    "#Shorts"
+  ],
+  "tags": [
+    "break even point",
+    "break even formula",
+    "break even analysis",
+    "small business finance",
+    "pricing"
+  ],
+  "script": "Sell 400 mugs a month and this small shop finally covers every cost. That number comes from the Small Business Administration's break-even formula. Break-even equals fixed costs divided by the unit selling price minus variable costs. Fixed costs, like rent, do not change with sales. Say they total $6,000 a month. Variable costs move with each sale, like clay and glaze. Say each mug costs $10 to make and sells for $25. So each sale leaves $15 to pay toward fixed costs. Divide $6,000 by $15 and you get 400 mugs. Mug number 401 is the first that earns a profit. Raise the price to $30, and break-even drops to 300 mugs. Before chasing more sales, find the number of mugs that finally covers every cost. Follow DAAS Business for more numbers every owner should know.",
+  "scenes": [
+    {
+      "text": "400 mugs to cover every cost",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "400",
+        "label": "mugs a month to break even"
+      }
+    },
+    {
+      "text": "The SBA break-even formula",
+      "visual_intent": "formula",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Break-even = fixed costs",
+          "÷ (price − variable cost)"
+        ]
+      }
+    },
+    {
+      "text": "Fixed costs: $6,000 a month",
+      "visual_intent": "fixed",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Rent",
+          "Insurance",
+          "$6,000 a month"
+        ]
+      }
+    },
+    {
+      "text": "Price $25, cost $10",
+      "visual_intent": "unit economics",
+      "visual": {
+        "kind": "bars",
+        "title": "Per mug",
+        "items": [
+          [
+            "Price",
+            25
+          ],
+          [
+            "Variable cost",
+            10
+          ],
+          [
+            "Left over",
+            15
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "$6,000 ÷ $15 = 400",
+      "visual_intent": "calculation",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$6,000 ÷ ($25 − $10)",
+          "= $6,000 ÷ $15 = 400 mugs"
+        ]
+      }
+    },
+    {
+      "text": "Mug 401 earns the first profit",
+      "visual_intent": "profit",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Mugs 1-400",
+          "points": [
+            "cover costs"
+          ]
+        },
+        "right": {
+          "title": "Mug 401",
+          "points": [
+            "first profit"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Price $30: break-even 300",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "bars",
+        "title": "Mugs to break even",
+        "items": [
+          [
+            "At $25",
+            400
+          ],
+          [
+            "At $30",
+            300
+          ]
+        ],
+        "unit": "mugs",
+        "highlight": 1
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://webarchive.library.unt.edu/web/20121001204834/http://www.sba.gov/content/breakeven-analysis",
+      "title": "U.S. Small Business Administration (archived): Breakeven Analysis",
+      "supports": "Breakeven point = fixed costs / (unit selling price - variable costs); fixed costs are expenses that do not vary with sales volume; variable costs fluctuate directly with sales volume.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.chase.com/business/knowledge-center/grow/how-to-calculate-break-even-point",
+      "title": "Chase for Business: How to calculate your break-even point",
+      "supports": "Break-even point in units equals fixed costs divided by the sales price per unit minus the variable cost per unit; at that point total revenue equals total costs.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "break even point formula"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-biz-20261205-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Backlog item (break-even in one example); competitors explain the formula abstractly, ours runs one worked example and a price lever.",
+    "hook": "Sell 400 mugs a month and this small shop finally covers every cost.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '400 mugs to cover every cost'",
+    "cta": "Follow DAAS Business for more numbers every owner should know.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A computed worked example with a loop ending lifts retention on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 76,
+      "originality": 70,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

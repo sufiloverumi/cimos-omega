@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261205-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Why Scammers Want Your Phone Number: SIM Swaps",
+  "title_candidates": [
+    "SIM Swap Fraud: How Scammers Take Your Phone Number",
+    "SIM Swapping Explained in Under a Minute",
+    "Why Scammers Want Your Phone Number: SIM Swaps",
+    "What Is a SIM Swap? Your Number Is the Key"
+  ],
+  "description": "How SIM swap fraud works: a scammer cons your carrier, moves your number, and uses your texts to reset accounts. Sources: FCC consumer guide; Federal Register. Question for you: does your bank still log you in with text codes?",
+  "hashtags": [
+    "#DAASTech",
+    "#CyberSecurity",
+    "#SIMSwap",
+    "#Shorts"
+  ],
+  "tags": [
+    "sim swap fraud",
+    "sim swapping",
+    "port out scam",
+    "phone number security",
+    "account takeover"
+  ],
+  "script": "Your mobile phone number may be the key to your most important financial accounts. Many banks send text messages to verify your identity. That is exactly why scammers want your number. In a SIM swap, they con your mobile phone company into believing the request comes from the real account holder. Then your number is ported to a device they possess. From that moment, the scammer can control your private texts and calls. Next, they may try to reset the credentials for your financial and social media accounts. The Federal Communications Commission says to alert your service provider if you see calls or charges you did not make. Lose control of your number, and your carrier is the first call. Follow DAAS Tech for more ways to lock down your accounts.",
+  "scenes": [
+    {
+      "text": "Your number unlocks your accounts",
+      "visual_intent": "hook phone key",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Phone number",
+          "points": [
+            "just a contact detail?"
+          ]
+        },
+        "right": {
+          "title": "Reality",
+          "points": [
+            "key to bank logins"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Banks text you to verify",
+      "visual_intent": "sms verify",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Login attempt",
+          "Bank sends text",
+          "Code proves it's you"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The con: fake account holder",
+      "visual_intent": "carrier con",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Scammer calls carrier",
+          "Poses as you",
+          "Number moved"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Your number on their device",
+      "visual_intent": "port out",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "your SIM"
+          ]
+        },
+        "right": {
+          "title": "After",
+          "points": [
+            "scammer's device"
+          ]
+        }
+      }
+    },
+    {
+      "text": "They see your texts and calls",
+      "visual_intent": "takeover",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Private texts",
+          "Calls",
+          "Verification messages"
+        ]
+      }
+    },
+    {
+      "text": "Then they reset your logins",
+      "visual_intent": "account reset",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Request reset",
+          "Code to your number",
+          "Account taken"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Odd calls or charges? Call your carrier",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Alert your provider",
+          "Then your bank",
+          "Act right away"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fcc.gov/sites/default/files/cell_phone_fraud.pdf",
+      "title": "FCC Consumer Guide: Cell Phone Fraud",
+      "supports": "Your mobile phone number may be the key to your most important financial accounts; banks use text messages to verify your identity; in SIM swapping scammers con the victim's mobile phone company into believing the request is from the authorized account holder and have the number ported to a device they possess; the scammer can gain control over the victim's private texts and calls and may then try to reset credentials for the victim's financial data and social media accounts; alert your service provider if you see unauthorized calls or charges on your account.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.federalregister.gov/documents/2023/12/08/2023-26338/protecting-consumers-from-sim-swap-and-port-out-fraud",
+      "title": "Federal Register (FCC): Protecting Consumers from SIM-Swap and Port-Out Fraud",
+      "supports": "The FCC adopted rules to protect consumers from SIM-swap and port-out fraud, in which bad actors take control of a consumer's phone account and number.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "sim swap fraud"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-tec-20261205-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Backlog-adjacent security gap (eSIM/SIM): most Shorts dramatize hacks; ours explains the carrier con step with the FCC's own wording.",
+    "hook": "Your mobile phone number may be the key to your most important financial accounts.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Your number unlocks your accounts'",
+    "cta": "Follow DAAS Tech for more ways to lock down your accounts.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook about a hidden risk holds viewers as well as question hooks on Tech.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 82,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

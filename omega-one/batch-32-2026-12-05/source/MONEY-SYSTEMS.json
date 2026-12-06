@@ -1,0 +1,303 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Overdraft Fees on Debit Cards: The Opt-In Rule",
+      "title_candidates": [
+        "Debit Card Overdraft Fees Need Your Permission First",
+        "Overdraft Fees on Debit Cards: The Opt-In Rule",
+        "Can Your Bank Charge Overdraft on a Debit Card?",
+        "Overdraft Opt-In Explained"
+      ],
+      "script": "Your bank can't charge a debit or ATM overdraft fee unless you enrolled in its overdraft program. That is a rule the Consumer Financial Protection Bureau explains. If you never opted in, the bank will likely decline the card when your balance is too low, and you won't be charged a fee. If you did opt in, you can opt out at any time. The rule has limits. Banks can still charge overdraft fees when they pay a check or certain recurring electronic payments. And for most banks, the overdraft fee is a fixed amount, whatever the size of the purchase. So a small coffee can bring the same fee as a large purchase. Do you know whether you opted in? Follow The Money Systems for more banking rules decoded.",
+      "scenes": [
+        {
+          "text": "Debit overdraft fees need your opt-in",
+          "visual_intent": "hook opt-in",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Not enrolled",
+              "points": [
+                "no ATM or debit fee"
+              ]
+            },
+            "right": {
+              "title": "Enrolled",
+              "points": [
+                "fees can apply"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The CFPB explains the rule",
+          "visual_intent": "cfpb",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "ATM withdrawals",
+              "Debit card purchases",
+              "Opt-in required"
+            ]
+          }
+        },
+        {
+          "text": "Not enrolled? Declined, no fee",
+          "visual_intent": "declined",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Balance too low",
+              "Card declined",
+              "No overdraft fee"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "You can opt out any time",
+          "visual_intent": "opt out",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Call or log in",
+              "Opt out",
+              "Fees stop for debit"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Checks and recurring payments differ",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Checks",
+              "Some recurring payments",
+              "Fees still possible"
+            ]
+          }
+        },
+        {
+          "text": "Often a fixed fee",
+          "visual_intent": "fixed fee",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Small coffee",
+              "points": [
+                "same fee"
+              ]
+            },
+            "right": {
+              "title": "Large purchase",
+              "points": [
+                "same fee"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Check your opt-in status",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Check your status",
+              "Decide on purpose",
+              "Education only"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/about-us/blog/consumer-advisory-youve-got-options-when-it-comes-to-overdraft/",
+          "title": "CFPB Consumer Advisory: You've got options when it comes to overdraft",
+          "supports": "Your bank or credit union can't charge you for overdraft fees on ATM or debit card transactions unless you're enrolled in an overdraft protection program; you can opt out at any time; if you don't enroll, your bank will likely decline ATM or debit card purchases but you won't be charged a fee; banks are allowed to charge overdraft fees when they pay a check or certain recurring electronic payments; for most banks the overdraft fee is a fixed amount regardless of the amount of the transaction.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://consumerfinance.gov/compliance/circulars/consumer-financial-protection-circular-2024-05/",
+          "title": "CFPB Circular 2024-05: Improper Overdraft Opt-In Practices",
+          "supports": "Regulation E sets forth an opt-in, rather than opt-out, process: financial institutions are prohibited from charging overdraft fees on ATM and one-time debit card transactions until consumers affirmatively consent to enrollment (12 CFR 1005.17).",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "overdraft fee debit card opt in",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Banking",
+        "#MoneyTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "overdraft fees",
+        "overdraft opt in",
+        "debit card overdraft",
+        "bank fees",
+        "cfpb"
+      ],
+      "description": "Banks need your opt-in before charging overdraft fees on ATM and debit card transactions; checks and some recurring payments are different. Education only. Sources: CFPB. Question for you: do you know whether you opted in to overdraft coverage?",
+      "factors": [
+        80,
+        80,
+        72,
+        74,
+        80,
+        70,
+        88
+      ],
+      "rationale": "Holiday spending season; many viewers don't know debit overdraft is opt-in; competitors focus on fee amounts, ours explains the consent rule from the CFPB.",
+      "hypothesis": "A statement hook on a little-known consumer right performs as well as question hooks on Money Systems."
+    },
+    {
+      "n": 2,
+      "title": "Statement Date vs Due Date: The 21-Day Rule",
+      "title_candidates": [
+        "Credit Card Bills Must Arrive 21 Days Before Due",
+        "Statement Date vs Due Date: The 21-Day Rule",
+        "Credit Card Due Date Rules Explained",
+        "Closing Date or Due Date: Which One Matters?"
+      ],
+      "script": "Your card issuer must send your bill at least 21 days before the payment is due. The Consumer Financial Protection Bureau says statements must be mailed at least 21 days ahead. Two dates matter. The closing date is the final day of your billing cycle, when your statement balance is set. The due date comes later, often about a month after closing. The due date must also fall on the same day each month. A payment counts as on time if the issuer receives it by 5 p.m. on the due date. If a bill ever arrives much later than usual, contact the issuer. The rule exists so every bill arrives at least 21 days before the payment is due. Follow The Money Systems for more ways to stay on schedule.",
+      "scenes": [
+        {
+          "text": "Bills arrive 21 days before due",
+          "visual_intent": "hook 21 days",
+          "visual": {
+            "kind": "number",
+            "value": "21 days",
+            "label": "minimum between statement and due date"
+          }
+        },
+        {
+          "text": "The CFPB's 21-day rule",
+          "visual_intent": "cfpb",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Issuer procedures",
+              "Mail statements",
+              "21 days ahead"
+            ]
+          }
+        },
+        {
+          "text": "Closing date: cycle ends",
+          "visual_intent": "closing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Billing cycle",
+              "Closing date",
+              "Statement balance set"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Due date: about a month later",
+          "visual_intent": "due",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Closing date",
+              "points": [
+                "cycle ends"
+              ]
+            },
+            "right": {
+              "title": "Due date",
+              "points": [
+                "payment due"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Same day every month",
+          "visual_intent": "same day",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Same day each cycle",
+              "Easier to plan",
+              "Set a reminder"
+            ]
+          }
+        },
+        {
+          "text": "On time by 5 p.m.",
+          "visual_intent": "cutoff",
+          "visual": {
+            "kind": "number",
+            "value": "5 p.m.",
+            "label": "on the due date"
+          }
+        },
+        {
+          "text": "Late bill? Contact the issuer",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Know both dates",
+              "Pay by 5 p.m.",
+              "Late bill: call issuer"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/i-received-my-bill-this-month-and-the-payment-is-due-the-same-day-as-usual-but-the-bill-came-much-later-than-usual-can-i-get-more-time-to-pay-en-80/",
+          "title": "CFPB Ask CFPB: My bill came much later than usual. Can I get more time to pay?",
+          "supports": "A credit card issuer must establish procedures to ensure that statements are mailed to cardholders at least 21 days before a payment is due; the issuer needs to receive your payment by 5 p.m. on the date it's due; if your bill arrives late, contact the issuer.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://helpwithmybank.gov/help-topics/credit-cards/fees-terms/terms/terms-billing-cycle.html",
+          "title": "HelpWithMyBank.gov (OCC): Does the credit card billing cycle have to be 30 days?",
+          "supports": "The payment due date for your credit card must be the same day of the month for each billing cycle; your bank must mail or deliver your periodic statement at least 21 days prior to the payment due date.",
+          "retrieved_on": "2026-12-05"
+        },
+        {
+          "url": "https://www.chase.com/personal/credit-cards/education/basics/what-is-a-closing-date-on-a-credit-card.html",
+          "title": "Chase: What is a credit card closing date?",
+          "supports": "Your credit card's closing date is the final day of your billing cycle; the due date is when a payment is due, usually about one month (1) after the closing date.",
+          "retrieved_on": "2026-12-05"
+        }
+      ],
+      "primary_query": "credit card statement date vs due date",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CreditCards",
+        "#MoneyTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "credit card due date",
+        "statement date vs due date",
+        "closing date",
+        "21 day rule",
+        "credit card basics"
+      ],
+      "description": "Statement date vs due date: issuers must mail your bill at least 21 days before it is due, the due date is the same day each month, and payments count by 5 p.m. Education only. Sources: CFPB; HelpWithMyBank.gov (OCC); Chase. Question for you: which date do you track, closing or due?",
+      "factors": [
+        78,
+        78,
+        72,
+        70,
+        80,
+        70,
+        88
+      ],
+      "rationale": "Backlog item (statement date vs due date, CFPB); most videos skip the legal 21-day rule and 5 p.m. cutoff, ours gives both from regulators.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Money Systems."
+    }
+  ]
+}

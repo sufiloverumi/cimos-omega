@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261205-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why the Calendar Skipped 10 Days in 1582",
+  "title_candidates": [
+    "1582: The Year 10 Days Vanished From the Calendar",
+    "Why the Calendar Skipped 10 Days in 1582",
+    "October 4, 1582 Was Followed by October 15",
+    "The Calendar Lost 10 Days. Here's Why"
+  ],
+  "description": "Why October 4, 1582 was followed by October 15: the Julian calendar drifted about one day every 314 years, so 10 days were dropped. Sources: Britannica. Question for you: which calendar oddity should we explain next?",
+  "hashtags": [
+    "#DAASFacts",
+    "#History",
+    "#Calendar",
+    "#Shorts"
+  ],
+  "tags": [
+    "gregorian calendar 1582",
+    "10 days skipped",
+    "julian calendar",
+    "history facts",
+    "calendar history"
+  ],
+  "script": "In 1582, ten days vanished from the calendar overnight. The old Julian calendar made each year 11 minutes and 14 seconds longer than the real solar year. That sounds tiny, but it adds up to about one day every 314 years. Over the centuries, the spring equinox slipped from March 21 to around March 11, pushing Easter off course. Pope Gregory signed a papal bull in February 1582 to fix it. To pull the equinox back to March 21, ten days were simply dropped. The day after October 4, 1582 was October 15. Catholic countries switched first. Great Britain and its empire waited until 1752. Nobody lived a shorter life because of it. Those ten days vanished only from the calendar, never from anyone's life. Follow DAAS Facts for more strange calendar history.",
+  "scenes": [
+    {
+      "text": "1582: ten days vanished",
+      "visual_intent": "hook calendar jump",
+      "visual": {
+        "kind": "number",
+        "value": "10 days",
+        "label": "dropped from the calendar in 1582"
+      }
+    },
+    {
+      "text": "The Julian year ran 11 minutes long",
+      "visual_intent": "julian drift",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Julian year",
+          "points": [
+            "11 min 14 s too long"
+          ]
+        },
+        "right": {
+          "title": "Solar year",
+          "points": [
+            "the real season cycle"
+          ]
+        }
+      }
+    },
+    {
+      "text": "About one day every 314 years",
+      "visual_intent": "drift adds up",
+      "visual": {
+        "kind": "number",
+        "value": "1 day",
+        "label": "of drift about every 314 years"
+      }
+    },
+    {
+      "text": "The equinox slipped to March 11",
+      "visual_intent": "equinox drift",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Equinox March 21",
+          "Slow drift",
+          "Around March 11"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A papal bull in February 1582",
+      "visual_intent": "papal fix",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Pope Gregory",
+          "Papal bull",
+          "Drop 10 days"
+        ]
+      }
+    },
+    {
+      "text": "October 4, then October 15",
+      "visual_intent": "the jump",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "October 4, 1582"
+          ]
+        },
+        "right": {
+          "title": "Next day",
+          "points": [
+            "October 15, 1582"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Britain waited until 1752",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Catholic countries first",
+          "Britain in 1752",
+          "No one lost a day of life"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.britannica.com/story/ten-days-that-vanished-the-switch-to-the-gregorian-calendar",
+      "title": "Britannica: Ten Days That Vanished: The Switch to the Gregorian Calendar",
+      "supports": "The Julian calendar was 11 minutes and 14 seconds longer than the tropical year, a drift of about one day (1) for every 314 years; the equinox had moved from March 21 to March 11, which affected the date of Easter; Pope Gregory XIII signed a papal bull in February 1582; 10 days were dropped, so October 4, 1582 was directly followed by October 15; Catholic countries adopted it first; Great Britain and the British Empire followed in 1752.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.britannica.com/topic/Gregorian-calendar",
+      "title": "Britannica: Gregorian calendar",
+      "supports": "The reform advanced the calendar 10 days after October 4, 1582, the day following being reckoned as October 15; the Julian error made the calendar dates of the seasons regress.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "why were 10 days skipped in 1582"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-fac-20261205-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "New-year calendar curiosity from the backlog; most videos say 'ten days disappeared' without the 11-minute arithmetic, ours gives the cause in one number.",
+    "hook": "In 1582, ten days vanished from the calendar overnight.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '1582: ten days vanished'",
+    "cta": "Follow DAAS Facts for more strange calendar history.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts versus payoff endings.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 84,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

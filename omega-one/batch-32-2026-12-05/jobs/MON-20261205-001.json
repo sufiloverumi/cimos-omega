@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261205-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Overdraft Fees on Debit Cards: The Opt-In Rule",
+  "title_candidates": [
+    "Debit Card Overdraft Fees Need Your Permission First",
+    "Overdraft Fees on Debit Cards: The Opt-In Rule",
+    "Can Your Bank Charge Overdraft on a Debit Card?",
+    "Overdraft Opt-In Explained"
+  ],
+  "description": "Banks need your opt-in before charging overdraft fees on ATM and debit card transactions; checks and some recurring payments are different. Education only. Sources: CFPB. Question for you: do you know whether you opted in to overdraft coverage?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Banking",
+    "#MoneyTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "overdraft fees",
+    "overdraft opt in",
+    "debit card overdraft",
+    "bank fees",
+    "cfpb"
+  ],
+  "script": "Your bank can't charge a debit or ATM overdraft fee unless you enrolled in its overdraft program. That is a rule the Consumer Financial Protection Bureau explains. If you never opted in, the bank will likely decline the card when your balance is too low, and you won't be charged a fee. If you did opt in, you can opt out at any time. The rule has limits. Banks can still charge overdraft fees when they pay a check or certain recurring electronic payments. And for most banks, the overdraft fee is a fixed amount, whatever the size of the purchase. So a small coffee can bring the same fee as a large purchase. Do you know whether you opted in? Follow The Money Systems for more banking rules decoded.",
+  "scenes": [
+    {
+      "text": "Debit overdraft fees need your opt-in",
+      "visual_intent": "hook opt-in",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Not enrolled",
+          "points": [
+            "no ATM or debit fee"
+          ]
+        },
+        "right": {
+          "title": "Enrolled",
+          "points": [
+            "fees can apply"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The CFPB explains the rule",
+      "visual_intent": "cfpb",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "ATM withdrawals",
+          "Debit card purchases",
+          "Opt-in required"
+        ]
+      }
+    },
+    {
+      "text": "Not enrolled? Declined, no fee",
+      "visual_intent": "declined",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Balance too low",
+          "Card declined",
+          "No overdraft fee"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "You can opt out any time",
+      "visual_intent": "opt out",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Call or log in",
+          "Opt out",
+          "Fees stop for debit"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Checks and recurring payments differ",
+      "visual_intent": "limits",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Checks",
+          "Some recurring payments",
+          "Fees still possible"
+        ]
+      }
+    },
+    {
+      "text": "Often a fixed fee",
+      "visual_intent": "fixed fee",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Small coffee",
+          "points": [
+            "same fee"
+          ]
+        },
+        "right": {
+          "title": "Large purchase",
+          "points": [
+            "same fee"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Check your opt-in status",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Check your status",
+          "Decide on purpose",
+          "Education only"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/about-us/blog/consumer-advisory-youve-got-options-when-it-comes-to-overdraft/",
+      "title": "CFPB Consumer Advisory: You've got options when it comes to overdraft",
+      "supports": "Your bank or credit union can't charge you for overdraft fees on ATM or debit card transactions unless you're enrolled in an overdraft protection program; you can opt out at any time; if you don't enroll, your bank will likely decline ATM or debit card purchases but you won't be charged a fee; banks are allowed to charge overdraft fees when they pay a check or certain recurring electronic payments; for most banks the overdraft fee is a fixed amount regardless of the amount of the transaction.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://consumerfinance.gov/compliance/circulars/consumer-financial-protection-circular-2024-05/",
+      "title": "CFPB Circular 2024-05: Improper Overdraft Opt-In Practices",
+      "supports": "Regulation E sets forth an opt-in, rather than opt-out, process: financial institutions are prohibited from charging overdraft fees on ATM and one-time debit card transactions until consumers affirmatively consent to enrollment (12 CFR 1005.17).",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "overdraft fee debit card opt in"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-mon-20261205-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday spending season; many viewers don't know debit overdraft is opt-in; competitors focus on fee amounts, ours explains the consent rule from the CFPB.",
+    "hook": "Your bank can't charge a debit or ATM overdraft fee unless you enrolled in its overdraft program.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Debit overdraft fees need your opt-in'",
+    "cta": "Follow The Money Systems for more banking rules decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook on a little-known consumer right performs as well as question hooks on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

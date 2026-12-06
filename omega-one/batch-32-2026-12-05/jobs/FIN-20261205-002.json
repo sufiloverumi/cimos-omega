@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261205-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "How Much Can You Gift in 2026? $19,000",
+  "title_candidates": [
+    "Gift Tax Exclusion 2026: Still $19,000 Per Recipient",
+    "The 2026 Gift Tax Limit Explained",
+    "How Much Can You Gift in 2026? $19,000",
+    "Annual Gift Exclusion 2026: What the IRS Says"
+  ],
+  "description": "The 2026 annual gift exclusion stays at $19,000 per recipient; the estate basic exclusion is $15,000,000 and the non-citizen spouse figure is $194,000. Education only, not investment advice. Sources: IRS IR-2025-103; Kiplinger. Question for you: what year-end money rule should we explain next?",
+  "hashtags": [
+    "#DAASFinance",
+    "#Taxes",
+    "#GiftTax",
+    "#Shorts"
+  ],
+  "tags": [
+    "gift tax exclusion 2026",
+    "annual gift exclusion",
+    "gift tax limit",
+    "estate tax exemption 2026",
+    "year end tax"
+  ],
+  "script": "The annual gift exclusion did not rise for 2026, so it stays at $19,000. The IRS confirmed it in its 2026 inflation adjustments. It is the amount you can give each recipient in a year under this allowance, separate from the much larger lifetime amount. For example, a parent giving three children $19,000 each, $57,000 in all, stays within the annual exclusion. For people who die in 2026, the basic exclusion amount for estates is $15,000,000, up from $13,990,000 in 2025. Gifts to a spouse who is not a US citizen have their own annual figure: $194,000 for 2026. Gift rules get technical, so check IRS guidance or a tax professional. This is education, not investment advice. For 2026, the annual gift exclusion simply stays where it was. Follow DAAS Finance for more tax rules made clear.",
+  "scenes": [
+    {
+      "text": "Gift exclusion 2026: still $19,000",
+      "visual_intent": "hook gift",
+      "visual": {
+        "kind": "number",
+        "value": "$19,000",
+        "label": "annual gift exclusion, 2026"
+      }
+    },
+    {
+      "text": "Confirmed in the IRS 2026 adjustments",
+      "visual_intent": "irs",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS inflation adjustments",
+          "Tax year 2026",
+          "Exclusion unchanged"
+        ]
+      }
+    },
+    {
+      "text": "Per recipient, per year",
+      "visual_intent": "per recipient",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "You",
+          "Each recipient",
+          "Up to $19,000 a year"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Lifetime amount: $15,000,000",
+      "visual_intent": "lifetime",
+      "visual": {
+        "kind": "bars",
+        "title": "Basic exclusion for estates",
+        "items": [
+          [
+            "2025",
+            13990000
+          ],
+          [
+            "2026",
+            15000000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Non-citizen spouse: $194,000",
+      "visual_intent": "spouse",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Most recipients",
+          "points": [
+            "$19,000"
+          ]
+        },
+        "right": {
+          "title": "Non-citizen spouse",
+          "points": [
+            "$194,000"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rules can get technical",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Annual vs lifetime",
+          "Check IRS guidance",
+          "Ask a tax professional"
+        ]
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "$19,000 per recipient",
+          "Unchanged for 2026",
+          "Education, not advice"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "title": "IRS IR-2025-103 (Oct. 9, 2025): IRS releases tax inflation adjustments for tax year 2026",
+      "supports": "For tax year 2026, the annual exclusion for gifts remains at $19,000; the annual exclusion for gifts to a spouse who is not a U.S. citizen is $194,000 for calendar year 2026; estates of decedents who die during 2026 have a basic exclusion amount of $15,000,000, up from a total of $13,990,000 for estates of decedents who died in 2025; Revenue Procedure 2025-32.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.kiplinger.com/taxes/irs-increases-2027-gift-tax-exclusion",
+      "title": "Kiplinger (Dec. 2026): IRS updates gift tax exclusion for 2027",
+      "supports": "Taxpayers can generally give up to a set amount per recipient each year under the annual gift exclusion; the 2026 amount is $19,000.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "gift tax exclusion 2026"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-fin-20261205-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Backlog item (annual gift tax exclusion) at peak holiday-gifting season; competitors mix up annual and lifetime limits, ours separates them with IRS figures.",
+    "hook": "The annual gift exclusion did not rise for 2026, so it stays at $19,000.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Gift exclusion 2026: still $19,000'",
+    "cta": "Follow DAAS Finance for more tax rules made clear.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Finance.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 84,
+      "monetization_potential": 74,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

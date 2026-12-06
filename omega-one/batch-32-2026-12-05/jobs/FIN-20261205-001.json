@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261205-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "How Much Can You Put in a 401(k) in 2027?",
+  "title_candidates": [
+    "2027 401(k) Limit Rises to $25,500, Plus Catch-Ups",
+    "401(k) Limit 2027: $25,500, IRA Stays $7,500",
+    "New 401(k) Limits for 2027 Explained",
+    "How Much Can You Put in a 401(k) in 2027?"
+  ],
+  "description": "The 2027 401(k) limit is $25,500 ($1,000 more than 2026), catch-ups rise, and the IRA limit stays $7,500. Education only, not investment advice. Sources: IRS IR-2026-136; HR Dive. Question for you: which limit matters most for you next year?",
+  "hashtags": [
+    "#DAASFinance",
+    "#401k",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "401k limit 2027",
+    "2027 contribution limits",
+    "ira limit 2027",
+    "catch up contributions",
+    "retirement savings"
+  ],
+  "script": "In 2027, you can put up to $25,500 into a 401(k), $1,000 more than in 2026. The IRS announced the new limits in November. If you are 50 or older, the regular catch-up rises to $8,500, up from $8,000, so the total can reach $34,000. Between ages 60 and 63, a higher catch-up applies: $11,750 instead of $8,500. Individual Retirement Accounts stay the same. The IRA limit remains $7,500, and the IRA catch-up for people 50 and older remains $1,100. The same deferral limit covers 403(b) plans, most 457 plans and the federal Thrift Savings Plan. These are ceilings, not targets, and your plan's own rules still apply. This is education, not investment advice. Which of these limits matters most for you next year? Follow DAAS Finance for more retirement rules explained.",
+  "scenes": [
+    {
+      "text": "2027 401(k) limit: $25,500",
+      "visual_intent": "hook limit",
+      "visual": {
+        "kind": "number",
+        "value": "$25,500",
+        "label": "2027 401(k) limit, up $1,000"
+      }
+    },
+    {
+      "text": "Up from $24,500 in 2026",
+      "visual_intent": "change",
+      "visual": {
+        "kind": "bars",
+        "title": "401(k) limit",
+        "items": [
+          [
+            "2026",
+            24500
+          ],
+          [
+            "2027",
+            25500
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Age 50+: catch-up $8,500",
+      "visual_intent": "catch up",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$25,500 + $8,500 = $34,000",
+          "age 50 and older, 2027"
+        ]
+      }
+    },
+    {
+      "text": "Ages 60 to 63: $11,750",
+      "visual_intent": "super catch-up",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Age 50+",
+          "points": [
+            "$8,500 catch-up"
+          ]
+        },
+        "right": {
+          "title": "Ages 60-63",
+          "points": [
+            "$11,750 catch-up"
+          ]
+        }
+      }
+    },
+    {
+      "text": "IRA limit stays $7,500",
+      "visual_intent": "ira",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRA limit $7,500",
+          "IRA catch-up $1,100",
+          "Unchanged for 2027"
+        ]
+      }
+    },
+    {
+      "text": "Also 403(b), 457 and TSP",
+      "visual_intent": "plans",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "403(b) plans",
+          "Most 457 plans",
+          "Thrift Savings Plan"
+        ]
+      }
+    },
+    {
+      "text": "Ceilings, not targets",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Know the limit",
+          "Check your plan's rules",
+          "Education, not advice"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "title": "IRS IR-2026-136 (Nov. 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+      "supports": "The 2027 limit for employees in 401(k), 403(b), most 457 plans and the federal government's Thrift Savings Plan is increased to $25,500, up from $24,500 for 2026; the IRA limit remains $7,500; the IRA catch-up for individuals age 50 and over remains $1,100; the catch-up for employees 50 and over increases to $8,500, up from $8,000 for 2026, so they can contribute up to $34,000 starting in 2027; for ages 60-63 (60, 61, 62 and 63) the higher catch-up limit is $11,750 instead of $8,500.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.hrdive.com/news/annual-401k-limit-pushed-to-25500-for-2027-irs/874668/",
+      "title": "HR Dive (Nov. 13, 2026): Annual 401(k) limit pushed to $25,500 for 2027, IRS says",
+      "supports": "The annual contribution limit for employees enrolled in 401(k) plans is $25,500 for 2027; the IRA limit is unchanged from 2026 at $7,500; catch-up contributions rise to $8,500.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "401k limit 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-fin-20261205-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Backlog item (new-year 401(k)/IRA limits) with fresh IRS release from 2026-11-12; high December search demand; ours gives all four numbers with the IRS release on screen.",
+    "hook": "In 2027, you can put up to $25,500 into a 401(k), $1,000 more than in 2026.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '2027 401(k) limit: $25,500'",
+    "cta": "Follow DAAS Finance for more retirement rules explained.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook on fresh official figures earns more 24 h views on Finance than evergreen concepts.",
+    "factors": {
+      "audience_demand": 86,
+      "hook_strength": 82,
+      "retention_potential": 72,
+      "originality": 70,
+      "seo_discoverability": 88,
+      "monetization_potential": 76,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 79.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

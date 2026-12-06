@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261205-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Do US Companies Still File BOI Reports?",
+  "title_candidates": [
+    "BOI Reporting: US Companies Are Now Exempt From FinCEN",
+    "Do US Companies Still File BOI Reports?",
+    "BOI Report Rule Change for US Small Businesses",
+    "FinCEN BOI Filing: Who Still Has to Report"
+  ],
+  "description": "BOI reporting update: FinCEN's March 21, 2025 interim final rule exempts companies created in the US; some foreign companies still report. General information, not legal advice. Sources: FinCEN; Federal Register. Question for you: did your business file a BOI report before the change?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#LLC",
+    "#Shorts"
+  ],
+  "tags": [
+    "boi reporting",
+    "beneficial ownership information",
+    "fincen boi",
+    "corporate transparency act",
+    "small business compliance"
+  ],
+  "script": "US-created companies no longer report their owners to FinCEN, but some foreign companies still do. Under the Corporate Transparency Act, small businesses were told to file beneficial ownership information, or BOI. Then, on March 21, 2025, FinCEN issued an interim final rule. It removes the requirement for U.S. companies and U.S. persons to report. Every entity created in the United States is exempt. Foreign entities that meet the new definition of a reporting company, and qualify for no exemption, must still file under new deadlines. Even they do not have to report any U.S. persons as beneficial owners. FinCEN said it intended to finalize the rule, so check its website for the current status. Did your business file before the rule changed? Follow DAAS Business for more rule changes in plain English.",
+  "scenes": [
+    {
+      "text": "US companies: BOI not required",
+      "visual_intent": "hook exemption",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "US companies",
+          "points": [
+            "exempt"
+          ]
+        },
+        "right": {
+          "title": "Some foreign companies",
+          "points": [
+            "still report"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The BOI filing push",
+      "visual_intent": "background",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Corporate Transparency Act",
+          "BOI reports required",
+          "Rule changed"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "March 21, 2025: interim final rule",
+      "visual_intent": "rule date",
+      "visual": {
+        "kind": "number",
+        "value": "Mar 21, 2025",
+        "label": "FinCEN interim final rule"
+      }
+    },
+    {
+      "text": "US companies and US persons exempt",
+      "visual_intent": "exempt",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "US-created entities",
+          "Their beneficial owners",
+          "No BOI report"
+        ]
+      }
+    },
+    {
+      "text": "Some foreign entities still file",
+      "visual_intent": "foreign",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Foreign reporting company",
+          "No exemption",
+          "New deadlines"
+        ]
+      }
+    },
+    {
+      "text": "No US owners reported",
+      "visual_intent": "us owners",
+      "visual": {
+        "kind": "number",
+        "value": "0",
+        "label": "US persons foreign filers must report"
+      }
+    },
+    {
+      "text": "Check FinCEN for current status",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Interim rule",
+          "Final rule pending",
+          "Check FinCEN"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fincen.gov/news/news-releases/fincen-removes-beneficial-ownership-reporting-requirements-us-companies-and-us",
+      "title": "FinCEN (March 21, 2025): FinCEN Removes Beneficial Ownership Reporting Requirements for U.S. Companies and U.S. Persons",
+      "supports": "On March 21, 2025 FinCEN issued an interim final rule that removes the requirement for U.S. companies and U.S. persons to report beneficial ownership information (BOI); all entities created in the United States and their beneficial owners are exempt; foreign entities that meet the new definition of a reporting company and do not qualify for an exemption must report under new deadlines and will not be required to report any U.S. persons as beneficial owners; FinCEN intends to finalize the rule.",
+      "retrieved_on": "2026-12-05"
+    },
+    {
+      "url": "https://www.federalregister.gov/documents/2025/03/26/2025-05199/beneficial-ownership-information-reporting-requirement-revision-and-deadline-extension",
+      "title": "Federal Register (March 26, 2025): Beneficial Ownership Information Reporting Requirement Revision and Deadline Extension",
+      "supports": "Interim final rule revising the beneficial ownership information reporting requirements under the Corporate Transparency Act to exempt domestic reporting companies.",
+      "retrieved_on": "2026-12-05"
+    }
+  ],
+  "seo": {
+    "primary_query": "boi reporting requirements"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch32-biz-20261205-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-05 (batch 32, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Backlog item (current BOI status); many small owners still see old 'file now' content; ours states the current FinCEN position and says to check for finalization.",
+    "hook": "US-created companies no longer report their owners to FinCEN, but some foreign companies still do.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'US companies: BOI not required'",
+    "cta": "Follow DAAS Business for more rule changes in plain English.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-05); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook on a rule change holds viewers on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-05): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
