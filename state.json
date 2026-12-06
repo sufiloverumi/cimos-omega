@@ -1,18 +1,18 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-06T01:35:54Z",
+  "generated_at": "2026-12-06T01:35:56Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "b2fd92a0104a4eb66e6543796aca1574efe563c3",
+    "ledger_parent_commit": "3bbc33861700c43a14e237e11a73a10d582ab746",
     "production_ledger_sha256": "594403b71a8ac34699beaabfdddaf504e4d793b61faa8deeeb578262f19c68cc",
-    "publish_ledger_sha256": "3b855e435ec341376579c99a0c4f6daf2200c911935e8631fd7071bfdf2c2460"
+    "publish_ledger_sha256": "9f7f01d41d3322d1b02fa52f928209610af1a8bbc374e925c0712ca86a98859b"
   },
   "counts": {
-    "DELIVERED": 1,
     "PLANNED": 16,
     "PUBLISHED": 40,
     "RETIRED": 8,
-    "SCHEDULED": 33
+    "SCHEDULED": 33,
+    "SCHEDULING": 1
   },
   "unpublished_reserve_by_channel": {
     "MONEY-SYSTEMS": 1
@@ -1293,14 +1293,15 @@
     {
       "content_id": "MON-20261204-001",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "47591563487",
       "media_sha256": "19b40c17f4505928812242b3b9896127c2d709e73d0de93e380de911a01b5f5a",
       "produced_at": "2026-12-06T01:19:59+00:00",
       "approved_by": "policy:editorial-v2",
       "approved_at": "2026-12-06T01:34:58.688397+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261204-001/19b40c17f450/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-08T08:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "MON-20261204-002",
