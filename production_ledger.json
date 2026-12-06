@@ -790,6 +790,25 @@
       "run_id": "47430720536",
       "script_sha256": "72e4415e6a2f69a0ef84de6da9819c13532406fa71626090f75aff73267cbbdb"
     },
+    "BIZ-20261204-001": {
+      "at": "2026-12-06T01:19:59+00:00",
+      "bytes": 3843974,
+      "channel_key": "DAAS-BUSINESS",
+      "duration_s": 54.83,
+      "media_sha256": "919d61739a421dcc0a27ce3567872e64b120bfa0fad3b072d525a4622c59dbee",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "a2da1da97614ccfc217b460842ca104be6214d514a4e8aea4259eda04419813e",
+        "experiment": "E6",
+        "mood": "motivational-focused",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 22.3
+      },
+      "request_id": "R-20261205-001",
+      "run_id": "47591563487",
+      "script_sha256": "35a5a0680a2d80aca08c75e4f6df3187ba3455c728d497c4fc2d58bdb22c8597"
+    },
     "BIZ-20261204-002": {
       "at": "2026-12-05T21:43:11+00:00",
       "bytes": 3893430,
@@ -1085,6 +1104,25 @@
       "run_id": "47008032693",
       "script_sha256": "b8ca4dd286a894e85d8711327b280474967826bd3bb9da5000b1397b81cbd029"
     },
+    "FIN-20261204-002": {
+      "at": "2026-12-06T01:19:59+00:00",
+      "bytes": 3471076,
+      "channel_key": "DAAS-FINANCE",
+      "duration_s": 51.73,
+      "media_sha256": "31d4aea67193a19513a2f828acd589e59be967c51e9da39ade51cd934fea64b3",
+      "music": {
+        "arm": "none",
+        "assigned": "none",
+        "bed_sha256": null,
+        "experiment": "E6",
+        "mood": null,
+        "status": "NARRATION_ONLY",
+        "voice_over_bed_lu": null
+      },
+      "request_id": "R-20261205-001",
+      "run_id": "47591563487",
+      "script_sha256": "e260320b3d600fbe6677ba341a2b1ea9f7904fab29955f3a991405527519cd64"
+    },
     "LUX-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4207534,
@@ -1223,6 +1261,25 @@
       "run_id": "47505988449",
       "script_sha256": "4e1c99275884f6a2e79ed6d8352ded2f2966da94c2af87fbcac4d676be52416b"
     },
+    "LUX-20261204-002": {
+      "at": "2026-12-06T01:19:59+00:00",
+      "bytes": 3687537,
+      "channel_key": "DAAS-LUXURY",
+      "duration_s": 54.53,
+      "media_sha256": "9d133786cdffbb419f79e5cfdb55896dda87860052a0ce96d7e1093a40b4098b",
+      "music": {
+        "arm": "none",
+        "assigned": "none",
+        "bed_sha256": null,
+        "experiment": "E6",
+        "mood": null,
+        "status": "NARRATION_ONLY",
+        "voice_over_bed_lu": null
+      },
+      "request_id": "R-20261205-001",
+      "run_id": "47591563487",
+      "script_sha256": "9c02871eacd35f0746fe9f54cea18c537ace86ce48e131a7418d9784cebd76f1"
+    },
     "MON-20261120-001": {
       "at": "2026-12-01T21:12:40+00:00",
       "bytes": 4057641,
@@ -1359,6 +1416,25 @@
       "request_id": "R-20261203-003",
       "run_id": "47008032693",
       "script_sha256": "d2320d6d9fbcce7221e5989eccf37bc084c618d351077079c788d358f5bf5d68"
+    },
+    "MON-20261204-001": {
+      "at": "2026-12-06T01:19:59+00:00",
+      "bytes": 3916017,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 54.1,
+      "media_sha256": "19b40c17f4505928812242b3b9896127c2d709e73d0de93e380de911a01b5f5a",
+      "music": {
+        "arm": "none",
+        "assigned": "none",
+        "bed_sha256": null,
+        "experiment": "E6",
+        "mood": null,
+        "status": "NARRATION_ONLY",
+        "voice_over_bed_lu": null
+      },
+      "request_id": "R-20261205-001",
+      "run_id": "47591563487",
+      "script_sha256": "d6a02c7a8a503c144ef37bb67dbc9ccdb4473de00751d237e2f24c703b8eb8b1"
     },
     "TEC-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
@@ -3372,6 +3448,21 @@
         "LUX-20261202-001"
       ],
       "run_id": "47430720536",
+      "state": "HANDLED"
+    },
+    "R-20261205-001": {
+      "at": "2026-12-06T01:19:59+00:00",
+      "not_rendered": [
+        "TEC-20261204-002",
+        "FAC-20261204-001"
+      ],
+      "rendered": [
+        "FIN-20261204-002",
+        "MON-20261204-001",
+        "LUX-20261204-002",
+        "BIZ-20261204-001"
+      ],
+      "run_id": "47591563487",
       "state": "HANDLED"
     },
     "R-20261205-809": {
