@@ -523,6 +523,13 @@
       "released": true,
       "run_id": "47715956893"
     },
+    "MON-20261205-002": {
+      "at": "2026-12-07T11:26:05Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47809688299"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -3825,6 +3832,30 @@
       "stage": "DELIVERED",
       "title": "Overdraft Fees on Debit Cards: The Opt-In Rule",
       "verified_sha256": "ea4a1a4785f7f57d8d833142d674f7982dc1d3c0ffa27f3adb1b380f80076619"
+    },
+    "MON-20261205-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 110c2b96965a8262346fa1ca4e787efb9d99e0e58d7bea269cc6531b066a10ee",
+      "approved_at": "2026-12-07T11:26:00.077290+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "e4e92a5ad09bfa6242171952d76f4f3bb8e1b3a799cb211b2117cd0effd92087",
+      "bytes": 3855353,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "47809688299",
+      "delivered_at": "2026-12-07T11:26:05Z",
+      "description": "Statement date vs due date: issuers must mail your bill at least 21 days before it is due, the due date is the same day each month, and payments count by 5 p.m. Education only. Sources: CFPB; HelpWithMyBank.gov (OCC); Chase. Question for you: which date do you track, closing or due?\n\n#TheMoneySystems #CreditCards #MoneyTips #Shorts",
+      "duration_s": 53.73,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261205-002/e4e92a5ad09b/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261205-002/e4e92a5ad09b/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47809688299",
+      "stage": "DELIVERED",
+      "title": "Statement Date vs Due Date: The 21-Day Rule",
+      "verified_sha256": "e4e92a5ad09bfa6242171952d76f4f3bb8e1b3a799cb211b2117cd0effd92087"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
