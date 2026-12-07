@@ -79,12 +79,35 @@ def collect_channel(ch: dict, env: dict, today: datetime, *, opener: Callable[..
     q28 = {"ids": "channel==MINE", "startDate": (today - timedelta(days=28)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d"),
            "metrics": "views,estimatedMinutesWatched,subscribersGained,subscribersLost,likes,comments,shares", "dimensions": "day"}
     out["daily_28d"] = _extra(lambda: _rows(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode(q28)}", access_token=token, **kw)))
+    # Community posts API watch (read-only): daily evidence of whether YouTube's posts resource is open to OUR Google
+    # Cloud project. 404 "Method not found" or 403 = pilot-gated (not a launch partner). 200 = available: owner decision.
+    out["community_api_probe"] = {host: _extra(lambda host=host: _probe_posts(host, token, expected, **kw))
+                                  for host in ("https://www.googleapis.com", "https://youtube.googleapis.com")}
     out["retention_curves"] = {}
     for vid in list(videos)[:RETENTION_VIDEOS]:          # videos are sorted by views, most-viewed first
         q = {"ids": "channel==MINE", "startDate": (today - timedelta(days=days)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d"),
              "metrics": "audienceWatchRatio,relativeRetentionPerformance", "dimensions": "elapsedVideoTimeRatio", "filters": f"video=={vid}"}
         out["retention_curves"][vid] = _extra(lambda q=q: _rows(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode(q)}", access_token=token, **kw)))
     return out
+
+
+def _probe_posts(host: str, token: str, channel_id: str, **kw) -> dict:
+    url = f"{host}/youtube/v3/posts?{urllib.parse.urlencode({'part': 'snippet', 'channelId': channel_id, 'maxResults': 1})}"
+    try:
+        body = _json_request(url, access_token=token, **kw)
+        return {"available": True, "items": len(body.get("items") or [])}
+    except Exception as exc:  # noqa: BLE001  (the error text is Google's, never a credential)
+        msg = str(exc)
+        code = next((c for c in ("404", "403", "400", "401") if c in msg), "other")
+        return {"available": False, "http": code, "detail": msg[:160]}
+
+
+def community_api_status(channels: dict) -> str:
+    """AVAILABLE if any channel's probe saw the posts resource, NOT_AVAILABLE if all probes were refused, else UNKNOWN."""
+    seen = [p for ch in channels.values() for p in (ch.get("community_api_probe") or {}).values() if p.get("status") == "OK"]
+    if any(p.get("available") for p in seen):
+        return "AVAILABLE"
+    return "NOT_AVAILABLE" if seen else "UNKNOWN"
 
 
 def _extra(fn) -> dict:
@@ -130,7 +153,8 @@ def collect(registry: dict, env: dict, now: datetime | None = None, **kw) -> dic
     ok = sum(ch.get("status") == "OK" for ch in channels.values())
     return {"schema": 1, "collected_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "metrics": METRICS.split(","),
             "note": "YouTube Analytics data is delayed by up to about 2 days; values are cumulative over the window.",
-            "authenticated": f"{ok}/{len(channels)}", "channels": channels, "diagnostics": diag}
+            "authenticated": f"{ok}/{len(channels)}", "community_api": community_api_status(channels),
+            "channels": channels, "diagnostics": diag}
 
 
 def main(argv=None) -> int:
@@ -138,7 +162,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     out = collect(json.loads(Path(a.registry).read_text()), dict(os.environ))
     Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({"authenticated": out["authenticated"], **{k: v["status"] for k, v in out["channels"].items()},
+    print(json.dumps({"authenticated": out["authenticated"], "community_api": out["community_api"], **{k: v["status"] for k, v in out["channels"].items()},
                       "client_probe": out["diagnostics"].get("client_probe", "not run")}))
     return 0
 
