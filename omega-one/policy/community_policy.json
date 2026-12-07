@@ -1,5 +1,12 @@
 {
-  "posts_per_day": {"DAAS-LUXURY": 2, "DAAS-TECH": 2, "DAAS-FINANCE": 2, "DAAS-BUSINESS": 2, "MONEY-SYSTEMS": 2, "DAAS-FACTS": 2},
-  "set": "2026-12-07 owner directive 'Smart Community Growth Strategy': start at 2 per channel per day; community_plan.next_frequency moves it weekly by measured engagement (max 4, min 1).",
-  "publishing": "Native YouTube Studio scheduling, one weekly session. posts.insert is a closed pilot (GA planned 2027); Buffer does not post to Community; no browser automation."
+  "posts_per_day": {
+    "DAAS-LUXURY": 1,
+    "DAAS-TECH": 1,
+    "DAAS-FINANCE": 1,
+    "DAAS-BUSINESS": 1,
+    "MONEY-SYSTEMS": 1,
+    "DAAS-FACTS": 1
+  },
+  "set": "2026-12-07 owner directive 'Owner Dependency Reduction': start at 1 per channel per day (was 2). community_plan.next_frequency moves it weekly by measured engagement (max 4, min 1).",
+  "publishing": "Temporary fallback: native YouTube Studio scheduling, one weekly session. Target: automatic publishing via posts.insert as soon as it is available to this project (probed daily by analytics_collect; docs watched daily by site_compliance). Buffer does not post to Community; no browser automation; no paid partners (owner: Hootsuite, Sprout Social, Sprinklr not approved)."
 }
