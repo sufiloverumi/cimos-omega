@@ -99,12 +99,35 @@ def monitor(registry: dict, channels: list[str], key: str, inbox: dict, now: str
         new = 0
         for cid, r in recs.items():
             if cid not in inbox["comments"]:
-                inbox["comments"][cid] = {**r, "first_seen": now, "state": "NEW"}; new += 1
+                inbox["comments"][cid] = {**r, "first_seen": now, "last_refreshed": now, "state": "NEW"}; new += 1
             else:
-                inbox["comments"][cid].update(likes=r["likes"], replies=r["replies"])
+                inbox["comments"][cid].update({**r, "last_refreshed": now})     # refreshed from the API (III.E.4.c)
         inbox["status"][k] = f"OK {len(recs)} threads, {new} new"
     inbox["updated"] = now
+    expire(inbox, now)
     return inbox
+
+
+NON_AUTHORIZED_MAX_DAYS = 30
+
+
+def expire(inbox: dict, now: str) -> int:
+    """YouTube API Developer Policies III.E.4.c/d: public comments read with an API key are Non-Authorized Data and may be
+    kept at most 30 calendar days unless refreshed. Comments not re-retrieved within 30 days are deleted. Returns count."""
+    def _t(x):
+        try:
+            return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    t_now = _t(now)
+    if t_now is None:                       # no usable clock value: keep everything (never delete on bad input)
+        return 0
+    gone = [cid for cid, c in inbox.get("comments", {}).items()
+            if (t := _t(c.get("last_refreshed") or c.get("first_seen"))) is not None and (t_now - t).days > NON_AUTHORIZED_MAX_DAYS]
+    for cid in gone:
+        del inbox["comments"][cid]
+    inbox["expired_under_policy"] = inbox.get("expired_under_policy", 0) + len(gone)
+    return len(gone)
 
 
 def lint_draft(d: dict, inbox: dict, recent: list[str]) -> list[str]:

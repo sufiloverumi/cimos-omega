@@ -308,7 +308,8 @@ def compare_paired(rs: list[dict], hours: str, arm_key: str = "format", a: str =
 
 
 def report_md(rs: list[dict], findings: dict, now: str) -> str:
-    L = [f"# OMEGA ONE growth report", f"Generated {now} by `cimos_control.growth` (deterministic, from omega-ledger). "
+    L = [f"# OMEGA ONE growth report", "Medians, ratios, milestones and verdicts are OMEGA calculations, not YouTube metrics "
+         "(YouTube API Developer Policies III.E.4.h).", f"Generated {now} by `cimos_control.growth` (deterministic, from omega-ledger). "
          "Correlations from small samples, not proof. Public feed only: 30-day views and retention are UNKNOWN.", ""]
     om = [r for r in rs if r["omega"]]
     L += ["## Experiment arms by milestone", ""]
