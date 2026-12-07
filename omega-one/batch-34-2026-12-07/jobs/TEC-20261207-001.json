@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261207-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Old Wi-Fi Router? The FBI Warning About 2010 Models",
+  "title_candidates": [
+    "Old Wi-Fi Router? The FBI Warning About 2010 Models",
+    "End of Life Routers: What the FBI Says to Do",
+    "Is Your Router Too Old? The FBI's 2010 Rule of Thumb",
+    "Router Hijacking: The FBI Alert on Old Wi-Fi Boxes"
+  ],
+  "description": "FBI warning on old routers: models from 2010 or earlier likely get no security updates, and TheMoon malware turns them into proxies for criminals. Replace end of life routers, disable remote management, use a 16-64 character password. Sources: FBI IC3 PSA; Bitdefender. Question for you: how old is your router?",
+  "hashtags": [
+    "#DAASTech",
+    "#CyberSecurity",
+    "#WiFi",
+    "#Shorts"
+  ],
+  "tags": [
+    "fbi router warning",
+    "end of life router",
+    "themoon malware",
+    "replace old router",
+    "home network security"
+  ],
+  "script": "Old routers are a security risk: the FBI says models from 2010 or earlier likely get no updates. In a public service announcement on May 7, 2025, the FBI warned that criminal proxy services are exploiting end of life routers. Malware called TheMoon lets attackers install proxies on victims' routers. Criminals can then hide their activity behind your connection. The FBI's advice is short. If the router is at end of life, replace it with an updated model if possible. Turn off remote management, sometimes called remote administration. Reboot it, and use a password of 16 to 64 characters. Bitdefender's summary also names older Linksys models. Check the date on the router under your desk tonight: if it is from 2010 or earlier, plan to replace it. Follow DAAS Tech for more home network checks.",
+  "scenes": [
+    {
+      "text": "Old routers: a security risk",
+      "visual_intent": "hook router",
+      "visual": {
+        "kind": "number",
+        "value": "2010",
+        "label": "or earlier: likely no more updates"
+      }
+    },
+    {
+      "text": "FBI alert, May 7, 2025",
+      "visual_intent": "psa",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "FBI public service announcement",
+          "May 7, 2025",
+          "End of life routers"
+        ]
+      }
+    },
+    {
+      "text": "TheMoon malware",
+      "visual_intent": "malware",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Old router",
+          "Proxy installed",
+          "Criminals hide behind you"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Replace end of life routers",
+      "visual_intent": "replace",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "End of life",
+          "points": [
+            "no security updates"
+          ]
+        },
+        "right": {
+          "title": "Updated model",
+          "points": [
+            "still supported"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Turn off remote management",
+      "visual_intent": "settings",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Disable remote administration",
+          "Reboot the router",
+          "Password: 16-64 characters"
+        ]
+      }
+    },
+    {
+      "text": "Some models are named",
+      "visual_intent": "models",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Bitdefender summary",
+          "Older Linksys models",
+          "Check yours"
+        ]
+      }
+    },
+    {
+      "text": "Check the date tonight",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Find the router's date",
+          "2010 or earlier?",
+          "Plan a replacement"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ic3.gov/PSA/2025/PSA250507",
+      "title": "FBI IC3 Public Service Announcement I-050725-PSA (May 7, 2025): Cyber Criminal Proxy Services Exploiting End of Life Routers",
+      "supports": "Routers dated 2010 or earlier likely no longer receive software updates issued by the manufacturer; TheMoon malware allows cyber actors to install proxies on unsuspecting victim routers and conduct cyber crimes anonymously; if the router is at end of life, replace the device with an updated model if possible; disable remote management/remote administration; reboot; use strong passwords of at least 16 but no more than 64 characters.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fbi-end-of-life-routers-cyberattacks",
+      "title": "Bitdefender HOTforSecurity (May 9, 2025): FBI Warns of Criminals Targeting End-of-Life Routers in Cyberattacks",
+      "supports": "Summarises the FBI warning, lists older Linksys models (such as E1200, E2500, E1000, E4200 and WRT320N) named in the alert, and advises disabling remote administration to prevent external unauthorized access.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "fbi warning old routers"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-tec-20261207-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "New routers are common holiday purchases; most router videos are about speed, ours turns the FBI's specific 2010 cut-off and three steps into a one-minute check.",
+    "hook": "Old routers are a security risk: the FBI says models from 2010 or earlier likely get no updates.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Old routers: a security risk'",
+    "cta": "Follow DAAS Tech for more home network checks.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

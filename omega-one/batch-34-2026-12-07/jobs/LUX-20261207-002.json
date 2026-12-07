@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261207-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Sterling vs Coin Silver: 925 vs 900 Explained",
+  "title_candidates": [
+    "Sterling Silver Means 925: The FTC Rule Behind the Stamp",
+    "What 925 on Jewelry Means",
+    "Sterling vs Coin Silver: 925 vs 900 Explained",
+    "Is Your Silver Real? Read the 925 Stamp"
+  ],
+  "description": "Sterling silver 925: under the FTC Jewelry Guides, sterling must be at least 925 parts per thousand (92.5%) pure silver, and coin silver at least 900. Sources: eCFR 16 CFR Part 23; govinfo. Question for you: which piece in your jewelry box carries a 925 mark?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Jewelry",
+    "#Silver",
+    "#Shorts"
+  ],
+  "tags": [
+    "what does 925 mean",
+    "sterling silver",
+    "925 silver stamp",
+    "coin silver",
+    "jewelry guides"
+  ],
+  "script": "In the US, jewelry can be called sterling only if it is at least 925 parts per thousand pure silver. That standard comes from the Federal Trade Commission's Guides for the Jewelry, Precious Metals, and Pewter Industries. The words solid silver, sterling silver, sterling, or the abbreviation ster. all require it. Coin silver needs at least 900 parts per thousand. A piece described simply as silver should carry an accurate fineness mark in parts per thousand right before the word. So the stamp 925 on a ring or chain is shorthand for the sterling standard: 92.5% pure silver. Look for the small stamp on the clasp of a chain or the inside of a band. Which piece in your jewelry box carries a 925 mark? Follow DAAS Luxury for more craftsmanship explained.",
+  "scenes": [
+    {
+      "text": "Sterling = at least 925 parts per thousand",
+      "visual_intent": "hook stamp",
+      "visual": {
+        "kind": "number",
+        "value": "925",
+        "label": "parts per thousand pure silver"
+      }
+    },
+    {
+      "text": "The FTC Jewelry Guides",
+      "visual_intent": "guides",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal Trade Commission",
+          "Jewelry Guides",
+          "16 CFR Part 23"
+        ]
+      }
+    },
+    {
+      "text": "Words that require 925",
+      "visual_intent": "terms",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Solid silver",
+          "Sterling silver",
+          "Sterling / Ster."
+        ]
+      }
+    },
+    {
+      "text": "Coin silver: 900",
+      "visual_intent": "coin",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum fineness (parts per thousand)",
+        "items": [
+          [
+            "Sterling",
+            925
+          ],
+          [
+            "Coin silver",
+            900
+          ]
+        ],
+        "unit": "/1000",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Plain 'silver' needs a fineness mark",
+      "visual_intent": "silver",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Fineness in parts per thousand",
+          "Right before the word",
+          "Then 'silver'"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "925 = 92.5% silver",
+      "visual_intent": "percent",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "925 / 1,000 = 92.5%",
+          "sterling standard"
+        ]
+      }
+    },
+    {
+      "text": "Check the clasp",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Find the stamp",
+          "925 = sterling",
+          "Compare honestly"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23",
+      "title": "eCFR 16 CFR Part 23: Guides for the Jewelry, Precious Metals, and Pewter Industries (section 23.5 silver)",
+      "supports": "It is unfair or deceptive to use the words solid silver, Sterling Silver, Sterling, or the abbreviation Ster. unless it is at least 925/1,000ths (925 parts per thousand) pure silver; coin or coin silver unless it is at least 900/1,000ths pure silver; the word silver needs an equally conspicuous, accurate quality fineness designation indicating the pure silver content in parts per thousand immediately preceding the term.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://govinfo.gov/content/pkg/CFR-2024-title16-vol1/pdf/CFR-2024-title16-vol1-part23.pdf",
+      "title": "Code of Federal Regulations, 16 CFR Part 23 (1-1-24 edition), govinfo",
+      "supports": "Section 23.5: sterling requires at least 925/1,000ths pure silver; coin silver at least 900/1,000ths pure silver.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "sterling silver 925"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-lux-20261207-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Jewelry gifting season; most 925 videos guess at the meaning, ours quotes the FTC standard and the coin-silver contrast.",
+    "hook": "In the US, jewelry can be called sterling only if it is at least 925 parts per thousand pure silver.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Sterling = at least 925 parts per thousand'",
+    "cta": "Follow DAAS Luxury for more craftsmanship explained.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a viewer-question ending earns more comments on Luxury than loop endings.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 68,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

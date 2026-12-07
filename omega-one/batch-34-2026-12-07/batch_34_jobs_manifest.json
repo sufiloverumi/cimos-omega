@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_34",
+  "created": "2026-12-07",
+  "source_manifest": "original Claude scripts in omega-one/batch-34-2026-12-07/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings on 2026-12-07 had no measured winner yet. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "LUX-20261207-002",
+      "draft_id": "claude-batch34-lux-20261207-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Sterling vs Coin Silver: 925 vs 900 Explained",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.1,
+      "script_sha256": "5b454d94c92056106d96b54643ead084f4df2df7f3b4ee5add39693123a3d049",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261207-001",
+      "draft_id": "claude-batch34-tec-20261207-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Old Wi-Fi Router? The FBI Warning About 2010 Models",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "fcb004b2c42383fbd565c6ccb2ecdcd75a1d7766a9ea9cd623fe870def7f39d1",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261207-001",
+      "draft_id": "claude-batch34-fin-20261207-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "401(k) Limit 2027: $25,500 Plus the Age 60-63 Catch-Up",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 78.3,
+      "script_sha256": "e50e577b2c3449dd082653b71f3595227f1cdb2dcc76f378bb003927074ae60a",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261207-001",
+      "draft_id": "claude-batch34-biz-20261207-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Is Your Holiday Party 100% Deductible? The IRS Exception",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 76.8,
+      "script_sha256": "29d72c4a7b8726e5f1aee6d2200fa365255836dc527156be770af1dd1dad29c6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261207-001",
+      "draft_id": "claude-batch34-mon-20261207-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Stolen Debit Card? Report in 2 Days or Owe Up to $500",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 77.3,
+      "script_sha256": "923e20f1c4268153bfdf59072ed10a3e9f57c11bfe2046fc6aa312dfbe5f50ba",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261207-002",
+      "draft_id": "claude-batch34-fac-20261207-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Geminid Meteor Shower 2026: Peak Night December 13-14",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 78.1,
+      "script_sha256": "02f798fd6793efeef6e98bda7e01bea6351d44844b3f635f47cad45c92d97ed0",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261207-001",
+      "draft_id": "claude-batch34-lux-20261207-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Scotch Labels: What the Age Really Tells You",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "23f6340f749f540b2550457dafd1be2560cf5eaf3df087d7fcbc0ce649542f79",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261207-002",
+      "draft_id": "claude-batch34-tec-20261207-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Default Passwords Banned: The UK Smart Device Law",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 75.7,
+      "script_sha256": "6d8d2eb3c728582eec9f9699a3044e238491489e63bee4469f159480869b2897",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261207-002",
+      "draft_id": "claude-batch34-fin-20261207-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Late on Your 2026 IRA? The Deadline Is April 15, 2027",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.8,
+      "script_sha256": "fb1a57e91574863e799f5f2b5de7693bbf887ca89d9b546713fe12134964ceee",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261207-002",
+      "draft_id": "claude-batch34-biz-20261207-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "How Long to Keep Business Tax Records: 3, 4, 6 or 7 Years",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 75.9,
+      "script_sha256": "abbf85c0097d852c67bbb521b6a1af39a4422998954d1fa0c82af59f63b15874",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261207-002",
+      "draft_id": "claude-batch34-mon-20261207-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Credit Freeze: Free Since 2018 at All Three Bureaus",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "e6869ae06de07bb364eca9f9a268301d78e1cf244a545af394593980b00f313b",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261207-001",
+      "draft_id": "claude-batch34-fac-20261207-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Earliest Sunset of the Year: Why It's Not on the Solstice",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.6,
+      "script_sha256": "2222b3033b57ff10e3b64d9695d0c7b3426225297cd6073f1682194202b7b7e9",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261207-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Credit Freeze: Free Since 2018 at All Three Bureaus",
+  "title_candidates": [
+    "Credit Freeze: Free Since 2018 at All Three Bureaus",
+    "How a Credit Freeze Works (and Why It Costs $0)",
+    "Credit Freeze vs Fraud Alert: The FTC Rules",
+    "Freeze Your Credit: Lifted Within One Hour"
+  ],
+  "description": "Credit freeze: free since September 21, 2018 at Equifax, Experian and TransUnion; it lasts until you remove it, and a requested lift must happen within one hour. A fraud alert lasts one year. Education only. Sources: FTC consumer alert and FTC blog. Question for you: have you frozen your credit at all three bureaus?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditFreeze",
+    "#IdentityTheft",
+    "#Shorts"
+  ],
+  "tags": [
+    "credit freeze",
+    "how to freeze your credit",
+    "credit freeze vs fraud alert",
+    "identity theft protection",
+    "free credit freeze"
+  ],
+  "script": "Since September 21, 2018, freezing your credit has been free at all three bureaus. A freeze makes it harder for identity thieves to open new accounts in your name. You place it with each bureau, Equifax, Experian and TransUnion, and it lasts until you remove it. When you need new credit, you ask the bureau to lift it, and the FTC says a requested lift must happen within one hour. You can also get a free freeze for children under 16. A fraud alert is different: contact one bureau, it notifies the other two, and the alert lasts one year. Identity theft victims can get a seven-year extended alert. Since 2018, a credit freeze has been free, so it is worth placing all three. Follow The Money Systems for more credit protection steps.",
+  "scenes": [
+    {
+      "text": "Credit freeze: free since 2018",
+      "visual_intent": "hook freeze",
+      "visual": {
+        "kind": "number",
+        "value": "$0",
+        "label": "to freeze or lift, since September 21, 2018"
+      }
+    },
+    {
+      "text": "Blocks new accounts",
+      "visual_intent": "purpose",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Thief applies for credit",
+          "Report is frozen",
+          "Account not opened"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Contact all three bureaus",
+      "visual_intent": "bureaus",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Equifax",
+          "Experian",
+          "TransUnion"
+        ]
+      }
+    },
+    {
+      "text": "Lift within one hour",
+      "visual_intent": "lift",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Request a lift",
+          "Bureau must act",
+          "Within one hour"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Children under 16 too",
+      "visual_intent": "children",
+      "visual": {
+        "kind": "number",
+        "value": "Under 16",
+        "label": "free freezes for children"
+      }
+    },
+    {
+      "text": "Freeze vs fraud alert",
+      "visual_intent": "compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Freeze",
+          "points": [
+            "lasts until removed"
+          ]
+        },
+        "right": {
+          "title": "Fraud alert",
+          "points": [
+            "1 year (7 if victim)"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Free: place all three",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Freeze at each bureau",
+          "Lift when needed",
+          "Keep your PINs safe"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2018/09/free-credit-freezes-are-here",
+      "title": "FTC Consumer Alert: Free credit freezes are here",
+      "supports": "Starting September 21, 2018, you can freeze and unfreeze your credit file for free; contact all three of the nationwide credit reporting agencies; a fraud alert lasts one year, instead of 90 days; you also can get a free freeze for your children who are under 16; identity theft victims can still get an extended fraud alert for seven years; if you request a lift of the freeze, the agency must lift it within one hour.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://consumer.ftc.gov/blog/2022/02/credit-freeze-or-fraud-alert-right-you",
+      "title": "FTC Consumer Advice (February 3, 2022): Is a credit freeze or fraud alert right for you?",
+      "supports": "Both are free and make it harder for identity thieves to open new accounts in your name; place a credit freeze by contacting each of the three national credit bureaus, Equifax, Experian, and TransUnion; a freeze lasts until you remove it; place a fraud alert by contacting any one of the three bureaus, and that one must notify the other two; a fraud alert lasts one year; an extended alert lasts for seven years.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "credit freeze"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-mon-20261207-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday data-breach and scam season; most freeze videos skip the details, ours gives the FTC's one-hour lift rule and the freeze-versus-alert difference.",
+    "hook": "Since September 21, 2018, freezing your credit has been free at all three bureaus.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Credit freeze: free since 2018'",
+    "cta": "Follow The Money Systems for more credit protection steps.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

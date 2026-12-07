@@ -1,0 +1,300 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "Scotch Labels: What the Age Really Tells You",
+      "title_candidates": [
+        "Scotch Age Statements: The Number Means the Youngest Whisky",
+        "What the Age on a Scotch Bottle Really Means",
+        "Scotch Labels: What the Age Really Tells You",
+        "Scotch Labels Decoded: Age, Strength and Vintage"
+      ],
+      "script": "On a Scotch label, the age statement refers to the youngest whisky in the bottle. The Scotch Whisky Regulations 2009 allow an age to be stated only in years, and only where it refers to the youngest alcoholic component in the drink. A blend may contain older whisky, but none younger than the age shown. Every Scotch whisky must have matured for at least 3 years, and it cannot be bottled below 40% alcohol by volume, as DLA Piper's guide to the rules explains. A distillation year on the label is allowed only when it relates to a single calendar year. The age is a floor, not an average. Next time you read a Scotch label, remember the age is the youngest whisky in the bottle. Follow DAAS Luxury for more label secrets.",
+      "scenes": [
+        {
+          "text": "Scotch age = the youngest whisky",
+          "visual_intent": "hook label",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Age statement",
+              "points": [
+                "the number on the label"
+              ]
+            },
+            "right": {
+              "title": "Means",
+              "points": [
+                "the youngest whisky inside"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Scotch Whisky Regulations 2009",
+          "visual_intent": "law",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Age stated in years",
+              "Refers to the youngest component",
+              "UK law"
+            ]
+          }
+        },
+        {
+          "text": "Older whisky can be inside",
+          "visual_intent": "blend",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Several whiskies blended",
+              "Youngest sets the age",
+              "Older ones add depth"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "At least 3 years maturation",
+          "visual_intent": "minimum",
+          "visual": {
+            "kind": "number",
+            "value": "3 years",
+            "label": "minimum maturation for Scotch"
+          }
+        },
+        {
+          "text": "At least 40% ABV",
+          "visual_intent": "strength",
+          "visual": {
+            "kind": "number",
+            "value": "40%",
+            "label": "minimum bottling strength"
+          }
+        },
+        {
+          "text": "Vintage: one calendar year",
+          "visual_intent": "vintage",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Distillation year allowed",
+              "Single calendar year only",
+              "Otherwise no year"
+            ]
+          }
+        },
+        {
+          "text": "A floor, not an average",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Average age",
+              "points": [
+                "not what it means"
+              ]
+            },
+            "right": {
+              "title": "Youngest whisky",
+              "points": [
+                "what it means"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.legislation.gov.uk/uksi/2009/2890/regulation/12",
+          "title": "The Scotch Whisky Regulations 2009, regulation 12: Maturation, age and distillation statements",
+          "supports": "A maturation period or age may not be stated unless the maturation period or age is expressed in years and refers to the youngest alcoholic component in the drink; a distillation-year reference is allowed only if the reference relates to a single calendar year.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.dlapiper.com/insights/topics/whisky-law-insights/2024/scotch-whisky-labelling-and-bottling",
+          "title": "DLA Piper (19 September 2024): Scotch whisky – labelling and bottling",
+          "supports": "Scotch whisky must have matured for at least 3 years; the minimum period of maturation of Scotch whisky is 3 years; the alcohol strength of the whisky must not fall below 40 percent (40%); only the year of distillation of the youngest spirit in the bottle can be referenced.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "scotch label age",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Whisky",
+        "#Scotch",
+        "#Shorts"
+      ],
+      "tags": [
+        "scotch age statement",
+        "what does 12 year old scotch mean",
+        "scotch whisky regulations",
+        "whisky label explained",
+        "luxury spirits"
+      ],
+      "description": "Scotch label age: under the Scotch Whisky Regulations 2009 the age on the label refers to the youngest whisky in the bottle; Scotch must mature at least 3 years and be bottled at no less than 40% ABV. Sources: legislation.gov.uk; DLA Piper. Question for you: did you think the age was an average?",
+      "factors": [
+        78,
+        80,
+        74,
+        72,
+        76,
+        68,
+        88
+      ],
+      "rationale": "Whisky is a top December gift; most label videos are tasting notes, ours explains the legal meaning of the age statement from the 2009 Regulations.",
+      "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury."
+    },
+    {
+      "n": 2,
+      "title": "Sterling vs Coin Silver: 925 vs 900 Explained",
+      "title_candidates": [
+        "Sterling Silver Means 925: The FTC Rule Behind the Stamp",
+        "What 925 on Jewelry Means",
+        "Sterling vs Coin Silver: 925 vs 900 Explained",
+        "Is Your Silver Real? Read the 925 Stamp"
+      ],
+      "script": "In the US, jewelry can be called sterling only if it is at least 925 parts per thousand pure silver. That standard comes from the Federal Trade Commission's Guides for the Jewelry, Precious Metals, and Pewter Industries. The words solid silver, sterling silver, sterling, or the abbreviation ster. all require it. Coin silver needs at least 900 parts per thousand. A piece described simply as silver should carry an accurate fineness mark in parts per thousand right before the word. So the stamp 925 on a ring or chain is shorthand for the sterling standard: 92.5% pure silver. Look for the small stamp on the clasp of a chain or the inside of a band. Which piece in your jewelry box carries a 925 mark? Follow DAAS Luxury for more craftsmanship explained.",
+      "scenes": [
+        {
+          "text": "Sterling = at least 925 parts per thousand",
+          "visual_intent": "hook stamp",
+          "visual": {
+            "kind": "number",
+            "value": "925",
+            "label": "parts per thousand pure silver"
+          }
+        },
+        {
+          "text": "The FTC Jewelry Guides",
+          "visual_intent": "guides",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal Trade Commission",
+              "Jewelry Guides",
+              "16 CFR Part 23"
+            ]
+          }
+        },
+        {
+          "text": "Words that require 925",
+          "visual_intent": "terms",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Solid silver",
+              "Sterling silver",
+              "Sterling / Ster."
+            ]
+          }
+        },
+        {
+          "text": "Coin silver: 900",
+          "visual_intent": "coin",
+          "visual": {
+            "kind": "bars",
+            "title": "Minimum fineness (parts per thousand)",
+            "items": [
+              [
+                "Sterling",
+                925
+              ],
+              [
+                "Coin silver",
+                900
+              ]
+            ],
+            "unit": "/1000",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Plain 'silver' needs a fineness mark",
+          "visual_intent": "silver",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Fineness in parts per thousand",
+              "Right before the word",
+              "Then 'silver'"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "925 = 92.5% silver",
+          "visual_intent": "percent",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "925 / 1,000 = 92.5%",
+              "sterling standard"
+            ]
+          }
+        },
+        {
+          "text": "Check the clasp",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Find the stamp",
+              "925 = sterling",
+              "Compare honestly"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23",
+          "title": "eCFR 16 CFR Part 23: Guides for the Jewelry, Precious Metals, and Pewter Industries (section 23.5 silver)",
+          "supports": "It is unfair or deceptive to use the words solid silver, Sterling Silver, Sterling, or the abbreviation Ster. unless it is at least 925/1,000ths (925 parts per thousand) pure silver; coin or coin silver unless it is at least 900/1,000ths pure silver; the word silver needs an equally conspicuous, accurate quality fineness designation indicating the pure silver content in parts per thousand immediately preceding the term.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://govinfo.gov/content/pkg/CFR-2024-title16-vol1/pdf/CFR-2024-title16-vol1-part23.pdf",
+          "title": "Code of Federal Regulations, 16 CFR Part 23 (1-1-24 edition), govinfo",
+          "supports": "Section 23.5: sterling requires at least 925/1,000ths pure silver; coin silver at least 900/1,000ths pure silver.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "925/1000*100",
+          "states": 92.5,
+          "what": "925 parts per thousand as a percentage"
+        }
+      ],
+      "primary_query": "sterling silver 925",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Jewelry",
+        "#Silver",
+        "#Shorts"
+      ],
+      "tags": [
+        "what does 925 mean",
+        "sterling silver",
+        "925 silver stamp",
+        "coin silver",
+        "jewelry guides"
+      ],
+      "description": "Sterling silver 925: under the FTC Jewelry Guides, sterling must be at least 925 parts per thousand (92.5%) pure silver, and coin silver at least 900. Sources: eCFR 16 CFR Part 23; govinfo. Question for you: which piece in your jewelry box carries a 925 mark?",
+      "factors": [
+        80,
+        78,
+        72,
+        74,
+        78,
+        68,
+        88
+      ],
+      "rationale": "Jewelry gifting season; most 925 videos guess at the meaning, ours quotes the FTC standard and the coin-silver contrast.",
+      "hypothesis": "A number hook with a viewer-question ending earns more comments on Luxury than loop endings."
+    }
+  ]
+}

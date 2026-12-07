@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261207-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Earliest Sunset of the Year: Why It's Not on the Solstice",
+  "title_candidates": [
+    "Earliest Sunset of the Year: Why It's Not on the Solstice",
+    "Why the Earliest Sunset Comes Before the Shortest Day",
+    "Earliest Sunset Comes in Early December. Here's Why",
+    "Earliest Sunset Before the Solstice: The Clock Explained"
+  ],
+  "description": "Earliest sunset of the year: at mid-northern latitudes it comes around December 8, about two weeks before the December 21 solstice, because solar noon drifts later each day (the equation of time). Sources: EarthSky; timeanddate. Question for you: have you noticed the evenings getting lighter before the solstice?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Sunset",
+    "#Shorts"
+  ],
+  "tags": [
+    "earliest sunset of the year",
+    "winter solstice",
+    "equation of time",
+    "why sunsets get later",
+    "science facts"
+  ],
+  "script": "Your earliest sunset of the year comes around December 8, not on the shortest day. The winter solstice arrives later, on December 21, 2026. Timeanddate lists the earliest sunset in New York in 2024 on December 7, at 4:28 in the afternoon. The latest sunrise came after the solstice, on January 3 and 4, 2025, at 7:20 in the morning. Why the mismatch? Timeanddate names two factors: the equation of time and your latitude. Around the solstice, solar noon arrives a little later each day. Clocks keep an even pace, so sunset and sunrise both slide later. EarthSky calls it the discrepancy between the clock and the sun. So when the evenings feel darkest, remember your earliest sunset comes around December 8, before the shortest day. Follow DAAS Facts for more sky timing surprises.",
+  "scenes": [
+    {
+      "text": "Earliest sunset: around December 8",
+      "visual_intent": "hook sunset",
+      "visual": {
+        "kind": "number",
+        "value": "Dec 8",
+        "label": "earliest sunsets of the year"
+      }
+    },
+    {
+      "text": "Solstice: December 21, 2026",
+      "visual_intent": "solstice",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Earliest sunset",
+          "points": [
+            "around December 8"
+          ]
+        },
+        "right": {
+          "title": "Shortest day",
+          "points": [
+            "December 21"
+          ]
+        }
+      }
+    },
+    {
+      "text": "New York: 4:28 pm on December 7",
+      "visual_intent": "example",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 7: earliest sunset 4:28 pm",
+          "Dec 21: solstice",
+          "Jan 3-4: latest sunrise 7:20 am"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Why the mismatch?",
+      "visual_intent": "question",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Equation of time",
+          "Latitude",
+          "Not just day length"
+        ]
+      }
+    },
+    {
+      "text": "Solar noon drifts later",
+      "visual_intent": "solar noon",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Solar noon later each day",
+          "Sunset later",
+          "Sunrise later"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The clock vs the Sun",
+      "visual_intent": "clock",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Clock",
+          "points": [
+            "even pace"
+          ]
+        },
+        "right": {
+          "title": "Sun",
+          "points": [
+            "position drifts"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Earliest sunset comes first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "Dec 8",
+        "label": "earliest sunset, before the shortest day"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://earthsky.org/tonight/earliest-sunset-today-but-not-shortest-day/",
+      "title": "EarthSky: Your earliest sunset comes before the winter solstice",
+      "supports": "At mid-northern latitudes the earliest sunsets of the year occur around December 8; the solstice comes on December 21, 2026, at 20:50 UTC; the latest sunrises come in early January; basically it's because of the discrepancy between the clock and the sun.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://www.timeanddate.com/astronomy/earliest-sunset.html",
+      "title": "timeanddate: Why Isn't the Year's Earliest Sunset on the Winter Solstice?",
+      "supports": "For New York (40°43' N) the earliest sunset was December 7, 2024 at 16:28 (4:28 pm) EST and the latest sunrise January 3 and 4, 2025 at 07:20 (7:20 am) EST; this can be explained by two factors: the equation of time and a location's latitude; around the solstices, solar noon occurs a little later than the previous day.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "earliest sunset of the year"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-fac-20261207-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "The earliest sunset falls this week; most Shorts say 'the solstice is the darkest day', ours gives the exact New York times and the equation-of-time reason.",
+    "hook": "Your earliest sunset of the year comes around December 8, not on the shortest day.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Earliest sunset: around December 8'",
+    "cta": "Follow DAAS Facts for more sky timing surprises.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A timely contrast hook with a loop ending lifts average percentage viewed on Facts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 82,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

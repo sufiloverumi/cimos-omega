@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261207-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "How Long to Keep Business Tax Records: 3, 4, 6 or 7 Years",
+  "title_candidates": [
+    "How Long to Keep Business Tax Records: 3, 4, 6 or 7 Years",
+    "Keep Tax Records for 3 Years? Not Always",
+    "Business Records Retention: The IRS Periods",
+    "When You Can Shred Old Tax Records"
+  ],
+  "description": "How long to keep business tax records: the IRS default is 3 years, 4 years for employment tax records, 6 years if more than 25% of income went unreported, 7 years for bad debt or worthless securities claims, and indefinitely with no return or a fraudulent one. Sources: IRS; U.S. Chamber of Commerce. Question for you: when did you last clear out old files?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Bookkeeping",
+    "#Shorts"
+  ],
+  "tags": [
+    "how long to keep tax records",
+    "business record retention",
+    "irs record keeping",
+    "employment tax records",
+    "small business tips"
+  ],
+  "script": "The IRS default for keeping tax records is 3 years, but some cases need 7 years or more. Keep records for 3 years if none of the special cases apply. If you fail to report income that is more than 25% of the gross income shown on your return, keep them for 6 years. If you claim a loss from worthless securities or a bad debt deduction, keep them for 7 years. Keep employment tax records for at least 4 years after the tax was due or paid, whichever is later. And if you file no return, or a fraudulent one, keep records indefinitely. Check old files against the IRS list before you shred. The default for keeping tax records is 3 years, but some cases need 7. Follow DAAS Business for more record-keeping rules.",
+  "scenes": [
+    {
+      "text": "Tax records: 3 years, sometimes 7",
+      "visual_intent": "hook records",
+      "visual": {
+        "kind": "number",
+        "value": "3 years",
+        "label": "the IRS default, with exceptions"
+      }
+    },
+    {
+      "text": "The IRS periods",
+      "visual_intent": "periods",
+      "visual": {
+        "kind": "bars",
+        "title": "Keep records (years)",
+        "items": [
+          [
+            "Default",
+            3
+          ],
+          [
+            "Employment tax",
+            4
+          ],
+          [
+            "Income underreported >25%",
+            6
+          ],
+          [
+            "Bad debt / worthless securities",
+            7
+          ]
+        ],
+        "unit": "years",
+        "highlight": 3
+      }
+    },
+    {
+      "text": "Underreported income over 25%: 6 years",
+      "visual_intent": "six",
+      "visual": {
+        "kind": "number",
+        "value": "6 years",
+        "label": "if income over 25% of gross is unreported"
+      }
+    },
+    {
+      "text": "Bad debt or worthless securities: 7 years",
+      "visual_intent": "seven",
+      "visual": {
+        "kind": "number",
+        "value": "7 years",
+        "label": "for these loss claims"
+      }
+    },
+    {
+      "text": "Payroll taxes: at least 4 years",
+      "visual_intent": "employment",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Tax due or paid",
+          "Whichever is later",
+          "Keep 4 years"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "No return or fraud: forever",
+      "visual_intent": "indefinite",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No return filed",
+          "Fraudulent return",
+          "Keep indefinitely"
+        ]
+      }
+    },
+    {
+      "text": "Check before you shred",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Default: 3 years",
+          "Some cases: 7",
+          "Check the IRS list"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+      "title": "IRS: How long should I keep records?",
+      "supports": "Keep records for 3 years if the other situations do not apply; keep records for 6 years if you do not report income that you should report and it is more than 25% of the gross income shown on your return; keep records for 7 years if you file a claim for a loss from worthless securities or bad debt deduction; keep records indefinitely if you do not file a return or if you file a fraudulent return; keep employment tax records for at least 4 years after the date that the tax becomes due or is paid, whichever is later.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://uschamber.com/co/start/strategy/tax-record-retention-guide",
+      "title": "CO— by U.S. Chamber of Commerce: A Guide to Tax Document Retention",
+      "supports": "Keep supporting documents at least three (3) years after filing; keep documents for seven (7) years for bad debt or worthless securities claims; retain records for six (6) years if income was underreported; keep employment tax records four (4) or more years after the tax was due or paid; keep all tax and supporting documents indefinitely if no return or a fraudulent return was filed.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "how long to keep business tax records"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-biz-20261207-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "January clean-out season; most record videos say 'seven years' for everything, ours lays out all five IRS periods.",
+    "hook": "The IRS default for keeping tax records is 3 years, but some cases need 7 years or more.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Tax records: 3 years, sometimes 7'",
+    "cta": "Follow DAAS Business for more record-keeping rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Business.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

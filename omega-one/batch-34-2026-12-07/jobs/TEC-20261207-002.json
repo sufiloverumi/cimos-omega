@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261207-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Default Passwords Banned: The UK Smart Device Law",
+  "title_candidates": [
+    "Default Passwords Banned: The UK Smart Device Law",
+    "UK Default Password Ban: What Smart Devices Must Do",
+    "Smart Device Security Law: 3 Rules Since April 2024",
+    "Why Your New Gadget Can't Ship With 'admin' in the UK"
+  ],
+  "description": "Default passwords banned: since April 29, 2024 UK law bars smart devices with passwords like admin or 12345, and makers must publish a bug-reporting contact and the minimum security update period. Sources: GOV.UK press release and guidance. Question for you: did your last gadget make you set your own password?",
+  "hashtags": [
+    "#DAASTech",
+    "#SmartHome",
+    "#CyberSecurity",
+    "#Shorts"
+  ],
+  "tags": [
+    "default password ban",
+    "uk psti law",
+    "smart device security",
+    "iot security law",
+    "change default password"
+  ],
+  "script": "Since April 29, 2024, UK law bans smart devices with default passwords like admin or 12345. Britain's consumer connectable product security regime covers products that connect to the internet or a network, from smartphones to games consoles and connected fridges. It sets three requirements. First, no universal default or easily guessable passwords. Second, makers must publish how to report security issues, so bugs can be reported and dealt with. Third, they must state the minimum period the device will receive security updates. Medical devices, smart meters and electric vehicle charge points are excluded. So are most computers without cellular capability. So when you unbox a new gadget this season, change any factory login and look up how long it will get security updates. Follow DAAS Tech for more smart home security.",
+  "scenes": [
+    {
+      "text": "Default passwords banned in the UK",
+      "visual_intent": "hook law",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Banned",
+          "points": [
+            "admin, 12345"
+          ]
+        },
+        "right": {
+          "title": "Required",
+          "points": [
+            "unique or set by you"
+          ]
+        }
+      }
+    },
+    {
+      "text": "In force since April 29, 2024",
+      "visual_intent": "date",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "UK product security regime",
+          "April 29, 2024",
+          "Connectable products"
+        ]
+      }
+    },
+    {
+      "text": "Phones, consoles, fridges",
+      "visual_intent": "scope",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Smartphones",
+          "Games consoles",
+          "Connected fridges"
+        ]
+      }
+    },
+    {
+      "text": "Three requirements",
+      "visual_intent": "rules",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "No default passwords",
+          "A way to report bugs",
+          "Update period stated"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "How long will it get updates?",
+      "visual_intent": "updates",
+      "visual": {
+        "kind": "number",
+        "value": "Minimum",
+        "label": "security update period, published"
+      }
+    },
+    {
+      "text": "Some products excluded",
+      "visual_intent": "exclusions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Medical devices",
+          "Smart meters",
+          "EV charge points"
+        ]
+      }
+    },
+    {
+      "text": "Unbox, then secure it",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Change the factory login",
+          "Check the update period",
+          "Report bugs to the maker"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk",
+      "title": "GOV.UK press release (29 April 2024): New laws to protect consumers from cyber criminals come into force in the UK",
+      "supports": "Protections came into force on 29 April 2024 (April 29, 2024); manufacturers are banned from having weak, easily guessable default passwords like admin or 12345; manufacturers have to publish contact details so bugs and issues can be reported and dealt with; consumers are told the minimum time they can expect to receive important security updates; devices range from smartphones to games consoles and connected fridges.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://www.gov.uk/guidance/regulations-consumer-connectable-product-security",
+      "title": "GOV.UK guidance: Regulations: consumer connectable product security",
+      "supports": "The UK's consumer connectable product security regime came into effect on 29 April 2024; three requirements: banning universal default and easily guessable passwords, publishing information on how to report security issues, and publishing information on minimum security update periods; it covers relevant consumer products that can connect to the internet or a network; excluded are medical devices, smart meters, electric vehicle charge points, and desktop, laptop or tablet computers without cellular capability (unless designed for children under 14).",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "default passwords banned uk"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-tec-20261207-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Gadget gifting season; most password videos give generic tips, ours explains the first national law banning default passwords and its three concrete rules.",
+    "hook": "Since April 29, 2024, UK law bans smart devices with default passwords like admin or 12345.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Default passwords banned in the UK'",
+    "cta": "Follow DAAS Tech for more smart home security.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a payoff ending earns more 24 h views on Tech than question endings.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 76,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 75.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

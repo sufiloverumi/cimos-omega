@@ -1,0 +1,314 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "401(k) Limit 2027: $25,500 Plus the Age 60-63 Catch-Up",
+      "title_candidates": [
+        "401(k) Limit 2027: $25,500 Plus the Age 60-63 Catch-Up",
+        "401(k) Contribution Limit Rises $1,000 for 2027",
+        "401(k) Catch-Up 2027: What Changes at 50 and 60-63",
+        "401(k) Catch-Up 2027: $8,500, or $11,750 at 60-63"
+      ],
+      "script": "In 2027, the 401(k) ceiling climbs to $25,500, up $1,000 from 2026. The IRS set that figure on November 12, 2026. Savers aged 50 and over get an extra $8,500 on top. For anyone aged 60 to 63, that extra amount is larger: $11,750. The same cap applies to 403(b) accounts, most 457 accounts and the Thrift Savings Plan for federal government workers. A ceiling is not a goal. Each employer plan sets its own rules, so check the summary plan description or ask your benefits team before changing what you put in. What counts is a steady amount you can keep up, nudged higher when your income rises. This is education, not investment advice. Which of these new numbers affects your plan? Follow DAAS Finance for more retirement rules explained.",
+      "scenes": [
+        {
+          "text": "2027 401(k) limit: $25,500",
+          "visual_intent": "hook limit",
+          "visual": {
+            "kind": "number",
+            "value": "$25,500",
+            "label": "401(k) limit for 2027"
+          }
+        },
+        {
+          "text": "$1,000 more than 2026",
+          "visual_intent": "change",
+          "visual": {
+            "kind": "bars",
+            "title": "401(k) deferral limit",
+            "items": [
+              [
+                "2026",
+                24500
+              ],
+              [
+                "2027",
+                25500
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Catch-up at 50+: $8,500",
+          "visual_intent": "catch-up",
+          "visual": {
+            "kind": "number",
+            "value": "$8,500",
+            "label": "catch-up for ages 50 and older"
+          }
+        },
+        {
+          "text": "Ages 60-63: $11,750",
+          "visual_intent": "super catch-up",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Ages 50+",
+              "points": [
+                "$8,500 catch-up"
+              ]
+            },
+            "right": {
+              "title": "Ages 60-63",
+              "points": [
+                "$11,750 catch-up"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Same limit: 403(b), 457, TSP",
+          "visual_intent": "plans",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "403(b) plans",
+              "Most 457 plans",
+              "Thrift Savings Plan"
+            ]
+          }
+        },
+        {
+          "text": "Ceilings, not targets",
+          "visual_intent": "context",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Check your plan's rules",
+              "Pick a steady amount",
+              "Raise it with your pay"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "$25,500 limit",
+              "Catch-ups by age",
+              "Education only"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "title": "IRS IR-2026-136 (November 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+          "supports": "The limit on employee contributions for 401(k), 403(b), governmental 457 plans and the federal government's Thrift Savings Plan is increased to $25,500, up from $24,500 for 2026; the catch-up contribution limit for employees aged 50 and over is increased to $8,500, up from $8,000 for 2026; for employees aged 60, 61, 62 and 63 (ages 60 to 63) the higher catch-up contribution limit is $11,750 instead of the $8,500; announced November 12, 2026.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.cpapracticeadvisor.com/2026/11/12/irs-increases-401k-contribution-limit-to-25500-for-2027/193800/",
+          "title": "CPA Practice Advisor (November 12, 2026): IRS Increases 401(k) Contribution Limit to $25,500 for 2027",
+          "supports": "Reports the same IRS figures: the 401(k) limit is increased to $25,500, up from $24,500 for 2026; the ages 60-63 catch-up is $11,750 instead of the $8,500 limit for ages 50 and over.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "computed": [
+        {
+          "expr": "25500-24500",
+          "states": 1000,
+          "what": "2027 401(k) limit minus the 2026 limit"
+        }
+      ],
+      "primary_query": "401k limit 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#401k",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "401k limit 2027",
+        "401k contribution limit",
+        "401k catch up 2027",
+        "super catch up 60 63",
+        "retirement limits"
+      ],
+      "description": "401(k) limit 2027: $25,500, up $1,000 from 2026; catch-up $8,500 at 50+, or $11,750 at ages 60-63; the same limit covers 403(b), most 457 plans and the TSP. Education only, not investment advice. Sources: IRS IR-2026-136; CPA Practice Advisor. Question for you: which of these limits matters most to you?",
+      "factors": [
+        84,
+        80,
+        72,
+        72,
+        84,
+        74,
+        90
+      ],
+      "rationale": "Shorter rewrite of FIN-20261205-001 (59.65 s narration, over the 59 s gate): the four IRA dollar figures are removed; new-year limit searches peak in December and January.",
+      "hypothesis": "A number hook with a viewer-question ending earns more comments on Finance than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "Late on Your 2026 IRA? The Deadline Is April 15, 2027",
+      "title_candidates": [
+        "Late on Your 2026 IRA? The Deadline Is April 15, 2027",
+        "IRA Deadline: Your 2026 Contribution Is Due April 15, 2027",
+        "2026 IRA Contributions: The April 15, 2027 Deadline",
+        "IRA Contribution Deadline: Extensions Don't Extend It",
+        "Prior-Year IRA Contributions: The April 15 Rule"
+      ],
+      "script": "Miss April 15, 2027, and you lose the chance to make a 2026 IRA contribution. Vanguard explains the rule: you can contribute for a given year any time from January 1 until the tax filing deadline of the following year. A filing extension does not move this contribution deadline at all. The IRS adds a useful detail. You can file claiming a traditional IRA contribution before you make it, as long as the money goes in by the April due date. The IRS also says the IRA limit remains $7,500 for 2027, and the catch-up for people 50 and older remains $1,100. This is education, not investment advice. If 2026 got away from you, April 15, 2027 is the deadline for a 2026 IRA contribution. Follow DAAS Finance for more retirement deadlines.",
+      "scenes": [
+        {
+          "text": "2026 IRA deadline: April 15, 2027",
+          "visual_intent": "hook deadline",
+          "visual": {
+            "kind": "number",
+            "value": "April 15, 2027",
+            "label": "last day for a 2026 IRA contribution"
+          }
+        },
+        {
+          "text": "January 1 to the filing deadline",
+          "visual_intent": "window",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Jan 1, 2026: window opens",
+              "Dec 31, 2026: year ends",
+              "Apr 15, 2027: last day"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Extensions don't extend it",
+          "visual_intent": "extension",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Filing extension",
+              "points": [
+                "more time to file"
+              ]
+            },
+            "right": {
+              "title": "IRA deadline",
+              "points": [
+                "stays April 15"
+              ]
+            }
+          }
+        },
+        {
+          "text": "File first, contribute by April",
+          "visual_intent": "file first",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Claim the contribution",
+              "File the return",
+              "Deposit by the due date"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "IRA limit stays $7,500",
+          "visual_intent": "limit",
+          "visual": {
+            "kind": "bars",
+            "title": "IRA limits for 2027",
+            "items": [
+              [
+                "Limit",
+                7500
+              ],
+              [
+                "Catch-up 50+",
+                1100
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS and Vanguard sources",
+              "Check your own situation",
+              "Education only"
+            ]
+          }
+        },
+        {
+          "text": "April 15, 2027: last call for 2026",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "April 15, 2027",
+            "label": "deadline for 2026 IRA contributions"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/tax-time-guide-contribute-to-an-ira-by-april-15-to-claim-it-on-2018-tax-returns",
+          "title": "IRS IR-2019-46 (March 19, 2019, historical): Tax Time Guide: Contribute to an IRA by April 15 to claim it on 2018 tax returns",
+          "supports": "To count for a tax year, contributions must be made by the April 15 due date of the following year; taxpayers can file their return claiming a traditional IRA contribution before the contribution is actually made, and the contribution must then be made by the April due date of the return.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://investor.vanguard.com/investor-resources-education/article/ira-contribution-deadlines",
+          "title": "Vanguard: IRA deadlines: Why contributing early matters",
+          "supports": "You can make an IRA contribution for a given year anytime between January 1 and the tax-filing deadline of the following year; for 2026 the deadline is April 15, 2027; although you can apply for an extension to file your taxes, your IRA contributions must be made by the April 15 deadline.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "title": "IRS IR-2026-136 (November 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+          "supports": "The annual IRA contribution limit remains $7,500 for 2027; the IRA catch-up contribution limit for individuals aged 50 and over remains $1,100.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "ira contribution deadline",
+      "hashtags": [
+        "#DAASFinance",
+        "#IRA",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "ira contribution deadline",
+        "2026 ira contribution",
+        "prior year ira contribution",
+        "ira limit 2027",
+        "retirement deadlines"
+      ],
+      "description": "IRA contribution deadline: a 2026 IRA contribution can be made until April 15, 2027, and a filing extension does not extend it; the IRA limit remains $7,500 for 2027 ($1,100 catch-up at 50+). Education only, not investment advice. Sources: IRS; Vanguard. Question for you: do you contribute early in the year or near the deadline?",
+      "factors": [
+        80,
+        78,
+        72,
+        72,
+        82,
+        74,
+        88
+      ],
+      "rationale": "Year-end and tax-season planning; most IRA Shorts repeat the limit, ours explains the prior-year window and the extension trap with IRS and Vanguard wording.",
+      "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Finance."
+    }
+  ]
+}

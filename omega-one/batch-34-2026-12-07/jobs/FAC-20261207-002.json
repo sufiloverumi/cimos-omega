@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261207-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Geminid Meteor Shower 2026: Peak Night December 13-14",
+  "title_candidates": [
+    "Geminid Meteor Shower 2026: Peak Night December 13-14",
+    "Geminids 2026: Up to 50 Meteors an Hour From an Asteroid",
+    "The Geminids Come From a Rock 3.17 Miles Across",
+    "Geminid Meteor Shower: Why Its Source Is So Strange"
+  ],
+  "description": "Geminid meteor shower 2026: NASA lists December 4-17 with the peak on the night of December 13-14 and 40 to 50 meteors per hour under dark skies, all from asteroid 3200 Phaethon. Sources: NASA Science; NASA Watch the Skies. Question for you: will you be watching on December 13?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Space",
+    "#Geminids",
+    "#Shorts"
+  ],
+  "tags": [
+    "geminid meteor shower 2026",
+    "geminids peak",
+    "3200 phaethon",
+    "meteor shower tonight",
+    "space facts"
+  ],
+  "script": "December's Geminid meteors come from a rock just 3.17 miles across. NASA names it asteroid 3200 Phaethon. It circles the Sun every 1.4 years, and each December Earth passes through its debris. NASA's 2026 dates run from December 4 to December 17, with the peak on the night of December 13 to 14. Under dark skies, NASA says to expect 40 to 50 meteors per hour. They strike the upper atmosphere at 22 miles per second. Phaethon behaves partly like a comet, so it has been called a rock comet, though NASA says active asteroid may be the better label. To watch, find a dark place away from city lights and let your eyes adjust. Will you be outside on the night of December 13? Follow DAAS Facts for more night sky guides.",
+  "scenes": [
+    {
+      "text": "Geminids: from a rock 3.17 miles across",
+      "visual_intent": "hook asteroid",
+      "visual": {
+        "kind": "number",
+        "value": "3.17 miles",
+        "label": "across: asteroid 3200 Phaethon"
+      }
+    },
+    {
+      "text": "Asteroid 3200 Phaethon",
+      "visual_intent": "parent",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Orbits every 1.4 years",
+          "Leaves debris",
+          "Earth crosses it each December"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Peak: night of December 13-14",
+      "visual_intent": "dates",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 4: shower begins",
+          "Dec 13-14: peak",
+          "Dec 17: ends"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "40 to 50 meteors per hour",
+      "visual_intent": "rate",
+      "visual": {
+        "kind": "bars",
+        "title": "Meteors per hour, dark skies",
+        "items": [
+          [
+            "Low",
+            40
+          ],
+          [
+            "High",
+            50
+          ]
+        ],
+        "unit": "per hour",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "22 miles per second",
+      "visual_intent": "speed",
+      "visual": {
+        "kind": "number",
+        "value": "22 mi/s",
+        "label": "speed entering the atmosphere"
+      }
+    },
+    {
+      "text": "Rock comet or active asteroid?",
+      "visual_intent": "puzzle",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Rock comet",
+          "points": [
+            "an older nickname"
+          ]
+        },
+        "right": {
+          "title": "Active asteroid",
+          "points": [
+            "NASA's preferred label"
+          ]
+        }
+      }
+    },
+    {
+      "text": "How to watch",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Dark place",
+          "Let your eyes adjust",
+          "Look up on Dec 13-14"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids",
+      "title": "NASA Science: Geminids",
+      "supports": "Geminids active Dec. 4 to Dec. 17, 2026 (peak Dec. 13-14); expect 40 to 50 meteors per hour under dark skies; meteors travel 22 miles (35 kilometers) per second; asteroid 3200 Phaethon takes 1.4 years to orbit the Sun once; Phaethon is 3.17 miles (5.10 kilometers) across.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/12/12/its-an-asteroid-its-a-comet-its-the-geminids-meteor-shower",
+      "title": "NASA Watch the Skies (December 12, 2024): It's an Asteroid, it's a Comet, it's the Geminids Meteor Shower!",
+      "supports": "The debris causing the Geminids originated from an asteroid known as 3200 Phaethon; Phaethon has been called a rock comet, though active asteroid may be the better term; you can often catch 50 or more meteors per hour.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "geminid meteor shower 2026"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-fac-20261207-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Search interest peaks the week before December 13; most Geminid Shorts give the date only, ours adds the asteroid source with NASA's exact size, orbit and speed.",
+    "hook": "December's Geminid meteors come from a rock just 3.17 miles across.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Geminids: from a rock 3.17 miles across'",
+    "cta": "Follow DAAS Facts for more night sky guides.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a viewer-question ending earns more comments on Facts than loop endings.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 82,
+      "retention_potential": 76,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 78.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
