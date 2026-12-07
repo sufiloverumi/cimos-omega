@@ -49,6 +49,6 @@ def test_post_day_effect_is_labelled_correlation_and_needs_enough_days():
     assert cp.post_day_effect(daily, {"2026-12-01"})["status"] == "INSUFFICIENT_DATA"
 
 
-def test_policy_file_starts_every_channel_at_two():
+def test_policy_file_starts_every_channel_at_one():
     pol = json.load(open("omega-one/policy/community_policy.json"))
-    assert set(pol["posts_per_day"]) == set(cp.CHANNELS) and set(pol["posts_per_day"].values()) == {2}
+    assert set(pol["posts_per_day"]) == set(cp.CHANNELS) and set(pol["posts_per_day"].values()) == {1}  # owner 2026-12-07: start at 1

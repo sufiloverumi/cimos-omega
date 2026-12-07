@@ -1,7 +1,8 @@
 # Experiment E4: 30-45 s Shorts vs the 50-60 s format
 
-Status: **PREPARED AND VALIDATED OFFLINE. Waiting for one owner decision (the policy switch below).** Nothing has
-been rendered or published.
+Status: **STARTED 2026-12-07.** The owner reports setting `OMEGA_AUTO_EDITORIAL` to `v3:f475f7378310`. Wave 1 render
+request `ops/render-requests/R-20261207-101-e4-wave1.json` filed. Activation is verified when the production ledger's
+editorial records show `policy: editorial-v3` and the wave-1 shorts pass (the agent sandbox cannot read Actions variables).
 
 ## Question
 Do 30-45 s videos earn more views per video at equal age than our 50-60 s videos on the same channel? Once YouTube
