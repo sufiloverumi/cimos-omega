@@ -65,8 +65,21 @@ def fetch(url: str, timeout: int = 20) -> tuple[int | None, str, str]:
             return r.status, r.geturl(), r.read(2_000_000).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, url, ""
-    except Exception as e:  # network, TLS, timeout
-        return None, url, f"{type(e).__name__}"
+    except Exception as e:  # network, TLS, timeout: keep the reason (DNS failure, refused, certificate error)
+        reason = getattr(e, "reason", e)
+        return None, url, f"{type(e).__name__}: {reason}"[:200]
+
+
+VARIANTS = ("https://www.daaslivemediagroup.com", "http://daaslivemediagroup.com")
+
+
+def probe_variants(get=fetch) -> dict:
+    """When the canonical pages fail: does the site answer at www. or over plain http? Diagnosis only."""
+    res = {}
+    for base in VARIANTS:
+        code, final, raw = get(base + "/privacy")
+        res[base] = {"http": code, "final_url": final, "error": raw if code is None else ""}
+    return res
 
 
 def check_site(get=fetch) -> dict:
@@ -80,6 +93,8 @@ def check_site(get=fetch) -> dict:
         out[kind] = {"url": url, "final_url": final, "http": code, "chars": len(text), **check_text(kind, text)}
     states = {v["status"] for v in out.values()}
     out["status"] = "PASS" if states == {"PASS"} else ("UNREACHABLE" if "UNREACHABLE" in states else "MISSING")
+    if out["status"] == "UNREACHABLE":
+        out["variants"] = probe_variants(get)
     return out
 
 
