@@ -43,6 +43,7 @@ def test_script_text_does_not_count():
 def test_unreachable_is_not_pass():
     r = sc.check_site(fake({sc.PAGES["privacy"]: GOOD_PRIVACY}))
     assert r["terms"]["status"] == "UNREACHABLE" and r["status"] == "UNREACHABLE"
+    assert set(r["variants"]) == set(sc.VARIANTS)  # diagnosis of www. and http variants
 
 
 def test_docs_watch_alerts_only_on_new_posts_mention():
