@@ -75,6 +75,10 @@ def collect_channel(ch: dict, env: dict, today: datetime, *, opener: Callable[..
     out["window_90d"] = _extra(lambda: _single_row(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode({**q90, 'metrics': CHANNEL_90D})}", access_token=token, **kw)))
     # engaged views are the closest API figure to YPP "qualified Shorts views"; asked separately so an unsupported metric cannot hide the rest
     out["engaged_90d"] = _extra(lambda: _single_row(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode({**q90, 'metrics': 'engagedViews'})}", access_token=token, **kw)))
+    # daily channel series (Community effect: post days vs other days; subscriber growth; returning-viewer proxy)
+    q28 = {"ids": "channel==MINE", "startDate": (today - timedelta(days=28)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d"),
+           "metrics": "views,estimatedMinutesWatched,subscribersGained,subscribersLost,likes,comments,shares", "dimensions": "day"}
+    out["daily_28d"] = _extra(lambda: _rows(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode(q28)}", access_token=token, **kw)))
     out["retention_curves"] = {}
     for vid in list(videos)[:RETENTION_VIDEOS]:          # videos are sorted by views, most-viewed first
         q = {"ids": "channel==MINE", "startDate": (today - timedelta(days=days)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d"),
