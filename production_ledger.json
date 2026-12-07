@@ -1255,6 +1255,25 @@
       "run_id": "47887563385",
       "script_sha256": "29d72c4a7b8726e5f1aee6d2200fa365255836dc527156be770af1dd1dad29c6"
     },
+    "BIZ-20261207-002": {
+      "at": "2026-12-07T23:30:41+00:00",
+      "bytes": 4262153,
+      "channel_key": "DAAS-BUSINESS",
+      "duration_s": 55.7,
+      "media_sha256": "31008fb4daddedaf684780865e70b8b56013885bdc024e10289791e731278378",
+      "music": {
+        "arm": "none",
+        "assigned": "none",
+        "bed_sha256": null,
+        "experiment": "E6",
+        "mood": null,
+        "status": "NARRATION_ONLY",
+        "voice_over_bed_lu": null
+      },
+      "request_id": "R-20261207-004",
+      "run_id": "47943941994",
+      "script_sha256": "abbf85c0097d852c67bbb521b6a1af39a4422998954d1fa0c82af59f63b15874"
+    },
     "FAC-20261120-001": {
       "at": "2026-11-30T20:31:24+00:00",
       "bytes": 4302369,
@@ -1497,6 +1516,25 @@
       "request_id": "R-20261207-002",
       "run_id": "47887563385",
       "script_sha256": "bcfa703680ae0fb0c130df6dea10519105d9b65656b4474540085abd24003f82"
+    },
+    "FAC-20261207-001": {
+      "at": "2026-12-07T23:30:41+00:00",
+      "bytes": 3623513,
+      "channel_key": "DAAS-FACTS",
+      "duration_s": 50.1,
+      "media_sha256": "dd6a90bc680d1194fb05e67dce3770012629acc5fa0e554bd6c8af90af93ba70",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "38726044d633e5bc90e95598bed677cd160fd2ab57da306e87d4dbd3c61d4b19",
+        "experiment": "E6",
+        "mood": "mysterious-curious",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 24.8
+      },
+      "request_id": "R-20261207-004",
+      "run_id": "47943941994",
+      "script_sha256": "2222b3033b57ff10e3b64d9695d0c7b3426225297cd6073f1682194202b7b7e9"
     },
     "FAC-20261207-002": {
       "at": "2026-12-07T18:41:50+00:00",
@@ -2299,6 +2337,25 @@
       "request_id": "R-20261207-003",
       "run_id": "47887563385",
       "script_sha256": "923e20f1c4268153bfdf59072ed10a3e9f57c11bfe2046fc6aa312dfbe5f50ba"
+    },
+    "MON-20261207-002": {
+      "at": "2026-12-07T23:30:41+00:00",
+      "bytes": 3877126,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 54.17,
+      "media_sha256": "ca79b3ddc7b42af8a4f93fcce711be08183038ec4956f67625c2c68a9ff8d21e",
+      "music": {
+        "arm": "none",
+        "assigned": "none",
+        "bed_sha256": null,
+        "experiment": "E6",
+        "mood": null,
+        "status": "NARRATION_ONLY",
+        "voice_over_bed_lu": null
+      },
+      "request_id": "R-20261207-004",
+      "run_id": "47943941994",
+      "script_sha256": "e6869ae06de07bb364eca9f9a268301d78e1cf244a545af394593980b00f313b"
     },
     "TEC-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
@@ -5452,6 +5509,17 @@
         "FIN-20261207-002"
       ],
       "run_id": "47887563385",
+      "state": "HANDLED"
+    },
+    "R-20261207-004": {
+      "at": "2026-12-07T23:30:41+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "BIZ-20261207-002",
+        "MON-20261207-002",
+        "FAC-20261207-001"
+      ],
+      "run_id": "47943941994",
       "state": "HANDLED"
     },
     "R-20261207-810": {
