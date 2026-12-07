@@ -245,6 +245,13 @@
       "released": true,
       "run_id": "47910941441"
     },
+    "FAC-20261207-002": {
+      "at": "2026-12-07T20:31:33Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47910941441"
+    },
     "FIN-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
       "blocking": [],
@@ -3354,6 +3361,30 @@
       "stage": "DELIVERED",
       "title": "Why Every Snowflake Has Six Sides: Blame the Water Molecule",
       "verified_sha256": "733165d278e6a4f59617b3d5550fd0cad4419c4623996ff157fe5410aad72659"
+    },
+    "FAC-20261207-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 5686b2f16ff4abb5dfe4e6be0ba50a81ad73c15a85cc7fb6670e6a12d6b907bc",
+      "approved_at": "2026-12-07T20:31:26.762798+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "b3312e21c9cfa26b0f3538a8c0f24818b9cf945c2235c5f6caa7697612356191",
+      "bytes": 3957398,
+      "channel_key": "DAAS-FACTS",
+      "deliver_run_id": "47910941441",
+      "delivered_at": "2026-12-07T20:31:33Z",
+      "description": "Geminid meteor shower 2026: NASA lists December 4-17 with the peak on the night of December 13-14 and 40 to 50 meteors per hour under dark skies, all from asteroid 3200 Phaethon. Sources: NASA Science; NASA Watch the Skies. Question for you: will you be watching on December 13?\n\n#DAASFacts #Space #Geminids #Shorts",
+      "duration_s": 54.63,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261207-002/b3312e21c9cf/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261207-002/b3312e21c9cf/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47910941441",
+      "stage": "DELIVERED",
+      "title": "Geminid Meteor Shower 2026: Peak Night December 13-14",
+      "verified_sha256": "b3312e21c9cfa26b0f3538a8c0f24818b9cf945c2235c5f6caa7697612356191"
     },
     "FIN-20261120-001": {
       "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
