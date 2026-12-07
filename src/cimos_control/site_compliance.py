@@ -63,8 +63,9 @@ def fetch(url: str, timeout: int = 20) -> tuple[int | None, str, str]:
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.geturl(), r.read(2_000_000).decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        return e.code, url, ""
+    except urllib.error.HTTPError as e:  # keep who answered (Server header) and the start of the error page
+        body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", e.read(4000).decode("utf-8", "replace")))[:300]
+        return e.code, url, f"server={e.headers.get('Server', '')}; body={body.strip()}"
     except Exception as e:  # network, TLS, timeout: keep the reason (DNS failure, refused, certificate error)
         reason = getattr(e, "reason", e)
         return None, url, f"{type(e).__name__}: {reason}"[:200]
@@ -78,7 +79,7 @@ def probe_variants(get=fetch) -> dict:
     res = {}
     for base in VARIANTS:
         code, final, raw = get(base + "/privacy")
-        res[base] = {"http": code, "final_url": final, "error": raw if code is None else ""}
+        res[base] = {"http": code, "final_url": final, "error": raw if code != 200 else ""}
     return res
 
 
@@ -87,7 +88,7 @@ def check_site(get=fetch) -> dict:
     for kind, url in PAGES.items():
         code, final, raw = get(url)
         if code != 200 or not raw:
-            out[kind] = {"url": url, "status": "UNREACHABLE", "http": code, "error": raw if code is None else ""}
+            out[kind] = {"url": url, "status": "UNREACHABLE", "http": code, "error": raw}
             continue
         text = visible_text(raw)
         out[kind] = {"url": url, "final_url": final, "http": code, "chars": len(text), **check_text(kind, text)}
