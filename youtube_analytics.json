@@ -6,14 +6,253 @@
     "status": "OK",
     "values": {
      "subscriberCount": 1,
-     "videoCount": 35,
-     "viewCount": 427
+     "videoCount": 37,
+     "viewCount": 447
     }
+   },
+   "community_api_probe": {
+    "https://www.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    },
+    "https://youtube.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    }
+   },
+   "daily_28d": {
+    "columns": [
+     "day",
+     "views",
+     "estimatedMinutesWatched",
+     "subscribersGained",
+     "subscribersLost",
+     "likes",
+     "comments",
+     "shares"
+    ],
+    "rows": [
+     [
+      "2026-11-09",
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-11",
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-12",
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-13",
+      10,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-14",
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-17",
+      22,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-18",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-19",
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-20",
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-21",
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-22",
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-23",
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-24",
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-28",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-29",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-30",
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-01",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-02",
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-03",
+      22,
+      5,
+      1,
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      "2026-12-04",
+      12,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-05",
+      22,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "OK"
    },
    "engaged_90d": {
     "status": "OK",
     "values": {
-     "engagedViews": 68
+     "engagedViews": 79
     }
    },
    "retention_curves": {
@@ -117,7 +356,16 @@
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 11
+     "views": 10
+    },
+    "DwJQBMVz2Ng": {
+     "averageViewDuration": 32,
+     "averageViewPercentage": 60.79,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
     },
     "E9EXWYIw45g": {
      "averageViewDuration": 0,
@@ -157,21 +405,21 @@
     },
     "R__60-CeeeI": {
      "averageViewDuration": 52,
-     "averageViewPercentage": 101.15,
-     "estimatedMinutesWatched": 2,
+     "averageViewPercentage": 100.81,
+     "estimatedMinutesWatched": 3,
      "likes": 0,
      "shares": 2,
      "subscribersGained": 0,
-     "views": 12
+     "views": 13
     },
     "RvRlFEUjJXY": {
-     "averageViewDuration": 40,
-     "averageViewPercentage": 72.91,
+     "averageViewDuration": 24,
+     "averageViewPercentage": 43.64,
      "estimatedMinutesWatched": 0,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 1
+     "views": 3
     },
     "X0pytA6NTmI": {
      "averageViewDuration": 20,
@@ -192,13 +440,13 @@
      "views": 15
     },
     "bAUwbgBzXiw": {
-     "averageViewDuration": 36,
-     "averageViewPercentage": 50.71,
-     "estimatedMinutesWatched": 2,
+     "averageViewDuration": 33,
+     "averageViewPercentage": 46.99,
+     "estimatedMinutesWatched": 0,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 11
+     "views": 4
     },
     "cJta7d4k4vE": {
      "averageViewDuration": 15,
@@ -234,7 +482,16 @@
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 10
+     "views": 11
+    },
+    "kjqhnnX7Lwk": {
+     "averageViewDuration": 16,
+     "averageViewPercentage": 30.3,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
     },
     "nivFZN-QTyw": {
      "averageViewDuration": 0,
@@ -243,7 +500,7 @@
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 3
+     "views": 4
     },
     "p6uTiZF5F_0": {
      "averageViewDuration": 42,
@@ -273,27 +530,27 @@
      "views": 5
     },
     "zHxd1_hCzFU": {
-     "averageViewDuration": 21,
-     "averageViewPercentage": 40.53,
-     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 22,
+     "averageViewPercentage": 41.06,
+     "estimatedMinutesWatched": 1,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 4
+     "views": 10
     }
    },
    "window_90d": {
     "status": "OK",
     "values": {
      "averageViewDuration": 27,
-     "averageViewPercentage": 43.19,
+     "averageViewPercentage": 43.56,
      "comments": 0,
-     "estimatedMinutesWatched": 36,
+     "estimatedMinutesWatched": 40,
      "likes": 0,
      "shares": 2,
      "subscribersGained": 1,
      "subscribersLost": 0,
-     "views": 255
+     "views": 276
     }
    },
    "window_days": 35
@@ -303,14 +560,243 @@
     "status": "OK",
     "values": {
      "subscriberCount": 0,
-     "videoCount": 57,
-     "viewCount": 1156
+     "videoCount": 59,
+     "viewCount": 1346
     }
+   },
+   "community_api_probe": {
+    "https://www.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    },
+    "https://youtube.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    }
+   },
+   "daily_28d": {
+    "columns": [
+     "day",
+     "views",
+     "estimatedMinutesWatched",
+     "subscribersGained",
+     "subscribersLost",
+     "likes",
+     "comments",
+     "shares"
+    ],
+    "rows": [
+     [
+      "2026-11-09",
+      9,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      "2026-11-10",
+      11,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-11",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-12",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-13",
+      10,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-15",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-17",
+      4,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0
+     ],
+     [
+      "2026-11-18",
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-20",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-21",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-23",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-24",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-25",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-26",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-29",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-30",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-02",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-03",
+      62,
+      10,
+      0,
+      0,
+      3,
+      1,
+      0
+     ],
+     [
+      "2026-12-04",
+      34,
+      5,
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     [
+      "2026-12-05",
+      34,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "OK"
    },
    "engaged_90d": {
     "status": "OK",
     "values": {
-     "engagedViews": 200
+     "engagedViews": 209
     }
    },
    "retention_curves": {
@@ -1464,13 +1950,13 @@
      "views": 11
     },
     "DEdEM2cqH1w": {
-     "averageViewDuration": 31,
-     "averageViewPercentage": 57.769999999999996,
-     "estimatedMinutesWatched": 3,
+     "averageViewDuration": 38,
+     "averageViewPercentage": 71.71,
+     "estimatedMinutesWatched": 6,
      "likes": 0,
      "shares": 3,
      "subscribersGained": 0,
-     "views": 20
+     "views": 37
     },
     "EHM4-pWavXg": {
      "averageViewDuration": 77,
@@ -1508,14 +1994,23 @@
      "subscribersGained": 0,
      "views": 7
     },
+    "I92YWggvuyw": {
+     "averageViewDuration": 8,
+     "averageViewPercentage": 15.120000000000001,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
+    },
     "JvIgJ3xxqGA": {
-     "averageViewDuration": 15,
-     "averageViewPercentage": 27.88,
+     "averageViewDuration": 14,
+     "averageViewPercentage": 27.37,
      "estimatedMinutesWatched": 1,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 14
+     "views": 15
     },
     "KnlVF1-E4Jc": {
      "averageViewDuration": 24,
@@ -1534,6 +2029,15 @@
      "shares": 0,
      "subscribersGained": 0,
      "views": 10
+    },
+    "WlaBL4c1gMI": {
+     "averageViewDuration": 11,
+     "averageViewPercentage": 23.27,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 11
     },
     "XKdqgw1dyRk": {
      "averageViewDuration": 5,
@@ -1588,15 +2092,6 @@
      "shares": 0,
      "subscribersGained": 0,
      "views": 2
-    },
-    "rCb9fMYJ7Po": {
-     "averageViewDuration": 3,
-     "averageViewPercentage": 5.76,
-     "estimatedMinutesWatched": 0,
-     "likes": 0,
-     "shares": 0,
-     "subscribersGained": 0,
-     "views": 1
     },
     "vsLE-zQ7pP8": {
      "averageViewDuration": 0,
@@ -1666,14 +2161,14 @@
     "status": "OK",
     "values": {
      "averageViewDuration": 28,
-     "averageViewPercentage": 47.55,
+     "averageViewPercentage": 47.97,
      "comments": 1,
-     "estimatedMinutesWatched": 103,
+     "estimatedMinutesWatched": 107,
      "likes": 22,
      "shares": 3,
      "subscribersGained": 1,
      "subscribersLost": 1,
-     "views": 687
+     "views": 707
     }
    },
    "window_days": 35
@@ -1683,18 +2178,116 @@
     "status": "OK",
     "values": {
      "subscriberCount": 1,
-     "videoCount": 9,
-     "viewCount": 97
+     "videoCount": 11,
+     "viewCount": 118
     }
+   },
+   "community_api_probe": {
+    "https://www.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    },
+    "https://youtube.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    }
+   },
+   "daily_28d": {
+    "columns": [
+     "day",
+     "views",
+     "estimatedMinutesWatched",
+     "subscribersGained",
+     "subscribersLost",
+     "likes",
+     "comments",
+     "shares"
+    ],
+    "rows": [
+     [
+      "2026-11-09",
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-10",
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-02",
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-03",
+      14,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-04",
+      19,
+      4,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      "2026-12-05",
+      32,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "OK"
    },
    "engaged_90d": {
     "status": "OK",
     "values": {
-     "engagedViews": 17
+     "engagedViews": 27
     }
    },
    "retention_curves": {
     "4vtxe7sus4g": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "BwXodsU4rlw": {
      "columns": [
       "elapsedVideoTimeRatio",
       "audienceWatchRatio",
@@ -1712,7 +2305,7 @@
      "rows": [],
      "status": "OK"
     },
-    "YuycGUU34hg": {
+    "H9pb_AtqKkE": {
      "columns": [
       "elapsedVideoTimeRatio",
       "audienceWatchRatio",
@@ -1749,7 +2342,16 @@
      "likes": 1,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 7
+     "views": 8
+    },
+    "BwXodsU4rlw": {
+     "averageViewDuration": 15,
+     "averageViewPercentage": 28.33,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 5
     },
     "CuE0CNgf2UI": {
      "averageViewDuration": 7,
@@ -1758,7 +2360,16 @@
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 5
+     "views": 9
+    },
+    "H9pb_AtqKkE": {
+     "averageViewDuration": 64,
+     "averageViewPercentage": 118.68,
+     "estimatedMinutesWatched": 9,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 22
     },
     "YuycGUU34hg": {
      "averageViewDuration": 0,
@@ -1791,15 +2402,15 @@
    "window_90d": {
     "status": "OK",
     "values": {
-     "averageViewDuration": 28,
-     "averageViewPercentage": 52.17,
+     "averageViewDuration": 40,
+     "averageViewPercentage": 73.12,
      "comments": 0,
-     "estimatedMinutesWatched": 8,
+     "estimatedMinutesWatched": 19,
      "likes": 1,
      "shares": 0,
      "subscribersGained": 2,
      "subscribersLost": 2,
-     "views": 57
+     "views": 89
     }
    },
    "window_days": 35
@@ -1809,14 +2420,103 @@
     "status": "OK",
     "values": {
      "subscriberCount": 0,
-     "videoCount": 12,
-     "viewCount": 989
+     "videoCount": 14,
+     "viewCount": 1063
     }
+   },
+   "community_api_probe": {
+    "https://www.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    },
+    "https://youtube.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    }
+   },
+   "daily_28d": {
+    "columns": [
+     "day",
+     "views",
+     "estimatedMinutesWatched",
+     "subscribersGained",
+     "subscribersLost",
+     "likes",
+     "comments",
+     "shares"
+    ],
+    "rows": [
+     [
+      "2026-11-09",
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-10",
+      1,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-17",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-03",
+      32,
+      39,
+      0,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      "2026-12-04",
+      684,
+      70,
+      0,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      "2026-12-05",
+      45,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "OK"
    },
    "engaged_90d": {
     "status": "OK",
     "values": {
-     "engagedViews": 167
+     "engagedViews": 179
     }
    },
    "retention_curves": {
@@ -2330,24 +3030,6 @@
      ],
      "status": "OK"
     },
-    "ZQxku1H_xqQ": {
-     "columns": [
-      "elapsedVideoTimeRatio",
-      "audienceWatchRatio",
-      "relativeRetentionPerformance"
-     ],
-     "rows": [],
-     "status": "OK"
-    },
-    "eK-YHs6-OoA": {
-     "columns": [
-      "elapsedVideoTimeRatio",
-      "audienceWatchRatio",
-      "relativeRetentionPerformance"
-     ],
-     "rows": [],
-     "status": "OK"
-    },
     "hbmbWzkvXUU": {
      "columns": [
       "elapsedVideoTimeRatio",
@@ -2366,6 +3048,15 @@
      "rows": [],
      "status": "OK"
     },
+    "juqPQVw2PfM": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
     "pLtxbdRaQ6E": {
      "columns": [
       "elapsedVideoTimeRatio",
@@ -2375,505 +3066,514 @@
      "rows": [
       [
        0.01,
-       1.339,
-       0.62685
+       1.3278999999999999,
+       0.6242
       ],
       [
        0.02,
-       1.339,
-       0.58115
+       1.3278999999999999,
+       0.5785
       ],
       [
        0.03,
-       1.3305,
-       0.54105
+       1.3197,
+       0.5384
       ],
       [
        0.04,
-       1.3305,
-       0.5138
+       1.3197,
+       0.5112
       ],
       [
        0.05,
-       1.3305,
-       0.49975
+       1.3197,
+       0.49725
       ],
       [
        0.06,
-       1.3305,
-       0.49455
+       1.3197,
+       0.49235
       ],
       [
        0.07,
-       1.3305,
-       0.4936
+       1.3197,
+       0.49175
       ],
       [
        0.08,
-       1.3305,
-       0.49395
+       1.3197,
+       0.4926
       ],
       [
        0.09,
-       1.2373,
-       0.4945
+       1.2295,
+       0.4936
       ],
       [
        0.1,
-       1.1271,
-       0.4948
+       1.123,
+       0.4943
       ],
       [
        0.11,
-       0.9745999999999999,
-       0.49495
+       0.9590000000000001,
+       0.49465
       ],
       [
        0.12,
-       0.8729,
-       0.49505
+       0.8525,
+       0.49485
       ],
       [
        0.13,
-       0.7797,
-       0.4951
+       0.7623000000000001,
+       0.4949
       ],
       [
        0.14,
-       0.7458,
-       0.4951
+       0.7295,
+       0.49495
       ],
       [
        0.15,
-       0.7034,
-       0.49515
+       0.6803,
+       0.495
       ],
       [
        0.16,
-       0.6441,
-       0.4952
+       0.623,
+       0.49505
       ],
       [
        0.17,
-       0.6102000000000001,
-       0.49525
+       0.5902000000000001,
+       0.4951
       ],
       [
        0.18,
-       0.6017,
-       0.4953
+       0.5820000000000001,
+       0.4952
       ],
       [
        0.19,
-       0.5678,
-       0.4954
+       0.5492,
+       0.4953
       ],
       [
        0.2,
-       0.5593,
-       0.4955
+       0.541,
+       0.49535
       ],
       [
        0.21,
-       0.5424,
-       0.4956
+       0.5246,
+       0.4955
       ],
       [
        0.22,
-       0.5169,
-       0.4957
+       0.5,
+       0.4956
       ],
       [
        0.23,
-       0.5085000000000001,
-       0.4958
+       0.4918,
+       0.4957
       ],
       [
        0.24,
-       0.5,
-       0.49595
+       0.4836,
+       0.49585
       ],
       [
        0.25,
-       0.5,
-       0.4961
+       0.4836,
+       0.496
       ],
       [
        0.26,
-       0.4746,
-       0.4962
+       0.45899999999999996,
+       0.4961
       ],
       [
        0.27,
-       0.48310000000000003,
-       0.49635
+       0.4672,
+       0.49625
       ],
       [
        0.28,
-       0.4746,
-       0.4965
+       0.45899999999999996,
+       0.4964
       ],
       [
        0.29,
-       0.4746,
-       0.4966
+       0.45899999999999996,
+       0.4965
       ],
       [
        0.3,
-       0.4746,
-       0.4967
+       0.45899999999999996,
+       0.4966
       ],
       [
        0.31,
-       0.4661,
-       0.49675
+       0.4508,
+       0.4967
       ],
       [
        0.32,
-       0.4576,
-       0.4968
+       0.4426,
+       0.4967
       ],
       [
        0.33,
-       0.4576,
-       0.49675
+       0.4426,
+       0.4967
       ],
       [
        0.34,
-       0.4576,
-       0.49675
+       0.4426,
+       0.4967
       ],
       [
        0.35,
-       0.44920000000000004,
-       0.4968
+       0.43439999999999995,
+       0.49675
       ],
       [
        0.36,
-       0.44920000000000004,
-       0.4969
+       0.43439999999999995,
+       0.49685
       ],
       [
        0.37,
-       0.4407,
-       0.497
+       0.42619999999999997,
+       0.49695
       ],
       [
        0.38,
-       0.4407,
-       0.49715
+       0.42619999999999997,
+       0.4971
       ],
       [
        0.39,
-       0.4407,
-       0.4973
+       0.42619999999999997,
+       0.49725
       ],
       [
        0.4,
-       0.4407,
-       0.4974
+       0.42619999999999997,
+       0.49735
       ],
       [
        0.41,
-       0.4322,
-       0.49755
+       0.418,
+       0.4975
       ],
       [
        0.42,
-       0.4322,
-       0.49765
+       0.418,
+       0.4976
       ],
       [
        0.43,
-       0.4153,
-       0.49775
+       0.40159999999999996,
+       0.4977
       ],
       [
        0.44,
-       0.3983,
+       0.38520000000000004,
        0.4978
       ],
       [
        0.45,
-       0.3983,
-       0.4979
+       0.38520000000000004,
+       0.49785
       ],
       [
        0.46,
-       0.3898,
-       0.498
+       0.377,
+       0.49795
       ],
       [
        0.47,
-       0.3898,
-       0.4981
+       0.377,
+       0.49805
       ],
       [
        0.48,
-       0.3898,
+       0.377,
        0.4982
       ],
       [
        0.49,
-       0.3898,
+       0.377,
        0.49835
       ],
       [
        0.5,
-       0.3814,
+       0.3689,
        0.4985
       ],
       [
        0.51,
-       0.3814,
-       0.4987
+       0.3689,
+       0.49865
       ],
       [
        0.52,
-       0.3729,
+       0.3607,
        0.49885
       ],
       [
        0.53,
-       0.3729,
+       0.3607,
        0.499
       ],
       [
        0.54,
-       0.3729,
+       0.3607,
        0.4991
       ],
       [
        0.55,
-       0.3644,
+       0.3525,
        0.49925
       ],
       [
        0.56,
-       0.3644,
-       0.4994
+       0.3525,
+       0.49935
       ],
       [
        0.57,
-       0.3644,
+       0.3525,
        0.49955
       ],
       [
        0.58,
-       0.3644,
+       0.3525,
        0.4998
       ],
       [
        0.59,
-       0.35590000000000005,
-       0.5004
+       0.3443,
+       0.50035
       ],
       [
        0.6,
-       0.35590000000000005,
+       0.3443,
        0.50155
       ],
       [
        0.61,
-       0.35590000000000005,
+       0.3443,
        0.5038
       ],
       [
        0.62,
-       0.35590000000000005,
-       0.50755
+       0.3443,
+       0.5075
       ],
       [
        0.63,
-       0.35590000000000005,
-       0.5131
+       0.3443,
+       0.513
       ],
       [
        0.64,
-       0.35590000000000005,
-       0.52045
+       0.3443,
+       0.5204
       ],
       [
        0.65,
-       0.35590000000000005,
-       0.52965
+       0.3443,
+       0.5296
       ],
       [
        0.66,
-       0.35590000000000005,
-       0.54065
+       0.3443,
+       0.5406
       ],
       [
        0.67,
-       0.35590000000000005,
-       0.5535
+       0.3443,
+       0.55345
       ],
       [
        0.68,
-       0.35590000000000005,
-       0.56815
+       0.3443,
+       0.5681
       ],
       [
        0.69,
-       0.35590000000000005,
-       0.5846
+       0.3443,
+       0.58455
       ],
       [
        0.7,
-       0.35590000000000005,
-       0.6028
+       0.3443,
+       0.60275
       ],
       [
        0.71,
-       0.3475,
-       0.6227
+       0.3361,
+       0.62265
       ],
       [
        0.72,
-       0.3475,
+       0.3361,
        0.64415
       ],
       [
        0.73,
-       0.3475,
+       0.3361,
        0.66715
       ],
       [
        0.74,
-       0.33899999999999997,
+       0.32789999999999997,
        0.6915
       ],
       [
        0.75,
-       0.33899999999999997,
+       0.32789999999999997,
        0.7169
       ],
       [
        0.76,
-       0.33899999999999997,
+       0.32789999999999997,
        0.7427
       ],
       [
        0.77,
-       0.33899999999999997,
+       0.32789999999999997,
        0.76805
       ],
       [
        0.78,
-       0.33899999999999997,
+       0.32789999999999997,
        0.792
       ],
       [
        0.79,
-       0.33899999999999997,
+       0.32789999999999997,
        0.81375
       ],
       [
        0.8,
-       0.3475,
+       0.3361,
        0.833
       ],
       [
        0.81,
-       0.33899999999999997,
+       0.32789999999999997,
        0.84985
       ],
       [
        0.82,
-       0.33899999999999997,
+       0.32789999999999997,
        0.8645
       ],
       [
        0.83,
-       0.33899999999999997,
+       0.32789999999999997,
        0.8773
       ],
       [
        0.84,
-       0.33899999999999997,
+       0.32789999999999997,
        0.8885000000000001
       ],
       [
        0.85,
-       0.33899999999999997,
+       0.32789999999999997,
        0.89825
       ],
       [
        0.86,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9068
       ],
       [
        0.87,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9142
       ],
       [
        0.88,
-       0.33899999999999997,
+       0.32789999999999997,
        0.92065
       ],
       [
        0.89,
-       0.33899999999999997,
+       0.32789999999999997,
        0.92625
       ],
       [
        0.9,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9310499999999999
       ],
       [
        0.91,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9352499999999999
       ],
       [
        0.92,
-       0.33899999999999997,
+       0.32789999999999997,
        0.93895
       ],
       [
        0.93,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9421999999999999
       ],
       [
        0.94,
-       0.33899999999999997,
+       0.32789999999999997,
        0.94495
       ],
       [
        0.95,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9471
       ],
       [
        0.96,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9486
       ],
       [
        0.97,
-       0.33899999999999997,
+       0.32789999999999997,
        0.94955
       ],
       [
        0.98,
-       0.33899999999999997,
+       0.32789999999999997,
        0.95
       ],
       [
        0.99,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9502
       ],
       [
        1,
-       0.33899999999999997,
+       0.32789999999999997,
        0.9503
       ]
      ],
+     "status": "OK"
+    },
+    "sCDU0aEKoFY": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
      "status": "OK"
     }
    },
@@ -2922,7 +3622,7 @@
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 12
+     "views": 13
     },
     "ht_dZfaQUxQ": {
      "averageViewDuration": 27,
@@ -2931,7 +3631,16 @@
      "likes": 1,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 13
+     "views": 14
+    },
+    "juqPQVw2PfM": {
+     "averageViewDuration": 17,
+     "averageViewPercentage": 32.74,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 9
     },
     "mifsFbQPhl0": {
      "averageViewDuration": 0,
@@ -2943,13 +3652,13 @@
      "views": 0
     },
     "pLtxbdRaQ6E": {
-     "averageViewDuration": 28,
-     "averageViewPercentage": 50.36000000000001,
-     "estimatedMinutesWatched": 67,
+     "averageViewDuration": 27,
+     "averageViewPercentage": 49.06,
+     "estimatedMinutesWatched": 68,
      "likes": 3,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 667
+     "views": 683
     },
     "s3pJnCiBxGs": {
      "averageViewDuration": 10,
@@ -2959,20 +3668,29 @@
      "shares": 0,
      "subscribersGained": 0,
      "views": 1
+    },
+    "sCDU0aEKoFY": {
+     "averageViewDuration": 15,
+     "averageViewPercentage": 28.720000000000002,
+     "estimatedMinutesWatched": 1,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 18
     }
    },
    "window_90d": {
     "status": "OK",
     "values": {
-     "averageViewDuration": 36,
-     "averageViewPercentage": 65.49,
+     "averageViewDuration": 35,
+     "averageViewPercentage": 62.77,
      "comments": 0,
-     "estimatedMinutesWatched": 117,
+     "estimatedMinutesWatched": 120,
      "likes": 8,
      "shares": 0,
      "subscribersGained": 3,
      "subscribersLost": 3,
-     "views": 833
+     "views": 878
     }
    },
    "window_days": 35
@@ -2982,45 +3700,647 @@
     "status": "OK",
     "values": {
      "subscriberCount": 0,
-     "videoCount": 9,
-     "viewCount": 249
+     "videoCount": 11,
+     "viewCount": 312
     }
+   },
+   "community_api_probe": {
+    "https://www.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    },
+    "https://youtube.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    }
+   },
+   "daily_28d": {
+    "columns": [
+     "day",
+     "views",
+     "estimatedMinutesWatched",
+     "subscribersGained",
+     "subscribersLost",
+     "likes",
+     "comments",
+     "shares"
+    ],
+    "rows": [
+     [
+      "2026-11-09",
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-17",
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      "2026-11-23",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-27",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-29",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-02",
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-03",
+      23,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-04",
+      62,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-05",
+      51,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "OK"
    },
    "engaged_90d": {
     "status": "OK",
     "values": {
-     "engagedViews": 67
+     "engagedViews": 82
     }
    },
    "retention_curves": {
-    "2d6NIP3Q4sc": {
-     "columns": [
-      "elapsedVideoTimeRatio",
-      "audienceWatchRatio",
-      "relativeRetentionPerformance"
-     ],
-     "rows": [],
-     "status": "OK"
-    },
     "851ilLUuZtM": {
      "columns": [
       "elapsedVideoTimeRatio",
       "audienceWatchRatio",
       "relativeRetentionPerformance"
      ],
-     "rows": [],
+     "rows": [
+      [
+       0.01,
+       1.2,
+       0.52465
+      ],
+      [
+       0.02,
+       1.1,
+       0.4717
+      ],
+      [
+       0.03,
+       1.1,
+       0.42235
+      ],
+      [
+       0.04,
+       1.1,
+       0.38534999999999997
+      ],
+      [
+       0.05,
+       1.1,
+       0.3627
+      ],
+      [
+       0.06,
+       1.1,
+       0.35145
+      ],
+      [
+       0.07,
+       1.1,
+       0.3478
+      ],
+      [
+       0.08,
+       1.1,
+       0.34895
+      ],
+      [
+       0.09,
+       0.9,
+       0.35324999999999995
+      ],
+      [
+       0.1,
+       0.6,
+       0.3597
+      ],
+      [
+       0.11,
+       0.6,
+       0.36745
+      ],
+      [
+       0.12,
+       0.5,
+       0.37595
+      ],
+      [
+       0.13,
+       0.5,
+       0.3849
+      ],
+      [
+       0.14,
+       0.5,
+       0.39395
+      ],
+      [
+       0.15,
+       0.5,
+       0.4029
+      ],
+      [
+       0.16,
+       0.5,
+       0.41154999999999997
+      ],
+      [
+       0.17,
+       0.5,
+       0.4197
+      ],
+      [
+       0.18,
+       0.5,
+       0.4272
+      ],
+      [
+       0.19,
+       0.5,
+       0.43395
+      ],
+      [
+       0.2,
+       0.4,
+       0.44005
+      ],
+      [
+       0.21,
+       0.4,
+       0.44545
+      ],
+      [
+       0.22,
+       0.4,
+       0.45015
+      ],
+      [
+       0.23,
+       0.4,
+       0.45435
+      ],
+      [
+       0.24,
+       0.4,
+       0.45805
+      ],
+      [
+       0.25,
+       0.4,
+       0.46140000000000003
+      ],
+      [
+       0.26,
+       0.4,
+       0.46455
+      ],
+      [
+       0.27,
+       0.4,
+       0.4675
+      ],
+      [
+       0.28,
+       0.4,
+       0.4702
+      ],
+      [
+       0.29,
+       0.4,
+       0.4727
+      ],
+      [
+       0.3,
+       0.4,
+       0.47505
+      ],
+      [
+       0.31,
+       0.4,
+       0.4774
+      ],
+      [
+       0.32,
+       0.4,
+       0.48009999999999997
+      ],
+      [
+       0.33,
+       0.4,
+       0.4832
+      ],
+      [
+       0.34,
+       0.4,
+       0.4867
+      ],
+      [
+       0.35,
+       0.4,
+       0.4905
+      ],
+      [
+       0.36,
+       0.4,
+       0.49435
+      ],
+      [
+       0.37,
+       0.4,
+       0.4981
+      ],
+      [
+       0.38,
+       0.4,
+       0.5017
+      ],
+      [
+       0.39,
+       0.4,
+       0.5051
+      ],
+      [
+       0.4,
+       0.4,
+       0.50845
+      ],
+      [
+       0.41,
+       0.4,
+       0.5117
+      ],
+      [
+       0.42,
+       0.4,
+       0.5151
+      ],
+      [
+       0.43,
+       0.4,
+       0.51865
+      ],
+      [
+       0.44,
+       0.4,
+       0.5224
+      ],
+      [
+       0.45,
+       0.4,
+       0.5264
+      ],
+      [
+       0.46,
+       0.4,
+       0.5306
+      ],
+      [
+       0.47,
+       0.4,
+       0.53495
+      ],
+      [
+       0.48,
+       0.3,
+       0.53955
+      ],
+      [
+       0.49,
+       0.3,
+       0.54435
+      ],
+      [
+       0.5,
+       0.3,
+       0.54965
+      ],
+      [
+       0.51,
+       0.3,
+       0.5556
+      ],
+      [
+       0.52,
+       0.3,
+       0.56255
+      ],
+      [
+       0.53,
+       0.3,
+       0.57085
+      ],
+      [
+       0.54,
+       0.3,
+       0.58085
+      ],
+      [
+       0.55,
+       0.3,
+       0.5929
+      ],
+      [
+       0.56,
+       0.3,
+       0.60725
+      ],
+      [
+       0.57,
+       0.3,
+       0.62405
+      ],
+      [
+       0.58,
+       0.3,
+       0.64325
+      ],
+      [
+       0.59,
+       0.3,
+       0.6648000000000001
+      ],
+      [
+       0.6,
+       0.3,
+       0.68855
+      ],
+      [
+       0.61,
+       0.3,
+       0.7140500000000001
+      ],
+      [
+       0.62,
+       0.3,
+       0.7409
+      ],
+      [
+       0.63,
+       0.3,
+       0.7684
+      ],
+      [
+       0.64,
+       0.3,
+       0.79585
+      ],
+      [
+       0.65,
+       0.3,
+       0.8226
+      ],
+      [
+       0.66,
+       0.3,
+       0.84795
+      ],
+      [
+       0.67,
+       0.3,
+       0.8711500000000001
+      ],
+      [
+       0.68,
+       0.3,
+       0.8914500000000001
+      ],
+      [
+       0.69,
+       0.3,
+       0.90785
+      ],
+      [
+       0.7,
+       0.3,
+       0.91905
+      ],
+      [
+       0.71,
+       0.3,
+       0.9231
+      ],
+      [
+       0.72,
+       0.3,
+       0.9177
+      ],
+      [
+       0.73,
+       0.3,
+       0.90055
+      ],
+      [
+       0.74,
+       0.2,
+       0.8703000000000001
+      ],
+      [
+       0.75,
+       0.2,
+       0.8279
+      ],
+      [
+       0.76,
+       0.2,
+       0.7776000000000001
+      ],
+      [
+       0.77,
+       0.2,
+       0.72615
+      ],
+      [
+       0.78,
+       0.2,
+       0.68055
+      ],
+      [
+       0.79,
+       0.2,
+       0.6451
+      ],
+      [
+       0.8,
+       0.2,
+       0.6203
+      ],
+      [
+       0.81,
+       0.2,
+       0.6039
+      ],
+      [
+       0.82,
+       0.2,
+       0.59305
+      ],
+      [
+       0.83,
+       0.2,
+       0.58585
+      ],
+      [
+       0.84,
+       0.2,
+       0.5811
+      ],
+      [
+       0.85,
+       0.2,
+       0.57835
+      ],
+      [
+       0.86,
+       0.2,
+       0.57685
+      ],
+      [
+       0.87,
+       0.2,
+       0.5762
+      ],
+      [
+       0.88,
+       0.2,
+       0.57585
+      ],
+      [
+       0.89,
+       0.2,
+       0.5755
+      ],
+      [
+       0.9,
+       0.2,
+       0.57475
+      ],
+      [
+       0.91,
+       0.2,
+       0.57285
+      ],
+      [
+       0.92,
+       0.2,
+       0.56885
+      ],
+      [
+       0.93,
+       0.2,
+       0.5621
+      ],
+      [
+       0.94,
+       0.2,
+       0.5526
+      ],
+      [
+       0.95,
+       0.2,
+       0.54155
+      ],
+      [
+       0.96,
+       0.2,
+       0.531
+      ],
+      [
+       0.97,
+       0.2,
+       0.5227
+      ],
+      [
+       0.98,
+       0.2,
+       0.5174
+      ],
+      [
+       0.99,
+       0.2,
+       0.5147
+      ],
+      [
+       1,
+       0.2,
+       0.5136000000000001
+      ]
+     ],
      "status": "OK"
     },
     "FfkWAxI0-v4": {
-     "columns": [
-      "elapsedVideoTimeRatio",
-      "audienceWatchRatio",
-      "relativeRetentionPerformance"
-     ],
-     "rows": [],
-     "status": "OK"
-    },
-    "KVLq9eqCXQM": {
      "columns": [
       "elapsedVideoTimeRatio",
       "audienceWatchRatio",
@@ -3046,6 +4366,260 @@
      ],
      "rows": [],
      "status": "OK"
+    },
+    "XM99EnfYCME": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [],
+     "status": "OK"
+    },
+    "nJb8Y9m5p0M": {
+     "columns": [
+      "elapsedVideoTimeRatio",
+      "audienceWatchRatio",
+      "relativeRetentionPerformance"
+     ],
+     "rows": [
+      [
+       0.01,
+       1,
+       0.19655
+      ],
+      [
+       0.02,
+       1,
+       0.1512
+      ],
+      [
+       0.03,
+       1,
+       0.11115000000000003
+      ],
+      [
+       0.04,
+       1,
+       0.08360000000000001
+      ],
+      [
+       0.05,
+       1,
+       0.06884999999999997
+      ],
+      [
+       0.06,
+       1,
+       0.06264999999999998
+      ],
+      [
+       0.07,
+       1,
+       0.06060000000000004
+      ],
+      [
+       0.08,
+       1,
+       0.06005000000000005
+      ],
+      [
+       0.09,
+       1,
+       0.059850000000000014
+      ],
+      [
+       0.1,
+       1,
+       0.059750000000000025
+      ],
+      [
+       0.11,
+       0.6667000000000001,
+       0.059650000000000036
+      ],
+      [
+       0.12,
+       0.5,
+       0.05954999999999999
+      ],
+      [
+       0.13,
+       0.5,
+       0.05945
+      ],
+      [
+       0.14,
+       0.5,
+       0.059350000000000014
+      ],
+      [
+       0.15,
+       0.5,
+       0.05914999999999998
+      ],
+      [
+       0.16,
+       0.5,
+       0.058699999999999974
+      ],
+      [
+       0.17,
+       0.5,
+       0.05780000000000002
+      ],
+      [
+       0.18,
+       0.5,
+       0.05615000000000003
+      ],
+      [
+       0.19,
+       0.5,
+       0.05384999999999995
+      ],
+      [
+       0.2,
+       0.5,
+       0.05125000000000002
+      ],
+      [
+       0.21,
+       0.5,
+       0.04895000000000005
+      ],
+      [
+       0.22,
+       0.5,
+       0.04735
+      ],
+      [
+       0.23,
+       0.5,
+       0.0464
+      ],
+      [
+       0.24,
+       0.5,
+       0.04600000000000004
+      ],
+      [
+       0.25,
+       0.4167,
+       0.04575000000000001
+      ],
+      [
+       0.26,
+       0.4167,
+       0.04564999999999997
+      ],
+      [
+       0.27,
+       0.3333,
+       0.045499999999999985
+      ],
+      [
+       0.28,
+       0.25,
+       0.045399999999999996
+      ],
+      [
+       0.29,
+       0.25,
+       0.04525000000000001
+      ],
+      [
+       0.3,
+       0.16670000000000001,
+       0.045050000000000034
+      ],
+      [
+       0.31,
+       0.16670000000000001,
+       0.04479999999999995
+      ],
+      [
+       0.32,
+       0.16670000000000001,
+       0.044399999999999995
+      ],
+      [
+       0.33,
+       0.0833,
+       0.043999999999999984
+      ],
+      [
+       0.34,
+       0.0833,
+       0.04354999999999998
+      ],
+      [
+       0.35,
+       0.0833,
+       0.043200000000000016
+      ],
+      [
+       0.36,
+       0.0833,
+       0.04299999999999998
+      ],
+      [
+       0.37,
+       0.0833,
+       0.04304999999999998
+      ],
+      [
+       0.38,
+       0.0833,
+       0.04359999999999997
+      ],
+      [
+       0.39,
+       0.0833,
+       0.04485
+      ],
+      [
+       0.4,
+       0.0833,
+       0.04674999999999996
+      ],
+      [
+       0.41,
+       0.0833,
+       0.0489
+      ],
+      [
+       0.42,
+       0.0833,
+       0.05070000000000002
+      ],
+      [
+       0.43,
+       0.0833,
+       0.051649999999999974
+      ],
+      [
+       0.44,
+       0.0833,
+       0.05185000000000001
+      ],
+      [
+       0.45,
+       0.0833,
+       0.051549999999999985
+      ],
+      [
+       0.46,
+       0.0833,
+       0.05099999999999999
+      ],
+      [
+       0.47,
+       0.0833,
+       0.05049999999999999
+      ]
+     ],
+     "status": "OK"
     }
    },
    "status": "OK",
@@ -3060,13 +4634,13 @@
      "views": 6
     },
     "851ilLUuZtM": {
-     "averageViewDuration": 20,
-     "averageViewPercentage": 36.77,
+     "averageViewDuration": 18,
+     "averageViewPercentage": 33.9,
      "estimatedMinutesWatched": 4,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 36
+     "views": 41
     },
     "FfkWAxI0-v4": {
      "averageViewDuration": 0,
@@ -3093,30 +4667,48 @@
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 15
+     "views": 20
     },
     "WxgEqyha-mI": {
-     "averageViewDuration": 26,
-     "averageViewPercentage": 48.91,
+     "averageViewDuration": 23,
+     "averageViewPercentage": 44.21,
      "estimatedMinutesWatched": 3,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 22
+     "views": 23
+    },
+    "XM99EnfYCME": {
+     "averageViewDuration": 4,
+     "averageViewPercentage": 8.78,
+     "estimatedMinutesWatched": 0,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 7
+    },
+    "nJb8Y9m5p0M": {
+     "averageViewDuration": 10,
+     "averageViewPercentage": 19.95,
+     "estimatedMinutesWatched": 2,
+     "likes": 0,
+     "shares": 0,
+     "subscribersGained": 0,
+     "views": 33
     }
    },
    "window_90d": {
     "status": "OK",
     "values": {
-     "averageViewDuration": 12,
-     "averageViewPercentage": 21.99,
+     "averageViewDuration": 11,
+     "averageViewPercentage": 21.25,
      "comments": 0,
-     "estimatedMinutesWatched": 17,
+     "estimatedMinutesWatched": 20,
      "likes": 1,
      "shares": 0,
      "subscribersGained": 2,
      "subscribersLost": 2,
-     "views": 196
+     "views": 247
     }
    },
    "window_days": 35
@@ -3126,9 +4718,168 @@
     "status": "OK",
     "values": {
      "subscriberCount": 1,
-     "videoCount": 34,
-     "viewCount": 236
+     "videoCount": 36,
+     "viewCount": 237
     }
+   },
+   "community_api_probe": {
+    "https://www.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    },
+    "https://youtube.googleapis.com": {
+     "available": false,
+     "detail": "YouTube Analytics request failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"Method not found.\",\n    \"errors\": [\n      {\n        \"message\": \"Meth",
+     "http": "404",
+     "status": "OK"
+    }
+   },
+   "daily_28d": {
+    "columns": [
+     "day",
+     "views",
+     "estimatedMinutesWatched",
+     "subscribersGained",
+     "subscribersLost",
+     "likes",
+     "comments",
+     "shares"
+    ],
+    "rows": [
+     [
+      "2026-11-09",
+      3,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-10",
+      105,
+      6,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      "2026-11-11",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-12",
+      9,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-14",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-15",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-19",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-21",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-22",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-24",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-11-25",
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "2026-12-03",
+      14,
+      8,
+      0,
+      0,
+      7,
+      0,
+      0
+     ],
+     [
+      "2026-12-04",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "OK"
    },
    "engaged_90d": {
     "status": "OK",
@@ -3137,7 +4888,7 @@
     }
    },
    "retention_curves": {
-    "DTBRN0HOD6U": {
+    "9362xcTiudE": {
      "columns": [
       "elapsedVideoTimeRatio",
       "audienceWatchRatio",
@@ -3222,13 +4973,13 @@
      "views": 0
     },
     "DTBRN0HOD6U": {
-     "averageViewDuration": 14,
-     "averageViewPercentage": 21.91,
-     "estimatedMinutesWatched": 1,
+     "averageViewDuration": 15,
+     "averageViewPercentage": 23.45,
+     "estimatedMinutesWatched": 0,
      "likes": 0,
      "shares": 0,
      "subscribersGained": 0,
-     "views": 9
+     "views": 4
     },
     "Egs755meJAI": {
      "averageViewDuration": 5,
@@ -3410,7 +5161,8 @@
    "window_days": 35
   }
  },
- "collected_at": "2026-12-06T22:05:27Z",
+ "collected_at": "2026-12-07T22:09:48Z",
+ "community_api": "NOT_AVAILABLE",
  "diagnostics": {
   "client_id": {
    "cleaned_length": 72,
