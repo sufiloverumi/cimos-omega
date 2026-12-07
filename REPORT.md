@@ -1,21 +1,20 @@
 # OMEGA ONE operations report
-Generated 2026-12-07T17:25:00Z (deterministic, from omega-ledger). Verified publications to date: **60**.
+Generated 2026-12-07T18:41:50Z (deterministic, from omega-ledger). Verified publications to date: **60**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- none
+- LOW SCRIPTS: 6 unrendered scripts left (< 12)
 
 ## Channels
-| Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |
-|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 10 | 6 | Thu Dec 10 03:00 PT | 0 | 3 | 1096 |
-| DAAS-TECH | 10 | 5 | Wed Dec 09 18:00 PT | 0 | 4 | 325 |
-| DAAS-FINANCE | 10 | 4 | Wed Dec 09 09:00 PT | 0 | 5 | 119 |
-| DAAS-BUSINESS | 10 | 6 | Wed Dec 09 22:00 PT | 0 | 3 | 219 |
-| MONEY-SYSTEMS | 10 | 5 | Wed Dec 09 12:00 PT | 0 | 4 | 176 |
-| DAAS-FACTS | 10 | 5 | Wed Dec 09 13:00 PT | 0 | 4 | 609 |
+| Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
+|---|---|---|---|---|---|---|---|
+| DAAS-LUXURY | 10 | 6 | 8 | Thu Dec 10 03:00 PT | 0 | 1 | 1096 |
+| DAAS-TECH | 10 | 5 | 8 | Wed Dec 09 18:00 PT | 0 | 1 | 325 |
+| DAAS-FINANCE | 10 | 4 | 8 | Wed Dec 09 09:00 PT | 0 | 1 | 119 |
+| DAAS-BUSINESS | 10 | 5 | 8 | Wed Dec 09 22:00 PT | 0 | 1 | 219 |
+| MONEY-SYSTEMS | 10 | 5 | 8 | Wed Dec 09 12:00 PT | 0 | 1 | 176 |
+| DAAS-FACTS | 10 | 5 | 8 | Wed Dec 09 13:00 PT | 0 | 1 | 609 |
 
 ## Published in the last 24 h
-- Sun Dec 06 10:00 PT DAAS-BUSINESS BIZ-20261202-003: https://www.youtube.com/watch?v=zJ2B_gj8xDw
 - Sun Dec 06 12:00 PT MONEY-SYSTEMS MON-20261202-001: https://www.youtube.com/watch?v=62ydp2WjhHk
 - Sun Dec 06 13:00 PT DAAS-FACTS FAC-20261202-004: https://www.youtube.com/watch?v=YJutvSNV9ko
 - Sun Dec 06 15:00 PT DAAS-LUXURY LUX-20261202-003: https://www.youtube.com/watch?v=cl4_vqaeuX8
@@ -27,9 +26,9 @@ Generated 2026-12-07T17:25:00Z (deterministic, from omega-ledger). Verified publ
 - Mon Dec 07 03:00 PT DAAS-LUXURY LUX-20261202-004: https://www.youtube.com/watch?v=Lw2tgdXrZr4
 - Mon Dec 07 06:00 PT DAAS-TECH TEC-20261202-004: https://www.youtube.com/watch?v=NV1nkgfakUQ
 - Mon Dec 07 09:00 PT DAAS-FINANCE FIN-20261202-002: https://www.youtube.com/watch?v=qoeAbnCYB58
+- awaiting confirmation (due within 2 h): BIZ-20261202-002
 
 ## Next 24 h
-- Mon Dec 07 10:00 PT DAAS-BUSINESS BIZ-20261202-002
 - Mon Dec 07 12:00 PT MONEY-SYSTEMS MON-20261202-003
 - Mon Dec 07 13:00 PT DAAS-FACTS FAC-20261202-003
 - Mon Dec 07 15:00 PT DAAS-LUXURY LUX-20261202-001
@@ -41,6 +40,7 @@ Generated 2026-12-07T17:25:00Z (deterministic, from omega-ledger). Verified publ
 - Tue Dec 08 03:00 PT DAAS-LUXURY LUX-20261204-001
 - Tue Dec 08 06:00 PT DAAS-TECH TEC-20261204-001
 - Tue Dec 08 09:00 PT DAAS-FINANCE FIN-20261204-002
+- Tue Dec 08 10:00 PT DAAS-BUSINESS BIZ-20261204-001
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
