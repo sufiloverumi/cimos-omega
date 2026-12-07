@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-07T11:28:36Z (deterministic, from omega-ledger). Verified publications to date: **58**.
+Generated 2026-12-07T11:28:39Z (deterministic, from omega-ledger). Verified publications to date: **58**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - LOW SCRIPTS: 11 unrendered scripts left (< 12)
@@ -9,7 +9,7 @@ Generated 2026-12-07T11:28:36Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|
 | DAAS-LUXURY | 10 | 5 | Wed Dec 09 15:00 PT | 0 | 1 | 1062 |
 | DAAS-TECH | 9 | 5 | Wed Dec 09 06:00 PT | 0 | 2 | 288 |
-| DAAS-FINANCE | 9 | 4 | Tue Dec 08 21:00 PT | 0 | 3 | 113 |
+| DAAS-FINANCE | 9 | 5 | Wed Dec 09 09:00 PT | 0 | 3 | 113 |
 | DAAS-BUSINESS | 10 | 5 | Wed Dec 09 10:00 PT | 0 | 1 | 215 |
 | MONEY-SYSTEMS | 10 | 4 | Wed Dec 09 00:00 PT | 0 | 2 | 176 |
 | DAAS-FACTS | 10 | 5 | Wed Dec 09 13:00 PT | 0 | 2 | 571 |
