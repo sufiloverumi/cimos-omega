@@ -18,22 +18,34 @@
    "url": "https://developers.google.com/youtube/v3/revision_history"
   }
  },
- "checked_at": "2026-12-07T23:29:03Z",
+ "checked_at": "2026-12-07T23:40:18Z",
  "note": "Public pages only; read-only GETs. Site: YouTube API Developer Policies III.A. Docs: Community posts API watch.",
  "schema": 1,
  "site": {
   "privacy": {
-   "error": "URLError",
+   "error": "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)",
    "http": null,
    "status": "UNREACHABLE",
    "url": "https://daaslivemediagroup.com/privacy"
   },
   "status": "UNREACHABLE",
   "terms": {
-   "error": "URLError",
+   "error": "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)",
    "http": null,
    "status": "UNREACHABLE",
    "url": "https://daaslivemediagroup.com/terms"
+  },
+  "variants": {
+   "http://daaslivemediagroup.com": {
+    "error": "",
+    "final_url": "http://daaslivemediagroup.com/privacy",
+    "http": 409
+   },
+   "https://www.daaslivemediagroup.com": {
+    "error": "URLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)",
+    "final_url": "https://www.daaslivemediagroup.com/privacy",
+    "http": null
+   }
   }
  }
 }
