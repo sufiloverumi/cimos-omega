@@ -1,19 +1,18 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-07T20:35:48Z",
+  "generated_at": "2026-12-07T20:35:51Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "b67590c44b59f654e6ea9f55cfbd5bc9cdbd5300",
+    "ledger_parent_commit": "bf70dd145d5e50700edc0c7801880b4bf1d56f16",
     "production_ledger_sha256": "13dff110e879e9946749945433446bc38a0faef93d770ad882b2945f3d3ff53d",
-    "publish_ledger_sha256": "026a8dc2b4ab2aef3219bfc0e2ca1877e29de9a6c9af2d01588e7c9b953850d7"
+    "publish_ledger_sha256": "08cb86a080b019fa26571e1a4d388267d6411b33817091a50884a04beaa05168"
   },
   "counts": {
     "DELIVERED": 8,
     "PLANNED": 6,
     "PUBLISHED": 62,
     "RETIRED": 8,
-    "SCHEDULED": 37,
-    "SCHEDULING": 1
+    "SCHEDULED": 38
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -21,7 +20,7 @@
     "DAAS-FINANCE": 2,
     "DAAS-LUXURY": 1,
     "MONEY-SYSTEMS": 1,
-    "DAAS-TECH": 3
+    "DAAS-TECH": 2
   },
   "free_slots_next_48h_by_channel": {
     "DAAS-LUXURY": 0,
@@ -1430,15 +1429,16 @@
     {
       "content_id": "TEC-20261206-001",
       "channel_key": "DAAS-TECH",
-      "stage": "SCHEDULING",
+      "stage": "SCHEDULED",
       "run_id": "47887563385",
       "media_sha256": "ff413ee1bd1b900cded81f10d835f2259c97b783a1754f4b0ff821d84a693a85",
       "produced_at": "2026-12-07T18:41:50+00:00",
       "approved_by": "policy:editorial-v2",
       "approved_at": "2026-12-07T20:30:05.381265+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261206-001/ff413ee1bd1b/video.mp4",
+      "buffer_post_id": "6b1718a748e0166de66caf5a",
       "due_at": "2026-12-10T14:00:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
       "content_id": "TEC-20261206-002",
