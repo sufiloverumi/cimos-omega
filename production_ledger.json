@@ -627,6 +627,13 @@
       "policy": "editorial-v2",
       "released": true,
       "run_id": "47715956893"
+    },
+    "TEC-20261205-002": {
+      "at": "2026-12-07T11:26:37Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v2",
+      "released": true,
+      "run_id": "47809688299"
     }
   },
   "ops_requests": {
@@ -4192,6 +4199,30 @@
       "stage": "DELIVERED",
       "title": "Asked to Pay by Gift Card? The FTC Says It's a Scam",
       "verified_sha256": "9e74fd2fc38516baf5f8c2e52e5b4321a1a9f1befd6b9a9f17f7f9a4c10ec65e"
+    },
+    "TEC-20261205-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v2 (token v2:fbec29816dd0); evaluation 110c2b96965a8262346fa1ca4e787efb9d99e0e58d7bea269cc6531b066a10ee",
+      "approved_at": "2026-12-07T11:26:29.744776+00:00",
+      "approved_by": "policy:editorial-v2",
+      "approved_media_sha256": "16f37dd21f37f641c772911aaf00ab42ff2cd4fe3b217a9f5585aa118ef172b7",
+      "bytes": 3529391,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "47809688299",
+      "delivered_at": "2026-12-07T11:26:37Z",
+      "description": "How SIM swap fraud works: a scammer cons your carrier, moves your number, and uses your texts to reset accounts. Sources: FCC consumer guide; Federal Register. Question for you: does your bank still log you in with text codes?\n\n#DAASTech #CyberSecurity #SIMSwap #Shorts",
+      "duration_s": 52.17,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261205-002/16f37dd21f37/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261205-002/16f37dd21f37/metadata.json",
+      "policy_authorization": {
+        "token": "v2:fbec29816dd0",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-47809688299",
+      "stage": "DELIVERED",
+      "title": "Why Scammers Want Your Phone Number: SIM Swaps",
+      "verified_sha256": "16f37dd21f37f641c772911aaf00ab42ff2cd4fe3b217a9f5585aa118ef172b7"
     }
   },
   "requests": {
