@@ -215,6 +215,17 @@ def test_auto_from_empty_gives_one_per_channel(req):
     assert all(x["content_id"].endswith("-001") for x in r["include"])
 
 
+def test_auto_skips_a_job_that_failed_in_an_earlier_request_but_explicit_retry_still_works(req):
+    led = rr.empty_ledger()
+    led["requests"]["R-20261206-821"] = {"state": "HANDLED", "rendered": [], "not_rendered": ["FIN-20261120-001"]}
+    r = rr.resolve([req("R-20261130-903-auto.json", base(request_id="R-20261130-903", jobs="AUTO", max_jobs=6))], led, **ON)
+    ids = [x["content_id"] for x in r["include"]]
+    assert "FIN-20261120-001" not in ids and "FIN-20261120-002" in ids     # the channel keeps moving FIFO
+    led["requests"]["R-20261206-821"]["not_rendered"] = [rr._job_problems(JOB)[1]]
+    r2 = rr.resolve([req("R-20261130-904.json", base(request_id="R-20261130-904"))], led, **ON)
+    assert [x["content_id"] for x in r2["include"]] == [rr._job_problems(JOB)[1]]   # explicit retry is not blocked
+
+
 def test_auto_fills_smallest_reserve_first_fifo_within_channel(req):
     f = req("R-20261130-901-auto.json", base(jobs="AUTO", max_jobs=6))
     r = rr.resolve([f], _ledger(**{"FAC-20261120-001": "DAAS-FACTS"}), **ON)
