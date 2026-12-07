@@ -397,3 +397,38 @@ def test_api_gives_up_after_bounded_attempts(monkeypatch):
     with pytest.raises(http.client.RemoteDisconnected):
         rr._api("repos/o/r", opener=opener, sleep=lambda s: None)
     assert calls["n"] == 3
+
+
+# --- 2026-12-07 inventory model: 48 publish-ready (8 per channel) + 24 unrendered scripts -----------------
+def _scheduled(led, state="SUBMITTED"):
+    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state}
+                      for cid, r in led["produced"].items()}}
+
+
+def test_scheduled_ahead_videos_count_as_inventory_so_the_old_zero_reserve_reading_cannot_recur():
+    led = _ledger(**{"FAC-20261120-001": "DAAS-FACTS", "FAC-20261120-002": "DAAS-FACTS"})
+    assert rr.reserve_by_channel(led, _scheduled(led)) == {}                       # the Friday symptom: "reserve 0"
+    assert rr.inventory_by_channel(led, _scheduled(led)) == {"DAAS-FACTS": 2}      # but 2 publish-ready videos exist
+    assert rr.inventory_by_channel(led, _scheduled(led, "CONFIRMED")) == {}        # publishing consumes inventory
+
+
+def test_auto_keeps_rendering_while_everything_is_scheduled_until_the_channel_holds_8(req):
+    led = _ledger(**{f"FAC-20261120-00{i}": "DAAS-FACTS" for i in range(1, 4)})    # 3 rendered, all scheduled ahead
+    r = rr.resolve([req("R-20261207-901-auto.json", base(request_id="R-20261207-901", jobs="AUTO", max_jobs=6))], led, **ON,
+                   publish_ledger=_scheduled(led))
+    assert r["inventory_before"] == {"DAAS-FACTS": 3} and len(r["include"]) == 6
+    full = _ledger(**{f"X{i}": "DAAS-FACTS" for i in range(8)})
+    r2 = rr.resolve([req("R-20261207-902-auto.json", base(request_id="R-20261207-902", jobs="AUTO", max_jobs=6))], full, **ON,
+                    publish_ledger=_scheduled(full))
+    assert not any(x["content_id"].startswith("FAC") for x in r2["include"])     # Facts at target: other channels only
+    assert rr.INVENTORY_TARGET_PER_CHANNEL * 6 == rr.INVENTORY_TARGET_TOTAL == 48
+
+
+def test_plan_says_when_to_render_and_when_to_write_scripts():
+    led = _ledger(**{f"X{i}": "DAAS-FACTS" for i in range(8)})
+    p = rr.plan(led, _scheduled(led))
+    assert p["deficit"]["DAAS-FACTS"] == 0 and p["deficit"]["DAAS-TECH"] == 8 and p["inventory_target"] == 48
+    assert p["file_render"] is True and 1 <= p["max_jobs"] <= rr.MAX_JOBS and p["requests_needed"] >= 1
+    assert p["script_target"] == 24 and isinstance(p["write_scripts"], bool)
+    nothing = rr.plan(led, _scheduled(led), queue="omega-one/does-not-exist.json")
+    assert nothing["file_render"] is False and nothing["write_scripts"] is True   # no scripts: write, don't render

@@ -119,6 +119,9 @@ def lint_job(job: dict) -> list[str]:
     from .packaging_score import check_job
     pk = check_job(job)
     out += [w for w in pk["warnings"] if w in pk["blocking"] or w.startswith("PKG_TITLE_NOT_BEST_CANDIDATE")]
+    # advertiser suitability (YouTube advertiser-friendly guidelines): only BLOCK fails a batch; REVIEW goes to advice
+    from .advertiser_suitability import lint as ad_lint
+    out += [w for w in ad_lint(job) if w.startswith("AD_SUITABILITY_BLOCK")]
     return out
 
 
@@ -138,7 +141,9 @@ def lint_batch(jobs: list[dict]) -> dict:
     if ctas and sum(bool(GENERIC_CTA.match(c)) for c in ctas) / len(ctas) > 0.5:
         batch.append("CTA_MONOCULTURE (most scripts end on the same follow line)")
     from .packaging_score import check_job
-    advice = {j.get("content_id", f"#{i}"): [w for w in check_job(j)["warnings"] if w not in per.get(j.get("content_id", f"#{i}"), [])]
+    from .advertiser_suitability import lint as ad_lint
+    advice = {j.get("content_id", f"#{i}"): [w for w in check_job(j)["warnings"] + [x for x in ad_lint(j) if x.startswith("AD_SUITABILITY_REVIEW")]
+                                             if w not in per.get(j.get("content_id", f"#{i}"), [])]
               for i, j in enumerate(jobs)}
     return {"jobs": per, "batch": batch, "warnings": sum(map(len, per.values())) + len(batch),
             "packaging_advice": {k: v for k, v in advice.items() if v}}
@@ -345,7 +350,7 @@ def main(argv=None) -> int:
         jobs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(Path(a.jobs_dir) / "*.json")))]
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
-        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_")) for w in ws) for ws in res["jobs"].values()) else 0
+        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
     yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
     prod = json.loads(Path(a.production).read_text()).get("produced", {}) if a.production and Path(a.production).is_file() else None
     rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt, prod)

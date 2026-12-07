@@ -59,13 +59,18 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
         last = max((_t(i["due_at"]) for i in up), default=None)
         per[c] = {"published": sum(1 for i in confirmed if i["channel_key"] == c), "scheduled_ahead": len(up),
                   "covered_until": _pt(last) if last else "NONE", "free_slots_48h": len(free.get(c, [])),
-                  "unrendered_scripts": scripts_left[c], "released_unscheduled": unscheduled[c]}
+                  "unrendered_scripts": scripts_left[c], "released_unscheduled": unscheduled[c],
+                  # publish-ready = rendered and not yet published (scheduled ahead + awaiting release/scheduling); target 8
+                  "publish_ready": sum(1 for cid, rec in produced.items() if rec.get("channel_key") == c
+                                       and not any(i.get("content_id") == cid and i.get("state") == "CONFIRMED" for i in items))}
     aud = pm.summary(analytics) if analytics else {}
     exceptions = ([f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
                    for i in overdue]
                   + [f"OWNER DECISION: QUARANTINED {i.get('content_id')} ({i['channel_key']}): {i.get('reason', 'see ledger')}" for i in quarantined]
                   + [f"EMPTY SLOTS {c}: {per[c]['free_slots_48h']} free in next 48 h" for c in chans if per[c]["free_slots_48h"]]
                   + [f"LOW SCRIPTS: {sum(scripts_left.values())} unrendered scripts left (< 12)"] * (sum(scripts_left.values()) < 12)
+                  + [f"LOW INVENTORY: {sum(per[c]['publish_ready'] for c in chans)} publish-ready videos (< 24, half the 48 target)"]
+                  * (sum(per[c]["publish_ready"] for c in chans) < 24)
                   + [f"METRICS FEED {k}: {v['last_error']}" for k, v in (analytics or {}).get("channels", {}).items() if v.get("last_error")])
     recent = sorted((i for i in confirmed if _t(i.get("due_at")) and _t(i["due_at"]) > now - timedelta(hours=24)),
                     key=lambda i: i["due_at"])
@@ -83,10 +88,10 @@ def render(r: dict) -> str:
     L = [f"# OMEGA ONE operations report", f"Generated {r['generated_at']} (deterministic, from omega-ledger). "
          f"Verified publications to date: **{r['published_total']}**.", "",
          "## Exceptions (handled automatically unless marked OWNER DECISION)", *([f"- {e}" for e in r["exceptions"]] or ["- none"]), "",
-         "## Channels", "| Channel | Published | Scheduled ahead | Covered until | Free slots 48 h | Unrendered scripts | Public views (latest feed) |",
-         "|---|---|---|---|---|---|---|"]
+         "## Channels", "| Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |",
+         "|---|---|---|---|---|---|---|---|"]
     for c, p in r["per_channel"].items():
-        L.append(f"| {c} | {p['published']} | {p['scheduled_ahead']} | {p['covered_until']} | {p['free_slots_48h']} | "
+        L.append(f"| {c} | {p['published']} | {p['scheduled_ahead']} | {p['publish_ready']} | {p['covered_until']} | {p['free_slots_48h']} | "
                  f"{p['unrendered_scripts']} | {r['audience'].get(c, 'UNKNOWN')} |")
     L += ["", "## Published in the last 24 h", *([f"- {x['at']} {x['channel_key']} {x['content_id']}: "
           f"https://www.youtube.com/watch?v={x['youtube_video_id']}" for x in r["published_24h"]] or ["- none"])]
