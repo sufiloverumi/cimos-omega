@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-07T23:58:09Z (deterministic, from omega-ledger). Verified publications to date: **63**.
+Generated 2026-12-07T23:58:42Z (deterministic, from omega-ledger). Verified publications to date: **63**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - LOW SCRIPTS: 3 unrendered scripts left (< 12)
