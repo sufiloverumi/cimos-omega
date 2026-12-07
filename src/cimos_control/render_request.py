@@ -150,6 +150,10 @@ def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: in
     """Never raises on bad input. Returns include (matrix), skipped, refused, handled (request ids fully handled now),
     and the budget arithmetic."""
     done = set(ledger.get("produced", {})) | set(extra_done or ())
+    # A render that failed once is isolated from AUTO (a deterministic failure, e.g. narration too long even at the
+    # speed clamp, would otherwise be re-picked first in its channel every cycle and starve that channel's FIFO).
+    # An explicit request naming the job still retries it.
+    failed_before = {c for r in ledger.get("requests", {}).values() for c in (r.get("not_rendered") or [])} - done
     handled_before = set(ledger.get("requests", {}))
     out = {"include": [], "skipped": [], "refused": [], "handled": [], "pending": [],
            "budget": {"enabled": enabled, "budget_minutes": budget_minutes, "used_minutes": used_minutes,
@@ -187,7 +191,8 @@ def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: in
         pending = False
         if req["jobs"] == "AUTO":
             cands = [c for c in _auto_candidates(req.get("queue", DEFAULT_QUEUE))
-                     if c["content_id"] not in done and c["content_id"] not in seen_cids and not _job_problems(c["job"])[0]]
+                     if c["content_id"] not in done and c["content_id"] not in failed_before
+                     and c["content_id"] not in seen_cids and not _job_problems(c["job"])[0]]
             picked = []
             while cands and len(picked) < limit:
                 open_ = [c for c in cands if reserve.get(c["channel_key"], 0) < reserve_cap]
