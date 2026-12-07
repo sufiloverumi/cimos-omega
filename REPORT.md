@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-07T20:36:50Z (deterministic, from omega-ledger). Verified publications to date: **62**.
+Generated 2026-12-07T20:36:54Z (deterministic, from omega-ledger). Verified publications to date: **62**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - LOW SCRIPTS: 6 unrendered scripts left (< 12)
@@ -7,10 +7,10 @@ Generated 2026-12-07T20:36:50Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 10 | 8 | 8 | Fri Dec 11 03:00 PT | 0 | 1 | 1096 |
-| DAAS-TECH | 10 | 8 | 8 | Fri Dec 11 06:00 PT | 0 | 1 | 325 |
-| DAAS-FINANCE | 10 | 8 | 8 | Fri Dec 11 09:00 PT | 0 | 1 | 119 |
-| DAAS-BUSINESS | 11 | 7 | 7 | Thu Dec 10 22:00 PT | 0 | 1 | 219 |
+| DAAS-LUXURY | 10 | 8 | 8 | Fri Dec 11 03:00 PT | 0 | 1 | 1100 |
+| DAAS-TECH | 10 | 8 | 8 | Fri Dec 11 06:00 PT | 0 | 1 | 349 |
+| DAAS-FINANCE | 10 | 8 | 8 | Fri Dec 11 09:00 PT | 0 | 1 | 128 |
+| DAAS-BUSINESS | 11 | 7 | 7 | Thu Dec 10 22:00 PT | 0 | 1 | 226 |
 | MONEY-SYSTEMS | 11 | 7 | 7 | Fri Dec 11 00:00 PT | 0 | 1 | 176 |
 | DAAS-FACTS | 10 | 8 | 8 | Fri Dec 11 01:00 PT | 0 | 1 | 609 |
 
@@ -45,4 +45,4 @@ Generated 2026-12-07T20:36:50Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-07T17:24:58Z
+- Public metrics updated: 2026-12-07T20:36:53Z
