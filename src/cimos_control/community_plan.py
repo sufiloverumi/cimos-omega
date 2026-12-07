@@ -71,7 +71,7 @@ def promo_candidates(channel: str, publish: dict, before: dt.date, k: int) -> li
 
 
 def _job(content_id: str) -> dict:
-    for f in glob.glob(f"omega-one/batch-*/jobs/{content_id}.json"):
+    for f in glob.glob(f"omega-one/batch-*/jobs/{content_id}.json") + glob.glob(f"omega-one/experiments/*/jobs/{content_id}.json"):
         return json.loads(Path(f).read_text())
     return {}
 
