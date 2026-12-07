@@ -1,0 +1,289 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Old Wi-Fi Router? The FBI Warning About 2010 Models",
+      "title_candidates": [
+        "Old Wi-Fi Router? The FBI Warning About 2010 Models",
+        "End of Life Routers: What the FBI Says to Do",
+        "Is Your Router Too Old? The FBI's 2010 Rule of Thumb",
+        "Router Hijacking: The FBI Alert on Old Wi-Fi Boxes"
+      ],
+      "script": "Old routers are a security risk: the FBI says models from 2010 or earlier likely get no updates. In a public service announcement on May 7, 2025, the FBI warned that criminal proxy services are exploiting end of life routers. Malware called TheMoon lets attackers install proxies on victims' routers. Criminals can then hide their activity behind your connection. The FBI's advice is short. If the router is at end of life, replace it with an updated model if possible. Turn off remote management, sometimes called remote administration. Reboot it, and use a password of 16 to 64 characters. Bitdefender's summary also names older Linksys models. Check the date on the router under your desk tonight: if it is from 2010 or earlier, plan to replace it. Follow DAAS Tech for more home network checks.",
+      "scenes": [
+        {
+          "text": "Old routers: a security risk",
+          "visual_intent": "hook router",
+          "visual": {
+            "kind": "number",
+            "value": "2010",
+            "label": "or earlier: likely no more updates"
+          }
+        },
+        {
+          "text": "FBI alert, May 7, 2025",
+          "visual_intent": "psa",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "FBI public service announcement",
+              "May 7, 2025",
+              "End of life routers"
+            ]
+          }
+        },
+        {
+          "text": "TheMoon malware",
+          "visual_intent": "malware",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Old router",
+              "Proxy installed",
+              "Criminals hide behind you"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Replace end of life routers",
+          "visual_intent": "replace",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "End of life",
+              "points": [
+                "no security updates"
+              ]
+            },
+            "right": {
+              "title": "Updated model",
+              "points": [
+                "still supported"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Turn off remote management",
+          "visual_intent": "settings",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Disable remote administration",
+              "Reboot the router",
+              "Password: 16-64 characters"
+            ]
+          }
+        },
+        {
+          "text": "Some models are named",
+          "visual_intent": "models",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Bitdefender summary",
+              "Older Linksys models",
+              "Check yours"
+            ]
+          }
+        },
+        {
+          "text": "Check the date tonight",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Find the router's date",
+              "2010 or earlier?",
+              "Plan a replacement"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ic3.gov/PSA/2025/PSA250507",
+          "title": "FBI IC3 Public Service Announcement I-050725-PSA (May 7, 2025): Cyber Criminal Proxy Services Exploiting End of Life Routers",
+          "supports": "Routers dated 2010 or earlier likely no longer receive software updates issued by the manufacturer; TheMoon malware allows cyber actors to install proxies on unsuspecting victim routers and conduct cyber crimes anonymously; if the router is at end of life, replace the device with an updated model if possible; disable remote management/remote administration; reboot; use strong passwords of at least 16 but no more than 64 characters.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/fbi-end-of-life-routers-cyberattacks",
+          "title": "Bitdefender HOTforSecurity (May 9, 2025): FBI Warns of Criminals Targeting End-of-Life Routers in Cyberattacks",
+          "supports": "Summarises the FBI warning, lists older Linksys models (such as E1200, E2500, E1000, E4200 and WRT320N) named in the alert, and advises disabling remote administration to prevent external unauthorized access.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "fbi warning old routers",
+      "hashtags": [
+        "#DAASTech",
+        "#CyberSecurity",
+        "#WiFi",
+        "#Shorts"
+      ],
+      "tags": [
+        "fbi router warning",
+        "end of life router",
+        "themoon malware",
+        "replace old router",
+        "home network security"
+      ],
+      "description": "FBI warning on old routers: models from 2010 or earlier likely get no security updates, and TheMoon malware turns them into proxies for criminals. Replace end of life routers, disable remote management, use a 16-64 character password. Sources: FBI IC3 PSA; Bitdefender. Question for you: how old is your router?",
+      "factors": [
+        82,
+        80,
+        74,
+        72,
+        80,
+        70,
+        88
+      ],
+      "rationale": "New routers are common holiday purchases; most router videos are about speed, ours turns the FBI's specific 2010 cut-off and three steps into a one-minute check.",
+      "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech."
+    },
+    {
+      "n": 2,
+      "title": "Default Passwords Banned: The UK Smart Device Law",
+      "title_candidates": [
+        "Default Passwords Banned: The UK Smart Device Law",
+        "UK Default Password Ban: What Smart Devices Must Do",
+        "Smart Device Security Law: 3 Rules Since April 2024",
+        "Why Your New Gadget Can't Ship With 'admin' in the UK"
+      ],
+      "script": "Since April 29, 2024, UK law bans smart devices with default passwords like admin or 12345. Britain's consumer connectable product security regime covers products that connect to the internet or a network, from smartphones to games consoles and connected fridges. It sets three requirements. First, no universal default or easily guessable passwords. Second, makers must publish how to report security issues, so bugs can be reported and dealt with. Third, they must state the minimum period the device will receive security updates. Medical devices, smart meters and electric vehicle charge points are excluded. So are most computers without cellular capability. So when you unbox a new gadget this season, change any factory login and look up how long it will get security updates. Follow DAAS Tech for more smart home security.",
+      "scenes": [
+        {
+          "text": "Default passwords banned in the UK",
+          "visual_intent": "hook law",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Banned",
+              "points": [
+                "admin, 12345"
+              ]
+            },
+            "right": {
+              "title": "Required",
+              "points": [
+                "unique or set by you"
+              ]
+            }
+          }
+        },
+        {
+          "text": "In force since April 29, 2024",
+          "visual_intent": "date",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "UK product security regime",
+              "April 29, 2024",
+              "Connectable products"
+            ]
+          }
+        },
+        {
+          "text": "Phones, consoles, fridges",
+          "visual_intent": "scope",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Smartphones",
+              "Games consoles",
+              "Connected fridges"
+            ]
+          }
+        },
+        {
+          "text": "Three requirements",
+          "visual_intent": "rules",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "No default passwords",
+              "A way to report bugs",
+              "Update period stated"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "How long will it get updates?",
+          "visual_intent": "updates",
+          "visual": {
+            "kind": "number",
+            "value": "Minimum",
+            "label": "security update period, published"
+          }
+        },
+        {
+          "text": "Some products excluded",
+          "visual_intent": "exclusions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Medical devices",
+              "Smart meters",
+              "EV charge points"
+            ]
+          }
+        },
+        {
+          "text": "Unbox, then secure it",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Change the factory login",
+              "Check the update period",
+              "Report bugs to the maker"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk",
+          "title": "GOV.UK press release (29 April 2024): New laws to protect consumers from cyber criminals come into force in the UK",
+          "supports": "Protections came into force on 29 April 2024 (April 29, 2024); manufacturers are banned from having weak, easily guessable default passwords like admin or 12345; manufacturers have to publish contact details so bugs and issues can be reported and dealt with; consumers are told the minimum time they can expect to receive important security updates; devices range from smartphones to games consoles and connected fridges.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.gov.uk/guidance/regulations-consumer-connectable-product-security",
+          "title": "GOV.UK guidance: Regulations: consumer connectable product security",
+          "supports": "The UK's consumer connectable product security regime came into effect on 29 April 2024; three requirements: banning universal default and easily guessable passwords, publishing information on how to report security issues, and publishing information on minimum security update periods; it covers relevant consumer products that can connect to the internet or a network; excluded are medical devices, smart meters, electric vehicle charge points, and desktop, laptop or tablet computers without cellular capability (unless designed for children under 14).",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "default passwords banned uk",
+      "hashtags": [
+        "#DAASTech",
+        "#SmartHome",
+        "#CyberSecurity",
+        "#Shorts"
+      ],
+      "tags": [
+        "default password ban",
+        "uk psti law",
+        "smart device security",
+        "iot security law",
+        "change default password"
+      ],
+      "description": "Default passwords banned: since April 29, 2024 UK law bars smart devices with passwords like admin or 12345, and makers must publish a bug-reporting contact and the minimum security update period. Sources: GOV.UK press release and guidance. Question for you: did your last gadget make you set your own password?",
+      "factors": [
+        78,
+        78,
+        72,
+        74,
+        76,
+        70,
+        88
+      ],
+      "rationale": "Gadget gifting season; most password videos give generic tips, ours explains the first national law banning default passwords and its three concrete rules.",
+      "hypothesis": "A number hook with a payoff ending earns more 24 h views on Tech than question endings."
+    }
+  ]
+}

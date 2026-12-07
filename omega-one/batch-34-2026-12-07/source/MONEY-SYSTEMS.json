@@ -1,0 +1,309 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Stolen Debit Card? Report in 2 Days or Owe Up to $500",
+      "title_candidates": [
+        "Stolen Debit Card? Report in 2 Days or Owe Up to $500",
+        "Debit Card Fraud Liability: $0, $50, $500 or Everything",
+        "Lost Debit Card vs Credit Card: Who Pays for Fraud",
+        "Debit Card Stolen: The 60-Day Rule Explained"
+      ],
+      "script": "Report a stolen debit card late, and you could lose every dollar taken. The FTC spells out the tiers. Report the card before anyone uses it, and you owe nothing. Report within 2 business days of learning about the loss, and your liability is capped at $50. Wait longer, but report within 60 calendar days after your statement is sent, and you could be responsible for up to $500. After 60 days, you could lose all the money taken from your account, and possibly more. Credit cards work differently: for a lost card, the most you might owe is $50. So check your statements often, and report a missing debit card the same day. Do you know your bank's number for reporting a lost card? Follow The Money Systems for more card protection rules.",
+      "scenes": [
+        {
+          "text": "Stolen debit card: report fast",
+          "visual_intent": "hook card",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Report early",
+              "points": [
+                "$0 to $50"
+              ]
+            },
+            "right": {
+              "title": "Report late",
+              "points": [
+                "everything taken"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The FTC tiers",
+          "visual_intent": "tiers",
+          "visual": {
+            "kind": "bars",
+            "title": "Most you could owe (debit card)",
+            "items": [
+              [
+                "Before use",
+                0
+              ],
+              [
+                "Within 2 business days",
+                50
+              ],
+              [
+                "Within 60 days of statement",
+                500
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Before any use: $0",
+          "visual_intent": "zero",
+          "visual": {
+            "kind": "number",
+            "value": "$0",
+            "label": "if reported before unauthorized use"
+          }
+        },
+        {
+          "text": "Within 2 business days: $50",
+          "visual_intent": "fifty",
+          "visual": {
+            "kind": "number",
+            "value": "$50",
+            "label": "maximum if reported within 2 business days"
+          }
+        },
+        {
+          "text": "Within 60 days: up to $500",
+          "visual_intent": "five hundred",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Statement sent",
+              "Report within 60 days",
+              "Up to $500"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "After 60 days: everything",
+          "visual_intent": "unlimited",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Debit card, after 60 days",
+              "points": [
+                "all the money taken"
+              ]
+            },
+            "right": {
+              "title": "Credit card",
+              "points": [
+                "at most $50"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Report the same day",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Check statements often",
+              "Save your bank's number",
+              "Report the same day"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards",
+          "title": "FTC Consumer Advice: Lost or Stolen Credit, ATM, and Debit Cards",
+          "supports": "Credit card: the maximum you might be responsible for is $50; ATM/debit card: reported before any unauthorized charges, $0; within 2 business days after learning about the loss or theft, $50; more than 2 business days but within 60 calendar days after your statement is sent, $500; more than 60 calendar days after the statement is sent, all the money taken from your ATM/debit card account, and possibly more.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/interp-6",
+          "title": "CFPB Regulation E, comment for 1005.6: Liability of Consumer for Unauthorized Transfers",
+          "supports": "There are three possible tiers of consumer liability for unauthorized EFTs: up to $50, up to $500, or an unlimited amount depending on when the unauthorized EFT occurs; the basic liability limit is $50; the two business day period does not include the day the consumer learns of the loss or theft; the consumer must notify the financial institution within 60 calendar days after the periodic statement was sent.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.ohioattorneygeneral.gov/FAQ/Consumer-protection-FAQs/If-my-credit-debit-or-ATM-card-is-lost-or-stolen",
+          "title": "Ohio Attorney General FAQ: If my credit, debit, or ATM card is lost or stolen",
+          "supports": "Credit card liability cannot exceed $50; debit/ATM: report within two business days (2 business days) after you discover the loss and you are liable for up to $50; less than 60 calendar days after the monthly statement is sent, up to $500; more than 60 calendar days, liable for all of the unauthorized transactions.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "stolen debit card liability",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#DebitCard",
+        "#Fraud",
+        "#Shorts"
+      ],
+      "tags": [
+        "stolen debit card",
+        "debit card fraud liability",
+        "lost debit card",
+        "regulation e",
+        "credit vs debit fraud protection"
+      ],
+      "description": "Stolen debit card liability: $0 if reported before use, up to $50 within 2 business days, up to $500 within 60 days of your statement, and possibly everything after that; credit cards cap at $50. Education only. Sources: FTC; CFPB Regulation E; Ohio Attorney General. Question for you: do you know your bank's number for reporting a lost card?",
+      "factors": [
+        82,
+        80,
+        72,
+        74,
+        80,
+        70,
+        88
+      ],
+      "rationale": "Holiday shopping raises card loss and fraud; most videos say 'debit cards have less protection', ours gives the exact Regulation E tiers.",
+      "hypothesis": "A stakes hook with a viewer-question ending earns more comments on Money Systems than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "Credit Freeze: Free Since 2018 at All Three Bureaus",
+      "title_candidates": [
+        "Credit Freeze: Free Since 2018 at All Three Bureaus",
+        "How a Credit Freeze Works (and Why It Costs $0)",
+        "Credit Freeze vs Fraud Alert: The FTC Rules",
+        "Freeze Your Credit: Lifted Within One Hour"
+      ],
+      "script": "Since September 21, 2018, freezing your credit has been free at all three bureaus. A freeze makes it harder for identity thieves to open new accounts in your name. You place it with each bureau, Equifax, Experian and TransUnion, and it lasts until you remove it. When you need new credit, you ask the bureau to lift it, and the FTC says a requested lift must happen within one hour. You can also get a free freeze for children under 16. A fraud alert is different: contact one bureau, it notifies the other two, and the alert lasts one year. Identity theft victims can get a seven-year extended alert. Since 2018, a credit freeze has been free, so it is worth placing all three. Follow The Money Systems for more credit protection steps.",
+      "scenes": [
+        {
+          "text": "Credit freeze: free since 2018",
+          "visual_intent": "hook freeze",
+          "visual": {
+            "kind": "number",
+            "value": "$0",
+            "label": "to freeze or lift, since September 21, 2018"
+          }
+        },
+        {
+          "text": "Blocks new accounts",
+          "visual_intent": "purpose",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Thief applies for credit",
+              "Report is frozen",
+              "Account not opened"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Contact all three bureaus",
+          "visual_intent": "bureaus",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Equifax",
+              "Experian",
+              "TransUnion"
+            ]
+          }
+        },
+        {
+          "text": "Lift within one hour",
+          "visual_intent": "lift",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Request a lift",
+              "Bureau must act",
+              "Within one hour"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Children under 16 too",
+          "visual_intent": "children",
+          "visual": {
+            "kind": "number",
+            "value": "Under 16",
+            "label": "free freezes for children"
+          }
+        },
+        {
+          "text": "Freeze vs fraud alert",
+          "visual_intent": "compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Freeze",
+              "points": [
+                "lasts until removed"
+              ]
+            },
+            "right": {
+              "title": "Fraud alert",
+              "points": [
+                "1 year (7 if victim)"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Free: place all three",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Freeze at each bureau",
+              "Lift when needed",
+              "Keep your PINs safe"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2018/09/free-credit-freezes-are-here",
+          "title": "FTC Consumer Alert: Free credit freezes are here",
+          "supports": "Starting September 21, 2018, you can freeze and unfreeze your credit file for free; contact all three of the nationwide credit reporting agencies; a fraud alert lasts one year, instead of 90 days; you also can get a free freeze for your children who are under 16; identity theft victims can still get an extended fraud alert for seven years; if you request a lift of the freeze, the agency must lift it within one hour.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://consumer.ftc.gov/blog/2022/02/credit-freeze-or-fraud-alert-right-you",
+          "title": "FTC Consumer Advice (February 3, 2022): Is a credit freeze or fraud alert right for you?",
+          "supports": "Both are free and make it harder for identity thieves to open new accounts in your name; place a credit freeze by contacting each of the three national credit bureaus, Equifax, Experian, and TransUnion; a freeze lasts until you remove it; place a fraud alert by contacting any one of the three bureaus, and that one must notify the other two; a fraud alert lasts one year; an extended alert lasts for seven years.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "credit freeze",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CreditFreeze",
+        "#IdentityTheft",
+        "#Shorts"
+      ],
+      "tags": [
+        "credit freeze",
+        "how to freeze your credit",
+        "credit freeze vs fraud alert",
+        "identity theft protection",
+        "free credit freeze"
+      ],
+      "description": "Credit freeze: free since September 21, 2018 at Equifax, Experian and TransUnion; it lasts until you remove it, and a requested lift must happen within one hour. A fraud alert lasts one year. Education only. Sources: FTC consumer alert and FTC blog. Question for you: have you frozen your credit at all three bureaus?",
+      "factors": [
+        80,
+        78,
+        72,
+        74,
+        80,
+        70,
+        88
+      ],
+      "rationale": "Holiday data-breach and scam season; most freeze videos skip the details, ours gives the FTC's one-hour lift rule and the freeze-versus-alert difference.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Money Systems."
+    }
+  ]
+}

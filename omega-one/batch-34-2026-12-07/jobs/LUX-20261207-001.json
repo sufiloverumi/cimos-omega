@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261207-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Scotch Labels: What the Age Really Tells You",
+  "title_candidates": [
+    "Scotch Age Statements: The Number Means the Youngest Whisky",
+    "What the Age on a Scotch Bottle Really Means",
+    "Scotch Labels: What the Age Really Tells You",
+    "Scotch Labels Decoded: Age, Strength and Vintage"
+  ],
+  "description": "Scotch label age: under the Scotch Whisky Regulations 2009 the age on the label refers to the youngest whisky in the bottle; Scotch must mature at least 3 years and be bottled at no less than 40% ABV. Sources: legislation.gov.uk; DLA Piper. Question for you: did you think the age was an average?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Whisky",
+    "#Scotch",
+    "#Shorts"
+  ],
+  "tags": [
+    "scotch age statement",
+    "what does 12 year old scotch mean",
+    "scotch whisky regulations",
+    "whisky label explained",
+    "luxury spirits"
+  ],
+  "script": "On a Scotch label, the age statement refers to the youngest whisky in the bottle. The Scotch Whisky Regulations 2009 allow an age to be stated only in years, and only where it refers to the youngest alcoholic component in the drink. A blend may contain older whisky, but none younger than the age shown. Every Scotch whisky must have matured for at least 3 years, and it cannot be bottled below 40% alcohol by volume, as DLA Piper's guide to the rules explains. A distillation year on the label is allowed only when it relates to a single calendar year. The age is a floor, not an average. Next time you read a Scotch label, remember the age is the youngest whisky in the bottle. Follow DAAS Luxury for more label secrets.",
+  "scenes": [
+    {
+      "text": "Scotch age = the youngest whisky",
+      "visual_intent": "hook label",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Age statement",
+          "points": [
+            "the number on the label"
+          ]
+        },
+        "right": {
+          "title": "Means",
+          "points": [
+            "the youngest whisky inside"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Scotch Whisky Regulations 2009",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Age stated in years",
+          "Refers to the youngest component",
+          "UK law"
+        ]
+      }
+    },
+    {
+      "text": "Older whisky can be inside",
+      "visual_intent": "blend",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Several whiskies blended",
+          "Youngest sets the age",
+          "Older ones add depth"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "At least 3 years maturation",
+      "visual_intent": "minimum",
+      "visual": {
+        "kind": "number",
+        "value": "3 years",
+        "label": "minimum maturation for Scotch"
+      }
+    },
+    {
+      "text": "At least 40% ABV",
+      "visual_intent": "strength",
+      "visual": {
+        "kind": "number",
+        "value": "40%",
+        "label": "minimum bottling strength"
+      }
+    },
+    {
+      "text": "Vintage: one calendar year",
+      "visual_intent": "vintage",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Distillation year allowed",
+          "Single calendar year only",
+          "Otherwise no year"
+        ]
+      }
+    },
+    {
+      "text": "A floor, not an average",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Average age",
+          "points": [
+            "not what it means"
+          ]
+        },
+        "right": {
+          "title": "Youngest whisky",
+          "points": [
+            "what it means"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2009/2890/regulation/12",
+      "title": "The Scotch Whisky Regulations 2009, regulation 12: Maturation, age and distillation statements",
+      "supports": "A maturation period or age may not be stated unless the maturation period or age is expressed in years and refers to the youngest alcoholic component in the drink; a distillation-year reference is allowed only if the reference relates to a single calendar year.",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "url": "https://www.dlapiper.com/insights/topics/whisky-law-insights/2024/scotch-whisky-labelling-and-bottling",
+      "title": "DLA Piper (19 September 2024): Scotch whisky – labelling and bottling",
+      "supports": "Scotch whisky must have matured for at least 3 years; the minimum period of maturation of Scotch whisky is 3 years; the alcohol strength of the whisky must not fall below 40 percent (40%); only the year of distillation of the youngest spirit in the bottle can be referenced.",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "seo": {
+    "primary_query": "scotch label age"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch34-lux-20261207-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-07 (batch 34, scheduled operations run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Whisky is a top December gift; most label videos are tasting notes, ours explains the legal meaning of the age statement from the 2009 Regulations.",
+    "hook": "On a Scotch label, the age statement refers to the youngest whisky in the bottle.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Scotch age = the youngest whisky'",
+    "cta": "Follow DAAS Luxury for more label secrets.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-07); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 76,
+      "monetization_potential": 68,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-07): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

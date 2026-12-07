@@ -1,0 +1,292 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Is Your Holiday Party 100% Deductible? The IRS Exception",
+      "title_candidates": [
+        "Is Your Holiday Party 100% Deductible? The IRS Exception",
+        "Company Holiday Party Tax Deduction: 100%, Not 50%",
+        "Holiday Party Deduction: Who Must Be Invited",
+        "Business Entertainment vs Staff Parties: The Tax Rule"
+      ],
+      "script": "A holiday party for your whole staff can be 100% deductible, not the usual 50%. Under current rules, entertainment is generally no longer deductible, and business meals are generally limited to 50%. But the IRS final regulations, issued in 2020, keep an exception for recreational and social activities held primarily for employees. The Journal of Accountancy walks through an example: a company holiday party for all employees, with 100% of the cost deductible. There are limits. The exception does not apply to an event mainly for highly compensated employees, and 10% owners are excluded too. Keep the invitation list and the receipts. Confirm the details with a tax professional before you file. Is your team party for everyone, or just a few? Follow DAAS Business for more year-end tax rules.",
+      "scenes": [
+        {
+          "text": "Holiday party: 100% deductible?",
+          "visual_intent": "hook party",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Usual meal rule",
+              "points": [
+                "50% deductible"
+              ]
+            },
+            "right": {
+              "title": "Staff party",
+              "points": [
+                "100% deductible"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Entertainment: generally not deductible",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Entertainment: no deduction",
+              "Business meals: 50%",
+              "Exceptions exist"
+            ]
+          }
+        },
+        {
+          "text": "IRS final regulations, 2020",
+          "visual_intent": "regs",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2020 final regulations",
+              "Recreational exception",
+              "Primarily for employees"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Example: party for all employees",
+          "visual_intent": "example",
+          "visual": {
+            "kind": "number",
+            "value": "100%",
+            "label": "of the holiday party cost deductible"
+          }
+        },
+        {
+          "text": "Not for highly compensated staff only",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not mainly for highly compensated",
+              "10% owners excluded",
+              "Open to employees"
+            ]
+          }
+        },
+        {
+          "text": "Keep the evidence",
+          "visual_intent": "records",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Invitation list",
+              "Receipts",
+              "Who attended"
+            ]
+          }
+        },
+        {
+          "text": "Confirm with a tax pro",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Invite the whole team",
+              "Keep records",
+              "Check before filing"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-issues-final-regulations-on-the-deduction-for-meals-and-entertainment",
+          "title": "IRS IR-2020-225 (September 30, 2020): IRS issues final regulations on the deduction for meals and entertainment",
+          "supports": "Final regulations issued in 2020; the law generally eliminated the deduction for any expenses related to activities generally considered entertainment, amusement or recreation; taxpayers may still deduct business expenses related to food and beverages if certain requirements are met.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://www.journalofaccountancy.com/issues/2021/mar/irs-entertainment-tax-deductions.html",
+          "title": "Journal of Accountancy (March 1, 2021): Dropping the curtain on entertainment deductions",
+          "supports": "Taxpayers generally may continue to deduct 50% of food and beverage expenses; expenses for recreational, social or similar activities primarily for the benefit of employees are not subject to the 50% deduction limitation; in the holiday party example the employer may deduct 100% of the cost of the party; the exception does not apply if the activity is primarily for highly compensated employees, and a 10% (10%-or-greater) owner is also excluded.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "is a company holiday party tax deductible",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Taxes",
+        "#Shorts"
+      ],
+      "tags": [
+        "holiday party tax deduction",
+        "company party deductible",
+        "business meals 50 percent",
+        "entertainment deduction rules",
+        "small business taxes"
+      ],
+      "description": "Is a company holiday party tax deductible? Under the IRS final regulations, recreational and social activities primarily for employees are an exception to the 50% meal limit, so an all-staff party can be 100% deductible; not if it mainly benefits highly compensated employees or 10% owners. Sources: IRS; Journal of Accountancy. Question for you: is your team party for everyone?",
+      "factors": [
+        80,
+        80,
+        72,
+        72,
+        80,
+        72,
+        88
+      ],
+      "rationale": "Office party season; most deduction videos cite the 50% meal rule, ours shows the employee-activity exception and its two exclusions.",
+      "hypothesis": "A contrast hook with a viewer-question ending earns more comments on Business than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "How Long to Keep Business Tax Records: 3, 4, 6 or 7 Years",
+      "title_candidates": [
+        "How Long to Keep Business Tax Records: 3, 4, 6 or 7 Years",
+        "Keep Tax Records for 3 Years? Not Always",
+        "Business Records Retention: The IRS Periods",
+        "When You Can Shred Old Tax Records"
+      ],
+      "script": "The IRS default for keeping tax records is 3 years, but some cases need 7 years or more. Keep records for 3 years if none of the special cases apply. If you fail to report income that is more than 25% of the gross income shown on your return, keep them for 6 years. If you claim a loss from worthless securities or a bad debt deduction, keep them for 7 years. Keep employment tax records for at least 4 years after the tax was due or paid, whichever is later. And if you file no return, or a fraudulent one, keep records indefinitely. Check old files against the IRS list before you shred. The default for keeping tax records is 3 years, but some cases need 7. Follow DAAS Business for more record-keeping rules.",
+      "scenes": [
+        {
+          "text": "Tax records: 3 years, sometimes 7",
+          "visual_intent": "hook records",
+          "visual": {
+            "kind": "number",
+            "value": "3 years",
+            "label": "the IRS default, with exceptions"
+          }
+        },
+        {
+          "text": "The IRS periods",
+          "visual_intent": "periods",
+          "visual": {
+            "kind": "bars",
+            "title": "Keep records (years)",
+            "items": [
+              [
+                "Default",
+                3
+              ],
+              [
+                "Employment tax",
+                4
+              ],
+              [
+                "Income underreported >25%",
+                6
+              ],
+              [
+                "Bad debt / worthless securities",
+                7
+              ]
+            ],
+            "unit": "years",
+            "highlight": 3
+          }
+        },
+        {
+          "text": "Underreported income over 25%: 6 years",
+          "visual_intent": "six",
+          "visual": {
+            "kind": "number",
+            "value": "6 years",
+            "label": "if income over 25% of gross is unreported"
+          }
+        },
+        {
+          "text": "Bad debt or worthless securities: 7 years",
+          "visual_intent": "seven",
+          "visual": {
+            "kind": "number",
+            "value": "7 years",
+            "label": "for these loss claims"
+          }
+        },
+        {
+          "text": "Payroll taxes: at least 4 years",
+          "visual_intent": "employment",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Tax due or paid",
+              "Whichever is later",
+              "Keep 4 years"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "No return or fraud: forever",
+          "visual_intent": "indefinite",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "No return filed",
+              "Fraudulent return",
+              "Keep indefinitely"
+            ]
+          }
+        },
+        {
+          "text": "Check before you shred",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Default: 3 years",
+              "Some cases: 7",
+              "Check the IRS list"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+          "title": "IRS: How long should I keep records?",
+          "supports": "Keep records for 3 years if the other situations do not apply; keep records for 6 years if you do not report income that you should report and it is more than 25% of the gross income shown on your return; keep records for 7 years if you file a claim for a loss from worthless securities or bad debt deduction; keep records indefinitely if you do not file a return or if you file a fraudulent return; keep employment tax records for at least 4 years after the date that the tax becomes due or is paid, whichever is later.",
+          "retrieved_on": "2026-12-07"
+        },
+        {
+          "url": "https://uschamber.com/co/start/strategy/tax-record-retention-guide",
+          "title": "CO— by U.S. Chamber of Commerce: A Guide to Tax Document Retention",
+          "supports": "Keep supporting documents at least three (3) years after filing; keep documents for seven (7) years for bad debt or worthless securities claims; retain records for six (6) years if income was underreported; keep employment tax records four (4) or more years after the tax was due or paid; keep all tax and supporting documents indefinitely if no return or a fraudulent return was filed.",
+          "retrieved_on": "2026-12-07"
+        }
+      ],
+      "primary_query": "how long to keep business tax records",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Bookkeeping",
+        "#Shorts"
+      ],
+      "tags": [
+        "how long to keep tax records",
+        "business record retention",
+        "irs record keeping",
+        "employment tax records",
+        "small business tips"
+      ],
+      "description": "How long to keep business tax records: the IRS default is 3 years, 4 years for employment tax records, 6 years if more than 25% of income went unreported, 7 years for bad debt or worthless securities claims, and indefinitely with no return or a fraudulent one. Sources: IRS; U.S. Chamber of Commerce. Question for you: when did you last clear out old files?",
+      "factors": [
+        78,
+        78,
+        72,
+        74,
+        78,
+        70,
+        88
+      ],
+      "rationale": "January clean-out season; most record videos say 'seven years' for everything, ours lays out all five IRS periods.",
+      "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Business."
+    }
+  ]
+}

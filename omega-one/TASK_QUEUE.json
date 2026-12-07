@@ -1,6 +1,6 @@
 {
  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
- "updated": "2026-12-06T01:20:00Z",
+ "updated": "2026-12-07T13:30:00Z",
  "mission": {
   "revenue_target_usd": 1000000,
   "realized_revenue_usd": 0,
@@ -83,8 +83,8 @@
    "status": "ready",
    "depends_on": [],
    "value": "continuous content supply",
-   "next_action": "Batch 33 done (PR #142): 12 scripts added on top of 10 unrendered (22). Write batch 34 when fewer than 12 unrendered scripts remain.",
-   "evidence": "PR #142 merged (b449989): 12 original scripts (2 per channel), every cited URL fetched 2026-12-06, build_batch --lint 0 problems, editorial-v1 12/12 AUTO_PASS 0 warnings, one E7 loop ending per channel; 1006 tests pass; CI Verify 47652014218 success. | 2026-12-07: FIN-20261205-001 failed narrate (59.65 s at 1.10 speed clamp, gate 50-59 s; render run 47704230943); isolated from AUTO by PR #143 (4704d14); needs a shorter rewrite (~1 s less narration) in the next batch."
+   "next_action": "Batch 34 done (12 scripts added on top of 11 unrendered = 23). Write batch 35 when fewer than 12 unrendered scripts remain.",
+   "evidence": "Batch 34 (2026-12-07): 12 original scripts (2 per channel) incl. FIN-20261207-001, the shorter rewrite of FIN-20261205-001; every cited URL fetched 2026-12-07; build_batch --lint 0 problems; editorial-v1 12/12 AUTO_PASS 0 warnings; one E7 loop ending per channel; 1007 tests pass. | Prior: batch 33 PR #142 (b449989), 12 scripts, CI Verify 47652014218 success."
   },
   {
    "id": "T08",
