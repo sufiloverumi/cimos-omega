@@ -37,6 +37,12 @@ PRODUCE_TIMEOUT_MIN = 20          # must equal produce.timeout-minutes in the wo
 RUN_OVERHEAD_MIN = 12             # resolve (5) + record (5) + refusals (2) timeouts, reserved once per run
 RESERVE_CAP_PER_CHANNEL = 4
 RESERVE_CAP_TOTAL = 24
+# Owner directive 2026-12-07: 48 publish-ready videos (rendered, not yet published), balanced across channels = 24 for the
+# next 48 h of slots + 24 reserve; and 24 validated unrendered scripts. AUTO fills toward these targets.
+INVENTORY_TARGET_PER_CHANNEL = 8
+INVENTORY_TARGET_TOTAL = 48
+SCRIPT_TARGET_TOTAL = 24
+MAX_JOBS_PER_REQUEST = MAX_JOBS   # a request stays within the validated per-request limit; file more requests for more
 RID = re.compile(r"^R-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
 JOB_PATH = re.compile(r"^omega-one/batch-[0-9A-Za-z_-]+/jobs/([A-Z]{3}-\d{8}-\d{3})\.json$")
@@ -117,6 +123,19 @@ def validate(req: object, path: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- reserve and AUTO
+def inventory_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
+    """Publish-ready inventory: produced and not yet published (CONFIRMED). Scheduled-ahead videos count: they are rendered
+    stock that covers the coming slots. This is the quantity AUTO fills toward INVENTORY_TARGET_PER_CHANNEL."""
+    items = (publish_ledger or {}).get("items", {}).values()
+    published = {i.get("media_sha256") for i in items if i.get("state") == "CONFIRMED"} | \
+                {i.get("content_id") for i in items if i.get("state") == "CONFIRMED"}
+    out: dict[str, int] = {}
+    for cid, rec in ledger.get("produced", {}).items():
+        if rec.get("media_sha256") not in published and cid not in published:
+            out[rec.get("channel_key", "")] = out.get(rec.get("channel_key", ""), 0) + 1
+    return out
+
+
 def reserve_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
     """Produced but not yet scheduled/published, per channel (media hash matched against the publish ledger)."""
     consumed = {i.get("media_sha256") for i in (publish_ledger or {}).get("items", {}).values() if i.get("state") in CONSUMED}
@@ -146,7 +165,7 @@ def _auto_candidates(queue_path: str) -> list[dict]:
 # ---------------------------------------------------------------- resolution
 def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: int, used_minutes: int,
             publish_ledger: dict | None = None, extra_done: set[str] | None = None,
-            reserve_cap: int = RESERVE_CAP_PER_CHANNEL, reserve_total: int = RESERVE_CAP_TOTAL) -> dict:
+            reserve_cap: int = INVENTORY_TARGET_PER_CHANNEL, reserve_total: int = INVENTORY_TARGET_TOTAL) -> dict:
     """Never raises on bad input. Returns include (matrix), skipped, refused, handled (request ids fully handled now),
     and the budget arithmetic."""
     done = set(ledger.get("produced", {})) | set(extra_done or ())
@@ -161,7 +180,8 @@ def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: in
     room = budget_minutes - used_minutes - RUN_OVERHEAD_MIN
     slots = max(0, room // PRODUCE_TIMEOUT_MIN) if enabled else 0
     out["budget"]["videos_admissible_now"] = slots
-    reserve = reserve_by_channel(ledger, publish_ledger or {})
+    reserve = inventory_by_channel(ledger, publish_ledger or {})   # AUTO fills publish-ready inventory toward the target
+    out["inventory_before"] = dict(reserve)
     seen_cids: set[str] = set()
     seen_rids: set[str] = set()
     for f in sorted(files):
@@ -329,6 +349,32 @@ def _api(path: str, *, attempts: int = 3, opener=urllib.request.urlopen, sleep=N
     raise AssertionError("unreachable")
 
 
+def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict:
+    """Deterministic replenishment decision for the heartbeat / operator paths (no side effects).
+    file_render: inventory below target and eligible scripts exist. write_scripts: unrendered scripts below target."""
+    inv = inventory_by_channel(ledger, publish_ledger)
+    done = set(ledger.get("produced", {}))
+    try:
+        cands = [c for c in _auto_candidates(queue) if c["content_id"] not in done]
+    except (OSError, ValueError):
+        cands = []
+    failed = {c for r in ledger.get("requests", {}).values() for c in (r.get("not_rendered") or [])} - done   # as AUTO
+    scripts: dict[str, int] = {}
+    for c in cands:
+        if c["content_id"] not in failed:
+            scripts[c["channel_key"]] = scripts.get(c["channel_key"], 0) + 1
+    chans = sorted(set(inv) | set(scripts) | {c for c in ("DAAS-LUXURY", "DAAS-TECH", "DAAS-FINANCE", "DAAS-BUSINESS", "MONEY-SYSTEMS", "DAAS-FACTS")})
+    deficit = {c: max(0, INVENTORY_TARGET_PER_CHANNEL - inv.get(c, 0)) for c in chans}
+    renderable = sum(min(deficit[c], scripts.get(c, 0)) for c in chans)
+    return {"inventory": {c: inv.get(c, 0) for c in chans}, "inventory_total": sum(inv.get(c, 0) for c in chans),
+            "inventory_target": INVENTORY_TARGET_TOTAL, "deficit": deficit, "unrendered_scripts": {c: scripts.get(c, 0) for c in chans},
+            "unrendered_total": sum(scripts.values()), "script_target": SCRIPT_TARGET_TOTAL,
+            "file_render": renderable > 0, "max_jobs": min(MAX_JOBS_PER_REQUEST, renderable), "renderable_now": renderable,
+            "requests_needed": -(-renderable // MAX_JOBS_PER_REQUEST),
+            "write_scripts": sum(scripts.values()) < SCRIPT_TARGET_TOTAL,
+            "scripts_needed_per_channel": {c: max(0, SCRIPT_TARGET_TOTAL // len(chans) - scripts.get(c, 0)) for c in chans}}
+
+
 def _load(path: str | None, default: dict) -> dict:
     return json.loads(Path(path).read_text()) if path and Path(path).is_file() else default
 
@@ -341,11 +387,16 @@ def main(argv=None) -> int:
     r.add_argument("--enabled", default=""); r.add_argument("--budget-minutes", default="")
     r.add_argument("--used-minutes", type=int, help="testing/offline; otherwise measured from the Actions API")
     r.add_argument("--live-produced", default="")
+    pl = sub.add_parser("plan", help="replenishment decision: inventory vs 48 target, scripts vs 24 target (read-only)")
+    pl.add_argument("--ledger", required=True); pl.add_argument("--publish-ledger", required=True)
     c = sub.add_parser("record")
     c.add_argument("--ledger", required=True); c.add_argument("--results", required=True); c.add_argument("--resolved", required=True)
     c.add_argument("--run-id", required=True)
     a = ap.parse_args(argv)
     now = dt.datetime.now(dt.UTC)
+    if a.cmd == "plan":
+        print(json.dumps(plan(_load(a.ledger, empty_ledger()), _load(a.publish_ledger, {})), indent=1))
+        return 0
     if a.cmd == "resolve":
         try:
             budget = int(a.budget_minutes)
