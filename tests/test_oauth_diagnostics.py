@@ -78,3 +78,23 @@ def test_write_scopes_are_refused():
     def broad(req, timeout=30):
         return Resp(json.dumps({"access_token": "ya29.x", "scope": " ".join(od.REQUIRED_SCOPES) + " https://www.googleapis.com/auth/youtube.upload"}).encode())
     assert od.exchange(CID, CSEC, GOOD, opener=broad)["status"] == "SCOPE_TOO_BROAD"
+
+
+def _posts_gate(open_for_us):
+    def op(req, timeout=30):
+        if "/youtube/v3/posts" in req.full_url:
+            if open_for_us:
+                return Resp(json.dumps({"items": [{"id": "Ugx1"}]}).encode())
+            raise err(req.full_url, 404, {"error": {"code": 404, "message": "Method not found."}})
+        return google(req, timeout)
+    return op
+
+
+def test_community_api_probe_reports_pilot_gate_and_detects_opening():
+    closed = ac.collect(REG, env(**{"DAAS-FACTS": GOOD}), NOW, opener=_posts_gate(False))
+    probe = closed["channels"]["DAAS-FACTS"]["community_api_probe"]
+    assert closed["community_api"] == "NOT_AVAILABLE"
+    assert all(p["status"] == "OK" and p["available"] is False and p["http"] == "404" for p in probe.values())
+    opened = ac.collect(REG, env(**{"DAAS-FACTS": GOOD}), NOW, opener=_posts_gate(True))
+    assert opened["community_api"] == "AVAILABLE"
+    assert ac.community_api_status({}) == "UNKNOWN"
