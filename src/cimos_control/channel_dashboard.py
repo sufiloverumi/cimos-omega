@@ -139,6 +139,8 @@ def report_md(d: dict, youtube: dict | None) -> str:
     L = [f"# OMEGA channel monetization dashboard", "",
          f"Generated {d['generated_at']} by `cimos_control.channel_dashboard` from the ledger. UNKNOWN = not retrieved (never 0). "
          "Public-feed views are not qualified views. YouTube Studio > Earn is the authority on eligibility.", "",
+         "Percentages, gaps, conversion rates and drop-off labels are OMEGA calculations, not YouTube metrics "
+         "(YouTube API Developer Policies III.E.4.h). Raw values are YouTube Analytics data, refreshed daily.", "",
          "## YPP eligibility (rolling)", "",
          "| Channel | Verified uploads (90 d) | Subscribers | Engaged views 90 d | Expanded YPP | Gap to Expanded | Full YPP |",
          "|---|---|---|---|---|---|---|"]

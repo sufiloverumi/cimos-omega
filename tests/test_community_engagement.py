@@ -108,3 +108,12 @@ def test_no_comment_write_path_exists_and_secrets_are_split_per_job():
     src = (ROOT / "src/cimos_control/engagement.py").read_text()
     assert "comments.insert" not in src.replace("comments.insert`", "") or "NOT implemented" in src
     assert "force-ssl" not in json.dumps(wf)
+
+
+def test_public_comments_expire_after_30_days_unless_refreshed():
+    from cimos_control import engagement as eg
+    inbox = {"comments": {"old": {"first_seen": "2026-11-01T00:00:00Z", "last_refreshed": "2026-11-05T00:00:00Z"},
+                          "fresh": {"first_seen": "2026-11-01T00:00:00Z", "last_refreshed": "2026-12-06T00:00:00Z"},
+                          "legacy": {"first_seen": "2026-12-01T00:00:00Z"}}}
+    assert eg.expire(inbox, "2026-12-07T00:00:00Z") == 1
+    assert set(inbox["comments"]) == {"fresh", "legacy"} and inbox["expired_under_policy"] == 1
