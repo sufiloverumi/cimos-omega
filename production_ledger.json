@@ -865,6 +865,13 @@
       "policy": "editorial-v2",
       "released": true,
       "run_id": "47910941441"
+    },
+    "TEC-20261208-101": {
+      "at": "2026-12-08T14:27:51Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "48080916389"
     }
   },
   "ops_requests": {
@@ -5902,6 +5909,30 @@
       "stage": "DELIVERED",
       "title": "Old Wi-Fi Router? The FBI Warning About 2010 Models",
       "verified_sha256": "54ebdea30790bf001fa11d2237a62dc3553a7a311e3fd9ede0d47b57f904ef0c"
+    },
+    "TEC-20261208-101": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 25688c0ac64e20c56fd1ccaf4d810ccdc191af14346f1dc275902de49f644148",
+      "approved_at": "2026-12-08T14:27:45.678958+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "03af8ba64b5ba6d0561a94bccadefbd32446dbf7de3e52569606a181e15c58a6",
+      "bytes": 2744054,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "48080916389",
+      "delivered_at": "2026-12-08T14:27:51Z",
+      "description": "EU USB-C law explained: since 28 December 2024 phones, tablets, earbuds and more sold in the EU must charge via USB-C, and laptops since 28 April 2026. Source: European Commission.\n\n#DAASTech #USBC #TechNews #Gadgets",
+      "duration_s": 37.1,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261208-101/03af8ba64b5b/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261208-101/03af8ba64b5b/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-48080916389",
+      "stage": "DELIVERED",
+      "title": "USB-C Is Now the Law in the EU, Laptops Included",
+      "verified_sha256": "03af8ba64b5ba6d0561a94bccadefbd32446dbf7de3e52569606a181e15c58a6"
     }
   },
   "requests": {
