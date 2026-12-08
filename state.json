@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-08T14:25:56Z",
+  "generated_at": "2026-12-08T14:26:21Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "cd7c7602245655979bf5539a43730353c889a106",
-    "production_ledger_sha256": "5ee53e9b5f4a2cd552d53582034322eb19a34fd18d43e0e3d04e2b40b8030d18",
+    "ledger_parent_commit": "a2e32fef398750df74da318d7e071213d33f6b23",
+    "production_ledger_sha256": "be6c2be40cb08d943e00044d4277b8ba66df3156ccc210d688cd78bfb7963cba",
     "publish_ledger_sha256": "2a4baf9b9eab7c9064b37d95accac0dfad3faf298a07925d5ffdbb40e6ec98ba"
   },
   "counts": {
-    "DELIVERED": 2,
+    "DELIVERED": 3,
     "PLANNED": 25,
-    "PRODUCED": 4,
+    "PRODUCED": 3,
     "PUBLISHED": 69,
     "RETIRED": 8,
     "SCHEDULED": 48
@@ -1098,11 +1098,14 @@
     {
       "content_id": "FIN-20261208-101",
       "channel_key": "DAAS-FINANCE",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "48065675647",
       "media_sha256": "2c939a8be8d6c234261d0db084c104d662764582cd2b3d62e58d0fc800579a40",
       "produced_at": "2026-12-08T13:12:07+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2026-12-08T14:26:15.543195+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261208-101/2c939a8be8d6/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "LUX-20261120-001",
