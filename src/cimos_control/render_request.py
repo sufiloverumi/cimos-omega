@@ -349,6 +349,23 @@ def _api(path: str, *, attempts: int = 3, opener=urllib.request.urlopen, sleep=N
     raise AssertionError("unreachable")
 
 
+WRITE_BATCH_MAX = 12            # scripts per writer run: small, verifiable micro-batches; the writer is re-fired while short
+
+
+def script_batch(need: dict[str, int], scripts: dict[str, int], inv: dict[str, int], limit: int = WRITE_BATCH_MAX) -> tuple[list[str], dict[str, int]]:
+    """Which channels the next writer run serves, and how many scripts each. Priority: fewest unrendered scripts, then
+    fewest publish-ready videos, then name. Round-robin one script at a time, so a short batch still spreads across the
+    neediest channels instead of filling one channel first."""
+    order = sorted((c for c in need if need[c] > 0), key=lambda c: (scripts.get(c, 0), inv.get(c, 0), c))
+    alloc = {c: 0 for c in order}
+    left = limit
+    while left > 0 and any(alloc[c] < need[c] for c in order):
+        for c in order:
+            if left and alloc[c] < need[c]:
+                alloc[c] += 1; left -= 1
+    return order, {c: n for c, n in alloc.items() if n}
+
+
 def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict:
     """Deterministic replenishment decision for the heartbeat / operator paths (no side effects).
     file_render: inventory below target and eligible scripts exist. write_scripts: unrendered scripts below target."""
@@ -366,13 +383,16 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
     chans = sorted(set(inv) | set(scripts) | {c for c in ("DAAS-LUXURY", "DAAS-TECH", "DAAS-FINANCE", "DAAS-BUSINESS", "MONEY-SYSTEMS", "DAAS-FACTS")})
     deficit = {c: max(0, INVENTORY_TARGET_PER_CHANNEL - inv.get(c, 0)) for c in chans}
     renderable = sum(min(deficit[c], scripts.get(c, 0)) for c in chans)
+    need = {c: max(0, SCRIPT_TARGET_TOTAL // len(chans) - scripts.get(c, 0)) for c in chans}
+    order, batch = script_batch(need, scripts, inv)
     return {"inventory": {c: inv.get(c, 0) for c in chans}, "inventory_total": sum(inv.get(c, 0) for c in chans),
             "inventory_target": INVENTORY_TARGET_TOTAL, "deficit": deficit, "unrendered_scripts": {c: scripts.get(c, 0) for c in chans},
             "unrendered_total": sum(scripts.values()), "script_target": SCRIPT_TARGET_TOTAL,
             "file_render": renderable > 0, "max_jobs": min(MAX_JOBS_PER_REQUEST, renderable), "renderable_now": renderable,
             "requests_needed": -(-renderable // MAX_JOBS_PER_REQUEST),
             "write_scripts": sum(scripts.values()) < SCRIPT_TARGET_TOTAL,
-            "scripts_needed_per_channel": {c: max(0, SCRIPT_TARGET_TOTAL // len(chans) - scripts.get(c, 0)) for c in chans}}
+            "scripts_needed_per_channel": need, "script_priority": order, "next_script_batch": batch,
+            "scripts_needed_total": sum(need.values())}
 
 
 def _load(path: str | None, default: dict) -> dict:
