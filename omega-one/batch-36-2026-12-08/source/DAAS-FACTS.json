@@ -1,0 +1,336 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+      "title_candidates": [
+        "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+        "Mistletoe Is a Parasite: How It Feeds on Trees",
+        "Mistletoe Facts: The Plant That Fires Its Seeds",
+        "Mistletoe Facts for the Holidays"
+      ],
+      "script": "Dwarf mistletoe fires its seeds at about 60 miles per hour. USDA Forest Service scientists call it one of the most effective hydrostatic mechanisms among flowering plants. The seed leaves at about 27 meters per second, often 30 degrees above horizontal. It can fly up to 16 meters, though 10 meters or less is typical. All mistletoes are parasites. The Texas A&M Forest Service says the plant grows roots through tree bark to take water and nutrients, while its leaves still photosynthesize. That's why it's called a hemiparasite. Other mistletoes rely on birds to carry sticky seeds to new trees. And the kissing custom? It traces to European mistletoe, not dwarf mistletoe. So when you hang mistletoe, remember its cousin fires seeds at 60 miles per hour. Follow DAAS Facts for more holiday plant science.",
+      "scenes": [
+        {
+          "text": "Seeds fired at 60 mph",
+          "visual_intent": "hook seeds",
+          "visual": {
+            "kind": "number",
+            "value": "60 mph",
+            "label": "dwarf mistletoe seed launch speed"
+          }
+        },
+        {
+          "text": "A hydrostatic launcher",
+          "visual_intent": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Water pressure builds",
+              "Fruit bursts",
+              "Seed launches"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "27 m/s at 30 degrees",
+          "visual_intent": "launch",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "About 27 meters per second",
+              "About 30 degrees up",
+              "Explosive discharge"
+            ]
+          }
+        },
+        {
+          "text": "Up to 16 meters",
+          "visual_intent": "distance",
+          "visual": {
+            "kind": "bars",
+            "title": "Seed flight (meters)",
+            "items": [
+              [
+                "Typical",
+                10
+              ],
+              [
+                "Maximum",
+                16
+              ]
+            ],
+            "unit": "m",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Roots through the bark",
+          "visual_intent": "parasite",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Seed sticks to a branch",
+              "Roots enter the bark",
+              "Takes water and nutrients"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "A hemiparasite",
+          "visual_intent": "hemi",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "From the tree",
+              "points": [
+                "water and nutrients"
+              ]
+            },
+            "right": {
+              "title": "From its leaves",
+              "points": [
+                "photosynthesis"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Kissing: European mistletoe",
+          "visual_intent": "twist",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Holiday custom",
+              "points": [
+                "European mistletoe"
+              ]
+            },
+            "right": {
+              "title": "Seed shooter",
+              "points": [
+                "dwarf mistletoe"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.apsnet.org/edcenter/disandpath/parasiticplants/pdlessons/Pages/Dwarfmistletoes.aspx",
+          "title": "The Plant Health Instructor (APS): Dwarf Mistletoes, by Jim Worrall and Brian Geils, USDA Forest Service",
+          "supports": "Seeds are explosively discharged by one of the most effective hydrostatic mechanisms among flowering plants; the initial velocity of the seed is about 27 m/sec (27 meters per second, 60 mph, 60 miles per hour); the seed is often discharged at about 30 degrees above the horizontal; maximum dispersal distance is about 16 m (16 meters), but distances of 10 m (10 meters) or less are more typical; dwarf mistletoes are obligate parasites; the kissing custom is ultimately based on the European mistletoe, Viscum album, rather than dwarf mistletoes.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://tfsweb.tamu.edu/what-you-need-to-know-about-mistletoe/",
+          "title": "Texas A&M Forest Service (December 1, 2022): What you need to know about mistletoe",
+          "supports": "Mistletoe is a common parasitic plant; it develops a root system that penetrates the tree bark, taking important water and nutrients; producing energy through the photosynthetic process that takes place in the plant's leaves; this is why mistletoe is specifically considered a hemiparasite; mistletoe attaches itself to the tree by a sticky seed carried by a bird or mammal to the new host.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "dwarf mistletoe",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Plants",
+        "#Shorts"
+      ],
+      "tags": [
+        "dwarf mistletoe",
+        "mistletoe facts",
+        "mistletoe parasite",
+        "hemiparasite",
+        "plant science"
+      ],
+      "description": "Dwarf mistletoe shoots its seeds at about 60 mph (27 m/s), up to 16 meters, using a hydrostatic launcher; mistletoes are hemiparasites that tap tree bark for water while still photosynthesizing. Sources: APS Plant Health Instructor (USDA Forest Service authors); Texas A&M Forest Service. Question for you: did you know mistletoe was a parasite?",
+      "factors": [
+        82,
+        82,
+        74,
+        76,
+        80,
+        62,
+        88
+      ],
+      "rationale": "Mistletoe peaks in December searches; most Shorts cover the kissing custom, ours explains the 60 mph seed launch and the hemiparasite biology.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts."
+    },
+    {
+      "n": 4,
+      "title": "Why Is Snow White? Each Crystal Is Actually Clear",
+      "title_candidates": [
+        "Why Is Snow White? Each Crystal Is Actually Clear",
+        "Snow Isn't White: It's Translucent Ice",
+        "Why Snow Looks White and Deep Snow Looks Blue",
+        "Snow Color Explained: White, Blue and Even Pink"
+      ],
+      "script": "Snow looks white, but each crystal is actually translucent. The National Snow and Ice Data Center says the many sides of a snowflake scatter light, diffusing the color spectrum in many directions. Sunlight carries every visible color, so when all of it bounces back to your eyes, you see white. Think of a glass pane: clear in one piece, white once it's shattered. Now the twist. Ice absorbs more red light than blue, so through snow about one meter thick, mostly blue light makes it through. Poke a hole in the snow and look down, and you may see a bluish color. Fresh snow is also a mirror for the sun: its albedo can reach 0.85, against about 0.20 for a grass lawn. Have you ever spotted blue inside a snowbank? Follow DAAS Facts for more winter science.",
+      "scenes": [
+        {
+          "text": "Snow is actually translucent",
+          "visual_intent": "hook snow",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Looks",
+              "points": [
+                "white"
+              ]
+            },
+            "right": {
+              "title": "Actually",
+              "points": [
+                "translucent ice"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Many sides scatter light",
+          "visual_intent": "scatter",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Sunlight hits a flake",
+              "Many sides scatter it",
+              "All colors return"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "All colors = white",
+          "visual_intent": "white",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Red",
+              "Green",
+              "Blue"
+            ]
+          }
+        },
+        {
+          "text": "Like shattered glass",
+          "visual_intent": "analogy",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Glass pane",
+              "points": [
+                "clear"
+              ]
+            },
+            "right": {
+              "title": "Shattered glass",
+              "points": [
+                "white"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Red absorbed, blue passes",
+          "visual_intent": "blue",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Light enters deep snow",
+              "Red absorbed more",
+              "About 1 meter: mostly blue"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Poke a hole, see blue",
+          "visual_intent": "test",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Poke a hole",
+              "Look down",
+              "Bluish color"
+            ]
+          }
+        },
+        {
+          "text": "Albedo: 0.85 vs 0.20",
+          "visual_intent": "albedo",
+          "visual": {
+            "kind": "bars",
+            "title": "Albedo",
+            "items": [
+              [
+                "Grass lawn",
+                0.2
+              ],
+              [
+                "Very fresh snow",
+                0.85
+              ]
+            ],
+            "unit": "",
+            "highlight": 1
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nsidc.org/learn/parts-cryosphere/snow/quick-facts-about-snow",
+          "title": "National Snow and Ice Data Center: Quick Facts About Snow",
+          "supports": "Snow appears white, but it is actually translucent; the many sides of a snowflake scatter light, diffusing the color spectrum in many directions; when snow is pristinely white, it is highly reflective.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://nsidc.org/learn/parts-cryosphere/snow/science-snow",
+          "title": "National Snow and Ice Data Center: Science of Snow",
+          "supports": "Snow and ice present a uniformly white appearance because visible light is white; the absorption is preferential: more red light is absorbed than blue; if it is about one meter (1 meter, 3.3 feet) thick, mostly blue light makes it through; if you were to poke a hole in the snow and look down into the hole, you may see a bluish color.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.popsci.com/science/why-snow-is-white/",
+          "title": "Popular Science (January 22, 2026): Snow isn't actually white",
+          "supports": "NSIDC director Mark Serreze: sunlight emits all colors of the visible spectrum; a grass lawn might have an albedo of 0.20; very fresh snow can be 0.85 albedo, or even a little higher; snowflakes are like a broken mirror.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.livescience.com/why-is-snow-white.html",
+          "title": "Live Science (January 16, 2021): Why is snow white?",
+          "supports": "Liquid water and ice usually appear clear; light strikes the irregular surfaces of snow crystals and reflects and scatters in all directions; like glass shattered into pieces, now it's white; water and ice preferentially absorb more red light than blue light.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "why is snow white",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Winter",
+        "#Shorts"
+      ],
+      "tags": [
+        "why is snow white",
+        "snow is translucent",
+        "why snow looks blue",
+        "snow albedo",
+        "winter science"
+      ],
+      "description": "Why is snow white? NSIDC says snow is actually translucent: a snowflake's many sides scatter every color of sunlight back to you, while deep snow absorbs red and lets mostly blue through. Very fresh snow reflects with an albedo near 0.85. Sources: NSIDC; Popular Science; Live Science. Question for you: have you ever spotted blue inside a snowbank?",
+      "factors": [
+        80,
+        80,
+        76,
+        76,
+        78,
+        64,
+        88
+      ],
+      "rationale": "First snow searches peak in December; most Shorts stop at 'scattering', ours adds the blue-hole test and the albedo numbers from NSIDC.",
+      "hypothesis": "A contrast hook with a viewer-question ending earns more comments on Facts than loop endings."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "batch": "daas_batch_36",
+  "created": "2026-12-08",
+  "source_manifest": "original Claude scripts in omega-one/batch-36-2026-12-08/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings on 2026-12-08 had no measured winner yet. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261208-004",
+      "draft_id": "claude-batch36-biz-20261208-004",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Employee Gift Cards Are Taxable Wages: The IRS Rule",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 77.7,
+      "script_sha256": "928dd0714f4a6abc4a3885c9936e26b6f8ea46f5cd4b5e3e03909d2f5779025f",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261208-004",
+      "draft_id": "claude-batch36-fin-20261208-004",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Standard Deduction 2027: $33,200 for Married Couples",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 78.7,
+      "script_sha256": "02d7c6daaf0e5f5c7fe364891e778777867899898ec4b887569d11ddd76b5858",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261208-003",
+      "draft_id": "claude-batch36-mon-20261208-003",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Late Online Order? The FTC 30-Day Shipping Rule",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 78.2,
+      "script_sha256": "9256a3c3eb5d83227cb299a972cc3c060b1bda4e4171d78672c300c150d93b47",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261208-003",
+      "draft_id": "claude-batch36-fac-20261208-003",
+      "channel_key": "DAAS-FACTS",
+      "title": "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 77.6,
+      "script_sha256": "a89846fc20da5523ab59ae8ef56509b058db4c2079d5d36b8d815d16f744fe17",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261208-003",
+      "draft_id": "claude-batch36-lux-20261208-003",
+      "channel_key": "DAAS-LUXURY",
+      "title": "What Counts as Caviar? The Sturgeon Rule",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.6,
+      "script_sha256": "0fd5d8f03d07880d9e14a38323dd2b5fa6ce46d7777ebb700ac932f66ece7495",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261208-003",
+      "draft_id": "claude-batch36-tec-20261208-003",
+      "channel_key": "DAAS-TECH",
+      "title": "iPhone Cold Weather Limits: 32 to 95 Degrees",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 77.5,
+      "script_sha256": "10f7c1c100e87e45f54154c9da601ed326625ddf2bd20e2bdb6057bc2dccd80d",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261208-003",
+      "draft_id": "claude-batch36-biz-20261208-003",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Home Office Deduction: The $1,500 Simplified Method Cap",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 77.3,
+      "script_sha256": "b95c76d987fe86a62afb20fd2076666c7662110e5d84fd85f2fa98701d11fcdf",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261208-003",
+      "draft_id": "claude-batch36-fin-20261208-003",
+      "channel_key": "DAAS-FINANCE",
+      "title": "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 77.7,
+      "script_sha256": "d00f9ff6f5f2f414d30b4e4727ff7b09d007ff83f005b0ceb4cf04b5763b6654",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261208-004",
+      "draft_id": "claude-batch36-mon-20261208-004",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Unclaimed Money Search Is Free: Never Pay a Caller",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 77.6,
+      "script_sha256": "455b9f7f36dc01d2cde140e1cc215d542b6d4d9dfcddd5ad2db5afcebbc301b4",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261208-004",
+      "draft_id": "claude-batch36-fac-20261208-004",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Is Snow White? Each Crystal Is Actually Clear",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "ff0e6527291c982bdebcffc7eefeac7a2ac0cab65f77cefe2a7ea247e138cb34",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

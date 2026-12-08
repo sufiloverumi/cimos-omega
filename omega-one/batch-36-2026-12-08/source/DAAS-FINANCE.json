@@ -1,0 +1,317 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 3,
+      "title": "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+      "title_candidates": [
+        "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+        "Qualified Charitable Distribution Rules at Age 70 and a Half",
+        "QCD Explained: IRA Gifts That Count Toward Your RMD",
+        "QCD 2026: The $111,000 IRA Charity Rule"
+      ],
+      "script": "At 70 and a half, you can give up to $111,000 from an IRA straight to charity. IRS Notice 2025-67 raised the 2026 limit for qualified charitable distributions from $108,000 to $111,000. The IRS says a QCD is a nontaxable distribution made directly by the IRA trustee to an eligible charity. You must be at least 70 and a half on the day of the distribution. A QCD also counts toward your required minimum distribution. There's a one-time option, too: up to $55,000 to fund a charitable gift annuity or remainder trust. QCDs can't come from SEP or SIMPLE IRAs, and you need an acknowledgment of the contribution. This is education, not investment advice. Have you heard of a QCD before today? Follow DAAS Finance for more retirement rules explained.",
+      "scenes": [
+        {
+          "text": "QCD 2026: up to $111,000",
+          "visual_intent": "hook limit",
+          "visual": {
+            "kind": "number",
+            "value": "$111,000",
+            "label": "2026 qualified charitable distribution limit"
+          }
+        },
+        {
+          "text": "IRS Notice 2025-67",
+          "visual_intent": "notice",
+          "visual": {
+            "kind": "bars",
+            "title": "QCD limit",
+            "items": [
+              [
+                "2025",
+                108000
+              ],
+              [
+                "2026",
+                111000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Trustee pays the charity",
+          "visual_intent": "direct",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "IRA trustee",
+              "Pays the charity directly",
+              "Nontaxable distribution"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Age 70 and a half",
+          "visual_intent": "age",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "At least 70 and a half",
+              "On the day of the distribution",
+              "Counts toward your RMD"
+            ]
+          }
+        },
+        {
+          "text": "One-time: up to $55,000",
+          "visual_intent": "split",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Annual QCD",
+              "points": [
+                "up to $111,000"
+              ]
+            },
+            "right": {
+              "title": "One-time option",
+              "points": [
+                "up to $55,000"
+              ]
+            }
+          }
+        },
+        {
+          "text": "No SEP or SIMPLE IRAs",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not from SEP IRAs",
+              "Not from SIMPLE IRAs",
+              "Get an acknowledgment"
+            ]
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS and CRS sources",
+              "Check your own situation",
+              "Education only"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+          "title": "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living",
+          "supports": "The aggregate qualified charitable distribution limit under section 408(d)(8)(A) is increased from $108,000 to $111,000; the one-time split-interest election amount under section 408(d)(8)(F) is increased from $54,000 to $55,000.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/seniors-can-reduce-their-tax-burden-by-donating-to-charity-through-their-ira",
+          "title": "IRS Tax Tip 2022-171 (historical content): Seniors can reduce their tax burden by donating to charity through their IRA",
+          "supports": "A QCD is a nontaxable distribution made directly by the trustee of an IRA to organizations that are eligible to receive tax-deductible contributions; taxpayers who make a QCD must be at least 70 1/2 (70 and a half) years old on the day of the distribution; a QCD will count toward a required minimum distribution; QCDs cannot come from SEP or SIMPLE IRAs; the taxpayer must have an acknowledgement of the contribution. (Its dollar limit is outdated; the 2026 limit is taken from Notice 2025-67.)",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.everycrsreport.com/files/2026-01-15_IF11377_61619926ac55e159b5cbc639d4891481a4c4f0a1.html",
+          "title": "Congressional Research Service IF11377 (updated January 15, 2026): Qualified Charitable Distributions from IRAs",
+          "supports": "In 2026, the maximum QCD is $111,000 (increased from $108,000 in 2025); the individual must be 70 1/2 (70 and a half) or older; QCDs count toward an individual's RMD; one-time split-interest limit $55,000 for charitable gift annuities and charitable remainder trusts; QCDs cannot be made from ongoing SEP or SIMPLE IRAs.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "qcd limit 2026",
+      "hashtags": [
+        "#DAASFinance",
+        "#Retirement",
+        "#IRA",
+        "#Shorts"
+      ],
+      "tags": [
+        "qcd limit 2026",
+        "qualified charitable distribution",
+        "ira charity",
+        "required minimum distribution",
+        "irs notice 2025-67"
+      ],
+      "description": "QCD limit 2026: from age 70 and a half, an IRA trustee can pay up to $111,000 directly to charity as a nontaxable qualified charitable distribution that counts toward your RMD; a one-time $55,000 option funds a gift annuity or remainder trust. Education only, not investment or tax advice. Sources: IRS Notice 2025-67; IRS; CRS. Question for you: had you heard of a QCD before?",
+      "factors": [
+        82,
+        80,
+        72,
+        72,
+        84,
+        72,
+        90
+      ],
+      "rationale": "Year-end giving and RMD season; most QCD Shorts still quote $100,000, ours gives the 2026 IRS limit, the age rule and the one-time option.",
+      "hypothesis": "A number hook with a viewer-question ending earns more comments on Finance than loop endings."
+    },
+    {
+      "n": 4,
+      "title": "Standard Deduction 2027: $33,200 for Married Couples",
+      "title_candidates": [
+        "Standard Deduction 2027: $33,200 for Married Couples",
+        "2027 Tax Brackets and Standard Deduction: What Changed",
+        "Standard Deduction 2027: Single, Joint and Head of Household",
+        "IRS 2027 Inflation Adjustments: The Numbers That Matter"
+      ],
+      "script": "The 2027 standard deduction rises to $33,200 for married couples filing jointly, up $1,000. The IRS announced the inflation adjustments on November 5, 2026, in Revenue Procedure 2026-35. Single filers get $16,600, up from $16,100. Heads of household get $24,925, up from $24,150. These amounts generally apply to returns filed in 2028, so not the return you file next spring. The brackets moved too: the 10 percent rate covers single incomes of $12,800 or less, and the top 37 percent rate starts above $661,375 for single filers. The child tax credit rises $100, to a maximum of $2,300 per child. This is education, not investment advice. So for tax year 2027, married couples filing jointly get a standard deduction of $33,200. Follow DAAS Finance for the numbers behind your taxes.",
+      "scenes": [
+        {
+          "text": "2027 standard deduction: $33,200",
+          "visual_intent": "hook deduction",
+          "visual": {
+            "kind": "number",
+            "value": "$33,200",
+            "label": "2027 standard deduction, married filing jointly"
+          }
+        },
+        {
+          "text": "IRS: November 5, 2026",
+          "visual_intent": "release",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS news release",
+              "November 5, 2026",
+              "Revenue Procedure 2026-35"
+            ]
+          }
+        },
+        {
+          "text": "Single and head of household",
+          "visual_intent": "filers",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 standard deduction",
+            "items": [
+              [
+                "Single",
+                16600
+              ],
+              [
+                "Head of household",
+                24925
+              ],
+              [
+                "Joint",
+                33200
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Applies to returns filed in 2028",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Tax year 2027",
+              "points": [
+                "returns filed in 2028"
+              ]
+            },
+            "right": {
+              "title": "Next spring",
+              "points": [
+                "2026 rules"
+              ]
+            }
+          }
+        },
+        {
+          "text": "10% to $12,800; 37% above $661,375",
+          "visual_intent": "brackets",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "10%: $12,800 or less",
+              "37%: above $661,375",
+              "Single filers"
+            ]
+          }
+        },
+        {
+          "text": "Child tax credit: $2,300",
+          "visual_intent": "ctc",
+          "visual": {
+            "kind": "number",
+            "value": "$2,300",
+            "label": "maximum child tax credit per child, 2027"
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS and AP sources",
+              "Check your own situation",
+              "Education only"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+          "title": "IRS news release IR-2026-133 (November 5, 2026): IRS releases tax inflation adjustments for tax year 2027",
+          "supports": "Revenue Procedure 2026-35; the tax year 2027 adjustments generally apply to tax returns filed in 2028; the standard deduction increases to $33,200 for married couples filing jointly, up $1,000 from 2026; $16,600 for single taxpayers; $24,925 for heads of household; top rate 37% for single taxpayers with incomes greater than $661,375 ($793,650 for married couples filing jointly); the lowest rate is 10% for single individuals with incomes of $12,800 or less.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.wrdw.com/2026/11/10/how-irs-2027-inflation-adjustments-change-standard-deduction-child-tax-credit/",
+          "title": "AP via WRDW (November 10, 2026): How the IRS' 2027 inflation adjustments change the standard deduction and child tax credit",
+          "supports": "The standard deduction for single filers will increase to $16,600 from $16,100; married couples filing jointly rise to $33,200 from $32,200; heads of household $24,925, up from $24,150; the child tax credit will rise by $100 to a maximum of $2,300 per child; the IRS released the figures on November 5 (2026).",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://foxbusiness.com/economy/irs-announces-2027-tax-changes-what-taxpayers-need-know",
+          "title": "Fox Business (November 7, 2026): IRS announces 2027 tax changes",
+          "supports": "Standard deduction $16,600 for single taxpayers in 2027, $33,200 for married couples filing jointly and $24,925 for heads of households; maximum child tax credit $2,300 in 2027, an increase of $100.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "standard deduction 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#TaxTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "standard deduction 2027",
+        "2027 tax brackets",
+        "irs inflation adjustments 2027",
+        "child tax credit 2027",
+        "revenue procedure 2026-35"
+      ],
+      "description": "Standard deduction 2027: $33,200 for married couples filing jointly (up $1,000), $16,600 for single filers and $24,925 for heads of household, per the IRS release of November 5, 2026; these apply to returns filed in 2028. Education only, not investment or tax advice. Sources: IRS; AP via WRDW; Fox Business. Question for you: which 2027 number matters most to you?",
+      "factors": [
+        86,
+        80,
+        72,
+        70,
+        88,
+        72,
+        92
+      ],
+      "rationale": "The 2027 numbers just came out; most Shorts mix up tax years, ours states which return they apply to and adds the bracket edges and child credit.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Finance."
+    }
+  ]
+}

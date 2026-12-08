@@ -1,0 +1,164 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 3,
+      "title": "What Counts as Caviar? The Sturgeon Rule",
+      "title_candidates": [
+        "Caviar Labels: Only Sturgeon Roe Is Plain Caviar",
+        "Caviar Labeling: The FDA Rule for Fish Roe",
+        "What Counts as Caviar? The Sturgeon Rule",
+        "Caviar Tin Codes: What the CITES Label Tells You"
+      ],
+      "script": "The word caviar alone means sturgeon roe, under FDA guidance. Compliance Policy Guide 540.150 says unqualified caviar applies only to sturgeon roe prepared by salting. Roe from other fish must name the fish, like whitefish caviar, with every word in type of substantially the same size. Colored roe needs a prominent declaration of artificial color. Imports add a second rule. Under federal wildlife regulations, sturgeon caviar also covers paddlefish roe, and containers need a label before export. It lists a species code, a source code, the country of origin, the year of harvest, and the processing plant code and lot number. TRAFFIC notes that all sturgeon and paddlefish species are covered by CITES. So read the tin: caviar alone means sturgeon, and anything else must name its fish. Follow DAAS Luxury for more luxury labels decoded.",
+      "scenes": [
+        {
+          "text": "Caviar alone means sturgeon",
+          "visual_intent": "hook label",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Caviar",
+              "points": [
+                "sturgeon roe"
+              ]
+            },
+            "right": {
+              "title": "Other roe",
+              "points": [
+                "must name the fish"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FDA guide 540.150",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "FDA Compliance Policy Guide",
+              "Sec. 540.150",
+              "Sturgeon roe, salted"
+            ]
+          }
+        },
+        {
+          "text": "Name the fish",
+          "visual_intent": "other roe",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Unqualified",
+              "points": [
+                "caviar"
+              ]
+            },
+            "right": {
+              "title": "Other fish",
+              "points": [
+                "whitefish caviar"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Artificial color declared",
+          "visual_intent": "color",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Colored roe allowed",
+              "Prominent declaration",
+              "Same-size type"
+            ]
+          }
+        },
+        {
+          "text": "Imports: a second label",
+          "visual_intent": "cites",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Processing plant",
+              "Non-reusable label",
+              "Export"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "What the code shows",
+          "visual_intent": "code",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Species and source code",
+              "Country and year of harvest",
+              "Plant code and lot"
+            ]
+          }
+        },
+        {
+          "text": "Read the tin",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Check the name",
+              "Sturgeon or named fish",
+              "Check the code"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-540150-caviar-use-term-labeling",
+          "title": "FDA: CPG Sec 540.150 Caviar, Use of Term - Labeling",
+          "supports": "The term caviar unqualified should be applied only to the article prepared by the special method (salting) of sturgeon roe; roe of other fish may be labeled ___ Caviar, the blank filled in with the common or usual name of the fish, for example whitefish caviar; all words in the name should be in type of substantially the same size and prominence; colored roe requires a prominent declaration of the presence of the artificial color.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.law.cornell.edu/cfr/text/50/23.71",
+          "title": "50 CFR 23.71 How can I trade internationally in sturgeon caviar? (Cornell LII)",
+          "supports": "Sturgeon caviar or caviar means the processed roe of any species of sturgeon or paddlefish; you may import, export, or re-export sturgeon caviar only if labels are affixed to containers prior to export; the label includes a standardized species code, source code, two-letter ISO code of the country of origin, year of harvest, and processing plant code and lot identification number.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.traffic.org/site/assets/files/9469/universal-caviar-labelling-requirements.pdf",
+          "title": "TRAFFIC (October 2009): Universal Caviar Labelling Requirements",
+          "supports": "All caviar from all species of sturgeon and paddlefish are covered by CITES; label fields: species code, source code (W wild or C captive-bred), country of origin, year of harvest, registration code of the processing plant, lot identification number.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "caviar",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Caviar",
+        "#FineDining",
+        "#Shorts"
+      ],
+      "tags": [
+        "caviar",
+        "what is real caviar",
+        "sturgeon caviar",
+        "caviar label",
+        "salmon caviar vs caviar"
+      ],
+      "description": "Caviar labels: under FDA Compliance Policy Guide 540.150, the word caviar alone means salted sturgeon roe; other roe must name its fish, like whitefish caviar. Imported tins carry a CITES code with species, source, country, harvest year and lot. Sources: FDA; 50 CFR 23.71; TRAFFIC. Question for you: have you ever checked the code on a caviar tin?",
+      "factors": [
+        80,
+        78,
+        72,
+        76,
+        80,
+        68,
+        88
+      ],
+      "rationale": "New Year's Eve caviar season; most caviar Shorts talk price, ours explains the FDA naming rule and how to read the CITES tin code.",
+      "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury."
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+"""Batch 36 (2026-12-08) sources: next_script_batch from the render_request plan (Business 2, Finance 2, Money Systems 2,
+Facts 2, Luxury 1, Tech 1), GROWTH MODE rules.
+
+Written by the scheduled script-writer run because unrendered scripts were 14/24. Topics are December angles (home office
+year-end, employee holiday gifts, year-end QCDs, 2027 tax numbers, late holiday orders, unclaimed money scams, mistletoe,
+snow, New Year caviar, phones in the cold) that no earlier batch covers. Every source was fetched on 2026-12-08 (UTC) and its
+`supports` note paraphrases or quotes that page; figures are copied from the fetched text, and no `computed` evidence
+entries are needed (the $1,500 cap is stated by IRS IR-2016-47), so omega-one/policy/ is untouched. E7: one loop ending per two-script channel, plus Luxury.
+Run: python3 omega-one/batch-36-2026-12-08/make_sources.py  (writes source/<CHANNEL>.json)
+"""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+D = "2026-12-08"
+
+
+def s(url, title, supports):
+    return {"url": url, "title": title, "supports": supports, "retrieved_on": D}
+
+
+def sc(text, intent, visual):
+    return {"text": text, "visual_intent": intent, "visual": visual}
+
+
+def ck(*items):
+    return {"kind": "checklist", "items": list(items)}
+
+
+def fl(*steps):
+    return {"kind": "flow", "steps": list(steps), "loop": False}
+
+
+def cmp(lt, lp, rt, rp):
+    return {"kind": "compare", "left": {"title": lt, "points": [lp]}, "right": {"title": rt, "points": [rp]}}
+
+
+def num(value, label):
+    return {"kind": "number", "value": value, "label": label}
+
+
+ITEMS = {
+"DAAS-BUSINESS": [
+ {"n": 3, "title": "Home Office Deduction: The $1,500 Simplified Method Cap",
+  "title_candidates": ["Home Office Deduction: The $1,500 Simplified Method Cap", "Home Office Deduction: $5 a Square Foot, 300 Feet Max",
+                       "Simplified Home Office Deduction: How the IRS Math Works", "Home Office Deduction: Simplified vs Regular Method"],
+  "script": "The simplified home office deduction tops out at $1,500 a year: $5 times 300 square feet. IRS Topic 509 sets the rate at $5 per square foot of the space used for business, up to a maximum of 300 square feet. The space must be used regularly and exclusively for business, so a guest room that doubles as an office doesn't qualify. Under this safe harbor, depreciation is treated as zero, and instead of Form 8829 you make two entries directly on Schedule C. Mortgage interest and property taxes still go on Schedule A. You can switch methods from year to year, but not within the same year. Working from home? Measure the room first: $5 times 300 square feet caps the deduction at $1,500. Follow DAAS Business for more home business tax rules.",
+  "scenes": [sc("Simplified method: $1,500 max", "hook cap", num("$1,500", "maximum simplified home office deduction")),
+             sc("$5 per square foot", "rate", {"kind": "formula", "lines": ["$5 per square foot", "x up to 300 square feet", "= $1,500 maximum"]}),
+             sc("Regular and exclusive use", "rule", cmp("Office only", "qualifies", "Guest room + office", "doesn't qualify")),
+             sc("Principal place of business", "use test", ck("Regular use", "Exclusive use", "Principal place of business")),
+             sc("No depreciation, no Form 8829", "paperwork", fl("Depreciation treated as zero", "Skip Form 8829", "Two entries on Schedule C")),
+             sc("Switch methods year to year", "switch", cmp("Next year", "can switch", "Same year", "can't switch")),
+             sc("Measure the room first", "takeaway", ck("$5 per square foot", "300 square feet max", "$1,500 cap"))],
+  "sources": [s("https://www.irs.gov/taxtopics/tc509", "IRS Topic no. 509, Business use of home (last reviewed September 24, 2026)",
+                "Simplified method: $5 per square foot of the portion of the home used for business (up to a maximum of 300 square feet); exclusively on a regular basis as your principal place of business; you can't deduct business expenses for any part of your home that you use both for personal and business purposes; exclusive use isn't required for daycare or storage; under this safe harbor method, depreciation is treated as zero; two entries directly on the Schedule C, Form 8829 is not used; mortgage interest and real estate taxes go on Schedule A (Form 1040); you may elect into and out of the safe harbor method in any given year."),
+              s("https://www.irs.gov/businesses/small-businesses-self-employed/faqs-simplified-method-for-home-office-deduction", "IRS: FAQs - Simplified method for home office deduction (last reviewed April 30, 2026)",
+                "The prescribed rate is $5.00; allowable square footage is the smaller of the portion of a home used or 300 square feet; you may elect to use either the simplified method or the standard method for any taxable year; once you have elected a method for a taxable year, you cannot later change to the other method for that same year; you cannot use the simplified method and deduct any depreciation."),
+              s("https://www.irs.gov/uac/newsroom/tax-time-guide-many-home-based-businesses-can-use-simplified-method-for-claiming-home-office-deduction-taxpayers-may-deduct-up-to-1500-dollars-a-year", "IRS news release IR-2016-47 (March 23, 2016, historical content): Taxpayers May Deduct up to $1,500 a Year",
+                "The optional deduction is capped at $1,500 per year, based on $5 a square foot (5 times 300) for up to 300 square feet; the requirement that a home office be used regularly and exclusively for business still applies under the simplified method; a short worksheet replaces Form 8829.")],
+  "primary_query": "home office deduction", "hashtags": ["#DAASBusiness", "#HomeOffice", "#SmallBusiness", "#Shorts"],
+  "tags": ["home office deduction", "simplified home office deduction", "irs topic 509", "work from home tax", "schedule c"],
+  "description": "Home office deduction, simplified method: IRS Topic 509 allows $5 per square foot up to 300 square feet, a $1,500 cap, with regular and exclusive use, no depreciation and no Form 8829. Sources: IRS Topic 509; IRS simplified method FAQs. Question for you: does your office pass the exclusive-use test?",
+  "factors": [82, 80, 72, 72, 82, 70, 90], "rationale": "Year-end tax planning for home-based businesses; most home office Shorts skip the exclusive-use rule, ours gives the IRS rate, cap and the year-to-year switch.",
+  "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Business."},
+ {"n": 4, "title": "Employee Gift Cards Are Taxable Wages: The IRS Rule",
+  "title_candidates": ["Employee Gift Cards Are Taxable Wages: The IRS Rule", "Holiday Gifts for Employees: What the IRS Taxes",
+                       "Gift Card or Turkey? How the IRS Treats Employee Gifts", "Holiday Gift Cards for Employees: Taxable Wages"],
+  "script": "Even a small holiday gift card for an employee counts as taxable wages under IRS rules. The IRS says cash or cash equivalent items from an employer are never excludable from income. Gift certificates redeemable for general merchandise are not de minimis benefits, so they're taxable. The Tax Adviser adds that gift cards are almost always excluded from the de minimis rules, no matter how low the dollar amount. Winston and Strawn cites low-cost holiday gifts like a turkey or chocolates, as long as they aren't given throughout the year. The IRS also notes items worth over $100 could not be de minimis. A taxable gift goes into W-2 wages, subject to income tax withholding. Would your team rather get one, or a holiday turkey? Follow DAAS Business for more payroll rules made simple.",
+  "scenes": [sc("Gift cards are taxable wages", "hook gift", cmp("Gift card", "taxable wages", "Holiday turkey", "usually de minimis")),
+             sc("Cash equivalents: never excluded", "rule", ck("IRS de minimis fringe benefits", "Cash or cash equivalents", "Never excludable")),
+             sc("General merchandise certificates", "certificates", cmp("General merchandise certificate", "taxable", "De minimis benefit", "not taxable")),
+             sc("No matter how low the amount", "amount", ck("Gift cards", "Almost always excluded", "Any dollar amount")),
+             sc("Turkey: usually de minimis", "definition", ck("Occasional", "Low cost", "Not given all year")),
+             sc("Over $100: not de minimis", "limit", num("$100", "value above which items could not be de minimis")),
+             sc("Run it through payroll", "takeaway", fl("Gift card given", "Added to W-2 wages", "Income tax withholding"))],
+  "sources": [s("https://www.irs.gov/government-entities/federal-state-local-governments/de-minimis-fringe-benefits", "IRS: De minimis fringe benefits (last reviewed June 28, 2026)",
+                "Cash or cash equivalent items provided by the employer are never excludable from income; gift certificates that are redeemable for general merchandise or have a cash equivalent value are not de minimis benefits and are taxable; an essential element of a de minimis benefit is that it is occasional or unusual in frequency; administratively impractical to account for; items with a value exceeding $100 could not be considered de minimis, even under unusual circumstances; taxable fringe benefits are included in W-2 wages and subject to income tax withholding."),
+              s("https://www.thetaxadviser.com/issues/2024/apr/tax-consequences-of-employer-gifts-to-employees", "The Tax Adviser (April 1, 2024): Tax consequences of employer gifts to employees",
+                "Gift cards are almost always excluded from the de minimis rules, no matter how low the dollar amount, because they are cash equivalents; the default rule is that gifts provided to employees should be reported as taxable compensation."),
+              s("https://www.winston.com/en/blogs-and-podcasts/benefits-blast/holiday-gifts-holiday-tax", "Winston & Strawn, Benefits Blast (December 21, 2018): Holiday Gifts, Holiday Tax?",
+                "Cash and cash equivalents (e.g., general use gift cards) are always taxable to the employee; low-cost holiday gifts (e.g., turkey, chocolates) are widely regarded as de minimis so long as the employer does not have a practice of providing similar gifts throughout the year.")],
+  "primary_query": "employee gift cards taxable", "hashtags": ["#DAASBusiness", "#Payroll", "#SmallBusiness", "#Shorts"],
+  "tags": ["employee gift cards taxable", "de minimis fringe benefits", "holiday gifts for employees", "taxable wages", "payroll rules"],
+  "description": "Employee gift cards taxable? Yes: the IRS says cash and cash equivalents are never de minimis, so holiday gift cards go into W-2 wages, while an occasional low-cost gift like a turkey can qualify. Sources: IRS; The Tax Adviser; Winston & Strawn. Question for you: would your team rather get a gift card or a turkey?",
+  "factors": [82, 80, 72, 74, 84, 70, 88], "rationale": "Holiday employee gifts peak this month; most Shorts say small gifts are tax-free, ours quotes the IRS cash-equivalent rule and the $100 line.",
+  "hypothesis": "A statement hook with a viewer-question ending earns more comments on Business than loop endings."}],
+"DAAS-FINANCE": [
+ {"n": 3, "title": "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+  "title_candidates": ["QCD Limit 2026: Give Up to $111,000 From Your IRA", "Qualified Charitable Distribution Rules at Age 70 and a Half",
+                       "QCD Explained: IRA Gifts That Count Toward Your RMD", "QCD 2026: The $111,000 IRA Charity Rule"],
+  "script": "At 70 and a half, you can give up to $111,000 from an IRA straight to charity. IRS Notice 2025-67 raised the 2026 limit for qualified charitable distributions from $108,000 to $111,000. The IRS says a QCD is a nontaxable distribution made directly by the IRA trustee to an eligible charity. You must be at least 70 and a half on the day of the distribution. A QCD also counts toward your required minimum distribution. There's a one-time option, too: up to $55,000 to fund a charitable gift annuity or remainder trust. QCDs can't come from SEP or SIMPLE IRAs, and you need an acknowledgment of the contribution. This is education, not investment advice. Have you heard of a QCD before today? Follow DAAS Finance for more retirement rules explained.",
+  "scenes": [sc("QCD 2026: up to $111,000", "hook limit", num("$111,000", "2026 qualified charitable distribution limit")),
+             sc("IRS Notice 2025-67", "notice", {"kind": "bars", "title": "QCD limit", "items": [["2025", 108000], ["2026", 111000]], "unit": "$", "highlight": 1}),
+             sc("Trustee pays the charity", "direct", fl("IRA trustee", "Pays the charity directly", "Nontaxable distribution")),
+             sc("Age 70 and a half", "age", ck("At least 70 and a half", "On the day of the distribution", "Counts toward your RMD")),
+             sc("One-time: up to $55,000", "split", cmp("Annual QCD", "up to $111,000", "One-time option", "up to $55,000")),
+             sc("No SEP or SIMPLE IRAs", "limits", ck("Not from SEP IRAs", "Not from SIMPLE IRAs", "Get an acknowledgment")),
+             sc("Education, not advice", "disclaimer", ck("IRS and CRS sources", "Check your own situation", "Education only"))],
+  "sources": [s("https://www.irs.gov/pub/irs-drop/n-25-67.pdf", "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living",
+                "The aggregate qualified charitable distribution limit under section 408(d)(8)(A) is increased from $108,000 to $111,000; the one-time split-interest election amount under section 408(d)(8)(F) is increased from $54,000 to $55,000."),
+              s("https://www.irs.gov/newsroom/seniors-can-reduce-their-tax-burden-by-donating-to-charity-through-their-ira", "IRS Tax Tip 2022-171 (historical content): Seniors can reduce their tax burden by donating to charity through their IRA",
+                "A QCD is a nontaxable distribution made directly by the trustee of an IRA to organizations that are eligible to receive tax-deductible contributions; taxpayers who make a QCD must be at least 70 1/2 (70 and a half) years old on the day of the distribution; a QCD will count toward a required minimum distribution; QCDs cannot come from SEP or SIMPLE IRAs; the taxpayer must have an acknowledgement of the contribution. (Its dollar limit is outdated; the 2026 limit is taken from Notice 2025-67.)"),
+              s("https://www.everycrsreport.com/files/2026-01-15_IF11377_61619926ac55e159b5cbc639d4891481a4c4f0a1.html", "Congressional Research Service IF11377 (updated January 15, 2026): Qualified Charitable Distributions from IRAs",
+                "In 2026, the maximum QCD is $111,000 (increased from $108,000 in 2025); the individual must be 70 1/2 (70 and a half) or older; QCDs count toward an individual's RMD; one-time split-interest limit $55,000 for charitable gift annuities and charitable remainder trusts; QCDs cannot be made from ongoing SEP or SIMPLE IRAs.")],
+  "primary_query": "qcd limit 2026", "hashtags": ["#DAASFinance", "#Retirement", "#IRA", "#Shorts"],
+  "tags": ["qcd limit 2026", "qualified charitable distribution", "ira charity", "required minimum distribution", "irs notice 2025-67"],
+  "description": "QCD limit 2026: from age 70 and a half, an IRA trustee can pay up to $111,000 directly to charity as a nontaxable qualified charitable distribution that counts toward your RMD; a one-time $55,000 option funds a gift annuity or remainder trust. Education only, not investment or tax advice. Sources: IRS Notice 2025-67; IRS; CRS. Question for you: had you heard of a QCD before?",
+  "factors": [82, 80, 72, 72, 84, 72, 90], "rationale": "Year-end giving and RMD season; most QCD Shorts still quote $100,000, ours gives the 2026 IRS limit, the age rule and the one-time option.",
+  "hypothesis": "A number hook with a viewer-question ending earns more comments on Finance than loop endings."},
+ {"n": 4, "title": "Standard Deduction 2027: $33,200 for Married Couples",
+  "title_candidates": ["Standard Deduction 2027: $33,200 for Married Couples", "2027 Tax Brackets and Standard Deduction: What Changed",
+                       "Standard Deduction 2027: Single, Joint and Head of Household", "IRS 2027 Inflation Adjustments: The Numbers That Matter"],
+  "script": "The 2027 standard deduction rises to $33,200 for married couples filing jointly, up $1,000. The IRS announced the inflation adjustments on November 5, 2026, in Revenue Procedure 2026-35. Single filers get $16,600, up from $16,100. Heads of household get $24,925, up from $24,150. These amounts generally apply to returns filed in 2028, so not the return you file next spring. The brackets moved too: the 10 percent rate covers single incomes of $12,800 or less, and the top 37 percent rate starts above $661,375 for single filers. The child tax credit rises $100, to a maximum of $2,300 per child. This is education, not investment advice. So for tax year 2027, married couples filing jointly get a standard deduction of $33,200. Follow DAAS Finance for the numbers behind your taxes.",
+  "scenes": [sc("2027 standard deduction: $33,200", "hook deduction", num("$33,200", "2027 standard deduction, married filing jointly")),
+             sc("IRS: November 5, 2026", "release", ck("IRS news release", "November 5, 2026", "Revenue Procedure 2026-35")),
+             sc("Single and head of household", "filers", {"kind": "bars", "title": "2027 standard deduction", "items": [["Single", 16600], ["Head of household", 24925], ["Joint", 33200]], "unit": "$", "highlight": 2}),
+             sc("Applies to returns filed in 2028", "timing", cmp("Tax year 2027", "returns filed in 2028", "Next spring", "2026 rules")),
+             sc("10% to $12,800; 37% above $661,375", "brackets", ck("10%: $12,800 or less", "37%: above $661,375", "Single filers")),
+             sc("Child tax credit: $2,300", "ctc", num("$2,300", "maximum child tax credit per child, 2027")),
+             sc("Education, not advice", "disclaimer", ck("IRS and AP sources", "Check your own situation", "Education only"))],
+  "sources": [s("https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts", "IRS news release IR-2026-133 (November 5, 2026): IRS releases tax inflation adjustments for tax year 2027",
+                "Revenue Procedure 2026-35; the tax year 2027 adjustments generally apply to tax returns filed in 2028; the standard deduction increases to $33,200 for married couples filing jointly, up $1,000 from 2026; $16,600 for single taxpayers; $24,925 for heads of household; top rate 37% for single taxpayers with incomes greater than $661,375 ($793,650 for married couples filing jointly); the lowest rate is 10% for single individuals with incomes of $12,800 or less."),
+              s("https://www.wrdw.com/2026/11/10/how-irs-2027-inflation-adjustments-change-standard-deduction-child-tax-credit/", "AP via WRDW (November 10, 2026): How the IRS' 2027 inflation adjustments change the standard deduction and child tax credit",
+                "The standard deduction for single filers will increase to $16,600 from $16,100; married couples filing jointly rise to $33,200 from $32,200; heads of household $24,925, up from $24,150; the child tax credit will rise by $100 to a maximum of $2,300 per child; the IRS released the figures on November 5 (2026)."),
+              s("https://foxbusiness.com/economy/irs-announces-2027-tax-changes-what-taxpayers-need-know", "Fox Business (November 7, 2026): IRS announces 2027 tax changes",
+                "Standard deduction $16,600 for single taxpayers in 2027, $33,200 for married couples filing jointly and $24,925 for heads of households; maximum child tax credit $2,300 in 2027, an increase of $100.")],
+  "primary_query": "standard deduction 2027", "hashtags": ["#DAASFinance", "#Taxes", "#TaxTips", "#Shorts"],
+  "tags": ["standard deduction 2027", "2027 tax brackets", "irs inflation adjustments 2027", "child tax credit 2027", "revenue procedure 2026-35"],
+  "description": "Standard deduction 2027: $33,200 for married couples filing jointly (up $1,000), $16,600 for single filers and $24,925 for heads of household, per the IRS release of November 5, 2026; these apply to returns filed in 2028. Education only, not investment or tax advice. Sources: IRS; AP via WRDW; Fox Business. Question for you: which 2027 number matters most to you?",
+  "factors": [86, 80, 72, 70, 88, 72, 92], "rationale": "The 2027 numbers just came out; most Shorts mix up tax years, ours states which return they apply to and adds the bracket edges and child credit.",
+  "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Finance."}],
+"MONEY-SYSTEMS": [
+ {"n": 3, "title": "Late Online Order? The FTC 30-Day Shipping Rule",
+  "title_candidates": ["Late Online Order? The FTC 30-Day Shipping Rule", "Online Order Late: Cancel and Get a Full Refund",
+                       "FTC Mail Order Rule: Ship on Time or Refund", "Late Holiday Order? Your Refund Rights Explained"],
+  "script": "If an online seller can't ship on time, a federal rule lets you cancel for a full refund. It's the Federal Trade Commission's Mail, Internet, or Telephone Order Merchandise Rule, issued in 1975. A seller needs a reasonable basis to ship within the time it advertises, or within 30 days if it names no time. If you apply for the seller's own credit to pay, it gets 50 days. When shipping is delayed, the seller must ask for your consent or promptly refund your money. Refunds are due within seven working days, or one billing cycle when the seller is the creditor. The refund includes shipping costs, and store credit or vouchers don't count. This is general consumer education. Is a holiday order running late? Follow The Money Systems for more shopping rights decoded.",
+  "scenes": [sc("Late order? Cancel and refund", "hook order", cmp("Seller misses the date", "you can cancel", "Your money", "full refund")),
+             sc("FTC rule since 1975", "rule", ck("Federal Trade Commission", "Mail, Internet, or Telephone Order Rule", "Issued in 1975")),
+             sc("No date stated: 30 days", "deadline", num("30 days", "to ship when no time is stated")),
+             sc("Seller credit: 50 days", "credit", {"kind": "bars", "title": "Days to ship", "items": [["No time stated", 30], ["Applying for seller credit", 50]], "unit": "days", "highlight": 0}),
+             sc("Delay: consent or refund", "delay", fl("Shipping delayed", "Seller asks your consent", "Or refunds promptly")),
+             sc("Refund in 7 working days", "refund", ck("7 working days", "1 billing cycle on seller credit", "Includes shipping costs")),
+             sc("Vouchers don't count", "takeaway", cmp("Full refund", "required", "Store credit or vouchers", "not allowed"))],
+  "sources": [s("https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule", "FTC: Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule",
+                "You must have a reasonable basis for stating or implying that you can ship within a certain time; if you make no shipment statement, you must have a reasonable basis for believing that you can ship within 30 days; for credit applications you are allowed 50 (instead of 30) days to ship the order; you must seek the customer's consent to the delayed shipment, or promptly refund all the money; refund within seven (7) working days after the order is cancelled, or within one billing cycle where you are the creditor; refund the entire amount including any shipping, handling, insurance; you cannot substitute credit toward future purchases, credit vouchers, or scrip."),
+              s("https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule", "FTC: Mail, Internet, or Telephone Order Merchandise Rule (16 CFR Part 435)",
+                "The Rule, issued in 1975, requires sellers to have a reasonable basis to expect that they can ship within the advertised time frame, or, if no time frame is specified, within 30 days; when a seller cannot ship within the promised time, the seller must obtain the buyer's consent to a delay or refund payment for the unshipped merchandise.")],
+  "primary_query": "late online order", "hashtags": ["#TheMoneySystems", "#ConsumerRights", "#HolidayShopping", "#Shorts"],
+  "tags": ["late online order", "ftc mail order rule", "30 day shipping rule", "online order refund", "consumer rights"],
+  "description": "Late online order? Under the FTC Mail, Internet, or Telephone Order Merchandise Rule (1975), sellers must ship within the stated time or 30 days, ask your consent to a delay or refund, and refund within 7 working days. Education only. Sources: FTC business guide; FTC rule page (16 CFR Part 435). Question for you: is a holiday order running late?",
+  "factors": [84, 82, 72, 74, 84, 66, 90], "rationale": "Late holiday shipments peak in December; most Shorts say 'contact the seller', ours gives the FTC 30/50-day rule and refund deadlines.",
+  "hypothesis": "A statement hook with a viewer-question ending earns more comments on Money Systems than loop endings."},
+ {"n": 4, "title": "Unclaimed Money Search Is Free: Never Pay a Caller",
+  "title_candidates": ["Unclaimed Money Search Is Free: Never Pay a Caller", "Unclaimed Money Scam: The Fee Request to Ignore",
+                       "Find Unclaimed Money Free: Where to Search Safely", "Unclaimed Funds Call? What the FTC Says"],
+  "script": "Searching for unclaimed money is free in every state, so never pay a caller to find it. The Federal Trade Commission says every state has a process to search for unclaimed funds, for free. USAGov says state governments hold most unclaimed money. State administrators add there's no fee to search and claim, if you use your official state program. MissingMoney.com searches all states at once. The scam is a call or text asking for an upfront processing fee, or saying time is running out. The government won't call or text and ask you to pay to search. State programs won't text you alerts. Start at unclaimed.org/search. This is general consumer education. So search for unclaimed money free, straight from your state program. Follow The Money Systems for more money rights decoded.",
+  "scenes": [sc("Unclaimed money: search free", "hook free", cmp("Official state search", "free", "Caller asking a fee", "scam")),
+             sc("FTC: free in every state", "ftc", ck("Federal Trade Commission", "Every state", "Free search")),
+             sc("States hold most of it", "states", ck("USAGov", "State unclaimed property offices", "Most unclaimed money")),
+             sc("No fee to search or claim", "naupa", fl("Official state program", "Search free", "Claim free")),
+             sc("All states at once", "missingmoney", ck("MissingMoney.com", "Official NAUPA site", "Every state")),
+             sc("The scam signs", "scam", ck("Upfront processing fee", "Time is running out", "Unexpected call or text")),
+             sc("Start at unclaimed.org", "takeaway", fl("unclaimed.org/search", "Pick your state", "Search free"))],
+  "sources": [s("https://www.consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds", "FTC Consumer Alert (March 30, 2026): How to handle unexpected calls about unclaimed funds",
+                "Every state has a process to search for unclaimed funds, for free; if the caller asks for personal information, or an upfront processing fee to release the funds, that's a scam; if the caller says time is running out, that's a scam; the government won't call or text and ask you to pay them to search for unclaimed funds; state unclaimed property programs won't text you; go to unclaimed.org/search to find your state's unclaimed property office."),
+              s("https://www.usa.gov/unclaimed-money", "USAGov: How to find unclaimed money from the government (last updated September 24, 2025)",
+                "State governments hold most unclaimed money; search for unclaimed money from your state's unclaimed property office."),
+              s("https://unclaimed.org/can-i-really-search-for-free/", "NAUPA: Is it really free to search?",
+                "There is no fee to search for and claim your unclaimed property, if you use your official state program; you can also conduct a free, online search of all states at once using MissingMoney.com, an official website of NAUPA.")],
+  "primary_query": "unclaimed money", "hashtags": ["#TheMoneySystems", "#ScamAlert", "#UnclaimedMoney", "#Shorts"],
+  "tags": ["unclaimed money", "unclaimed money scam", "find unclaimed money free", "missingmoney", "consumer protection"],
+  "description": "Unclaimed money: the FTC says every state lets you search for free, and a caller or text asking for an upfront processing fee is a scam. Start at unclaimed.org/search or MissingMoney.com. Education only. Sources: FTC consumer alert; USAGov; NAUPA. Question for you: have you ever searched your state's unclaimed property list?",
+  "factors": [84, 80, 74, 72, 82, 66, 88], "rationale": "Year-end 'unclaimed funds' scam calls and texts; most Shorts only say 'search your name', ours adds the FTC fee-scam signs.",
+  "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Money Systems."}],
+"DAAS-FACTS": [
+ {"n": 3, "title": "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+  "title_candidates": ["Dwarf Mistletoe Shoots Its Seeds at 60 MPH", "Mistletoe Is a Parasite: How It Feeds on Trees",
+                       "Mistletoe Facts: The Plant That Fires Its Seeds", "Mistletoe Facts for the Holidays"],
+  "script": "Dwarf mistletoe fires its seeds at about 60 miles per hour. USDA Forest Service scientists call it one of the most effective hydrostatic mechanisms among flowering plants. The seed leaves at about 27 meters per second, often 30 degrees above horizontal. It can fly up to 16 meters, though 10 meters or less is typical. All mistletoes are parasites. The Texas A&M Forest Service says the plant grows roots through tree bark to take water and nutrients, while its leaves still photosynthesize. That's why it's called a hemiparasite. Other mistletoes rely on birds to carry sticky seeds to new trees. And the kissing custom? It traces to European mistletoe, not dwarf mistletoe. So when you hang mistletoe, remember its cousin fires seeds at 60 miles per hour. Follow DAAS Facts for more holiday plant science.",
+  "scenes": [sc("Seeds fired at 60 mph", "hook seeds", num("60 mph", "dwarf mistletoe seed launch speed")),
+             sc("A hydrostatic launcher", "mechanism", fl("Water pressure builds", "Fruit bursts", "Seed launches")),
+             sc("27 m/s at 30 degrees", "launch", ck("About 27 meters per second", "About 30 degrees up", "Explosive discharge")),
+             sc("Up to 16 meters", "distance", {"kind": "bars", "title": "Seed flight (meters)", "items": [["Typical", 10], ["Maximum", 16]], "unit": "m", "highlight": 1}),
+             sc("Roots through the bark", "parasite", fl("Seed sticks to a branch", "Roots enter the bark", "Takes water and nutrients")),
+             sc("A hemiparasite", "hemi", cmp("From the tree", "water and nutrients", "From its leaves", "photosynthesis")),
+             sc("Kissing: European mistletoe", "twist", cmp("Holiday custom", "European mistletoe", "Seed shooter", "dwarf mistletoe"))],
+  "sources": [s("https://www.apsnet.org/edcenter/disandpath/parasiticplants/pdlessons/Pages/Dwarfmistletoes.aspx", "The Plant Health Instructor (APS): Dwarf Mistletoes, by Jim Worrall and Brian Geils, USDA Forest Service",
+                "Seeds are explosively discharged by one of the most effective hydrostatic mechanisms among flowering plants; the initial velocity of the seed is about 27 m/sec (27 meters per second, 60 mph, 60 miles per hour); the seed is often discharged at about 30 degrees above the horizontal; maximum dispersal distance is about 16 m (16 meters), but distances of 10 m (10 meters) or less are more typical; dwarf mistletoes are obligate parasites; the kissing custom is ultimately based on the European mistletoe, Viscum album, rather than dwarf mistletoes."),
+              s("https://tfsweb.tamu.edu/what-you-need-to-know-about-mistletoe/", "Texas A&M Forest Service (December 1, 2022): What you need to know about mistletoe",
+                "Mistletoe is a common parasitic plant; it develops a root system that penetrates the tree bark, taking important water and nutrients; producing energy through the photosynthetic process that takes place in the plant's leaves; this is why mistletoe is specifically considered a hemiparasite; mistletoe attaches itself to the tree by a sticky seed carried by a bird or mammal to the new host.")],
+  "primary_query": "dwarf mistletoe", "hashtags": ["#DAASFacts", "#Science", "#Plants", "#Shorts"],
+  "tags": ["dwarf mistletoe", "mistletoe facts", "mistletoe parasite", "hemiparasite", "plant science"],
+  "description": "Dwarf mistletoe shoots its seeds at about 60 mph (27 m/s), up to 16 meters, using a hydrostatic launcher; mistletoes are hemiparasites that tap tree bark for water while still photosynthesizing. Sources: APS Plant Health Instructor (USDA Forest Service authors); Texas A&M Forest Service. Question for you: did you know mistletoe was a parasite?",
+  "factors": [82, 82, 74, 76, 80, 62, 88], "rationale": "Mistletoe peaks in December searches; most Shorts cover the kissing custom, ours explains the 60 mph seed launch and the hemiparasite biology.",
+  "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts."},
+ {"n": 4, "title": "Why Is Snow White? Each Crystal Is Actually Clear",
+  "title_candidates": ["Why Is Snow White? Each Crystal Is Actually Clear", "Snow Isn't White: It's Translucent Ice",
+                       "Why Snow Looks White and Deep Snow Looks Blue", "Snow Color Explained: White, Blue and Even Pink"],
+  "script": "Snow looks white, but each crystal is actually translucent. The National Snow and Ice Data Center says the many sides of a snowflake scatter light, diffusing the color spectrum in many directions. Sunlight carries every visible color, so when all of it bounces back to your eyes, you see white. Think of a glass pane: clear in one piece, white once it's shattered. Now the twist. Ice absorbs more red light than blue, so through snow about one meter thick, mostly blue light makes it through. Poke a hole in the snow and look down, and you may see a bluish color. Fresh snow is also a mirror for the sun: its albedo can reach 0.85, against about 0.20 for a grass lawn. Have you ever spotted blue inside a snowbank? Follow DAAS Facts for more winter science.",
+  "scenes": [sc("Snow is actually translucent", "hook snow", cmp("Looks", "white", "Actually", "translucent ice")),
+             sc("Many sides scatter light", "scatter", fl("Sunlight hits a flake", "Many sides scatter it", "All colors return")),
+             sc("All colors = white", "white", ck("Red", "Green", "Blue")),
+             sc("Like shattered glass", "analogy", cmp("Glass pane", "clear", "Shattered glass", "white")),
+             sc("Red absorbed, blue passes", "blue", fl("Light enters deep snow", "Red absorbed more", "About 1 meter: mostly blue")),
+             sc("Poke a hole, see blue", "test", ck("Poke a hole", "Look down", "Bluish color")),
+             sc("Albedo: 0.85 vs 0.20", "albedo", {"kind": "bars", "title": "Albedo", "items": [["Grass lawn", 0.2], ["Very fresh snow", 0.85]], "unit": "", "highlight": 1})],
+  "sources": [s("https://nsidc.org/learn/parts-cryosphere/snow/quick-facts-about-snow", "National Snow and Ice Data Center: Quick Facts About Snow",
+                "Snow appears white, but it is actually translucent; the many sides of a snowflake scatter light, diffusing the color spectrum in many directions; when snow is pristinely white, it is highly reflective."),
+              s("https://nsidc.org/learn/parts-cryosphere/snow/science-snow", "National Snow and Ice Data Center: Science of Snow",
+                "Snow and ice present a uniformly white appearance because visible light is white; the absorption is preferential: more red light is absorbed than blue; if it is about one meter (1 meter, 3.3 feet) thick, mostly blue light makes it through; if you were to poke a hole in the snow and look down into the hole, you may see a bluish color."),
+              s("https://www.popsci.com/science/why-snow-is-white/", "Popular Science (January 22, 2026): Snow isn't actually white",
+                "NSIDC director Mark Serreze: sunlight emits all colors of the visible spectrum; a grass lawn might have an albedo of 0.20; very fresh snow can be 0.85 albedo, or even a little higher; snowflakes are like a broken mirror."),
+              s("https://www.livescience.com/why-is-snow-white.html", "Live Science (January 16, 2021): Why is snow white?",
+                "Liquid water and ice usually appear clear; light strikes the irregular surfaces of snow crystals and reflects and scatters in all directions; like glass shattered into pieces, now it's white; water and ice preferentially absorb more red light than blue light.")],
+  "primary_query": "why is snow white", "hashtags": ["#DAASFacts", "#Science", "#Winter", "#Shorts"],
+  "tags": ["why is snow white", "snow is translucent", "why snow looks blue", "snow albedo", "winter science"],
+  "description": "Why is snow white? NSIDC says snow is actually translucent: a snowflake's many sides scatter every color of sunlight back to you, while deep snow absorbs red and lets mostly blue through. Very fresh snow reflects with an albedo near 0.85. Sources: NSIDC; Popular Science; Live Science. Question for you: have you ever spotted blue inside a snowbank?",
+  "factors": [80, 80, 76, 76, 78, 64, 88], "rationale": "First snow searches peak in December; most Shorts stop at 'scattering', ours adds the blue-hole test and the albedo numbers from NSIDC.",
+  "hypothesis": "A contrast hook with a viewer-question ending earns more comments on Facts than loop endings."}],
+"DAAS-LUXURY": [
+ {"n": 3, "title": "What Counts as Caviar? The Sturgeon Rule",
+  "title_candidates": ["Caviar Labels: Only Sturgeon Roe Is Plain Caviar", "Caviar Labeling: The FDA Rule for Fish Roe",
+                       "What Counts as Caviar? The Sturgeon Rule", "Caviar Tin Codes: What the CITES Label Tells You"],
+  "script": "The word caviar alone means sturgeon roe, under FDA guidance. Compliance Policy Guide 540.150 says unqualified caviar applies only to sturgeon roe prepared by salting. Roe from other fish must name the fish, like whitefish caviar, with every word in type of substantially the same size. Colored roe needs a prominent declaration of artificial color. Imports add a second rule. Under federal wildlife regulations, sturgeon caviar also covers paddlefish roe, and containers need a label before export. It lists a species code, a source code, the country of origin, the year of harvest, and the processing plant code and lot number. TRAFFIC notes that all sturgeon and paddlefish species are covered by CITES. So read the tin: caviar alone means sturgeon, and anything else must name its fish. Follow DAAS Luxury for more luxury labels decoded.",
+  "scenes": [sc("Caviar alone means sturgeon", "hook label", cmp("Caviar", "sturgeon roe", "Other roe", "must name the fish")),
+             sc("FDA guide 540.150", "rule", ck("FDA Compliance Policy Guide", "Sec. 540.150", "Sturgeon roe, salted")),
+             sc("Name the fish", "other roe", cmp("Unqualified", "caviar", "Other fish", "whitefish caviar")),
+             sc("Artificial color declared", "color", ck("Colored roe allowed", "Prominent declaration", "Same-size type")),
+             sc("Imports: a second label", "cites", fl("Processing plant", "Non-reusable label", "Export")),
+             sc("What the code shows", "code", ck("Species and source code", "Country and year of harvest", "Plant code and lot")),
+             sc("Read the tin", "takeaway", fl("Check the name", "Sturgeon or named fish", "Check the code"))],
+  "sources": [s("https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-540150-caviar-use-term-labeling", "FDA: CPG Sec 540.150 Caviar, Use of Term - Labeling",
+                "The term caviar unqualified should be applied only to the article prepared by the special method (salting) of sturgeon roe; roe of other fish may be labeled ___ Caviar, the blank filled in with the common or usual name of the fish, for example whitefish caviar; all words in the name should be in type of substantially the same size and prominence; colored roe requires a prominent declaration of the presence of the artificial color."),
+              s("https://www.law.cornell.edu/cfr/text/50/23.71", "50 CFR 23.71 How can I trade internationally in sturgeon caviar? (Cornell LII)",
+                "Sturgeon caviar or caviar means the processed roe of any species of sturgeon or paddlefish; you may import, export, or re-export sturgeon caviar only if labels are affixed to containers prior to export; the label includes a standardized species code, source code, two-letter ISO code of the country of origin, year of harvest, and processing plant code and lot identification number."),
+              s("https://www.traffic.org/site/assets/files/9469/universal-caviar-labelling-requirements.pdf", "TRAFFIC (October 2009): Universal Caviar Labelling Requirements",
+                "All caviar from all species of sturgeon and paddlefish are covered by CITES; label fields: species code, source code (W wild or C captive-bred), country of origin, year of harvest, registration code of the processing plant, lot identification number.")],
+  "primary_query": "caviar", "hashtags": ["#DAASLuxury", "#Caviar", "#FineDining", "#Shorts"],
+  "tags": ["caviar", "what is real caviar", "sturgeon caviar", "caviar label", "salmon caviar vs caviar"],
+  "description": "Caviar labels: under FDA Compliance Policy Guide 540.150, the word caviar alone means salted sturgeon roe; other roe must name its fish, like whitefish caviar. Imported tins carry a CITES code with species, source, country, harvest year and lot. Sources: FDA; 50 CFR 23.71; TRAFFIC. Question for you: have you ever checked the code on a caviar tin?",
+  "factors": [80, 78, 72, 76, 80, 68, 88], "rationale": "New Year's Eve caviar season; most caviar Shorts talk price, ours explains the FDA naming rule and how to read the CITES tin code.",
+  "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury."}],
+"DAAS-TECH": [
+ {"n": 3, "title": "iPhone Cold Weather Limits: 32 to 95 Degrees",
+  "title_candidates": ["iPhone Battery Dying in the Cold? What Apple Says", "iPhone Cold Weather Limits: 32 to 95 Degrees",
+                       "iPhone Battery in Cold Weather: Why It Drops Fast", "Charging On Hold: Why Your Cold iPhone Won't Charge"],
+  "script": "Below freezing, your iPhone battery can drain early and the phone may shut off. Apple designs iPhone for ambient temperatures between 32 and 95 degrees Fahrenheit, or 0 to 35 Celsius. In very cold conditions outside that range, battery life might temporarily shorten, and the device could turn off. Battery University says cold increases the internal resistance and lowers the capacity of a battery. The good news: it's temporary, and battery life returns to normal once the phone warms up. Charging is different. A phone that gets too cold might not charge, and the lock screen can show Charging On Hold until it returns to normal temperature. Storage is wider, from minus 4 to 113 degrees Fahrenheit. On a frozen commute, keep your phone in a pocket. Follow DAAS Tech for more phone care basics.",
+  "scenes": [sc("Below freezing, batteries drain", "hook cold", cmp("Below freezing", "battery drains early", "Too cold", "may shut off")),
+             sc("Apple: 32 to 95°F", "range", {"kind": "bars", "title": "Operating range (°F)", "items": [["Minimum", 32], ["Maximum", 95]], "unit": "°F", "highlight": 0}),
+             sc("Outside the range", "effects", ck("Shorter battery life", "Device may turn off", "Temporary")),
+             sc("Cold raises resistance", "chemistry", fl("Temperature drops", "Internal resistance rises", "Capacity falls")),
+             sc("It comes back when warm", "recovery", cmp("In the cold", "short battery life", "Warmed up", "back to normal")),
+             sc("Charging On Hold", "charging", ck("May not charge", "Charging On Hold", "Resumes at normal temperature")),
+             sc("Keep it in a pocket", "takeaway", ck("Operate: 32 to 95°F", "Store: -4 to 113°F", "Keep it in a pocket"))],
+  "sources": [s("https://support.apple.com/118431", "Apple Support (May 14, 2026): If your iPhone or iPad gets too hot or too cold",
+                "Designed for use where the ambient temperature is between 0 and 35 C (0 to 35 degrees Celsius, 32 to 95 degrees Fahrenheit); store your device where the temperature is between -20 and 45 C (minus 4 to 113 degrees Fahrenheit); using a device in very cold conditions outside of its operating range might temporarily shorten battery life and could cause your device to turn off; battery life will return to normal when you bring your device back to higher ambient temperatures; if your device gets too cold, it might not charge; Charging On Hold. Charging will resume when the device returns to normal temperature."),
+              s("https://www.vice.com/en/article/why-do-iphones-suddenly-die-in-the-cold", "Vice (January 25, 2016): Why Do iPhones Suddenly Die in the Cold?",
+                "Citing Battery University: batteries function best at room temperature; cold increases the internal resistance and lowers the capacity of the battery; cites Apple's 32 to 95 degrees Fahrenheit guideline and recommends keeping the phone in a pocket.")],
+  "primary_query": "iphone battery cold", "hashtags": ["#DAASTech", "#iPhone", "#Winter", "#Shorts"],
+  "tags": ["iphone battery cold", "iphone cold weather", "phone battery dies in cold", "charging on hold", "iphone operating temperature"],
+  "description": "iPhone battery cold weather: Apple designs iPhone for 32 to 95 degrees Fahrenheit; below that, battery life can shorten temporarily, the phone may turn off, and charging can pause with Charging On Hold until it warms. Sources: Apple Support; Vice citing Battery University. Question for you: has your phone ever shut off in the cold?",
+  "factors": [82, 80, 74, 74, 82, 66, 88], "rationale": "Winter cold snaps start now; most Shorts blame old batteries, ours gives Apple's operating range, the temporary-loss explanation and the Charging On Hold message.",
+  "hypothesis": "A statement hook with a payoff ending lifts stayed-to-watch on Tech."}],
+}
+
+for ch, items in ITEMS.items():
+    (HERE / "source").mkdir(exist_ok=True)
+    (HERE / "source" / f"{ch}.json").write_text(json.dumps({"channel_key": ch, "items": items}, indent=2, ensure_ascii=False), encoding="utf-8")
+    for it in items:
+        print(ch, it["n"], len(it["script"].split()), len(it["title"]), it["title"])
