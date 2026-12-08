@@ -1,0 +1,1624 @@
+{
+ "content_id": "MON-LF-20261208-001",
+ "channel_key": "MONEY-SYSTEMS",
+ "format": "longform_16x9",
+ "pilot": "L1",
+ "title": "DSCR, Cap Rate and NOI: How a Bank Sizes a Property Loan",
+ "title_candidates": [
+  "DSCR, Cap Rate and NOI: How a Bank Sizes a Property Loan",
+  "DSCR, Cap Rate and NOI: Why the Bank Cut This Loan by $104,815 (example)",
+  "How Banks Size a Property Loan: NOI, Cap Rate and DSCR (One Deal)",
+  "The 3 Numbers Lenders Check on Every Rental Building",
+  "DSCR Explained With One 8-Unit Building, Step by Step"
+ ],
+ "description": "DSCR, cap rate and NOI explained with one hypothetical 8-unit apartment building: why a $806,250 loan request became a $701,435 offer. Education only, not lending or investment advice; every number in the example is hypothetical and worked on screen.\n\nWhat you'll learn: net operating income (NOI), cap rate and direct capitalization, annual debt service, the debt service coverage ratio (DSCR), a stress test at 8% and higher vacancy, how a lender sizes the maximum loan, and debt yield.\n\nSources: OCC Comptroller's Handbook, Commercial Real Estate Lending (v2.0, March 2022); OTS Examination Handbook Section 210, Appendix A, Income Property Lending (2009).\n\nQuestion for you: which of the three numbers do you check first?",
+ "hashtags": [
+  "#TheMoneySystems",
+  "#RealEstateInvesting",
+  "#DSCR",
+  "#CapRate"
+ ],
+ "tags": [
+  "dscr explained",
+  "cap rate",
+  "net operating income",
+  "debt service coverage ratio",
+  "commercial real estate loan",
+  "how banks size a loan",
+  "debt yield",
+  "rental property analysis"
+ ],
+ "thumbnail": {
+  "claim": "Bank cut the loan",
+  "number": "-$104,815",
+  "pose": "shrug",
+  "expression": "surprised"
+ },
+ "sources": [
+  {
+   "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
+   "title": "OCC Comptroller's Handbook: Commercial Real Estate Lending, v2.0 (March 2022)",
+   "supports": [
+    "DSCR = NOI / annual debt service (p.44)",
+    "debt yield = NOI / loan, lower = higher leverage, riskier properties warrant higher (p.44)",
+    "direct capitalization: value = NOI / cap rate (p.44)",
+    "appropriate DSCR depends on amortization and cash-flow volatility (p.44)",
+    "rate changes can change cap rates and property values; floating-rate debt with fixed rents hurts repayment capacity (p.12)"
+   ],
+   "fetched": "2026-12-08"
+  },
+  {
+   "url": "https://www.comptrollerofthecurrency.gov/static/ots/exam-handbook/ots-exam-handbook-210aa.pdf",
+   "title": "OTS Examination Handbook Section 210, Appendix A: Income Property Lending (January 2009)",
+   "supports": [
+    "DSCR is NOI divided by total debt service",
+    "NOI is total income net of operating expenses",
+    "total debt service includes principal and interest of all loans on the property"
+   ],
+   "fetched": "2026-12-08"
+  }
+ ],
+ "computed": {
+  "inputs (hypothetical)": {
+   "units": 8,
+   "rent_per_unit_month": 1250,
+   "vacancy": 0.05,
+   "operating_expenses": 44000,
+   "price": 1075000,
+   "ltv": 0.75,
+   "rate": 0.07,
+   "amortization_years": 30,
+   "example_dscr_target": 1.25
+  },
+  "gross": 120000,
+  "egi": 114000.0,
+  "noi": 70000.0,
+  "cap_rate": 0.06512,
+  "loan": 806250.0,
+  "monthly_7": 5364.0,
+  "ads_7": 64368,
+  "dscr_7": 1.087,
+  "monthly_8": 5915.98,
+  "ads_8": 70992,
+  "dscr_8": 0.986,
+  "noi_stress": 61360.0,
+  "dscr_stress": 0.953,
+  "value_at_7_5": 933333,
+  "max_ads": 56000.0,
+  "max_loan_7": 701435,
+  "max_loan_8": 635990,
+  "gap": 104815,
+  "debt_yield_loan": 0.0868,
+  "debt_yield_max_loan": 0.0998
+ },
+ "rights": "All visuals are original vector drawings generated in-repo (cinema/character.py, cinema/props.py); music is the in-repo synthesized bed (music_bed.py); narration is Kokoro (Apache-2.0 model). No third-party media.",
+ "ai_disclosure": "REQUIRED",
+ "scenes": [
+  {
+   "id": "S001",
+   "chapter": "The loan that got cut",
+   "text": "A buyer found an eight unit apartment building and asked the bank for a big loan.",
+   "pose": [
+    "neutral",
+    "point"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "building",
+    "floors": 2,
+    "cols": 4,
+    "label": "8 units · $1,075,000"
+   }
+  },
+  {
+   "id": "S002",
+   "chapter": "The loan that got cut",
+   "text": "The bank said yes, but only to about $701,435, not the $806,250 the buyer wanted.",
+   "pose": [
+    "point",
+    "shrug"
+   ],
+   "expression": "surprised",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "Asked for",
+     "lines": [
+      "$806,250"
+     ]
+    },
+    "right": {
+     "title": "Bank offered",
+     "lines": [
+      "$701,435"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S003",
+   "chapter": "The loan that got cut",
+   "text": "That is a $104,815 hole in the deal, and it was not about the buyer's credit score.",
+   "pose": [
+    "shrug",
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "number",
+    "value": "$104,815",
+    "label": "missing from the deal"
+   }
+  },
+  {
+   "id": "S004",
+   "chapter": "The loan that got cut",
+   "text": "It came down to three numbers that lenders run on almost every income property.",
+   "pose": [
+    "worried",
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "Net operating income",
+     "Cap rate",
+     "Debt service coverage"
+    ]
+   }
+  },
+  {
+   "id": "S005",
+   "chapter": "The loan that got cut",
+   "text": "I'm Ledge, and in the next few minutes we'll run all three on this one building, step by step.",
+   "pose": [
+    "wave"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "title",
+    "text": "One deal. Three numbers.",
+    "sub": "NOI · Cap rate · DSCR"
+   }
+  },
+  {
+   "id": "S006",
+   "chapter": "The loan that got cut",
+   "text": "Everything here is a made up example for education only, not lending advice.",
+   "pose": [
+    "present"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "warning",
+    "text": "Hypothetical example · Education only"
+   }
+  },
+  {
+   "id": "S007",
+   "chapter": "The loan that got cut",
+   "text": "Real loans depend on the lender, the property and the market at the time.",
+   "pose": [
+    "present",
+    "think"
+   ],
+   "expression": "neutral"
+  },
+  {
+   "id": "S008",
+   "chapter": "Meet the building",
+   "text": "Here's our building: eight apartments, asking price $1,075,000.",
+   "pose": [
+    "walk"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "building",
+    "floors": 2,
+    "cols": 4,
+    "label": "Asking price $1,075,000"
+   }
+  },
+  {
+   "id": "S009",
+   "chapter": "Meet the building",
+   "text": "Each unit rents for $1,250 a month.",
+   "pose": [
+    "point"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$1,250",
+    "label": "rent per unit, per month"
+   }
+  },
+  {
+   "id": "S010",
+   "chapter": "Meet the building",
+   "text": "Eight units, times $1,250, times twelve months, is $120,000 a year.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "8 units",
+     "×",
+     "$1,250 × 12",
+     "=",
+     "$120,000"
+    ]
+   }
+  },
+  {
+   "id": "S011",
+   "chapter": "Meet the building",
+   "text": "That is the gross rent: the most this building could ever collect if nothing went wrong.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$120,000",
+    "label": "gross rent per year"
+   }
+  },
+  {
+   "id": "S012",
+   "chapter": "Meet the building",
+   "text": "And that word, gross, is where most beginners make their first mistake.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "surprised",
+   "prop": {
+    "kind": "warning",
+    "text": "Gross rent is not profit"
+   }
+  },
+  {
+   "id": "S013",
+   "chapter": "Meet the building",
+   "text": "Because a lender doesn't care what a building could collect. It cares what it actually keeps.",
+   "pose": [
+    "shrug",
+    "point"
+   ],
+   "expression": "confident"
+  },
+  {
+   "id": "S014",
+   "chapter": "Step 1: Net operating income",
+   "text": "Number one is net operating income, or NOI.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "title",
+    "text": "Step 1: NOI",
+    "sub": "What the building actually keeps"
+   }
+  },
+  {
+   "id": "S015",
+   "chapter": "Step 1: Net operating income",
+   "text": "Bank examiners describe it simply: the property's income, minus its operating expenses.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "flow",
+    "nodes": [
+     "Income",
+     "− Operating expenses",
+     "= NOI"
+    ]
+   }
+  },
+  {
+   "id": "S016",
+   "chapter": "Step 1: Net operating income",
+   "text": "Let's build it. First, no building is full every single day of the year.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral"
+  },
+  {
+   "id": "S017",
+   "chapter": "Step 1: Net operating income",
+   "text": "Tenants move out, units sit empty for a few weeks. We'll assume five percent vacancy.",
+   "pose": [
+    "think",
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "number",
+    "value": "5%",
+    "label": "vacancy and lost rent (assumed)"
+   }
+  },
+  {
+   "id": "S018",
+   "chapter": "Step 1: Net operating income",
+   "text": "Five percent of $120,000 is $6,000, which leaves $114,000.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "$120,000",
+     "−",
+     "$6,000",
+     "=",
+     "$114,000"
+    ]
+   }
+  },
+  {
+   "id": "S019",
+   "chapter": "Step 1: Net operating income",
+   "text": "Next come the costs of running the place.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "Property taxes",
+     "Insurance",
+     "Repairs and maintenance",
+     "Management",
+     "Utilities and reserves"
+    ]
+   }
+  },
+  {
+   "id": "S020",
+   "chapter": "Step 1: Net operating income",
+   "text": "Taxes, insurance, repairs, management, utilities and reserves add up to $44,000 a year in our example.",
+   "pose": [
+    "present"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "number",
+    "value": "$44,000",
+    "label": "operating expenses per year (assumed)"
+   }
+  },
+  {
+   "id": "S021",
+   "chapter": "Step 1: Net operating income",
+   "text": "Notice what is not on that list: the mortgage payment.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "surprised",
+   "prop": {
+    "kind": "warning",
+    "text": "The loan payment is NOT an operating expense"
+   }
+  },
+  {
+   "id": "S022",
+   "chapter": "Step 1: Net operating income",
+   "text": "NOI is measured before any loan, so we can ask how much loan the building can carry.",
+   "pose": [
+    "think",
+    "point"
+   ],
+   "expression": "confident"
+  },
+  {
+   "id": "S023",
+   "chapter": "Step 1: Net operating income",
+   "text": "So: $120,000 of gross rent, minus $6,000 of vacancy, minus $44,000 of expenses.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "waterfall",
+    "steps": [
+     {
+      "label": "Gross rent",
+      "value": 120000
+     },
+     {
+      "label": "Vacancy",
+      "value": -6000.0
+     },
+     {
+      "label": "Expenses",
+      "value": -44000
+     }
+    ],
+    "result_label": "NOI"
+   }
+  },
+  {
+   "id": "S024",
+   "chapter": "Step 1: Net operating income",
+   "text": "Our net operating income is $70,000 a year.",
+   "pose": [
+    "celebrate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$70,000",
+    "label": "net operating income (NOI)"
+   }
+  },
+  {
+   "id": "S025",
+   "chapter": "Step 1: Net operating income",
+   "text": "That's $50,000 less than the gross rent, which is why gross numbers make deals look better than they are.",
+   "pose": [
+    "shrug"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "Gross rent",
+     "lines": [
+      "$120,000"
+     ]
+    },
+    "right": {
+     "title": "NOI",
+     "lines": [
+      "$70,000"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S026",
+   "chapter": "Step 1: Net operating income",
+   "text": "Hold on to that number. Every other step uses it.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "number",
+    "value": "$70,000",
+    "label": "remember this"
+   }
+  },
+  {
+   "id": "S027",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Number two is the capitalization rate, or cap rate.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "title",
+    "text": "Step 2: Cap rate",
+    "sub": "NOI compared with price"
+   }
+  },
+  {
+   "id": "S028",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "It answers a simple question: how much NOI do you get for the price you pay?",
+   "pose": [
+    "think"
+   ],
+   "expression": "smile"
+  },
+  {
+   "id": "S029",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Divide NOI by the price: $70,000 divided by $1,075,000.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "NOI $70,000",
+     "÷",
+     "Price $1,075,000",
+     "=",
+     "6.5%"
+    ]
+   }
+  },
+  {
+   "id": "S030",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "That gives a cap rate of about 6.5 percent.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "6.5%",
+    "label": "cap rate"
+   }
+  },
+  {
+   "id": "S031",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Now flip it around, and you get one of the most important ideas in property finance.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "surprised"
+  },
+  {
+   "id": "S032",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Appraisers can estimate value by dividing NOI by a market cap rate. It's called direct capitalization.",
+   "pose": [
+    "present"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "Value",
+     "=",
+     "NOI",
+     "÷",
+     "Cap rate"
+    ]
+   }
+  },
+  {
+   "id": "S033",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Which means a building's value moves when cap rates in the market move, even if the rent never changes.",
+   "pose": [
+    "think",
+    "point"
+   ],
+   "expression": "neutral"
+  },
+  {
+   "id": "S034",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Same building, same $70,000 of NOI, but suppose buyers start demanding seven and a half percent.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "$70,000",
+     "÷",
+     "7.5%",
+     "=",
+     "$933,333"
+    ]
+   }
+  },
+  {
+   "id": "S035",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "The value drops to about $933,333. That's roughly $141,667 less, with not one tenant leaving.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Value at 6.5% cap rate",
+      "value": 1075000
+     },
+     {
+      "label": "Value at 7.5% cap rate",
+      "value": 933333.3333333334,
+      "color": [
+       214,
+       69,
+       65
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S036",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Bank examiners point out that changes in interest rates can change cap rates, and so property values.",
+   "pose": [
+    "present"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "flow",
+    "nodes": [
+     "Rates rise",
+     "Cap rates rise",
+     "Values fall"
+    ]
+   }
+  },
+  {
+   "id": "S037",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "One quick warning: the cap rate is not your interest rate. It's a return on the price, before any loan.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "surprised",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "Cap rate",
+     "lines": [
+      "NOI ÷ price",
+      "No loan involved"
+     ]
+    },
+    "right": {
+     "title": "Interest rate",
+     "lines": [
+      "Cost of the loan",
+      "Set by the lender"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S038",
+   "chapter": "Step 2: Cap rate and value",
+   "text": "Mixing those two up is mistake number two, and we're about to see why the loan matters so much.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident"
+  },
+  {
+   "id": "S039",
+   "chapter": "Before step 3: The loan payment",
+   "text": "Before the third number, we need the loan payment, which lenders call debt service.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "title",
+    "text": "Debt service",
+    "sub": "Principal + interest, per year"
+   }
+  },
+  {
+   "id": "S040",
+   "chapter": "Before step 3: The loan payment",
+   "text": "Our buyer wants seventy five percent of the price, a loan of $806,250.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "$1,075,000",
+     "×",
+     "75%",
+     "=",
+     "$806,250"
+    ]
+   }
+  },
+  {
+   "id": "S041",
+   "chapter": "Before step 3: The loan payment",
+   "text": "Let's say the loan costs seven percent a year, paid down over thirty years.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "Loan: $806,250",
+     "Rate: 7% (assumed)",
+     "Paid down over 30 years"
+    ]
+   }
+  },
+  {
+   "id": "S042",
+   "chapter": "Before step 3: The loan payment",
+   "text": "The monthly payment of principal and interest comes to about $5,364.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$5,364",
+    "label": "per month at 7%"
+   }
+  },
+  {
+   "id": "S043",
+   "chapter": "Before step 3: The loan payment",
+   "text": "Times twelve, that's $64,368 of debt service every year.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$64,368",
+    "label": "annual debt service"
+   }
+  },
+  {
+   "id": "S044",
+   "chapter": "Before step 3: The loan payment",
+   "text": "Debt service counts every payment on the property, principal and interest, for every loan on it.",
+   "pose": [
+    "present"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "flow",
+    "nodes": [
+     "Principal",
+     "+ Interest",
+     "= Debt service"
+    ]
+   }
+  },
+  {
+   "id": "S045",
+   "chapter": "Before step 3: The loan payment",
+   "text": "Now we have the two numbers a lender puts side by side.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "NOI",
+     "lines": [
+      "$70,000"
+     ]
+    },
+    "right": {
+     "title": "Debt service",
+     "lines": [
+      "$64,368"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S046",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "Number three is the debt service coverage ratio, or DSCR.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "title",
+    "text": "Step 3: DSCR",
+    "sub": "Can the building pay its own loan?"
+   }
+  },
+  {
+   "id": "S047",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "Bank examiners define it as net operating income divided by annual debt service.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "DSCR",
+     "=",
+     "NOI",
+     "÷",
+     "Annual debt service"
+    ]
+   }
+  },
+  {
+   "id": "S048",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "It measures one thing: can the building's own income pay the loan?",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral"
+  },
+  {
+   "id": "S049",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "Ours is $70,000 divided by $64,368.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "$70,000",
+     "÷",
+     "$64,368",
+     "=",
+     "1.09"
+    ]
+   }
+  },
+  {
+   "id": "S050",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "That's a DSCR of about 1.09.",
+   "pose": [
+    "present"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "gauge",
+    "value": 1.09,
+    "label": "DSCR at 7%"
+   }
+  },
+  {
+   "id": "S051",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "In plain words: for every dollar of loan payment, the building earns about one dollar and 9 cents.",
+   "pose": [
+    "present",
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "Loan payment",
+     "lines": [
+      "$1.00"
+     ]
+    },
+    "right": {
+     "title": "NOI earned",
+     "lines": [
+      "$1.09"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S052",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "The cushion is $5,632 a year. Spread across eight units, that's about $469 a month for the whole building.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "number",
+    "value": "$469",
+    "label": "monthly cushion, whole building"
+   }
+  },
+  {
+   "id": "S053",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "One bad roof repair or two empty units, and that cushion is gone.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "warning",
+    "text": "Thin cushion"
+   }
+  },
+  {
+   "id": "S054",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "A DSCR of exactly one means the income just covers the payment, with nothing left over.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "gauge",
+    "value": 1.0,
+    "label": "DSCR 1.00 = break even"
+   }
+  },
+  {
+   "id": "S055",
+   "chapter": "Step 3: The coverage test (DSCR)",
+   "text": "Below one, the owner has to feed the building money every month just to pay the loan.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "gauge",
+    "value": 0.9,
+    "label": "Below 1.00 = shortfall"
+   }
+  },
+  {
+   "id": "S056",
+   "chapter": "Stress test",
+   "text": "Lenders don't just look at today. They ask what happens if things get worse.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "title",
+    "text": "Stress test",
+    "sub": "What if things change?"
+   }
+  },
+  {
+   "id": "S057",
+   "chapter": "Stress test",
+   "text": "Test one: the rate is eight percent instead of seven.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "number",
+    "value": "8%",
+    "label": "loan rate in this test"
+   }
+  },
+  {
+   "id": "S058",
+   "chapter": "Stress test",
+   "text": "The payment rises to about $5,916 a month, or $70,992 a year.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Debt service at 7%",
+      "value": 64368.01640858589
+     },
+     {
+      "label": "Debt service at 8%",
+      "value": 70991.72252282982,
+      "color": [
+       214,
+       69,
+       65
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S059",
+   "chapter": "Stress test",
+   "text": "Now the DSCR is about 0.99. The building no longer covers its own loan.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "gauge",
+    "value": 0.99,
+    "label": "DSCR at 8%"
+   }
+  },
+  {
+   "id": "S060",
+   "chapter": "Stress test",
+   "text": "Examiners note exactly this risk: rising rates on floating rate debt can hurt a borrower's ability to repay.",
+   "pose": [
+    "present"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "flow",
+    "nodes": [
+     "Rate up",
+     "Payment up",
+     "Coverage down"
+    ]
+   }
+  },
+  {
+   "id": "S061",
+   "chapter": "Stress test",
+   "text": "Test two: back at seven percent, but vacancy doubles to ten percent and expenses rise six percent.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "Vacancy 10%",
+     "Expenses +6%",
+     "Rate 7%"
+    ]
+   }
+  },
+  {
+   "id": "S062",
+   "chapter": "Stress test",
+   "text": "NOI falls to $61,360, and the DSCR drops to about 0.95.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "gauge",
+    "value": 0.95,
+    "label": "DSCR: vacancy and costs up"
+   }
+  },
+  {
+   "id": "S063",
+   "chapter": "Stress test",
+   "text": "Neither change is extreme. Both push this loan underwater.",
+   "pose": [
+    "shrug"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "Base case",
+     "lines": [
+      "DSCR 1.09"
+     ]
+    },
+    "right": {
+     "title": "Stressed",
+     "lines": [
+      "8%: 0.99",
+      "Vacancy: 0.95"
+     ],
+     "color": [
+      214,
+      69,
+      65
+     ]
+    }
+   }
+  },
+  {
+   "id": "S064",
+   "chapter": "Stress test",
+   "text": "And that is why the bank cut the loan.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident"
+  },
+  {
+   "id": "S065",
+   "chapter": "How the lender sizes the loan",
+   "text": "So how does a lender decide the loan size? It works backwards from coverage.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "title",
+    "text": "Sizing the loan",
+    "sub": "Working backwards from DSCR"
+   }
+  },
+  {
+   "id": "S066",
+   "chapter": "How the lender sizes the loan",
+   "text": "There's no single magic number. Examiners say the right coverage depends on things like the loan's paydown period and how steady the income is.",
+   "pose": [
+    "present",
+    "think"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "Stable income: lower coverage may be fine",
+     "Volatile income: higher coverage",
+     "Shorter paydown: lower coverage may be fine"
+    ]
+   }
+  },
+  {
+   "id": "S067",
+   "chapter": "How the lender sizes the loan",
+   "text": "For our example, suppose this lender wants a DSCR of at least one point two five.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "gauge",
+    "value": 1.25,
+    "label": "Example requirement: 1.25"
+   }
+  },
+  {
+   "id": "S068",
+   "chapter": "How the lender sizes the loan",
+   "text": "Then the most the building can pay toward the loan is $70,000 divided by 1.25.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "$70,000",
+     "÷",
+     "1.25",
+     "=",
+     "$56,000"
+    ]
+   }
+  },
+  {
+   "id": "S069",
+   "chapter": "How the lender sizes the loan",
+   "text": "That's $56,000 a year, or about $4,667 a month.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$56,000",
+    "label": "maximum yearly payment"
+   }
+  },
+  {
+   "id": "S070",
+   "chapter": "How the lender sizes the loan",
+   "text": "At seven percent over thirty years, that payment supports a loan of about $701,435.",
+   "pose": [
+    "calculate",
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "number",
+    "value": "$701,435",
+    "label": "maximum loan at 7%"
+   }
+  },
+  {
+   "id": "S071",
+   "chapter": "How the lender sizes the loan",
+   "text": "There it is: the $701,435 the bank offered. That's about 65 percent of the price, not seventy five.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Loan wanted (75%)",
+      "value": 806250.0
+     },
+     {
+      "label": "Loan the NOI supports (65%)",
+      "value": 701435.3170898327
+     }
+    ]
+   }
+  },
+  {
+   "id": "S072",
+   "chapter": "How the lender sizes the loan",
+   "text": "The buyer now needs about $104,815 more cash at closing, or a better deal.",
+   "pose": [
+    "shrug"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "number",
+    "value": "$104,815",
+    "label": "extra cash needed"
+   }
+  },
+  {
+   "id": "S073",
+   "chapter": "How the lender sizes the loan",
+   "text": "And if rates were eight percent, the same test would support only about $635,990.",
+   "pose": [
+    "worried"
+   ],
+   "expression": "worried",
+   "prop": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Max loan at 7%",
+      "value": 701435.3170898327
+     },
+     {
+      "label": "Max loan at 8%",
+      "value": 635989.6392918269,
+      "color": [
+       214,
+       69,
+       65
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S074",
+   "chapter": "How the lender sizes the loan",
+   "text": "Higher rates don't just raise your payment. They shrink the loan you can get in the first place.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "surprised",
+   "prop": {
+    "kind": "warning",
+    "text": "Higher rate = smaller loan"
+   }
+  },
+  {
+   "id": "S075",
+   "chapter": "Bonus: Debt yield",
+   "text": "Some lenders add one more check, called debt yield.",
+   "pose": [
+    "point"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "title",
+    "text": "Bonus: Debt yield",
+    "sub": "NOI ÷ loan amount"
+   }
+  },
+  {
+   "id": "S076",
+   "chapter": "Bonus: Debt yield",
+   "text": "It's simply NOI divided by the loan amount, shown as a percent, and it ignores the interest rate completely.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "Debt yield",
+     "=",
+     "NOI",
+     "÷",
+     "Loan amount"
+    ]
+   }
+  },
+  {
+   "id": "S077",
+   "chapter": "Bonus: Debt yield",
+   "text": "On the loan the buyer wanted, it's $70,000 over $806,250, about 8.7 percent.",
+   "pose": [
+    "calculate"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "equation",
+    "terms": [
+     "$70,000",
+     "÷",
+     "$806,250",
+     "=",
+     "8.7%"
+    ]
+   }
+  },
+  {
+   "id": "S078",
+   "chapter": "Bonus: Debt yield",
+   "text": "On the smaller loan, it's about 10.0 percent.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "bars",
+    "items": [
+     {
+      "label": "Debt yield, loan wanted",
+      "value": 8.682170542635658,
+      "text": "8.7%"
+     },
+     {
+      "label": "Debt yield, smaller loan",
+      "value": 9.979537427687735,
+      "text": "10.0%"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S079",
+   "chapter": "Bonus: Debt yield",
+   "text": "Examiners describe lower debt yields as a sign of higher leverage, and riskier properties call for higher ones.",
+   "pose": [
+    "think"
+   ],
+   "expression": "neutral"
+  },
+  {
+   "id": "S080",
+   "chapter": "Four mistakes to avoid",
+   "text": "Let's put it together as four mistakes to avoid.",
+   "pose": [
+    "point_up"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "title",
+    "text": "4 mistakes",
+    "sub": "that sink property deals"
+   }
+  },
+  {
+   "id": "S081",
+   "chapter": "Four mistakes to avoid",
+   "text": "Mistake one: judging a deal by gross rent instead of NOI.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "mark": "cross",
+    "items": [
+     "Gross rent instead of NOI"
+    ]
+   }
+  },
+  {
+   "id": "S082",
+   "chapter": "Four mistakes to avoid",
+   "text": "Mistake two: forgetting vacancy and reserves, which makes NOI look bigger than it is.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "mark": "cross",
+    "items": [
+     "Gross rent instead of NOI",
+     "No vacancy or reserves"
+    ]
+   }
+  },
+  {
+   "id": "S083",
+   "chapter": "Four mistakes to avoid",
+   "text": "Mistake three: mixing up the cap rate with the interest rate.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "mark": "cross",
+    "items": [
+     "Gross rent instead of NOI",
+     "No vacancy or reserves",
+     "Cap rate = interest rate"
+    ]
+   }
+  },
+  {
+   "id": "S084",
+   "chapter": "Four mistakes to avoid",
+   "text": "Mistake four: testing the deal only at today's rate and today's rents.",
+   "pose": [
+    "point"
+   ],
+   "expression": "neutral",
+   "prop": {
+    "kind": "checklist",
+    "mark": "cross",
+    "items": [
+     "Gross rent instead of NOI",
+     "No vacancy or reserves",
+     "Cap rate = interest rate",
+     "Only testing today"
+    ]
+   }
+  },
+  {
+   "id": "S085",
+   "chapter": "Four mistakes to avoid",
+   "text": "Each one makes a deal look safer than the bank will see it.",
+   "pose": [
+    "shrug"
+   ],
+   "expression": "worried"
+  },
+  {
+   "id": "S086",
+   "chapter": "Recap",
+   "text": "Here's the whole method in four lines.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "title",
+    "text": "The method",
+    "sub": "Four lines"
+   }
+  },
+  {
+   "id": "S087",
+   "chapter": "Recap",
+   "text": "One: NOI is income minus vacancy and operating expenses, before any loan.",
+   "pose": [
+    "point"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "NOI = income − vacancy − expenses"
+    ]
+   }
+  },
+  {
+   "id": "S088",
+   "chapter": "Recap",
+   "text": "Two: cap rate is NOI divided by price, and value moves when market cap rates move.",
+   "pose": [
+    "point"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "NOI = income − vacancy − expenses",
+     "Cap rate = NOI ÷ price"
+    ]
+   }
+  },
+  {
+   "id": "S089",
+   "chapter": "Recap",
+   "text": "Three: DSCR is NOI divided by the yearly loan payments.",
+   "pose": [
+    "point"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "NOI = income − vacancy − expenses",
+     "Cap rate = NOI ÷ price",
+     "DSCR = NOI ÷ debt service"
+    ]
+   }
+  },
+  {
+   "id": "S090",
+   "chapter": "Recap",
+   "text": "Four: the lender's coverage target sets the maximum payment, and the payment sets the maximum loan.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "checklist",
+    "items": [
+     "NOI = income − vacancy − expenses",
+     "Cap rate = NOI ÷ price",
+     "DSCR = NOI ÷ debt service",
+     "Target DSCR → max loan"
+    ]
+   }
+  },
+  {
+   "id": "S091",
+   "chapter": "Recap",
+   "text": "Which brings us back to the start: the bank never said no to the building.",
+   "pose": [
+    "present"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "building",
+    "floors": 2,
+    "cols": 4,
+    "label": "Same building"
+   }
+  },
+  {
+   "id": "S092",
+   "chapter": "Recap",
+   "text": "It said no to a loan the building's own income couldn't safely carry.",
+   "pose": [
+    "point"
+   ],
+   "expression": "confident",
+   "prop": {
+    "kind": "compare",
+    "left": {
+     "title": "Asked for",
+     "lines": [
+      "$806,250"
+     ]
+    },
+    "right": {
+     "title": "Income supports",
+     "lines": [
+      "$701,435"
+     ]
+    }
+   }
+  },
+  {
+   "id": "S093",
+   "chapter": "Recap",
+   "text": "Run these three numbers before you make an offer, and you'll see the deal the way the lender will.",
+   "pose": [
+    "celebrate"
+   ],
+   "expression": "smile"
+  },
+  {
+   "id": "S094",
+   "chapter": "Recap",
+   "text": "On The Money Systems we take one real money system apart at a time, with the math on screen.",
+   "pose": [
+    "wave"
+   ],
+   "expression": "smile",
+   "prop": {
+    "kind": "title",
+    "text": "The Money Systems",
+    "sub": "One system at a time"
+   }
+  },
+  {
+   "id": "S095",
+   "chapter": "Recap",
+   "text": "If that's useful, subscribe, and tell me in the comments which number surprised you most.",
+   "pose": [
+    "wave"
+   ],
+   "expression": "smile"
+  }
+ ]
+}
