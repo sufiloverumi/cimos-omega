@@ -149,10 +149,11 @@
       "p": 3,
       "title": "Word-level synchronized captions (mandate section 6, item 13 gap)",
       "executor": "claude",
-      "status": "pending",
+      "status": "ready",
       "depends_on": [],
       "value": "retention and accessibility",
-      "next_action": "derive word timings from Kokoro segment timing; render as ASS subtitles; QA safe zone"
+      "next_action": "Word-level caption timing from narration alignment; done when drift <= 100 ms on 10 test renders with no QA regression (PR).",
+      "due": "2026-12-14"
     },
     {
       "id": "T14",
@@ -210,6 +211,61 @@
       "priority": 2,
       "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
       "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed."
+    },
+    {
+      "id": "T20",
+      "title": "Tech hook audit: unrendered Tech scripts pass R3 (stake within first 8 words, scene-1 text <= 6 words)",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 2,
+      "due": "2026-12-10",
+      "next_action": "Rewrite hooks text-only (no re-render) via a PR that passes build_batch --lint; done when 100% of unrendered Tech scripts pass R3.",
+      "evidence": "",
+      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+    },
+    {
+      "id": "T21",
+      "title": "Finance reach: writer prioritizes seasonal search-demand Finance topics",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 2,
+      "due": "2026-12-11",
+      "next_action": "Add Finance seasonal topics (year-end deadlines, RMD, 401(k) limits, tax-loss harvesting) to the backlog top; success = Finance 72 h median views per video above Money Systems.",
+      "evidence": "",
+      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+    },
+    {
+      "id": "T22",
+      "title": "Conversion: channel-specific follow reasons naming the next topic",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 2,
+      "due": "2026-12-12",
+      "next_action": "Writer rule + lint; success = net subs per 1k views >= 1.0 weekly across channels (baseline ~0.5).",
+      "evidence": "",
+      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+    },
+    {
+      "id": "T23",
+      "title": "Cost ledger line in REPORT.md",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 2,
+      "due": "2026-12-14",
+      "next_action": "Monthly Actions minutes, R2 storage and known subscriptions; never estimate unknown as 0.",
+      "evidence": "",
+      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+    },
+    {
+      "id": "T24",
+      "title": "Buffer YouTube metadata type: short hardening",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 2,
+      "due": "2026-12-11",
+      "next_action": "Read-only GraphQL introspection of PostType / YoutubePostMetadataInput in an ops run; then set type explicitly in buffer_publish.build_query with a test, so publishing survives the field becoming required.",
+      "evidence": "",
+      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     }
   ],
   "done": [
