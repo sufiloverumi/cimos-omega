@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261208-101",
+  "channel_key": "DAAS-BUSINESS",
+  "format": "short_30_45",
+  "title": "Hobby or Business? The IRS Weighs 11 Factors",
+  "description": "Hobby or business? The IRS weighs 11 factors, from businesslike books to effort toward profit, and no single factor decides. Hobby income goes on Schedule 1, line 8. Source: IRS.",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SideHustle",
+    "#SmallBusiness",
+    "#Taxes"
+  ],
+  "tags": [
+    "hobby or business irs",
+    "hobby income",
+    "side hustle taxes",
+    "irs hobby rules",
+    "small business"
+  ],
+  "script": "The IRS weighs eleven factors to decide whether your side income is a hobby or a business. Do you run it in a businesslike way, with complete and accurate books? Do you put in the time and effort to make it profitable? Do you depend on the income? Are early losses normal for a startup, and have you changed methods to improve profit? No one factor matters more than another. Even hobby income gets reported, on Schedule 1, line eight. Follow DAAS Business to set your side gig up like a real business.",
+  "scenes": [
+    {
+      "text": "Hobby or business: 11 IRS factors",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "11",
+        "label": "factors the IRS weighs"
+      }
+    },
+    {
+      "text": "Businesslike, with accurate books",
+      "visual_intent": "factor 1",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Businesslike operation",
+          "Complete, accurate records"
+        ]
+      }
+    },
+    {
+      "text": "Time and effort aimed at profit",
+      "visual_intent": "factor 2",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Time invested",
+          "Effort to profit"
+        ]
+      }
+    },
+    {
+      "text": "Do you depend on the income?",
+      "visual_intent": "factor 3",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Business",
+          "points": [
+            "income you rely on"
+          ]
+        },
+        "right": {
+          "title": "Hobby",
+          "points": [
+            "enjoyment, other income funds it"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Startup losses and changed methods",
+      "visual_intent": "factors 6-7",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Early losses",
+          "Change methods",
+          "Improve profit"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "No single factor decides",
+      "visual_intent": "weighting",
+      "visual": {
+        "kind": "number",
+        "value": "0",
+        "label": "factors that outweigh the rest"
+      }
+    },
+    {
+      "text": "Hobby income: Schedule 1, line 8",
+      "visual_intent": "reporting",
+      "visual": {
+        "kind": "number",
+        "value": "Schedule 1",
+        "label": "line 8 for hobby income"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://irs.gov/newsroom/heres-how-to-tell-the-difference-between-a-hobby-and-a-business-for-tax-purposes",
+      "title": "IRS Tax Tip 2022-57: Here's how to tell the difference between a hobby and a business for tax purposes",
+      "supports": "The IRS lists 11 factors (eleven factors) to consider, including whether the taxpayer carries out the activity in a businesslike manner and maintains complete and accurate books and records, puts time and effort into the activity to show they intend to make it profitable, depends on income from the activity for their livelihood, has losses due to circumstances beyond their control or normal for the startup phase, and changes methods of operation to improve profitability; no one factor is more important than another; taxpayers with hobby income must report it on Schedule 1, Form 1040, line 8 (line eight).",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/know-the-difference-between-a-hobby-and-a-business",
+      "title": "IRS FS-2022-38: Know the difference between a hobby and a business",
+      "supports": "Factors the IRS considers include whether the activity is conducted like a business with complete and accurate books and records, whether the taxpayer changes methods of operation to improve profitability, whether the activity is a main source of income, whether the taxpayer spends much personal time and effort on it, and whether losses are normal in the startup phase; income from an activity carried on with no intention of making a profit must be reported on Schedule 1 (Form 1040), line 8 (line eight).",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "hobby or business irs"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-biz-20261208-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Holiday side-gig and craft-sale season; most shorts give 3 tips, few show that the IRS weighs 11 factors equally. E4 short-format pilot wave 2.",
+    "hook": "The IRS weighs eleven factors to decide whether your side income is a hobby or a business.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Hobby or business: 11 IRS factors'",
+    "cta": "Follow DAAS Business to set your side gig up like a real business.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A numbered rule plus a self-check in under 45 s keeps more viewers to the payoff.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 17,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261208-101",
+  "channel_key": "MONEY-SYSTEMS",
+  "format": "short_30_45",
+  "title": "Mortgage Points: One Point Costs 1% of the Loan",
+  "description": "Mortgage points explained: one point costs 1% of the loan amount, e.g. $1,000 on a $100,000 loan, and buys a lower rate that depends on lender, loan and market. Sources: Consumer Financial Protection Bureau. Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage",
+    "#HomeBuying",
+    "#PersonalFinance"
+  ],
+  "tags": [
+    "mortgage points",
+    "discount points",
+    "what are mortgage points",
+    "buying down rate",
+    "money systems"
+  ],
+  "script": "One mortgage point costs one percent of your loan amount, paid at closing. On a one hundred thousand dollar loan, one point is one thousand dollars. Discount points buy a lower interest rate. The cut depends on the lender, the loan and the market. You can buy fractions, such as half a point for five hundred dollars. This is education, not financial advice. Points can make sense if you plan to keep the loan a long time. So before closing, price every mortgage point as one percent of your loan. Follow The Money Systems before you sign your Loan Estimate.",
+  "scenes": [
+    {
+      "text": "One point costs 1% of the loan",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "1 point = 1%",
+        "label": "of the loan amount"
+      }
+    },
+    {
+      "text": "$100,000 loan: one point is $1,000",
+      "visual_intent": "example",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "$100,000 loan",
+          "x 1%",
+          "$1,000"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Points buy a lower rate",
+      "visual_intent": "trade-off compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Pay points",
+          "points": [
+            "more at closing",
+            "lower rate"
+          ]
+        },
+        "right": {
+          "title": "No points",
+          "points": [
+            "less at closing",
+            "higher rate"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rate cut depends on lender, loan, market",
+      "visual_intent": "drivers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Lender",
+          "Kind of loan",
+          "Mortgage market"
+        ]
+      }
+    },
+    {
+      "text": "Half a point: $500",
+      "visual_intent": "fraction",
+      "visual": {
+        "kind": "number",
+        "value": "0.5 point",
+        "label": "$500 on $100,000"
+      }
+    },
+    {
+      "text": "Keep the loan long? Points can pay off",
+      "visual_intent": "time horizon",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay points",
+          "Lower payment",
+          "Pays off over time"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Price each point at 1% of the loan",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "1 point = 1% of loan",
+          "Check the Loan Estimate",
+          "Education only"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-discount-points-en-136/",
+      "title": "CFPB: How should I use lender credits and points (also called discount points)?",
+      "supports": "Points are also called discount points; points lower your interest rate in exchange for paying more at closing; one point equals one percent (1%) of the loan amount; one point on a $100,000 (one hundred thousand dollar) loan is one percent of the loan amount, which equals $1,000 (one thousand dollars); you can pay 0.5 points ($500, half a point for five hundred dollars); the amount your interest rate is reduced depends on the specific lender, the kind of loan, and the overall mortgage market; points can be a good choice if you plan to keep your loan for a long time.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-mortgage-points-en-136/",
+      "title": "CFPB: What are mortgage points?",
+      "supports": "Points, also called discount points, lower your interest rate in exchange for paying more at closing; one point equals one percent (1%) of the loan amount, so one point on a $100,000 (one hundred thousand dollar) loan equals $1,000 (one thousand dollars); you can pay 0.5 points ($500, five hundred dollars); points can be a good choice if you plan to keep your loan for a long time.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "what are mortgage points"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-mon-20261208-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Rate-buydown offers are common in winter home sales; competitor shorts quote rate cuts without the 1%-of-loan cost. E4 short-format pilot wave 2.",
+    "hook": "One mortgage point costs one percent of your loan amount, paid at closing.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'One point costs 1% of the loan'",
+    "cta": "Follow The Money Systems before you sign your Loan Estimate.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "One number rule with a worked example in under 45 s keeps more viewers to the payoff.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 18,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

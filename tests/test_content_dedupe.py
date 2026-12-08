@@ -109,3 +109,12 @@ class IntelligencePackage(unittest.TestCase):
         self.assertEqual(ci.opportunity_score({k: 100 for k in ci.WEIGHTS}), 100.0)
         with self.assertRaises(ValueError):
             ci.opportunity_score({"audience_demand": 90})
+
+
+class FrozenFindings(unittest.TestCase):
+    def test_batch31_plan_check_uses_findings_frozen_at_build(self):
+        # regenerating omega-one/growth_findings.json (daily growth loop) must not break an already-built batch
+        src = (ROOT / "omega-one/batch-31-2026-12-04/build_batch.py").read_text(encoding="utf-8")
+        self.assertIn('FINDINGS = HERE / "growth_findings_at_build.json"', src)
+        self.assertNotIn('"omega-one/growth_findings.json"', src)
+        self.assertIn("findings", json.loads((ROOT / "omega-one/batch-31-2026-12-04/growth_findings_at_build.json").read_text()))

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261208-101",
+  "channel_key": "DAAS-LUXURY",
+  "format": "short_30_45",
+  "title": "Diamond Carat Weight: One Carat Is Only 0.2 Grams",
+  "description": "Diamond carat weight explained: one carat is 0.2 grams, split into 100 points, named after the carob seed, and price per carat jumps at magic sizes. Source: GIA.",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds",
+    "#Jewelry",
+    "#LuxuryEducation"
+  ],
+  "tags": [
+    "diamond carat weight",
+    "what is a carat",
+    "carat to grams",
+    "diamond buying guide",
+    "luxury"
+  ],
+  "script": "A one carat diamond weighs just one fifth of a gram. The word carat comes from the carob seed, once used as a trade weight. The United States adopted the modern metric carat in nineteen thirteen. Each carat divides into one hundred points, so a fifty point stone is half a carat. Price rises faster than weight, and stones at or just above magic sizes, like half and one carat, cost more per carat. So a one carat diamond's price starts with one fifth of a gram. Follow DAAS Luxury before you shop for a diamond.",
+  "scenes": [
+    {
+      "text": "One carat = 0.2 grams",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "0.2 g",
+        "label": "one metric carat"
+      }
+    },
+    {
+      "text": "Named after the carob seed",
+      "visual_intent": "origin",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Carob seed",
+          "Trade weight",
+          "Carat"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "US adopted metric carat in 1913",
+      "visual_intent": "date",
+      "visual": {
+        "kind": "number",
+        "value": "1913",
+        "label": "US adopts the metric carat"
+      }
+    },
+    {
+      "text": "1 carat = 100 points",
+      "visual_intent": "points",
+      "visual": {
+        "kind": "number",
+        "value": "100",
+        "label": "points per carat"
+      }
+    },
+    {
+      "text": "50 points = half a carat",
+      "visual_intent": "example",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "50 points",
+          "/ 100",
+          "0.5 carat"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Magic sizes cost more per carat",
+      "visual_intent": "magic sizes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Just below",
+          "points": [
+            "0.48 ct, 0.98 ct",
+            "lower price per carat"
+          ]
+        },
+        "right": {
+          "title": "At or just above",
+          "points": [
+            "0.50 ct, 1.00 ct",
+            "higher price per carat"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Weight first, then the other Cs",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "0.2 g per carat",
+          "100 points per carat",
+          "Price per carat jumps at magic sizes"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.gia.edu/gia-about/4Cs-carat",
+      "title": "GIA: Diamond Carat Weight",
+      "supports": "One carat is equal to 0.2 grams (one fifth of a gram); the name takes its name from the carob seed; the modern metric carat, equal to 0.2 grams, was adopted by the United States in 1913 (nineteen thirteen); just as a dollar is divided into 100 pennies, a carat is divided into 100 points (one hundred points), so a 50 point (fifty point) diamond is 0.50 carat (half a carat).",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://4cs.gia.edu/en-us/blog/nine-things-about-diamond-carat-weight-you-need-to-know/",
+      "title": "GIA 4Cs: Nine things about diamond carat weight you need to know",
+      "supports": "One carat equals 1/5 of a gram (0.20 g, one fifth of a gram); the metric carat is divided into 100 points (one hundred points); carob seeds were used as a weight standard; the trade calls diamonds weighing 0.25 ct, 0.50 ct (half a carat), 0.75 ct, 1.00 ct (one carat) magic sizes, and diamonds at or just above a magic size are generally more expensive per carat; the price difference with weight is not geometric but exponential, so price rises faster than weight.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "diamond carat weight"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-lux-20261208-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Engagement-ring and jewelry gift peak in December; competitor shorts confuse carat with size and skip the magic-size price jump. E4 short-format pilot wave 2.",
+    "hook": "A one carat diamond weighs just one fifth of a gram.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'One carat = 0.2 grams'",
+    "cta": "Follow DAAS Luxury before you shop for a diamond.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A precise number reveal plus a buying insight in under 45 s keeps more viewers to the payoff.",
+    "factors": {
+      "audience_demand": 16,
+      "hook_strength": 18,
+      "retention_potential": 16,
+      "originality": 15,
+      "seo_discoverability": 17,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}
