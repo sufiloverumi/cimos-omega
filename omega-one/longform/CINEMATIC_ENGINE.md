@@ -1,0 +1,73 @@
+# OMEGA Cinematic: long-form engine and pilot programme (2026-12-08)
+
+**Owner decision (coordination 20261208-2330 and owner directive 2026-12-08):**
+- Pilots L1 (Money Systems), L2 (Finance) and L3 (Business) are approved, one per week.
+- Higgsfield is rejected; the build uses original SVG-style vector art, Python, FFmpeg and Kokoro.
+- Joint editorial review (ChatGPT + Claude) is required before any upload.
+- Shorts must stay at 12/day, 48 publish-ready and 24 scripts.
+- $10 shared ceiling, $0 incremental metered.
+
+## Engine (src/cimos_control/cinema/)
+| Module | What it does |
+|---|---|
+| character.py | Original stick-figure characters with a locked style per channel: Ledge (Money Systems, green visor), Penn (Finance, glasses), Tally (Business, tie). 12-pose library, eased pose-to-pose animation, idle breathing and blinking, talking mouth and gesture sway |
+| props.py | 11 animated explainer props: title, number (count-up), equation (term reveal), bars (grow), waterfall, DSCR gauge (needle sweep), building, checklist, compare, warning, flow |
+| storyboard.py | Single source of truth: scene texts are the narration. Gates: 60–130 scenes, 1,100–1,550 words, 7.5–9.6 min, chapters, 2+ sources, tier-C disclaimer, no promise language, title ≤ 70, thumbnail claim ≤ 4 words |
+| render.py | 1920x1080, 30 fps, H.264. Python frames piped to one FFmpeg process; static layers cached per scene; fade/wipe transitions; burned captions; progress bar |
+| production.py | Per-scene Kokoro narration (exact timing, resumable after a crash); in-repo music bed; thumbnail 1280x720; long-form QA gate; CLI |
+| .github/workflows/omega-longform.yml | Produce-only review build: no secrets, no publishing. Shorts-protection guard (pauses unless Shorts ≥ 40 publish-ready and ≥ 12 scripts); one bounded retry that resumes; artifact kept 30 days |
+
+**QA gate:**
+- Video: 1920x1080, h264, 30 fps.
+- Visual: no black > 0.5 s; no freeze > 2 s at −60 dB (same standard as Shorts).
+- Duration: 7:30–9:58.
+- Audio: loudness −16.5 to −13.5 LUFS; true peak ≤ −1 dBTP; no silence > 1.5 s (narrated render).
+
+## Test results (2026-12-08, this session; 2-vCPU sandbox)
+- Unit tests: 9 passed (tests/test_cinema.py), including crash-and-resume of narration and a 2-scene render that passes the video gate.
+- **Full L1 feasibility render** (95 scenes, estimated timing, music only, no narration; Kokoro is not installable in the sandbox):
+
+| Measure | Result |
+|---|---|
+| Duration | 8:58 (16,126 frames) |
+| Render | 148.8 s (108 fps) |
+| End to end | 230.9 s wall, 370 CPU-s |
+| Peak memory | 2.26 GB |
+| File size | 32.4 MB |
+| QA video gates | PASS: 1920x1080, h264, 30 fps, 0 black, 0 frozen |
+| Music loudness | −15.8 LUFS, TP −5.9 |
+
+- **Defects found and fixed during testing:**
+  1. Frozen-frame failures during scene holds; fixed with talking motion and gesture sway, then 0 freezes.
+  2. Limbs mirrored, so "point" aimed away from the prop; facing logic fixed, verified on the character sheet.
+  3. Shrug, worried and calculate poses were unreadable; redrawn.
+  4. Compare-card numbers were too small; enlarged.
+  5. Flow labels shrank and collided with arrows; now wrapped.
+  6. The thumbnail number overflowed the frame; layout redone.
+  7. The title implied a real event; changed to a method-first title.
+
+## Cost: estimated vs actual
+| Item | Estimate (review 2026-12-08) | Actual so far |
+|---|---|---|
+| Actions minutes per video | 20–35 | Sandbox render: 4 min end to end (no narration). Narrated Actions run: UNKNOWN until the first run; projection 10–20 min including Kokoro for about 9 min of speech |
+| Storage per video | 150–300 MB | 32 MB (feasibility); the narrated file is expected under 60 MB |
+| Metered spend | $0 | $0 (no metered API; public-repo Actions; no new services) |
+
+## Roadmap
+| Milestone | Date | Done when |
+|---|---|---|
+| M1 Engine + L1 storyboard + feasibility render | Dec 8 | DONE (this PR) |
+| M2 L1 narrated render in Actions (omega-longform.yml) | Dec 9 | Artifact with QA PASS on all gates, including loudness and silence |
+| M3 Joint editorial review of L1 (ChatGPT + Claude) | Dec 9–10 | Both reviewers tick STORYBOARD.md's checklist; fixes merged |
+| M4 L1 upload (owner-approved route; Buffer regularVideo or manual) | Dec 10–11 | YouTube ID recorded; chapters and description verified by readback |
+| M5 L2 Finance (Penn) storyboard + render | Dec 15 | Same gates |
+| M6 L3 Business (Tally) storyboard + render | Dec 22 | Same gates |
+| M7 Verdict | about Jan 5 | 7-day gates per pilot: AVD ≥ 2:30, avg % viewed ≥ 30%, ≥ 1 watch hour per 10 views (continue if ≥ 2 of 3) |
+
+## Blockers and decisions
+- **Upload route (decision needed before M4):**
+  - The Shorts publisher is hard-wired to `type: short`, and Buffer's API supports `type: regularVideo`.
+  - Adding a long-form branch to the publisher changes a publishing route, so it needs owner approval.
+  - The alternative is a manual Studio upload of the reviewed file (about 5 min).
+- **Chapters:** the timestamps are only final after the narrated render (exact durations). The description is regenerated from them.
+- **Kokoro sandbox limit:** narration only runs in Actions; local renders are feasibility-only by design.
