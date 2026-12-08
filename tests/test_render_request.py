@@ -432,3 +432,18 @@ def test_plan_says_when_to_render_and_when_to_write_scripts():
     assert p["script_target"] == 24 and isinstance(p["write_scripts"], bool)
     nothing = rr.plan(led, _scheduled(led), queue="omega-one/does-not-exist.json")
     assert nothing["file_render"] is False and nothing["write_scripts"] is True   # no scripts: write, don't render
+
+
+def test_script_batch_round_robin_lowest_first():
+    from cimos_control import render_request as rr
+    need = {"DAAS-BUSINESS": 4, "DAAS-FACTS": 4, "DAAS-FINANCE": 4, "DAAS-LUXURY": 3, "DAAS-TECH": 3, "MONEY-SYSTEMS": 4}
+    scripts = {"DAAS-LUXURY": 1, "DAAS-TECH": 1}
+    inv = {"DAAS-BUSINESS": 9, "DAAS-FACTS": 9, "DAAS-FINANCE": 9, "DAAS-LUXURY": 8, "DAAS-TECH": 9, "MONEY-SYSTEMS": 9}
+    order, batch = rr.script_batch(need, scripts, inv)
+    assert order[:4] == ["DAAS-BUSINESS", "DAAS-FACTS", "DAAS-FINANCE", "MONEY-SYSTEMS"]  # 0 scripts first
+    assert sum(batch.values()) == 12 and set(batch.values()) == {2}
+    order2, batch2 = rr.script_batch({k: v - batch.get(k, 0) for k, v in need.items()}, scripts, inv)
+    assert sum(batch2.values()) == 10                                 # second run finishes the 22-script shortfall
+    _, small = rr.script_batch({"DAAS-TECH": 1, "DAAS-FACTS": 3}, {"DAAS-TECH": 3, "DAAS-FACTS": 1}, {}, limit=3)
+    assert small == {"DAAS-FACTS": 2, "DAAS-TECH": 1}
+    assert rr.script_batch({c: 0 for c in need}, {}, {}) == ([], {})
