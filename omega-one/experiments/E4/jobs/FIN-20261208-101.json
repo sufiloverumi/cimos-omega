@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261208-101",
+  "channel_key": "DAAS-FINANCE",
+  "format": "short_30_45",
+  "title": "BNPL Loans: Four Payments, Often With Late Fees",
+  "description": "BNPL loans explained: the common pay later version splits a purchase into four payments every two weeks, often interest free, but most charge late fees. Sources: Consumer Financial Protection Bureau. Education only, not investment advice.",
+  "hashtags": [
+    "#DAASFinance",
+    "#BNPL",
+    "#PersonalFinance",
+    "#HolidaySpending"
+  ],
+  "tags": [
+    "bnpl loans",
+    "bnpl late fees",
+    "pay in four",
+    "holiday shopping money",
+    "personal finance"
+  ],
+  "script": "A BNPL loan splits a purchase into four payments, and missing one can cost you a late fee. The CFPB describes the common version as four interest free payments, due every two weeks. The first payment may be due at checkout or two weeks later. Many of these loans charge no interest, but most charge late fees for missed payments. Each new purchase may also come with a check of your creditworthiness. This is education, not investment advice. Before checkout, put all four payment dates on your calendar. Follow DAAS Finance for smarter holiday spending.",
+  "scenes": [
+    {
+      "text": "Pay later loans: four payments",
+      "visual_intent": "hook split purchase",
+      "visual": {
+        "kind": "number",
+        "value": "4",
+        "label": "payments, often interest free"
+      }
+    },
+    {
+      "text": "Due every two weeks",
+      "visual_intent": "schedule flow",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Payment 1",
+          "+2 weeks",
+          "+2 weeks",
+          "+2 weeks"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "First payment: at checkout or in two weeks",
+      "visual_intent": "first payment compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Option A",
+          "points": [
+            "due at checkout"
+          ]
+        },
+        "right": {
+          "title": "Option B",
+          "points": [
+            "due in two weeks"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Often no interest, but late fees",
+      "visual_intent": "fees compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Interest",
+          "points": [
+            "often none"
+          ]
+        },
+        "right": {
+          "title": "Missed payment",
+          "points": [
+            "late fee likely"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Each purchase may check your credit",
+      "visual_intent": "credit check",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "New purchase",
+          "Creditworthiness may be checked"
+        ]
+      }
+    },
+    {
+      "text": "Education only, not advice",
+      "visual_intent": "disclaimer",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Education only",
+          "Not investment advice"
+        ]
+      }
+    },
+    {
+      "text": "Put all four dates on your calendar",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Date 1",
+          "Date 2",
+          "Date 3",
+          "Date 4"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2119/",
+      "title": "CFPB: What is a Buy Now, Pay Later (BNPL) loan?",
+      "supports": "A BNPL (pay later) loan is a type of installment loan that typically allows you to purchase something immediately with little or no initial payment and split the cost of the product into four interest-free biweekly payments (four payments, due every two weeks); the first payment may be due at checkout or may be due in two weeks; each time you initiate a purchase with a BNPL loan your creditworthiness may be evaluated; while many BNPL loans don't charge interest, most do charge late fees for missed payments.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_BNPL-frequently-asked-questions.pdf",
+      "title": "CFPB: Buy Now, Pay Later frequently asked questions (Regulation Z)",
+      "supports": "Pay-in-four BNPL products offer four installments (one down payment and three additional payments thereafter), due every two weeks (four payments, every two weeks), and do not incur interest or other finance charges; often BNPL products charge late fees for missed payments.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "bnpl late fees"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-fin-20261208-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Holiday shopping peak; BNPL questions spike in December and competitor shorts promote providers instead of explaining the fee risk. E4 short-format pilot wave 2.",
+    "hook": "A BNPL loan splits a purchase into four payments, and missing one can cost you a late fee.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Pay later loans: four payments'",
+    "cta": "Follow DAAS Finance for smarter holiday spending.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A seasonal money rule with a clear schedule keeps more viewers to the payoff in under 45 s.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 18,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 15,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

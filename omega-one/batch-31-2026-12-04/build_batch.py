@@ -38,6 +38,9 @@ PREFIX = {"DAAS-LUXURY": "LUX", "DAAS-TECH": "TEC", "DAAS-FINANCE": "FIN", "DAAS
           "DAAS-FACTS": "FAC"}
 WORDS = {k: (130, 134 if k == "MONEY-SYSTEMS" else 138) for k in ORDER}
 EVIDENCE = ROOT / "omega-one/policy/editorial_evidence.json"
+# the measured-winner quota is checked against the findings the batch was written for (frozen at its merge), so a
+# later growth report with a new winner cannot invalidate an already-built batch
+FINDINGS = HERE / "growth_findings_at_build.json"
 
 
 def intelligence(job: dict, s: dict) -> dict:
@@ -115,7 +118,7 @@ def build() -> tuple[dict[str, dict], dict, dict, list[str], list[dict]]:
     # growth mode: per-job hook/title/CTA lint, batch sameness checks, and the measured-winner quota
     g = gr.lint_batch(list(jobs.values()))
     problems += [f"{c}: GROWTH {w}" for c, ws in g["jobs"].items() for w in ws] + [f"BATCH: GROWTH {w}" for w in g["batch"]]
-    findings = json.loads((ROOT / "omega-one/growth_findings.json").read_text(encoding="utf-8"))["findings"]
+    findings = json.loads(FINDINGS.read_text(encoding="utf-8"))["findings"]
     problems += [f"BATCH: {x}" for x in gr.check_plan(list(jobs.values()), gr.plan_batch(findings, per_channel=2))]
     for k in ORDER:
         if len([j for j in jobs.values() if j["channel_key"] == k]) != 2:

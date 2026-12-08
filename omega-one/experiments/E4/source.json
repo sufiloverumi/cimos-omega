@@ -877,6 +877,832 @@
       ],
       "rationale": "Buyers see 'chronometer' on dials without knowing the test; most explainers are long-form. A rare-number hook plus the exact tolerance fits under 45 s. E4 short-format pilot.",
       "hypothesis": "A scarcity-number hook in a 40 s format earns more 72 h views than the 55 s format."
+    },
+    {
+      "content_id": "FAC-20261208-101",
+      "channel_key": "DAAS-FACTS",
+      "created": "2026-12-08",
+      "title": "Why Onions Make You Cry: An Enzyme Makes a Gas",
+      "script": "Cutting an onion releases a gas that makes your eyes flush with tears. The knife frees an enzyme called lachrymatory factor synthase. It turns the onion's sulfur compounds into sulfenic acid. That unstable acid rearranges into a gas, syn propanethial S oxide. The gas drifts up to your eyes, and your tear glands wash it away. Scientists once blamed a different enzyme, alliinase, until a 2002 study found this one. So every onion you cut releases that gas, and your eyes answer with tears. Follow DAAS Facts for the chemistry in your kitchen.",
+      "scenes": [
+        {
+          "text": "Cutting an onion releases a tear gas",
+          "visual_intent": "hook onion to tears",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Cut onion",
+              "Gas released",
+              "Eyes water"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Broken cells free an enzyme",
+          "visual_intent": "enzyme release",
+          "visual": {
+            "kind": "number",
+            "value": "LFS",
+            "label": "lachrymatory factor synthase"
+          }
+        },
+        {
+          "text": "Sulfur compounds become sulfenic acid",
+          "visual_intent": "reaction step 1",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Amino acid sulfoxides",
+              "enzyme",
+              "Sulfenic acid"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The acid rearranges into a gas",
+          "visual_intent": "reaction step 2",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Sulfenic acid",
+              "rearranges",
+              "syn-propanethial-S-oxide"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The gas reaches your eyes",
+          "visual_intent": "gas to eye path",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Gas drifts up",
+              "Touches the eye",
+              "Tear glands flush it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Old suspect: alliinase. New culprit found 2002",
+          "visual_intent": "discovery compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Old view",
+              "points": [
+                "alliinase"
+              ]
+            },
+            "right": {
+              "title": "Since 2002",
+              "points": [
+                "lachrymatory factor synthase"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Every cut, same gas, same tears",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Enzyme makes the gas",
+              "Gas reaches the eye",
+              "Tears wash it out"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+          "title": "Library of Congress Everyday Mysteries: Why does chopping an onion make you cry?",
+          "supports": "Onions produce the chemical irritant syn-Propanethial-S-oxide, which stimulates the eyes' lachrymal glands so they release tears; scientists used to blame the enzyme alliinase, but lachrymatory-factor synthase, a previously undiscovered enzyme, is the culprit (Imai et al, 2002); lachrymatory-factor synthase is released when we cut an onion and converts the amino acid sulfoxides of the onion into sulfenic acid; the unstable sulfenic acid rearranges itself into syn-Propanethial-S-oxide, which gets into the air and comes in contact with our eyes."
+        },
+        {
+          "url": "https://www.livescience.com/32299-why-does-slicing-onions-make-me-cry.html",
+          "title": "Live Science: Why does slicing onions make me cry?",
+          "supports": "When you slice, dice or crush an onion, the barrier separating its sulfur compounds (cysteine sulfoxides) from the enzyme alliinase is broken; alliinase turns them into sulfenic acid, and the enzyme lachrymatory factor synthase rearranges sulfenic acid into the lachrymatory factor, propanethial S-oxide, a volatile chemical that turns to vapor, reaches your eyes and irritates the nerves in the cornea; your eyes tear up to get rid of the irritant."
+        }
+      ],
+      "primary_query": "why do onions make you cry",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Chemistry",
+        "#Cooking"
+      ],
+      "tags": [
+        "why do onions make you cry",
+        "onion tears",
+        "onion chemistry",
+        "kitchen science",
+        "science facts"
+      ],
+      "description": "Why onions make you cry: cutting frees an enzyme that turns sulfur compounds into a gas that reaches your eyes and triggers tears. Source: Library of Congress.",
+      "factors": [
+        17,
+        17,
+        16,
+        14,
+        18,
+        14,
+        18
+      ],
+      "rationale": "Evergreen top kitchen-science query; most short answers name 'sulfur' only and skip the enzyme found in 2002. Holiday cooking season. E4 short-format pilot wave 2.",
+      "hypothesis": "A familiar everyday mystery explained step by step in under 45 s holds viewers to the payoff better than the 55 s format."
+    },
+    {
+      "content_id": "TEC-20261208-101",
+      "channel_key": "DAAS-TECH",
+      "created": "2026-12-08",
+      "title": "USB-C Is Now the Law in the EU, Laptops Included",
+      "script": "In the EU, new phones must charge through USB-C. Since December twenty eighth, twenty twenty four, the rule has covered phones, tablets, cameras, headphones, earbuds, game consoles, speakers, e-readers, keyboards and mice sold there. Laptops joined on April twenty eighth, twenty twenty six. Shoppers can also buy a new device without a charger in the box. The European Commission estimates that saves at least two hundred fifty million euros a year on chargers nobody needed. One port, one cable, fewer drawers of old plugs. Follow DAAS Tech for the rules shaping the gadgets you buy.",
+      "scenes": [
+        {
+          "text": "EU phones: USB-C only",
+          "visual_intent": "hook law card",
+          "visual": {
+            "kind": "number",
+            "value": "USB-C",
+            "label": "required in the EU"
+          }
+        },
+        {
+          "text": "Since 28 December 2024",
+          "visual_intent": "date card",
+          "visual": {
+            "kind": "number",
+            "value": "28 Dec 2024",
+            "label": "rule applies"
+          }
+        },
+        {
+          "text": "Phones, tablets, cameras, earbuds and more",
+          "visual_intent": "device list",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Phones and tablets",
+              "Cameras and headphones",
+              "Consoles, speakers, e-readers",
+              "Keyboards and mice"
+            ]
+          }
+        },
+        {
+          "text": "Laptops joined 28 April 2026",
+          "visual_intent": "laptop date",
+          "visual": {
+            "kind": "number",
+            "value": "28 Apr 2026",
+            "label": "laptops included"
+          }
+        },
+        {
+          "text": "Device sold without a charger",
+          "visual_intent": "unbundling compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "charger in every box"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "box without a charger available"
+              ]
+            }
+          }
+        },
+        {
+          "text": "At least EUR 250 million saved a year",
+          "visual_intent": "savings number",
+          "visual": {
+            "kind": "number",
+            "value": "EUR 250M+",
+            "label": "saved per year (EC estimate)"
+          }
+        },
+        {
+          "text": "One port, one cable",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "One port",
+              "One cable",
+              "Fewer old plugs"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://commission.europa.eu/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en",
+          "title": "European Commission: EU common charger rules: Power all your devices with a single charger",
+          "supports": "From 28 December 2024 (December twenty eighth, twenty twenty four) the rules apply to mobile phones, tablets, digital cameras, headphones, headsets, videogame consoles, portable speakers, e-readers, keyboards, mice, portable navigation systems and earbuds sold in the EU; from 28 April 2026 (April twenty eighth, twenty twenty six) they also apply to laptops; you can now buy new electronic devices without a charger; consumers save approximately 250 million euros (two hundred fifty million euros) a year on unnecessary charger purchases."
+        },
+        {
+          "url": "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en",
+          "title": "European Commission DG GROW: One common charging solution for all",
+          "supports": "USB-C requirements apply to handheld mobile phones, tablets, digital cameras, headphones, headsets, portable speakers, handheld videogame consoles, e-readers, earbuds, keyboards, mice and portable navigation systems since 28 December 2024, and to laptops since 28 April 2026 (Directive (EU) 2022/2380); consumers can purchase a new electronic device without a new charger; consumers save at least 250 million euros (two hundred fifty million euros) a year on unnecessary charger purchases."
+        }
+      ],
+      "primary_query": "eu usb c law",
+      "hashtags": [
+        "#DAASTech",
+        "#USBC",
+        "#TechNews",
+        "#Gadgets"
+      ],
+      "tags": [
+        "eu usb c law",
+        "common charger",
+        "usb c laptops",
+        "eu charger rule",
+        "tech explained"
+      ],
+      "description": "EU USB-C law explained: since 28 December 2024 phones, tablets, earbuds and more sold in the EU must charge via USB-C, and laptops since 28 April 2026. Source: European Commission.",
+      "factors": [
+        17,
+        17,
+        16,
+        14,
+        17,
+        14,
+        18
+      ],
+      "rationale": "Laptop phase took effect in 2026 and gift season raises charger questions; competitor shorts still describe it as 'coming soon'. E4 short-format pilot wave 2.",
+      "hypothesis": "A dated rule with a concrete device list lands in under 45 s and keeps more viewers to the payoff."
+    },
+    {
+      "content_id": "FIN-20261208-101",
+      "channel_key": "DAAS-FINANCE",
+      "created": "2026-12-08",
+      "title": "BNPL Loans: Four Payments, Often With Late Fees",
+      "script": "A BNPL loan splits a purchase into four payments, and missing one can cost you a late fee. The CFPB describes the common version as four interest free payments, due every two weeks. The first payment may be due at checkout or two weeks later. Many of these loans charge no interest, but most charge late fees for missed payments. Each new purchase may also come with a check of your creditworthiness. This is education, not investment advice. Before checkout, put all four payment dates on your calendar. Follow DAAS Finance for smarter holiday spending.",
+      "scenes": [
+        {
+          "text": "Pay later loans: four payments",
+          "visual_intent": "hook split purchase",
+          "visual": {
+            "kind": "number",
+            "value": "4",
+            "label": "payments, often interest free"
+          }
+        },
+        {
+          "text": "Due every two weeks",
+          "visual_intent": "schedule flow",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Payment 1",
+              "+2 weeks",
+              "+2 weeks",
+              "+2 weeks"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "First payment: at checkout or in two weeks",
+          "visual_intent": "first payment compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Option A",
+              "points": [
+                "due at checkout"
+              ]
+            },
+            "right": {
+              "title": "Option B",
+              "points": [
+                "due in two weeks"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Often no interest, but late fees",
+          "visual_intent": "fees compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Interest",
+              "points": [
+                "often none"
+              ]
+            },
+            "right": {
+              "title": "Missed payment",
+              "points": [
+                "late fee likely"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Each purchase may check your credit",
+          "visual_intent": "credit check",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "New purchase",
+              "Creditworthiness may be checked"
+            ]
+          }
+        },
+        {
+          "text": "Education only, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Education only",
+              "Not investment advice"
+            ]
+          }
+        },
+        {
+          "text": "Put all four dates on your calendar",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Date 1",
+              "Date 2",
+              "Date 3",
+              "Date 4"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-buy-now-pay-later-en-2119/",
+          "title": "CFPB: What is a Buy Now, Pay Later (BNPL) loan?",
+          "supports": "A BNPL (pay later) loan is a type of installment loan that typically allows you to purchase something immediately with little or no initial payment and split the cost of the product into four interest-free biweekly payments (four payments, due every two weeks); the first payment may be due at checkout or may be due in two weeks; each time you initiate a purchase with a BNPL loan your creditworthiness may be evaluated; while many BNPL loans don't charge interest, most do charge late fees for missed payments."
+        },
+        {
+          "url": "https://files.consumerfinance.gov/f/documents/cfpb_BNPL-frequently-asked-questions.pdf",
+          "title": "CFPB: Buy Now, Pay Later frequently asked questions (Regulation Z)",
+          "supports": "Pay-in-four BNPL products offer four installments (one down payment and three additional payments thereafter), due every two weeks (four payments, every two weeks), and do not incur interest or other finance charges; often BNPL products charge late fees for missed payments."
+        }
+      ],
+      "primary_query": "bnpl late fees",
+      "hashtags": [
+        "#DAASFinance",
+        "#BNPL",
+        "#PersonalFinance",
+        "#HolidaySpending"
+      ],
+      "tags": [
+        "bnpl loans",
+        "bnpl late fees",
+        "pay in four",
+        "holiday shopping money",
+        "personal finance"
+      ],
+      "description": "BNPL loans explained: the common pay later version splits a purchase into four payments every two weeks, often interest free, but most charge late fees. Sources: Consumer Financial Protection Bureau. Education only, not investment advice.",
+      "factors": [
+        17,
+        18,
+        16,
+        14,
+        17,
+        15,
+        18
+      ],
+      "rationale": "Holiday shopping peak; BNPL questions spike in December and competitor shorts promote providers instead of explaining the fee risk. E4 short-format pilot wave 2.",
+      "hypothesis": "A seasonal money rule with a clear schedule keeps more viewers to the payoff in under 45 s."
+    },
+    {
+      "content_id": "BIZ-20261208-101",
+      "channel_key": "DAAS-BUSINESS",
+      "created": "2026-12-08",
+      "title": "Hobby or Business? The IRS Weighs 11 Factors",
+      "script": "The IRS weighs eleven factors to decide whether your side income is a hobby or a business. Do you run it in a businesslike way, with complete and accurate books? Do you put in the time and effort to make it profitable? Do you depend on the income? Are early losses normal for a startup, and have you changed methods to improve profit? No one factor matters more than another. Even hobby income gets reported, on Schedule 1, line eight. Follow DAAS Business to set your side gig up like a real business.",
+      "scenes": [
+        {
+          "text": "Hobby or business: 11 IRS factors",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "11",
+            "label": "factors the IRS weighs"
+          }
+        },
+        {
+          "text": "Businesslike, with accurate books",
+          "visual_intent": "factor 1",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Businesslike operation",
+              "Complete, accurate records"
+            ]
+          }
+        },
+        {
+          "text": "Time and effort aimed at profit",
+          "visual_intent": "factor 2",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Time invested",
+              "Effort to profit"
+            ]
+          }
+        },
+        {
+          "text": "Do you depend on the income?",
+          "visual_intent": "factor 3",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Business",
+              "points": [
+                "income you rely on"
+              ]
+            },
+            "right": {
+              "title": "Hobby",
+              "points": [
+                "enjoyment, other income funds it"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Startup losses and changed methods",
+          "visual_intent": "factors 6-7",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Early losses",
+              "Change methods",
+              "Improve profit"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "No single factor decides",
+          "visual_intent": "weighting",
+          "visual": {
+            "kind": "number",
+            "value": "0",
+            "label": "factors that outweigh the rest"
+          }
+        },
+        {
+          "text": "Hobby income: Schedule 1, line 8",
+          "visual_intent": "reporting",
+          "visual": {
+            "kind": "number",
+            "value": "Schedule 1",
+            "label": "line 8 for hobby income"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://irs.gov/newsroom/heres-how-to-tell-the-difference-between-a-hobby-and-a-business-for-tax-purposes",
+          "title": "IRS Tax Tip 2022-57: Here's how to tell the difference between a hobby and a business for tax purposes",
+          "supports": "The IRS lists 11 factors (eleven factors) to consider, including whether the taxpayer carries out the activity in a businesslike manner and maintains complete and accurate books and records, puts time and effort into the activity to show they intend to make it profitable, depends on income from the activity for their livelihood, has losses due to circumstances beyond their control or normal for the startup phase, and changes methods of operation to improve profitability; no one factor is more important than another; taxpayers with hobby income must report it on Schedule 1, Form 1040, line 8 (line eight)."
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/know-the-difference-between-a-hobby-and-a-business",
+          "title": "IRS FS-2022-38: Know the difference between a hobby and a business",
+          "supports": "Factors the IRS considers include whether the activity is conducted like a business with complete and accurate books and records, whether the taxpayer changes methods of operation to improve profitability, whether the activity is a main source of income, whether the taxpayer spends much personal time and effort on it, and whether losses are normal in the startup phase; income from an activity carried on with no intention of making a profit must be reported on Schedule 1 (Form 1040), line 8 (line eight)."
+        }
+      ],
+      "primary_query": "hobby or business irs",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SideHustle",
+        "#SmallBusiness",
+        "#Taxes"
+      ],
+      "tags": [
+        "hobby or business irs",
+        "hobby income",
+        "side hustle taxes",
+        "irs hobby rules",
+        "small business"
+      ],
+      "description": "Hobby or business? The IRS weighs 11 factors, from businesslike books to effort toward profit, and no single factor decides. Hobby income goes on Schedule 1, line 8. Source: IRS.",
+      "factors": [
+        17,
+        17,
+        16,
+        14,
+        17,
+        15,
+        18
+      ],
+      "rationale": "Holiday side-gig and craft-sale season; most shorts give 3 tips, few show that the IRS weighs 11 factors equally. E4 short-format pilot wave 2.",
+      "hypothesis": "A numbered rule plus a self-check in under 45 s keeps more viewers to the payoff."
+    },
+    {
+      "content_id": "MON-20261208-101",
+      "channel_key": "MONEY-SYSTEMS",
+      "created": "2026-12-08",
+      "title": "Mortgage Points: One Point Costs 1% of the Loan",
+      "script": "One mortgage point costs one percent of your loan amount, paid at closing. On a one hundred thousand dollar loan, one point is one thousand dollars. Discount points buy a lower interest rate. The cut depends on the lender, the loan and the market. You can buy fractions, such as half a point for five hundred dollars. This is education, not financial advice. Points can make sense if you plan to keep the loan a long time. So before closing, price every mortgage point as one percent of your loan. Follow The Money Systems before you sign your Loan Estimate.",
+      "scenes": [
+        {
+          "text": "One point costs 1% of the loan",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "1 point = 1%",
+            "label": "of the loan amount"
+          }
+        },
+        {
+          "text": "$100,000 loan: one point is $1,000",
+          "visual_intent": "example",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "$100,000 loan",
+              "x 1%",
+              "$1,000"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Points buy a lower rate",
+          "visual_intent": "trade-off compare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Pay points",
+              "points": [
+                "more at closing",
+                "lower rate"
+              ]
+            },
+            "right": {
+              "title": "No points",
+              "points": [
+                "less at closing",
+                "higher rate"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Rate cut depends on lender, loan, market",
+          "visual_intent": "drivers",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Lender",
+              "Kind of loan",
+              "Mortgage market"
+            ]
+          }
+        },
+        {
+          "text": "Half a point: $500",
+          "visual_intent": "fraction",
+          "visual": {
+            "kind": "number",
+            "value": "0.5 point",
+            "label": "$500 on $100,000"
+          }
+        },
+        {
+          "text": "Keep the loan long? Points can pay off",
+          "visual_intent": "time horizon",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pay points",
+              "Lower payment",
+              "Pays off over time"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Price each point at 1% of the loan",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "1 point = 1% of loan",
+              "Check the Loan Estimate",
+              "Education only"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-discount-points-en-136/",
+          "title": "CFPB: How should I use lender credits and points (also called discount points)?",
+          "supports": "Points are also called discount points; points lower your interest rate in exchange for paying more at closing; one point equals one percent (1%) of the loan amount; one point on a $100,000 (one hundred thousand dollar) loan is one percent of the loan amount, which equals $1,000 (one thousand dollars); you can pay 0.5 points ($500, half a point for five hundred dollars); the amount your interest rate is reduced depends on the specific lender, the kind of loan, and the overall mortgage market; points can be a good choice if you plan to keep your loan for a long time."
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-mortgage-points-en-136/",
+          "title": "CFPB: What are mortgage points?",
+          "supports": "Points, also called discount points, lower your interest rate in exchange for paying more at closing; one point equals one percent (1%) of the loan amount, so one point on a $100,000 (one hundred thousand dollar) loan equals $1,000 (one thousand dollars); you can pay 0.5 points ($500, five hundred dollars); points can be a good choice if you plan to keep your loan for a long time."
+        }
+      ],
+      "computed": [
+        {
+          "expr": "0.01*100000",
+          "states": 1000,
+          "what": "one point on a $100,000 loan"
+        },
+        {
+          "expr": "0.5*0.01*100000",
+          "states": 500,
+          "what": "half a point on a $100,000 loan"
+        }
+      ],
+      "primary_query": "what are mortgage points",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Mortgage",
+        "#HomeBuying",
+        "#PersonalFinance"
+      ],
+      "tags": [
+        "mortgage points",
+        "discount points",
+        "what are mortgage points",
+        "buying down rate",
+        "money systems"
+      ],
+      "description": "Mortgage points explained: one point costs 1% of the loan amount, e.g. $1,000 on a $100,000 loan, and buys a lower rate that depends on lender, loan and market. Sources: Consumer Financial Protection Bureau. Education only.",
+      "factors": [
+        17,
+        18,
+        16,
+        14,
+        17,
+        15,
+        18
+      ],
+      "rationale": "Rate-buydown offers are common in winter home sales; competitor shorts quote rate cuts without the 1%-of-loan cost. E4 short-format pilot wave 2.",
+      "hypothesis": "One number rule with a worked example in under 45 s keeps more viewers to the payoff."
+    },
+    {
+      "content_id": "LUX-20261208-101",
+      "channel_key": "DAAS-LUXURY",
+      "created": "2026-12-08",
+      "title": "Diamond Carat Weight: One Carat Is Only 0.2 Grams",
+      "script": "A one carat diamond weighs just one fifth of a gram. The word carat comes from the carob seed, once used as a trade weight. The United States adopted the modern metric carat in nineteen thirteen. Each carat divides into one hundred points, so a fifty point stone is half a carat. Price rises faster than weight, and stones at or just above magic sizes, like half and one carat, cost more per carat. So a one carat diamond's price starts with one fifth of a gram. Follow DAAS Luxury before you shop for a diamond.",
+      "scenes": [
+        {
+          "text": "One carat = 0.2 grams",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "0.2 g",
+            "label": "one metric carat"
+          }
+        },
+        {
+          "text": "Named after the carob seed",
+          "visual_intent": "origin",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Carob seed",
+              "Trade weight",
+              "Carat"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "US adopted metric carat in 1913",
+          "visual_intent": "date",
+          "visual": {
+            "kind": "number",
+            "value": "1913",
+            "label": "US adopts the metric carat"
+          }
+        },
+        {
+          "text": "1 carat = 100 points",
+          "visual_intent": "points",
+          "visual": {
+            "kind": "number",
+            "value": "100",
+            "label": "points per carat"
+          }
+        },
+        {
+          "text": "50 points = half a carat",
+          "visual_intent": "example",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "50 points",
+              "/ 100",
+              "0.5 carat"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Magic sizes cost more per carat",
+          "visual_intent": "magic sizes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Just below",
+              "points": [
+                "0.48 ct, 0.98 ct",
+                "lower price per carat"
+              ]
+            },
+            "right": {
+              "title": "At or just above",
+              "points": [
+                "0.50 ct, 1.00 ct",
+                "higher price per carat"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Weight first, then the other Cs",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "0.2 g per carat",
+              "100 points per carat",
+              "Price per carat jumps at magic sizes"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gia.edu/gia-about/4Cs-carat",
+          "title": "GIA: Diamond Carat Weight",
+          "supports": "One carat is equal to 0.2 grams (one fifth of a gram); the name takes its name from the carob seed; the modern metric carat, equal to 0.2 grams, was adopted by the United States in 1913 (nineteen thirteen); just as a dollar is divided into 100 pennies, a carat is divided into 100 points (one hundred points), so a 50 point (fifty point) diamond is 0.50 carat (half a carat)."
+        },
+        {
+          "url": "https://4cs.gia.edu/en-us/blog/nine-things-about-diamond-carat-weight-you-need-to-know/",
+          "title": "GIA 4Cs: Nine things about diamond carat weight you need to know",
+          "supports": "One carat equals 1/5 of a gram (0.20 g, one fifth of a gram); the metric carat is divided into 100 points (one hundred points); carob seeds were used as a weight standard; the trade calls diamonds weighing 0.25 ct, 0.50 ct (half a carat), 0.75 ct, 1.00 ct (one carat) magic sizes, and diamonds at or just above a magic size are generally more expensive per carat; the price difference with weight is not geometric but exponential, so price rises faster than weight."
+        }
+      ],
+      "computed": [
+        {
+          "expr": "50/100",
+          "states": 0.5,
+          "what": "a fifty point stone in carats"
+        }
+      ],
+      "primary_query": "diamond carat weight",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Diamonds",
+        "#Jewelry",
+        "#LuxuryEducation"
+      ],
+      "tags": [
+        "diamond carat weight",
+        "what is a carat",
+        "carat to grams",
+        "diamond buying guide",
+        "luxury"
+      ],
+      "description": "Diamond carat weight explained: one carat is 0.2 grams, split into 100 points, named after the carob seed, and price per carat jumps at magic sizes. Source: GIA.",
+      "factors": [
+        16,
+        18,
+        16,
+        15,
+        17,
+        15,
+        18
+      ],
+      "rationale": "Engagement-ring and jewelry gift peak in December; competitor shorts confuse carat with size and skip the magic-size price jump. E4 short-format pilot wave 2.",
+      "hypothesis": "A precise number reveal plus a buying insight in under 45 s keeps more viewers to the payoff."
     }
   ]
 }

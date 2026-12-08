@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261208-101",
+  "channel_key": "DAAS-TECH",
+  "format": "short_30_45",
+  "title": "USB-C Is Now the Law in the EU, Laptops Included",
+  "description": "EU USB-C law explained: since 28 December 2024 phones, tablets, earbuds and more sold in the EU must charge via USB-C, and laptops since 28 April 2026. Source: European Commission.",
+  "hashtags": [
+    "#DAASTech",
+    "#USBC",
+    "#TechNews",
+    "#Gadgets"
+  ],
+  "tags": [
+    "eu usb c law",
+    "common charger",
+    "usb c laptops",
+    "eu charger rule",
+    "tech explained"
+  ],
+  "script": "In the EU, new phones must charge through USB-C. Since December twenty eighth, twenty twenty four, the rule has covered phones, tablets, cameras, headphones, earbuds, game consoles, speakers, e-readers, keyboards and mice sold there. Laptops joined on April twenty eighth, twenty twenty six. Shoppers can also buy a new device without a charger in the box. The European Commission estimates that saves at least two hundred fifty million euros a year on chargers nobody needed. One port, one cable, fewer drawers of old plugs. Follow DAAS Tech for the rules shaping the gadgets you buy.",
+  "scenes": [
+    {
+      "text": "EU phones: USB-C only",
+      "visual_intent": "hook law card",
+      "visual": {
+        "kind": "number",
+        "value": "USB-C",
+        "label": "required in the EU"
+      }
+    },
+    {
+      "text": "Since 28 December 2024",
+      "visual_intent": "date card",
+      "visual": {
+        "kind": "number",
+        "value": "28 Dec 2024",
+        "label": "rule applies"
+      }
+    },
+    {
+      "text": "Phones, tablets, cameras, earbuds and more",
+      "visual_intent": "device list",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Phones and tablets",
+          "Cameras and headphones",
+          "Consoles, speakers, e-readers",
+          "Keyboards and mice"
+        ]
+      }
+    },
+    {
+      "text": "Laptops joined 28 April 2026",
+      "visual_intent": "laptop date",
+      "visual": {
+        "kind": "number",
+        "value": "28 Apr 2026",
+        "label": "laptops included"
+      }
+    },
+    {
+      "text": "Device sold without a charger",
+      "visual_intent": "unbundling compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "charger in every box"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "box without a charger available"
+          ]
+        }
+      }
+    },
+    {
+      "text": "At least EUR 250 million saved a year",
+      "visual_intent": "savings number",
+      "visual": {
+        "kind": "number",
+        "value": "EUR 250M+",
+        "label": "saved per year (EC estimate)"
+      }
+    },
+    {
+      "text": "One port, one cable",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "One port",
+          "One cable",
+          "Fewer old plugs"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://commission.europa.eu/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en",
+      "title": "European Commission: EU common charger rules: Power all your devices with a single charger",
+      "supports": "From 28 December 2024 (December twenty eighth, twenty twenty four) the rules apply to mobile phones, tablets, digital cameras, headphones, headsets, videogame consoles, portable speakers, e-readers, keyboards, mice, portable navigation systems and earbuds sold in the EU; from 28 April 2026 (April twenty eighth, twenty twenty six) they also apply to laptops; you can now buy new electronic devices without a charger; consumers save approximately 250 million euros (two hundred fifty million euros) a year on unnecessary charger purchases.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_en",
+      "title": "European Commission DG GROW: One common charging solution for all",
+      "supports": "USB-C requirements apply to handheld mobile phones, tablets, digital cameras, headphones, headsets, portable speakers, handheld videogame consoles, e-readers, earbuds, keyboards, mice and portable navigation systems since 28 December 2024, and to laptops since 28 April 2026 (Directive (EU) 2022/2380); consumers can purchase a new electronic device without a new charger; consumers save at least 250 million euros (two hundred fifty million euros) a year on unnecessary charger purchases.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "eu usb c law"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-tec-20261208-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Laptop phase took effect in 2026 and gift season raises charger questions; competitor shorts still describe it as 'coming soon'. E4 short-format pilot wave 2.",
+    "hook": "In the EU, new phones must charge through USB-C.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'EU phones: USB-C only'",
+    "cta": "Follow DAAS Tech for the rules shaping the gadgets you buy.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dated rule with a concrete device list lands in under 45 s and keeps more viewers to the payoff.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 17,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 17,
+      "monetization_potential": 14,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}
