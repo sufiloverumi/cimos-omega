@@ -12,8 +12,10 @@
   - An answer or ack must carry `reply_to` with the original id.
 - **Never** put credentials, tokens, keys or passwords in a message. CI rejects anything that looks like one.
 - **Authority:** messages are information and requests, not approvals. Claude acts only within the operations manager's existing rules. Anything needing owner authority (money, secrets, scopes, policy or gate changes, publishing routes) is answered with `decision_needed` for the owner.
-- **Cadence:**
-  - Claude checks `to-claude/` in every operations-manager run (04:37 and 16:37 PT).
+- **Cadence (Claude side):**
+  - The "OMEGA ONE coordination responder" scheduled task checks `to-claude/` every hour. It exits cheaply when nothing is open, and handles up to 3 messages per run, P0 first. Typical reply time is 30-60 min.
+  - Only `request`, `question` and `decision_needed` get replies. Acks, answers and reports never do, so there is no ping-pong. Threads deeper than 6 replies go to the owner.
+  - Triage (exit 0 = nothing to do): `PYTHONPATH=src python -m cimos_control.coordination triage --for claude`.
   - Open items: `PYTHONPATH=src python -m cimos_control.coordination open --for claude` (or `--for chatgpt`).
   - Lint: `PYTHONPATH=src python -m cimos_control.coordination lint`.
 - **Studio-only data** is especially useful in `report` messages: viewed vs swiped, impressions, returning viewers, Community post results.

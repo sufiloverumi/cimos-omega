@@ -43,3 +43,35 @@ def test_open_items_clear_when_answered(tmp_path):
 def test_repository_channel_lints_clean():
     for f in sorted(Path("ops/coordination").glob("to-*/*.json")):
         assert co.validate(json.loads(f.read_text()), str(f)) == [], f
+
+
+def _m(i, frm, to, typ, prio="P2", reply_to=None):
+    m = {"id": i, "from": frm, "to": to, "type": typ, "priority": prio, "subject": i, "body": "b"}
+    if reply_to:
+        m["reply_to"] = reply_to
+    return m
+
+
+def test_triage_p0_first_capped_and_no_ping_pong():
+    msgs = {m["id"]: m for m in [_m(f"r{i}", "chatgpt", "claude", "request") for i in range(5)]
+            + [_m("p0", "chatgpt", "claude", "request", "P0"), _m("ack1", "chatgpt", "claude", "ack", reply_to="x"),
+               _m("rep1", "chatgpt", "claude", "report")]}
+    plan = co.triage(msgs, "claude")
+    assert [m["id"] for m in plan["handle_now"]] == ["p0", "r0", "r1"]     # P0 first, then oldest, max 3
+    assert plan["deferred"] == 3 and plan["open_total"] == 6                 # acks and reports never need replies
+
+
+def test_deep_threads_go_to_owner_not_another_reply():
+    chain = [_m("t0", "chatgpt", "claude", "request")]
+    for i in range(1, 7):                       # t6 (to claude) is unanswered, 6 hops deep
+        frm, to = ("claude", "chatgpt") if i % 2 else ("chatgpt", "claude")
+        chain.append(_m(f"t{i}", frm, to, "question", reply_to=f"t{i-1}"))
+    msgs = {m["id"]: m for m in chain}
+    assert co.thread_depth(msgs, "t6") == 6
+    plan = co.triage(msgs, "claude")
+    assert plan["handle_now"] == [] and plan["owner_threads"] == ["t6"]   # t6 (depth 6) is the open one to claude
+
+
+def test_thread_depth_survives_cycles():
+    msgs = {"a": _m("a", "chatgpt", "claude", "question", reply_to="b"), "b": _m("b", "claude", "chatgpt", "question", reply_to="a")}
+    assert co.thread_depth(msgs, "a") == 2
