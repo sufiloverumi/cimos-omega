@@ -1,22 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-08T14:29:02Z",
+  "generated_at": "2026-12-08T14:29:06Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "4c4e99e972e7199b10727a47c50ec168ca199ff3",
+    "ledger_parent_commit": "5e70e3d4d1dc90e5fa6df1cf3836f25c23f77acc",
     "production_ledger_sha256": "6233f6ed56c3f76319c6fc5e459a36e0e6b08a7752ec702cb363eaedd0aeccdc",
-    "publish_ledger_sha256": "1e1738cde07a3ccb1204ac0955151e69db83ce8e3b9aa5adadcc014cd91a588a"
+    "publish_ledger_sha256": "64bba64d393056e1ff7eb478922363984c5b8a6d2a99f5f8aec778d37f401e83"
   },
   "counts": {
     "DELIVERED": 2,
     "PLANNED": 25,
     "PUBLISHED": 71,
     "RETIRED": 8,
-    "SCHEDULED": 49,
-    "SCHEDULING": 1
+    "SCHEDULED": 50
   },
   "unpublished_reserve_by_channel": {
-    "DAAS-LUXURY": 1,
     "MONEY-SYSTEMS": 1,
     "DAAS-TECH": 1
   },
@@ -1427,15 +1425,16 @@
     {
       "content_id": "LUX-20261208-101",
       "channel_key": "DAAS-LUXURY",
-      "stage": "SCHEDULING",
+      "stage": "SCHEDULED",
       "run_id": "48065675647",
       "media_sha256": "f5d24c5ee343a3a1488cdbb1478893d84aaddf441102ff8ffd0a91b8c2a1d52a",
       "produced_at": "2026-12-08T13:12:07+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-08T14:26:41.373779+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261208-101/f5d24c5ee343/video.mp4",
+      "buffer_post_id": "6b1814319dfa47e966cf83ee",
       "due_at": "2026-12-12T11:00:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
       "content_id": "TEC-20261120-001",
