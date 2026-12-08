@@ -1,0 +1,125 @@
+# OMEGA Cinematic long-form pilots (owner-approved 2026-12-08: L1 Money Systems, L2 Finance, L3 Business; 1 per week).
+# PRODUCE ONLY: no secrets, no R2, no Buffer, no publishing. Output is an artifact for joint editorial review
+# (ChatGPT + Claude) before any upload. Trigger: a push to main adding ops/longform-requests/<id>.json
+# = {"request_id", "story": "omega-one/longform/<id>/story.json"}.
+# Shorts protection: the job pauses (succeeds without rendering) unless Shorts inventory >= 40 publish-ready and >= 12
+# unrendered scripts, per render_request plan on the omega-ledger branch.
+name: OMEGA Long-form (produce only, review gate)
+on:
+  push:
+    branches: [main]
+    paths: ['ops/longform-requests/*.json']
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'path to story.json'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: omega-longform
+  cancel-in-progress: false
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+      CIMOS_KOKORO_MODEL_PATH: kokoro-v1.0.onnx
+      CIMOS_KOKORO_VOICES_PATH: voices-v1.0.bin
+      KOKORO_ONNX_SHA256: ${{ vars.KOKORO_ONNX_SHA256 || 'beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a' }}
+      KOKORO_VOICES_SHA256: ${{ vars.KOKORO_VOICES_SHA256 || 'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Which story
+        id: req
+        shell: bash
+        env:
+          INPUT_STORY: ${{ github.event.inputs.story }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_STORY:-}" ]; then story="$INPUT_STORY"; else
+            f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'ops/longform-requests/*.json' | head -1)
+            [ -n "$f" ] || { echo "no new request file"; echo "story=" >> "$GITHUB_OUTPUT"; exit 0; }
+            story=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['story'])" "$f"); fi
+          case "$story" in omega-one/longform/*/story.json) ;; *) echo "story path not allowed: $story"; exit 1;; esac
+          echo "story=$story" >> "$GITHUB_OUTPUT"
+      - name: Shorts protection guard (pause the pilot if Shorts are short)
+        id: guard
+        if: steps.req.outputs.story != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -q -e .
+          for f in production_ledger publish_ledger; do
+            curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/omega-ledger/$f.json" -o /tmp/$f.json; done
+          python -m cimos_control.render_request plan --ledger /tmp/production_ledger.json --publish-ledger /tmp/publish_ledger.json > /tmp/plan.json
+          ok=$(python -c "import json; p=json.load(open('/tmp/plan.json')); print('yes' if p['inventory_total']>=40 and p['unrendered_total']>=12 else 'no')")
+          python -c "import json; p=json.load(open('/tmp/plan.json')); print('Shorts inventory', p['inventory_total'], '/48, scripts', p['unrendered_total'], '/24')" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          [ "$ok" = yes ] || echo "PAUSED_SHORTS_PRIORITY: long-form waits until Shorts stock recovers" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Validate storyboard
+        if: steps.guard.outputs.ok == 'yes'
+        run: python -m cimos_control.cinema validate --story "${{ steps.req.outputs.story }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Runner image identity
+        if: steps.guard.outputs.ok == 'yes'
+        id: img
+        shell: bash
+        run: echo "v=${ImageOS:-unknown}-${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.guard.outputs.ok == 'yes'
+        with:
+          path: ~/ffmpeg-debs
+          key: ffmpeg-debs-${{ steps.img.outputs.v }}
+      - uses: actions/cache@v4
+        if: steps.guard.outputs.ok == 'yes'
+        id: kcache
+        with:
+          path: |
+            kokoro-v1.0.onnx
+            voices-v1.0.bin
+          key: kokoro-${{ env.KOKORO_ONNX_SHA256 }}-${{ env.KOKORO_VOICES_SHA256 }}
+      - name: Install runtime (same pins as the Shorts render)
+        if: steps.guard.outputs.ok == 'yes'
+        shell: bash
+        env:
+          CACHE_HIT: ${{ steps.kcache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          bash ops/ci/install_ffmpeg.sh
+          python -m pip install -e . kokoro-onnx==0.6.1 soundfile==0.14.0
+          if [ "${CACHE_HIT:-}" != "true" ]; then
+            curl -fL --retry 3 -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+            curl -fL --retry 3 -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          fi
+          printf '%s  kokoro-v1.0.onnx\n%s  voices-v1.0.bin\n' "$KOKORO_ONNX_SHA256" "$KOKORO_VOICES_SHA256" | sha256sum -c
+          python -c "from cimos_control import narrate; p=narrate.preflight(); print(p or 'KOKORO_READY'); raise SystemExit(1 if p else 0)"
+      - name: Produce (narration per scene, render, music, thumbnail, QA); one bounded retry resumes finished scenes
+        if: steps.guard.outputs.ok == 'yes'
+        shell: bash
+        run: |
+          set -uo pipefail
+          t0=$(date +%s)
+          python -m cimos_control.cinema produce --story "${{ steps.req.outputs.story }}" --out out || {
+            echo "first attempt failed; retrying once (finished scenes are reused)"; python -m cimos_control.cinema produce --story "${{ steps.req.outputs.story }}" --out out; }
+          rc=$?
+          echo "wall_seconds=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_STEP_SUMMARY"
+          python -c "import json; r=json.load(open('out/result.json')); print('QA', r['qa']['status'], r['qa']['fails'], 'duration', r['qa']['duration_s'], 'LUFS', r['qa'].get('lufs'), 'TP', r['qa'].get('true_peak'))" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - name: Upload review package (not published)
+        if: always() && steps.guard.outputs.ok == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: longform-review-${{ github.run_id }}
+          retention-days: 30
+          path: |
+            out/*-*.mp4
+            out/thumbnail.png
+            out/result.json
+            ${{ steps.req.outputs.story }}
