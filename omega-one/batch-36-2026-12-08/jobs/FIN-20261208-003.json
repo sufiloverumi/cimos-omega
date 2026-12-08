@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261208-003",
+  "channel_key": "DAAS-FINANCE",
+  "title": "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+  "title_candidates": [
+    "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+    "Qualified Charitable Distribution Rules at Age 70 and a Half",
+    "QCD Explained: IRA Gifts That Count Toward Your RMD",
+    "QCD 2026: The $111,000 IRA Charity Rule"
+  ],
+  "description": "QCD limit 2026: from age 70 and a half, an IRA trustee can pay up to $111,000 directly to charity as a nontaxable qualified charitable distribution that counts toward your RMD; a one-time $55,000 option funds a gift annuity or remainder trust. Education only, not investment or tax advice. Sources: IRS Notice 2025-67; IRS; CRS. Question for you: had you heard of a QCD before?",
+  "hashtags": [
+    "#DAASFinance",
+    "#Retirement",
+    "#IRA",
+    "#Shorts"
+  ],
+  "tags": [
+    "qcd limit 2026",
+    "qualified charitable distribution",
+    "ira charity",
+    "required minimum distribution",
+    "irs notice 2025-67"
+  ],
+  "script": "At 70 and a half, you can give up to $111,000 from an IRA straight to charity. IRS Notice 2025-67 raised the 2026 limit for qualified charitable distributions from $108,000 to $111,000. The IRS says a QCD is a nontaxable distribution made directly by the IRA trustee to an eligible charity. You must be at least 70 and a half on the day of the distribution. A QCD also counts toward your required minimum distribution. There's a one-time option, too: up to $55,000 to fund a charitable gift annuity or remainder trust. QCDs can't come from SEP or SIMPLE IRAs, and you need an acknowledgment of the contribution. This is education, not investment advice. Have you heard of a QCD before today? Follow DAAS Finance for more retirement rules explained.",
+  "scenes": [
+    {
+      "text": "QCD 2026: up to $111,000",
+      "visual_intent": "hook limit",
+      "visual": {
+        "kind": "number",
+        "value": "$111,000",
+        "label": "2026 qualified charitable distribution limit"
+      }
+    },
+    {
+      "text": "IRS Notice 2025-67",
+      "visual_intent": "notice",
+      "visual": {
+        "kind": "bars",
+        "title": "QCD limit",
+        "items": [
+          [
+            "2025",
+            108000
+          ],
+          [
+            "2026",
+            111000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Trustee pays the charity",
+      "visual_intent": "direct",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "IRA trustee",
+          "Pays the charity directly",
+          "Nontaxable distribution"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Age 70 and a half",
+      "visual_intent": "age",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "At least 70 and a half",
+          "On the day of the distribution",
+          "Counts toward your RMD"
+        ]
+      }
+    },
+    {
+      "text": "One-time: up to $55,000",
+      "visual_intent": "split",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Annual QCD",
+          "points": [
+            "up to $111,000"
+          ]
+        },
+        "right": {
+          "title": "One-time option",
+          "points": [
+            "up to $55,000"
+          ]
+        }
+      }
+    },
+    {
+      "text": "No SEP or SIMPLE IRAs",
+      "visual_intent": "limits",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not from SEP IRAs",
+          "Not from SIMPLE IRAs",
+          "Get an acknowledgment"
+        ]
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "disclaimer",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS and CRS sources",
+          "Check your own situation",
+          "Education only"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+      "title": "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living",
+      "supports": "The aggregate qualified charitable distribution limit under section 408(d)(8)(A) is increased from $108,000 to $111,000; the one-time split-interest election amount under section 408(d)(8)(F) is increased from $54,000 to $55,000.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/seniors-can-reduce-their-tax-burden-by-donating-to-charity-through-their-ira",
+      "title": "IRS Tax Tip 2022-171 (historical content): Seniors can reduce their tax burden by donating to charity through their IRA",
+      "supports": "A QCD is a nontaxable distribution made directly by the trustee of an IRA to organizations that are eligible to receive tax-deductible contributions; taxpayers who make a QCD must be at least 70 1/2 (70 and a half) years old on the day of the distribution; a QCD will count toward a required minimum distribution; QCDs cannot come from SEP or SIMPLE IRAs; the taxpayer must have an acknowledgement of the contribution. (Its dollar limit is outdated; the 2026 limit is taken from Notice 2025-67.)",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.everycrsreport.com/files/2026-01-15_IF11377_61619926ac55e159b5cbc639d4891481a4c4f0a1.html",
+      "title": "Congressional Research Service IF11377 (updated January 15, 2026): Qualified Charitable Distributions from IRAs",
+      "supports": "In 2026, the maximum QCD is $111,000 (increased from $108,000 in 2025); the individual must be 70 1/2 (70 and a half) or older; QCDs count toward an individual's RMD; one-time split-interest limit $55,000 for charitable gift annuities and charitable remainder trusts; QCDs cannot be made from ongoing SEP or SIMPLE IRAs.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "qcd limit 2026"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-fin-20261208-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Year-end giving and RMD season; most QCD Shorts still quote $100,000, ours gives the 2026 IRS limit, the age rule and the one-time option.",
+    "hook": "At 70 and a half, you can give up to $111,000 from an IRA straight to charity.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'QCD 2026: up to $111,000'",
+    "cta": "Follow DAAS Finance for more retirement rules explained.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a viewer-question ending earns more comments on Finance than loop endings.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 90
+    },
+    "opportunity_score": 77.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

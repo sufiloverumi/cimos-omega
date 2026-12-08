@@ -1,0 +1,314 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Late Online Order? The FTC 30-Day Shipping Rule",
+      "title_candidates": [
+        "Late Online Order? The FTC 30-Day Shipping Rule",
+        "Online Order Late: Cancel and Get a Full Refund",
+        "FTC Mail Order Rule: Ship on Time or Refund",
+        "Late Holiday Order? Your Refund Rights Explained"
+      ],
+      "script": "If an online seller can't ship on time, a federal rule lets you cancel for a full refund. It's the Federal Trade Commission's Mail, Internet, or Telephone Order Merchandise Rule, issued in 1975. A seller needs a reasonable basis to ship within the time it advertises, or within 30 days if it names no time. If you apply for the seller's own credit to pay, it gets 50 days. When shipping is delayed, the seller must ask for your consent or promptly refund your money. Refunds are due within seven working days, or one billing cycle when the seller is the creditor. The refund includes shipping costs, and store credit or vouchers don't count. This is general consumer education. Is a holiday order running late? Follow The Money Systems for more shopping rights decoded.",
+      "scenes": [
+        {
+          "text": "Late order? Cancel and refund",
+          "visual_intent": "hook order",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Seller misses the date",
+              "points": [
+                "you can cancel"
+              ]
+            },
+            "right": {
+              "title": "Your money",
+              "points": [
+                "full refund"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FTC rule since 1975",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal Trade Commission",
+              "Mail, Internet, or Telephone Order Rule",
+              "Issued in 1975"
+            ]
+          }
+        },
+        {
+          "text": "No date stated: 30 days",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "number",
+            "value": "30 days",
+            "label": "to ship when no time is stated"
+          }
+        },
+        {
+          "text": "Seller credit: 50 days",
+          "visual_intent": "credit",
+          "visual": {
+            "kind": "bars",
+            "title": "Days to ship",
+            "items": [
+              [
+                "No time stated",
+                30
+              ],
+              [
+                "Applying for seller credit",
+                50
+              ]
+            ],
+            "unit": "days",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Delay: consent or refund",
+          "visual_intent": "delay",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Shipping delayed",
+              "Seller asks your consent",
+              "Or refunds promptly"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Refund in 7 working days",
+          "visual_intent": "refund",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "7 working days",
+              "1 billing cycle on seller credit",
+              "Includes shipping costs"
+            ]
+          }
+        },
+        {
+          "text": "Vouchers don't count",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Full refund",
+              "points": [
+                "required"
+              ]
+            },
+            "right": {
+              "title": "Store credit or vouchers",
+              "points": [
+                "not allowed"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+          "title": "FTC: Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule",
+          "supports": "You must have a reasonable basis for stating or implying that you can ship within a certain time; if you make no shipment statement, you must have a reasonable basis for believing that you can ship within 30 days; for credit applications you are allowed 50 (instead of 30) days to ship the order; you must seek the customer's consent to the delayed shipment, or promptly refund all the money; refund within seven (7) working days after the order is cancelled, or within one billing cycle where you are the creditor; refund the entire amount including any shipping, handling, insurance; you cannot substitute credit toward future purchases, credit vouchers, or scrip.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule",
+          "title": "FTC: Mail, Internet, or Telephone Order Merchandise Rule (16 CFR Part 435)",
+          "supports": "The Rule, issued in 1975, requires sellers to have a reasonable basis to expect that they can ship within the advertised time frame, or, if no time frame is specified, within 30 days; when a seller cannot ship within the promised time, the seller must obtain the buyer's consent to a delay or refund payment for the unshipped merchandise.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "late online order",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#ConsumerRights",
+        "#HolidayShopping",
+        "#Shorts"
+      ],
+      "tags": [
+        "late online order",
+        "ftc mail order rule",
+        "30 day shipping rule",
+        "online order refund",
+        "consumer rights"
+      ],
+      "description": "Late online order? Under the FTC Mail, Internet, or Telephone Order Merchandise Rule (1975), sellers must ship within the stated time or 30 days, ask your consent to a delay or refund, and refund within 7 working days. Education only. Sources: FTC business guide; FTC rule page (16 CFR Part 435). Question for you: is a holiday order running late?",
+      "factors": [
+        84,
+        82,
+        72,
+        74,
+        84,
+        66,
+        90
+      ],
+      "rationale": "Late holiday shipments peak in December; most Shorts say 'contact the seller', ours gives the FTC 30/50-day rule and refund deadlines.",
+      "hypothesis": "A statement hook with a viewer-question ending earns more comments on Money Systems than loop endings."
+    },
+    {
+      "n": 4,
+      "title": "Unclaimed Money Search Is Free: Never Pay a Caller",
+      "title_candidates": [
+        "Unclaimed Money Search Is Free: Never Pay a Caller",
+        "Unclaimed Money Scam: The Fee Request to Ignore",
+        "Find Unclaimed Money Free: Where to Search Safely",
+        "Unclaimed Funds Call? What the FTC Says"
+      ],
+      "script": "Searching for unclaimed money is free in every state, so never pay a caller to find it. The Federal Trade Commission says every state has a process to search for unclaimed funds, for free. USAGov says state governments hold most unclaimed money. State administrators add there's no fee to search and claim, if you use your official state program. MissingMoney.com searches all states at once. The scam is a call or text asking for an upfront processing fee, or saying time is running out. The government won't call or text and ask you to pay to search. State programs won't text you alerts. Start at unclaimed.org/search. This is general consumer education. So search for unclaimed money free, straight from your state program. Follow The Money Systems for more money rights decoded.",
+      "scenes": [
+        {
+          "text": "Unclaimed money: search free",
+          "visual_intent": "hook free",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Official state search",
+              "points": [
+                "free"
+              ]
+            },
+            "right": {
+              "title": "Caller asking a fee",
+              "points": [
+                "scam"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FTC: free in every state",
+          "visual_intent": "ftc",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal Trade Commission",
+              "Every state",
+              "Free search"
+            ]
+          }
+        },
+        {
+          "text": "States hold most of it",
+          "visual_intent": "states",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "USAGov",
+              "State unclaimed property offices",
+              "Most unclaimed money"
+            ]
+          }
+        },
+        {
+          "text": "No fee to search or claim",
+          "visual_intent": "naupa",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Official state program",
+              "Search free",
+              "Claim free"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "All states at once",
+          "visual_intent": "missingmoney",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "MissingMoney.com",
+              "Official NAUPA site",
+              "Every state"
+            ]
+          }
+        },
+        {
+          "text": "The scam signs",
+          "visual_intent": "scam",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Upfront processing fee",
+              "Time is running out",
+              "Unexpected call or text"
+            ]
+          }
+        },
+        {
+          "text": "Start at unclaimed.org",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "unclaimed.org/search",
+              "Pick your state",
+              "Search free"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds",
+          "title": "FTC Consumer Alert (March 30, 2026): How to handle unexpected calls about unclaimed funds",
+          "supports": "Every state has a process to search for unclaimed funds, for free; if the caller asks for personal information, or an upfront processing fee to release the funds, that's a scam; if the caller says time is running out, that's a scam; the government won't call or text and ask you to pay them to search for unclaimed funds; state unclaimed property programs won't text you; go to unclaimed.org/search to find your state's unclaimed property office.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.usa.gov/unclaimed-money",
+          "title": "USAGov: How to find unclaimed money from the government (last updated September 24, 2025)",
+          "supports": "State governments hold most unclaimed money; search for unclaimed money from your state's unclaimed property office.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://unclaimed.org/can-i-really-search-for-free/",
+          "title": "NAUPA: Is it really free to search?",
+          "supports": "There is no fee to search for and claim your unclaimed property, if you use your official state program; you can also conduct a free, online search of all states at once using MissingMoney.com, an official website of NAUPA.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "unclaimed money",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#ScamAlert",
+        "#UnclaimedMoney",
+        "#Shorts"
+      ],
+      "tags": [
+        "unclaimed money",
+        "unclaimed money scam",
+        "find unclaimed money free",
+        "missingmoney",
+        "consumer protection"
+      ],
+      "description": "Unclaimed money: the FTC says every state lets you search for free, and a caller or text asking for an upfront processing fee is a scam. Start at unclaimed.org/search or MissingMoney.com. Education only. Sources: FTC consumer alert; USAGov; NAUPA. Question for you: have you ever searched your state's unclaimed property list?",
+      "factors": [
+        84,
+        80,
+        74,
+        72,
+        82,
+        66,
+        88
+      ],
+      "rationale": "Year-end 'unclaimed funds' scam calls and texts; most Shorts only say 'search your name', ours adds the FTC fee-scam signs.",
+      "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Money Systems."
+    }
+  ]
+}

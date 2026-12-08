@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261208-004",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Unclaimed Money Search Is Free: Never Pay a Caller",
+  "title_candidates": [
+    "Unclaimed Money Search Is Free: Never Pay a Caller",
+    "Unclaimed Money Scam: The Fee Request to Ignore",
+    "Find Unclaimed Money Free: Where to Search Safely",
+    "Unclaimed Funds Call? What the FTC Says"
+  ],
+  "description": "Unclaimed money: the FTC says every state lets you search for free, and a caller or text asking for an upfront processing fee is a scam. Start at unclaimed.org/search or MissingMoney.com. Education only. Sources: FTC consumer alert; USAGov; NAUPA. Question for you: have you ever searched your state's unclaimed property list?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ScamAlert",
+    "#UnclaimedMoney",
+    "#Shorts"
+  ],
+  "tags": [
+    "unclaimed money",
+    "unclaimed money scam",
+    "find unclaimed money free",
+    "missingmoney",
+    "consumer protection"
+  ],
+  "script": "Searching for unclaimed money is free in every state, so never pay a caller to find it. The Federal Trade Commission says every state has a process to search for unclaimed funds, for free. USAGov says state governments hold most unclaimed money. State administrators add there's no fee to search and claim, if you use your official state program. MissingMoney.com searches all states at once. The scam is a call or text asking for an upfront processing fee, or saying time is running out. The government won't call or text and ask you to pay to search. State programs won't text you alerts. Start at unclaimed.org/search. This is general consumer education. So search for unclaimed money free, straight from your state program. Follow The Money Systems for more money rights decoded.",
+  "scenes": [
+    {
+      "text": "Unclaimed money: search free",
+      "visual_intent": "hook free",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Official state search",
+          "points": [
+            "free"
+          ]
+        },
+        "right": {
+          "title": "Caller asking a fee",
+          "points": [
+            "scam"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FTC: free in every state",
+      "visual_intent": "ftc",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal Trade Commission",
+          "Every state",
+          "Free search"
+        ]
+      }
+    },
+    {
+      "text": "States hold most of it",
+      "visual_intent": "states",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "USAGov",
+          "State unclaimed property offices",
+          "Most unclaimed money"
+        ]
+      }
+    },
+    {
+      "text": "No fee to search or claim",
+      "visual_intent": "naupa",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Official state program",
+          "Search free",
+          "Claim free"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "All states at once",
+      "visual_intent": "missingmoney",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "MissingMoney.com",
+          "Official NAUPA site",
+          "Every state"
+        ]
+      }
+    },
+    {
+      "text": "The scam signs",
+      "visual_intent": "scam",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Upfront processing fee",
+          "Time is running out",
+          "Unexpected call or text"
+        ]
+      }
+    },
+    {
+      "text": "Start at unclaimed.org",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "unclaimed.org/search",
+          "Pick your state",
+          "Search free"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds",
+      "title": "FTC Consumer Alert (March 30, 2026): How to handle unexpected calls about unclaimed funds",
+      "supports": "Every state has a process to search for unclaimed funds, for free; if the caller asks for personal information, or an upfront processing fee to release the funds, that's a scam; if the caller says time is running out, that's a scam; the government won't call or text and ask you to pay them to search for unclaimed funds; state unclaimed property programs won't text you; go to unclaimed.org/search to find your state's unclaimed property office.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.usa.gov/unclaimed-money",
+      "title": "USAGov: How to find unclaimed money from the government (last updated September 24, 2025)",
+      "supports": "State governments hold most unclaimed money; search for unclaimed money from your state's unclaimed property office.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://unclaimed.org/can-i-really-search-for-free/",
+      "title": "NAUPA: Is it really free to search?",
+      "supports": "There is no fee to search for and claim your unclaimed property, if you use your official state program; you can also conduct a free, online search of all states at once using MissingMoney.com, an official website of NAUPA.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "unclaimed money"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-mon-20261208-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Year-end 'unclaimed funds' scam calls and texts; most Shorts only say 'search your name', ours adds the FTC fee-scam signs.",
+    "hook": "Searching for unclaimed money is free in every state, so never pay a caller to find it.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Unclaimed money: search free'",
+    "cta": "Follow The Money Systems for more money rights decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 66,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

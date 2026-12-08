@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261208-003",
+  "channel_key": "DAAS-FACTS",
+  "title": "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+  "title_candidates": [
+    "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+    "Mistletoe Is a Parasite: How It Feeds on Trees",
+    "Mistletoe Facts: The Plant That Fires Its Seeds",
+    "Mistletoe Facts for the Holidays"
+  ],
+  "description": "Dwarf mistletoe shoots its seeds at about 60 mph (27 m/s), up to 16 meters, using a hydrostatic launcher; mistletoes are hemiparasites that tap tree bark for water while still photosynthesizing. Sources: APS Plant Health Instructor (USDA Forest Service authors); Texas A&M Forest Service. Question for you: did you know mistletoe was a parasite?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Plants",
+    "#Shorts"
+  ],
+  "tags": [
+    "dwarf mistletoe",
+    "mistletoe facts",
+    "mistletoe parasite",
+    "hemiparasite",
+    "plant science"
+  ],
+  "script": "Dwarf mistletoe fires its seeds at about 60 miles per hour. USDA Forest Service scientists call it one of the most effective hydrostatic mechanisms among flowering plants. The seed leaves at about 27 meters per second, often 30 degrees above horizontal. It can fly up to 16 meters, though 10 meters or less is typical. All mistletoes are parasites. The Texas A&M Forest Service says the plant grows roots through tree bark to take water and nutrients, while its leaves still photosynthesize. That's why it's called a hemiparasite. Other mistletoes rely on birds to carry sticky seeds to new trees. And the kissing custom? It traces to European mistletoe, not dwarf mistletoe. So when you hang mistletoe, remember its cousin fires seeds at 60 miles per hour. Follow DAAS Facts for more holiday plant science.",
+  "scenes": [
+    {
+      "text": "Seeds fired at 60 mph",
+      "visual_intent": "hook seeds",
+      "visual": {
+        "kind": "number",
+        "value": "60 mph",
+        "label": "dwarf mistletoe seed launch speed"
+      }
+    },
+    {
+      "text": "A hydrostatic launcher",
+      "visual_intent": "mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Water pressure builds",
+          "Fruit bursts",
+          "Seed launches"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "27 m/s at 30 degrees",
+      "visual_intent": "launch",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "About 27 meters per second",
+          "About 30 degrees up",
+          "Explosive discharge"
+        ]
+      }
+    },
+    {
+      "text": "Up to 16 meters",
+      "visual_intent": "distance",
+      "visual": {
+        "kind": "bars",
+        "title": "Seed flight (meters)",
+        "items": [
+          [
+            "Typical",
+            10
+          ],
+          [
+            "Maximum",
+            16
+          ]
+        ],
+        "unit": "m",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Roots through the bark",
+      "visual_intent": "parasite",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Seed sticks to a branch",
+          "Roots enter the bark",
+          "Takes water and nutrients"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A hemiparasite",
+      "visual_intent": "hemi",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "From the tree",
+          "points": [
+            "water and nutrients"
+          ]
+        },
+        "right": {
+          "title": "From its leaves",
+          "points": [
+            "photosynthesis"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Kissing: European mistletoe",
+      "visual_intent": "twist",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Holiday custom",
+          "points": [
+            "European mistletoe"
+          ]
+        },
+        "right": {
+          "title": "Seed shooter",
+          "points": [
+            "dwarf mistletoe"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.apsnet.org/edcenter/disandpath/parasiticplants/pdlessons/Pages/Dwarfmistletoes.aspx",
+      "title": "The Plant Health Instructor (APS): Dwarf Mistletoes, by Jim Worrall and Brian Geils, USDA Forest Service",
+      "supports": "Seeds are explosively discharged by one of the most effective hydrostatic mechanisms among flowering plants; the initial velocity of the seed is about 27 m/sec (27 meters per second, 60 mph, 60 miles per hour); the seed is often discharged at about 30 degrees above the horizontal; maximum dispersal distance is about 16 m (16 meters), but distances of 10 m (10 meters) or less are more typical; dwarf mistletoes are obligate parasites; the kissing custom is ultimately based on the European mistletoe, Viscum album, rather than dwarf mistletoes.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://tfsweb.tamu.edu/what-you-need-to-know-about-mistletoe/",
+      "title": "Texas A&M Forest Service (December 1, 2022): What you need to know about mistletoe",
+      "supports": "Mistletoe is a common parasitic plant; it develops a root system that penetrates the tree bark, taking important water and nutrients; producing energy through the photosynthetic process that takes place in the plant's leaves; this is why mistletoe is specifically considered a hemiparasite; mistletoe attaches itself to the tree by a sticky seed carried by a bird or mammal to the new host.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "dwarf mistletoe"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-fac-20261208-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Mistletoe peaks in December searches; most Shorts cover the kissing custom, ours explains the 60 mph seed launch and the hemiparasite biology.",
+    "hook": "Dwarf mistletoe fires its seeds at about 60 miles per hour.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Seeds fired at 60 mph'",
+    "cta": "Follow DAAS Facts for more holiday plant science.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 82,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

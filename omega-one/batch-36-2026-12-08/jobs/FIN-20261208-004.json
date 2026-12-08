@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261208-004",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Standard Deduction 2027: $33,200 for Married Couples",
+  "title_candidates": [
+    "Standard Deduction 2027: $33,200 for Married Couples",
+    "2027 Tax Brackets and Standard Deduction: What Changed",
+    "Standard Deduction 2027: Single, Joint and Head of Household",
+    "IRS 2027 Inflation Adjustments: The Numbers That Matter"
+  ],
+  "description": "Standard deduction 2027: $33,200 for married couples filing jointly (up $1,000), $16,600 for single filers and $24,925 for heads of household, per the IRS release of November 5, 2026; these apply to returns filed in 2028. Education only, not investment or tax advice. Sources: IRS; AP via WRDW; Fox Business. Question for you: which 2027 number matters most to you?",
+  "hashtags": [
+    "#DAASFinance",
+    "#Taxes",
+    "#TaxTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "standard deduction 2027",
+    "2027 tax brackets",
+    "irs inflation adjustments 2027",
+    "child tax credit 2027",
+    "revenue procedure 2026-35"
+  ],
+  "script": "The 2027 standard deduction rises to $33,200 for married couples filing jointly, up $1,000. The IRS announced the inflation adjustments on November 5, 2026, in Revenue Procedure 2026-35. Single filers get $16,600, up from $16,100. Heads of household get $24,925, up from $24,150. These amounts generally apply to returns filed in 2028, so not the return you file next spring. The brackets moved too: the 10 percent rate covers single incomes of $12,800 or less, and the top 37 percent rate starts above $661,375 for single filers. The child tax credit rises $100, to a maximum of $2,300 per child. This is education, not investment advice. So for tax year 2027, married couples filing jointly get a standard deduction of $33,200. Follow DAAS Finance for the numbers behind your taxes.",
+  "scenes": [
+    {
+      "text": "2027 standard deduction: $33,200",
+      "visual_intent": "hook deduction",
+      "visual": {
+        "kind": "number",
+        "value": "$33,200",
+        "label": "2027 standard deduction, married filing jointly"
+      }
+    },
+    {
+      "text": "IRS: November 5, 2026",
+      "visual_intent": "release",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS news release",
+          "November 5, 2026",
+          "Revenue Procedure 2026-35"
+        ]
+      }
+    },
+    {
+      "text": "Single and head of household",
+      "visual_intent": "filers",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 standard deduction",
+        "items": [
+          [
+            "Single",
+            16600
+          ],
+          [
+            "Head of household",
+            24925
+          ],
+          [
+            "Joint",
+            33200
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Applies to returns filed in 2028",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Tax year 2027",
+          "points": [
+            "returns filed in 2028"
+          ]
+        },
+        "right": {
+          "title": "Next spring",
+          "points": [
+            "2026 rules"
+          ]
+        }
+      }
+    },
+    {
+      "text": "10% to $12,800; 37% above $661,375",
+      "visual_intent": "brackets",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "10%: $12,800 or less",
+          "37%: above $661,375",
+          "Single filers"
+        ]
+      }
+    },
+    {
+      "text": "Child tax credit: $2,300",
+      "visual_intent": "ctc",
+      "visual": {
+        "kind": "number",
+        "value": "$2,300",
+        "label": "maximum child tax credit per child, 2027"
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "disclaimer",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS and AP sources",
+          "Check your own situation",
+          "Education only"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "title": "IRS news release IR-2026-133 (November 5, 2026): IRS releases tax inflation adjustments for tax year 2027",
+      "supports": "Revenue Procedure 2026-35; the tax year 2027 adjustments generally apply to tax returns filed in 2028; the standard deduction increases to $33,200 for married couples filing jointly, up $1,000 from 2026; $16,600 for single taxpayers; $24,925 for heads of household; top rate 37% for single taxpayers with incomes greater than $661,375 ($793,650 for married couples filing jointly); the lowest rate is 10% for single individuals with incomes of $12,800 or less.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.wrdw.com/2026/11/10/how-irs-2027-inflation-adjustments-change-standard-deduction-child-tax-credit/",
+      "title": "AP via WRDW (November 10, 2026): How the IRS' 2027 inflation adjustments change the standard deduction and child tax credit",
+      "supports": "The standard deduction for single filers will increase to $16,600 from $16,100; married couples filing jointly rise to $33,200 from $32,200; heads of household $24,925, up from $24,150; the child tax credit will rise by $100 to a maximum of $2,300 per child; the IRS released the figures on November 5 (2026).",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://foxbusiness.com/economy/irs-announces-2027-tax-changes-what-taxpayers-need-know",
+      "title": "Fox Business (November 7, 2026): IRS announces 2027 tax changes",
+      "supports": "Standard deduction $16,600 for single taxpayers in 2027, $33,200 for married couples filing jointly and $24,925 for heads of households; maximum child tax credit $2,300 in 2027, an increase of $100.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "standard deduction 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-fin-20261208-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "The 2027 numbers just came out; most Shorts mix up tax years, ours states which return they apply to and adds the bracket edges and child credit.",
+    "hook": "The 2027 standard deduction rises to $33,200 for married couples filing jointly, up $1,000.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '2027 standard deduction: $33,200'",
+    "cta": "Follow DAAS Finance for the numbers behind your taxes.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Finance.",
+    "factors": {
+      "audience_demand": 86,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 70,
+      "seo_discoverability": 88,
+      "monetization_potential": 72,
+      "production_efficiency": 92
+    },
+    "opportunity_score": 78.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

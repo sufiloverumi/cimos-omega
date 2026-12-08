@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261208-003",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Home Office Deduction: The $1,500 Simplified Method Cap",
+  "title_candidates": [
+    "Home Office Deduction: The $1,500 Simplified Method Cap",
+    "Home Office Deduction: $5 a Square Foot, 300 Feet Max",
+    "Simplified Home Office Deduction: How the IRS Math Works",
+    "Home Office Deduction: Simplified vs Regular Method"
+  ],
+  "description": "Home office deduction, simplified method: IRS Topic 509 allows $5 per square foot up to 300 square feet, a $1,500 cap, with regular and exclusive use, no depreciation and no Form 8829. Sources: IRS Topic 509; IRS simplified method FAQs. Question for you: does your office pass the exclusive-use test?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#HomeOffice",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "home office deduction",
+    "simplified home office deduction",
+    "irs topic 509",
+    "work from home tax",
+    "schedule c"
+  ],
+  "script": "The simplified home office deduction tops out at $1,500 a year: $5 times 300 square feet. IRS Topic 509 sets the rate at $5 per square foot of the space used for business, up to a maximum of 300 square feet. The space must be used regularly and exclusively for business, so a guest room that doubles as an office doesn't qualify. Under this safe harbor, depreciation is treated as zero, and instead of Form 8829 you make two entries directly on Schedule C. Mortgage interest and property taxes still go on Schedule A. You can switch methods from year to year, but not within the same year. Working from home? Measure the room first: $5 times 300 square feet caps the deduction at $1,500. Follow DAAS Business for more home business tax rules.",
+  "scenes": [
+    {
+      "text": "Simplified method: $1,500 max",
+      "visual_intent": "hook cap",
+      "visual": {
+        "kind": "number",
+        "value": "$1,500",
+        "label": "maximum simplified home office deduction"
+      }
+    },
+    {
+      "text": "$5 per square foot",
+      "visual_intent": "rate",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "$5 per square foot",
+          "x up to 300 square feet",
+          "= $1,500 maximum"
+        ]
+      }
+    },
+    {
+      "text": "Regular and exclusive use",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Office only",
+          "points": [
+            "qualifies"
+          ]
+        },
+        "right": {
+          "title": "Guest room + office",
+          "points": [
+            "doesn't qualify"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Principal place of business",
+      "visual_intent": "use test",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Regular use",
+          "Exclusive use",
+          "Principal place of business"
+        ]
+      }
+    },
+    {
+      "text": "No depreciation, no Form 8829",
+      "visual_intent": "paperwork",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Depreciation treated as zero",
+          "Skip Form 8829",
+          "Two entries on Schedule C"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Switch methods year to year",
+      "visual_intent": "switch",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Next year",
+          "points": [
+            "can switch"
+          ]
+        },
+        "right": {
+          "title": "Same year",
+          "points": [
+            "can't switch"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Measure the room first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "$5 per square foot",
+          "300 square feet max",
+          "$1,500 cap"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/taxtopics/tc509",
+      "title": "IRS Topic no. 509, Business use of home (last reviewed September 24, 2026)",
+      "supports": "Simplified method: $5 per square foot of the portion of the home used for business (up to a maximum of 300 square feet); exclusively on a regular basis as your principal place of business; you can't deduct business expenses for any part of your home that you use both for personal and business purposes; exclusive use isn't required for daycare or storage; under this safe harbor method, depreciation is treated as zero; two entries directly on the Schedule C, Form 8829 is not used; mortgage interest and real estate taxes go on Schedule A (Form 1040); you may elect into and out of the safe harbor method in any given year.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/faqs-simplified-method-for-home-office-deduction",
+      "title": "IRS: FAQs - Simplified method for home office deduction (last reviewed April 30, 2026)",
+      "supports": "The prescribed rate is $5.00; allowable square footage is the smaller of the portion of a home used or 300 square feet; you may elect to use either the simplified method or the standard method for any taxable year; once you have elected a method for a taxable year, you cannot later change to the other method for that same year; you cannot use the simplified method and deduct any depreciation.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.irs.gov/uac/newsroom/tax-time-guide-many-home-based-businesses-can-use-simplified-method-for-claiming-home-office-deduction-taxpayers-may-deduct-up-to-1500-dollars-a-year",
+      "title": "IRS news release IR-2016-47 (March 23, 2016, historical content): Taxpayers May Deduct up to $1,500 a Year",
+      "supports": "The optional deduction is capped at $1,500 per year, based on $5 a square foot (5 times 300) for up to 300 square feet; the requirement that a home office be used regularly and exclusively for business still applies under the simplified method; a short worksheet replaces Form 8829.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "home office deduction"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-biz-20261208-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Year-end tax planning for home-based businesses; most home office Shorts skip the exclusive-use rule, ours gives the IRS rate, cap and the year-to-year switch.",
+    "hook": "The simplified home office deduction tops out at $1,500 a year: $5 times 300 square feet.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Simplified method: $1,500 max'",
+    "cta": "Follow DAAS Business for more home business tax rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Business.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 90
+    },
+    "opportunity_score": 77.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

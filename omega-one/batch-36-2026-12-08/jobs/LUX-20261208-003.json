@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261208-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "What Counts as Caviar? The Sturgeon Rule",
+  "title_candidates": [
+    "Caviar Labels: Only Sturgeon Roe Is Plain Caviar",
+    "Caviar Labeling: The FDA Rule for Fish Roe",
+    "What Counts as Caviar? The Sturgeon Rule",
+    "Caviar Tin Codes: What the CITES Label Tells You"
+  ],
+  "description": "Caviar labels: under FDA Compliance Policy Guide 540.150, the word caviar alone means salted sturgeon roe; other roe must name its fish, like whitefish caviar. Imported tins carry a CITES code with species, source, country, harvest year and lot. Sources: FDA; 50 CFR 23.71; TRAFFIC. Question for you: have you ever checked the code on a caviar tin?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Caviar",
+    "#FineDining",
+    "#Shorts"
+  ],
+  "tags": [
+    "caviar",
+    "what is real caviar",
+    "sturgeon caviar",
+    "caviar label",
+    "salmon caviar vs caviar"
+  ],
+  "script": "The word caviar alone means sturgeon roe, under FDA guidance. Compliance Policy Guide 540.150 says unqualified caviar applies only to sturgeon roe prepared by salting. Roe from other fish must name the fish, like whitefish caviar, with every word in type of substantially the same size. Colored roe needs a prominent declaration of artificial color. Imports add a second rule. Under federal wildlife regulations, sturgeon caviar also covers paddlefish roe, and containers need a label before export. It lists a species code, a source code, the country of origin, the year of harvest, and the processing plant code and lot number. TRAFFIC notes that all sturgeon and paddlefish species are covered by CITES. So read the tin: caviar alone means sturgeon, and anything else must name its fish. Follow DAAS Luxury for more luxury labels decoded.",
+  "scenes": [
+    {
+      "text": "Caviar alone means sturgeon",
+      "visual_intent": "hook label",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Caviar",
+          "points": [
+            "sturgeon roe"
+          ]
+        },
+        "right": {
+          "title": "Other roe",
+          "points": [
+            "must name the fish"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FDA guide 540.150",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "FDA Compliance Policy Guide",
+          "Sec. 540.150",
+          "Sturgeon roe, salted"
+        ]
+      }
+    },
+    {
+      "text": "Name the fish",
+      "visual_intent": "other roe",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Unqualified",
+          "points": [
+            "caviar"
+          ]
+        },
+        "right": {
+          "title": "Other fish",
+          "points": [
+            "whitefish caviar"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Artificial color declared",
+      "visual_intent": "color",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Colored roe allowed",
+          "Prominent declaration",
+          "Same-size type"
+        ]
+      }
+    },
+    {
+      "text": "Imports: a second label",
+      "visual_intent": "cites",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Processing plant",
+          "Non-reusable label",
+          "Export"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "What the code shows",
+      "visual_intent": "code",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Species and source code",
+          "Country and year of harvest",
+          "Plant code and lot"
+        ]
+      }
+    },
+    {
+      "text": "Read the tin",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Check the name",
+          "Sturgeon or named fish",
+          "Check the code"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-540150-caviar-use-term-labeling",
+      "title": "FDA: CPG Sec 540.150 Caviar, Use of Term - Labeling",
+      "supports": "The term caviar unqualified should be applied only to the article prepared by the special method (salting) of sturgeon roe; roe of other fish may be labeled ___ Caviar, the blank filled in with the common or usual name of the fish, for example whitefish caviar; all words in the name should be in type of substantially the same size and prominence; colored roe requires a prominent declaration of the presence of the artificial color.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/50/23.71",
+      "title": "50 CFR 23.71 How can I trade internationally in sturgeon caviar? (Cornell LII)",
+      "supports": "Sturgeon caviar or caviar means the processed roe of any species of sturgeon or paddlefish; you may import, export, or re-export sturgeon caviar only if labels are affixed to containers prior to export; the label includes a standardized species code, source code, two-letter ISO code of the country of origin, year of harvest, and processing plant code and lot identification number.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.traffic.org/site/assets/files/9469/universal-caviar-labelling-requirements.pdf",
+      "title": "TRAFFIC (October 2009): Universal Caviar Labelling Requirements",
+      "supports": "All caviar from all species of sturgeon and paddlefish are covered by CITES; label fields: species code, source code (W wild or C captive-bred), country of origin, year of harvest, registration code of the processing plant, lot identification number.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "caviar"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-lux-20261208-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "New Year's Eve caviar season; most caviar Shorts talk price, ours explains the FDA naming rule and how to read the CITES tin code.",
+    "hook": "The word caviar alone means sturgeon roe, under FDA guidance.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Caviar alone means sturgeon'",
+    "cta": "Follow DAAS Luxury for more luxury labels decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook with a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 68,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

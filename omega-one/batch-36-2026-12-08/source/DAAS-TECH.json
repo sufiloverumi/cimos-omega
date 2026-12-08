@@ -1,0 +1,165 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 3,
+      "title": "iPhone Cold Weather Limits: 32 to 95 Degrees",
+      "title_candidates": [
+        "iPhone Battery Dying in the Cold? What Apple Says",
+        "iPhone Cold Weather Limits: 32 to 95 Degrees",
+        "iPhone Battery in Cold Weather: Why It Drops Fast",
+        "Charging On Hold: Why Your Cold iPhone Won't Charge"
+      ],
+      "script": "Below freezing, your iPhone battery can drain early and the phone may shut off. Apple designs iPhone for ambient temperatures between 32 and 95 degrees Fahrenheit, or 0 to 35 Celsius. In very cold conditions outside that range, battery life might temporarily shorten, and the device could turn off. Battery University says cold increases the internal resistance and lowers the capacity of a battery. The good news: it's temporary, and battery life returns to normal once the phone warms up. Charging is different. A phone that gets too cold might not charge, and the lock screen can show Charging On Hold until it returns to normal temperature. Storage is wider, from minus 4 to 113 degrees Fahrenheit. On a frozen commute, keep your phone in a pocket. Follow DAAS Tech for more phone care basics.",
+      "scenes": [
+        {
+          "text": "Below freezing, batteries drain",
+          "visual_intent": "hook cold",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Below freezing",
+              "points": [
+                "battery drains early"
+              ]
+            },
+            "right": {
+              "title": "Too cold",
+              "points": [
+                "may shut off"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Apple: 32 to 95°F",
+          "visual_intent": "range",
+          "visual": {
+            "kind": "bars",
+            "title": "Operating range (°F)",
+            "items": [
+              [
+                "Minimum",
+                32
+              ],
+              [
+                "Maximum",
+                95
+              ]
+            ],
+            "unit": "°F",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Outside the range",
+          "visual_intent": "effects",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Shorter battery life",
+              "Device may turn off",
+              "Temporary"
+            ]
+          }
+        },
+        {
+          "text": "Cold raises resistance",
+          "visual_intent": "chemistry",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Temperature drops",
+              "Internal resistance rises",
+              "Capacity falls"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "It comes back when warm",
+          "visual_intent": "recovery",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "In the cold",
+              "points": [
+                "short battery life"
+              ]
+            },
+            "right": {
+              "title": "Warmed up",
+              "points": [
+                "back to normal"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Charging On Hold",
+          "visual_intent": "charging",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "May not charge",
+              "Charging On Hold",
+              "Resumes at normal temperature"
+            ]
+          }
+        },
+        {
+          "text": "Keep it in a pocket",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Operate: 32 to 95°F",
+              "Store: -4 to 113°F",
+              "Keep it in a pocket"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://support.apple.com/118431",
+          "title": "Apple Support (May 14, 2026): If your iPhone or iPad gets too hot or too cold",
+          "supports": "Designed for use where the ambient temperature is between 0 and 35 C (0 to 35 degrees Celsius, 32 to 95 degrees Fahrenheit); store your device where the temperature is between -20 and 45 C (minus 4 to 113 degrees Fahrenheit); using a device in very cold conditions outside of its operating range might temporarily shorten battery life and could cause your device to turn off; battery life will return to normal when you bring your device back to higher ambient temperatures; if your device gets too cold, it might not charge; Charging On Hold. Charging will resume when the device returns to normal temperature.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.vice.com/en/article/why-do-iphones-suddenly-die-in-the-cold",
+          "title": "Vice (January 25, 2016): Why Do iPhones Suddenly Die in the Cold?",
+          "supports": "Citing Battery University: batteries function best at room temperature; cold increases the internal resistance and lowers the capacity of the battery; cites Apple's 32 to 95 degrees Fahrenheit guideline and recommends keeping the phone in a pocket.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "iphone battery cold",
+      "hashtags": [
+        "#DAASTech",
+        "#iPhone",
+        "#Winter",
+        "#Shorts"
+      ],
+      "tags": [
+        "iphone battery cold",
+        "iphone cold weather",
+        "phone battery dies in cold",
+        "charging on hold",
+        "iphone operating temperature"
+      ],
+      "description": "iPhone battery cold weather: Apple designs iPhone for 32 to 95 degrees Fahrenheit; below that, battery life can shorten temporarily, the phone may turn off, and charging can pause with Charging On Hold until it warms. Sources: Apple Support; Vice citing Battery University. Question for you: has your phone ever shut off in the cold?",
+      "factors": [
+        82,
+        80,
+        74,
+        74,
+        82,
+        66,
+        88
+      ],
+      "rationale": "Winter cold snaps start now; most Shorts blame old batteries, ours gives Apple's operating range, the temporary-loss explanation and the Charging On Hold message.",
+      "hypothesis": "A statement hook with a payoff ending lifts stayed-to-watch on Tech."
+    }
+  ]
+}

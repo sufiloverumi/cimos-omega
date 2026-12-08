@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261208-003",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Late Online Order? The FTC 30-Day Shipping Rule",
+  "title_candidates": [
+    "Late Online Order? The FTC 30-Day Shipping Rule",
+    "Online Order Late: Cancel and Get a Full Refund",
+    "FTC Mail Order Rule: Ship on Time or Refund",
+    "Late Holiday Order? Your Refund Rights Explained"
+  ],
+  "description": "Late online order? Under the FTC Mail, Internet, or Telephone Order Merchandise Rule (1975), sellers must ship within the stated time or 30 days, ask your consent to a delay or refund, and refund within 7 working days. Education only. Sources: FTC business guide; FTC rule page (16 CFR Part 435). Question for you: is a holiday order running late?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ConsumerRights",
+    "#HolidayShopping",
+    "#Shorts"
+  ],
+  "tags": [
+    "late online order",
+    "ftc mail order rule",
+    "30 day shipping rule",
+    "online order refund",
+    "consumer rights"
+  ],
+  "script": "If an online seller can't ship on time, a federal rule lets you cancel for a full refund. It's the Federal Trade Commission's Mail, Internet, or Telephone Order Merchandise Rule, issued in 1975. A seller needs a reasonable basis to ship within the time it advertises, or within 30 days if it names no time. If you apply for the seller's own credit to pay, it gets 50 days. When shipping is delayed, the seller must ask for your consent or promptly refund your money. Refunds are due within seven working days, or one billing cycle when the seller is the creditor. The refund includes shipping costs, and store credit or vouchers don't count. This is general consumer education. Is a holiday order running late? Follow The Money Systems for more shopping rights decoded.",
+  "scenes": [
+    {
+      "text": "Late order? Cancel and refund",
+      "visual_intent": "hook order",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Seller misses the date",
+          "points": [
+            "you can cancel"
+          ]
+        },
+        "right": {
+          "title": "Your money",
+          "points": [
+            "full refund"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FTC rule since 1975",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal Trade Commission",
+          "Mail, Internet, or Telephone Order Rule",
+          "Issued in 1975"
+        ]
+      }
+    },
+    {
+      "text": "No date stated: 30 days",
+      "visual_intent": "deadline",
+      "visual": {
+        "kind": "number",
+        "value": "30 days",
+        "label": "to ship when no time is stated"
+      }
+    },
+    {
+      "text": "Seller credit: 50 days",
+      "visual_intent": "credit",
+      "visual": {
+        "kind": "bars",
+        "title": "Days to ship",
+        "items": [
+          [
+            "No time stated",
+            30
+          ],
+          [
+            "Applying for seller credit",
+            50
+          ]
+        ],
+        "unit": "days",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Delay: consent or refund",
+      "visual_intent": "delay",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Shipping delayed",
+          "Seller asks your consent",
+          "Or refunds promptly"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Refund in 7 working days",
+      "visual_intent": "refund",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "7 working days",
+          "1 billing cycle on seller credit",
+          "Includes shipping costs"
+        ]
+      }
+    },
+    {
+      "text": "Vouchers don't count",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Full refund",
+          "points": [
+            "required"
+          ]
+        },
+        "right": {
+          "title": "Store credit or vouchers",
+          "points": [
+            "not allowed"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+      "title": "FTC: Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule",
+      "supports": "You must have a reasonable basis for stating or implying that you can ship within a certain time; if you make no shipment statement, you must have a reasonable basis for believing that you can ship within 30 days; for credit applications you are allowed 50 (instead of 30) days to ship the order; you must seek the customer's consent to the delayed shipment, or promptly refund all the money; refund within seven (7) working days after the order is cancelled, or within one billing cycle where you are the creditor; refund the entire amount including any shipping, handling, insurance; you cannot substitute credit toward future purchases, credit vouchers, or scrip.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.ftc.gov/legal-library/browse/rules/mail-internet-or-telephone-order-merchandise-rule",
+      "title": "FTC: Mail, Internet, or Telephone Order Merchandise Rule (16 CFR Part 435)",
+      "supports": "The Rule, issued in 1975, requires sellers to have a reasonable basis to expect that they can ship within the advertised time frame, or, if no time frame is specified, within 30 days; when a seller cannot ship within the promised time, the seller must obtain the buyer's consent to a delay or refund payment for the unshipped merchandise.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "late online order"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-mon-20261208-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Late holiday shipments peak in December; most Shorts say 'contact the seller', ours gives the FTC 30/50-day rule and refund deadlines.",
+    "hook": "If an online seller can't ship on time, a federal rule lets you cancel for a full refund.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Late order? Cancel and refund'",
+    "cta": "Follow The Money Systems for more shopping rights decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook with a viewer-question ending earns more comments on Money Systems than loop endings.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 82,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 84,
+      "monetization_potential": 66,
+      "production_efficiency": 90
+    },
+    "opportunity_score": 78.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

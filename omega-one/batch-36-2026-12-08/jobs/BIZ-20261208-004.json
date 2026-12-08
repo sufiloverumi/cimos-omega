@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261208-004",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Employee Gift Cards Are Taxable Wages: The IRS Rule",
+  "title_candidates": [
+    "Employee Gift Cards Are Taxable Wages: The IRS Rule",
+    "Holiday Gifts for Employees: What the IRS Taxes",
+    "Gift Card or Turkey? How the IRS Treats Employee Gifts",
+    "Holiday Gift Cards for Employees: Taxable Wages"
+  ],
+  "description": "Employee gift cards taxable? Yes: the IRS says cash and cash equivalents are never de minimis, so holiday gift cards go into W-2 wages, while an occasional low-cost gift like a turkey can qualify. Sources: IRS; The Tax Adviser; Winston & Strawn. Question for you: would your team rather get a gift card or a turkey?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Payroll",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "employee gift cards taxable",
+    "de minimis fringe benefits",
+    "holiday gifts for employees",
+    "taxable wages",
+    "payroll rules"
+  ],
+  "script": "Even a small holiday gift card for an employee counts as taxable wages under IRS rules. The IRS says cash or cash equivalent items from an employer are never excludable from income. Gift certificates redeemable for general merchandise are not de minimis benefits, so they're taxable. The Tax Adviser adds that gift cards are almost always excluded from the de minimis rules, no matter how low the dollar amount. Winston and Strawn cites low-cost holiday gifts like a turkey or chocolates, as long as they aren't given throughout the year. The IRS also notes items worth over $100 could not be de minimis. A taxable gift goes into W-2 wages, subject to income tax withholding. Would your team rather get one, or a holiday turkey? Follow DAAS Business for more payroll rules made simple.",
+  "scenes": [
+    {
+      "text": "Gift cards are taxable wages",
+      "visual_intent": "hook gift",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Gift card",
+          "points": [
+            "taxable wages"
+          ]
+        },
+        "right": {
+          "title": "Holiday turkey",
+          "points": [
+            "usually de minimis"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Cash equivalents: never excluded",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS de minimis fringe benefits",
+          "Cash or cash equivalents",
+          "Never excludable"
+        ]
+      }
+    },
+    {
+      "text": "General merchandise certificates",
+      "visual_intent": "certificates",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "General merchandise certificate",
+          "points": [
+            "taxable"
+          ]
+        },
+        "right": {
+          "title": "De minimis benefit",
+          "points": [
+            "not taxable"
+          ]
+        }
+      }
+    },
+    {
+      "text": "No matter how low the amount",
+      "visual_intent": "amount",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Gift cards",
+          "Almost always excluded",
+          "Any dollar amount"
+        ]
+      }
+    },
+    {
+      "text": "Turkey: usually de minimis",
+      "visual_intent": "definition",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Occasional",
+          "Low cost",
+          "Not given all year"
+        ]
+      }
+    },
+    {
+      "text": "Over $100: not de minimis",
+      "visual_intent": "limit",
+      "visual": {
+        "kind": "number",
+        "value": "$100",
+        "label": "value above which items could not be de minimis"
+      }
+    },
+    {
+      "text": "Run it through payroll",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Gift card given",
+          "Added to W-2 wages",
+          "Income tax withholding"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/government-entities/federal-state-local-governments/de-minimis-fringe-benefits",
+      "title": "IRS: De minimis fringe benefits (last reviewed June 28, 2026)",
+      "supports": "Cash or cash equivalent items provided by the employer are never excludable from income; gift certificates that are redeemable for general merchandise or have a cash equivalent value are not de minimis benefits and are taxable; an essential element of a de minimis benefit is that it is occasional or unusual in frequency; administratively impractical to account for; items with a value exceeding $100 could not be considered de minimis, even under unusual circumstances; taxable fringe benefits are included in W-2 wages and subject to income tax withholding.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.thetaxadviser.com/issues/2024/apr/tax-consequences-of-employer-gifts-to-employees",
+      "title": "The Tax Adviser (April 1, 2024): Tax consequences of employer gifts to employees",
+      "supports": "Gift cards are almost always excluded from the de minimis rules, no matter how low the dollar amount, because they are cash equivalents; the default rule is that gifts provided to employees should be reported as taxable compensation.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.winston.com/en/blogs-and-podcasts/benefits-blast/holiday-gifts-holiday-tax",
+      "title": "Winston & Strawn, Benefits Blast (December 21, 2018): Holiday Gifts, Holiday Tax?",
+      "supports": "Cash and cash equivalents (e.g., general use gift cards) are always taxable to the employee; low-cost holiday gifts (e.g., turkey, chocolates) are widely regarded as de minimis so long as the employer does not have a practice of providing similar gifts throughout the year.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "employee gift cards taxable"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch36-biz-20261208-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 36, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Holiday employee gifts peak this month; most Shorts say small gifts are tax-free, ours quotes the IRS cash-equivalent rule and the $100 line.",
+    "hook": "Even a small holiday gift card for an employee counts as taxable wages under IRS rules.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Gift cards are taxable wages'",
+    "cta": "Follow DAAS Business for more payroll rules made simple.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A statement hook with a viewer-question ending earns more comments on Business than loop endings.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
