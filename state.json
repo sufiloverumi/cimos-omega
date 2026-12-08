@@ -1,14 +1,14 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-08T05:24:56Z",
+  "generated_at": "2026-12-08T08:24:45Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "9850552b5fcf9289b7686482719ab5474509f449",
-    "production_ledger_sha256": "464b4c0f30462a83cad4160f1cc8b892aa0b9d3fdac1b32e21d234675828e92f",
+    "ledger_parent_commit": "3d2f861352e2675b232580f9a5e11891b5951cbc",
+    "production_ledger_sha256": "a17235d36e0fd1d8d5169bdb742ca40b8ecd20e60a27866f8d271b5deebbf5ca",
     "publish_ledger_sha256": "d559465341b68d7e22b3c507901c1990caec0ce1a8bd92f166242230fcd59d67"
   },
   "counts": {
-    "PLANNED": 3,
+    "PLANNED": 15,
     "PUBLISHED": 66,
     "RETIRED": 8,
     "SCHEDULED": 51
@@ -390,6 +390,18 @@
       "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
+      "content_id": "BIZ-20261208-001",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20261208-002",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "FAC-20261120-001",
       "channel_key": "DAAS-FACTS",
       "stage": "PUBLISHED",
@@ -692,6 +704,18 @@
       "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
+      "content_id": "FAC-20261208-001",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "FAC-20261208-002",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "FIN-20261120-001",
       "channel_key": "DAAS-FINANCE",
       "stage": "PUBLISHED",
@@ -984,6 +1008,18 @@
       "buffer_post_id": "6b1718cae12f9c771310ea62",
       "due_at": "2026-12-11T17:00:00.000Z",
       "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+    },
+    {
+      "content_id": "FIN-20261208-001",
+      "channel_key": "DAAS-FINANCE",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "FIN-20261208-002",
+      "channel_key": "DAAS-FINANCE",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
       "content_id": "LUX-20261120-001",
@@ -1280,6 +1316,18 @@
       "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
+      "content_id": "LUX-20261208-001",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "LUX-20261208-002",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "TEC-20261120-001",
       "channel_key": "DAAS-TECH",
       "stage": "PUBLISHED",
@@ -1569,6 +1617,18 @@
     },
     {
       "content_id": "TEC-20261207-002",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261208-001",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261208-002",
       "channel_key": "DAAS-TECH",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
@@ -1903,6 +1963,18 @@
       "buffer_post_id": "6b17486300ca2cb88c39da29",
       "due_at": "2026-12-11T20:00:00.000Z",
       "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+    },
+    {
+      "content_id": "MON-20261208-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20261208-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
     }
   ]
 }
