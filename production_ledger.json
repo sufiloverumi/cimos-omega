@@ -726,6 +726,13 @@
       "released": true,
       "run_id": "47948618810"
     },
+    "MON-20261208-101": {
+      "at": "2026-12-08T14:27:18Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "48080916389"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -5415,6 +5422,30 @@
       "stage": "DELIVERED",
       "title": "Credit Freeze: Free Since 2018 at All Three Bureaus",
       "verified_sha256": "ca79b3ddc7b42af8a4f93fcce711be08183038ec4956f67625c2c68a9ff8d21e"
+    },
+    "MON-20261208-101": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 25688c0ac64e20c56fd1ccaf4d810ccdc191af14346f1dc275902de49f644148",
+      "approved_at": "2026-12-08T14:27:10.945641+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "d6f2c5a64ff09f30f27e839da508932eeef34098fdf0f722f1b50dd641d25324",
+      "bytes": 2753372,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "48080916389",
+      "delivered_at": "2026-12-08T14:27:18Z",
+      "description": "Mortgage points explained: one point costs 1% of the loan amount, e.g. $1,000 on a $100,000 loan, and buys a lower rate that depends on lender, loan and market. Sources: Consumer Financial Protection Bureau. Education only.\n\n#TheMoneySystems #Mortgage #HomeBuying #PersonalFinance",
+      "duration_s": 35.97,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261208-101/d6f2c5a64ff0/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261208-101/d6f2c5a64ff0/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-48080916389",
+      "stage": "DELIVERED",
+      "title": "Mortgage Points: One Point Costs 1% of the Loan",
+      "verified_sha256": "d6f2c5a64ff09f30f27e839da508932eeef34098fdf0f722f1b50dd641d25324"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
