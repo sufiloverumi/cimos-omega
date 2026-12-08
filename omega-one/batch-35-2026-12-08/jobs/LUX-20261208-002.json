@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261208-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Gold Vermeil vs Gold Plated: The 2.5 Micron Rule",
+  "title_candidates": [
+    "Gold Vermeil: 2.5 Microns of Gold Over Sterling Silver",
+    "Gold Vermeil vs Gold Plated: The 2.5 Micron Rule",
+    "What Is Gold Vermeil? The FTC Definition",
+    "Vermeil Jewelry: 10 Karat Gold on Sterling, by Rule"
+  ],
+  "description": "What is gold vermeil: under the FTC Jewelry Guides (16 CFR 23.4) it is sterling silver plated with gold of at least 10 karat, at least 2.5 microns thick; ordinary plating is often about 0.5 microns. Sources: 16 CFR 23.4 (Cornell LII, eCFR.io); Luxe Digital. Question for you: do you own any vermeil pieces?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Jewelry",
+    "#GoldVermeil",
+    "#Shorts"
+  ],
+  "tags": [
+    "what is gold vermeil",
+    "gold vermeil vs gold plated",
+    "vermeil jewelry",
+    "ftc jewelry guides",
+    "jewelry terms"
+  ],
+  "script": "Call jewelry vermeil, and its gold must be at least 2.5 microns thick. That rule comes from the Federal Trade Commission's Jewelry Guides, section 23.4 of Title 16. The base must be sterling silver, coated or plated on all significant surfaces with gold of at least 10 karat fineness. If the sterling is first covered with a base metal such as nickel, the guides call the vermeil label unfair or deceptive. Luxe Digital puts ordinary gold plating at about 0.5 microns, and notes that plating is not regulated the way vermeil is. Vermeil is the middle ground: real sterling underneath, a regulated layer of gold on top. So when a listing says vermeil, look for sterling underneath and 2.5 microns of gold on top. Follow DAAS Luxury for more jewelry terms decoded.",
+  "scenes": [
+    {
+      "text": "Vermeil: 2.5 microns of gold",
+      "visual_intent": "hook layer",
+      "visual": {
+        "kind": "number",
+        "value": "2.5 µm",
+        "label": "minimum gold thickness for vermeil"
+      }
+    },
+    {
+      "text": "FTC Jewelry Guides, 23.4",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal Trade Commission",
+          "Jewelry Guides",
+          "16 CFR 23.4"
+        ]
+      }
+    },
+    {
+      "text": "Sterling base, 10K gold",
+      "visual_intent": "recipe",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sterling silver base",
+          "Gold of 10 karat or better",
+          "All significant surfaces"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Gold of 10 karat or better",
+      "visual_intent": "karat",
+      "visual": {
+        "kind": "number",
+        "value": "10K",
+        "label": "minimum gold fineness"
+      }
+    },
+    {
+      "text": "No nickel layer allowed",
+      "visual_intent": "nickel",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sterling + gold",
+          "points": [
+            "vermeil"
+          ]
+        },
+        "right": {
+          "title": "Sterling + nickel + gold",
+          "points": [
+            "deceptive as vermeil"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Plating: about 0.5 microns",
+      "visual_intent": "compare",
+      "visual": {
+        "kind": "bars",
+        "title": "Gold layer thickness (microns)",
+        "items": [
+          [
+            "Typical plating",
+            0.5
+          ],
+          [
+            "Vermeil minimum",
+            2.5
+          ]
+        ],
+        "unit": "µm",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Sterling under, 2.5 microns on top",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Sterling base",
+          "10K+ gold",
+          "2.5 microns minimum"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.law.cornell.edu/cfr/text/16/23.4",
+      "title": "16 CFR 23.4 Misuse of the word vermeil (Cornell LII)",
+      "supports": "Vermeil consists of a base of sterling silver coated or plated on all significant surfaces with gold, or gold alloy of not less than 10 karat fineness, with a minimum thickness throughout equivalent to two and one half (2 1/2) microns (or approximately 100/1,000,000ths of an inch) of fine gold; it is unfair or deceptive to use the term vermeil to describe a product in which the sterling silver has been covered with a base metal (such as nickel).",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://ecfr.io/Title-16/Section-23.4",
+      "title": "16 CFR 23.4 Misuse of the word vermeil (eCFR.io, updated through November 18, 2026)",
+      "supports": "Same text: a base of sterling silver coated or plated on all significant surfaces with gold, or gold alloy of not less than 10 karat fineness, with a minimum thickness throughout equivalent to two and one half (2 1/2) microns.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://luxe.digital/lifestyle/jewelry/gold-vermeil-guide/",
+      "title": "Luxe Digital (updated June 6, 2024): A Guide To Gold Vermeil Jewelry",
+      "supports": "Regular gold plated jewelry is unregulated and the layer of gold is usually only 0.5 microns thick; gold vermeil: sterling silver base, 2.5 microns, regulated.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "what is gold vermeil"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-lux-20261208-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Jewelry gifting season; most vermeil Shorts say 'thick gold plating', ours quotes the FTC thickness, karat and nickel rules.",
+    "hook": "Call jewelry vermeil, and its gold must be at least 2.5 microns thick.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Vermeil: 2.5 microns of gold'",
+    "cta": "Follow DAAS Luxury for more jewelry terms decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 68,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261208-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Cyber Trust Mark Explained: Check Before You Buy",
+  "title_candidates": [
+    "Cyber Trust Mark: The US Security Label for Smart Devices",
+    "Cyber Trust Mark Explained: Check Before You Buy",
+    "Smart Device Security Label: What the Shield Means",
+    "U.S. Cyber Trust Mark: How Long Will Updates Last?"
+  ],
+  "description": "Cyber Trust Mark: the voluntary US security label for wireless smart devices, run by the FCC, launched January 7, 2025; products are lab-tested against NIST criteria and the label can be scanned for the support period and update policy. Sources: White House (archived); Infosecurity Magazine. Question for you: would this label change which smart gadget you buy?",
+  "hashtags": [
+    "#DAASTech",
+    "#SmartHome",
+    "#Cybersecurity",
+    "#Shorts"
+  ],
+  "tags": [
+    "cyber trust mark",
+    "smart device security label",
+    "fcc cyber trust mark",
+    "iot security",
+    "smart home security"
+  ],
+  "script": "Hacked smart gadgets are why the US created a security label. It's called the U.S. Cyber Trust Mark, a voluntary program administered by the Federal Communications Commission. The White House launched it on January 7, 2025, for wireless smart products, from baby monitors to home security cameras to voice-activated assistants. To carry the shield logo, a product passes compliance testing by accredited labs against cybersecurity criteria from the National Institute of Standards and Technology. Shoppers can scan the label for security information, such as the length of the support period and whether security updates are automatic. Many devices won't carry it, and the mark doesn't cover FDA-regulated medical devices. When you shop for a smart gift, look for the shield, then check how long updates will last. Follow DAAS Tech for smarter gadget buying.",
+  "scenes": [
+    {
+      "text": "Smart gadgets get hacked",
+      "visual_intent": "hook hack",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Smart gadgets",
+          "points": [
+            "hacking targets"
+          ]
+        },
+        "right": {
+          "title": "New label",
+          "points": [
+            "U.S. Cyber Trust Mark"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Voluntary, run by the FCC",
+      "visual_intent": "program",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "U.S. Cyber Trust Mark",
+          "Voluntary program",
+          "Federal Communications Commission"
+        ]
+      }
+    },
+    {
+      "text": "Launched January 7, 2025",
+      "visual_intent": "launch",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Baby monitors",
+          "Home security cameras",
+          "Voice assistants"
+        ]
+      }
+    },
+    {
+      "text": "Tested against NIST criteria",
+      "visual_intent": "testing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Accredited lab testing",
+          "NIST cybersecurity criteria",
+          "Shield logo"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Scan for the support period",
+      "visual_intent": "scan",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Support period length",
+          "Automatic updates?",
+          "Security information"
+        ]
+      }
+    },
+    {
+      "text": "Voluntary: not on everything",
+      "visual_intent": "limits",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Covered",
+          "points": [
+            "wireless smart products"
+          ]
+        },
+        "right": {
+          "title": "Not covered",
+          "points": [
+            "FDA medical devices"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Look for the shield",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Find the shield",
+          "Scan the label",
+          "Check update length"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2025/01/07/white-house-launches-u-s-cyber-trust-mark-providing-american-consumers-an-easy-label-to-see-if-connected-devices-are-cybersecure",
+      "title": "White House (January 7, 2025, archived): White House Launches U.S. Cyber Trust Mark",
+      "supports": "Launched January 7, 2025: a voluntary cybersecurity labeling program for wireless interconnected smart products, administered by the Federal Communications Commission (FCC); the trademarked, distinct shield logo; products from baby monitors to home security cameras to voice-activated assistants; established cybersecurity criteria from the U.S. National Institute of Standards and Technology via compliance testing by accredited labs.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.infosecurity-magazine.com/news/fcc-cyber-trust-mark-iot/",
+      "title": "Infosecurity Magazine (March 18, 2024): FCC Agrees to Cyber Trust Mark for IoT Products",
+      "supports": "The FCC adopted a voluntary cybersecurity labelling program for wireless consumer IoT products; consumers can scan the US Cyber Trust Mark logo for easy-to-understand security information such as the length of the support period and whether software patches and security updates are automatic; accredited laboratories will handle compliance testing; the Cyber Trust Mark does not apply to medical devices regulated by the FDA.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "cyber trust mark"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-tec-20261208-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Smart gadgets are top holiday gifts; most Shorts never mention the label, ours explains what it tests and what to check when you scan it.",
+    "hook": "Hacked smart gadgets are why the US created a security label.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Smart gadgets get hacked'",
+    "cta": "Follow DAAS Tech for smarter gadget buying.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a payoff ending lifts stayed-to-watch on Tech.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 66,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

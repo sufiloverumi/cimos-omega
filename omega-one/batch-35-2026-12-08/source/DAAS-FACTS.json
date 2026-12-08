@@ -1,0 +1,297 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Are Poinsettias Poisonous? What 22,793 Cases Show",
+      "title_candidates": [
+        "Poinsettias Aren't Deadly: 22,793 Cases, No Deaths",
+        "Are Poinsettias Poisonous? What 22,793 Cases Show",
+        "Poinsettia Myth: Where the Deadly Reputation Began",
+        "Poinsettias and Kids: The Real Risk Explained"
+      ],
+      "script": "Poison center records list 22,793 poinsettia exposures, and not a single death. A study in the American Journal of Emergency Medicine reviewed those cases. So where did the deadly reputation come from? The New York Botanical Garden traces it to 1919, when a two-year-old child in Honolulu died and a poinsettia leaf was blamed. In 1944, a book on poisonous plants of Hawaii repeated the claim, though the author apparently later retracted that conclusion. Researchers even fed rats up to 500 to 600 leaves without finding a poisonous dose. Poison Control says the plant can still irritate: swallowing it may cause nausea, vomiting or diarrhea, and touching it may cause a rash. Keep it where small children and pets can't reach. But remember: 22,793 cases, and not a single death. Follow DAAS Facts for more holiday myths tested.",
+      "scenes": [
+        {
+          "text": "22,793 exposures, zero deaths",
+          "visual_intent": "hook cases",
+          "visual": {
+            "kind": "number",
+            "value": "22,793",
+            "label": "poinsettia exposures, no fatalities"
+          }
+        },
+        {
+          "text": "American Journal of Emergency Medicine",
+          "visual_intent": "study",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Poison center records",
+              "22,793 poinsettia cases",
+              "No fatalities"
+            ]
+          }
+        },
+        {
+          "text": "Where the myth began",
+          "visual_intent": "origin",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1919: child dies in Honolulu",
+              "Leaf blamed",
+              "1944: Hawaii book repeats it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The claim was later retracted",
+          "visual_intent": "retraction",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "1944 book",
+              "points": [
+                "'poisonous'"
+              ]
+            },
+            "right": {
+              "title": "Author later",
+              "points": [
+                "retracted the conclusion"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Rats fed 500-600 leaves",
+          "visual_intent": "dose",
+          "visual": {
+            "kind": "number",
+            "value": "500-600",
+            "label": "leaves without a poisonous dose"
+          }
+        },
+        {
+          "text": "Irritating, not deadly",
+          "visual_intent": "symptoms",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Nausea or vomiting",
+              "Diarrhea",
+              "Skin rash from sap"
+            ]
+          }
+        },
+        {
+          "text": "22,793 cases, no deaths",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "0",
+            "label": "deaths in 22,793 cases"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nybg.org/blogs/science-talk/2019/12/dispelling-a-seasonal-myth-the-poinsettia-is-not-a-toxic-plant",
+          "title": "New York Botanical Garden, Science Talk (December 12, 2019): Dispelling a Seasonal Myth: For Humans, The Poinsettia is Not a Toxic Plant",
+          "supports": "A two-year old child of a U.S. Army officer at Fort Shafter in Honolulu died from eating a poinsettia leaf in 1919; in 1944 the book Poisonous Plants of Hawaii stated the milky juice and the leaves are poisonous; the author apparently later retracted the conclusion that the poinsettia killed the child; a study in the American Journal of Emergency Medicine reviewed 22,793 cases of poinsettia exposures and did not find a single fatality; investigators who fed rats up to 500-600 poinsettia leaves did not identify any toxic potential.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.poison.org/articles/poinsettias",
+          "title": "Poison Control (National Capital Poison Center): Are poinsettias poisonous?",
+          "supports": "Poinsettia can be irritating but it is not fatal if eaten; researchers tried to find the poisonous dose and couldn't, even after experimental doses of about 1.25 pounds (500-600 leaves); if swallowed it may cause mild irritation: nausea, vomiting, or diarrhea; touching it may cause a rash; place poinsettias where children and pets can't reach them.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://extension.illinois.edu/blogs/garden-scoop/2020-12-19-poinsettia-myths",
+          "title": "University of Illinois Extension (December 19, 2020): Poinsettia Myths",
+          "supports": "A 1990s study analyzed over 800,000 plant exposures reported to the American Association of Poison Control Centers between 1985 and 1992; poinsettia exposure accounted for 22,793 of the cases, with no fatalities reported.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "are poinsettias poisonous",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Holidays",
+        "#Shorts"
+      ],
+      "tags": [
+        "are poinsettias poisonous",
+        "poinsettia myth",
+        "poinsettia toxic",
+        "holiday plants",
+        "science facts"
+      ],
+      "description": "Are poinsettias poisonous? A review of 22,793 poinsettia exposures reported to US poison centers found no fatalities; the myth traces to a 1919 Honolulu case and a 1944 book. Mild irritation is possible. Sources: New York Botanical Garden; Poison Control; University of Illinois Extension. Question for you: did you grow up hearing poinsettias were deadly?",
+      "factors": [
+        82,
+        82,
+        74,
+        74,
+        84,
+        62,
+        88
+      ],
+      "rationale": "Poinsettias are in every home this month; most Shorts either repeat 'deadly' or just say 'myth', ours gives the 22,793-case study and the 1919 origin.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts."
+    },
+    {
+      "n": 2,
+      "title": "Reindeer Eyes Turn Blue in Winter: The Science Why",
+      "title_candidates": [
+        "Reindeer Eyes Turn Blue in Winter: The Science Why",
+        "Why Reindeer Eyes Change Color From Gold to Blue",
+        "Reindeer Eyes: Gold in Summer, Blue in Winter",
+        "Reindeer Night Vision: The Mirror That Changes Color"
+      ],
+      "script": "Reindeer eyes change color with the seasons, golden in summer and deep blue in winter. The color comes from a mirror behind the retina called the tapetum lucidum, or shining carpet. Researchers in Norway and England reported the winter blue in the Proceedings of the Royal Society B in 2013. Here is the mechanism. In the dark Arctic winter, the pupils stay fully dilated to let in as much light as possible, and pressure inside the eye rises. The collagen fibers in the mirror sit closer together, so it reflects blue light. The trade-off is a brighter but slightly fuzzier image: more sensitivity, less sharpness. The team even found a third color, green, in reindeer at the University of Tromsø. Which animal eye should we explain next? Follow DAAS Facts for more Arctic animal science.",
+      "scenes": [
+        {
+          "text": "Reindeer eyes: gold to blue",
+          "visual_intent": "hook eyes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Summer",
+              "points": [
+                "golden eyeshine"
+              ]
+            },
+            "right": {
+              "title": "Winter",
+              "points": [
+                "deep blue eyeshine"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The tapetum lucidum",
+          "visual_intent": "mirror",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Light passes the retina",
+              "Mirror reflects it back",
+              "Retina gets a second chance"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Most mammals: golden",
+          "visual_intent": "baseline",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Most mammals: golden",
+              "Reindeer summer: golden",
+              "Reindeer winter: blue"
+            ]
+          }
+        },
+        {
+          "text": "Royal Society B, 2013",
+          "visual_intent": "study",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Norway and England",
+              "Proceedings of the Royal Society B",
+              "2013"
+            ]
+          }
+        },
+        {
+          "text": "Dilated pupils, higher pressure",
+          "visual_intent": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pupils stay dilated",
+              "Eye pressure rises",
+              "Collagen fibers pack closer"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Brighter but fuzzier",
+          "visual_intent": "trade-off",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Gain",
+              "points": [
+                "more sensitivity"
+              ]
+            },
+            "right": {
+              "title": "Cost",
+              "points": [
+                "less sharpness"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A third color: green",
+          "visual_intent": "twist",
+          "visual": {
+            "kind": "number",
+            "value": "3",
+            "label": "eyeshine colors: gold, blue, green"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sciencenews.org/blog/wild-things/reindeer-eyes-change-color-winter-darkness",
+          "title": "Science News (October 30, 2013): Reindeer eyes change color in winter darkness",
+          "supports": "In most mammals this eyeshine is golden, and that's true for reindeer in summer; in winter a reindeer's tapetum lucidum is blue; researchers in Norway and England found the adaptation; the study appears October 30 (2013) in the Proceedings of the Royal Society B; winter brings a reduction in the spacing between collagen fibers and an increase in pressure within the eye because in winter the eye stays fully dilated to let in as much light as possible; this increases retinal sensitivity at the cost of acuity; a third color, green, was found in animals at the University of Tromso in Norway.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision",
+          "title": "UCL News (July 2022): Opinion: How reindeer eyes transform in winter to give them twilight vision",
+          "supports": "Arctic reindeer eyes reflect gold-turquoise light in the summer and mirror deep blue in the winter; the mirror is called the tapetum lucidum (shining carpet); its structures are very fine fibres of collagen; the transformation is thought to be triggered by a pressure change in the eye; reindeer see an image that is brighter but slightly fuzzier.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "reindeer eyes change color",
+      "hashtags": [
+        "#DAASFacts",
+        "#Animals",
+        "#Reindeer",
+        "#Shorts"
+      ],
+      "tags": [
+        "reindeer eyes change color",
+        "reindeer eyes blue in winter",
+        "tapetum lucidum",
+        "arctic animals",
+        "animal facts"
+      ],
+      "description": "Reindeer eyes change color: the tapetum lucidum behind the retina reflects gold in summer and deep blue in winter, as pupils stay dilated and collagen fibers pack closer (Proceedings of the Royal Society B, 2013). Sources: Science News; UCL. Question for you: which animal eye should we explain next?",
+      "factors": [
+        80,
+        80,
+        74,
+        78,
+        76,
+        64,
+        88
+      ],
+      "rationale": "Reindeer peak in December searches; most Shorts list 'fun reindeer facts', ours explains one mechanism with the published study and the green-eye twist.",
+      "hypothesis": "A contrast hook with a viewer-question ending earns more comments on Facts than loop endings."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_35",
+  "created": "2026-12-08",
+  "source_manifest": "original Claude scripts in omega-one/batch-35-2026-12-08/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings on 2026-12-08 had no measured winner yet. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261208-001",
+      "draft_id": "claude-batch35-biz-20261208-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Bonus Tax Withholding: 22%, or 37% Above $1 Million",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "c1b21cbc9c4356e628dbeb9130179f2668e580928a3e354cbfa70389848dfb31",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261208-001",
+      "draft_id": "claude-batch35-fac-20261208-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Are Poinsettias Poisonous? What 22,793 Cases Show",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 77.7,
+      "script_sha256": "cf193820b2b5bba35fb4b83b4cab0782158e9a27ca4ed46382c6b1c0fef7f881",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261208-002",
+      "draft_id": "claude-batch35-fin-20261208-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Social Security COLA 2027: 3.6% Raise, About $75 a Month",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 78.7,
+      "script_sha256": "8350948dbbb0ee2e7d78e489c99f6224ebd0b6eaa2b1977843836f2d10a8ebac",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261208-001",
+      "draft_id": "claude-batch35-mon-20261208-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Package You Didn't Order? By Law, You Can Keep It",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 78.2,
+      "script_sha256": "838e6d6b7a5e73b744c46f42ecdb8c0960df0289d13f5a85249a4f70bdc5edfc",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261208-001",
+      "draft_id": "claude-batch35-lux-20261208-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Bourbon vs Whiskey: The Legal Recipe Explained",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "1a9f898adf7afd8e500d759fe7deaa0377e169870e2b818d7007d12c35595dba",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261208-002",
+      "draft_id": "claude-batch35-tec-20261208-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Unknown Tracker Alert: Scan for AirTags in 10 Seconds",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 78.6,
+      "script_sha256": "1f86804115a9a938e42ed6dcca0df8fe8eb36408180ff1da48d2614e6abc1a3c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261208-002",
+      "draft_id": "claude-batch35-biz-20261208-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "EIN Is Free From the IRS: Never Pay a Website for One",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 77.0,
+      "script_sha256": "9645607ea8aa1c2a5901e201ca3959a497c04ba506c9c54d68ba68368946f269",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261208-002",
+      "draft_id": "claude-batch35-fac-20261208-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Reindeer Eyes Turn Blue in Winter: The Science Why",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.9,
+      "script_sha256": "f246dcc51a92a2cfc3f5ed696e4ad3dd4ac191e4a99cffcb6373f2a48f6ffaf6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261208-001",
+      "draft_id": "claude-batch35-fin-20261208-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Capital Loss Deduction: The $3,000 IRS Cap Explained",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 77.7,
+      "script_sha256": "a1ebb523f69dcf3c57ca3cf51729edb3eafd65b6d08630316c792276e7cc1d49",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261208-002",
+      "draft_id": "claude-batch35-mon-20261208-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Deferred Interest vs 0% APR: The Difference That Costs $65",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 78.0,
+      "script_sha256": "eb6a7ddd0433958a8c8150b161a5e08005b9dcfda6803bf8dae2307ac3fc8531",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261208-002",
+      "draft_id": "claude-batch35-lux-20261208-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Gold Vermeil vs Gold Plated: The 2.5 Micron Rule",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "dc71fec709014f21b052a5c95911c70f150d916daee58f6abf662d30ea20bc2c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261208-001",
+      "draft_id": "claude-batch35-tec-20261208-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Cyber Trust Mark Explained: Check Before You Buy",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.8,
+      "script_sha256": "4d339cd7fb6e59dfcdfe3f3d6fb37507c49ad0c144d40198f0912ea2b79dd51d",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261208-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Social Security COLA 2027: 3.6% Raise, About $75 a Month",
+  "title_candidates": [
+    "Social Security COLA 2027: 3.6% Raise, About $75 a Month",
+    "Social Security Raise 2027: When the 3.6% COLA Starts",
+    "COLA 2027: What 3.6% Means for 76 Million Americans",
+    "Social Security 2027 Increase: Where to Find Your Notice"
+  ],
+  "description": "Social Security COLA 2027: benefits rise 3.6%, about $75 a month for the average retiree; Social Security increases start in January 2027 and SSI on December 31, 2026, for 76 million Americans in total. Education only, not investment advice. Sources: Social Security Administration (October 14, 2026). Question for you: have you checked your COLA notice yet?",
+  "hashtags": [
+    "#DAASFinance",
+    "#SocialSecurity",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "social security cola 2027",
+    "social security increase 2027",
+    "cola 3.6 percent",
+    "ssi increase",
+    "retirement income"
+  ],
+  "script": "Social Security payments rise 3.6 percent in 2027, about $75 a month for the average retiree. The Social Security Administration announced it on October 14, 2026. Nearly 72 million Social Security beneficiaries get the cost-of-living adjustment starting in January 2027. For about 7.3 million people receiving Supplemental Security Income, the increase begins on December 31, 2026. In total, the change reaches 76 million Americans. Your exact amount is in your COLA notice. With paperless notices in a my Social Security account, it appears online in the Message Center, along with your 2027 Medicare premium amount. Everyone else gets the notice by mail in December. This is education, not investment advice. So check that notice: 3.6 percent works out to about $75 more a month for the average retiree. Follow DAAS Finance for the numbers behind your benefits.",
+  "scenes": [
+    {
+      "text": "COLA 2027: 3.6%, about $75",
+      "visual_intent": "hook cola",
+      "visual": {
+        "kind": "number",
+        "value": "3.6%",
+        "label": "Social Security increase for 2027"
+      }
+    },
+    {
+      "text": "Announced October 14, 2026",
+      "visual_intent": "announcement",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Social Security Administration",
+          "October 14, 2026",
+          "3.6% for 2027"
+        ]
+      }
+    },
+    {
+      "text": "72 million: from January 2027",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 31, 2026: SSI increase",
+          "Jan 2027: Social Security increase",
+          "76 million Americans in total"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "SSI: about 7.3 million people",
+      "visual_intent": "ssi",
+      "visual": {
+        "kind": "bars",
+        "title": "People affected (millions)",
+        "items": [
+          [
+            "Social Security",
+            72
+          ],
+          [
+            "SSI",
+            7.3
+          ]
+        ],
+        "unit": "M",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Find your notice online",
+      "visual_intent": "notice",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Paperless",
+          "points": [
+            "my Social Security Message Center"
+          ]
+        },
+        "right": {
+          "title": "Everyone else",
+          "points": [
+            "mailed in December"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "disclaimer",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "SSA press release",
+          "Check your own notice",
+          "Education only"
+        ]
+      }
+    },
+    {
+      "text": "3.6% = about $75 a month",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "$75",
+        "label": "average monthly increase for retirees"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html",
+      "title": "Social Security Administration press release (October 14, 2026): Social Security Announces 3.6 Percent Benefit Increase for 2027",
+      "supports": "Announced a 3.6 percent benefit increase for 2027; on average, Social Security retirement benefits will increase by $75 per month; nearly 72 million Social Security beneficiaries will see a 3.6 percent COLA beginning in January 2027; increased payments to about 7.3 million people receiving SSI will begin on December 31, 2026; Social Security will implement this COLA for 76 million Americans; people can view their COLA notice online in the my Social Security Message Center; the 2027 Medicare premium amount will be available via the Message Center; individuals not enrolled in paperless notices will receive their COLA notice by mail in December.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.ssa.gov/news/en/advocates/2026-10-14.html",
+      "title": "Social Security Administration, advocates update (October 14, 2026): Just Announced! Cost-of-Living Adjustment (COLA) for 2027",
+      "supports": "Monthly Social Security benefits and Supplemental Security Income payments for 76 million Americans will increase by 3.6 percent in 2027; digital notices arrive up to three weeks earlier than by mail.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "social security cola 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-fin-20261208-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "COLA notices arrive in December; most Shorts give only the percentage, ours adds the start dates, the SSI timing and where the notice appears.",
+    "hook": "Social Security payments rise 3.6 percent in 2027, about $75 a month for the average retiree.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'COLA 2027: 3.6%, about $75'",
+    "cta": "Follow DAAS Finance for the numbers behind your benefits.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Finance.",
+    "factors": {
+      "audience_demand": 86,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 70,
+      "seo_discoverability": 88,
+      "monetization_potential": 72,
+      "production_efficiency": 92
+    },
+    "opportunity_score": 78.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

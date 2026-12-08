@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261208-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Reindeer Eyes Turn Blue in Winter: The Science Why",
+  "title_candidates": [
+    "Reindeer Eyes Turn Blue in Winter: The Science Why",
+    "Why Reindeer Eyes Change Color From Gold to Blue",
+    "Reindeer Eyes: Gold in Summer, Blue in Winter",
+    "Reindeer Night Vision: The Mirror That Changes Color"
+  ],
+  "description": "Reindeer eyes change color: the tapetum lucidum behind the retina reflects gold in summer and deep blue in winter, as pupils stay dilated and collagen fibers pack closer (Proceedings of the Royal Society B, 2013). Sources: Science News; UCL. Question for you: which animal eye should we explain next?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Animals",
+    "#Reindeer",
+    "#Shorts"
+  ],
+  "tags": [
+    "reindeer eyes change color",
+    "reindeer eyes blue in winter",
+    "tapetum lucidum",
+    "arctic animals",
+    "animal facts"
+  ],
+  "script": "Reindeer eyes change color with the seasons, golden in summer and deep blue in winter. The color comes from a mirror behind the retina called the tapetum lucidum, or shining carpet. Researchers in Norway and England reported the winter blue in the Proceedings of the Royal Society B in 2013. Here is the mechanism. In the dark Arctic winter, the pupils stay fully dilated to let in as much light as possible, and pressure inside the eye rises. The collagen fibers in the mirror sit closer together, so it reflects blue light. The trade-off is a brighter but slightly fuzzier image: more sensitivity, less sharpness. The team even found a third color, green, in reindeer at the University of Tromsø. Which animal eye should we explain next? Follow DAAS Facts for more Arctic animal science.",
+  "scenes": [
+    {
+      "text": "Reindeer eyes: gold to blue",
+      "visual_intent": "hook eyes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Summer",
+          "points": [
+            "golden eyeshine"
+          ]
+        },
+        "right": {
+          "title": "Winter",
+          "points": [
+            "deep blue eyeshine"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The tapetum lucidum",
+      "visual_intent": "mirror",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Light passes the retina",
+          "Mirror reflects it back",
+          "Retina gets a second chance"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Most mammals: golden",
+      "visual_intent": "baseline",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Most mammals: golden",
+          "Reindeer summer: golden",
+          "Reindeer winter: blue"
+        ]
+      }
+    },
+    {
+      "text": "Royal Society B, 2013",
+      "visual_intent": "study",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Norway and England",
+          "Proceedings of the Royal Society B",
+          "2013"
+        ]
+      }
+    },
+    {
+      "text": "Dilated pupils, higher pressure",
+      "visual_intent": "mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pupils stay dilated",
+          "Eye pressure rises",
+          "Collagen fibers pack closer"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Brighter but fuzzier",
+      "visual_intent": "trade-off",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Gain",
+          "points": [
+            "more sensitivity"
+          ]
+        },
+        "right": {
+          "title": "Cost",
+          "points": [
+            "less sharpness"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A third color: green",
+      "visual_intent": "twist",
+      "visual": {
+        "kind": "number",
+        "value": "3",
+        "label": "eyeshine colors: gold, blue, green"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sciencenews.org/blog/wild-things/reindeer-eyes-change-color-winter-darkness",
+      "title": "Science News (October 30, 2013): Reindeer eyes change color in winter darkness",
+      "supports": "In most mammals this eyeshine is golden, and that's true for reindeer in summer; in winter a reindeer's tapetum lucidum is blue; researchers in Norway and England found the adaptation; the study appears October 30 (2013) in the Proceedings of the Royal Society B; winter brings a reduction in the spacing between collagen fibers and an increase in pressure within the eye because in winter the eye stays fully dilated to let in as much light as possible; this increases retinal sensitivity at the cost of acuity; a third color, green, was found in animals at the University of Tromso in Norway.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.ucl.ac.uk/news/2022/jul/opinion-how-reindeer-eyes-transform-winter-give-them-twilight-vision",
+      "title": "UCL News (July 2022): Opinion: How reindeer eyes transform in winter to give them twilight vision",
+      "supports": "Arctic reindeer eyes reflect gold-turquoise light in the summer and mirror deep blue in the winter; the mirror is called the tapetum lucidum (shining carpet); its structures are very fine fibres of collagen; the transformation is thought to be triggered by a pressure change in the eye; reindeer see an image that is brighter but slightly fuzzier.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "reindeer eyes change color"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-fac-20261208-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Reindeer peak in December searches; most Shorts list 'fun reindeer facts', ours explains one mechanism with the published study and the green-eye twist.",
+    "hook": "Reindeer eyes change color with the seasons, golden in summer and deep blue in winter.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Reindeer eyes: gold to blue'",
+    "cta": "Follow DAAS Facts for more Arctic animal science.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a viewer-question ending earns more comments on Facts than loop endings.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 78,
+      "seo_discoverability": 76,
+      "monetization_potential": 64,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Bonus Tax Withholding: 22%, or 37% Above $1 Million",
+      "title_candidates": [
+        "Bonus Tax Withholding: 22%, or 37% Above $1 Million",
+        "Bonus Withholding: Why Your Bonus Check Looks Smaller",
+        "Bonus Tax Rate 2026: The IRS 22% Flat Withholding",
+        "Year-End Bonus Withholding: Percentage vs Aggregate Method"
+      ],
+      "script": "A year-end bonus can lose a flat 22 percent to federal withholding before it reaches the paycheck. IRS Publication 15 says the withholding rate on supplemental wages remains 22 percent. Supplemental wages include bonuses, commissions and overtime pay. Once an employee's supplemental wages pass $1 million in a calendar year, the excess is withheld at 37 percent. Employers can instead use the aggregate method: add the bonus to the regular wages paid at the same time, then withhold on the total. Social Security and Medicare still apply, and FICA stays at the standard 7.65 percent. Withholding is not the final bill, so an employee might get a refund at tax time to even things out. Paying bonuses this month? Check which method your payroll runs. Follow DAAS Business for more payroll rules made simple.",
+      "scenes": [
+        {
+          "text": "Bonus withholding: a flat 22%",
+          "visual_intent": "hook bonus",
+          "visual": {
+            "kind": "number",
+            "value": "22%",
+            "label": "federal withholding on supplemental wages"
+          }
+        },
+        {
+          "text": "IRS Publication 15",
+          "visual_intent": "source",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Employer's Tax Guide",
+              "Supplemental wages",
+              "Rate remains 22%"
+            ]
+          }
+        },
+        {
+          "text": "Bonuses, commissions, overtime",
+          "visual_intent": "examples",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Bonuses",
+              "Commissions",
+              "Overtime pay"
+            ]
+          }
+        },
+        {
+          "text": "Over $1 million: 37%",
+          "visual_intent": "threshold",
+          "visual": {
+            "kind": "bars",
+            "title": "Withholding on supplemental wages",
+            "items": [
+              [
+                "Up to $1M",
+                22
+              ],
+              [
+                "Above $1M",
+                37
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Or the aggregate method",
+          "visual_intent": "methods",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Percentage method",
+              "points": [
+                "flat 22%"
+              ]
+            },
+            "right": {
+              "title": "Aggregate method",
+              "points": [
+                "bonus + regular wages"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FICA still 7.65%",
+          "visual_intent": "fica",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Federal income tax withheld",
+              "FICA 7.65% still applies",
+              "Refund possible at tax time"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check your payroll method",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "22% flat or aggregate",
+              "37% above $1M",
+              "Not the final tax"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/publications/p15",
+          "title": "IRS Publication 15 (2026), (Circular E), Employer's Tax Guide",
+          "supports": "What's New: the withholding rate on supplemental wages remains 22%; withholding is 37% if supplemental wages paid to an employee during the calendar year exceed $1 million; supplemental wages include bonuses, commissions, overtime pay; they are subject to social security, Medicare, and FUTA taxes.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.patriotsoftware.com/blog/payroll/how-bonus-tax-rate-different-percentage-aggregate/",
+          "title": "Patriot Software (November 16, 2026): What Is the Bonus Tax Rate?",
+          "supports": "Withhold a flat 22% federal income tax rate on bonus pay with the percentage method; withhold 37% on supplemental wage payments that exceed $1 million; for the aggregate method, add the bonus wages to the regular wages paid at the same time; FICA and state taxes still apply; the FICA tax rate is still the standard 7.65% on bonus pay; employees might receive a refund to even out the withholding during tax season; supplemental wages include bonuses, commissions and overtime pay.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "bonus tax withholding",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Payroll",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "bonus tax withholding",
+        "supplemental wages 22%",
+        "bonus tax rate",
+        "aggregate method payroll",
+        "irs publication 15"
+      ],
+      "description": "Bonus tax withholding: IRS Publication 15 keeps the supplemental-wage rate at a flat 22%, with 37% on supplemental wages above $1 million in a year; the aggregate method is the alternative, and FICA (7.65%) still applies. Sources: IRS Publication 15; Patriot Software. Question for you: does your payroll use the flat 22% or the aggregate method?",
+      "factors": [
+        82,
+        80,
+        72,
+        72,
+        82,
+        70,
+        88
+      ],
+      "rationale": "December bonus season; most 'bonus tax' Shorts claim bonuses are taxed more, ours shows it is withholding, quotes the IRS 22%/37% rule and the aggregate alternative.",
+      "hypothesis": "A stakes hook about a smaller bonus check lifts stayed-to-watch on Business."
+    },
+    {
+      "n": 2,
+      "title": "EIN Is Free From the IRS: Never Pay a Website for One",
+      "title_candidates": [
+        "EIN Is Free From the IRS: Never Pay a Website for One",
+        "How to Get an EIN Free: IRS Hours and Rules",
+        "EIN Application: 15 Minutes, One Session, No Fee",
+        "Do You Have to Pay for an EIN? The IRS Says No"
+      ],
+      "script": "You never have to pay a fee for an EIN, yet some websites still charge for one. That warning comes from the IRS itself: beware of websites that charge for an employer identification number. The IRS tool gets you one directly, in minutes, for free, and if approved, the number is issued immediately online. A few rules first. Form your entity with the secretary of state before you apply. Finish in one session, because it expires after 15 minutes of inactivity. The IRS issues only one EIN per responsible party per day. Online hours, Eastern Time, run Monday to Friday from 6 a.m. to 1 a.m. the next day. So before you pay anyone, remember: an EIN is free from the IRS. Follow DAAS Business for more startup paperwork explained.",
+      "scenes": [
+        {
+          "text": "An EIN never costs a fee",
+          "visual_intent": "hook fee",
+          "visual": {
+            "kind": "number",
+            "value": "$0",
+            "label": "IRS fee for an EIN"
+          }
+        },
+        {
+          "text": "Beware of sites that charge",
+          "visual_intent": "warning",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Third-party sites",
+              "points": [
+                "may charge a fee"
+              ]
+            },
+            "right": {
+              "title": "IRS.gov",
+              "points": [
+                "free, in minutes"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Form your entity first",
+          "visual_intent": "order",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Form entity with the state",
+              "Apply on IRS.gov",
+              "EIN issued online"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "One session, 15 minutes idle",
+          "visual_intent": "timeout",
+          "visual": {
+            "kind": "number",
+            "value": "15 min",
+            "label": "inactivity before the session expires"
+          }
+        },
+        {
+          "text": "One EIN per party per day",
+          "visual_intent": "limit",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "1 EIN per responsible party",
+              "Per day",
+              "SSN or ITIN needed"
+            ]
+          }
+        },
+        {
+          "text": "Mon-Fri 6 a.m. to 1 a.m. ET",
+          "visual_intent": "hours",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Mon-Fri: 6 a.m. to 1 a.m. ET",
+              "Sat: 6 a.m. to 9 p.m.",
+              "Sun: 6 p.m. to midnight"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Free from the IRS",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "$0",
+            "label": "the IRS price of an EIN"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+          "title": "IRS: Get an employer identification number (last reviewed October 16, 2026)",
+          "supports": "Use this tool to get an EIN directly from the IRS in minutes for free; beware of websites that charge for an EIN, you never have to pay a fee for an EIN; if approved, the EIN is issued immediately online; complete the application in one session, it expires after 15 minutes of inactivity; you can apply for only 1 EIN per responsible party per day; hours Mon-Fri 6:00 a.m. to 1:00 a.m. (next day) Eastern Time; form your entity through the secretary of state before you apply.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.taxpayeradvocate.irs.gov/get-help/general/getting-an-ein",
+          "title": "Taxpayer Advocate Service: Getting an EIN (last updated April 22, 2026)",
+          "supports": "Online hours Monday to Friday 6:00 a.m. to 1:00 a.m. Eastern Time; the site will issue the EIN immediately; the IRS will limit EIN issuance to one per responsible party per day; Form SS-4 by fax: you should receive a fax with the EIN within four business days; processing time for a mailed application is about four weeks.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "how to get an ein free",
+      "hashtags": [
+        "#DAASBusiness",
+        "#EIN",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "how to get an ein free",
+        "ein application",
+        "employer identification number",
+        "irs ein online",
+        "start a business"
+      ],
+      "description": "How to get an EIN free: the IRS issues employer identification numbers online at no cost and warns about websites that charge; one session, 15-minute timeout, one EIN per responsible party per day. Sources: IRS; Taxpayer Advocate Service. Question for you: did anyone ever try to charge you for an EIN?",
+      "factors": [
+        80,
+        78,
+        72,
+        74,
+        84,
+        70,
+        90
+      ],
+      "rationale": "New-year business formation searches start in December; most EIN Shorts are walkthroughs, ours leads with the IRS no-fee warning and the rules that make applications fail.",
+      "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Business."
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "Bourbon vs Whiskey: The Legal Recipe Explained",
+      "title_candidates": [
+        "What Makes Bourbon Bourbon? The Federal Rules",
+        "Bourbon vs Whiskey: The Legal Recipe Explained",
+        "Bourbon Label Rules: Made in the USA, by Law"
+      ],
+      "script": "Outside the US, a whisky cannot legally be sold as bourbon here. Federal rules say the word bourbon may not describe whisky that wasn't distilled and aged in the United States. The recipe is fixed too. The mash must be at least 51 percent corn. It's distilled at 160 proof or less, then stored in charred new oak barrels at 125 proof or less. It's bottled at no less than 80 proof, which is 40 percent alcohol by volume. Many whiskies may add coloring or flavoring, but bourbon is the exception. Store it at least 2 years in those barrels, and it can be called straight bourbon. Next time you pour one, check the label for the word straight. Which of these rules surprised you most? Follow DAAS Luxury for more spirits labels decoded.",
+      "scenes": [
+        {
+          "text": "Bourbon: made in the US only",
+          "visual_intent": "hook label",
+          "visual": {
+            "kind": "number",
+            "value": "US",
+            "label": "where bourbon must be distilled and aged"
+          }
+        },
+        {
+          "text": "A federal standard of identity",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "27 CFR 5.143",
+              "Distilled and aged in the US",
+              "Fixed recipe"
+            ]
+          }
+        },
+        {
+          "text": "At least 51% corn",
+          "visual_intent": "mash",
+          "visual": {
+            "kind": "number",
+            "value": "51%",
+            "label": "minimum corn in the mash"
+          }
+        },
+        {
+          "text": "160 proof in, 125 proof barrel",
+          "visual_intent": "proof",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Distilled at 160 proof or less",
+              "Charred new oak barrels",
+              "Entered at 125 proof or less"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Bottled at 80 proof or more",
+          "visual_intent": "bottling",
+          "visual": {
+            "kind": "bars",
+            "title": "Proof limits for bourbon",
+            "items": [
+              [
+                "Distilling max",
+                160
+              ],
+              [
+                "Barrel entry max",
+                125
+              ],
+              [
+                "Bottling min",
+                80
+              ]
+            ],
+            "unit": "proof",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "No added coloring or flavoring",
+          "visual_intent": "purity",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Many whiskies",
+              "points": [
+                "coloring allowed"
+              ]
+            },
+            "right": {
+              "title": "Bourbon",
+              "points": [
+                "the exception"
+              ]
+            }
+          }
+        },
+        {
+          "text": "2 years = straight bourbon",
+          "visual_intent": "straight",
+          "visual": {
+            "kind": "number",
+            "value": "2 years",
+            "label": "minimum for straight bourbon"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.law.cornell.edu/cfr/text/27/5.143",
+          "title": "27 CFR 5.143 Whisky (Cornell LII; amended by T.D. TTB-199, December 18, 2024)",
+          "supports": "Whisky is bottled at not less than 40 percent alcohol by volume (80 proof); bourbon whisky: fermented mash of not less than 51% corn, distilled at 160 proof or less, stored in charred new oak barrels at 125 proof or less; coloring/flavoring: yes, except for bourbon whisky; straight bourbon whisky: charred new oak barrels at 125 proof or less for a minimum of 2 years; the word bourbon may not be used to describe any whisky not distilled and aged in the United States.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2017-title27-vol1/pdf/CFR-2017-title27-vol1-sec5-22.pdf",
+          "title": "27 CFR 5.22 The standards of identity (4-1-17 edition, govinfo)",
+          "supports": "Bourbon whisky is produced at not exceeding 160 proof from a fermented mash of not less than 51 percent corn and stored at not more than 125 proof in charred new oak containers; whisky is bottled at not less than 80 proof; whisky stored in the prescribed oak containers for a period of 2 years or more shall be further designated as straight; bourbon whisky is a distinctive product of the United States.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "bourbon vs whiskey",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Bourbon",
+        "#Whiskey",
+        "#Shorts"
+      ],
+      "tags": [
+        "bourbon vs whiskey",
+        "what makes bourbon bourbon",
+        "bourbon rules",
+        "straight bourbon",
+        "bourbon 51 percent corn",
+        "whiskey labels"
+      ],
+      "description": "Bourbon vs whiskey: bourbon is a whiskey that, under 27 CFR 5.143, must be made in the US from at least 51% corn, distilled at 160 proof or less, stored in charred new oak at 125 proof or less, bottled at 80 proof or more, with no added coloring; 2 years makes it straight. Sources: 27 CFR 5.143; 27 CFR 5.22. Question for you: which bourbon rule surprised you most?",
+      "factors": [
+        80,
+        78,
+        72,
+        74,
+        82,
+        68,
+        88
+      ],
+      "rationale": "Spirits gifting season; most bourbon Shorts repeat 'made in Kentucky', ours quotes the federal standard and the straight-bourbon rule.",
+      "hypothesis": "A stakes hook with a viewer-question ending earns more comments on Luxury than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "Gold Vermeil vs Gold Plated: The 2.5 Micron Rule",
+      "title_candidates": [
+        "Gold Vermeil: 2.5 Microns of Gold Over Sterling Silver",
+        "Gold Vermeil vs Gold Plated: The 2.5 Micron Rule",
+        "What Is Gold Vermeil? The FTC Definition",
+        "Vermeil Jewelry: 10 Karat Gold on Sterling, by Rule"
+      ],
+      "script": "Call jewelry vermeil, and its gold must be at least 2.5 microns thick. That rule comes from the Federal Trade Commission's Jewelry Guides, section 23.4 of Title 16. The base must be sterling silver, coated or plated on all significant surfaces with gold of at least 10 karat fineness. If the sterling is first covered with a base metal such as nickel, the guides call the vermeil label unfair or deceptive. Luxe Digital puts ordinary gold plating at about 0.5 microns, and notes that plating is not regulated the way vermeil is. Vermeil is the middle ground: real sterling underneath, a regulated layer of gold on top. So when a listing says vermeil, look for sterling underneath and 2.5 microns of gold on top. Follow DAAS Luxury for more jewelry terms decoded.",
+      "scenes": [
+        {
+          "text": "Vermeil: 2.5 microns of gold",
+          "visual_intent": "hook layer",
+          "visual": {
+            "kind": "number",
+            "value": "2.5 µm",
+            "label": "minimum gold thickness for vermeil"
+          }
+        },
+        {
+          "text": "FTC Jewelry Guides, 23.4",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal Trade Commission",
+              "Jewelry Guides",
+              "16 CFR 23.4"
+            ]
+          }
+        },
+        {
+          "text": "Sterling base, 10K gold",
+          "visual_intent": "recipe",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Sterling silver base",
+              "Gold of 10 karat or better",
+              "All significant surfaces"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Gold of 10 karat or better",
+          "visual_intent": "karat",
+          "visual": {
+            "kind": "number",
+            "value": "10K",
+            "label": "minimum gold fineness"
+          }
+        },
+        {
+          "text": "No nickel layer allowed",
+          "visual_intent": "nickel",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Sterling + gold",
+              "points": [
+                "vermeil"
+              ]
+            },
+            "right": {
+              "title": "Sterling + nickel + gold",
+              "points": [
+                "deceptive as vermeil"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Plating: about 0.5 microns",
+          "visual_intent": "compare",
+          "visual": {
+            "kind": "bars",
+            "title": "Gold layer thickness (microns)",
+            "items": [
+              [
+                "Typical plating",
+                0.5
+              ],
+              [
+                "Vermeil minimum",
+                2.5
+              ]
+            ],
+            "unit": "µm",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Sterling under, 2.5 microns on top",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Sterling base",
+              "10K+ gold",
+              "2.5 microns minimum"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.law.cornell.edu/cfr/text/16/23.4",
+          "title": "16 CFR 23.4 Misuse of the word vermeil (Cornell LII)",
+          "supports": "Vermeil consists of a base of sterling silver coated or plated on all significant surfaces with gold, or gold alloy of not less than 10 karat fineness, with a minimum thickness throughout equivalent to two and one half (2 1/2) microns (or approximately 100/1,000,000ths of an inch) of fine gold; it is unfair or deceptive to use the term vermeil to describe a product in which the sterling silver has been covered with a base metal (such as nickel).",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://ecfr.io/Title-16/Section-23.4",
+          "title": "16 CFR 23.4 Misuse of the word vermeil (eCFR.io, updated through November 18, 2026)",
+          "supports": "Same text: a base of sterling silver coated or plated on all significant surfaces with gold, or gold alloy of not less than 10 karat fineness, with a minimum thickness throughout equivalent to two and one half (2 1/2) microns.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://luxe.digital/lifestyle/jewelry/gold-vermeil-guide/",
+          "title": "Luxe Digital (updated June 6, 2024): A Guide To Gold Vermeil Jewelry",
+          "supports": "Regular gold plated jewelry is unregulated and the layer of gold is usually only 0.5 microns thick; gold vermeil: sterling silver base, 2.5 microns, regulated.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "what is gold vermeil",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Jewelry",
+        "#GoldVermeil",
+        "#Shorts"
+      ],
+      "tags": [
+        "what is gold vermeil",
+        "gold vermeil vs gold plated",
+        "vermeil jewelry",
+        "ftc jewelry guides",
+        "jewelry terms"
+      ],
+      "description": "What is gold vermeil: under the FTC Jewelry Guides (16 CFR 23.4) it is sterling silver plated with gold of at least 10 karat, at least 2.5 microns thick; ordinary plating is often about 0.5 microns. Sources: 16 CFR 23.4 (Cornell LII, eCFR.io); Luxe Digital. Question for you: do you own any vermeil pieces?",
+      "factors": [
+        78,
+        78,
+        72,
+        76,
+        80,
+        68,
+        88
+      ],
+      "rationale": "Jewelry gifting season; most vermeil Shorts say 'thick gold plating', ours quotes the FTC thickness, karat and nickel rules.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Luxury."
+    }
+  ]
+}

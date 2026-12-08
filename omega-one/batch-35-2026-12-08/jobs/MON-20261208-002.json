@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261208-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Deferred Interest vs 0% APR: The Difference That Costs $65",
+  "title_candidates": [
+    "Deferred Interest Trap: $100 Left Can Cost $165",
+    "Deferred Interest vs 0% APR: The Difference That Costs $65",
+    "No Interest If Paid in Full: What Happens If You Don't",
+    "Store Card Promos: How Deferred Interest Works"
+  ],
+  "description": "Deferred interest: on a no-interest-if-paid-in-full promotion, any balance left at the end is charged interest back to the purchase date. In the CFPB example, $100 left on a $400 TV costs $165. Education only. Sources: CFPB blog; CFPB press release. Question for you: have you ever used a store card promotion?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditCards",
+    "#Holidays",
+    "#Shorts"
+  ],
+  "tags": [
+    "deferred interest",
+    "no interest if paid in full",
+    "store credit card promotion",
+    "0 apr vs deferred interest",
+    "credit card fine print"
+  ],
+  "script": "No interest if paid in full can still cost you interest on the entire purchase. With deferred interest, if any promotional balance remains when the period ends, interest is charged back to the date of purchase. The Consumer Financial Protection Bureau explains the catch. The CFPB's example is a $400 TV on a 12-month deal. You pay off $300, but $100 is left. At a 25 percent rate, the accrued interest is $65, so you owe $165. With a true 0 percent intro APR, you'd owe just the $100. The CFPB notes minimum payments usually won't clear it in time. This is general consumer education. So read the fine print: no interest if paid in full can still mean interest on everything. Follow The Money Systems for more store card fine print.",
+  "scenes": [
+    {
+      "text": "'No interest' can cost interest",
+      "visual_intent": "hook promo",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "The ad says",
+          "points": [
+            "no interest if paid in full"
+          ]
+        },
+        "right": {
+          "title": "The catch",
+          "points": [
+            "interest back to day one"
+          ]
+        }
+      }
+    },
+    {
+      "text": "CFPB explains deferred interest",
+      "visual_intent": "source",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Consumer Financial Protection Bureau",
+          "Deferred interest",
+          "Promotional balance"
+        ]
+      }
+    },
+    {
+      "text": "Charged back to purchase date",
+      "visual_intent": "mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Promo period ends",
+          "Balance remains",
+          "Interest from the purchase date"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$400 TV, 12-month deal",
+      "visual_intent": "example",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "$400 purchase",
+          "$300 paid off",
+          "$100 left"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$65 interest: owe $165",
+      "visual_intent": "math",
+      "visual": {
+        "kind": "bars",
+        "title": "Amount owed at the end",
+        "items": [
+          [
+            "0% intro APR",
+            100
+          ],
+          [
+            "Deferred interest",
+            165
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Minimum payments fall short",
+      "visual_intent": "minimum",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Minimum is usually not enough",
+          "Plan the monthly payoff",
+          "Read the fine print"
+        ]
+      }
+    },
+    {
+      "text": "Read the fine print",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Deferred interest",
+          "points": [
+            "interest on everything"
+          ]
+        },
+        "right": {
+          "title": "0% intro APR",
+          "points": [
+            "interest on what's left"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/about-us/blog/how-understand-special-promotional-financing-offers-credit-cards",
+      "title": "CFPB blog (June 8, 2017, archived): How to understand special promotional financing offers on credit cards",
+      "supports": "Deferred-interest offers use wording like No interest if paid in full within 12 months; if the entire promotional balance is not paid by the end of the period, interest is charged going back to the date of the purchase; zero-interest offers (0% intro APR) charge interest only on the remaining balance after the promo ends; example: a $400 TV, $300 paid during the 12-month promotion, $100 remaining; at a 25% rate the accrued interest is $65, so you owe $165; under a zero-interest offer you owe $100; the minimum payment due is usually not enough to pay off the balance by the end of the period.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/about-us/newsroom/consumer-financial-protection-bureau-encourages-retail-credit-card-companies-consider-more-transparent-promotions",
+      "title": "CFPB press release (June 8, 2017, archived): CFPB Encourages Retail Credit Card Companies to Consider More Transparent Promotions",
+      "supports": "Under a deferred-interest plan the consumer pays no interest if the purchase is paid off within a set period, typically six to 12 months; if a promotional balance remains, consumers are charged accrued interest on the promotional balance from the time of purchase; the card rate is generally about 25 percent; the CFPB suggests companies consider using a zero-percent-interest promotion.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "deferred interest"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-mon-20261208-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday store-card financing peaks now; most Shorts call these deals 'free money', ours shows the CFPB worked example against a true 0% APR.",
+    "hook": "No interest if paid in full can still cost you interest on the entire purchase.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: ''No interest' can cost interest'",
+    "cta": "Follow The Money Systems for more store card fine print.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 78.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
