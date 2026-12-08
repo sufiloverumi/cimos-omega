@@ -1,0 +1,293 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "Capital Loss Deduction: The $3,000 IRS Cap Explained",
+      "title_candidates": [
+        "Capital Loss Limit: Deduct $3,000 a Year, Carry the Rest",
+        "Capital Loss Deduction: The $3,000 IRS Cap Explained",
+        "Stock Losses and Taxes: Why Only $3,000 Counts This Year",
+        "Capital Loss Carryover: Where the Extra Loss Goes"
+      ],
+      "script": "The IRS caps the net investment loss you can deduct against other income at $3,000 a year. That limit is $1,500 if you're married filing separately. IRS Topic 409 says the deduction is the lesser of that limit or your total net loss on Schedule D. Losses above the cap don't vanish. They carry forward to later years. Kiplinger walks through a simplified example: $10,000 of capital losses and $4,000 of gains make a $6,000 net loss. You use $3,000 against other income on your 2026 return and carry the other $3,000 forward. The loss only counts once you sell, and buying substantially identical securities within 30 days before or after the sale can disallow it. This is education, not investment advice. Which part of this rule surprised you? Follow DAAS Finance for more tax rules explained.",
+      "scenes": [
+        {
+          "text": "Capital loss cap: $3,000 a year",
+          "visual_intent": "hook cap",
+          "visual": {
+            "kind": "number",
+            "value": "$3,000",
+            "label": "net capital loss deductible per year"
+          }
+        },
+        {
+          "text": "Married filing separately: $1,500",
+          "visual_intent": "mfs",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Most filers",
+              "points": [
+                "$3,000"
+              ]
+            },
+            "right": {
+              "title": "Married filing separately",
+              "points": [
+                "$1,500"
+              ]
+            }
+          }
+        },
+        {
+          "text": "IRS Topic 409",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Lesser of the limit",
+              "Or your net loss",
+              "Schedule D"
+            ]
+          }
+        },
+        {
+          "text": "The excess carries forward",
+          "visual_intent": "carryover",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Net loss above the cap",
+              "Carry it forward",
+              "Use it in later years"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$10,000 losses, $4,000 gains",
+          "visual_intent": "example",
+          "visual": {
+            "kind": "formula",
+            "lines": [
+              "$10,000 losses - $4,000 gains = $6,000 net loss",
+              "$3,000 used now, $3,000 carried forward"
+            ]
+          }
+        },
+        {
+          "text": "Sell first; watch 30 days",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Loss counts once you sell",
+              "Wash sale: 30 days before or after",
+              "Can disallow the loss"
+            ]
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS and Kiplinger sources",
+              "Check your own situation",
+              "Education only"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/taxtopics/tc409",
+          "title": "IRS Topic no. 409, Capital gains and losses (last reviewed November 9, 2026)",
+          "supports": "The amount of the excess loss that you can claim to lower your income is the lesser of $3,000 ($1,500 if married filing separately) or your total net loss shown on line 16 of Schedule D; if your net capital loss is more than this limit, you can carry the loss forward to later years.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/the-irs-capital-loss-carryover-rule",
+          "title": "Kiplinger (September 10, 2026): The $3,000 IRS Rule That Can Lower Your Taxable Income",
+          "supports": "You generally may deduct the lesser of your net capital loss or $3,000 against other income; married filing separately $1,500; fictional simplified example: $10,000 of capital losses and $4,000 of capital gains make a $6,000 net capital loss; you can generally use $3,000 to reduce other income on your 2026 federal return and carry the remaining $3,000 forward; the loss generally becomes realized when you sell; if you acquire substantially identical securities within the 30-day period before or after the sale, the loss may be disallowed.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "capital loss deduction limit",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#Investing",
+        "#Shorts"
+      ],
+      "tags": [
+        "capital loss deduction limit",
+        "3000 capital loss",
+        "capital loss carryover",
+        "tax loss harvesting",
+        "irs topic 409"
+      ],
+      "description": "Capital loss deduction limit: the IRS lets you deduct net capital losses against other income up to $3,000 a year ($1,500 married filing separately); the rest carries forward. Education only, not investment or tax advice. Sources: IRS Topic 409; Kiplinger. Question for you: did you know unused losses carry forward?",
+      "factors": [
+        82,
+        80,
+        72,
+        72,
+        84,
+        72,
+        90
+      ],
+      "rationale": "Year-end loss selling peaks in December; most Shorts say 'harvest losses' without the cap, ours gives the IRS $3,000 limit, the carryover and a worked example.",
+      "hypothesis": "A number hook with a viewer-question ending earns more comments on Finance than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "Social Security COLA 2027: 3.6% Raise, About $75 a Month",
+      "title_candidates": [
+        "Social Security COLA 2027: 3.6% Raise, About $75 a Month",
+        "Social Security Raise 2027: When the 3.6% COLA Starts",
+        "COLA 2027: What 3.6% Means for 76 Million Americans",
+        "Social Security 2027 Increase: Where to Find Your Notice"
+      ],
+      "script": "Social Security payments rise 3.6 percent in 2027, about $75 a month for the average retiree. The Social Security Administration announced it on October 14, 2026. Nearly 72 million Social Security beneficiaries get the cost-of-living adjustment starting in January 2027. For about 7.3 million people receiving Supplemental Security Income, the increase begins on December 31, 2026. In total, the change reaches 76 million Americans. Your exact amount is in your COLA notice. With paperless notices in a my Social Security account, it appears online in the Message Center, along with your 2027 Medicare premium amount. Everyone else gets the notice by mail in December. This is education, not investment advice. So check that notice: 3.6 percent works out to about $75 more a month for the average retiree. Follow DAAS Finance for the numbers behind your benefits.",
+      "scenes": [
+        {
+          "text": "COLA 2027: 3.6%, about $75",
+          "visual_intent": "hook cola",
+          "visual": {
+            "kind": "number",
+            "value": "3.6%",
+            "label": "Social Security increase for 2027"
+          }
+        },
+        {
+          "text": "Announced October 14, 2026",
+          "visual_intent": "announcement",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Social Security Administration",
+              "October 14, 2026",
+              "3.6% for 2027"
+            ]
+          }
+        },
+        {
+          "text": "72 million: from January 2027",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Dec 31, 2026: SSI increase",
+              "Jan 2027: Social Security increase",
+              "76 million Americans in total"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "SSI: about 7.3 million people",
+          "visual_intent": "ssi",
+          "visual": {
+            "kind": "bars",
+            "title": "People affected (millions)",
+            "items": [
+              [
+                "Social Security",
+                72
+              ],
+              [
+                "SSI",
+                7.3
+              ]
+            ],
+            "unit": "M",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Find your notice online",
+          "visual_intent": "notice",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Paperless",
+              "points": [
+                "my Social Security Message Center"
+              ]
+            },
+            "right": {
+              "title": "Everyone else",
+              "points": [
+                "mailed in December"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "SSA press release",
+              "Check your own notice",
+              "Education only"
+            ]
+          }
+        },
+        {
+          "text": "3.6% = about $75 a month",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "$75",
+            "label": "average monthly increase for retirees"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ssa.gov/news/en/press/releases/2026-10-14.html",
+          "title": "Social Security Administration press release (October 14, 2026): Social Security Announces 3.6 Percent Benefit Increase for 2027",
+          "supports": "Announced a 3.6 percent benefit increase for 2027; on average, Social Security retirement benefits will increase by $75 per month; nearly 72 million Social Security beneficiaries will see a 3.6 percent COLA beginning in January 2027; increased payments to about 7.3 million people receiving SSI will begin on December 31, 2026; Social Security will implement this COLA for 76 million Americans; people can view their COLA notice online in the my Social Security Message Center; the 2027 Medicare premium amount will be available via the Message Center; individuals not enrolled in paperless notices will receive their COLA notice by mail in December.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.ssa.gov/news/en/advocates/2026-10-14.html",
+          "title": "Social Security Administration, advocates update (October 14, 2026): Just Announced! Cost-of-Living Adjustment (COLA) for 2027",
+          "supports": "Monthly Social Security benefits and Supplemental Security Income payments for 76 million Americans will increase by 3.6 percent in 2027; digital notices arrive up to three weeks earlier than by mail.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "social security cola 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#SocialSecurity",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "social security cola 2027",
+        "social security increase 2027",
+        "cola 3.6 percent",
+        "ssi increase",
+        "retirement income"
+      ],
+      "description": "Social Security COLA 2027: benefits rise 3.6%, about $75 a month for the average retiree; Social Security increases start in January 2027 and SSI on December 31, 2026, for 76 million Americans in total. Education only, not investment advice. Sources: Social Security Administration (October 14, 2026). Question for you: have you checked your COLA notice yet?",
+      "factors": [
+        86,
+        80,
+        72,
+        70,
+        88,
+        72,
+        92
+      ],
+      "rationale": "COLA notices arrive in December; most Shorts give only the percentage, ours adds the start dates, the SSI timing and where the notice appears.",
+      "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Finance."
+    }
+  ]
+}

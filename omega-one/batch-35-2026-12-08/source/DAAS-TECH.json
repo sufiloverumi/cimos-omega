@@ -1,0 +1,314 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Cyber Trust Mark Explained: Check Before You Buy",
+      "title_candidates": [
+        "Cyber Trust Mark: The US Security Label for Smart Devices",
+        "Cyber Trust Mark Explained: Check Before You Buy",
+        "Smart Device Security Label: What the Shield Means",
+        "U.S. Cyber Trust Mark: How Long Will Updates Last?"
+      ],
+      "script": "Hacked smart gadgets are why the US created a security label. It's called the U.S. Cyber Trust Mark, a voluntary program administered by the Federal Communications Commission. The White House launched it on January 7, 2025, for wireless smart products, from baby monitors to home security cameras to voice-activated assistants. To carry the shield logo, a product passes compliance testing by accredited labs against cybersecurity criteria from the National Institute of Standards and Technology. Shoppers can scan the label for security information, such as the length of the support period and whether security updates are automatic. Many devices won't carry it, and the mark doesn't cover FDA-regulated medical devices. When you shop for a smart gift, look for the shield, then check how long updates will last. Follow DAAS Tech for smarter gadget buying.",
+      "scenes": [
+        {
+          "text": "Smart gadgets get hacked",
+          "visual_intent": "hook hack",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Smart gadgets",
+              "points": [
+                "hacking targets"
+              ]
+            },
+            "right": {
+              "title": "New label",
+              "points": [
+                "U.S. Cyber Trust Mark"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Voluntary, run by the FCC",
+          "visual_intent": "program",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "U.S. Cyber Trust Mark",
+              "Voluntary program",
+              "Federal Communications Commission"
+            ]
+          }
+        },
+        {
+          "text": "Launched January 7, 2025",
+          "visual_intent": "launch",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Baby monitors",
+              "Home security cameras",
+              "Voice assistants"
+            ]
+          }
+        },
+        {
+          "text": "Tested against NIST criteria",
+          "visual_intent": "testing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Accredited lab testing",
+              "NIST cybersecurity criteria",
+              "Shield logo"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Scan for the support period",
+          "visual_intent": "scan",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Support period length",
+              "Automatic updates?",
+              "Security information"
+            ]
+          }
+        },
+        {
+          "text": "Voluntary: not on everything",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Covered",
+              "points": [
+                "wireless smart products"
+              ]
+            },
+            "right": {
+              "title": "Not covered",
+              "points": [
+                "FDA medical devices"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Look for the shield",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Find the shield",
+              "Scan the label",
+              "Check update length"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2025/01/07/white-house-launches-u-s-cyber-trust-mark-providing-american-consumers-an-easy-label-to-see-if-connected-devices-are-cybersecure",
+          "title": "White House (January 7, 2025, archived): White House Launches U.S. Cyber Trust Mark",
+          "supports": "Launched January 7, 2025: a voluntary cybersecurity labeling program for wireless interconnected smart products, administered by the Federal Communications Commission (FCC); the trademarked, distinct shield logo; products from baby monitors to home security cameras to voice-activated assistants; established cybersecurity criteria from the U.S. National Institute of Standards and Technology via compliance testing by accredited labs.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/fcc-cyber-trust-mark-iot/",
+          "title": "Infosecurity Magazine (March 18, 2024): FCC Agrees to Cyber Trust Mark for IoT Products",
+          "supports": "The FCC adopted a voluntary cybersecurity labelling program for wireless consumer IoT products; consumers can scan the US Cyber Trust Mark logo for easy-to-understand security information such as the length of the support period and whether software patches and security updates are automatic; accredited laboratories will handle compliance testing; the Cyber Trust Mark does not apply to medical devices regulated by the FDA.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "cyber trust mark",
+      "hashtags": [
+        "#DAASTech",
+        "#SmartHome",
+        "#Cybersecurity",
+        "#Shorts"
+      ],
+      "tags": [
+        "cyber trust mark",
+        "smart device security label",
+        "fcc cyber trust mark",
+        "iot security",
+        "smart home security"
+      ],
+      "description": "Cyber Trust Mark: the voluntary US security label for wireless smart devices, run by the FCC, launched January 7, 2025; products are lab-tested against NIST criteria and the label can be scanned for the support period and update policy. Sources: White House (archived); Infosecurity Magazine. Question for you: would this label change which smart gadget you buy?",
+      "factors": [
+        80,
+        78,
+        74,
+        76,
+        80,
+        66,
+        88
+      ],
+      "rationale": "Smart gadgets are top holiday gifts; most Shorts never mention the label, ours explains what it tests and what to check when you scan it.",
+      "hypothesis": "A stakes hook with a payoff ending lifts stayed-to-watch on Tech."
+    },
+    {
+      "n": 2,
+      "title": "Unknown Tracker Alert: Scan for AirTags in 10 Seconds",
+      "title_candidates": [
+        "AirTag Following You? iPhone and Android Both Warn You",
+        "Unknown Tracker Alert: Scan for AirTags in 10 Seconds",
+        "Unwanted AirTag Alerts: How iPhone and Android Catch Them",
+        "Tracker Moving With You? What the Alert Means"
+      ],
+      "script": "A stranger's AirTag could be riding in your bag, and your phone can warn you. In May 2024, Apple and Google announced support for an industry specification called Detecting Unwanted Location Trackers. On iPhone, AirTag alerts need iOS 14.5 or later, and other compatible trackers need iOS 17.5. Android phones running 6.0 or later get the alerts too. The Android alert warns that a tracker that's not yours might be moving with you. Tap Play sound to make it ring, save the tracker's info, then follow the instructions to disable it. Android also lets you scan on demand: Settings, Safety and emergency, Unknown tracker alerts, Scan now. A manual scan takes about 10 seconds. So if a stranger's tracker is riding in your bag, your phone can warn you. Follow DAAS Tech for more phone safety settings.",
+      "scenes": [
+        {
+          "text": "A stranger's tracker, your bag",
+          "visual_intent": "hook tracker",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Hidden tracker",
+              "points": [
+                "moving with you"
+              ]
+            },
+            "right": {
+              "title": "Your phone",
+              "points": [
+                "sends an alert"
+              ]
+            }
+          }
+        },
+        {
+          "text": "One industry specification",
+          "visual_intent": "spec",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Apple and Google",
+              "May 2024",
+              "Detecting Unwanted Location Trackers"
+            ]
+          }
+        },
+        {
+          "text": "iOS 14.5 and iOS 17.5",
+          "visual_intent": "ios",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "AirTags",
+              "points": [
+                "iOS 14.5 or later"
+              ]
+            },
+            "right": {
+              "title": "Other trackers",
+              "points": [
+                "iOS 17.5 or later"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Android 6.0 and up",
+          "visual_intent": "android",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Android 6.0+",
+              "Unknown tracker alert",
+              "Works with AirTags"
+            ]
+          }
+        },
+        {
+          "text": "Play sound, save info, disable",
+          "visual_intent": "steps",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Play sound",
+              "Save the tracker's info",
+              "Disable it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Scan now: about 10 seconds",
+          "visual_intent": "scan",
+          "visual": {
+            "kind": "number",
+            "value": "10 s",
+            "label": "for a manual Android scan"
+          }
+        },
+        {
+          "text": "Your phone can warn you",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Settings",
+              "Safety and emergency",
+              "Unknown tracker alerts: Scan now"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.apple.com/ca/newsroom/2024/05/apple-and-google-deliver-support-for-unwanted-tracking-alerts-in-ios-and-android",
+          "title": "Apple Newsroom (update May 13, 2024): Apple and Google deliver support for unwanted tracking alerts in iOS and Android",
+          "supports": "Detecting Unwanted Location Trackers is an industry specification for Bluetooth tracking devices; Apple is implementing this capability in iOS 17.5, and Google is launching it on Android 6.0+ devices; users get an [Item] Found Moving With You alert.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://support.apple.com/guide/personal-safety/ips139b15fd9/web",
+          "title": "Apple Support, Personal Safety User Guide (February 2026): Detect unwanted trackers",
+          "supports": "Unwanted tracking notifications for AirTags and Find My accessories are available on iPhone or iPad with iOS 14.5, iPadOS 14.5, or later; for other compatible Bluetooth trackers on an iPhone with iOS 17.5 or later; on devices using Android 6.0 or later, Google provides unwanted tracking detection; tap Play Sound; Instructions to Disable.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://support.google.com/android/answer/13658562?hl=en-JP",
+          "title": "Android Help: Find unknown trackers",
+          "supports": "Unknown tracker alert: a tracker that's not yours might be moving with you; available for devices with Android 6 and up; works with Apple AirTags; tap Play sound; get and save the tracker's info; manual scan: Settings > Safety and emergency > Unknown tracker alerts > Scan now; your device takes about 10 seconds to complete a manual scan.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "airtag following you",
+      "hashtags": [
+        "#DAASTech",
+        "#AirTag",
+        "#PhoneSafety",
+        "#Shorts"
+      ],
+      "tags": [
+        "airtag following you",
+        "unknown tracker alert",
+        "unwanted tracking alert",
+        "find airtag android",
+        "phone safety"
+      ],
+      "description": "AirTag following you? iPhone (iOS 14.5+, other trackers iOS 17.5+) and Android 6.0+ phones alert you to unknown trackers moving with you, and Android can run a 10-second manual scan. Sources: Apple Newsroom; Apple Support; Android Help. Question for you: have you ever had an unknown tracker alert?",
+      "factors": [
+        84,
+        82,
+        74,
+        74,
+        84,
+        66,
+        90
+      ],
+      "rationale": "Holiday travel and crowded shopping raise tracker worries; most Shorts are iPhone-only, ours covers both platforms and the Android manual scan path.",
+      "hypothesis": "A stakes hook with a loop ending lifts average percentage viewed on Tech."
+    }
+  ]
+}

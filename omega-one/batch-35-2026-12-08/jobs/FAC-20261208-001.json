@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261208-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Are Poinsettias Poisonous? What 22,793 Cases Show",
+  "title_candidates": [
+    "Poinsettias Aren't Deadly: 22,793 Cases, No Deaths",
+    "Are Poinsettias Poisonous? What 22,793 Cases Show",
+    "Poinsettia Myth: Where the Deadly Reputation Began",
+    "Poinsettias and Kids: The Real Risk Explained"
+  ],
+  "description": "Are poinsettias poisonous? A review of 22,793 poinsettia exposures reported to US poison centers found no fatalities; the myth traces to a 1919 Honolulu case and a 1944 book. Mild irritation is possible. Sources: New York Botanical Garden; Poison Control; University of Illinois Extension. Question for you: did you grow up hearing poinsettias were deadly?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Holidays",
+    "#Shorts"
+  ],
+  "tags": [
+    "are poinsettias poisonous",
+    "poinsettia myth",
+    "poinsettia toxic",
+    "holiday plants",
+    "science facts"
+  ],
+  "script": "Poison center records list 22,793 poinsettia exposures, and not a single death. A study in the American Journal of Emergency Medicine reviewed those cases. So where did the deadly reputation come from? The New York Botanical Garden traces it to 1919, when a two-year-old child in Honolulu died and a poinsettia leaf was blamed. In 1944, a book on poisonous plants of Hawaii repeated the claim, though the author apparently later retracted that conclusion. Researchers even fed rats up to 500 to 600 leaves without finding a poisonous dose. Poison Control says the plant can still irritate: swallowing it may cause nausea, vomiting or diarrhea, and touching it may cause a rash. Keep it where small children and pets can't reach. But remember: 22,793 cases, and not a single death. Follow DAAS Facts for more holiday myths tested.",
+  "scenes": [
+    {
+      "text": "22,793 exposures, zero deaths",
+      "visual_intent": "hook cases",
+      "visual": {
+        "kind": "number",
+        "value": "22,793",
+        "label": "poinsettia exposures, no fatalities"
+      }
+    },
+    {
+      "text": "American Journal of Emergency Medicine",
+      "visual_intent": "study",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Poison center records",
+          "22,793 poinsettia cases",
+          "No fatalities"
+        ]
+      }
+    },
+    {
+      "text": "Where the myth began",
+      "visual_intent": "origin",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1919: child dies in Honolulu",
+          "Leaf blamed",
+          "1944: Hawaii book repeats it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The claim was later retracted",
+      "visual_intent": "retraction",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "1944 book",
+          "points": [
+            "'poisonous'"
+          ]
+        },
+        "right": {
+          "title": "Author later",
+          "points": [
+            "retracted the conclusion"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rats fed 500-600 leaves",
+      "visual_intent": "dose",
+      "visual": {
+        "kind": "number",
+        "value": "500-600",
+        "label": "leaves without a poisonous dose"
+      }
+    },
+    {
+      "text": "Irritating, not deadly",
+      "visual_intent": "symptoms",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Nausea or vomiting",
+          "Diarrhea",
+          "Skin rash from sap"
+        ]
+      }
+    },
+    {
+      "text": "22,793 cases, no deaths",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "0",
+        "label": "deaths in 22,793 cases"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nybg.org/blogs/science-talk/2019/12/dispelling-a-seasonal-myth-the-poinsettia-is-not-a-toxic-plant",
+      "title": "New York Botanical Garden, Science Talk (December 12, 2019): Dispelling a Seasonal Myth: For Humans, The Poinsettia is Not a Toxic Plant",
+      "supports": "A two-year old child of a U.S. Army officer at Fort Shafter in Honolulu died from eating a poinsettia leaf in 1919; in 1944 the book Poisonous Plants of Hawaii stated the milky juice and the leaves are poisonous; the author apparently later retracted the conclusion that the poinsettia killed the child; a study in the American Journal of Emergency Medicine reviewed 22,793 cases of poinsettia exposures and did not find a single fatality; investigators who fed rats up to 500-600 poinsettia leaves did not identify any toxic potential.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.poison.org/articles/poinsettias",
+      "title": "Poison Control (National Capital Poison Center): Are poinsettias poisonous?",
+      "supports": "Poinsettia can be irritating but it is not fatal if eaten; researchers tried to find the poisonous dose and couldn't, even after experimental doses of about 1.25 pounds (500-600 leaves); if swallowed it may cause mild irritation: nausea, vomiting, or diarrhea; touching it may cause a rash; place poinsettias where children and pets can't reach them.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://extension.illinois.edu/blogs/garden-scoop/2020-12-19-poinsettia-myths",
+      "title": "University of Illinois Extension (December 19, 2020): Poinsettia Myths",
+      "supports": "A 1990s study analyzed over 800,000 plant exposures reported to the American Association of Poison Control Centers between 1985 and 1992; poinsettia exposure accounted for 22,793 of the cases, with no fatalities reported.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "are poinsettias poisonous"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-fac-20261208-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Poinsettias are in every home this month; most Shorts either repeat 'deadly' or just say 'myth', ours gives the 22,793-case study and the 1919 origin.",
+    "hook": "Poison center records list 22,793 poinsettia exposures, and not a single death.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '22,793 exposures, zero deaths'",
+    "cta": "Follow DAAS Facts for more holiday myths tested.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a loop ending lifts average percentage viewed on Facts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 82,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 84,
+      "monetization_potential": 62,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261208-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Package You Didn't Order? By Law, You Can Keep It",
+  "title_candidates": [
+    "Package You Didn't Order? By Law, You Can Keep It",
+    "Unordered Merchandise Law: Keep It and Owe Nothing",
+    "Brushing Scam: Why Strangers Mail You Free Stuff",
+    "Mystery Package: Keep It, Then Protect Your Accounts"
+  ],
+  "description": "Package you didn't order? Under 39 U.S.C. 3009 you can keep unordered merchandise and owe nothing, but it may signal a brushing scam: don't scan any QR code, change passwords and check your credit. Education only. Sources: USPIS; FTC. Question for you: has a mystery package ever shown up at your door?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ConsumerRights",
+    "#ScamAlert",
+    "#Shorts"
+  ],
+  "tags": [
+    "package you didn't order",
+    "unordered merchandise law",
+    "brushing scam",
+    "can i keep a package i didn't order",
+    "consumer rights"
+  ],
+  "script": "By law, you can keep a package you never ordered, and you owe nothing for it. The U.S. Postal Inspection Service says you may keep unsolicited merchandise with no obligation to pay. The Federal Trade Commission cites 39 U.S.C. 3009 of the Postal Reorganization Act. The only exceptions are clearly marked free samples and charity mailings. But a surprise box can signal a brushing scam. Sellers ship to your address, then post fake reviews in your name. Some packages carry a QR code that sends you to a fake website, so don't scan it. The FTC suggests changing your shopping passwords, checking your credit, and reporting it at ReportFraud.ftc.gov. This is general consumer education. Has a mystery package shown up at your door? Follow The Money Systems for more consumer rights decoded.",
+  "scenes": [
+    {
+      "text": "Unordered package? Keep it",
+      "visual_intent": "hook package",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Unordered merchandise",
+          "points": [
+            "yours to keep"
+          ]
+        },
+        "right": {
+          "title": "Payment owed",
+          "points": [
+            "none"
+          ]
+        }
+      }
+    },
+    {
+      "text": "No obligation to pay",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "U.S. Postal Inspection Service",
+          "Keep unsolicited merchandise",
+          "No obligation to pay"
+        ]
+      }
+    },
+    {
+      "text": "39 U.S.C. 3009",
+      "visual_intent": "statute",
+      "visual": {
+        "kind": "number",
+        "value": "3009",
+        "label": "Title 39 section on unordered merchandise"
+      }
+    },
+    {
+      "text": "Allowed exceptions",
+      "visual_intent": "exceptions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Marked free samples",
+          "Charity mailings",
+          "Still yours to keep"
+        ]
+      }
+    },
+    {
+      "text": "Brushing: fake reviews",
+      "visual_intent": "brushing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Seller ships to you",
+          "Posts review in your name",
+          "Looks like a verified buyer"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Don't scan the QR code",
+      "visual_intent": "qr",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Scan the code",
+          "points": [
+            "fake website risk"
+          ]
+        },
+        "right": {
+          "title": "Ignore it",
+          "points": [
+            "stay safe"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Protect your accounts",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Change passwords",
+          "Check your credit",
+          "Report: ReportFraud.ftc.gov"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.uspis.gov/news/scam-article/brushing-scam",
+      "title": "U.S. Postal Inspection Service: Brushing Scam (last updated March 24, 2025)",
+      "supports": "By law, you may keep unsolicited merchandise and are under no obligation to pay for it; brushing senders write a fake review in your name; quishing (QR code phishing) uses a QR code that sends you to a fake website once you scan it, and cards with QR codes are being sent inside packages as part of brushing scams; change your account passwords; monitor your credit reports.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://ftc.gov/system/files/ftc_gov/pdf/Unordered-Merchandise.pdf",
+      "title": "Federal Trade Commission: Synopsis of FTC Decisions Concerning Unordered Merchandise",
+      "supports": "Cites Section 3009 of the Postal Reorganization Act (39 U.S.C. 3009); unordered merchandise may be retained as a gift without any obligation whatsoever to the sender; the only merchandise that may lawfully be sent without consent is free samples clearly and conspicuously marked as such, or merchandise sent by a charitable organization soliciting contributions.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.consumer.ftc.gov/consumer-alerts/2025/01/got-package-you-didnt-order-its-probably-scam",
+      "title": "FTC Consumer Alert (January 6, 2025): Got a package you didn't order? It's probably a scam",
+      "supports": "This is sometimes called a brushing scam; senders use your information to write fake online reviews in your name; change passwords; check your credit; keep the merchandise and report fake reviews and scams to the FTC at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "package you didn't order"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-mon-20261208-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday package season; most brushing Shorts only say 'scam', ours gives the federal keep-it rule, the two exceptions and the QR-code risk.",
+    "hook": "By law, you can keep a package you never ordered, and you owe nothing for it.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Unordered package? Keep it'",
+    "cta": "Follow The Money Systems for more consumer rights decoded.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a viewer-question ending earns more comments on Money Systems than loop endings.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 82,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 84,
+      "monetization_potential": 66,
+      "production_efficiency": 90
+    },
+    "opportunity_score": 78.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Package You Didn't Order? By Law, You Can Keep It",
+      "title_candidates": [
+        "Package You Didn't Order? By Law, You Can Keep It",
+        "Unordered Merchandise Law: Keep It and Owe Nothing",
+        "Brushing Scam: Why Strangers Mail You Free Stuff",
+        "Mystery Package: Keep It, Then Protect Your Accounts"
+      ],
+      "script": "By law, you can keep a package you never ordered, and you owe nothing for it. The U.S. Postal Inspection Service says you may keep unsolicited merchandise with no obligation to pay. The Federal Trade Commission cites 39 U.S.C. 3009 of the Postal Reorganization Act. The only exceptions are clearly marked free samples and charity mailings. But a surprise box can signal a brushing scam. Sellers ship to your address, then post fake reviews in your name. Some packages carry a QR code that sends you to a fake website, so don't scan it. The FTC suggests changing your shopping passwords, checking your credit, and reporting it at ReportFraud.ftc.gov. This is general consumer education. Has a mystery package shown up at your door? Follow The Money Systems for more consumer rights decoded.",
+      "scenes": [
+        {
+          "text": "Unordered package? Keep it",
+          "visual_intent": "hook package",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Unordered merchandise",
+              "points": [
+                "yours to keep"
+              ]
+            },
+            "right": {
+              "title": "Payment owed",
+              "points": [
+                "none"
+              ]
+            }
+          }
+        },
+        {
+          "text": "No obligation to pay",
+          "visual_intent": "law",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "U.S. Postal Inspection Service",
+              "Keep unsolicited merchandise",
+              "No obligation to pay"
+            ]
+          }
+        },
+        {
+          "text": "39 U.S.C. 3009",
+          "visual_intent": "statute",
+          "visual": {
+            "kind": "number",
+            "value": "3009",
+            "label": "Title 39 section on unordered merchandise"
+          }
+        },
+        {
+          "text": "Allowed exceptions",
+          "visual_intent": "exceptions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Marked free samples",
+              "Charity mailings",
+              "Still yours to keep"
+            ]
+          }
+        },
+        {
+          "text": "Brushing: fake reviews",
+          "visual_intent": "brushing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Seller ships to you",
+              "Posts review in your name",
+              "Looks like a verified buyer"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Don't scan the QR code",
+          "visual_intent": "qr",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Scan the code",
+              "points": [
+                "fake website risk"
+              ]
+            },
+            "right": {
+              "title": "Ignore it",
+              "points": [
+                "stay safe"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Protect your accounts",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Change passwords",
+              "Check your credit",
+              "Report: ReportFraud.ftc.gov"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.uspis.gov/news/scam-article/brushing-scam",
+          "title": "U.S. Postal Inspection Service: Brushing Scam (last updated March 24, 2025)",
+          "supports": "By law, you may keep unsolicited merchandise and are under no obligation to pay for it; brushing senders write a fake review in your name; quishing (QR code phishing) uses a QR code that sends you to a fake website once you scan it, and cards with QR codes are being sent inside packages as part of brushing scams; change your account passwords; monitor your credit reports.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://ftc.gov/system/files/ftc_gov/pdf/Unordered-Merchandise.pdf",
+          "title": "Federal Trade Commission: Synopsis of FTC Decisions Concerning Unordered Merchandise",
+          "supports": "Cites Section 3009 of the Postal Reorganization Act (39 U.S.C. 3009); unordered merchandise may be retained as a gift without any obligation whatsoever to the sender; the only merchandise that may lawfully be sent without consent is free samples clearly and conspicuously marked as such, or merchandise sent by a charitable organization soliciting contributions.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.consumer.ftc.gov/consumer-alerts/2025/01/got-package-you-didnt-order-its-probably-scam",
+          "title": "FTC Consumer Alert (January 6, 2025): Got a package you didn't order? It's probably a scam",
+          "supports": "This is sometimes called a brushing scam; senders use your information to write fake online reviews in your name; change passwords; check your credit; keep the merchandise and report fake reviews and scams to the FTC at ReportFraud.ftc.gov.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "package you didn't order",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#ConsumerRights",
+        "#ScamAlert",
+        "#Shorts"
+      ],
+      "tags": [
+        "package you didn't order",
+        "unordered merchandise law",
+        "brushing scam",
+        "can i keep a package i didn't order",
+        "consumer rights"
+      ],
+      "description": "Package you didn't order? Under 39 U.S.C. 3009 you can keep unordered merchandise and owe nothing, but it may signal a brushing scam: don't scan any QR code, change passwords and check your credit. Education only. Sources: USPIS; FTC. Question for you: has a mystery package ever shown up at your door?",
+      "factors": [
+        84,
+        82,
+        72,
+        74,
+        84,
+        66,
+        90
+      ],
+      "rationale": "Holiday package season; most brushing Shorts only say 'scam', ours gives the federal keep-it rule, the two exceptions and the QR-code risk.",
+      "hypothesis": "A stakes hook with a viewer-question ending earns more comments on Money Systems than loop endings."
+    },
+    {
+      "n": 2,
+      "title": "Deferred Interest vs 0% APR: The Difference That Costs $65",
+      "title_candidates": [
+        "Deferred Interest Trap: $100 Left Can Cost $165",
+        "Deferred Interest vs 0% APR: The Difference That Costs $65",
+        "No Interest If Paid in Full: What Happens If You Don't",
+        "Store Card Promos: How Deferred Interest Works"
+      ],
+      "script": "No interest if paid in full can still cost you interest on the entire purchase. With deferred interest, if any promotional balance remains when the period ends, interest is charged back to the date of purchase. The Consumer Financial Protection Bureau explains the catch. The CFPB's example is a $400 TV on a 12-month deal. You pay off $300, but $100 is left. At a 25 percent rate, the accrued interest is $65, so you owe $165. With a true 0 percent intro APR, you'd owe just the $100. The CFPB notes minimum payments usually won't clear it in time. This is general consumer education. So read the fine print: no interest if paid in full can still mean interest on everything. Follow The Money Systems for more store card fine print.",
+      "scenes": [
+        {
+          "text": "'No interest' can cost interest",
+          "visual_intent": "hook promo",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "The ad says",
+              "points": [
+                "no interest if paid in full"
+              ]
+            },
+            "right": {
+              "title": "The catch",
+              "points": [
+                "interest back to day one"
+              ]
+            }
+          }
+        },
+        {
+          "text": "CFPB explains deferred interest",
+          "visual_intent": "source",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Consumer Financial Protection Bureau",
+              "Deferred interest",
+              "Promotional balance"
+            ]
+          }
+        },
+        {
+          "text": "Charged back to purchase date",
+          "visual_intent": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Promo period ends",
+              "Balance remains",
+              "Interest from the purchase date"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$400 TV, 12-month deal",
+          "visual_intent": "example",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "$400 purchase",
+              "$300 paid off",
+              "$100 left"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$65 interest: owe $165",
+          "visual_intent": "math",
+          "visual": {
+            "kind": "bars",
+            "title": "Amount owed at the end",
+            "items": [
+              [
+                "0% intro APR",
+                100
+              ],
+              [
+                "Deferred interest",
+                165
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Minimum payments fall short",
+          "visual_intent": "minimum",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Minimum is usually not enough",
+              "Plan the monthly payoff",
+              "Read the fine print"
+            ]
+          }
+        },
+        {
+          "text": "Read the fine print",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Deferred interest",
+              "points": [
+                "interest on everything"
+              ]
+            },
+            "right": {
+              "title": "0% intro APR",
+              "points": [
+                "interest on what's left"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/about-us/blog/how-understand-special-promotional-financing-offers-credit-cards",
+          "title": "CFPB blog (June 8, 2017, archived): How to understand special promotional financing offers on credit cards",
+          "supports": "Deferred-interest offers use wording like No interest if paid in full within 12 months; if the entire promotional balance is not paid by the end of the period, interest is charged going back to the date of the purchase; zero-interest offers (0% intro APR) charge interest only on the remaining balance after the promo ends; example: a $400 TV, $300 paid during the 12-month promotion, $100 remaining; at a 25% rate the accrued interest is $65, so you owe $165; under a zero-interest offer you owe $100; the minimum payment due is usually not enough to pay off the balance by the end of the period.",
+          "retrieved_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/about-us/newsroom/consumer-financial-protection-bureau-encourages-retail-credit-card-companies-consider-more-transparent-promotions",
+          "title": "CFPB press release (June 8, 2017, archived): CFPB Encourages Retail Credit Card Companies to Consider More Transparent Promotions",
+          "supports": "Under a deferred-interest plan the consumer pays no interest if the purchase is paid off within a set period, typically six to 12 months; if a promotional balance remains, consumers are charged accrued interest on the promotional balance from the time of purchase; the card rate is generally about 25 percent; the CFPB suggests companies consider using a zero-percent-interest promotion.",
+          "retrieved_on": "2026-12-08"
+        }
+      ],
+      "primary_query": "deferred interest",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CreditCards",
+        "#Holidays",
+        "#Shorts"
+      ],
+      "tags": [
+        "deferred interest",
+        "no interest if paid in full",
+        "store credit card promotion",
+        "0 apr vs deferred interest",
+        "credit card fine print"
+      ],
+      "description": "Deferred interest: on a no-interest-if-paid-in-full promotion, any balance left at the end is charged interest back to the purchase date. In the CFPB example, $100 left on a $400 TV costs $165. Education only. Sources: CFPB blog; CFPB press release. Question for you: have you ever used a store card promotion?",
+      "factors": [
+        84,
+        80,
+        74,
+        72,
+        82,
+        70,
+        88
+      ],
+      "rationale": "Holiday store-card financing peaks now; most Shorts call these deals 'free money', ours shows the CFPB worked example against a true 0% APR.",
+      "hypothesis": "A contrast hook with a loop ending lifts average percentage viewed on Money Systems."
+    }
+  ]
+}

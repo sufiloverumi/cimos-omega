@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261208-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Bonus Tax Withholding: 22%, or 37% Above $1 Million",
+  "title_candidates": [
+    "Bonus Tax Withholding: 22%, or 37% Above $1 Million",
+    "Bonus Withholding: Why Your Bonus Check Looks Smaller",
+    "Bonus Tax Rate 2026: The IRS 22% Flat Withholding",
+    "Year-End Bonus Withholding: Percentage vs Aggregate Method"
+  ],
+  "description": "Bonus tax withholding: IRS Publication 15 keeps the supplemental-wage rate at a flat 22%, with 37% on supplemental wages above $1 million in a year; the aggregate method is the alternative, and FICA (7.65%) still applies. Sources: IRS Publication 15; Patriot Software. Question for you: does your payroll use the flat 22% or the aggregate method?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Payroll",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "bonus tax withholding",
+    "supplemental wages 22%",
+    "bonus tax rate",
+    "aggregate method payroll",
+    "irs publication 15"
+  ],
+  "script": "A year-end bonus can lose a flat 22 percent to federal withholding before it reaches the paycheck. IRS Publication 15 says the withholding rate on supplemental wages remains 22 percent. Supplemental wages include bonuses, commissions and overtime pay. Once an employee's supplemental wages pass $1 million in a calendar year, the excess is withheld at 37 percent. Employers can instead use the aggregate method: add the bonus to the regular wages paid at the same time, then withhold on the total. Social Security and Medicare still apply, and FICA stays at the standard 7.65 percent. Withholding is not the final bill, so an employee might get a refund at tax time to even things out. Paying bonuses this month? Check which method your payroll runs. Follow DAAS Business for more payroll rules made simple.",
+  "scenes": [
+    {
+      "text": "Bonus withholding: a flat 22%",
+      "visual_intent": "hook bonus",
+      "visual": {
+        "kind": "number",
+        "value": "22%",
+        "label": "federal withholding on supplemental wages"
+      }
+    },
+    {
+      "text": "IRS Publication 15",
+      "visual_intent": "source",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Employer's Tax Guide",
+          "Supplemental wages",
+          "Rate remains 22%"
+        ]
+      }
+    },
+    {
+      "text": "Bonuses, commissions, overtime",
+      "visual_intent": "examples",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Bonuses",
+          "Commissions",
+          "Overtime pay"
+        ]
+      }
+    },
+    {
+      "text": "Over $1 million: 37%",
+      "visual_intent": "threshold",
+      "visual": {
+        "kind": "bars",
+        "title": "Withholding on supplemental wages",
+        "items": [
+          [
+            "Up to $1M",
+            22
+          ],
+          [
+            "Above $1M",
+            37
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Or the aggregate method",
+      "visual_intent": "methods",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Percentage method",
+          "points": [
+            "flat 22%"
+          ]
+        },
+        "right": {
+          "title": "Aggregate method",
+          "points": [
+            "bonus + regular wages"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FICA still 7.65%",
+      "visual_intent": "fica",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Federal income tax withheld",
+          "FICA 7.65% still applies",
+          "Refund possible at tax time"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check your payroll method",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "22% flat or aggregate",
+          "37% above $1M",
+          "Not the final tax"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/publications/p15",
+      "title": "IRS Publication 15 (2026), (Circular E), Employer's Tax Guide",
+      "supports": "What's New: the withholding rate on supplemental wages remains 22%; withholding is 37% if supplemental wages paid to an employee during the calendar year exceed $1 million; supplemental wages include bonuses, commissions, overtime pay; they are subject to social security, Medicare, and FUTA taxes.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.patriotsoftware.com/blog/payroll/how-bonus-tax-rate-different-percentage-aggregate/",
+      "title": "Patriot Software (November 16, 2026): What Is the Bonus Tax Rate?",
+      "supports": "Withhold a flat 22% federal income tax rate on bonus pay with the percentage method; withhold 37% on supplemental wage payments that exceed $1 million; for the aggregate method, add the bonus wages to the regular wages paid at the same time; FICA and state taxes still apply; the FICA tax rate is still the standard 7.65% on bonus pay; employees might receive a refund to even out the withholding during tax season; supplemental wages include bonuses, commissions and overtime pay.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "bonus tax withholding"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch35-biz-20261208-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (batch 35, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "December bonus season; most 'bonus tax' Shorts claim bonuses are taxed more, ours shows it is withholding, quotes the IRS 22%/37% rule and the aggregate alternative.",
+    "hook": "A year-end bonus can lose a flat 22 percent to federal withholding before it reaches the paycheck.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Bonus withholding: a flat 22%'",
+    "cta": "Follow DAAS Business for more payroll rules made simple.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook about a smaller bonus check lifts stayed-to-watch on Business.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 72,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-08): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
