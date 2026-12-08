@@ -38,6 +38,23 @@ MR PORTER). `build_pilot.py --lint` results:
 - editorial screening against the **active** policy: blocked only by `FORMAT_NOT_AUTHORIZED_BY_POLICY` (fail-closed proven);
 - editorial screening with the format allowed in memory: 6/6 AUTO_PASS, 0 warnings.
 
+## Wave 2 (prepared 2026-12-08; same builder, same gates)
+Activation verified: the six wave-1 editorial records read `policy: editorial-v3`, `AUTO_PASS`, released by ops run
+47948618810; wave 1 is scheduled on the regular FIFO slots (Dec 11-12 PT).
+
+| Content | Channel | Title | Words |
+|---|---|---|---|
+| FAC-20261208-101 | DAAS-Facts | Why Onions Make You Cry: An Enzyme Makes a Gas | 93 |
+| TEC-20261208-101 | DAAS-Tech | USB-C Is Now the Law in the EU, Laptops Included | 95 |
+| FIN-20261208-101 | DAAS-Finance | BNPL Loans: Four Payments, Often With Late Fees | 95 |
+| BIZ-20261208-101 | DAAS-Business | Hobby or Business? The IRS Weighs 11 Factors | 93 |
+| MON-20261208-101 | Money Systems | Mortgage Points: One Point Costs 1% of the Loan | 100 |
+| LUX-20261208-101 | DAAS-Luxury | Diamond Carat Weight: One Carat Is Only 0.2 Grams | 96 |
+
+Every source was fetched on 2026-12-08 (Library of Congress, Live Science, European Commission, CFPB, IRS, GIA).
+`build_pilot.py --lint`: 0 problems; active policy (editorial-v3) 6/6 AUTO_PASS. Items carry their own `created`
+date so wave-1 jobs stay byte-identical (`--check` OK for all 12).
+
 ## Safety
 - Code: `cimos_control/duration_profile.py`. Standard videos keep exactly the 50-60 s gate (full test suite unchanged).
 - The pilot jobs are in no batch manifest, so automatic replenishment can never render them. A test enforces this.

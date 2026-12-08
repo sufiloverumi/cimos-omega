@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261208-101",
+  "channel_key": "DAAS-FACTS",
+  "format": "short_30_45",
+  "title": "Why Onions Make You Cry: An Enzyme Makes a Gas",
+  "description": "Why onions make you cry: cutting frees an enzyme that turns sulfur compounds into a gas that reaches your eyes and triggers tears. Source: Library of Congress.",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Chemistry",
+    "#Cooking"
+  ],
+  "tags": [
+    "why do onions make you cry",
+    "onion tears",
+    "onion chemistry",
+    "kitchen science",
+    "science facts"
+  ],
+  "script": "Cutting an onion releases a gas that makes your eyes flush with tears. The knife frees an enzyme called lachrymatory factor synthase. It turns the onion's sulfur compounds into sulfenic acid. That unstable acid rearranges into a gas, syn propanethial S oxide. The gas drifts up to your eyes, and your tear glands wash it away. Scientists once blamed a different enzyme, alliinase, until a 2002 study found this one. So every onion you cut releases that gas, and your eyes answer with tears. Follow DAAS Facts for the chemistry in your kitchen.",
+  "scenes": [
+    {
+      "text": "Cutting an onion releases a tear gas",
+      "visual_intent": "hook onion to tears",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cut onion",
+          "Gas released",
+          "Eyes water"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Broken cells free an enzyme",
+      "visual_intent": "enzyme release",
+      "visual": {
+        "kind": "number",
+        "value": "LFS",
+        "label": "lachrymatory factor synthase"
+      }
+    },
+    {
+      "text": "Sulfur compounds become sulfenic acid",
+      "visual_intent": "reaction step 1",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Amino acid sulfoxides",
+          "enzyme",
+          "Sulfenic acid"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The acid rearranges into a gas",
+      "visual_intent": "reaction step 2",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sulfenic acid",
+          "rearranges",
+          "syn-propanethial-S-oxide"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The gas reaches your eyes",
+      "visual_intent": "gas to eye path",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Gas drifts up",
+          "Touches the eye",
+          "Tear glands flush it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Old suspect: alliinase. New culprit found 2002",
+      "visual_intent": "discovery compare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old view",
+          "points": [
+            "alliinase"
+          ]
+        },
+        "right": {
+          "title": "Since 2002",
+          "points": [
+            "lachrymatory factor synthase"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Every cut, same gas, same tears",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Enzyme makes the gas",
+          "Gas reaches the eye",
+          "Tears wash it out"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+      "title": "Library of Congress Everyday Mysteries: Why does chopping an onion make you cry?",
+      "supports": "Onions produce the chemical irritant syn-Propanethial-S-oxide, which stimulates the eyes' lachrymal glands so they release tears; scientists used to blame the enzyme alliinase, but lachrymatory-factor synthase, a previously undiscovered enzyme, is the culprit (Imai et al, 2002); lachrymatory-factor synthase is released when we cut an onion and converts the amino acid sulfoxides of the onion into sulfenic acid; the unstable sulfenic acid rearranges itself into syn-Propanethial-S-oxide, which gets into the air and comes in contact with our eyes.",
+      "retrieved_on": "2026-12-08"
+    },
+    {
+      "url": "https://www.livescience.com/32299-why-does-slicing-onions-make-me-cry.html",
+      "title": "Live Science: Why does slicing onions make me cry?",
+      "supports": "When you slice, dice or crush an onion, the barrier separating its sulfur compounds (cysteine sulfoxides) from the enzyme alliinase is broken; alliinase turns them into sulfenic acid, and the enzyme lachrymatory factor synthase rearranges sulfenic acid into the lachrymatory factor, propanethial S-oxide, a volatile chemical that turns to vapor, reaches your eyes and irritates the nerves in the cornea; your eyes tear up to get rid of the irritant.",
+      "retrieved_on": "2026-12-08"
+    }
+  ],
+  "seo": {
+    "primary_query": "why do onions make you cry"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-fac-20261208-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-08 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Evergreen top kitchen-science query; most short answers name 'sulfur' only and skip the enzyme found in 2002. Holiday cooking season. E4 short-format pilot wave 2.",
+    "hook": "Cutting an onion releases a gas that makes your eyes flush with tears.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Cutting an onion releases a tear gas'",
+    "cta": "Follow DAAS Facts for the chemistry in your kitchen.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-08); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A familiar everyday mystery explained step by step in under 45 s holds viewers to the payoff better than the 55 s format.",
+    "factors": {
+      "audience_demand": 17,
+      "hook_strength": 17,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 18,
+      "monetization_potential": 14,
+      "production_efficiency": 18
+    },
+    "opportunity_score": 16.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

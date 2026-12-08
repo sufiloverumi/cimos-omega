@@ -49,7 +49,7 @@ def intelligence(job: dict, s: dict) -> dict:
             "cta": sentences[-1],
             "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
             "monetization": ch["monetization"],
-            "rights": f"Original script; facts cited to listed sources (each fetched and checked on {SRC['created']}); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+            "rights": f"Original script; facts cited to listed sources (each fetched and checked on {s.get('created', SRC['created'])}); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
             "hypothesis": s["hypothesis"], "factors": factors, "opportunity_score": score,
             "threshold": ci.THRESHOLD, "meets_threshold": score >= ci.THRESHOLD,
             "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
@@ -68,9 +68,9 @@ def build():
         script = " ".join(s["script"].split())
         job = {"schema_version": 1, "content_id": cid, "channel_key": key, "format": SRC["format"], "title": s["title"],
                "description": s["description"], "hashtags": s["hashtags"], "tags": s["tags"], "script": script,
-               "scenes": s["scenes"], "sources": [dict(x, retrieved_on=SRC["created"]) for x in s["sources"]],
+               "scenes": s["scenes"], "sources": [dict(x, retrieved_on=s.get("created", SRC["created"])) for x in s["sources"]],
                "seo": {"primary_query": s["primary_query"]}, "ai_disclosure": "REQUIRED", "draft_id": f"claude-e4-{cid.lower()}",
-               "generated_by": f"Claude Opus 5.5 original script on {SRC['created']} (growth experiment E4 pilot)",
+               "generated_by": f"Claude Opus 5.5 original script on {s.get('created', SRC['created'])} (growth experiment E4 pilot)",
                "script_review": None, "fact_check": None, "publish_authorized": False}
         job["intelligence"] = intelligence(job, s)
         problems += [f"{cid}: {x}" for x in js.validate_job(job, reg, known=known) + ci.package_problems(job)]
