@@ -66,6 +66,20 @@ def music_only(channel_key: str, seconds: float, out: Path, seed: str) -> Path:
     return out
 
 
+def normalize_audio(src: Path, out: Path, *, lufs: float = -15.0, tp: float = -1.5, lra: float = 11.0) -> dict:
+    """Two-pass EBU R128 loudnorm (linear) to the long-form target: integrated `lufs`, true peak <= `tp` dBTP."""
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af",
+                            f"loudnorm=I={lufs}:TP={tp}:LRA={lra}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", probe.stderr, re.S)
+    if not m:
+        raise RuntimeError("LOUDNORM_MEASURE_FAILED")
+    j = json.loads(m.group(0))
+    af = (f"loudnorm=I={lufs}:TP={tp}:LRA={lra}:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", af, "-ar", "48000", str(out)], check=True)
+    return {"before_lufs": float(j["input_i"]), "before_tp": float(j["input_tp"]), "target_lufs": lufs, "target_tp": tp}
+
+
 # ---------- thumbnail ----------
 def thumbnail(sb: dict, out: Path) -> Path:
     """1280x720: character in the locked style, a <=4-word claim and one number; original art only."""
@@ -209,9 +223,10 @@ def main(argv=None) -> int:
         mixed = out / "mix.wav"
         mres = music_bed.mix(voice, sb["channel_key"], mixed, seed=sb["content_id"], work=out / "mixwork")
         audio = mixed if mixed.is_file() else voice
+        norm = normalize_audio(audio, out / "master.wav")          # long-form master: -15 LUFS, true peak <= -1.5 dBTP
         final = out / f"{sb['content_id']}.mp4"
-        rd.mux(vid, audio, final)
-        res = {"mode": "produce", "render": stats, "music": mres, "durations": durs,
+        rd.mux(vid, out / "master.wav", final)
+        res = {"mode": "produce", "render": stats, "music": mres, "loudness": norm, "durations": durs,
                "chapters": sbm.chapter_lines(sbm.chapters(sb, durs)), "qa": qa(final, narrated=True)}
     thumbnail(sb, out / "thumbnail.png")
     (out / "result.json").write_text(json.dumps(res, indent=1))
