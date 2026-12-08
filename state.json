@@ -1,19 +1,27 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-08T10:56:29Z",
+  "generated_at": "2026-12-08T13:12:07Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "ab16f4c0c9d0ed72d7d7da2d90707c26ec68360c",
-    "production_ledger_sha256": "a17235d36e0fd1d8d5169bdb742ca40b8ecd20e60a27866f8d271b5deebbf5ca",
+    "ledger_parent_commit": "45677379ac29725eb95224d49ca17a1b6aaa4b0d",
+    "production_ledger_sha256": "c228cb2303549b8a1da1b81bea3cef13de07697580b2f4280ee0c651b0349b8c",
     "publish_ledger_sha256": "2a4baf9b9eab7c9064b37d95accac0dfad3faf298a07925d5ffdbb40e6ec98ba"
   },
   "counts": {
     "PLANNED": 25,
+    "PRODUCED": 6,
     "PUBLISHED": 69,
     "RETIRED": 8,
     "SCHEDULED": 48
   },
-  "unpublished_reserve_by_channel": {},
+  "unpublished_reserve_by_channel": {
+    "DAAS-BUSINESS": 1,
+    "DAAS-FACTS": 1,
+    "DAAS-FINANCE": 1,
+    "DAAS-LUXURY": 1,
+    "MONEY-SYSTEMS": 1,
+    "DAAS-TECH": 1
+  },
   "free_slots_next_48h_by_channel": {
     "DAAS-LUXURY": 0,
     "DAAS-TECH": 0,
@@ -56,6 +64,7 @@
     "R-20261207-004",
     "R-20261207-101",
     "R-20261207-810",
+    "R-20261208-101",
     "R-20261208-803"
   ],
   "items": [
@@ -416,6 +425,15 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "BIZ-20261208-101",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PRODUCED",
+      "run_id": "48065675647",
+      "media_sha256": "597818fdf2bc5f63be5146e5846cb60ca581b380fdecd652a3b5bb4ba5ba7810",
+      "produced_at": "2026-12-08T13:12:07+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+    },
+    {
       "content_id": "FAC-20261120-001",
       "channel_key": "DAAS-FACTS",
       "stage": "PUBLISHED",
@@ -744,6 +762,15 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "FAC-20261208-101",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PRODUCED",
+      "run_id": "48065675647",
+      "media_sha256": "7fc4a44c68c69c852b5db69233cec059f434b1ec24f9b186efe756d74cc1d90a",
+      "produced_at": "2026-12-08T13:12:07+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+    },
+    {
       "content_id": "FIN-20261120-001",
       "channel_key": "DAAS-FINANCE",
       "stage": "PUBLISHED",
@@ -1062,6 +1089,15 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "FIN-20261208-101",
+      "channel_key": "DAAS-FINANCE",
+      "stage": "PRODUCED",
+      "run_id": "48065675647",
+      "media_sha256": "2c939a8be8d6c234261d0db084c104d662764582cd2b3d62e58d0fc800579a40",
+      "produced_at": "2026-12-08T13:12:07+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+    },
+    {
       "content_id": "LUX-20261120-001",
       "channel_key": "DAAS-LUXURY",
       "stage": "PUBLISHED",
@@ -1374,6 +1410,15 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "LUX-20261208-101",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PRODUCED",
+      "run_id": "48065675647",
+      "media_sha256": "f5d24c5ee343a3a1488cdbb1478893d84aaddf441102ff8ffd0a91b8c2a1d52a",
+      "produced_at": "2026-12-08T13:12:07+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+    },
+    {
       "content_id": "TEC-20261120-001",
       "channel_key": "DAAS-TECH",
       "stage": "PUBLISHED",
@@ -1684,6 +1729,15 @@
       "channel_key": "DAAS-TECH",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261208-101",
+      "channel_key": "DAAS-TECH",
+      "stage": "PRODUCED",
+      "run_id": "48065675647",
+      "media_sha256": "03af8ba64b5ba6d0561a94bccadefbd32446dbf7de3e52569606a181e15c58a6",
+      "produced_at": "2026-12-08T13:12:07+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
     },
     {
       "content_id": "001_llc_vs_s_corp.mp4",
@@ -2041,6 +2095,15 @@
       "channel_key": "MONEY-SYSTEMS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20261208-101",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PRODUCED",
+      "run_id": "48065675647",
+      "media_sha256": "d6f2c5a64ff09f30f27e839da508932eeef34098fdf0f722f1b50dd641d25324",
+      "produced_at": "2026-12-08T13:12:07+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
     }
   ]
 }
