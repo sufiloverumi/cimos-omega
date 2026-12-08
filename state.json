@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-08T08:24:45Z",
+  "generated_at": "2026-12-08T08:25:01Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "3d2f861352e2675b232580f9a5e11891b5951cbc",
+    "ledger_parent_commit": "2958f65e6df9c77abac6d62f013720cb0b7ec9a0",
     "production_ledger_sha256": "a17235d36e0fd1d8d5169bdb742ca40b8ecd20e60a27866f8d271b5deebbf5ca",
-    "publish_ledger_sha256": "d559465341b68d7e22b3c507901c1990caec0ce1a8bd92f166242230fcd59d67"
+    "publish_ledger_sha256": "76c0f24470846ae6a345be0ce1b5023eae443900066d863eda95e605e7694f9a"
   },
   "counts": {
     "PLANNED": 15,
-    "PUBLISHED": 66,
+    "PUBLISHED": 68,
     "RETIRED": 8,
-    "SCHEDULED": 51
+    "SCHEDULED": 49
   },
   "unpublished_reserve_by_channel": {},
   "free_slots_next_48h_by_channel": {
@@ -294,7 +294,7 @@
     {
       "content_id": "BIZ-20261204-002",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "47571624739",
       "media_sha256": "4a71f442d4bced05d008d78260b0f5d26782a47e0949412c4ad645edc5934d0e",
       "produced_at": "2026-12-05T21:43:11+00:00",
@@ -303,7 +303,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261204-002/4a71f442d4bc/video.mp4",
       "buffer_post_id": "6b149dc26f7991d6c5f1ce32",
       "due_at": "2026-12-08T06:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/pi21O2oupso",
+      "youtube_video_id": "pi21O2oupso",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "BIZ-20261205-001",
@@ -1855,7 +1857,7 @@
     {
       "content_id": "MON-20261204-001",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "47591563487",
       "media_sha256": "19b40c17f4505928812242b3b9896127c2d709e73d0de93e380de911a01b5f5a",
       "produced_at": "2026-12-06T01:19:59+00:00",
@@ -1864,7 +1866,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261204-001/19b40c17f450/video.mp4",
       "buffer_post_id": "6b14bbfe1835e1e9e90557ab",
       "due_at": "2026-12-08T08:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/grQcsfVAp9s",
+      "youtube_video_id": "grQcsfVAp9s",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "MON-20261204-002",
