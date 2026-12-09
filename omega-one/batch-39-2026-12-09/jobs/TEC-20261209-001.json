@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261209-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Noise Canceling Headphones: Why Hum Fades but Voices Don't",
+  "title_candidates": [
+    "Noise Canceling Headphones: Why Hum Fades but Voices Don't",
+    "Noise Canceling Explained: The Flipped Sound Wave Trick",
+    "Noise Canceling Headphones: What They Can't Block",
+    "How Noise Canceling Headphones Cancel Engine Hum"
+  ],
+  "description": "Noise canceling headphones explained: microphones sample outside sound, a processor plays the same wave flipped 180 degrees, and the two cancel. It works best on steady hum below about 1 kHz; sudden sounds and voices need the passive seal. Sources: Built In; BBC Science Focus; Sonos. Question for you: what noise do you most want your headphones to block?",
+  "hashtags": [
+    "#DAASTech",
+    "#NoiseCanceling",
+    "#Headphones",
+    "#Shorts"
+  ],
+  "tags": [
+    "noise canceling headphones",
+    "how noise cancelling works",
+    "active noise cancellation",
+    "anc headphones",
+    "destructive interference"
+  ],
+  "script": "Why do noise canceling headphones erase engine hum below 1 kilohertz, but not voices? Tiny microphones on the ear cups sample the sound around you. A processor builds anti-noise, the same wave flipped 180 degrees, and plays it with your music. Peaks meet troughs and cancel out, which is called destructive interference. Steady low sounds, like airplane hum, are predictable, so the anti-noise keeps up. Most devices do best below about 1 kilohertz. Sudden or high-pitched sounds, like a car horn or a nearby conversation, change too fast to match. That's the job of passive isolation, a physical barrier that blocks higher frequencies. Testing a pair this holiday season? Try a fan's hum, then someone talking. Now you know why noise canceling erases engine hum but lets voices through. Follow DAAS Tech for one gadget mechanism per video.",
+  "scenes": [
+    {
+      "text": "Erases hum, not voices?",
+      "visual_intent": "hook question",
+      "visual": {
+        "kind": "number",
+        "value": "1 kHz",
+        "label": "active noise cancelling works best below about this frequency"
+      }
+    },
+    {
+      "text": "Microphones sample the noise",
+      "visual_intent": "mics",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Outside noise",
+          "Ear-cup microphones",
+          "Processor"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Anti-noise: flipped 180 degrees",
+      "visual_intent": "phase",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Noise",
+          "points": [
+            "wave peak"
+          ]
+        },
+        "right": {
+          "title": "Anti-noise",
+          "points": [
+            "same wave, 180 degrees out of phase"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Peaks meet troughs",
+      "visual_intent": "interference",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Noise wave",
+          "Plus anti-noise",
+          "Destructive interference"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Steady, low sounds cancel",
+      "visual_intent": "low",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Airplane hum",
+          "Engine drone",
+          "Constant and predictable"
+        ]
+      }
+    },
+    {
+      "text": "Sudden, high sounds slip through",
+      "visual_intent": "high",
+      "visual": {
+        "kind": "bars",
+        "title": "How well active cancelling copes (illustrative)",
+        "items": [
+          [
+            "Steady low hum",
+            3
+          ],
+          [
+            "Car horn",
+            1
+          ],
+          [
+            "Nearby voices",
+            1
+          ]
+        ],
+        "unit": "",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Passive seal blocks the rest",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Active",
+          "points": [
+            "low, steady sound"
+          ]
+        },
+        "right": {
+          "title": "Passive",
+          "points": [
+            "higher frequencies"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://builtin.com/hardware/how-does-noise-cancelling-work",
+      "title": "Built In (updated Aug 11, 2023): How Does Noise Cancelling Work?",
+      "supports": "Active noise cancelling uses microphones and speakers; unwanted noise is matched with an inverted version of itself at the same amplitude, a sound wave 180 degrees out of phase, in a process known as destructive interference; processors analyze the sound and produce neutralizing sound waves via built-in speakers; most active noise cancelling devices do well at blocking sound frequencies below 1 kilohertz (kHz) and have a more difficult time above the 1 kHz threshold; ANC is best for constant, predictable noises and less effective when a sudden noise appears, such as alarms, loud music or people having a conversation close by.",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "url": "https://www.sciencefocus.com/science/how-do-noise-cancelling-headphones-cancel-sounds/",
+      "title": "BBC Science Focus (Verity Burns, Oct 18, 2020): How do noise-cancelling headphones cancel sounds?",
+      "supports": "A microphone on the earcup listens for external sound and reports its frequency and amplitude to the noise-cancelling circuitry, which creates an opposing sound wave 180 degrees out of phase; this is known as destructive interference; the out-of-phase sound is fed into the headphone speakers along with the music you are playing; it works best with lower frequencies, like transport noise, and cannot erase unwanted sound entirely.",
+      "retrieved_on": "2026-12-09"
+    },
+    {
+      "url": "https://www.sonos.com/en-us/blog/how-does-noise-canceling-work",
+      "title": "Sonos blog: How Do Noise-Canceling Headphones Work?",
+      "supports": "Active noise cancellation uses tiny microphones inside the ear cups to continuously analyze surrounding sound and creates a soundwave that is the exact opposite, played through the internal drivers, so the two cancel out; ANC excels at low-frequency sounds like the hum of an airplane or drone of an engine, which are more constant; high-frequency sounds like the honk of a car horn happen more sporadically; passive noise cancellation works by creating a physical barrier and is best at high-frequency sounds.",
+      "retrieved_on": "2026-12-09"
+    }
+  ],
+  "seo": {
+    "primary_query": "noise canceling headphones"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch39-tec-20261209-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-09 (batch 39, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Headphones are a top holiday gift; most ANC Shorts are product reviews, ours shows the one mechanism (180-degree anti-noise) and the limit buyers should test for (hum versus voices).",
+    "hook": "Why do noise canceling headphones erase engine hum below 1 kilohertz, but not voices?",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Erases hum, not voices?'",
+    "cta": "Follow DAAS Tech for one gadget mechanism per video.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-09); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A question hook (the measured winner) with a number and a loop ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-09): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
