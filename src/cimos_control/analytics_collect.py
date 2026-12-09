@@ -79,6 +79,13 @@ def collect_channel(ch: dict, env: dict, today: datetime, *, opener: Callable[..
     q28 = {"ids": "channel==MINE", "startDate": (today - timedelta(days=28)).strftime("%Y-%m-%d"), "endDate": today.strftime("%Y-%m-%d"),
            "metrics": "views,estimatedMinutesWatched,subscribersGained,subscribersLost,likes,comments,shares", "dimensions": "day"}
     out["daily_28d"] = _extra(lambda: _rows(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode(q28)}", access_token=token, **kw)))
+    # distribution diagnostics (read-only): where views come from (SHORTS feed vs channel pages, search, external) and how
+    # YouTube classifies the uploads (SHORTS vs VIDEO_ON_DEMAND). Zero SHORTS-feed views = the feed is not testing us.
+    for name, dim, start in (("traffic_28d", "insightTrafficSourceType", 28), ("traffic_7d", "insightTrafficSourceType", 7),
+                             ("content_type_28d", "creatorContentType", 28)):
+        qd = {"ids": "channel==MINE", "startDate": (today - timedelta(days=start)).strftime("%Y-%m-%d"),
+              "endDate": today.strftime("%Y-%m-%d"), "metrics": "views,estimatedMinutesWatched", "dimensions": dim}
+        out[name] = _extra(lambda qd=qd: _rows(_json_request(f"{YOUTUBE_ANALYTICS_API}?{urllib.parse.urlencode(qd)}", access_token=token, **kw)))
     # Community posts API watch (read-only): daily evidence of whether YouTube's posts resource is open to OUR Google
     # Cloud project. 404 "Method not found" or 403 = pilot-gated (not a launch partner). 200 = available: owner decision.
     out["community_api_probe"] = {host: _extra(lambda host=host: _probe_posts(host, token, expected, **kw))
