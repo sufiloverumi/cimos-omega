@@ -71,9 +71,17 @@ def report_md(r: dict, top: int = 40) -> str:
 
 
 def transcribe(video: Path) -> list[dict]:  # pragma: no cover - needs the model; exercised in the workflow
+    import subprocess
+
+    import numpy as np
     from faster_whisper import WhisperModel
+    # Decode with our own ffmpeg (16 kHz mono float32) instead of PyAV: newer PyAV dropped an argument faster-whisper
+    # 1.1.1 passes (run 48226874036, TypeError metadata_errors).
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    audio = np.frombuffer(pcm, dtype=np.float32)
     model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(str(video), word_timestamps=True, beam_size=5, vad_filter=False)
+    segs, _ = model.transcribe(audio, word_timestamps=True, beam_size=5, vad_filter=False)
     return [{"w": w.word.strip(), "t": float(w.start)} for s in segs for w in (s.words or [])]
 
 
