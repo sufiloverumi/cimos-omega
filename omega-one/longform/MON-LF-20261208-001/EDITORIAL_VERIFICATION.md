@@ -9,7 +9,7 @@ a human watch-and-listen.
 **Defect found (S052, 4:58):** the narration says "Spread across eight units, that's about $469 a month for the whole
 building". The $469 is $5,632 ÷ 12 months, not ÷ 8 units. Corrected text: "Over twelve months, that's about $469 a month
 for the whole building, under $60 per unit" ($58.67). The on-screen number and label were already right. Changing the
-narration means a re-render (about 9 min, $0). It waits for the approved Shorts floor (48/24; live 45/48 and 28 scripts).
+narration means a re-render (about 9 min, $0). It waits for the approved Shorts floor (48/24). Correction: the figure '45/48 and 28 scripts' reported earlier came from a stale local ledger copy; the live ledger showed 48/48 and 23/24 at 20:50 PT.
 
 | Check | Status | Evidence |
 |---|---|---|
