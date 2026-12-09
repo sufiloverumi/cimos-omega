@@ -8,7 +8,9 @@ name: OMEGA Long-form (produce only, review gate)
 on:
   push:
     branches: [main]
-    paths: ['ops/longform-requests/*.json']
+    # A new request, OR a script-writer merge (the moment the 24-script reserve is refilled, i.e. the narrow window in
+    # which both floors hold). On a writer merge the newest request runs only if it has not produced a review yet.
+    paths: ['ops/longform-requests/*.json', 'omega-one/batch-*/jobs/*.json']
   workflow_dispatch:
     inputs:
       story:
@@ -16,6 +18,7 @@ on:
         required: true
 permissions:
   contents: read
+  actions: read          # done-check: has this request already produced a review package?
 concurrency:
   group: omega-longform
   cancel-in-progress: false
@@ -44,10 +47,18 @@ jobs:
           INPUT_STORY: ${{ github.event.inputs.story }}
         run: |
           set -euo pipefail
+          rid=manual-${GITHUB_RUN_ID}
           if [ -n "${INPUT_STORY:-}" ]; then story="$INPUT_STORY"; else
             f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'ops/longform-requests/*.json' | head -1)
-            [ -n "$f" ] || { echo "no new request file"; echo "story=" >> "$GITHUB_OUTPUT"; exit 0; }
+            # no new request in this push (script-writer merge): retry the newest request, if it has not produced yet
+            [ -n "$f" ] || f=$(ls ops/longform-requests/*.json 2>/dev/null | sort | tail -1)
+            [ -n "$f" ] || { echo "no request file"; echo "story=" >> "$GITHUB_OUTPUT"; exit 0; }
+            rid=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['request_id'])" "$f")
+            case "$rid" in LF-[0-9]*-[0-9][0-9][0-9]) ;; *) echo "bad request id $rid"; exit 1;; esac
+            n=$(GH_TOKEN="${{ github.token }}" gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=longform-request-${rid}" --jq '.total_count')
+            if [ "$n" != 0 ]; then echo "request $rid already produced a review package: nothing to do" | tee -a "$GITHUB_STEP_SUMMARY"; echo "story=" >> "$GITHUB_OUTPUT"; exit 0; fi
             story=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['story'])" "$f"); fi
+          echo "rid=$rid" >> "$GITHUB_OUTPUT"
           case "$story" in omega-one/longform/*/story.json) ;; *) echo "story path not allowed: $story"; exit 1;; esac
           echo "story=$story" >> "$GITHUB_OUTPUT"
       - name: Shorts protection guard (pause the pilot if Shorts are short)
@@ -116,6 +127,16 @@ jobs:
           echo "wall_seconds=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_STEP_SUMMARY"
           python -c "import json; r=json.load(open('out/result.json')); print('QA', r['qa']['status'], r['qa']['fails'], 'duration', r['qa']['duration_s'], 'LUFS', r['qa'].get('lufs'), 'TP', r['qa'].get('true_peak'))" | tee -a "$GITHUB_STEP_SUMMARY"
           exit $rc
+      - name: Done marker for this request (written whenever production ran, pass or fail, so a deterministic failure is
+              never re-rendered on every script merge; a paused run writes no marker and is retried at the next window)
+        if: always() && steps.guard.outputs.ok == 'yes'
+        run: mkdir -p marker && echo '{"request_id":"${{ steps.req.outputs.rid }}","run_id":"${{ github.run_id }}","job_status":"${{ job.status }}"}' > marker/request.json
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.guard.outputs.ok == 'yes'
+        with:
+          name: longform-request-${{ steps.req.outputs.rid }}
+          path: marker/request.json
+          retention-days: 90
       - name: Upload review package (not published)
         if: always() && steps.guard.outputs.ok == 'yes'
         uses: actions/upload-artifact@v4
