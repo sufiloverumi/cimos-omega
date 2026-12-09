@@ -260,7 +260,8 @@ STORY = {
     "channel_key": C,
     "format": "longform_16x9",
     "pilot": "L1",
-    "title": "DSCR, Cap Rate and NOI: How a Bank Sizes a Property Loan",
+    # Owner/Central Command decision 2026-12-08: option A, refined (58 chars). "Would" keeps it hypothetical.
+    "title": "Why a Bank Would Lend $104,815 Less | DSCR, Cap Rate & NOI",
     "title_candidates": [
         "DSCR, Cap Rate and NOI: How a Bank Sizes a Property Loan",
         "DSCR, Cap Rate and NOI: Why the Bank Cut This Loan by $104,815 (example)",
@@ -285,7 +286,7 @@ STORY = {
     # Three packaging options for the joint review. Every figure is from the worked example; titles say how/why, never a
     # real bank's decision; no "guaranteed", no "secret". Review picks one pair (or keeps the search title with A's thumbnail).
     "packaging_options": [
-        {"id": "A", "aim": "curiosity", "title": "Why a Bank Would Lend $104,815 Less: DSCR, Cap Rate and NOI",
+        {"id": "A", "aim": "curiosity (SELECTED 2026-12-08)", "title": "Why a Bank Would Lend $104,815 Less | DSCR, Cap Rate & NOI",
          "thumbnail": {"claim": "Why the loan shrank", "number": "-$104,815", "pose": "shrug", "expression": "surprised"}},
         {"id": "B", "aim": "search intent", "title": "DSCR, Cap Rate and NOI Explained: How Banks Size a Property Loan",
          "thumbnail": {"claim": "DSCR explained", "number": "1.25x", "pose": "point", "expression": "confident"}},
