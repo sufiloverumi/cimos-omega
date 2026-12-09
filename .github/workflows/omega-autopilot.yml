@@ -1,0 +1,122 @@
+# OMEGA autopilot: the deterministic heartbeat, moved from a Claude scheduled task to GitHub Actions (no AI tokens).
+# Every 3 h and after every core workflow: (1) when GitHub cron dropped the ops or render cycle, dispatch it (once the
+# owner-merged PR adds workflow_dispatch to those two workflows; until then it reports it); (2) detect that Claude is unavailable (usage limit/outage) and degrade gracefully, telling the owner the
+# runway once via a GitHub issue that closes itself on recovery. Never publishes, never touches Buffer/Make/YouTube,
+# never edits workflows, policies, secrets or variables. src/cimos_control/autopilot.py has the logic and tests.
+name: OMEGA autopilot (deterministic heartbeat, no AI)
+on:
+  schedule:
+    - cron: '29 */3 * * *'     # GitHub drops many cron firings (ops cron fired ~2/day of 8 in Dec), so also:
+  workflow_run:                # run after every core workflow finishes (event-driven, bounded: autopilot never triggers these)
+    workflows: ['OMEGA Ops Requests (release, schedule, verify)', 'OMEGA Render Requests (produce only)',
+                'OMEGA Analytics (read-only)', 'OMEGA Preserve (90-day archive copies)']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = decide and report only (no request files, no issue changes)'
+        required: false
+        default: 'false'
+permissions:
+  contents: read      # never commits
+  issues: write       # one "AI degraded" issue, opened and closed automatically
+  actions: write      # read run state; dispatch ops/render cycles once those workflows accept workflow_dispatch
+concurrency:
+  group: omega-autopilot
+  cancel-in-progress: false
+jobs:
+  heartbeat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read ledgers (fresh, raw) and compute the plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -q numpy pillow
+          for f in production_ledger.json publish_ledger.json; do
+            curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/omega-ledger/$f" -o "$RUNNER_TEMP/$f"; done
+          python -m cimos_control.render_request plan --ledger "$RUNNER_TEMP/production_ledger.json" \
+            --publish-ledger "$RUNNER_TEMP/publish_ledger.json" > "$RUNNER_TEMP/plan.json"
+      - name: Signals (render running, script-writer activity, coordination backlog)
+        id: sig
+        shell: bash
+        run: |
+          set -euo pipefail
+          running=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-render-requests.yml/runs?per_page=5" \
+            --jq '[.workflow_runs[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting")] | length')
+          echo "render_running=$([ "$running" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          # newest writer activity: a script-batch branch commit, or a merged batch on main
+          b=$(gh api "repos/${GITHUB_REPOSITORY}/branches?per_page=100" --paginate --jq '.[] | select(.name|startswith("agent/claude/script-batch-")) | .commit.sha' \
+              | while read s; do gh api "repos/${GITHUB_REPOSITORY}/commits/$s" --jq '.commit.committer.date'; done | sort | tail -1)
+          m=$(git log -1 --format=%cI -- 'omega-one/batch-*/jobs/*.json' || true)
+          wa=$(printf '%s\n%s\n' "$b" "$m" | python -c "import sys,datetime as d; v=[d.datetime.fromisoformat(x.strip().replace('Z','+00:00')) for x in sys.stdin if x.strip()]; print(max(v).astimezone(d.UTC).isoformat() if v else '')")
+          echo "writer_activity=$wa" >> "$GITHUB_OUTPUT"
+          oh=$(python -m cimos_control.coordination open --for claude | python -c "
+          import json,sys,datetime as d
+          items=json.load(sys.stdin); now=d.datetime.now(d.UTC); ages=[]
+          for m in items:
+              try: ages.append((now-d.datetime.strptime(m['id'][:13],'%Y%m%d-%H%M').replace(tzinfo=d.UTC)).total_seconds()/3600)
+              except Exception: pass
+          print(round(max(ages),1) if ages else 0)")
+          echo "coord_open_hours=$oh" >> "$GITHUB_OUTPUT"
+      - name: Decide
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m cimos_control.autopilot decide --plan "$RUNNER_TEMP/plan.json" --ledger "$RUNNER_TEMP/production_ledger.json" \
+            --render-running "${{ steps.sig.outputs.render_running }}" --writer-activity "${{ steps.sig.outputs.writer_activity }}" \
+            --coord-open-hours "${{ steps.sig.outputs.coord_open_hours }}" > "$RUNNER_TEMP/decision.json"
+          python - "$RUNNER_TEMP/decision.json" "$RUNNER_TEMP/plan.json" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          d, p = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+          a = d["ai"]
+          print("### OMEGA autopilot")
+          print(f"- inventory {p['inventory_total']}/48, scripts {p['unrendered_total']}/24")
+          print(f"- pending render requests: {d['pending_render_requests'] or 'none'}; render needed now: {bool(d['new_render_requests'])}")
+          print(f"- AI: {a['status']} {a['reasons'] or ''}; runway without AI {a['runway_days_without_ai']} days; writer idle {a['writer_idle_hours']} h")
+          PY
+      - name: AI degraded issue (open once, update, close on recovery)
+        if: env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          st=$(python -c "import json; print(json.load(open('$RUNNER_TEMP/decision.json'))['ai']['status'])")
+          num=$(gh api "repos/${GITHUB_REPOSITORY}/issues?state=open&labels=omega-ai-degraded" --jq '.[0].number // empty')
+          if [ "$st" = AI_DEGRADED ]; then
+            python -c "import json; print(json.load(open('$RUNNER_TEMP/decision.json'))['ai']['issue_body'])" > "$RUNNER_TEMP/body.md"
+            if [ -z "$num" ]; then
+              gh label create omega-ai-degraded --color B60205 --description "Claude side unavailable; GitHub side running" 2>/dev/null || true
+              gh issue create --title "OMEGA: AI capacity unavailable, running in degraded mode" --label omega-ai-degraded --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Recovered: Claude-side activity is back (autopilot run ${GITHUB_RUN_ID})."
+          fi
+      - name: Kick ops and render cycles when GitHub cron dropped them (works once those workflows have workflow_dispatch)
+        if: env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          last=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-ops-requests.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""')
+          age=$(python -c "import sys,datetime as d; t=sys.argv[1]; print(9999 if not t else int((d.datetime.now(d.UTC)-d.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds()/60))" "$last")
+          if [ "$age" -gt 360 ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-ops-requests.yml/dispatches" -f ref=main >/dev/null 2>&1 \
+              && echo "ops cycle dispatched (last run ${age} min ago)" | tee -a "$GITHUB_STEP_SUMMARY" \
+              || echo "ops last ran ${age} min ago; dispatch not available yet (owner PR adds workflow_dispatch)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          n=$(python -c "import json; print(len(json.load(open('$RUNNER_TEMP/decision.json'))['new_render_requests']))")
+          if [ "$n" -gt 0 ] && [ "${{ steps.sig.outputs.render_running }}" != true ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-render-requests.yml/dispatches" -f ref=main >/dev/null 2>&1 \
+              && echo "render dispatched" | tee -a "$GITHUB_STEP_SUMMARY" \
+              || echo "render will pick the request up at its next schedule (dispatch not available yet)" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
