@@ -271,11 +271,11 @@
       "id": "T25",
       "title": "L1 narrated render in omega-longform.yml (MON-LF-20261208-001)",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-09",
       "next_action": "Request file ops/longform-requests/LF-20261208-001.json; success = artifact with QA PASS incl. LUFS/TP/silence; record wall minutes and size (estimate vs actual).",
-      "evidence": "",
+      "evidence": "Run 48193200673 QA PASS: 561.97 s, 1920x1080 h264 30 fps, -15.01 LUFS, TP -1.33 dBTP, 0 black/frozen/silence, MUSIC_MIXED (23 LU under voice); job 8.6 min; MP4 30.3 MB; artifact longform-review-48193200673 (expires 2027-01-08). First run 48189441608 failed TRUE_PEAK -0.69 -> fixed in PR #164.",
       "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
     },
     {

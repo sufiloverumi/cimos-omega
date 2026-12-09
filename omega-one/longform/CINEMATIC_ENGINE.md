@@ -49,20 +49,26 @@
 ## Cost: estimated vs actual
 | Item | Estimate (review 2026-12-08) | Actual so far |
 |---|---|---|
-| Actions minutes per video | 20–35 | Sandbox render: 4 min end to end (no narration). Narrated Actions run: UNKNOWN until the first run; projection 10–20 min including Kokoro for about 9 min of speech |
-| Storage per video | 150–300 MB | 32 MB (feasibility); the narrated file is expected under 60 MB |
+| Actions minutes per video | 20–35 | **8.6 min job** (setup 12 s with caches; produce 487 s = 95 Kokoro scenes + render 172 s at 99.5 fps + master + QA). Run 1 (48189441608) used 14.4 min because a QA FAIL triggered a needless re-render (fixed) |
+| Storage per video | 150–300 MB | **30.3 MB** final MP4 (28.8 MB artifact zip) |
 | Metered spend | $0 | $0 (no metered API; public-repo Actions; no new services) |
 
 ## Roadmap
 | Milestone | Date | Done when |
 |---|---|---|
 | M1 Engine + L1 storyboard + feasibility render | Dec 8 | DONE (this PR) |
-| M2 L1 narrated render in Actions (omega-longform.yml) | Dec 9 | Artifact with QA PASS on all gates, including loudness and silence |
+| M2 L1 narrated render in Actions (omega-longform.yml) | Dec 8 | DONE: run 48193200673, QA PASS on all gates (2nd run, after the true-peak fix) |
 | M3 Joint editorial review of L1 (ChatGPT + Claude) | Dec 9–10 | Both reviewers tick STORYBOARD.md's checklist; fixes merged |
 | M4 L1 upload (owner-approved route; Buffer regularVideo or manual) | Dec 10–11 | YouTube ID recorded; chapters and description verified by readback |
 | M5 L2 Finance (Penn) storyboard + render | Dec 15 | Same gates |
 | M6 L3 Business (Tally) storyboard + render | Dec 22 | Same gates |
 | M7 Verdict | about Jan 5 | 7-day gates per pilot: AVD ≥ 2:30, avg % viewed ≥ 30%, ≥ 1 watch hour per 10 views (continue if ≥ 2 of 3) |
+
+## First narrated runs
+| Run | Result | Cause / fix |
+|---|---|---|
+| 48189441608 | QA FAIL: TRUE_PEAK −0.69 dBTP (all other gates passed: 9:22, −14.72 LUFS, 0 black, frozen or silence) | Mix peaks were not limited. Fix: two-pass linear loudnorm master to −15 LUFS and −1.5 dBTP (PR #164, with test). Also, the QA FAIL had triggered a retry that re-rendered identical output; retries now happen on crashes only |
+| 48193200673 | **PASS**: 9:22, −15.01 LUFS, TP −1.33, 0 black, frozen or silence; music bed 23 LU under the voice | Shorts guard saw 47/48 publish-ready and 24/24 scripts, so the run went ahead |
 
 ## Blockers and decisions
 - **Upload route (decision needed before M4):**

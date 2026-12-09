@@ -1,6 +1,10 @@
 # Storyboard: MON-LF-20261208-001 (L1 pilot, The Money Systems)
 
-Status: **DRAFT FOR JOINT EDITORIAL REVIEW** (ChatGPT + Claude). Feasibility-rendered (estimated timing, no narration); not narrated, not published.
+Status: **NARRATED REVIEW BUILD READY: QA PASS, awaiting joint editorial review** (ChatGPT + Claude). Not published.
+
+- **Review package:** GitHub Actions run 48193200673, artifact `longform-review-48193200673` (28.8 MB zip, expires 2027-01-08). It holds MON-LF-20261208-001.mp4, thumbnail.png, result.json and story.json.
+- **QA:** PASS. 9:22 (561.97 s), 1920x1080 h264 30 fps, −15.01 LUFS, true peak −1.33 dBTP; 0 black, 0 frozen, 0 silences over 1.5 s; music mixed 23 LU under the voice.
+- The scene-list times below are estimates; the chapters above are measured.
 
 - **Title:** DSCR, Cap Rate and NOI: How a Bank Sizes a Property Loan
 - **Title candidates:** DSCR, Cap Rate and NOI: How a Bank Sizes a Property Loan | DSCR, Cap Rate and NOI: Why the Bank Cut This Loan by $104,815 (example) | How Banks Size a Property Loan: NOI, Cap Rate and DSCR (One Deal) | The 3 Numbers Lenders Check on Every Rental Building | DSCR Explained With One 8-Unit Building, Step by Step
@@ -20,18 +24,18 @@ Sources: OCC Comptroller's Handbook, Commercial Real Estate Lending (v2.0, March
 
 Question for you: which of the three numbers do you check first?
 
-Chapters:
+Chapters (measured from the narrated render 48193200673):
 0:00 The loan that got cut
-0:44 Meet the building
-1:14 Step 1: Net operating income
-2:21 Step 2: Cap rate and value
-3:36 Before step 3: The loan payment
-4:13 Step 3: The coverage test (DSCR)
-5:08 Stress test
-5:56 How the lender sizes the loan
-7:00 Bonus: Debt yield
-7:28 Four mistakes to avoid
-7:58 Recap
+0:45 Meet the building
+1:19 Step 1: Net operating income
+2:33 Step 2: Cap rate and value
+3:53 Before step 3: The loan payment
+4:34 Step 3: The coverage test (DSCR)
+5:33 Stress test
+6:27 How the lender sizes the loan
+7:42 Bonus: Debt yield
+8:13 Four mistakes to avoid
+8:39 Recap
 
 #TheMoneySystems #RealEstateInvesting #DSCR #CapRate
 ```
