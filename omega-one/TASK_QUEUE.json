@@ -285,7 +285,7 @@
       "status": "ready",
       "priority": 2,
       "due": "2026-12-10",
-      "next_action": "Claude half: EDITORIAL_VERIFICATION.md (calcs PASS, sources PASS, description fixed; pronunciation + readability OPEN until review-package aids land). ChatGPT half + owner watch pending. Thumbnail claim change proposed.",
+      "next_action": "Claude half: CHANGES REQUIRED: S052 narration error fixed in story (re-render T31). Calcs, sources, numbers in narration and desktop readability PASS; listen-check NOI at 1:20; thumbnail claim change proposed. ChatGPT half + owner watch pending on the v2 render.",
       "evidence": "",
       "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
     },
@@ -326,12 +326,23 @@
       "id": "T30",
       "title": "L1 durable review copy on R2 + transcript/frames review aids",
       "executor": "claude",
-      "status": "in_progress",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-09",
       "next_action": "Merge -> omega-longform-review-package.yml persists run 48193200673 to R2 with sha256 read-back, pushes aids to branch longform-review.",
-      "evidence": "",
+      "evidence": "Review-package run 48227180405: R2 cimos/longform/MON-LF-20261208-001/48193200673/ (video.mp4 30,254,081 B sha256 ce4f3683a24d80b7..., thumbnail, story, STORYBOARD, result, run evidence, manifest); public read-back sha256 match; aids on branch longform-review.",
       "source": "Central Command review 2026-12-08 items 4-5"
+    },
+    {
+      "id": "T31",
+      "title": "L1 v2 re-render (S052 narration fix) once the Shorts floor is met",
+      "executor": "claude",
+      "status": "blocked",
+      "priority": 2,
+      "due": "2026-12-10",
+      "next_action": "When render_request plan shows inventory_total >= 48 AND unrendered_total >= 24, add ops/longform-requests/LF-20261208-003.json for omega-one/longform/MON-LF-20261208-001/story.json; review package then persists it to R2 automatically (workflow_run). Do not submit earlier: the guard pauses and the request is spent.",
+      "evidence": "Live plan 2026-12-08 20:15 PT: 45/48 publish-ready, 28 scripts -> guard would pause.",
+      "source": "EDITORIAL_VERIFICATION.md"
     }
   ],
   "done": [

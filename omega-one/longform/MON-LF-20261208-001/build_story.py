@@ -156,7 +156,7 @@ sc(ch, f"Ours is {d(NOI)} divided by {d(ADS7)}.", ("calculate",), "smile", {"kin
 sc(ch, f"That's a DSCR of about {DSCR7:.2f}.", ("present",), "neutral", {"kind": "gauge", "value": round(DSCR7, 2), "label": "DSCR at 7%"})
 sc(ch, f"In plain words: for every dollar of loan payment, the building earns about one dollar and {round((DSCR7 - 1) * 100)} cents.", ("present", "point"), "neutral",
    {"kind": "compare", "left": {"title": "Loan payment", "lines": ["$1.00"]}, "right": {"title": "NOI earned", "lines": [f"${DSCR7:.2f}"]}})
-sc(ch, f"The cushion is {d(NOI - ADS7)} a year. Spread across eight units, that's about {d((NOI - ADS7) / 12)} a month for the whole building.", ("worried",), "worried",
+sc(ch, f"The cushion is {d(NOI - ADS7)} a year. Over twelve months, that's about {d((NOI - ADS7) / 12)} a month for the whole building, under {d(60)} per unit.", ("worried",), "worried",
    {"kind": "number", "value": d((NOI - ADS7) / 12), "label": "monthly cushion, whole building"})
 sc(ch, "One bad roof repair or two empty units, and that cushion is gone.", ("worried",), "worried", {"kind": "warning", "text": "Thin cushion"})
 sc(ch, "A DSCR of exactly one means the income just covers the payment, with nothing left over.", ("think",), "neutral",

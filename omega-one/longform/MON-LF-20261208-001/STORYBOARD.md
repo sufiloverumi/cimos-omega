@@ -138,7 +138,7 @@ Chapters (measured from the narrated render 48193200673):
 | S049 | 4:28 | Step 3: The coverage test (DSCR) | Ours is $70,000 divided by $64,368. | calculate · **equation**: $70,000 ÷ $64,368 = 1.09 |
 | S050 | 4:31 | Step 3: The coverage test (DSCR) | That's a DSCR of about 1.09. | present · **gauge**: 1.09 |
 | S051 | 4:33 | Step 3: The coverage test (DSCR) | In plain words: for every dollar of loan payment, the building earns about one dollar and 9 cents. | present → point · **compare**: Loan payment vs NOI earned |
-| S052 | 4:41 | Step 3: The coverage test (DSCR) | The cushion is $5,632 a year. Spread across eight units, that's about $469 a month for the whole building. | worried · **number**: $469 |
+| S052 | 4:41 | Step 3: The coverage test (DSCR) | The cushion is $5,632 a year. Over twelve months, that's about $469 a month for the whole building, under $60 per unit. *(fixed 2026-12-08 in review: the narration said "spread across eight units"; re-render required)* | worried · **number**: $469 |
 | S053 | 4:49 | Step 3: The coverage test (DSCR) | One bad roof repair or two empty units, and that cushion is gone. | worried · **warning**: Thin cushion |
 | S054 | 4:54 | Step 3: The coverage test (DSCR) | A DSCR of exactly one means the income just covers the payment, with nothing left over. | think · **gauge**: 1.0 |
 | S055 | 5:01 | Step 3: The coverage test (DSCR) | Below one, the owner has to feed the building money every month just to pay the loan. | worried · **gauge**: 0.9 |
