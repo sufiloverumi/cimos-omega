@@ -285,7 +285,7 @@
       "status": "ready",
       "priority": 2,
       "due": "2026-12-10",
-      "next_action": "Both tick STORYBOARD.md checklist via coordination; fixes merged; no upload without it.",
+      "next_action": "Claude half: EDITORIAL_VERIFICATION.md (calcs PASS, sources PASS, description fixed; pronunciation + readability OPEN until review-package aids land). ChatGPT half + owner watch pending. Thumbnail claim change proposed.",
       "evidence": "",
       "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
     },
@@ -313,14 +313,25 @@
     },
     {
       "id": "T29",
-      "title": "Long-form upload route decision",
+      "title": "Long-form upload route approval (Buffer cannot carry long-form)",
       "executor": "owner",
       "status": "ready",
       "priority": 2,
       "due": "2026-12-10",
-      "next_action": "Owner decision: Buffer regularVideo branch in publisher (new publishing route) vs manual Studio upload of the reviewed file.",
-      "evidence": "",
+      "next_action": "Owner: approve the prepared route (R2 -> Zapier audited YouTube uploader, private + publish_at, read-back), connect The Money Systems YouTube in Zapier (none today), confirm Zapier tasks available. See omega-one/longform/LONGFORM_PUBLISHING.md. Earliest safe L1 slot: Sat 2026-12-12 08:00 PT if review + approval + connection land by Fri 08:00 PT; else Sat 12-19.",
+      "evidence": "Buffer help centre: Shorts only, no long-form, no custom thumbnails (checked 2026-12-08). 5/5 safe simulations PASS.",
       "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+    },
+    {
+      "id": "T30",
+      "title": "L1 durable review copy on R2 + transcript/frames review aids",
+      "executor": "claude",
+      "status": "in_progress",
+      "priority": 2,
+      "due": "2026-12-09",
+      "next_action": "Merge -> omega-longform-review-package.yml persists run 48193200673 to R2 with sha256 read-back, pushes aids to branch longform-review.",
+      "evidence": "",
+      "source": "Central Command review 2026-12-08 items 4-5"
     }
   ],
   "done": [
