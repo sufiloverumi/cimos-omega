@@ -1,15 +1,15 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-09T00:24:57Z",
+  "generated_at": "2026-12-09T02:24:59Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "cb0b0eea90dd4295256fb55ee2adf2f593264040",
-    "production_ledger_sha256": "06468010723d9e6f823647672d506c1af3fee96919a1c1f43c2b03a17c5a2e4d",
+    "ledger_parent_commit": "846f7c4b3e4af9171b2cd1fbd3b4566d24553220",
+    "production_ledger_sha256": "dae5b6023d13d28388e1928a88d535536856623f0549f4244ac87850a181ab27",
     "publish_ledger_sha256": "45540edd29445582d9149ce90a55b34c9a94d3681770e366136988d60c40bad1"
   },
   "counts": {
-    "PLANNED": 24,
-    "PRODUCED": 1,
+    "DELIVERED": 1,
+    "PLANNED": 25,
     "PUBLISHED": 76,
     "RETIRED": 8,
     "SCHEDULED": 47
@@ -1395,11 +1395,14 @@
     {
       "content_id": "LUX-20261207-001",
       "channel_key": "DAAS-LUXURY",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "48195102049",
       "media_sha256": "e735614f3fb624ce64b791fd07f68f1c6aa8173c0c67cf3beae21660b50d2c77",
       "produced_at": "2026-12-09T00:24:57+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2026-12-09T02:24:53.013787+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261207-001/e735614f3fb6/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "LUX-20261207-002",
@@ -1446,6 +1449,12 @@
       "buffer_post_id": "6b1814319dfa47e966cf83ee",
       "due_at": "2026-12-12T11:00:00.000Z",
       "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+    },
+    {
+      "content_id": "LUX-20261209-001",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
       "content_id": "TEC-20261120-001",
