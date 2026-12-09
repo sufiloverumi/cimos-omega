@@ -1,0 +1,22 @@
+{
+  "batch": "daas_batch_39",
+  "created": "2026-12-09",
+  "source_manifest": "original Claude scripts in omega-one/batch-39-2026-12-09/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "TEC-20261209-001",
+      "draft_id": "claude-batch39-tec-20261209-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Noise Canceling Headphones: Why Hum Fades but Voices Don't",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "3b2aae50b9be2bf464c7978a714c41269019f5fd54d427eaf152cb0f12ad2225",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
