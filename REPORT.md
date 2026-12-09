@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-09T11:19:51Z (deterministic, from omega-ledger). Verified publications to date: **82**.
+Generated 2026-12-09T12:49:58Z (deterministic, from omega-ledger). Verified publications to date: **82**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - none
@@ -7,12 +7,12 @@ Generated 2026-12-09T11:19:51Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 14 | 7 | 7 | Sat Dec 12 15:00 PT | 0 | 4 | 1236 |
+| DAAS-LUXURY | 14 | 7 | 8 | Sat Dec 12 15:00 PT | 0 | 3 | 1236 |
 | DAAS-TECH | 13 | 8 | 8 | Sat Dec 12 18:00 PT | 0 | 4 | 403 |
-| DAAS-FINANCE | 13 | 7 | 7 | Sat Dec 12 09:00 PT | 0 | 5 | 187 |
-| DAAS-BUSINESS | 14 | 7 | 7 | Sat Dec 12 10:00 PT | 0 | 4 | 259 |
-| MONEY-SYSTEMS | 14 | 7 | 7 | Sat Dec 12 12:00 PT | 0 | 4 | 178 |
-| DAAS-FACTS | 14 | 7 | 7 | Sat Dec 12 13:00 PT | 0 | 4 | 1658 |
+| DAAS-FINANCE | 13 | 7 | 8 | Sat Dec 12 09:00 PT | 0 | 4 | 187 |
+| DAAS-BUSINESS | 14 | 7 | 8 | Sat Dec 12 10:00 PT | 0 | 3 | 259 |
+| MONEY-SYSTEMS | 14 | 7 | 8 | Sat Dec 12 12:00 PT | 0 | 3 | 178 |
+| DAAS-FACTS | 14 | 7 | 8 | Sat Dec 12 13:00 PT | 0 | 3 | 1658 |
 
 ## Published in the last 24 h
 - Tue Dec 08 06:00 PT DAAS-TECH TEC-20261204-001: https://www.youtube.com/watch?v=27NkawWHZgk
