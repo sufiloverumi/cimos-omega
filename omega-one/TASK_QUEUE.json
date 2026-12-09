@@ -341,7 +341,7 @@
       "priority": 2,
       "due": "2026-12-10",
       "next_action": "When render_request plan shows inventory_total >= 48 AND unrendered_total >= 24, add ops/longform-requests/LF-20261208-003.json for omega-one/longform/MON-LF-20261208-001/story.json; review package then persists it to R2 automatically (workflow_run). Do not submit earlier: the guard pauses and the request is spent.",
-      "evidence": "Live plan 2026-12-08 20:15 PT: 45/48 publish-ready, 28 scripts -> guard would pause.",
+      "evidence": "CORRECTION 2026-12-08 20:50 PT: the earlier '45/48, 28 scripts' came from a stale local copy of omega-ledger (Dec 7). Live ledger after render 48229037143: 48/48 publish-ready, 23/24 scripts (Tech 3). Guard waits for the next script-writer run (24/24), then the request is submitted.",
       "source": "EDITORIAL_VERIFICATION.md"
     }
   ],
