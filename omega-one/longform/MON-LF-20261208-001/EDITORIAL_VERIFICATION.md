@@ -2,17 +2,23 @@
 
 Media under review: run 48193200673, artifact `longform-review-48193200673`. Durable copy and sha256 manifest:
 R2 `cimos/longform/MON-LF-20261208-001/48193200673/`, created by `omega-longform-review-package.yml`.
-**Verdict: NOT YET APPROVED.** The automated checks below pass. The listening and viewing checks are still open until the
-review aids (transcript comparison and frame sheets) land, and they do not replace a human watch-and-listen.
+**Verdict: CHANGES REQUIRED (one narration error), re-render needed.** Review aids landed on branch `longform-review`
+(review-package run 48227180405): transcript vs script, and 20-second frame sheets from the real MP4. They do not replace
+a human watch-and-listen.
+
+**Defect found (S052, 4:58):** the narration says "Spread across eight units, that's about $469 a month for the whole
+building". The $469 is $5,632 ÷ 12 months, not ÷ 8 units. Corrected text: "Over twelve months, that's about $469 a month
+for the whole building, under $60 per unit" ($58.67). The on-screen number and label were already right. Changing the
+narration means a re-render (about 9 min, $0). It waits for the approved Shorts floor (48/24; live 45/48 and 28 scripts).
 
 | Check | Status | Evidence |
 |---|---|---|
-| Financial calculations | **PASS** | All 20 figures recomputed independently of `build_story.py` (separate amortization code), and every one matches the on-screen value after rounding. See the table below |
+| Financial calculations | **PASS** (one narration wording error, see above) | All 20 figures recomputed independently of `build_story.py` (separate amortization code), and every one matches the on-screen value after rounding. See the table below |
 | Source accuracy | **PASS** | OCC Comptroller's Handbook, Commercial Real Estate Lending v2.0 (Mar 2022), re-read 2026-12-08. p.44: DSCR = NOI / annual debt service, and the right level depends on amortization and cash-flow volatility. Debt yield = NOI / loan, independent of rate, amortization and cap rate; lower means more leverage. Direct capitalization = NOI / cap rate. p.12: rate changes can move cap rates and values; floating-rate debt with fixed rents hurts repayment |
 | Description accuracy | **FIXED** | It said "a stress test at 8% and higher vacancy", but the video runs two separate tests (8% rate; then 7% with 10% vacancy and +6% costs). Now "two stress tests (an 8% rate; higher vacancy and costs)". Metadata only, no re-render |
 | Disclaimers | PASS | "Education only" spoken at 0:38 and in the description; all figures labelled hypothetical; no guarantee language (validator) |
-| Narration pronunciation | **OPEN** | Automatic transcript vs script, from the review-package run. Words to listen for: DSCR (7×), NOI (13×), "$933,333.", "1.09.", "6.5", "0.95" |
-| Visual readability | **OPEN** | 20-second frame sheets from the real MP4 (review-package run). Feasibility frames were readable at 1080p; phone-size readability is still unchecked |
+| Narration pronunciation | **PASS with 1 listen-check** | Transcript (faster-whisper tiny.en) vs script: 6.5% word error rate, almost all from the recogniser writing "$" as an extra "dollar" token. Every one of the 49 spoken figures was heard in order and correct once split digits are joined (701 435, 806 250, 104 815, 933 333, 1.09, 0.95, 61 360, 635 990 …). DSCR heard 7/7, NOI 12/13. Listen-check: 1:20 "net operating income, or NOI" was heard as "or not", so confirm NOI is clear at its first use. Homophones only elsewhere ("ours"→"hours" at 4:43) |
+| Visual readability | **PASS (desktop), phone unchecked** | 28 frames at 20 s intervals: figures, bars, gauge, checklists and captions are legible at 640×360, a quarter of full size. Two cosmetic notes: count-up numbers show intermediate values mid-animation (by design), and at 2:40 the outgoing equation is still faintly visible under the incoming 6.5% card during the cross-fade. Several scenes are character + caption only (3:00, 3:40, 8:00); intended pacing, but a retention risk |
 | Storytelling / retention | Assessed (opinion, not data) | See below |
 | Thumbnail | **CHANGE PROPOSED** | See below |
 

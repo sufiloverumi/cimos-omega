@@ -54,7 +54,11 @@ jobs:
             [ -n "$f" ] || { echo "no request file"; exit 1; }
             rid=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['run_id']))" "$f"); fi
           echo "run_id=$rid" >> "$GITHUB_OUTPUT"
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${rid}/artifacts" --jq "[.artifacts[] | select(.name==\"longform-review-${rid}\")] | length")
+          if [ "$n" = 0 ] && [ -n "${WR_ID:-}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "No review artifact on run $rid (paused by the Shorts floor or nothing rendered): nothing to persist" | tee -a "$GITHUB_STEP_SUMMARY"; fi
       - name: Download the review artifact of that run (isolated directory)
+        if: steps.which.outputs.skip != 'true'
         shell: bash
         env:
           RID: ${{ steps.which.outputs.run_id }}
@@ -67,6 +71,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/pkg.zip" -d "$RUNNER_TEMP/pkg"
           find "$RUNNER_TEMP/pkg" -type f | sed "s#$RUNNER_TEMP/pkg/##"
       - name: Build the manifest (sha256 of every file) and add storyboard + run evidence
+        if: steps.which.outputs.skip != 'true'
         id: pkg
         shell: bash
         env:
@@ -100,6 +105,7 @@ jobs:
           echo "content_id=$cid" >> "$GITHUB_OUTPUT"
           echo "prefix=cimos/longform/$cid/$RID" >> "$GITHUB_OUTPUT"
       - name: Upload to R2, then read the MP4 back through the public URL and compare bytes
+        if: steps.which.outputs.skip != 'true'
         shell: bash
         env:
           PREFIX: ${{ steps.pkg.outputs.prefix }}
@@ -119,6 +125,7 @@ jobs:
           { echo "### Durable review copy (R2, not published)"; echo "READBACK_SHA256_MATCH $got"; echo;
             python3 -c "import json; [print(f'- {n}: {v[\"url\"]} ({v[\"bytes\"]} bytes, sha256 {v[\"sha256\"][:16]}...)') for n,v in json.load(open('manifest.json'))['files'].items()]"; } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: steps.which.outputs.skip != 'true'
         with:
           name: longform-persisted-${{ steps.which.outputs.run_id }}
           path: ${{ runner.temp }}/pkg/staged/manifest.json
@@ -126,6 +133,7 @@ jobs:
 
   assist:
     needs: persist
+    if: needs.persist.outputs.content_id != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:

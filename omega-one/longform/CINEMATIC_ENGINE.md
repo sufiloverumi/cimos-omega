@@ -74,12 +74,12 @@
 | Item | Runs | Wall time | Billable-equivalent (per-job minutes rounded up) |
 |---|---|---|---|
 | L1 narrated renders | 48189441608 (FAIL, 868 s), 48193200673 (PASS, 515 s) | 1,383 s = 23.1 min | 15 + 9 = 24 min |
-| CI verification of the cinema commits | 40b967a (284 s), 16a2561 (451 s), d6816d5 (265 s) | 1,000 s = 16.7 min | 5 + 8 + 5 = 18 min |
-| **Total to date** | 5 runs | **39.7 min** | **42 min** |
-| Spend | | | **$0**: standard runners on a public repository are free; no metered API |
+| CI verification of the long-form commits | 40b967a (284 s), 16a2561 (451 s), d6816d5 (265 s), 75bfdea (349 s) | 1,349 s = 22.5 min | 5 + 8 + 5 + 6 = 24 min |
+| Review package (persist to R2 + transcript + frames) | 48226555997 (aids FAIL: missing dependency, 103 s), 48226874036 (aids FAIL: PyAV API, 98 s), 48227180405 (PASS, 123 s) | 324 s = 5.4 min | 3 + 3 + 3 = 9 min |
+| **Total to date (2026-12-08 20:30 PT)** | 12 runs, 4 of them failed | **51.0 min** | **57 min** |
+| Spend | | | **$0**: standard runners on a public repository are free; R2 holds 30.4 MB (free tier); no metered API |
 Measured from the GitHub Actions API (run and job timestamps) on 2026-12-08. Sandbox feasibility renders ran outside the owner's
-accounts and are not counted. The review-package workflow (persist + transcript) adds about 5–8 min per video; it will be added
-here from its first run.
+accounts and are not counted. Failed attempts are counted. From now on, each new run is added to this table by the session that triggers it.
 
 ## Blockers and decisions
 - **Upload route:** Buffer cannot carry long-form (its help centre: YouTube Shorts only, no long-form, no custom thumbnails).
