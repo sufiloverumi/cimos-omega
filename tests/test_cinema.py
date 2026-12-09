@@ -62,7 +62,7 @@ def test_every_pose_and_style_draws_and_points_forward():
 def test_every_prop_draws_at_every_entrance_stage():
     im = Image.new("RGB", (1920, 1080), "white")
     d = ImageDraw.Draw(im)
-    samples = {"title": {"text": "T", "sub": "s"}, "number": {"value": "$70,000", "label": "l"},
+    samples = {"progress": {"steps": ["NOI", "Cap rate", "DSCR"], "done": 1, "current": 1, "question": "q?"}, "title": {"text": "T", "sub": "s"}, "number": {"value": "$70,000", "label": "l"},
                "equation": {"terms": ["a", "÷", "b", "=", "c"]}, "bars": {"items": [{"label": "a", "value": 3}, {"label": "b", "value": 1}]},
                "waterfall": {"steps": [{"label": "g", "value": 100}, {"label": "v", "value": -10}]}, "gauge": {"value": 1.09},
                "building": {}, "checklist": {"items": ["x", "y"]}, "compare": {"left": {"title": "a"}, "right": {"title": "b"}},
@@ -129,3 +129,30 @@ def test_master_meets_true_peak_and_loudness(tmp_path):
                     "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", str(v)], check=True)
     q = pr.qa(v, narrated=True)
     assert q["true_peak"] <= -1.0 and -16.5 <= q["lufs"] <= -13.5, q
+
+
+def test_mobile_minimum_text_sizes():
+    """Phone portrait player is ~390 px wide (0.2x of 1920): captions >= 60 px and prop text >= 40 px keep text >= 8-12 px."""
+    import re
+    src = open("src/cimos_control/cinema/props.py").read()
+    sizes = [int(n) for n in re.findall(r"font\((\d+)", src)] + [int(n) for n in re.findall(r"_fit\([^)]*?,\s*(\d+)\s*(?:,|\))", src)]
+    assert min(sizes) >= 40, sorted(sizes)[:5]
+    assert "min_size=40" in src
+    assert "font(60, True)" in open("src/cimos_control/cinema/render.py").read()
+
+
+def test_l1_figures_recomputed_independently():
+    """Independent amortization check of every money figure in L1 (not using build_story's own functions)."""
+    import json
+    s = json.load(open("omega-one/longform/MON-LF-20261208-001/story.json"))["computed"]
+    r, n = 0.07 / 12, 360
+    pay = lambda L, r: L * r / (1 - (1 + r) ** -n)
+    annuity = lambda r: (1 - (1 + r) ** -n) / r
+    assert s["noi"] == 120000 * 0.95 - 44000 == 70000
+    assert round(pay(806250, r) * 12) == s["ads_7"] == 64368
+    assert round(pay(806250, 0.08 / 12) * 12) == s["ads_8"] == 70992
+    assert round(70000 / 1.25 / 12 * annuity(r)) == s["max_loan_7"] == 701435
+    assert round(70000 / 1.25 / 12 * annuity(0.08 / 12)) == s["max_loan_8"] == 635990
+    assert s["gap"] == 806250 - 701435 == 104815
+    assert s["noi_stress"] == 120000 * 0.90 - 44000 * 1.06
+    assert round(70000 / 0.075) == s["value_at_7_5"]
