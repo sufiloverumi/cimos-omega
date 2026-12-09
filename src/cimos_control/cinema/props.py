@@ -36,7 +36,7 @@ def _center_text(d, box, y, text, f, fill):
     d.text(((x0 + x1 - w) / 2, y), text, font=f, fill=fill)
 
 
-def _fit(d, text, max_w, size, min_size=28, bold=True):
+def _fit(d, text, max_w, size, min_size=40, bold=True):
     while size > min_size and d.textlength(text, font=font(size, bold)) > max_w:
         size -= 4
     return font(size, bold)
@@ -92,7 +92,7 @@ def bars(d, box, p, spec, ink, accent):
     vmax = max(abs(i["value"]) for i in items) or 1
     n = len(items)
     row = min(150, (y1 - y0 - 60) / n)
-    fl, fv = font(40, False), font(46, True)
+    fl, fv = font(46, False), font(46, True)
     for i, it in enumerate(items):
         y = y0 + 40 + i * row
         k = ease(max(0.0, min(1.0, p * 1.4 - i * 0.15)))
@@ -115,7 +115,7 @@ def waterfall(d, box, p, spec, ink, accent):
     base = y1 - 120
     scale = (base - y0 - 80) / hmax
     run = 0.0
-    fl, fv = font(34, False), font(38, True)
+    fl, fv = font(44, False), font(44, True)
     for i, st in enumerate(steps + [{"label": spec.get("result_label", "Result"), "value": None}]):
         k = ease(max(0.0, min(1.0, p * 1.5 - i * 0.18)))
         cx = x0 + 40 + i * colw
@@ -164,7 +164,7 @@ def building(d, box, p, spec, ink, accent):
     bx, by = (x0 + x1 - bw) / 2, y1 - 120 - bh * ease(min(1, p * 1.6))
     d.rectangle([bx, by, bx + bw, y1 - 120], fill=(236, 230, 220), outline=ink, width=8)
     d.polygon([(bx - 30, by), (bx + bw / 2, by - 90), (bx + bw + 30, by)], fill=accent, outline=ink)
-    lit = int(ease(p) * floors * cols)
+    lit = min(int(ease(p) * floors * cols), floors * cols - int(spec.get("vacant", 0)))   # vacant units stay dark
     ww, wh = bw / (cols * 1.6), (bh - 60) / (floors * 1.8)
     for f_ in range(floors):
         for c in range(cols):
@@ -215,7 +215,7 @@ def compare(d, box, p, spec, ink, accent):
         lines = c.get("lines", [])
         big = len(lines) <= 2                              # short comparisons: the numbers are the message
         for i, line in enumerate(lines):
-            fl = _fit(d, line, cx1 - cx0 - 48, 80 if big else 44, bold=big)
+            fl = _fit(d, line, cx1 - cx0 - 48, 80 if big else 50, bold=big)
             d.text((cx0 + 24, y0 + 150 + i * (110 if big else 70)), _num_text(line, k), font=fl, fill=ink)
 
 
@@ -244,7 +244,7 @@ def flow(d, box, p, spec, ink, accent):
             continue
         cx = x0 + cw * (i + 0.5)
         d.rounded_rectangle([cx - cw * 0.40, fy - 90, cx + cw * 0.40, fy + 90], radius=20, fill=PAPER, outline=accent if i == n - 1 else ink, width=6)
-        ft = font(40, True)
+        ft = font(46, True)
         words_, lines, cur = t.split(), [], ""
         for w_ in words_:                                  # wrap to the box instead of shrinking the text
             if cur and d.textlength(cur + " " + w_, font=ft) > cw * 0.72:
@@ -261,8 +261,38 @@ def flow(d, box, p, spec, ink, accent):
             d.polygon([(ax + cw * 0.04, fy - 16), (ax + cw * 0.09, fy), (ax + cw * 0.04, fy + 16)], fill=ink)
 
 
-PROPS = {f.__name__: f for f in (title, number, equation, bars, waterfall, gauge, building, checklist, compare, warning, flow)}
-REQUIRED = {"title": ["text"], "number": ["value"], "equation": ["terms"], "bars": ["items"], "waterfall": ["steps"],
+def progress(d, box, p, spec, ink, accent):
+    """Recurring 'where are we' card (pattern interrupt between calculation chapters): numbered step pills, done ones
+    filled, the current one outlined in accent and pulsing; a question line underneath keeps the opening hook alive."""
+    x0, y0, x1, y1 = box
+    steps, done, cur = spec["steps"], int(spec.get("done", 0)), int(spec.get("current", -1))
+    n = len(steps)
+    pw, gap = (x1 - x0 - 80 - (n - 1) * 30) / n, 30
+    py0, py1 = y0 + 90, y0 + 380
+    for i, t in enumerate(steps):
+        k = ease(max(0.0, min(1.0, p * 1.6 * n - i)))
+        if k <= 0:
+            continue
+        px = x0 + 40 + i * (pw + gap)
+        if i < done:
+            d.rounded_rectangle([px, py0, px + pw, py1], 24, fill=accent, outline=ink, width=5)
+            col = (255, 255, 255)
+        elif i == cur:
+            w = 6 + int(4 * abs(((p * 3) % 2) - 1))
+            d.rounded_rectangle([px, py0, px + pw, py1], 24, fill=(255, 255, 255), outline=accent, width=w)
+            col = ink
+        else:
+            d.rounded_rectangle([px, py0, px + pw, py1], 24, fill=(240, 236, 228), outline=(170, 170, 170), width=4)
+            col = (150, 150, 150)
+        _center_text(d, (px, py0, px + pw, py1), py0 + 40, str(i + 1), font(84, True), col)
+        _center_text(d, (px, py0, px + pw, py1), py0 + 170, t, _fit(d, t, pw - 30, 58), col)
+    if spec.get("question") and p > 0.35:
+        q = spec["question"]
+        _center_text(d, box, py1 + 120, q, _fit(d, q, x1 - x0 - 60, 68), ink)
+
+
+PROPS = {f.__name__: f for f in (title, number, equation, bars, waterfall, gauge, building, checklist, compare, warning, flow, progress)}
+REQUIRED = {"progress": ["steps"], "title": ["text"], "number": ["value"], "equation": ["terms"], "bars": ["items"], "waterfall": ["steps"],
             "gauge": ["value"], "building": [], "checklist": ["items"], "compare": ["left", "right"], "warning": [], "flow": ["nodes"]}
 
 

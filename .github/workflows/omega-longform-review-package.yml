@@ -115,7 +115,16 @@ jobs:
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           cd "$RUNNER_TEMP/pkg/staged"
           ct() { case "$1" in *.mp4) echo video/mp4;; *.png) echo image/png;; *.json) echo application/json;; *.md) echo text/markdown;; *) echo application/octet-stream;; esac; }
-          for f in *; do aws s3 cp "$f" "s3://${R2_BUCKET}/${PREFIX}/$f" --endpoint-url "$ep" --content-type "$(ct "$f")" --only-show-errors; done
+          # Write-once: an existing object is never replaced with different bytes (sha256 kept in object metadata).
+          for f in *; do
+            h=$(sha256sum "$f" | cut -d' ' -f1)
+            old=$(aws s3api head-object --bucket "$R2_BUCKET" --key "${PREFIX}/$f" --endpoint-url "$ep" --query 'Metadata.sha256' --output text 2>/dev/null || true)
+            if [ -n "$old" ] && [ "$old" != None ]; then
+              [ "$old" = "$h" ] && { echo "unchanged $f"; continue; }
+              [ "$f" = manifest.json ] || [ "$f" = run.json ] || [ "$f" = jobs.json ] || { echo "::error::refusing to overwrite ${PREFIX}/$f (stored $old, new $h)"; exit 1; }
+            fi
+            aws s3 cp "$f" "s3://${R2_BUCKET}/${PREFIX}/$f" --endpoint-url "$ep" --content-type "$(ct "$f")" --metadata "sha256=$h" --only-show-errors
+          done
           want=$(python3 -c "import json; print(json.load(open('manifest.json'))['files']['video.mp4']['sha256'])")
           for a in 1 2 3 4 5; do
             code=$(curl -sS -A 'Mozilla/5.0 (cimos review readback)' -o "$RUNNER_TEMP/readback.mp4" -w '%{http_code}' "${R2_PUBLIC_BASE}/${PREFIX}/video.mp4" || true)

@@ -89,32 +89,33 @@ def thumbnail(sb: dict, out: Path) -> Path:
     im = Image.new("RGB", (W, H), (250, 247, 240))
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, H], fill=(250, 247, 240))
-    d.polygon([(560, 0), (W, 0), (W, H), (430, H)], fill=st.accent)
-    Figure(st, scale=1.75).draw(d, 250, 690, POSES[th.get("pose", "point")], expression=th.get("expression", "surprised"), time_s=1.0)
+    d.polygon([(470, 0), (W, 0), (W, H), (360, H)], fill=st.accent)   # wider text panel: legible at 168 px
+    Figure(st, scale=1.55).draw(d, 210, 690, POSES[th.get("pose", "point")], expression=th.get("expression", "surprised"), time_s=1.0)
     claim = th["claim"].upper().split()
     half = (len(claim) + 1) // 2
-    lines = [" ".join(claim[:half]), " ".join(claim[half:])] if len(claim) > 2 else [" ".join(claim)]
-    maxw = W - 600 - 50
-    size = 120
+    lines = [" ".join(claim[:half]), " ".join(claim[half:])] if len(claim) >= 2 else [" ".join(claim)]
+    X = 500                                        # text column (was 600): bigger claim at small sizes
+    maxw = W - X - 40
+    size = 150
     while size > 56 and max(d.textlength(ln, font=font(size, True)) for ln in lines) > maxw:
         size -= 6
     f = font(size, True)
     y = 60
     for ln in lines:
-        d.text((600, y), ln, font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=st.ink)
+        d.text((X, y), ln, font=f, fill=(255, 255, 255), stroke_width=7, stroke_fill=st.ink)
         y += size + 16
     if th.get("number"):
-        ns = 130
+        ns = 150
         while ns > 60 and d.textlength(th["number"], font=font(ns, True)) > maxw - 70:
             ns -= 6
         nf = font(ns, True)
         tw = d.textlength(th["number"], font=nf)
         top = y + 30
-        d.rounded_rectangle([600, top, 600 + tw + 60, top + ns + 50], radius=26, fill=(255, 255, 255), outline=st.ink, width=8)
+        d.rounded_rectangle([X, top, X + tw + 60, top + ns + 50], radius=26, fill=(255, 255, 255), outline=st.ink, width=8)
         neg = th["number"].strip().startswith(("-", "−"))
-        d.text((630, top + 18), th["number"], font=nf, fill=(214, 69, 65) if neg else st.ink)
+        d.text((X + 30, top + 18), th["number"], font=nf, fill=(214, 69, 65) if neg else st.ink)
         if neg:                                        # down arrow reinforces the loss without words
-            ax, ay = 600 + (tw + 60) / 2, top + ns + 80
+            ax, ay = X + (tw + 60) / 2, top + ns + 80
             d.rectangle([ax - 22, ay, ax + 22, ay + 70], fill=(214, 69, 65))
             d.polygon([(ax - 60, ay + 70), (ax + 60, ay + 70), (ax, ay + 130)], fill=(214, 69, 65))
     out.parent.mkdir(parents=True, exist_ok=True)

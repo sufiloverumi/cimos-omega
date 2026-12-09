@@ -87,10 +87,13 @@ sc(ch, "Because a lender doesn't care what a building could collect. It cares wh
 
 # 3. NOI
 ch = "Step 1: Net operating income"
-sc(ch, "Number one is net operating income, or NOI.", ("point_up",), "confident", {"kind": "title", "text": "Step 1: NOI", "sub": "What the building actually keeps"})
+sc(ch, f"Three numbers stand between the buyer and that missing {d(GAP)}. Here is the first.", ("point",), "confident",
+   {"kind": "progress", "steps": ["NOI", "Cap rate", "DSCR"], "done": 0, "current": 0, "question": f"Where did {d(GAP)} go?"})
+sc(ch, "Number one is net operating income. Lenders shorten it to NOI.", ("point_up",), "confident", {"kind": "title", "text": "Step 1: NOI", "sub": "What the building actually keeps"})
 sc(ch, "Bank examiners describe it simply: the property's income, minus its operating expenses.", ("present",), "smile",
    {"kind": "flow", "nodes": ["Income", "− Operating expenses", "= NOI"]})
-sc(ch, "Let's build it. First, no building is full every single day of the year.", ("think",), "neutral")
+sc(ch, "Let's build it. First, no building is full every single day of the year.", ("think",), "neutral",
+   {"kind": "building", "floors": 2, "cols": 4, "vacant": 1, "label": "Not every unit, every day"})
 sc(ch, f"Tenants move out, units sit empty for a few weeks. We'll assume five percent vacancy.", ("think", "point"), "neutral",
    {"kind": "number", "value": "5%", "label": "vacancy and lost rent (assumed)"})
 sc(ch, f"Five percent of {d(GROSS)} is {d(GROSS * VAC)}, which leaves {d(EGI)}.", ("calculate",), "smile",
@@ -101,7 +104,8 @@ sc(ch, f"Taxes, insurance, repairs, management, utilities and reserves add up to
    {"kind": "number", "value": d(OPEX), "label": "operating expenses per year (assumed)"})
 sc(ch, "Notice what is not on that list: the mortgage payment.", ("point_up",), "surprised",
    {"kind": "warning", "text": "The loan payment is NOT an operating expense"})
-sc(ch, "NOI is measured before any loan, so we can ask how much loan the building can carry.", ("think", "point"), "confident")
+sc(ch, "NOI is measured before any loan, so we can ask how much loan the building can carry.", ("think", "point"), "confident",
+   {"kind": "flow", "nodes": ["Income minus costs", "= NOI", "Then the loan"]})
 sc(ch, f"So: {d(GROSS)} of gross rent, minus {d(GROSS * VAC)} of vacancy, minus {d(OPEX)} of expenses.", ("calculate",), "smile",
    {"kind": "waterfall", "steps": [{"label": "Gross rent", "value": GROSS}, {"label": "Vacancy", "value": -GROSS * VAC},
                                    {"label": "Expenses", "value": -OPEX}], "result_label": "NOI"})
@@ -112,15 +116,20 @@ sc(ch, "Hold on to that number. Every other step uses it.", ("point",), "confide
 
 # 4. Cap rate
 ch = "Step 2: Cap rate and value"
+sc(ch, "One down. The second number decides what the bank thinks this building is worth.", ("point",), "confident",
+   {"kind": "progress", "steps": ["NOI", "Cap rate", "DSCR"], "done": 1, "current": 1, "question": "What is it worth?"})
 sc(ch, "Number two is the capitalization rate, or cap rate.", ("point_up",), "confident", {"kind": "title", "text": "Step 2: Cap rate", "sub": "NOI compared with price"})
-sc(ch, "It answers a simple question: how much NOI do you get for the price you pay?", ("think",), "smile")
+sc(ch, "It answers a simple question: how much NOI do you get for the price you pay?", ("think",), "smile",
+   {"kind": "compare", "left": {"title": "You get", "lines": [f"NOI {d(NOI)}"]}, "right": {"title": "You pay", "lines": [d(PRICE)]}})
 sc(ch, f"Divide NOI by the price: {d(NOI)} divided by {d(PRICE)}.", ("calculate",), "smile",
    {"kind": "equation", "terms": [f"NOI {d(NOI)}", "÷", f"Price {d(PRICE)}", "=", f"{CAP * 100:.1f}%"]})
 sc(ch, f"That gives a cap rate of about {CAP * 100:.1f} percent.", ("present",), "smile", {"kind": "number", "value": f"{CAP * 100:.1f}%", "label": "cap rate"})
-sc(ch, "Now flip it around, and you get one of the most important ideas in property finance.", ("point_up",), "surprised")
+sc(ch, "Now flip it around, and you get one of the most important ideas in property finance.", ("point_up",), "surprised",
+   {"kind": "title", "text": "Flip it around", "sub": "Value = NOI ÷ cap rate"})
 sc(ch, "Appraisers can estimate value by dividing NOI by a market cap rate. It's called direct capitalization.", ("present",), "confident",
    {"kind": "equation", "terms": ["Value", "=", "NOI", "÷", "Cap rate"]})
-sc(ch, "Which means a building's value moves when cap rates in the market move, even if the rent never changes.", ("think", "point"), "neutral")
+sc(ch, "Which means a building's value moves when cap rates in the market move, even if the rent never changes.", ("think", "point"), "neutral",
+   {"kind": "flow", "nodes": ["Market cap rate ↑", "Same NOI", "Value ↓"]})
 sc(ch, f"Same building, same {d(NOI)} of NOI, but suppose buyers start demanding seven and a half percent.", ("think",), "neutral",
    {"kind": "equation", "terms": [d(NOI), "÷", "7.5%", "=", d(VAL75)]})
 sc(ch, f"The value drops to about {d(VAL75)}. That's roughly {d(PRICE - VAL75)} less, with not one tenant leaving.", ("worried",), "worried",
@@ -133,6 +142,8 @@ sc(ch, "Mixing those two up is mistake number two, and we're about to see why th
 
 # 5. Debt service
 ch = "Before step 3: The loan payment"
+sc(ch, f"Two down. Now the loan enters, and this is where the {d(GAP)} starts to appear.", ("point",), "worried",
+   {"kind": "progress", "steps": ["NOI", "Cap rate", "DSCR"], "done": 2, "current": 2, "question": "Can it carry the loan?"})
 sc(ch, "Before the third number, we need the loan payment, which lenders call debt service.", ("point_up",), "confident",
    {"kind": "title", "text": "Debt service", "sub": "Principal + interest, per year"})
 sc(ch, f"Our buyer wants seventy five percent of the price, a loan of {d(LOAN)}.", ("present",), "smile",
@@ -151,7 +162,8 @@ ch = "Step 3: The coverage test (DSCR)"
 sc(ch, "Number three is the debt service coverage ratio, or DSCR.", ("point_up",), "confident", {"kind": "title", "text": "Step 3: DSCR", "sub": "Can the building pay its own loan?"})
 sc(ch, "Bank examiners define it as net operating income divided by annual debt service.", ("present",), "smile",
    {"kind": "equation", "terms": ["DSCR", "=", "NOI", "÷", "Annual debt service"]})
-sc(ch, "It measures one thing: can the building's own income pay the loan?", ("think",), "neutral")
+sc(ch, "It measures one thing: can the building's own income pay the loan?", ("think",), "neutral",
+   {"kind": "title", "text": "Can it pay its own loan?", "sub": "Income ÷ loan payments"})
 sc(ch, f"Ours is {d(NOI)} divided by {d(ADS7)}.", ("calculate",), "smile", {"kind": "equation", "terms": [d(NOI), "÷", d(ADS7), "=", f"{DSCR7:.2f}"]})
 sc(ch, f"That's a DSCR of about {DSCR7:.2f}.", ("present",), "neutral", {"kind": "gauge", "value": round(DSCR7, 2), "label": "DSCR at 7%"})
 sc(ch, f"In plain words: for every dollar of loan payment, the building earns about one dollar and {round((DSCR7 - 1) * 100)} cents.", ("present", "point"), "neutral",
@@ -268,7 +280,18 @@ STORY = {
     "hashtags": ["#TheMoneySystems", "#RealEstateInvesting", "#DSCR", "#CapRate"],
     "tags": ["dscr explained", "cap rate", "net operating income", "debt service coverage ratio", "commercial real estate loan",
              "how banks size a loan", "debt yield", "rental property analysis"],
-    "thumbnail": {"claim": "Bank cut the loan", "number": "-$104,815", "pose": "shrug", "expression": "surprised"},
+    # Default = option A (pending joint review). The earlier claim "Bank cut the loan" read as a real event.
+    "thumbnail": {"claim": "Why the loan shrank", "number": "-$104,815", "pose": "shrug", "expression": "surprised"},
+    # Three packaging options for the joint review. Every figure is from the worked example; titles say how/why, never a
+    # real bank's decision; no "guaranteed", no "secret". Review picks one pair (or keeps the search title with A's thumbnail).
+    "packaging_options": [
+        {"id": "A", "aim": "curiosity", "title": "Why a Bank Would Lend $104,815 Less: DSCR, Cap Rate and NOI",
+         "thumbnail": {"claim": "Why the loan shrank", "number": "-$104,815", "pose": "shrug", "expression": "surprised"}},
+        {"id": "B", "aim": "search intent", "title": "DSCR, Cap Rate and NOI Explained: How Banks Size a Property Loan",
+         "thumbnail": {"claim": "DSCR explained", "number": "1.25x", "pose": "point", "expression": "confident"}},
+        {"id": "C", "aim": "click-through (concrete outcome)", "title": "Asked for $806K, Offered $701K: How Lenders Size Rental Loans",
+         "thumbnail": {"claim": "Asked 806K got 701K", "number": "1.09x", "pose": "worried", "expression": "worried"}},
+    ],
     "sources": [
         {"url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
          "title": "OCC Comptroller's Handbook: Commercial Real Estate Lending, v2.0 (March 2022)",

@@ -83,3 +83,28 @@ Unit tests also cover slots against Shorts slots across DST months, and that a r
 3. Confirm the Zapier plan has tasks available (about 8 a month).
 
 Until then the code is inert: no workflow calls it, and the `simulate` command is its only entry point.
+
+## 6. Zapier verification (2026-12-08)
+| Item | Finding | Status |
+|---|---|---|
+| Plan and remaining tasks | Not readable through the tools available here. Shown in the sidebar of the Zapier MCP dashboard (Plan Tasks / MCP Tasks) | **UNKNOWN**: owner to read it |
+| Task cost of an upload | Zapier MCP tool calls are free during a promotion running 23 Nov 2026 to 5 Jan 2027. After that, Zapier's help centre says 1 task per successful call; older docs say 2. Failed calls cost 0 | ~2–4 tasks per video (upload + thumbnail, + reads); worst case ~16/month at 1 pilot/week |
+| Free plan allowance | 100 tasks/month, shared with Zaps; no pay-per-task on Free, so usage pauses at the limit instead of billing | fits, if the plan is Free and not otherwise used up |
+| File size / time | Zapier warns that files above ~100 MB may time out; YouTube upload must finish within Zapier's action window (community reports ~3 min) | L1 is 30.3 MB: inside the safe zone. Keep long-form under ~80 MB (crf 21 at 9 min gives ~30 MB) |
+| Scheduling | The upload action has `publish_at`. Zapier's help text says it is partner-only, but YouTube's API only requires `privacyStatus: private` | Primary: private + `publish_at`. Fallback if rejected: upload private, then at the slot `videos.update` status→public via the Zapier YouTube API-request action, with read-back |
+| Thumbnail | `thumbnail` field on upload, plus a separate "Update Video Thumbnail" action for an isolated retry | supported; requires a verified channel (all 3 connected channels report `longUploadsStatus: eligible`) |
+| Permissions | The Zapier YouTube app requests youtube, youtube.upload, youtube.readonly, youtube.force-ssl, youtubepartner and yt-analytics(.readonly/monetary) | broader than our own read-only tokens; this is why the route needs owner approval |
+
+## 7. Make as an alternative: not cost-neutral today
+- **Size limit:** Make caps file size by plan: Free 5 MB, Core 100 MB, Pro 250 MB. L1 (30 MB) needs at least Core. The Make plan in use is **UNKNOWN** to me.
+- **Protected scenario:** the only Make YouTube publisher is protected scenario 6980794, which is read-only and may not be reused. A new scenario plus a new YouTube connection would be required.
+- **Claude can't run it:** Claude has no Make tools in this session, so every Make run would be another manual or ChatGPT step.
+- **Verdict:** Zapier stays primary. Make becomes a fallback only if the owner confirms a Core-or-higher plan and approves a new scenario.
+
+## 8. Minimum owner actions to connect The Money Systems and DAAS-Business
+1. Open **https://mcp.zapier.com/api/v1/connect-auth/YouTubeV4CLIAPI?accountId=26072629**. This is the link Zapier returned for this account; signing in is the owner's alone.
+2. Sign in with the Google account that manages **The Money Systems**. On Google's "Choose an account or brand account" screen, pick **The Money Systems** channel (UCy6ThXcWIpCXTcTlEuqKhbQ), then Allow.
+3. Repeat steps 1–2 for **DAAS-Business** (UCRL1MlHlx1OfecFS914N7hQ).
+4. Say "connected" in chat. Claude then lists the connections and checks each one's `channels?mine=true` id against the registry. A mismatch is reported, not used.
+
+Nothing is uploaded by connecting. The route stays off until the owner approves it in writing.

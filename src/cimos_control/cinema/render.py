@@ -31,10 +31,10 @@ def caption_chunks(text: str, max_words: int = 7) -> list[str]:
 
 
 def _caption(d: ImageDraw.ImageDraw, text: str, ink, accent):
-    f = font(50, True)
+    f = font(60, True)          # mobile: >= 12 px tall in a 390-px-wide portrait player
     tw = d.textlength(text, font=f)
     x = (W - tw) / 2
-    d.rounded_rectangle([x - 28, CAPTION_Y - 10, x + tw + 28, CAPTION_Y + 70], radius=18, fill=(255, 255, 255), outline=accent, width=4)
+    d.rounded_rectangle([x - 28, CAPTION_Y - 10, x + tw + 28, CAPTION_Y + 82], radius=18, fill=(255, 255, 255), outline=accent, width=4)
     d.text((x, CAPTION_Y), text, font=f, fill=ink)
 
 
@@ -46,7 +46,7 @@ def _background(style, chapter: str, accent) -> Image.Image:
     for gy in range(0, H, 80):
         d.line([0, gy, W, gy], fill=(238, 234, 226), width=1)
     d.rectangle([0, 0, W, 8], fill=accent)
-    d.text((40, 28), chapter.upper(), font=font(34, True), fill=accent)
+    d.text((40, 26), chapter.upper(), font=font(42, True), fill=accent)
     d.text((W - 40 - d.textlength(style.name, font=font(28, False)), 32), style.name, font=font(28, False), fill=(150, 158, 166))
     return im
 
