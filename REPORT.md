@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-09T08:25:57Z (deterministic, from omega-ledger). Verified publications to date: **80**.
+Generated 2026-12-09T08:26:00Z (deterministic, from omega-ledger). Verified publications to date: **80**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - none
