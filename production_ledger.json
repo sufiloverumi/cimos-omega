@@ -2335,6 +2335,25 @@
       "run_id": "47887563385",
       "script_sha256": "3c63b4209ae849d1f17b1e0dd52707848ae4a29bdb75f10ab10c9e3abfc788c9"
     },
+    "LUX-20261207-001": {
+      "at": "2026-12-09T00:24:57+00:00",
+      "bytes": 3941483,
+      "channel_key": "DAAS-LUXURY",
+      "duration_s": 54.0,
+      "media_sha256": "e735614f3fb624ce64b791fd07f68f1c6aa8173c0c67cf3beae21660b50d2c77",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "d1f58ec9f2f025e3c679aa2979d9e594abdac19e1d9bb04337a9212528836076",
+        "experiment": "E6",
+        "mood": "elegant-cinematic",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 22.5
+      },
+      "request_id": "R-20261209-800",
+      "run_id": "48195102049",
+      "script_sha256": "23f6340f749f540b2550457dafd1be2560cf5eaf3df087d7fcbc0ce649542f79"
+    },
     "LUX-20261207-002": {
       "at": "2026-12-07T18:41:50+00:00",
       "bytes": 3748324,
@@ -6308,6 +6327,15 @@
     "R-20261208-803": {
       "at": "2026-12-08T03:14:04+00:00",
       "run_id": "47976845771",
+      "state": "HANDLED"
+    },
+    "R-20261209-800": {
+      "at": "2026-12-09T00:24:57+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "LUX-20261207-001"
+      ],
+      "run_id": "48195102049",
       "state": "HANDLED"
     }
   },
