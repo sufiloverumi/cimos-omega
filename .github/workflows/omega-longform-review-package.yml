@@ -154,7 +154,7 @@ jobs:
         run: |
           set -euo pipefail
           bash ops/ci/install_ffmpeg.sh
-          python -m pip install -q faster-whisper==1.1.1
+          python -m pip install -q faster-whisper==1.1.1 requests==2.32.3
       - name: Frame contact sheets every 20 s, thumbnail copy
         shell: bash
         run: |
