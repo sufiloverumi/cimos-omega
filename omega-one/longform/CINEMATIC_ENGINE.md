@@ -59,10 +59,10 @@
 | M1 Engine + L1 storyboard + feasibility render | Dec 8 | DONE (this PR) |
 | M2 L1 narrated render in Actions (omega-longform.yml) | Dec 8 | DONE: run 48193200673, QA PASS on all gates (2nd run, after the true-peak fix) |
 | M3 Joint editorial review of L1 (ChatGPT + Claude) | Dec 9–10 | Both reviewers tick STORYBOARD.md's checklist; fixes merged |
-| M4 L1 upload (owner-approved route; Buffer regularVideo or manual) | Dec 10–11 | YouTube ID recorded; chapters and description verified by readback |
+| M4 L1 upload (owner-approved route, see LONGFORM_PUBLISHING.md) | earliest Sat Dec 12, 08:00 PT | YouTube ID recorded; channel, privacy, schedule, chapters and description verified by read-back |
 | M5 L2 Finance (Penn) storyboard + render | Dec 15 | Same gates |
 | M6 L3 Business (Tally) storyboard + render | Dec 22 | Same gates |
-| M7 Verdict | about Jan 5 | 7-day gates per pilot: AVD ≥ 2:30, avg % viewed ≥ 30%, ≥ 1 watch hour per 10 views (continue if ≥ 2 of 3) |
+| M7 Verdict | about Jan 5 | 7-day gates per pilot, both required: average percentage viewed ≥ 30% AND average view duration ≥ 2:30. Stretch target: AVD ≥ 6:00. (Corrected 2026-12-08 by Central Command review; the earlier third gate, 1 watch hour per 10 views, implied a 6:00 AVD and contradicted the 2:30 gate, so it is now the stretch target) |
 
 ## First narrated runs
 | Run | Result | Cause / fix |
@@ -70,10 +70,20 @@
 | 48189441608 | QA FAIL: TRUE_PEAK −0.69 dBTP (all other gates passed: 9:22, −14.72 LUFS, 0 black, frozen or silence) | Mix peaks were not limited. Fix: two-pass linear loudnorm master to −15 LUFS and −1.5 dBTP (PR #164, with test). Also, the QA FAIL had triggered a retry that re-rendered identical output; retries now happen on crashes only |
 | 48193200673 | **PASS**: 9:22, −15.01 LUFS, TP −1.33, 0 black, frozen or silence; music bed 23 LU under the voice | Shorts guard saw 47/48 publish-ready and 24/24 scripts, so the run went ahead |
 
+## Total compute (all attempts, not only the successful render)
+| Item | Runs | Wall time | Billable-equivalent (per-job minutes rounded up) |
+|---|---|---|---|
+| L1 narrated renders | 48189441608 (FAIL, 868 s), 48193200673 (PASS, 515 s) | 1,383 s = 23.1 min | 15 + 9 = 24 min |
+| CI verification of the cinema commits | 40b967a (284 s), 16a2561 (451 s), d6816d5 (265 s) | 1,000 s = 16.7 min | 5 + 8 + 5 = 18 min |
+| **Total to date** | 5 runs | **39.7 min** | **42 min** |
+| Spend | | | **$0**: standard runners on a public repository are free; no metered API |
+Measured from the GitHub Actions API (run and job timestamps) on 2026-12-08. Sandbox feasibility renders ran outside the owner's
+accounts and are not counted. The review-package workflow (persist + transcript) adds about 5–8 min per video; it will be added
+here from its first run.
+
 ## Blockers and decisions
-- **Upload route (decision needed before M4):**
-  - The Shorts publisher is hard-wired to `type: short`, and Buffer's API supports `type: regularVideo`.
-  - Adding a long-form branch to the publisher changes a publishing route, so it needs owner approval.
-  - The alternative is a manual Studio upload of the reviewed file (about 5 min).
+- **Upload route:** Buffer cannot carry long-form (its help centre: YouTube Shorts only, no long-form, no custom thumbnails).
+  Prepared route and its five simulations: `omega-one/longform/LONGFORM_PUBLISHING.md`. Needs owner approval (YouTube write
+  through an audited uploader) and a Zapier YouTube connection for The Money Systems (none exists today).
 - **Chapters:** the timestamps are only final after the narrated render (exact durations). The description is regenerated from them.
 - **Kokoro sandbox limit:** narration only runs in Actions; local renders are feasibility-only by design.

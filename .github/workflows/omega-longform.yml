@@ -2,8 +2,8 @@
 # PRODUCE ONLY: no secrets, no R2, no Buffer, no publishing. Output is an artifact for joint editorial review
 # (ChatGPT + Claude) before any upload. Trigger: a push to main adding ops/longform-requests/<id>.json
 # = {"request_id", "story": "omega-one/longform/<id>/story.json"}.
-# Shorts protection: the job pauses (succeeds without rendering) unless Shorts inventory >= 40 publish-ready and >= 12
-# unrendered scripts, per render_request plan on the omega-ledger branch.
+# Shorts protection (approved floor, Central Command review 2026-12-08): the job pauses (succeeds without rendering) unless
+# Shorts inventory >= 48 publish-ready AND >= 24 validated unrendered scripts, per render_request plan on the omega-ledger branch.
 name: OMEGA Long-form (produce only, review gate)
 on:
   push:
@@ -60,7 +60,7 @@ jobs:
           for f in production_ledger publish_ledger; do
             curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/omega-ledger/$f.json" -o /tmp/$f.json; done
           python -m cimos_control.render_request plan --ledger /tmp/production_ledger.json --publish-ledger /tmp/publish_ledger.json > /tmp/plan.json
-          ok=$(python -c "import json; p=json.load(open('/tmp/plan.json')); print('yes' if p['inventory_total']>=40 and p['unrendered_total']>=12 else 'no')")
+          ok=$(python -c "import json; p=json.load(open('/tmp/plan.json')); print('yes' if p['inventory_total']>=48 and p['unrendered_total']>=24 else 'no')")
           python -c "import json; p=json.load(open('/tmp/plan.json')); print('Shorts inventory', p['inventory_total'], '/48, scripts', p['unrendered_total'], '/24')" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
           [ "$ok" = yes ] || echo "PAUSED_SHORTS_PRIORITY: long-form waits until Shorts stock recovers" | tee -a "$GITHUB_STEP_SUMMARY"

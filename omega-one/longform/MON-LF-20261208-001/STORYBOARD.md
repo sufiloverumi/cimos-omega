@@ -18,7 +18,7 @@ Status: **NARRATED REVIEW BUILD READY: QA PASS, awaiting joint editorial review*
 ```
 DSCR, cap rate and NOI explained with one hypothetical 8-unit apartment building: why a $806,250 loan request became a $701,435 offer. Education only, not lending or investment advice; every number in the example is hypothetical and worked on screen.
 
-What you'll learn: net operating income (NOI), cap rate and direct capitalization, annual debt service, the debt service coverage ratio (DSCR), a stress test at 8% and higher vacancy, how a lender sizes the maximum loan, and debt yield.
+What you'll learn: net operating income (NOI), cap rate and direct capitalization, annual debt service, the debt service coverage ratio (DSCR), two stress tests (an 8% rate; higher vacancy and costs), how a lender sizes the maximum loan, and debt yield.
 
 Sources: OCC Comptroller's Handbook, Commercial Real Estate Lending (v2.0, March 2022); OTS Examination Handbook Section 210, Appendix A, Income Property Lending (2009).
 

@@ -1,0 +1,181 @@
+# OMEGA Cinematic: durable review package (no publishing, no Buffer, no YouTube).
+# 1) persist  : copies a long-form run's review artifact (MP4, thumbnail, result.json, story) plus the storyboard
+#               to R2 under cimos/longform/<content_id>/<run_id>/ with a sha256 manifest, then re-downloads the MP4
+#               from the public URL and checks the bytes match. Survives GitHub's 30-day artifact expiry.
+# 2) assist   : objective review aids for the joint editorial review: an automatic transcript of the real narration
+#               (faster-whisper tiny.en, CPU) compared word-by-word with the script, plus frame contact sheets every
+#               20 s. Pushed to branch longform-review (never main, never omega-ledger). Aids only: they do not
+#               replace a human watch-and-listen, and nothing here approves anything.
+# Triggers: a finished OMEGA Long-form run, or a push of ops/longform-review/<id>.json = {"run_id": "<id>"}.
+name: OMEGA Long-form review package (persist + review aids)
+on:
+  workflow_run:
+    workflows: ['OMEGA Long-form (produce only, review gate)']
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['ops/longform-review/*.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: omega-longform-review
+  cancel-in-progress: false
+jobs:
+  persist:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      run_id: ${{ steps.which.outputs.run_id }}
+      content_id: ${{ steps.pkg.outputs.content_id }}
+      prefix: ${{ steps.pkg.outputs.prefix }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R2_BUCKET: daas-tiktok-media
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Which run
+        id: which
+        shell: bash
+        env:
+          WR_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [ -n "${WR_ID:-}" ]; then rid="$WR_ID"; else
+            f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'ops/longform-review/*.json' | head -1)
+            [ -n "$f" ] || { echo "no request file"; exit 1; }
+            rid=$(python3 -c "import json,sys; print(int(json.load(open(sys.argv[1]))['run_id']))" "$f"); fi
+          echo "run_id=$rid" >> "$GITHUB_OUTPUT"
+      - name: Download the review artifact of that run (isolated directory)
+        shell: bash
+        env:
+          RID: ${{ steps.which.outputs.run_id }}
+        run: |
+          set -euo pipefail
+          aid=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RID}/artifacts" --jq "[.artifacts[] | select(.name==\"longform-review-${RID}\" and (.expired|not))][0].id")
+          [ -n "$aid" ] && [ "$aid" != null ] || { echo "::error::artifact longform-review-${RID} missing or expired"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/pkg"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${aid}/zip" > "$RUNNER_TEMP/pkg.zip"
+          unzip -q "$RUNNER_TEMP/pkg.zip" -d "$RUNNER_TEMP/pkg"
+          find "$RUNNER_TEMP/pkg" -type f | sed "s#$RUNNER_TEMP/pkg/##"
+      - name: Build the manifest (sha256 of every file) and add storyboard + run evidence
+        id: pkg
+        shell: bash
+        env:
+          RID: ${{ steps.which.outputs.run_id }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pkg"
+          mp4=$(find . -name '*.mp4' | head -1); [ -n "$mp4" ]
+          story=$(find . -name story.json | head -1); [ -n "$story" ]
+          cid=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['content_id'])" "$story")
+          case "$cid" in [A-Z][A-Z][A-Z]-LF-[0-9]*-[0-9][0-9][0-9]) ;; *) echo "bad content id $cid"; exit 1;; esac
+          sb="$GITHUB_WORKSPACE/omega-one/longform/$cid/STORYBOARD.md"
+          mkdir -p staged && cp "$mp4" staged/video.mp4 && cp "$story" staged/story.json
+          [ -f out/thumbnail.png ] && cp out/thumbnail.png staged/thumbnail.png || cp "$(find . -name thumbnail.png | head -1)" staged/thumbnail.png
+          cp "$(find . -name result.json | head -1)" staged/result.json
+          [ -f "$sb" ] && cp "$sb" staged/STORYBOARD.md
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RID}" --jq '{id, head_sha, conclusion, run_started_at, updated_at, html_url}' > staged/run.json
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RID}/jobs" --jq '[.jobs[] | {name, conclusion, started_at, completed_at}]' > staged/jobs.json
+          python3 - "$cid" "$RID" <<'PY'
+          import hashlib, json, os, sys
+          cid, rid = sys.argv[1], sys.argv[2]
+          base = f"{os.environ['R2_PUBLIC_BASE']}/cimos/longform/{cid}/{rid}"
+          files = {}
+          for n in sorted(os.listdir("staged")):
+              b = open(f"staged/{n}", "rb").read()
+              files[n] = {"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "url": f"{base}/{n}"}
+          m = {"content_id": cid, "run_id": rid, "state": "REVIEW_COPY_NOT_APPROVED", "files": files}
+          json.dump(m, open("staged/manifest.json", "w"), indent=1)
+          print(json.dumps(m, indent=1))
+          PY
+          echo "content_id=$cid" >> "$GITHUB_OUTPUT"
+          echo "prefix=cimos/longform/$cid/$RID" >> "$GITHUB_OUTPUT"
+      - name: Upload to R2, then read the MP4 back through the public URL and compare bytes
+        shell: bash
+        env:
+          PREFIX: ${{ steps.pkg.outputs.prefix }}
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY"
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          cd "$RUNNER_TEMP/pkg/staged"
+          ct() { case "$1" in *.mp4) echo video/mp4;; *.png) echo image/png;; *.json) echo application/json;; *.md) echo text/markdown;; *) echo application/octet-stream;; esac; }
+          for f in *; do aws s3 cp "$f" "s3://${R2_BUCKET}/${PREFIX}/$f" --endpoint-url "$ep" --content-type "$(ct "$f")" --only-show-errors; done
+          want=$(python3 -c "import json; print(json.load(open('manifest.json'))['files']['video.mp4']['sha256'])")
+          for a in 1 2 3 4 5; do
+            code=$(curl -sS -A 'Mozilla/5.0 (cimos review readback)' -o "$RUNNER_TEMP/readback.mp4" -w '%{http_code}' "${R2_PUBLIC_BASE}/${PREFIX}/video.mp4" || true)
+            [ "$code" = 200 ] && break; sleep $((a*3)); done
+          got=$(sha256sum "$RUNNER_TEMP/readback.mp4" | cut -d' ' -f1)
+          [ "$code" = 200 ] && [ "$got" = "$want" ] || { echo "::error::read-back failed code=$code sha=$got want=$want"; exit 1; }
+          { echo "### Durable review copy (R2, not published)"; echo "READBACK_SHA256_MATCH $got"; echo;
+            python3 -c "import json; [print(f'- {n}: {v[\"url\"]} ({v[\"bytes\"]} bytes, sha256 {v[\"sha256\"][:16]}...)') for n,v in json.load(open('manifest.json'))['files'].items()]"; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longform-persisted-${{ steps.which.outputs.run_id }}
+          path: ${{ runner.temp }}/pkg/staged/manifest.json
+          retention-days: 90
+
+  assist:
+    needs: persist
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write          # pushes only to branch longform-review
+    env:
+      R2_PUBLIC_BASE: https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev
+      PREFIX: ${{ needs.persist.outputs.prefix }}
+      CID: ${{ needs.persist.outputs.content_id }}
+      RID: ${{ needs.persist.outputs.run_id }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the persisted MP4 (proves the durable copy is usable)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rv"
+          curl -fsSL -A 'Mozilla/5.0 (cimos review)' "$R2_PUBLIC_BASE/$PREFIX/video.mp4" -o "$RUNNER_TEMP/rv/video.mp4"
+          curl -fsSL -A 'Mozilla/5.0 (cimos review)' "$R2_PUBLIC_BASE/$PREFIX/manifest.json" -o "$RUNNER_TEMP/rv/manifest.json"
+          python3 -c "import hashlib,json,sys; m=json.load(open(sys.argv[1])); h=hashlib.sha256(open(sys.argv[2],'rb').read()).hexdigest(); assert h==m['files']['video.mp4']['sha256'], h; print('MANIFEST_MATCH', h)" "$RUNNER_TEMP/rv/manifest.json" "$RUNNER_TEMP/rv/video.mp4"
+      - name: Install ffmpeg and faster-whisper (CPU, tiny.en)
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ops/ci/install_ffmpeg.sh
+          python -m pip install -q faster-whisper==1.1.1
+      - name: Frame contact sheets every 20 s, thumbnail copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="review/$CID/$RID"; mkdir -p "$d"
+          ffmpeg -v error -i "$RUNNER_TEMP/rv/video.mp4" -vf "fps=1/20,scale=640:360,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,tile=3x3" -frames:v 4 "$d/frames_%02d.jpg"
+          curl -fsSL -A 'Mozilla/5.0 (cimos review)' "$R2_PUBLIC_BASE/$PREFIX/thumbnail.png" -o "$d/thumbnail.png"
+          ls -la "$d"
+      - name: Transcribe the real narration and compare with the script
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m cimos_control.cinema.review_assist --video "$RUNNER_TEMP/rv/video.mp4" \
+            --story "omega-one/longform/$CID/story.json" --out "review/$CID/$RID" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish the aids to branch longform-review (never main)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r review "$RUNNER_TEMP/review"
+          git config user.name "omega-review-bot"; git config user.email "omega-review-bot@users.noreply.github.com"
+          if git ls-remote --exit-code origin longform-review >/dev/null; then git fetch -q origin longform-review && git checkout -q -B longform-review FETCH_HEAD; else git checkout -q --orphan longform-review && git rm -rqf . ; fi
+          mkdir -p review && cp -r "$RUNNER_TEMP/review/." review/
+          git add review && git commit -qm "review aids $CID run $RID" && git push -q origin HEAD:longform-review
+          echo "Aids: https://github.com/${GITHUB_REPOSITORY}/tree/longform-review/review/$CID/$RID" | tee -a "$GITHUB_STEP_SUMMARY"
