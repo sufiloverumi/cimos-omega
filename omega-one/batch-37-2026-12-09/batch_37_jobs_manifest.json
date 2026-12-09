@@ -1,0 +1,22 @@
+{
+  "batch": "daas_batch_37",
+  "created": "2026-12-09",
+  "source_manifest": "original Claude scripts in omega-one/batch-37-2026-12-09/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "LUX-20261209-001",
+      "draft_id": "claude-batch37-lux-20261209-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Platinum Jewelry Marks: What Does 950 Pt Mean?",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.6,
+      "script_sha256": "8e061391134d94a06b231b1979e3260dbfde2326990651e426fb0aaa91b29225",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
