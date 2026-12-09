@@ -8,8 +8,8 @@ on:
   schedule:
     - cron: '29 */3 * * *'     # GitHub drops many cron firings (ops cron fired ~2/day of 8 in Dec), so also:
   workflow_run:                # run after every core workflow finishes (event-driven, bounded: autopilot never triggers these)
-    workflows: ['OMEGA Ops Requests (release, schedule, verify)', 'OMEGA Render Requests (produce only)',
-                'OMEGA Analytics (read-only)', 'OMEGA Preserve (90-day archive copies)']
+    workflows: ['OMEGA Ops Requests (release, schedule, verify)']   # ~1 billed min per run: kept to one event so the
+                                                                     # autopilot stays a small share of the render minute guard
     types: [completed]
   workflow_dispatch:
     inputs:

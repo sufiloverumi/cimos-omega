@@ -343,6 +343,28 @@
       "next_action": "Automated: request LF-20261209-003 is filed. omega-longform.yml retries the newest unproduced request on every script-writer merge (the window where 48/24 both hold) and pauses otherwise; the review package then persists it to R2 automatically.",
       "evidence": "CORRECTION 2026-12-08 20:50 PT: the earlier '45/48, 28 scripts' came from a stale local copy of omega-ledger (Dec 7). Live ledger after render 48229037143: 48/48 publish-ready, 23/24 scripts (Tech 3). Guard waits for the next script-writer run (24/24), then the request is submitted.",
       "source": "EDITORIAL_VERIFICATION.md"
+    },
+    {
+      "id": "T32",
+      "title": "Owner: merge PR #175 (workflow_dispatch on ops/render), then retire the Claude heartbeat",
+      "executor": "owner",
+      "status": "blocked",
+      "priority": 1,
+      "due": "2026-12-10",
+      "next_action": "Owner merges #175. Then Claude disables trig_01Rp37TrZ5uXbVCNejeYg8up; omega-autopilot dispatches dropped cycles.",
+      "evidence": "Ops cron fired 13x since Dec 1 (~1.6/day of 8).",
+      "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
+    },
+    {
+      "id": "T33",
+      "title": "Owner: raise OMEGA_RENDER_MONTHLY_MINUTES 1800 -> 6000 ($0, public repo)",
+      "executor": "owner",
+      "status": "blocked",
+      "priority": 0,
+      "due": "2026-12-11",
+      "next_action": "Set the repository variable; renders otherwise stop being admitted around Dec 11-12.",
+      "evidence": "1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
+      "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
     }
   ],
   "done": [
