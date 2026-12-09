@@ -102,6 +102,15 @@ factory into a new template.
   flow; current BOI reporting status (FinCEN).
 - Money Systems: statement date vs due date (CFPB); buy-now-pay-later in a budget (CFPB); escrow shortage letters;
   January subscription audit; emergency fund for irregular income.
+- **Money Systems RECOVERY OVERRIDE (P0, 2026-12-09 to 2026-12-16; see omega-one/reviews/MONEY_SYSTEMS_P0_2026-12-09.md).**
+  It replaces the line above for new MON scripts.
+  - Topics: real-estate and cash-flow math only (rent vs buy monthly cost, mortgage points break-even, cap rate, DSCR,
+    house-hack cash flow, escrow shortage, PMI removal at 78%). No consumer-credit or consumer-law rules this week
+    (Finance and the existing MON queue cover them).
+  - E-MON1 hook: the first sentence and scene 1 text put two concrete numbers side by side ("$4.80 vs $6" pattern).
+  - E-MON2: one calculation per Short, with the payoff number spoken by about second 20.
+  - Never repeat a topic already published on MON (sinking funds and unit prices are already used twice).
+  - Every figure computed from a fetched regulator or .gov source; tier-C rules unchanged.
 - Facts: winter solstice vs coldest day; why breath is visible in the cold; leap seconds ending (NIST/BIPM); the
   Gregorian calendar's skipped days; Moon illusion near the horizon.
 
