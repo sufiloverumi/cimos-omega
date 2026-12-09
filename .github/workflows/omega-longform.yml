@@ -100,15 +100,19 @@ jobs:
           fi
           printf '%s  kokoro-v1.0.onnx\n%s  voices-v1.0.bin\n' "$KOKORO_ONNX_SHA256" "$KOKORO_VOICES_SHA256" | sha256sum -c
           python -c "from cimos_control import narrate; p=narrate.preflight(); print(p or 'KOKORO_READY'); raise SystemExit(1 if p else 0)"
-      - name: Produce (narration per scene, render, music, thumbnail, QA); one bounded retry resumes finished scenes
+      - name: Produce (narration per scene, render, music, loudness master, thumbnail, QA); one retry on crash only
         if: steps.guard.outputs.ok == 'yes'
         shell: bash
         run: |
           set -uo pipefail
           t0=$(date +%s)
-          python -m cimos_control.cinema produce --story "${{ steps.req.outputs.story }}" --out out || {
-            echo "first attempt failed; retrying once (finished scenes are reused)"; python -m cimos_control.cinema produce --story "${{ steps.req.outputs.story }}" --out out; }
+          python -m cimos_control.cinema produce --story "${{ steps.req.outputs.story }}" --out out
           rc=$?
+          if [ "$rc" = 1 ]; then              # crash only: retry once, finished scenes are reused. rc 2 = QA FAIL: never re-render
+            echo "first attempt crashed; retrying once (finished scenes are reused)"
+            python -m cimos_control.cinema produce --story "${{ steps.req.outputs.story }}" --out out
+            rc=$?
+          fi
           echo "wall_seconds=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_STEP_SUMMARY"
           python -c "import json; r=json.load(open('out/result.json')); print('QA', r['qa']['status'], r['qa']['fails'], 'duration', r['qa']['duration_s'], 'LUFS', r['qa'].get('lufs'), 'TP', r['qa'].get('true_peak'))" | tee -a "$GITHUB_STEP_SUMMARY"
           exit $rc

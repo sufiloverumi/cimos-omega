@@ -115,3 +115,17 @@ def test_render_small_story_and_video_gates(tmp_path):
 def test_thumbnail_is_1280x720(tmp_path):
     out = pr.thumbnail(sbm.load(L1), tmp_path / "t.png")
     assert Image.open(out).size == (1280, 720)
+
+
+@pytest.mark.skipif(not FFMPEG, reason="ffmpeg not installed")
+def test_master_meets_true_peak_and_loudness(tmp_path):
+    import subprocess
+    hot = tmp_path / "hot.wav"                                    # a deliberately hot signal (peaks near 0 dBFS)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=220:duration=12,volume=0.98",
+                    "-f", "lavfi", "-i", "anoisesrc=d=12:a=0.4", "-filter_complex", "amix=inputs=2:normalize=0", str(hot)], check=True)
+    pr.normalize_audio(hot, tmp_path / "m.wav")
+    v = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30:d=12", "-i", str(tmp_path / "m.wav"),
+                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", str(v)], check=True)
+    q = pr.qa(v, narrated=True)
+    assert q["true_peak"] <= -1.0 and -16.5 <= q["lufs"] <= -13.5, q
