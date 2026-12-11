@@ -1,22 +1,19 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-11T09:18:15Z",
+  "generated_at": "2026-12-11T09:18:17Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "d2a745f2a8eac40d7ce1e229c28b9bcfe9f9d4c1",
+    "ledger_parent_commit": "cf629c507da2411464e589949bdb63ea6137ddf4",
     "production_ledger_sha256": "d5d9686b42e659ea96103e856bbc8399d06c9ed214ea62cc569be2912b3d730a",
-    "publish_ledger_sha256": "5d604dfd6cb510b39d5a89e8b9251b0b928301dcfdb83ecdda638b68cd74f728"
+    "publish_ledger_sha256": "3b82e290d3b97bce771492640a8eb2de97772e7ac3bc0f431b44b2a973d6e553"
   },
   "counts": {
     "PLANNED": 9,
     "PUBLISHED": 105,
     "RETIRED": 8,
-    "SCHEDULED": 35,
-    "SCHEDULING": 1
+    "SCHEDULED": 36
   },
-  "unpublished_reserve_by_channel": {
-    "MONEY-SYSTEMS": 1
-  },
+  "unpublished_reserve_by_channel": {},
   "free_slots_next_48h_by_channel": {
     "DAAS-LUXURY": 0,
     "DAAS-TECH": 0,
@@ -2334,15 +2331,16 @@
     {
       "content_id": "MON-20261208-003",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "SCHEDULING",
+      "stage": "SCHEDULED",
       "run_id": "48731318081",
       "media_sha256": "6420945daabe03dfbd2b3f1db04307eb9207a6e73ea69983b305b52105aae5d1",
       "produced_at": "2026-12-11T07:00:47+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-11T09:17:14.976865+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261208-003/6420945daabe/video.mp4",
+      "buffer_post_id": "6b1bbfd95e6bcb8550aaf0aa",
       "due_at": "2026-12-14T08:00:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
       "content_id": "MON-20261208-004",
