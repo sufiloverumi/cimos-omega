@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-11T09:18:19Z (deterministic, from omega-ledger). Verified publications to date: **105**.
+Generated 2026-12-11T09:18:22Z (deterministic, from omega-ledger). Verified publications to date: **105**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - LOW SCRIPTS: 9 unrendered scripts left (< 12)
@@ -7,12 +7,12 @@ Generated 2026-12-11T09:18:19Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 17 | 7 | 7 | Mon Dec 14 03:00 PT | 0 | 1 | 1301 |
-| DAAS-TECH | 17 | 6 | 6 | Sun Dec 13 18:00 PT | 0 | 2 | 463 |
-| DAAS-FINANCE | 17 | 5 | 5 | Sun Dec 13 09:00 PT | 0 | 3 | 1109 |
-| DAAS-BUSINESS | 18 | 6 | 6 | Sun Dec 13 22:00 PT | 0 | 1 | 283 |
-| MONEY-SYSTEMS | 18 | 6 | 6 | Mon Dec 14 00:00 PT | 0 | 1 | 178 |
-| DAAS-FACTS | 18 | 6 | 6 | Mon Dec 14 01:00 PT | 0 | 1 | 1833 |
+| DAAS-LUXURY | 17 | 7 | 7 | Mon Dec 14 03:00 PT | 0 | 1 | 1333 |
+| DAAS-TECH | 17 | 6 | 6 | Sun Dec 13 18:00 PT | 0 | 2 | 486 |
+| DAAS-FINANCE | 17 | 5 | 5 | Sun Dec 13 09:00 PT | 0 | 3 | 1246 |
+| DAAS-BUSINESS | 18 | 6 | 6 | Sun Dec 13 22:00 PT | 0 | 1 | 297 |
+| MONEY-SYSTEMS | 18 | 6 | 6 | Mon Dec 14 00:00 PT | 0 | 1 | 186 |
+| DAAS-FACTS | 18 | 6 | 6 | Mon Dec 14 01:00 PT | 0 | 1 | 1907 |
 
 ## Published in the last 24 h
 - Thu Dec 10 03:00 PT DAAS-LUXURY LUX-20261206-001: https://www.youtube.com/watch?v=Z4nP0vNyzL4
@@ -45,4 +45,4 @@ Generated 2026-12-11T09:18:19Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-10T18:12:13Z
+- Public metrics updated: 2026-12-11T09:18:21Z
