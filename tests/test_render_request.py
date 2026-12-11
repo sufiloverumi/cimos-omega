@@ -264,10 +264,10 @@ W = yaml.safe_load(WF.read_text()); T = WF.read_text()
 
 def test_render_workflow_is_main_only_path_filtered_push_plus_owner_gated_replenishment():
     assert W[True]["push"] == {"branches": ["main"], "paths": ["ops/render-requests/*.json"]}
-    assert W[True]["schedule"] == [{"cron": "41 1,13 * * *"}] and set(W[True]) == {"push", "schedule"}
+    assert W[True]["schedule"] == [{"cron": "41 1,13 * * *"}] and set(W[True]) == {"push", "schedule", "workflow_dispatch"} and W[True]["workflow_dispatch"] is None
     # a scheduled run does nothing (no billed job) unless the owner turned replenishment on; budget gates still apply
-    assert W["jobs"]["resolve"]["if"] == "github.event_name != 'schedule' || vars.OMEGA_AUTO_REPLENISH == 'true'"
-    step = next(s for s in W["jobs"]["resolve"]["steps"] if s.get("if") == "github.event_name == 'schedule'")
+    assert W["jobs"]["resolve"]["if"] == "github.ref == 'refs/heads/main' && (github.event_name == 'push' || vars.OMEGA_AUTO_REPLENISH == 'true')"
+    step = next(s for s in W["jobs"]["resolve"]["steps"] if s.get("if") == "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'")
     assert '"jobs": "AUTO"' in step["run"] and '"max_jobs": 6' in step["run"] and "R-$(date -u +%Y%m%d)-8$(date -u +%H)" in step["run"]
     assert "git add" not in step["run"] and "git push" not in T
 
