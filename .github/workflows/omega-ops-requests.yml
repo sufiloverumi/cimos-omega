@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resolve:
-    if: vars.OMEGA_OPS_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.OMEGA_OPS_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:

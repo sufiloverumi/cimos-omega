@@ -242,9 +242,10 @@ T = Path(".github/workflows/omega-ops-requests.yml").read_text()
 
 
 def test_ops_workflow_is_owner_gated_single_lease_and_writes_only_the_ledger_branch():
-    assert W[True]["push"] == {"branches": ["main"], "paths": ["ops/ops-requests/*.json"]} and "workflow_dispatch" not in W[True]
+    assert W[True]["push"] == {"branches": ["main"], "paths": ["ops/ops-requests/*.json"]}
+    assert set(W[True]) == {"push", "schedule", "workflow_dispatch"} and W[True]["workflow_dispatch"] is None
     assert W["permissions"] == {"contents": "read"} and W["concurrency"] == {"group": "omega-ops", "cancel-in-progress": False}
-    assert W["jobs"]["resolve"]["if"] == "vars.OMEGA_OPS_ENABLED == 'true'"       # every other job needs resolve
+    assert W["jobs"]["resolve"]["if"] == "github.ref == 'refs/heads/main' && vars.OMEGA_OPS_ENABLED == 'true'"       # every other job needs resolve
     for name, job in W["jobs"].items():
         if name != "resolve":
             assert "resolve" in (job["needs"] if isinstance(job["needs"], list) else [job["needs"]]), name
