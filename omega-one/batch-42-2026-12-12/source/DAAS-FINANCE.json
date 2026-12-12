@@ -1,0 +1,314 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 3,
+      "title": "529 to Roth IRA Rollover: The $35,000 Lifetime Limit",
+      "title_candidates": [
+        "529 to Roth IRA Rollover: The $35,000 Lifetime Limit",
+        "529 to Roth IRA Rules: 15 Years, 5 Years, $35,000",
+        "Leftover 529 Money Can Become a Roth IRA"
+      ],
+      "script": "Up to $35,000 of leftover 529 college savings can move into the beneficiary's Roth IRA. That's a lifetime limit per beneficiary, and the rules are strict. The 529 account must have been open for at least 15 years. Money contributed in the last five years, plus its earnings, doesn't qualify. The Roth IRA must belong to the beneficiary, not the account owner, and the beneficiary needs earned income at least equal to the rollover. Each year's rollover is capped by the annual IRA limit, $7,500 for 2026 if under 50, counting other IRA contributions. The move must be a direct trustee-to-trustee transfer. Some states may not treat it as a qualified use. This is education, not advice. So up to $35,000 of leftover 529 savings can become retirement money. Follow DAAS Finance for rules with sources.",
+      "scenes": [
+        {
+          "text": "Up to $35,000: 529 to Roth IRA",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$35,000",
+            "label": "lifetime 529-to-Roth limit per beneficiary"
+          }
+        },
+        {
+          "text": "Account open at least 15 years",
+          "visual_intent": "age",
+          "visual": {
+            "kind": "number",
+            "value": "15 years",
+            "label": "minimum age of the 529 account"
+          }
+        },
+        {
+          "text": "Last five years' money excluded",
+          "visual_intent": "five years",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Older contributions",
+              "points": [
+                "eligible"
+              ]
+            },
+            "right": {
+              "title": "Last five years",
+              "points": [
+                "not eligible"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Roth in the beneficiary's name",
+          "visual_intent": "owner",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Beneficiary owns the Roth",
+              "Earned income at least the rollover"
+            ]
+          }
+        },
+        {
+          "text": "Yearly cap: $7,500 in 2026",
+          "visual_intent": "annual",
+          "visual": {
+            "kind": "bars",
+            "title": "Annual limit vs lifetime limit",
+            "items": [
+              [
+                "2026 IRA limit (under 50)",
+                7500
+              ],
+              [
+                "Lifetime limit",
+                35000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Direct trustee-to-trustee transfer",
+          "visual_intent": "mechanics",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "529 plan",
+              "Trustee-to-trustee transfer",
+              "Beneficiary's Roth IRA"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "$35,000",
+            "label": "lifetime maximum"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://529.wa.gov/get/roth-ira",
+          "title": "WA GET / WA529 (Washington State): Roth IRA",
+          "supports": "Current law allows you to roll over a lifetime maximum (per beneficiary) of $35,000 from a 529 to a Roth IRA; the 529 account must have been open for at least 15 years; only funds contributed to the 529 account more than five years before the rollover date, along with their earnings, qualify; the annual limit for rollovers is based on annual IRA contribution limits (including funds contributed from outside the plan); the contribution limit for tax year 2026 is $7,500 if the Roth IRA account owner is under 50 and $8,600 for account owners 50 or older; the Roth IRA must belong to the 529 plan's beneficiary (not the account owner); you must roll funds directly from your 529 account into a Roth IRA.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://investor.vanguard.com/investor-resources-education/education-college-savings/529-roth-rollover",
+          "title": "Vanguard: 529 rollover to Roth IRA - 2026 rules, steps and penalties",
+          "supports": "The lifetime limit for a 529-to-Roth rollover is $35,000; 529 accounts must have been opened at least 15 years prior to the rollover; the rollover must be from funds that have been in the 529 account for at least five years; there are no income phaseouts, unlike regular Roth IRA contributions; the rollover must be completed as a direct trustee-to-trustee transfer from the 529 plan to the beneficiary's Roth IRA; some states may not recognize the rollover as a qualified use of the 529 funds.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.schwab.com/learn/story/529-to-roth-ira-rollovers-what-to-know",
+          "title": "Charles Schwab (Jul 15, 2026): 529-to-Roth IRA Rollovers - What to Know",
+          "supports": "Up to a lifetime limit of $35,000; the 529 plan must have been held for the designated beneficiary for at least 15 years; contributions made in the last five years are ineligible; the rollover can't exceed the annual Roth contribution limit, which in 2026 is $7,500; the beneficiary of the 529 plan must also be the owner of the Roth IRA, and they must have earned income at least equal to the amount of the rollover; the normal income limits on Roth IRAs don't apply for rollovers.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "529 to roth ira rollover",
+      "hashtags": [
+        "#DAASFinance",
+        "#529Plan",
+        "#RothIRA",
+        "#Shorts"
+      ],
+      "tags": [
+        "529 to roth ira rollover",
+        "529 roth rollover rules",
+        "secure 2.0 529",
+        "leftover 529 money",
+        "roth ira for kids"
+      ],
+      "description": "529 to Roth IRA rollover: up to $35,000 per beneficiary, lifetime, if the 529 has been open 15 years; money from the last five years doesn't qualify, the Roth must be the beneficiary's, and each year is capped by the IRA limit ($7,500 in 2026 under 50). Sources: WA529 (Washington State); Vanguard; Schwab. Question for you: would you use leftover 529 money this way? Education only, not investment advice.",
+      "factors": [
+        82,
+        76,
+        70,
+        78,
+        84,
+        72,
+        86
+      ],
+      "rationale": "Year-end 529 and Roth planning, and many families have leftover college money; most Shorts give only the $35,000 cap. Ours adds the 15-year and five-year rules, the beneficiary-owned Roth and the annual cap, with a state .gov source.",
+      "hypothesis": "A number hook (the measured winner) with a number title and a loop ending lifts average percentage viewed on Finance."
+    },
+    {
+      "n": 4,
+      "title": "Net Investment Income Tax Explained for High Earners",
+      "title_candidates": [
+        "Net Investment Income Tax Explained for High Earners",
+        "Net Investment Income Tax Rules for Investors",
+        "Who Pays the Net Investment Income Tax and Who Doesn't"
+      ],
+      "script": "Earn over $200,000 as a single filer? A 3.8% tax may reach your investment income. It's the net investment income tax, in effect since January 1, 2013. The thresholds are $200,000 for single or head of household, $250,000 for married filing jointly, and $125,000 for married filing separately. The tax is 3.8% of the lesser of your net investment income or the amount your modified adjusted gross income exceeds the threshold. Investment income includes interest, dividends, capital gains, rents and royalties. Wages, unemployment compensation and Social Security benefits are not included. One detail many explainers skip: a Congressional Research Service report notes these thresholds are not indexed for inflation. You calculate it on Form 8960, which the IRS requires you to file. This is education, not advice. Follow DAAS Finance for tax rules with sources.",
+      "scenes": [
+        {
+          "text": "Over $200,000? A 3.8% tax",
+          "visual_intent": "hook question",
+          "visual": {
+            "kind": "number",
+            "value": "3.8%",
+            "label": "net investment income tax rate"
+          }
+        },
+        {
+          "text": "In effect since 2013",
+          "visual_intent": "history",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Jan 1, 2013: NIIT takes effect",
+              "Today: same thresholds"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Thresholds by filing status",
+          "visual_intent": "thresholds",
+          "visual": {
+            "kind": "bars",
+            "title": "NIIT thresholds (MAGI)",
+            "items": [
+              [
+                "Married jointly",
+                250000
+              ],
+              [
+                "Single / head of household",
+                200000
+              ],
+              [
+                "Married separately",
+                125000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "3.8% of the lesser amount",
+          "visual_intent": "formula",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Net investment income",
+              "points": [
+                "option A"
+              ]
+            },
+            "right": {
+              "title": "MAGI over threshold",
+              "points": [
+                "option B"
+              ]
+            }
+          }
+        },
+        {
+          "text": "What counts, what doesn't",
+          "visual_intent": "scope",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Counts",
+              "points": [
+                "interest, dividends, gains, rents"
+              ]
+            },
+            "right": {
+              "title": "Excluded",
+              "points": [
+                "wages, Social Security"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Thresholds not indexed",
+          "visual_intent": "inflation",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not indexed for inflation",
+              "Figured on Form 8960"
+            ]
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "Form 8960",
+            "label": "where the NIIT is calculated"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/taxtopics/tc559",
+          "title": "IRS Topic no. 559 (reviewed Sep 24, 2026): Net investment income tax",
+          "supports": "The NIIT is 3.8 percent on the lesser of the net investment income, or the excess of modified adjusted gross income (MAGI) over the threshold amounts: $250,000 for married filing jointly or qualifying surviving spouse, $125,000 for married filing separately, $200,000 for single or head of household; investment income includes interest, dividends, certain annuities, royalties, rents and net gains from the disposition of property; the NIIT doesn't apply to wages, unemployment compensation, or income from an active business; compute the tax on Form 8960.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.irs.gov/individuals/net-investment-income-tax",
+          "title": "IRS (reviewed Jul 1, 2026): Net Investment Income Tax",
+          "supports": "Effective Jan. 1, 2013, individual taxpayers are liable for a 3.8 percent Net Investment Income Tax on the lesser of their net investment income or MAGI over the threshold: married filing jointly $250,000, married filing separately $125,000, single or head of household $200,000; net investment income includes interest, dividends, capital gains, rental and royalty income; it generally does not include wages, unemployment compensation, Social Security Benefits, alimony and most self-employment income; the individual must file Form 8960.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF11820/IF11820.5.pdf",
+          "title": "Congressional Research Service IF11820 (Apr 28, 2021): The 3.8% Net Investment Income Tax - Overview, Data, and Policy Options",
+          "supports": "The NIIT income thresholds are not indexed for inflation; the tax applies above $200,000 if single or head of household and $250,000 if married filing jointly ($125,000 for married filing separately); since 2013, certain higher-income individuals have been subject to a 3.8% tax.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "net investment income tax",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#Investing",
+        "#Shorts"
+      ],
+      "tags": [
+        "net investment income tax",
+        "niit 3.8 percent",
+        "form 8960",
+        "investment income tax thresholds",
+        "capital gains tax"
+      ],
+      "description": "Net investment income tax: a 3.8% tax on the lesser of net investment income or MAGI above $200,000 (single), $250,000 (married filing jointly) or $125,000 (married filing separately), in effect since 2013 and not indexed for inflation. Sources: IRS Topic 559; IRS Net Investment Income Tax; Congressional Research Service. Question for you: had you heard of Form 8960 before? Education only, not investment advice.",
+      "factors": [
+        80,
+        74,
+        70,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Year-end gain harvesting and bonus season; most capital-gains Shorts skip the NIIT. Ours gives the IRS thresholds, the lesser-of rule and the CRS point that the thresholds are not indexed.",
+      "hypothesis": "A question hook with a number (the earlier measured favorite) and a descriptive title tests whether the question shape still holds on Finance."
+    }
+  ]
+}
