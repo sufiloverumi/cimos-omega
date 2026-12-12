@@ -1,16 +1,15 @@
 # OMEGA ONE operations report
-Generated 2026-12-12T14:27:33Z (deterministic, from omega-ledger). Verified publications to date: **109**.
+Generated 2026-12-12T14:27:40Z (deterministic, from omega-ledger). Verified publications to date: **110**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE FAC-20261203-101 (DAAS-FACTS) due Sat Dec 12 01:00 PT: no YouTube ID after 2 h
-- OVERDUE MON-20261203-101 (MONEY-SYSTEMS) due Sat Dec 12 00:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261208-101 (DAAS-LUXURY) due Sat Dec 12 03:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OVERDUE FIN-20261203-101 (DAAS-FINANCE) due Fri Dec 11 21:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261203-101 (DAAS-TECH) due Fri Dec 11 18:00 PT: no YouTube ID after 2 h
-- OVERDUE BIZ-20261203-101 (DAAS-BUSINESS) due Fri Dec 11 22:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR
+- OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
+- OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR
 - EMPTY SLOTS DAAS-TECH: 1 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 1 free in next 48 h
 - LOW SCRIPTS: 3 unrendered scripts left (< 12)
@@ -23,12 +22,13 @@ Generated 2026-12-12T14:27:33Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | 17 | 3 | 6 | Sun Dec 13 09:00 PT | 1 | 2 | 1254 |
 | DAAS-BUSINESS | 19 | 4 | 6 | Sun Dec 13 22:00 PT | 0 | 0 | 306 |
 | MONEY-SYSTEMS | 19 | 4 | 6 | Mon Dec 14 00:00 PT | 0 | 0 | 186 |
-| DAAS-FACTS | 18 | 4 | 7 | Mon Dec 14 01:00 PT | 0 | 0 | 2715 |
+| DAAS-FACTS | 19 | 4 | 6 | Mon Dec 14 01:00 PT | 0 | 0 | 2715 |
 
 ## Published in the last 24 h
 - Fri Dec 11 10:00 PT DAAS-BUSINESS BIZ-20261207-002: https://www.youtube.com/watch?v=29NDMVNI4E0
 - Fri Dec 11 12:00 PT MONEY-SYSTEMS MON-20261207-002: https://www.youtube.com/watch?v=LDcfXdlLGPw
 - Fri Dec 11 15:00 PT DAAS-LUXURY LUX-20261203-101: https://www.youtube.com/watch?v=5aMK1rSN5WQ
+- Sat Dec 12 01:00 PT DAAS-FACTS FAC-20261203-101: https://www.youtube.com/watch?v=6LBHRDgYGzU
 - awaiting confirmation (due within 2 h): TEC-20261208-101
 
 ## Next 24 h
