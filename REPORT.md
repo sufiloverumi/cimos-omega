@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-12T14:27:43Z (deterministic, from omega-ledger). Verified publications to date: **110**.
+Generated 2026-12-12T14:28:42Z (deterministic, from omega-ledger). Verified publications to date: **110**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE LUX-20261208-101 (DAAS-LUXURY) due Sat Dec 12 03:00 PT: no YouTube ID after 2 h
@@ -12,13 +12,13 @@ Generated 2026-12-12T14:27:43Z (deterministic, from omega-ledger). Verified publ
 - OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR
 - EMPTY SLOTS DAAS-TECH: 1 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 1 free in next 48 h
-- LOW SCRIPTS: 3 unrendered scripts left (< 12)
+- LOW SCRIPTS: 2 unrendered scripts left (< 12)
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 18 | 4 | 7 | Mon Dec 14 03:00 PT | 0 | 0 | 1435 |
-| DAAS-TECH | 18 | 3 | 6 | Sun Dec 13 18:00 PT | 1 | 1 | 686 |
+| DAAS-TECH | 18 | 3 | 7 | Sun Dec 13 18:00 PT | 1 | 0 | 686 |
 | DAAS-FINANCE | 17 | 3 | 6 | Sun Dec 13 09:00 PT | 1 | 2 | 1261 |
 | DAAS-BUSINESS | 19 | 4 | 6 | Sun Dec 13 22:00 PT | 0 | 0 | 308 |
 | MONEY-SYSTEMS | 19 | 4 | 6 | Mon Dec 14 00:00 PT | 0 | 0 | 186 |
