@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261212-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Roth Conversion After 2017: Why You Can't Undo It",
+  "title_candidates": [
+    "Roth Conversion After 2017: Why You Can't Undo It",
+    "Roth IRA Conversion Rules: No Recharacterization Since 2018",
+    "Roth Conversion Deadline: December 31 and No Do-Overs",
+    "Can You Undo a Roth Conversion? Not Since 2018"
+  ],
+  "description": "Roth conversion rules: since January 1, 2018, a conversion to a Roth IRA cannot be recharacterized (undone), the IRA distribution must happen by December 31, and the converted amount can be taxed as ordinary income. Sources: IRS IRA FAQs on recharacterization; TaxAct; Morgan Lewis. Question for you: did you know conversions used to be reversible? Education only, not investment advice.",
+  "hashtags": [
+    "#DAASFinance",
+    "#RothIRA",
+    "#RetirementPlanning",
+    "#Shorts"
+  ],
+  "tags": [
+    "roth conversion",
+    "roth ira conversion rules",
+    "recharacterization",
+    "roth conversion deadline",
+    "tax cuts and jobs act"
+  ],
+  "script": "Converted a traditional IRA to a Roth after 2017? Since January 1, 2018, you can't undo it. Before 2018, you could reverse a conversion. The Tax Cuts and Jobs Act ended recharacterization, the old undo. According to the IRS, a conversion from a traditional IRA, SEP or SIMPLE to a Roth IRA cannot be recharacterized, and neither can amounts rolled over to a Roth from plans like a 401(k). Regular contributions can still be switched by your tax filing due date. Timing matters too: TaxAct notes the distribution from the IRA has to be done by December 31 of the tax year. The converted amount can be taxed as ordinary income. This is education, not advice. Because a conversion is final, the tax estimate comes first. Follow DAAS Finance for year-end money rules.",
+  "scenes": [
+    {
+      "text": "Converted after 2017? It's final",
+      "visual_intent": "hook question",
+      "visual": {
+        "kind": "number",
+        "value": "2018",
+        "label": "Roth conversions can no longer be undone from this year"
+      }
+    },
+    {
+      "text": "Recharacterization: the old undo",
+      "visual_intent": "history",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Before 2018: conversions could be recharacterized",
+          "Jan 1, 2018: Tax Cuts and Jobs Act ends it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "No undo for conversions or rollovers",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Traditional IRA, SEP or SIMPLE conversion",
+          "Rollover from a 401(k)",
+          "Cannot be recharacterized"
+        ]
+      }
+    },
+    {
+      "text": "Contributions can still switch",
+      "visual_intent": "exception",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Conversion",
+          "points": [
+            "final"
+          ]
+        },
+        "right": {
+          "title": "Regular contribution",
+          "points": [
+            "switch by tax due date"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Distribution by December 31",
+      "visual_intent": "deadline",
+      "visual": {
+        "kind": "number",
+        "value": "Dec 31",
+        "label": "IRA distribution deadline for the tax year"
+      }
+    },
+    {
+      "text": "Taxed as ordinary income",
+      "visual_intent": "tax",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Traditional IRA",
+          "Converted amount",
+          "Ordinary income tax"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Estimate the tax first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Conversion is final",
+          "Education, not advice"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/retirement-plans/ira-faqs-recharacterization-of-ira-contributions",
+      "title": "IRS: IRA FAQs - Recharacterization of IRA Contributions",
+      "supports": "A recharacterization allows you to treat a regular contribution made to a Roth IRA or to a traditional IRA as having been made to the other type of IRA, if done by the due date for filing your tax return (including extensions); effective January 1, 2018, pursuant to the Tax Cuts and Jobs Act, a conversion from a traditional IRA, SEP or SIMPLE to a Roth IRA cannot be recharacterized; the new law also prohibits recharacterizing amounts rolled over to a Roth IRA from other retirement plans, such as 401(k) or 403(b) plans; a Roth IRA conversion made on or after January 1, 2018, cannot be recharacterized.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://support.taxact.com/support/1330/2024/roth-ira-conversion-from-an-ira-distribution-must-be-by-end-of-tax-year",
+      "title": "TaxAct: Roth IRA - Conversion From an IRA Distribution Must be by End of Tax Year",
+      "supports": "The distribution from the IRA would have to be done by December 31 of the tax year; part or all of the distribution from your traditional IRA may be included in gross income and subjected to ordinary income tax; no recharacterizations of conversions made in 2018 or later.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.morganlewis.com/pubs/update-us-tax-reform-impacts-roth-ira-conversions",
+      "title": "Morgan Lewis: Update - US Tax Reform Impacts Roth IRA Conversions",
+      "supports": "The tax legislation amended the Internal Revenue Code to eliminate a provision permitting IRA owners to recharacterize Roth IRA conversions, effective for taxable years beginning after December 31, 2017 (the 2017 tax year was the last).",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "roth conversion"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-fin-20261212-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "December is Roth conversion season; many explainers still describe the pre-2018 'undo'. Ours gives the IRS rule that ended it and the December 31 timing.",
+    "hook": "Converted a traditional IRA to a Roth after 2017?",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Converted after 2017? It's final'",
+    "cta": "Follow DAAS Finance for year-end money rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A question hook with a number tests whether the measured question winner holds on Finance.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

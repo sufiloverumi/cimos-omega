@@ -1,0 +1,340 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
+      "title_candidates": [
+        "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
+        "What A5 Means on Wagyu: Yield A, Quality 5",
+        "Wagyu Grades Explained: The Lowest Score Wins",
+        "A5 Wagyu Label: How Japan Grades Luxury Beef"
+      ],
+      "script": "A5 wagyu demands a marbling score between 8 and 12, the top of the scale. In Japan, the Japan Meat Grading Association grades beef carcass by carcass. The letter is the yield grade: A is above standard, B is standard, C is below. The number, from 1 to 5, is the quality grade. It's set by four scores: marbling, meat color and brightness, firmness and texture, and fat color and quality. Here's the twist: the final grade is the lowest of the four, not an average, so one weak score pulls the whole grade down. Marbling is measured on the Beef Marbling Standard, and quality grade 5 starts at 8 and runs to 12. That's why A5 wagyu always carries a marbling score between 8 and 12. Follow DAAS Luxury for what premium labels really certify.",
+      "scenes": [
+        {
+          "text": "A5 means marbling 8 to 12",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "8-12",
+            "label": "Beef Marbling Standard range for quality grade 5"
+          }
+        },
+        {
+          "text": "Graded carcass by carcass",
+          "visual_intent": "grader",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Carcass",
+              "Japan Meat Grading Association",
+              "Grade stamped"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Letter = yield grade",
+          "visual_intent": "yield",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "A: above standard",
+              "B: standard",
+              "C: below standard"
+            ]
+          }
+        },
+        {
+          "text": "Number = quality, 1 to 5",
+          "visual_intent": "quality",
+          "visual": {
+            "kind": "bars",
+            "title": "Quality grade scale",
+            "items": [
+              [
+                "1",
+                1
+              ],
+              [
+                "2",
+                2
+              ],
+              [
+                "3",
+                3
+              ],
+              [
+                "4",
+                4
+              ],
+              [
+                "5",
+                5
+              ]
+            ],
+            "unit": "",
+            "highlight": 4
+          }
+        },
+        {
+          "text": "Four scores decide quality",
+          "visual_intent": "criteria",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Marbling",
+              "Color and brightness",
+              "Firmness and texture",
+              "Fat color and quality"
+            ]
+          }
+        },
+        {
+          "text": "Lowest score sets the grade",
+          "visual_intent": "twist",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Not",
+              "points": [
+                "an average"
+              ]
+            },
+            "right": {
+              "title": "Instead",
+              "points": [
+                "the lowest of four"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Grade 5 starts at BMS 8",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "BMS 8+",
+            "label": "marbling needed for quality grade 5"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.crowdcow.com/cooking/breeds/wagyu-grading-a5",
+          "title": "Crowd Cow: What Is A5 Wagyu? Japan's Top Beef Grade, Explained",
+          "supports": "The letter is a yield grade: A is above standard, B is standard, C is below; the number is a quality grade, it runs 1 to 5 and is set by four sub-scores: marbling, meat color and brightness, firmness and texture, and fat color and quality; the final grade is the lowest of the four, not an average; marbling is scored on the Beef Marbling Standard, BMS 1 to 12; quality grade 5 starts at BMS 8 and runs to 12; graded by the Japan Meat Grading Association (JMGA), carcass by carcass.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.mashed.com/1754269/what-a5-means-wagyu-beef",
+          "title": "Mashed (Ceara Milligan, Jan 11, 2025): What A5 Really Means On Your Wagyu Beef",
+          "supports": "Japanese beef receives a yield grade (A, B, or C) and a meat quality grade (1 to 5), with A representing the highest yield; quality reflects marbling, color and brightness, firmness and texture, and fat quality; A5 beef must have a BMS of 8 to 12, on a scale reaching 12 (highest quality); graded by the Japanese Meat Grading Association.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://wagyushop.com/pages/a5-japanese-wagyu-grading",
+          "title": "The Wagyu Shop: A5 Japanese Wagyu Beef Grading",
+          "supports": "Japanese Wagyu Beef is strictly graded by the Japanese Meat Grading Association on yield and grade; yield is the ratio of meat compared to the actual carcass weight; A5 must be graded as Grade A for yield and Grade 5 in BMS, BFS, BCS, firmness and texture.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "a5 wagyu",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Wagyu",
+        "#LuxuryFood",
+        "#Shorts"
+      ],
+      "tags": [
+        "a5 wagyu",
+        "wagyu grading",
+        "beef marbling standard",
+        "japanese wagyu",
+        "luxury beef"
+      ],
+      "description": "A5 wagyu grading: A is the yield grade, 5 the quality grade, and grade 5 needs a Beef Marbling Standard score of 8 to 12; the final quality grade is the lowest of four scores. Sources: Crowd Cow; Mashed; The Wagyu Shop. Question for you: have you tried A5 wagyu, and was it worth the price?",
+      "factors": [
+        80,
+        78,
+        76,
+        74,
+        80,
+        70,
+        86
+      ],
+      "rationale": "Luxury holiday dinners and gift boxes; most A5 Shorts are tasting reactions. Ours explains the label: the letter, the number, BMS 8-12 and the lowest-score rule.",
+      "hypothesis": "A number hook (the measured winner) with a number title and a loop ending lifts average percentage viewed on Luxury."
+    },
+    {
+      "n": 2,
+      "title": "Why Real Italian Panettone Must Use Butter",
+      "title_candidates": [
+        "Why Real Italian Panettone Must Use Butter",
+        "Italian Panettone Rules: What the Law Requires",
+        "Panettone Has a Legal Recipe Under Italian Law"
+      ],
+      "script": "In Italy, panettone isn't just any Christmas bread, because the law sets its recipe. The rules come from a 2005 decree meant to safeguard quality. According to Smithsonian, a native panettone must contain no less than 20 percent candied fruit and 16 percent butter, with eggs that are at least 4 percent yolk. The fat must be butter, not other fats. The rise comes from a natural starter, wild yeast carried over from the previous batch. Sources differ on one detail: the Italian outlet 9colonne says that 20 percent covers raisins and candied citrus peel combined. Either way, the rules protect the name, not just the taste. Buying one as a gift this month? Check the ingredient list for butter and candied fruit. Follow DAAS Luxury for the rules behind holiday classics.",
+      "scenes": [
+        {
+          "text": "Panettone has a legal recipe",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Any sweet bread",
+              "points": [
+                "no rules"
+              ]
+            },
+            "right": {
+              "title": "Panettone",
+              "points": [
+                "recipe set by law"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A 2005 decree",
+          "visual_intent": "law",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2005: Italian decree safeguards quality",
+              "Today: name protected by the recipe"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "20% fruit, 16% butter",
+          "visual_intent": "percentages",
+          "visual": {
+            "kind": "bars",
+            "title": "Minimum shares in a native panettone (Smithsonian)",
+            "items": [
+              [
+                "Candied fruit",
+                20
+              ],
+              [
+                "Butter",
+                16
+              ],
+              [
+                "Egg yolk",
+                4
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Butter only, no other fats",
+          "visual_intent": "fat",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Allowed",
+              "points": [
+                "butter"
+              ]
+            },
+            "right": {
+              "title": "Not allowed",
+              "points": [
+                "other fats"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Natural starter, wild yeast",
+          "visual_intent": "yeast",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Previous batch",
+              "Wild yeast starter",
+              "New dough rises"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Raisins and citrus count too",
+          "visual_intent": "detail",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Raisins",
+              "Candied citrus peel",
+              "20% combined (9colonne)"
+            ]
+          }
+        },
+        {
+          "text": "Check the label for butter",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Butter",
+              "Candied fruit",
+              "Named panettone"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.smithsonianmag.com/arts-culture/culinary-history-panettone-180971058/",
+          "title": "Smithsonian Magazine (Reid Singer, Dec 18, 2018): A Culinary History of Panettone",
+          "supports": "Since 2005, panettone has been one of over a hundred foods subject to a formal authentication process under Italian law; a native panettone must be composed of no less than 20 percent candied fruit, 16 percent butter, and eggs that are at least four percent (4 percent) yolk.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.9colonne.it/390220/panettone-and-pandoro-a-protected-italian-tradition",
+          "title": "9colonne (Jul 12, 2022): Panettone and Pandoro: a protected Italian tradition",
+          "supports": "The dessert is subject to regulations set out in a decree issued in 2005 to safeguard its quality; it must be made with butter, not other fats, and have a certain amount of egg yolk, candied fruit, and raisins; not less than 20% of the mix should consist of raisins and candied citrus peels; the rise can only be achieved using wild yeast, harvested from the previous procedure.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.alimentarium.org/en/story/panettone",
+          "title": "Alimentarium: Panettone",
+          "supports": "Since 2005, this Italian speciality has had to comply with specifications indicating the ingredients and minimum percentages to be used.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "italian panettone",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Panettone",
+        "#ItalianFood",
+        "#Shorts"
+      ],
+      "tags": [
+        "italian panettone",
+        "panettone law",
+        "panettone recipe rules",
+        "christmas bread",
+        "italian christmas"
+      ],
+      "description": "Italian panettone has a legal recipe: a 2005 decree sets minimums (Smithsonian reports 20 percent candied fruit, 16 percent butter, 4 percent yolk), butter only and a wild-yeast starter. Sources: Smithsonian Magazine; 9colonne; Alimentarium. Question for you: panettone or pandoro at your holiday table?",
+      "factors": [
+        82,
+        76,
+        74,
+        74,
+        80,
+        70,
+        86
+      ],
+      "rationale": "Panettone is a top December gift; most clips are taste tests. Ours shows the legal recipe behind the name, and says where sources differ.",
+      "hypothesis": "A contrast hook with a descriptive title tests whether a rule reveal lifts stayed-to-watch on Luxury."
+    }
+  ]
+}

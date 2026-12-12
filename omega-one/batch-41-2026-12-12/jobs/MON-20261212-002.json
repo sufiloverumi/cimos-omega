@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261212-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Hard Inquiries and Your Credit Report Explained",
+  "title_candidates": [
+    "Hard Inquiries and Your Credit Report Explained",
+    "Hard Inquiries Stay on Your Credit Report for Two Years",
+    "Hard Inquiries Can Stay on Your Credit Report for Two Years"
+  ],
+  "description": "Hard inquiry credit report rules: a hard inquiry can stay up to two years; FICO counts the last 12 months, VantageScore 24; same-type loan shopping within 14 to 45 days counts once, while card applications don't group. Sources: CFPB; Experian; Capital One. Question for you: are you shopping for a loan or a card this season? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditScore",
+    "#CreditReport",
+    "#Shorts"
+  ],
+  "tags": [
+    "hard inquiry credit report",
+    "how long do hard inquiries stay",
+    "rate shopping window",
+    "soft vs hard inquiry",
+    "credit score"
+  ],
+  "script": "Every credit application can cost you a hard inquiry that stays on your report up to two years. An inquiry happens when a lender requests your credit report. Experian says FICO scores only consider hard inquiries from the prior 12 months, while VantageScore can consider the prior 24 months. Capital One says one hard inquiry typically lowers scores five to 10 points; Experian puts the FICO drop at less than five. Shopping for a mortgage or an auto loan? The CFPB says inquiries within 14 to 45 days for the same type of loan count as no more than one. Card applications aren't grouped that way. Checking your own credit doesn't affect scores. Loan shopping can count once; card applications add up. Follow The Money Systems for credit rules in plain English.",
+  "scenes": [
+    {
+      "text": "Hard inquiries last two years",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "2 years",
+        "label": "how long a hard inquiry can stay on a credit report"
+      }
+    },
+    {
+      "text": "Lender pulls your report",
+      "visual_intent": "what",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "You apply",
+          "Lender requests report",
+          "Inquiry recorded"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "FICO 12 months, Vantage 24",
+      "visual_intent": "scoring",
+      "visual": {
+        "kind": "bars",
+        "title": "Months of inquiries each score considers",
+        "items": [
+          [
+            "FICO",
+            12
+          ],
+          [
+            "VantageScore",
+            24
+          ]
+        ],
+        "unit": " mo",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Usually a small drop",
+      "visual_intent": "impact",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Capital One",
+          "points": [
+            "about 5 to 10 points"
+          ]
+        },
+        "right": {
+          "title": "Experian (FICO)",
+          "points": [
+            "less than 5 points"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Loan shopping: 14 to 45 days",
+      "visual_intent": "window",
+      "visual": {
+        "kind": "number",
+        "value": "14-45 days",
+        "label": "same-type loan inquiries count as one"
+      }
+    },
+    {
+      "text": "Cards aren't grouped",
+      "visual_intent": "cards",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Mortgage or auto shopping",
+          "points": [
+            "counts once in the window"
+          ]
+        },
+        "right": {
+          "title": "Card applications",
+          "points": [
+            "each adds an inquiry"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Own credit check: no effect",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Checking your own credit",
+          "No effect on scores"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-kind-of-credit-inquiry-has-no-effect-on-my-credit-score-en-321/",
+      "title": "CFPB (reviewed Dec 31, 2024): What kind of credit inquiry has no effect on my credit score?",
+      "supports": "When a lender requests a copy of your credit report, it's called a credit inquiry; a single credit inquiry from a lender will have little impact on your credit score; credit inquiries within 14 to 45 days of each other for the same type of loan are treated as no more than a single inquiry; shopping beyond 45 days generally counts as multiple inquiries.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.experian.com/blogs/ask-experian/how-long-do-hard-inquiries-stay-on-your-credit-report/",
+      "title": "Experian (Karen Axelton, Dec 12, 2025): How Long Do Hard Inquiries Stay on Your Credit Report?",
+      "supports": "A hard inquiry can stay on your credit report for up to two years; FICO Scores only consider hard inquiries from the prior 12 months, while VantageScore credit scores can consider hard inquiries from the prior 24 months; a hard inquiry typically causes your FICO Scores to drop by less than five points; multiple inquiries for credit cards and personal loans aren't treated the same way as rate shopping; soft inquiries don't affect scores.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.capitalone.com/learn-grow/money-management/how-long-do-hard-inquiries-stay-on-credit-report/",
+      "title": "Capital One (Sep 15, 2026): How Long Do Hard Inquiries Stay on Credit Reports?",
+      "supports": "Hard inquiries fall off your credit reports after two years; a single hard inquiry typically only causes your credit scores to drop about five to 10 points; the rate-shopping window is generally 14 to 45 days, depending on the credit-scoring model; soft inquiries don't affect your credit scores.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-exactly-happens-when-a-mortgage-lender-checks-my-credit-en-2005/",
+      "title": "CFPB (reviewed Aug 28, 2026): What happens when a mortgage lender checks my credit?",
+      "supports": "An inquiry typically has a small negative effect on your credit scores; checking your own credit does not affect your credit scores; applying for a credit card, car loan, or other type of loan results in an additional inquiry that can lower your scores.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "hard inquiry credit report"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-mon-20261212-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday store-card offers and new-year loan shopping; most inquiry Shorts give one number. Ours contrasts the two-year report window with the 12-month FICO window and the regulator's 14-to-45-day shopping rule.",
+    "hook": "Every credit application can cost you a hard inquiry that stays on your report up to two years.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Hard inquiries last two years'",
+    "cta": "Follow The Money Systems for credit rules in plain English.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a descriptive title tests whether loss framing lifts stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
