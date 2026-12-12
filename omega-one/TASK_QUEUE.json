@@ -1,6 +1,6 @@
 {
   "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "mission": {
     "revenue_target_usd": 1000000,
     "realized_revenue_usd": 0,
@@ -376,6 +376,18 @@
       "next_action": "Writer applies the MON RECOVERY OVERRIDE in GROWTH_MODE section 7 on its next run after the usage reset. Owner: Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for MON. Decision: let MON recovery Shorts jump the FIFO queue. Measure Dec 12 and Dec 16: feed views 7 d >= 60, median 72 h views >= 10, zero-view <= 1 in 7, viewed >= 70%.",
       "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted.",
       "source": "omega-one/reviews/MONEY_SYSTEMS_P0_2026-12-09.md"
+    },
+    {
+      "id": "T35",
+      "title": "Recover FIN-20261208-004 (narration too long): shorter rewrite under existing gates",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 1,
+      "due": "2026-12-14",
+      "next_action": "Script writer: write FIN-20261208-004 v2 (same topic, 2027 standard deduction, Rev. Proc. 2026-35) with fewer spoken numbers: drop the bracket and head-of-household figures, keep MFJ $33,200 and single $16,600, about 95-105 written words. Rebuild with build_batch --lint 0 problems and editorial screen AUTO_PASS; the render cron picks it up. Do not touch other items or the FIFO order.",
+      "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
+      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it.",
+      "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
     }
   ],
   "done": [
