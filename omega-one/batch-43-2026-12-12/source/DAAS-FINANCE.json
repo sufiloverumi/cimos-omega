@@ -1,0 +1,288 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 5,
+      "title": "HSA Contribution Limits for 2027 Explained",
+      "title_candidates": [
+        "HSA Contribution Limits for 2027 Explained",
+        "HSA Limits 2027: $4,500 Self-Only, $9,000 Family",
+        "HSA Contribution Rules for Next Year"
+      ],
+      "script": "In 2027, you can put up to $4,500 into an HSA with self-only coverage. Family coverage allows $9,000. Those are the IRS limits from Revenue Procedure 2026-24, up $100 and $250 from 2026. If you're 55 or older, you can add a $1,000 catch-up contribution, which is set by statute and doesn't rise with inflation. To contribute at all, you need a high deductible health plan. In 2027, that means a deductible of at least $1,750 for self-only or $3,500 for family coverage, and out-of-pocket maximums no higher than $8,700 or $17,400. If your employer takes HSA contributions from payroll, update your election before January so the new limit is used. This is education, not advice. Which 2027 HSA limit applies to your coverage? Follow DAAS Finance for rules with sources.",
+      "scenes": [
+        {
+          "text": "2027 HSA: $4,500 self-only",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$4,500",
+            "label": "2027 HSA limit, self-only coverage"
+          }
+        },
+        {
+          "text": "Family coverage: $9,000",
+          "visual_intent": "family",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 HSA limits",
+            "items": [
+              [
+                "Self-only",
+                4500
+              ],
+              [
+                "Family",
+                9000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Up $100 and $250",
+          "visual_intent": "change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Self-only",
+              "points": [
+                "up $100"
+              ]
+            },
+            "right": {
+              "title": "Family",
+              "points": [
+                "up $250"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Age 55+: $1,000 catch-up",
+          "visual_intent": "catchup",
+          "visual": {
+            "kind": "number",
+            "value": "$1,000",
+            "label": "catch-up, set by statute"
+          }
+        },
+        {
+          "text": "You need an HDHP",
+          "visual_intent": "eligibility",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Deductible at least $1,750 / $3,500",
+              "Out-of-pocket max $8,700 / $17,400"
+            ]
+          }
+        },
+        {
+          "text": "Plan payroll before January",
+          "visual_intent": "plan",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "New limit",
+              "Adjust payroll",
+              "January"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "disclaimer",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRS Rev. Proc. 2026-24",
+              "Check your plan's coverage type"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+          "title": "IRS Rev. Proc. 2026-24: 2027 inflation-adjusted amounts for HSAs",
+          "supports": "For calendar year 2027, the annual limitation on deductions for an individual with self-only coverage under a high deductible health plan is $4,500; for family coverage, $9,000; a high deductible health plan has an annual deductible not less than $1,750 for self-only coverage or $3,500 for family coverage, and out-of-pocket expenses that do not exceed $8,700 for self-only coverage or $17,400 for family coverage.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.journalofaccountancy.com/news/2026/jun/hsa-inflation-adjusted-maximum-contribution-amounts-for-2027-announced/",
+          "title": "Journal of Accountancy (Jun 1, 2026): HSA inflation-adjusted maximum contribution amounts for 2027 announced",
+          "supports": "The self-only limit will be $4,500, a $100 increase from 2026; the family maximum contribution will be $9,000, which is $250 higher than the current limit; the $1,000 catch-up contribution for individuals age 55 or older is unchanged because it is set by statute; HDHP minimum deductible $1,750 self-only or $3,500 family; out-of-pocket maximum $8,700 self-only or $17,400 family.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "hsa limits 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#HSA",
+        "#PersonalFinance",
+        "#Shorts"
+      ],
+      "tags": [
+        "hsa limits 2027",
+        "hsa contribution limit",
+        "health savings account",
+        "hdhp deductible 2027",
+        "hsa catch-up"
+      ],
+      "description": "HSA limits 2027: $4,500 for self-only and $9,000 for family coverage (IRS Rev. Proc. 2026-24), plus a $1,000 catch-up at 55+, and the HDHP deductible and out-of-pocket thresholds you need to qualify. Sources: IRS Rev. Proc. 2026-24; Journal of Accountancy. Question for you: will you change your payroll HSA amount for 2027? Education only, not investment advice.",
+      "factors": [
+        82,
+        72,
+        72,
+        76,
+        84,
+        70,
+        86
+      ],
+      "rationale": "Payroll elections for 2027 take effect in January; many Shorts still quote 2026 limits. Ours gives the IRS 2027 numbers plus the HDHP thresholds that decide eligibility.",
+      "hypothesis": "A number hook (the measured winner) with a number title and a question ending tests average percentage viewed on Finance."
+    },
+    {
+      "n": 6,
+      "title": "Inherited IRA Ten Year Rule and Who Is Exempt From It",
+      "title_candidates": [
+        "Inherited IRA Ten Year Rule and Who Is Exempt From It",
+        "Inherited IRA Rules for Adult Children and Spouses",
+        "What the Inherited IRA Ten Year Rule Requires"
+      ],
+      "script": "An inherited IRA isn't yours to stretch for life unless you fit one of three groups. When the owner died after 2019, most designated beneficiaries must empty the entire account by the end of the 10th year following the year of death. The exceptions are eligible designated beneficiaries: a spouse or minor child of the owner, a disabled or chronically ill person, or someone not more than 10 years younger than the owner. Newer IRS rules add one twist. If the owner had already started required distributions, most beneficiaries must also take annual withdrawals during those 10 years, starting in 2025. They weren't required for 2021 through 2024. This is education, not advice. So check which of the three groups you fit before you stretch an inherited IRA. Follow DAAS Finance for retirement rules with sources.",
+      "scenes": [
+        {
+          "text": "Inherited IRA: three exempt groups",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Most heirs",
+              "points": [
+                "10-year rule"
+              ]
+            },
+            "right": {
+              "title": "Three groups",
+              "points": [
+                "exempt"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Owner died after 2019",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Year of death: clock starts",
+              "End of 10th year: account empty"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Exempt: spouse or minor child",
+          "visual_intent": "edb1",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Spouse",
+              "Minor child of the owner"
+            ]
+          }
+        },
+        {
+          "text": "Exempt: disabled or chronically ill",
+          "visual_intent": "edb2",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Disabled",
+              "Chronically ill"
+            ]
+          }
+        },
+        {
+          "text": "Exempt: within 10 years of age",
+          "visual_intent": "edb3",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not more than 10 years younger",
+              "Than the account owner"
+            ]
+          }
+        },
+        {
+          "text": "Annual withdrawals from 2025",
+          "visual_intent": "twist",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2021-2024: not required",
+              "2025 on: annual withdrawals if owner had started RMDs"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Which group do you fit?",
+              "Check before you stretch it"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/node/4100",
+          "title": "IRS: Retirement topics - Beneficiary (reviewed Aug 1, 2026)",
+          "supports": "Factors include whether the account owner died after 2019; empty the entire account by the end of the 10th year following the year of the account owner's death; eligible designated beneficiaries: spouse or minor child of the deceased account holder; disabled or chronically ill individual; individual who is not more than 10 years younger than the IRA owner or plan participant.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/irs-ends-confusion-annual-rmds-required-for-many-inherited-iras",
+          "title": "Kiplinger: IRS Ends Inherited IRA Confusion: Annual RMDs Required for Many",
+          "supports": "The IRS clarified the 10-year rule for inherited IRAs: most beneficiaries must take annual RMDs throughout the 10 years, with the account fully depleted by the end of the tenth year; this applies where the original account holder had already started taking RMDs before they passed away; for 2021 through 2024, affected beneficiaries didn't have to take RMDs; the rules take effect in 2025.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "inherited ira 10-year rule",
+      "hashtags": [
+        "#DAASFinance",
+        "#Retirement",
+        "#IRA",
+        "#Shorts"
+      ],
+      "tags": [
+        "inherited ira 10-year rule",
+        "inherited ira rules",
+        "eligible designated beneficiary",
+        "inherited ira rmd",
+        "secure act"
+      ],
+      "description": "Inherited IRA 10-year rule: for deaths after 2019, most heirs must empty the account by the end of the 10th year, and if the owner had started RMDs, take annual withdrawals from 2025. Spouses, minor children, disabled or chronically ill heirs and those within 10 years of age are exempt. Sources: IRS Retirement topics - Beneficiary; Kiplinger. Question for you: did you know about the annual withdrawal twist? Education only, not investment advice.",
+      "factors": [
+        80,
+        74,
+        72,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Year-end RMD deadlines make inherited-IRA questions spike in December; most Shorts state the 10-year rule but skip the three exempt groups and the annual-withdrawal twist.",
+      "hypothesis": "A contrast hook with a descriptive title (the measured winner) and a loop ending lifts stayed-to-watch on Finance."
+    }
+  ]
+}

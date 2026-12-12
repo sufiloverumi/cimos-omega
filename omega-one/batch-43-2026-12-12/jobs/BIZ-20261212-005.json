@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261212-005",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Backup Withholding: Why Payers Keep 24% Without a W-9",
+  "title_candidates": [
+    "Backup Withholding: Why Payers Keep 24% Without a W-9",
+    "Backup Withholding and the Form W-9 Explained",
+    "What Backup Withholding Means for Freelancers"
+  ],
+  "description": "Backup withholding: payers must withhold 24% of reportable payments when a payee doesn't furnish a correct TIN on Form W-9, the IRS flags the TIN, or the payee fails to certify. Which payments it hits and why payers can owe it. Sources: IRS Form W-9 requester instructions; IRS Tax Tip 2021-156. Question for you: has a client ever asked you for a W-9 in December?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Freelance",
+    "#SmallBusinessTaxes",
+    "#Shorts"
+  ],
+  "tags": [
+    "backup withholding",
+    "form w-9",
+    "24 percent withholding",
+    "taxpayer identification number",
+    "freelancer taxes"
+  ],
+  "script": "Payers must withhold 24% of what they owe you if you skip one form. It's called backup withholding, and the form is the W-9, which collects your correct name and taxpayer identification number. A payer must hold back 24% of reportable payments in four cases: you don't furnish a TIN, the IRS says your TIN is incorrect, the IRS flags underreported interest or dividends, or you fail to certify you're not subject to it. It can hit contractor fees, interest, dividends, royalties, rents and payment card transactions. Payers who skip it may owe the uncollected amount themselves, and it continues until the cause is fixed. So when a client asks for your W-9, send it, or 24% of what they owe you gets withheld. Follow DAAS Business for tax forms that protect your cash flow.",
+  "scenes": [
+    {
+      "text": "Skip one form, lose 24%",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "24%",
+        "label": "backup withholding rate"
+      }
+    },
+    {
+      "text": "The form: W-9",
+      "visual_intent": "what",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Your correct name",
+          "Your taxpayer ID number"
+        ]
+      }
+    },
+    {
+      "text": "Four triggers",
+      "visual_intent": "causes",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No TIN furnished",
+          "IRS says TIN is incorrect",
+          "Underreported interest or dividends",
+          "No certification"
+        ]
+      }
+    },
+    {
+      "text": "Payments it can hit",
+      "visual_intent": "scope",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Contractor fees",
+          "Interest and dividends",
+          "Royalties and rents",
+          "Card transactions"
+        ]
+      }
+    },
+    {
+      "text": "Payers can owe it too",
+      "visual_intent": "payer",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Payer withholds",
+          "points": [
+            "deposits 24% with IRS"
+          ]
+        },
+        "right": {
+          "title": "Payer skips it",
+          "points": [
+            "may owe the amount"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Until the cause is fixed",
+      "visual_intent": "duration",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Trigger",
+          "24% withheld",
+          "Cause fixed",
+          "Withholding stops"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Send your W-9",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Client asks",
+          "Send W-9",
+          "Paid in full"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://irs.gov/instructions/iw9",
+      "title": "IRS: Instructions for the Requester of Form W-9 (Rev. 03/2024)",
+      "supports": "Form W-9 (or an acceptable substitute) is used by persons required to file information returns with the IRS to get the payee's correct name and TIN; the backup withholding rate is 24% for reportable payments; a payor must deduct, withhold, and deposit with IRS 24% of reportable payments made to that payee until the cause of the backup withholding is remedied; causes: a payee fails to furnish a taxpayer identification number (TIN); IRS provides notification that a payee's TIN is incorrect; notified payee underreporting of interest or dividends; payee failure to certify that the payee is not subject to backup withholding; if you don't collect backup withholding from affected payees as required, you may become liable for any uncollected amount.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/heres-what-taxpayers-should-know-about-backup-withholding",
+      "title": "IRS Tax Tip 2021-156: Here's what taxpayers should know about backup withholding",
+      "supports": "The current percentage is 24 percent; payments that may be subject to backup withholding include commissions, fees or other payments for work done as an independent contractor, dividends, interest payments, royalty payments, rents, profits or other gains, attorneys fees, and payment card and third-party network transactions; applies if a payee has not provided a TIN or provided an obviously invalid TIN, or the IRS notified the payer that the TIN does not match IRS records.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "backup withholding"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-biz-20261212-005",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Year-end is when clients collect W-9s before January 1099s; most Shorts treat the W-9 as paperwork and never mention the 24% consequence or the four IRS triggers.",
+    "hook": "Payers must withhold 24% of what they owe you if you skip one form.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Skip one form, lose 24%'",
+    "cta": "Follow DAAS Business for tax forms that protect your cash flow.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a number title and a loop ending lifts average percentage viewed on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

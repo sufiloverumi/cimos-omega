@@ -1,0 +1,315 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 5,
+      "title": "Store Return Policies and What the Law Actually Requires",
+      "title_candidates": [
+        "Store Return Policies and What the Law Actually Requires",
+        "Store Return Policies After the Holidays",
+        "Store Return Rules Every Holiday Shopper Should Know"
+      ],
+      "script": "California gives shoppers 30 days for a full refund when a store fails to post its refund policy. Elsewhere, Washington's attorney general says no law requires sellers to accept returns unless an item is defective or misrepresented. So the store's posted policy is the deal, and it can differ by item. Time limits vary: some stores allow 14 days, others up to a year. Michigan notes some electronics retailers charge a 15% restocking fee, and special orders can carry 25%. Without a receipt, you might only get the lowest markdown price. California's rule also skips perishables and final sale items. Before you buy a gift, ask for a gift receipt and read the return policy. Do you check the return policy before checkout? Follow The Money Systems for consumer rules with sources.",
+      "scenes": [
+        {
+          "text": "California: 30 days if unposted",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "30 days",
+            "label": "California refund window when no policy is posted"
+          }
+        },
+        {
+          "text": "No general right to return",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Defective or misrepresented",
+              "points": [
+                "return rights"
+              ]
+            },
+            "right": {
+              "title": "Changed your mind",
+              "points": [
+                "store policy decides"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The posted policy is the deal",
+          "visual_intent": "policy",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Read policy",
+              "Buy",
+              "Return on its terms"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "14 days to a year",
+          "visual_intent": "limits",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "14 days: some stores",
+              "1 year: others"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Restocking fees: 15% to 25%",
+          "visual_intent": "fees",
+          "visual": {
+            "kind": "bars",
+            "title": "Restocking fee examples",
+            "items": [
+              [
+                "Electronics",
+                15
+              ],
+              [
+                "Special orders",
+                25
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "No receipt? Lowest price",
+          "visual_intent": "receipt",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "With receipt",
+              "points": [
+                "price paid"
+              ]
+            },
+            "right": {
+              "title": "No receipt",
+              "points": [
+                "lowest markdown"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Ask for a gift receipt",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Gift receipt",
+              "Read the return policy first"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.oag.ca.gov/consumers/general/refund_policies",
+          "title": "California Attorney General: Refund Policies",
+          "supports": "Stores that do not give full refunds within seven days of purchase when goods are returned with a receipt must clearly display their policy; if the store does not post its policy, you can return the purchased item with proof of purchase for a full refund within 30 days (California Civil Code section 1723); this does not apply to perishable items or items marked as final sale.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://atg.wa.gov/store-refunds-exchanges",
+          "title": "Washington State Attorney General: Store Refunds & Exchanges",
+          "supports": "No law requires sellers to accept items for refund, exchange or credit unless merchandise is defective or misrepresented; merchants must clearly explain the terms of their return and refund policies; when giving a gift, ask for a gift receipt; many retailers will only refund the lowest markdown price unless you can prove you paid more.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.michigan.gov/en/consumerprotection/Protect-Yourself/consumer-alerts/shopping/Avoiding-Unhappy-Returns",
+          "title": "Michigan Attorney General: Avoiding Unhappy Returns",
+          "supports": "Some stores only allow returns up to 14 days after purchase; other stores allow returns as much as one year after purchase; certain electronics retailers charge a 15% restocking fee; a 25% restocking fee can be charged on returned special order products like appliances unless the item is defective; stores that accept returns without a receipt might only refund the item's lowest price.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "store return policies",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#ConsumerRights",
+        "#HolidayShopping",
+        "#Shorts"
+      ],
+      "tags": [
+        "store return policies",
+        "return policy law",
+        "restocking fee",
+        "gift receipt",
+        "holiday returns"
+      ],
+      "description": "Store return policies: outside defects or misrepresentation, no law requires a store to take returns, so the posted policy decides; California gives 30 days if no policy is posted. Time limits, 15% to 25% restocking fees and the no-receipt rule. Sources: California, Washington and Michigan Attorneys General. Question for you: do you keep gift receipts? Education only.",
+      "factors": [
+        82,
+        72,
+        72,
+        76,
+        84,
+        70,
+        86
+      ],
+      "rationale": "Post-holiday returns peak in the next three weeks; most Shorts assume a legal right to return. Ours cites three attorneys general on what the law does and doesn't require.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title (the measured winner) and a question ending tests average percentage viewed on Money Systems."
+    },
+    {
+      "n": 6,
+      "title": "Payment App Scams: Why Your Money Is So Hard to Get Back",
+      "title_candidates": [
+        "Payment App Scams: Why Your Money Is So Hard to Get Back",
+        "Payment App Scams and How to Avoid Them",
+        "Payment App Safety Rules From the FTC"
+      ],
+      "script": "Send money to a scammer on a payment app, and you could lose it for good. The FTC says sending money through a payment app is like sending cash: it's very hard to get back. So know who's on the receiving end. Scammers may pose as your bank, but your bank will never contact you to transfer money or ask for passcodes. Some use your contacts to pretend they're someone you've paid before. Anyone who insists you pay only by gift card, crypto, payment app or wire is a red flag. Payments you didn't authorize are different: ask the app and your bank to reverse them. Verify every recipient, because money sent to a scammer on a payment app is hard to get back. Follow The Money Systems for money rules with sources.",
+      "scenes": [
+        {
+          "text": "Payment app money can vanish",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Card purchase",
+              "points": [
+                "dispute options"
+              ]
+            },
+            "right": {
+              "title": "App payment",
+              "points": [
+                "like cash"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Like sending cash",
+          "visual_intent": "ftc",
+          "visual": {
+            "kind": "number",
+            "value": "Cash",
+            "label": "how the FTC describes app payments"
+          }
+        },
+        {
+          "text": "Know who receives it",
+          "visual_intent": "verify",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Check recipient",
+              "Confirm by known number",
+              "Send"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Your bank won't ask this",
+          "visual_intent": "bank",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Never asks you to transfer money",
+              "Never asks for passcodes"
+            ]
+          }
+        },
+        {
+          "text": "Fake familiar contacts",
+          "visual_intent": "contacts",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Real contact",
+              "points": [
+                "paid before"
+              ]
+            },
+            "right": {
+              "title": "Impostor",
+              "points": [
+                "copies the name"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Pay-only demands are red flags",
+          "visual_intent": "flags",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Gift card",
+              "Crypto",
+              "Payment app",
+              "Wire"
+            ]
+          }
+        },
+        {
+          "text": "Unauthorized? Ask for a reversal",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Spot it",
+              "Tell app and bank",
+              "Report to FTC"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumer.ftc.gov/consumer-alerts/2023/08/do-you-use-payment-apps-venmo-cashapp-or-zelle-read",
+          "title": "FTC Consumer Alert (Aug 14, 2023): Do you use payment apps like Venmo, CashApp, or Zelle? Read this",
+          "supports": "Sending money through a payment app is like sending cash, it's very hard to get it back; make sure you know who you're sending money to; your bank will never contact you to tell you to transfer money or to ask for personal information or passcodes; don't pay someone who insists that you can only pay with a gift card, cryptocurrency, a payment app or a wire transfer; if you think you paid a scammer, report it to the app, then to ReportFraud.ftc.gov.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://consumer.ftc.gov/making-mobile-payments-protect-yourself-scams",
+          "title": "FTC Consumer Alert: Making mobile payments? Protect yourself from scams",
+          "supports": "Never send money to anyone you don't recognize; be sure you know who's on the receiving end, otherwise you might lose the money you sent; ask the app company and your bank to reverse any transactions you didn't authorize; scammers with access to your contacts might trick you into thinking they're someone you've given money to before.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "payment app scams",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#ScamAlert",
+        "#ConsumerRights",
+        "#Shorts"
+      ],
+      "tags": [
+        "payment app scams",
+        "zelle scam",
+        "venmo scam",
+        "cash app scam",
+        "ftc payment app"
+      ],
+      "description": "Payment app scams: the FTC says sending money by app is like sending cash, very hard to get back. How impostors pose as your bank or a familiar contact, the pay-only red flags, and what to do about payments you didn't authorize. Sources: FTC consumer alerts (2023; mobile payments). Question for you: do you confirm a recipient before you hit send? Education only.",
+      "factors": [
+        80,
+        74,
+        72,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Holiday gift and marketplace payments push app scams up in December; most Shorts list scam types without the FTC's key point that app payments behave like cash.",
+      "hypothesis": "A stakes hook with a payoff title and a loop ending tests stayed-to-watch on Money Systems."
+    }
+  ]
+}

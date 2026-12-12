@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261212-006",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Payment App Scams: Why Your Money Is So Hard to Get Back",
+  "title_candidates": [
+    "Payment App Scams: Why Your Money Is So Hard to Get Back",
+    "Payment App Scams and How to Avoid Them",
+    "Payment App Safety Rules From the FTC"
+  ],
+  "description": "Payment app scams: the FTC says sending money by app is like sending cash, very hard to get back. How impostors pose as your bank or a familiar contact, the pay-only red flags, and what to do about payments you didn't authorize. Sources: FTC consumer alerts (2023; mobile payments). Question for you: do you confirm a recipient before you hit send? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ScamAlert",
+    "#ConsumerRights",
+    "#Shorts"
+  ],
+  "tags": [
+    "payment app scams",
+    "zelle scam",
+    "venmo scam",
+    "cash app scam",
+    "ftc payment app"
+  ],
+  "script": "Send money to a scammer on a payment app, and you could lose it for good. The FTC says sending money through a payment app is like sending cash: it's very hard to get back. So know who's on the receiving end. Scammers may pose as your bank, but your bank will never contact you to transfer money or ask for passcodes. Some use your contacts to pretend they're someone you've paid before. Anyone who insists you pay only by gift card, crypto, payment app or wire is a red flag. Payments you didn't authorize are different: ask the app and your bank to reverse them. Verify every recipient, because money sent to a scammer on a payment app is hard to get back. Follow The Money Systems for money rules with sources.",
+  "scenes": [
+    {
+      "text": "Payment app money can vanish",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Card purchase",
+          "points": [
+            "dispute options"
+          ]
+        },
+        "right": {
+          "title": "App payment",
+          "points": [
+            "like cash"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Like sending cash",
+      "visual_intent": "ftc",
+      "visual": {
+        "kind": "number",
+        "value": "Cash",
+        "label": "how the FTC describes app payments"
+      }
+    },
+    {
+      "text": "Know who receives it",
+      "visual_intent": "verify",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Check recipient",
+          "Confirm by known number",
+          "Send"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Your bank won't ask this",
+      "visual_intent": "bank",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Never asks you to transfer money",
+          "Never asks for passcodes"
+        ]
+      }
+    },
+    {
+      "text": "Fake familiar contacts",
+      "visual_intent": "contacts",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Real contact",
+          "points": [
+            "paid before"
+          ]
+        },
+        "right": {
+          "title": "Impostor",
+          "points": [
+            "copies the name"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Pay-only demands are red flags",
+      "visual_intent": "flags",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Gift card",
+          "Crypto",
+          "Payment app",
+          "Wire"
+        ]
+      }
+    },
+    {
+      "text": "Unauthorized? Ask for a reversal",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Spot it",
+          "Tell app and bank",
+          "Report to FTC"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumer.ftc.gov/consumer-alerts/2023/08/do-you-use-payment-apps-venmo-cashapp-or-zelle-read",
+      "title": "FTC Consumer Alert (Aug 14, 2023): Do you use payment apps like Venmo, CashApp, or Zelle? Read this",
+      "supports": "Sending money through a payment app is like sending cash, it's very hard to get it back; make sure you know who you're sending money to; your bank will never contact you to tell you to transfer money or to ask for personal information or passcodes; don't pay someone who insists that you can only pay with a gift card, cryptocurrency, a payment app or a wire transfer; if you think you paid a scammer, report it to the app, then to ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://consumer.ftc.gov/making-mobile-payments-protect-yourself-scams",
+      "title": "FTC Consumer Alert: Making mobile payments? Protect yourself from scams",
+      "supports": "Never send money to anyone you don't recognize; be sure you know who's on the receiving end, otherwise you might lose the money you sent; ask the app company and your bank to reverse any transactions you didn't authorize; scammers with access to your contacts might trick you into thinking they're someone you've given money to before.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "payment app scams"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-mon-20261212-006",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday gift and marketplace payments push app scams up in December; most Shorts list scam types without the FTC's key point that app payments behave like cash.",
+    "hook": "Send money to a scammer on a payment app, and you could lose it for good.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Payment app money can vanish'",
+    "cta": "Follow The Money Systems for money rules with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a payoff title and a loop ending tests stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

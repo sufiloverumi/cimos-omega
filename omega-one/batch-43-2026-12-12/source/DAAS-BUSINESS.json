@@ -1,0 +1,478 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 5,
+      "title": "Backup Withholding: Why Payers Keep 24% Without a W-9",
+      "title_candidates": [
+        "Backup Withholding: Why Payers Keep 24% Without a W-9",
+        "Backup Withholding and the Form W-9 Explained",
+        "What Backup Withholding Means for Freelancers"
+      ],
+      "script": "Payers must withhold 24% of what they owe you if you skip one form. It's called backup withholding, and the form is the W-9, which collects your correct name and taxpayer identification number. A payer must hold back 24% of reportable payments in four cases: you don't furnish a TIN, the IRS says your TIN is incorrect, the IRS flags underreported interest or dividends, or you fail to certify you're not subject to it. It can hit contractor fees, interest, dividends, royalties, rents and payment card transactions. Payers who skip it may owe the uncollected amount themselves, and it continues until the cause is fixed. So when a client asks for your W-9, send it, or 24% of what they owe you gets withheld. Follow DAAS Business for tax forms that protect your cash flow.",
+      "scenes": [
+        {
+          "text": "Skip one form, lose 24%",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "24%",
+            "label": "backup withholding rate"
+          }
+        },
+        {
+          "text": "The form: W-9",
+          "visual_intent": "what",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Your correct name",
+              "Your taxpayer ID number"
+            ]
+          }
+        },
+        {
+          "text": "Four triggers",
+          "visual_intent": "causes",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "No TIN furnished",
+              "IRS says TIN is incorrect",
+              "Underreported interest or dividends",
+              "No certification"
+            ]
+          }
+        },
+        {
+          "text": "Payments it can hit",
+          "visual_intent": "scope",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Contractor fees",
+              "Interest and dividends",
+              "Royalties and rents",
+              "Card transactions"
+            ]
+          }
+        },
+        {
+          "text": "Payers can owe it too",
+          "visual_intent": "payer",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Payer withholds",
+              "points": [
+                "deposits 24% with IRS"
+              ]
+            },
+            "right": {
+              "title": "Payer skips it",
+              "points": [
+                "may owe the amount"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Until the cause is fixed",
+          "visual_intent": "duration",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Trigger",
+              "24% withheld",
+              "Cause fixed",
+              "Withholding stops"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Send your W-9",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Client asks",
+              "Send W-9",
+              "Paid in full"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://irs.gov/instructions/iw9",
+          "title": "IRS: Instructions for the Requester of Form W-9 (Rev. 03/2024)",
+          "supports": "Form W-9 (or an acceptable substitute) is used by persons required to file information returns with the IRS to get the payee's correct name and TIN; the backup withholding rate is 24% for reportable payments; a payor must deduct, withhold, and deposit with IRS 24% of reportable payments made to that payee until the cause of the backup withholding is remedied; causes: a payee fails to furnish a taxpayer identification number (TIN); IRS provides notification that a payee's TIN is incorrect; notified payee underreporting of interest or dividends; payee failure to certify that the payee is not subject to backup withholding; if you don't collect backup withholding from affected payees as required, you may become liable for any uncollected amount.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/heres-what-taxpayers-should-know-about-backup-withholding",
+          "title": "IRS Tax Tip 2021-156: Here's what taxpayers should know about backup withholding",
+          "supports": "The current percentage is 24 percent; payments that may be subject to backup withholding include commissions, fees or other payments for work done as an independent contractor, dividends, interest payments, royalty payments, rents, profits or other gains, attorneys fees, and payment card and third-party network transactions; applies if a payee has not provided a TIN or provided an obviously invalid TIN, or the IRS notified the payer that the TIN does not match IRS records.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "backup withholding",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Freelance",
+        "#SmallBusinessTaxes",
+        "#Shorts"
+      ],
+      "tags": [
+        "backup withholding",
+        "form w-9",
+        "24 percent withholding",
+        "taxpayer identification number",
+        "freelancer taxes"
+      ],
+      "description": "Backup withholding: payers must withhold 24% of reportable payments when a payee doesn't furnish a correct TIN on Form W-9, the IRS flags the TIN, or the payee fails to certify. Which payments it hits and why payers can owe it. Sources: IRS Form W-9 requester instructions; IRS Tax Tip 2021-156. Question for you: has a client ever asked you for a W-9 in December?",
+      "factors": [
+        80,
+        72,
+        72,
+        76,
+        84,
+        70,
+        86
+      ],
+      "rationale": "Year-end is when clients collect W-9s before January 1099s; most Shorts treat the W-9 as paperwork and never mention the 24% consequence or the four IRS triggers.",
+      "hypothesis": "A number hook (the measured winner) with a number title and a loop ending lifts average percentage viewed on Business."
+    },
+    {
+      "n": 6,
+      "title": "Section 179 Deduction: Is Buying Equipment by Dec 31 Enough?",
+      "title_candidates": [
+        "Section 179 Deduction: Is Buying Equipment by Dec 31 Enough?",
+        "Section 179 and the Placed in Service Rule",
+        "Section 179 Deduction Rules for Year End Equipment"
+      ],
+      "script": "Buying equipment before December 31 isn't enough for a Section 179 deduction. The property must be placed in service during the tax year, not simply purchased. For 2026, the maximum Section 179 deduction is $2,560,000, and the phase-out begins at $4,090,000 of equipment purchases. Those limits trace to the One Big Beautiful Bill, which doubled the cap to $2.5 million with a $4 million threshold, adjusted for inflation. Two more limits apply. The deduction can't exceed your taxable income from an active business. And business use must be more than 50%; at 50% or less, the write-off isn't allowed. Separately, 100% bonus depreciation returned for property acquired and placed in service after January 19, 2025. Is your new machine actually set up and running yet? Follow DAAS Business for year-end tax rules.",
+      "scenes": [
+        {
+          "text": "Buying isn't enough for Section 179",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Purchased",
+              "points": [
+                "not enough"
+              ]
+            },
+            "right": {
+              "title": "Placed in service",
+              "points": [
+                "qualifies"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Placed in service this tax year",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Buy",
+              "Install and use",
+              "Deduct"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "2026 limit: $2,560,000",
+          "visual_intent": "limit",
+          "visual": {
+            "kind": "bars",
+            "title": "Section 179, 2026",
+            "items": [
+              [
+                "Maximum deduction ($M)",
+                2.56
+              ],
+              [
+                "Phase-out starts ($M)",
+                4.09
+              ]
+            ],
+            "unit": "$M",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Doubled by the 2025 law",
+          "visual_intent": "law",
+          "visual": {
+            "kind": "bars",
+            "title": "Section 179 cap ($M)",
+            "items": [
+              [
+                "After the law",
+                2.5
+              ],
+              [
+                "Phase-out threshold",
+                4.0
+              ]
+            ],
+            "unit": "$M",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Capped by business income",
+          "visual_intent": "income",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Can't exceed taxable business income",
+              "Income from an active business"
+            ]
+          }
+        },
+        {
+          "text": "Business use over 50%",
+          "visual_intent": "use",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Over 50% business use",
+              "points": [
+                "eligible"
+              ]
+            },
+            "right": {
+              "title": "50% or less",
+              "points": [
+                "not allowed"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Set up by December 31?",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "December 31: equipment in service",
+              "Tax return: Section 179 claimed"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.blockadvisors.com/resource-center/small-business-tax-prep/section-179-expensing/",
+          "title": "Block Advisors (Mar 6, 2026): Section 179 Deduction Guide 2026: Limits, Qualifications, and Examples",
+          "supports": "The maximum deduction for 2026 (taxes filed in 2027) is $2,560,000 of expenditures; the beginning phaseout starts at $4,090,000; these amounts adjust for inflation each year; businesses must place eligible property into service, not simply purchase the property, during the tax year in question; the write-off is not allowed if business use is 50% or less; the amount of taxable income from an active trade or business limits the Section 179 tax deduction.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://warrenaverett.com/insights/one-big-beautiful-bill-section-179-expensing/",
+          "title": "Warren Averett (Jul 31, 2025): The One Big Beautiful Bill Breakdown: Section 179",
+          "supports": "The One Big Beautiful Bill doubles the maximum deduction to $2.5 million with a phase-out threshold of $4 million in equipment purchases; the increased limits apply to property placed in service in taxable years beginning after December 31, 2024; these limits will continue to be adjusted for inflation.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.cpapracticeadvisor.com/2025/10/08/2025-tax-law-improves-incentives-for-business-property-obbba/170328/",
+          "title": "CPA Practice Advisor (Oct 8, 2025): New Tax Law Improves Incentives for Business Property",
+          "supports": "The OBBBA boosts the annual Section 179 deduction limit to $2.5 million and the phase-out threshold jumps to $4 million, indexed for inflation beginning in 2026; the Section 179 deduction can't exceed a taxpayer's net taxable income from business activities; it reinstates 100% first-year bonus depreciation for qualified property acquired and placed in service after January 19, 2025.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "section 179 deduction",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Section179",
+        "#SmallBusinessTaxes",
+        "#Shorts"
+      ],
+      "tags": [
+        "section 179 deduction",
+        "section 179 2026",
+        "placed in service",
+        "equipment tax deduction",
+        "bonus depreciation"
+      ],
+      "description": "Section 179 deduction for 2026: up to $2,560,000, with the phase-out starting at $4,090,000, but only for equipment placed in service during the tax year, not just bought by December 31. Business income and over-50% business use limits too. Sources: Block Advisors; Warren Averett; CPA Practice Advisor. Question for you: is your year-end equipment already installed?",
+      "factors": [
+        82,
+        74,
+        72,
+        76,
+        84,
+        70,
+        86
+      ],
+      "rationale": "December is peak 'buy equipment for the write-off' season; most Shorts say 'buy before December 31' and skip the placed-in-service rule, the 2026 limits and the 50% business-use test.",
+      "hypothesis": "A contrast hook with a question title tests whether correcting a common year-end belief lifts stayed-to-watch on Business."
+    },
+    {
+      "n": 7,
+      "title": "Sales Tax Nexus Rules for Online Sellers After Wayfair",
+      "title_candidates": [
+        "Sales Tax Nexus Rules for Online Sellers After Wayfair",
+        "Sales Tax Nexus and Why Online Shops Collect It Across States",
+        "What Sales Tax Nexus Means for Online Sellers"
+      ],
+      "script": "Selling online can create a sales tax duty in states you've never visited, and missing it is a costly risk. On June 21, 2018, the Supreme Court decided South Dakota v. Wayfair. It ended the physical presence requirement the Court had reexamined in Quill in 1992. South Dakota's law reached sellers that deliver more than $100,000 of goods or services into the state, or engage in 200 or more separate transactions there. Since then, many states have adopted similar or higher thresholds. The test counts sales delivered into a state, not where your business is based. That's why a strong holiday season can carry a small shop over a line it didn't know existed. Track sales by state every month, and check each state's threshold before you cross it. Follow DAAS Business for tax rules in plain English.",
+      "scenes": [
+        {
+          "text": "Sales tax in states you've never visited",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Where you're based",
+              "points": [
+                "one state"
+              ]
+            },
+            "right": {
+              "title": "Where you sell",
+              "points": [
+                "many states"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Wayfair: June 21, 2018",
+          "visual_intent": "case",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1992: Quill physical presence rule",
+              "2018: Wayfair ends it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "No office required",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before 2018",
+              "points": [
+                "physical presence"
+              ]
+            },
+            "right": {
+              "title": "After Wayfair",
+              "points": [
+                "economic nexus"
+              ]
+            }
+          }
+        },
+        {
+          "text": "South Dakota's thresholds",
+          "visual_intent": "threshold",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "More than $100,000 delivered into the state",
+              "Or 200+ separate transactions"
+            ]
+          }
+        },
+        {
+          "text": "Many states followed",
+          "visual_intent": "spread",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "South Dakota",
+              "Similar thresholds",
+              "Higher thresholds"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Sales delivered into the state count",
+          "visual_intent": "test",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Customer's state",
+              "Your sales there",
+              "Threshold check"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Track sales by state monthly",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Sales by state",
+              "Each state's threshold",
+              "Check before you cross it"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://law.justia.com/cases/federal/us/585/17-494",
+          "title": "Justia: South Dakota v. Wayfair, Inc., 585 U.S. ___ (2018), No. 17-494",
+          "supports": "Decided June 21, 2018; Justice Kennedy delivered the opinion of the Court; the South Dakota Act applies to sellers that deliver more than $100,000 of goods or services into the State or engage in 200 or more separate transactions for the delivery of goods or services into the State; in 1992, the Court reexamined the physical presence rule in Quill.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.minneapolisfed.org/article/2019/the-wayfair-decision-what-is-it-and-why-south-dakota",
+          "title": "Federal Reserve Bank of Minneapolis (Dec 19, 2019): The Wayfair decision: What is it, and why South Dakota?",
+          "supports": "A landmark case decided by the U.S. Supreme Court in June 2018 requiring all but the smallest remote sellers to pay state and local sales taxes; it overturned the precedent set in Quill Corp. v. North Dakota; South Dakota's thresholds are $100,000 in gross sales in a year or 200 transactions; many other states have arrived at similar thresholds.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://tax.thomsonreuters.com/blog/nexus-considerations-in-a-post-wayfair-world/",
+          "title": "Thomson Reuters Checkpoint: Nexus Considerations in a Post Wayfair World",
+          "supports": "Wayfair eradicated the decades-old physical presence requirement for sales and use tax nexus; South Dakota's test: gross revenue from sales delivered into the state exceeding $100,000, or 200 or more separate transactions; a number of states adopted laws with sales thresholds similar to or exceeding South Dakota's.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "sales tax nexus",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SalesTax",
+        "#Ecommerce",
+        "#Shorts"
+      ],
+      "tags": [
+        "sales tax nexus",
+        "economic nexus",
+        "south dakota v wayfair",
+        "online seller sales tax",
+        "remote seller rules"
+      ],
+      "description": "Sales tax nexus after South Dakota v. Wayfair (June 21, 2018): a state can require remote sellers to collect sales tax with no physical presence. South Dakota's test was more than $100,000 delivered into the state or 200+ transactions, and many states followed. Sources: Justia (Supreme Court opinion); Minneapolis Fed; Thomson Reuters. Question for you: do you track your sales by state?",
+      "factors": [
+        80,
+        72,
+        74,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Holiday order spikes push small online shops past state thresholds; competitor Shorts name 'nexus' without the case, the date or the exact South Dakota test.",
+      "hypothesis": "A stakes hook with a descriptive title (the measured winner) and a payoff ending tests stayed-to-watch on Business."
+    }
+  ]
+}
