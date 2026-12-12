@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-12T18:09:34Z (deterministic, from omega-ledger). Verified publications to date: **111**.
+Generated 2026-12-12T18:09:38Z (deterministic, from omega-ledger). Verified publications to date: **111**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE LUX-20261208-101 (DAAS-LUXURY) due Sat Dec 12 03:00 PT: no YouTube ID after 2 h
@@ -18,12 +18,12 @@ Generated 2026-12-12T18:09:34Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 18 | 4 | 7 | Mon Dec 14 03:00 PT | 0 | 4 | 1435 |
-| DAAS-TECH | 18 | 3 | 7 | Sun Dec 13 18:00 PT | 1 | 4 | 686 |
-| DAAS-FINANCE | 17 | 2 | 6 | Sun Dec 13 09:00 PT | 2 | 6 | 1261 |
-| DAAS-BUSINESS | 20 | 3 | 5 | Sun Dec 13 22:00 PT | 1 | 4 | 308 |
+| DAAS-LUXURY | 18 | 4 | 7 | Mon Dec 14 03:00 PT | 0 | 4 | 1454 |
+| DAAS-TECH | 18 | 3 | 7 | Sun Dec 13 18:00 PT | 1 | 4 | 698 |
+| DAAS-FINANCE | 17 | 2 | 6 | Sun Dec 13 09:00 PT | 2 | 6 | 1262 |
+| DAAS-BUSINESS | 20 | 3 | 5 | Sun Dec 13 22:00 PT | 1 | 4 | 309 |
 | MONEY-SYSTEMS | 19 | 4 | 6 | Mon Dec 14 00:00 PT | 0 | 4 | 186 |
-| DAAS-FACTS | 19 | 4 | 6 | Mon Dec 14 01:00 PT | 0 | 4 | 2749 |
+| DAAS-FACTS | 19 | 4 | 6 | Mon Dec 14 01:00 PT | 0 | 4 | 2758 |
 
 ## Published in the last 24 h
 - Fri Dec 11 12:00 PT MONEY-SYSTEMS MON-20261207-002: https://www.youtube.com/watch?v=LDcfXdlLGPw
@@ -49,4 +49,4 @@ Generated 2026-12-12T18:09:34Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-12T14:27:42Z
+- Public metrics updated: 2026-12-12T18:09:37Z
