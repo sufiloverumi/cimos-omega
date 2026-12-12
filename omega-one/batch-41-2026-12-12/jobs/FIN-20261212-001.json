@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261212-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "SEP IRA Contribution Limits for the Self-Employed Explained",
+  "title_candidates": [
+    "SEP IRA Contribution Limits for the Self-Employed Explained",
+    "SEP IRA Rules: Same Percentage for Every Employee",
+    "SEP IRA Deadline: Open and Fund by Your Tax Due Date"
+  ],
+  "description": "SEP IRA contribution limits: an employer can contribute the lesser of 25% of pay or $72,000 for 2026, the same percentage for every eligible employee, set up and funded by the tax return due date. Sources: IRS SEP contribution limits; Fidelity. Question for you: are you self-employed, and what retirement plan do you use? Education only, not investment advice.",
+  "hashtags": [
+    "#DAASFinance",
+    "#SEPIRA",
+    "#SelfEmployed",
+    "#Shorts"
+  ],
+  "tags": [
+    "sep ira contribution limits",
+    "sep ira 2026",
+    "sep ira deadline",
+    "self-employed retirement",
+    "irs sep rules"
+  ],
+  "script": "A SEP IRA lets an employer contribute up to 25% of pay, capped at $72,000 for 2026. Here's how it works. Under IRS rules, contributions cannot exceed the lesser of 25% of the employee's compensation or $72,000 for 2026. Contributions come from the employer, and they can vary each year between 0% and 25%. The catch: each eligible employee must receive the same percentage, including the owner. Timing is flexible. Fidelity says a SEP must be set up and funded by the business's tax return due date, as late as October with an extension. For 2027, Fidelity reports the cap rises to $75,000. This is education, not advice. So a SEP IRA lets an employer contribute up to 25% of pay, within the 2026 cap. Follow DAAS Finance for retirement rules with sources.",
+  "scenes": [
+    {
+      "text": "SEP IRA: up to 25% of pay",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$72,000",
+        "label": "2026 SEP contribution cap"
+      }
+    },
+    {
+      "text": "Lesser of 25% or $72,000",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "25% of pay",
+          "points": [
+            "percentage limit"
+          ]
+        },
+        "right": {
+          "title": "$72,000",
+          "points": [
+            "2026 dollar cap"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Employer pays, 0% to 25%",
+      "visual_intent": "employer",
+      "visual": {
+        "kind": "bars",
+        "title": "Yearly SEP percentage range",
+        "items": [
+          [
+            "Minimum",
+            0
+          ],
+          [
+            "Maximum",
+            25
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Same percentage for everyone",
+      "visual_intent": "equal",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Owner",
+          "Each eligible employee",
+          "Same percentage"
+        ]
+      }
+    },
+    {
+      "text": "Open and fund by tax due date",
+      "visual_intent": "deadline",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Tax year ends",
+          "Return due date",
+          "Extension: as late as October"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "2027 cap: $75,000",
+      "visual_intent": "next year",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2026: $72,000",
+          "2027: $75,000"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "25%",
+        "label": "maximum share of pay"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/sep-contribution-limits-including-grandfathered-sarseps",
+      "title": "IRS (reviewed Jun 28, 2026): SEP contribution limits (including grandfathered SARSEPs)",
+      "supports": "Contributions an employer can make to an employee's SEP-IRA cannot exceed the lesser of 25% of the employee's compensation, or $72,000 for 2026, subject to cost-of-living adjustments.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.fidelity.com/learning-center/smart-money/sep-ira-contribution-limits",
+      "title": "Fidelity (Nov 12, 2026): SEP IRA contribution limits for 2026 and 2027",
+      "supports": "The SEP IRA contribution limit for 2026 is 25% of eligible employee compensation, up to $72,000; for 2027, the limit rises to $75,000; contributions must be made by the employer and can vary each year between 0% and 25% of compensation; each eligible employee must receive the same percentage, including the owner; a SEP IRA plan for a given year must be established by the due date of the sponsoring business's income tax return, and all contributions must be deposited by the same date; this is typically April 15, but it could be as late as October 15 of the following year with a tax extension.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "sep ira contribution limits"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-fin-20261212-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Year-end retirement planning for the self-employed; most SEP Shorts give the cap but skip the same-percentage rule and the tax-due-date deadline. Ours cites the IRS page on screen.",
+    "hook": "A SEP IRA lets an employer contribute up to 25% of pay, capped at $72,000 for 2026.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'SEP IRA: up to 25% of pay'",
+    "cta": "Follow DAAS Finance for retirement rules with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Finance.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 78,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

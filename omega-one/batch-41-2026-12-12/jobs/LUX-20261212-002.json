@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261212-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Why Real Italian Panettone Must Use Butter",
+  "title_candidates": [
+    "Why Real Italian Panettone Must Use Butter",
+    "Italian Panettone Rules: What the Law Requires",
+    "Panettone Has a Legal Recipe Under Italian Law"
+  ],
+  "description": "Italian panettone has a legal recipe: a 2005 decree sets minimums (Smithsonian reports 20 percent candied fruit, 16 percent butter, 4 percent yolk), butter only and a wild-yeast starter. Sources: Smithsonian Magazine; 9colonne; Alimentarium. Question for you: panettone or pandoro at your holiday table?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Panettone",
+    "#ItalianFood",
+    "#Shorts"
+  ],
+  "tags": [
+    "italian panettone",
+    "panettone law",
+    "panettone recipe rules",
+    "christmas bread",
+    "italian christmas"
+  ],
+  "script": "In Italy, panettone isn't just any Christmas bread, because the law sets its recipe. The rules come from a 2005 decree meant to safeguard quality. According to Smithsonian, a native panettone must contain no less than 20 percent candied fruit and 16 percent butter, with eggs that are at least 4 percent yolk. The fat must be butter, not other fats. The rise comes from a natural starter, wild yeast carried over from the previous batch. Sources differ on one detail: the Italian outlet 9colonne says that 20 percent covers raisins and candied citrus peel combined. Either way, the rules protect the name, not just the taste. Buying one as a gift this month? Check the ingredient list for butter and candied fruit. Follow DAAS Luxury for the rules behind holiday classics.",
+  "scenes": [
+    {
+      "text": "Panettone has a legal recipe",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Any sweet bread",
+          "points": [
+            "no rules"
+          ]
+        },
+        "right": {
+          "title": "Panettone",
+          "points": [
+            "recipe set by law"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A 2005 decree",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2005: Italian decree safeguards quality",
+          "Today: name protected by the recipe"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "20% fruit, 16% butter",
+      "visual_intent": "percentages",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum shares in a native panettone (Smithsonian)",
+        "items": [
+          [
+            "Candied fruit",
+            20
+          ],
+          [
+            "Butter",
+            16
+          ],
+          [
+            "Egg yolk",
+            4
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Butter only, no other fats",
+      "visual_intent": "fat",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Allowed",
+          "points": [
+            "butter"
+          ]
+        },
+        "right": {
+          "title": "Not allowed",
+          "points": [
+            "other fats"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Natural starter, wild yeast",
+      "visual_intent": "yeast",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Previous batch",
+          "Wild yeast starter",
+          "New dough rises"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Raisins and citrus count too",
+      "visual_intent": "detail",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Raisins",
+          "Candied citrus peel",
+          "20% combined (9colonne)"
+        ]
+      }
+    },
+    {
+      "text": "Check the label for butter",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Butter",
+          "Candied fruit",
+          "Named panettone"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.smithsonianmag.com/arts-culture/culinary-history-panettone-180971058/",
+      "title": "Smithsonian Magazine (Reid Singer, Dec 18, 2018): A Culinary History of Panettone",
+      "supports": "Since 2005, panettone has been one of over a hundred foods subject to a formal authentication process under Italian law; a native panettone must be composed of no less than 20 percent candied fruit, 16 percent butter, and eggs that are at least four percent (4 percent) yolk.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.9colonne.it/390220/panettone-and-pandoro-a-protected-italian-tradition",
+      "title": "9colonne (Jul 12, 2022): Panettone and Pandoro: a protected Italian tradition",
+      "supports": "The dessert is subject to regulations set out in a decree issued in 2005 to safeguard its quality; it must be made with butter, not other fats, and have a certain amount of egg yolk, candied fruit, and raisins; not less than 20% of the mix should consist of raisins and candied citrus peels; the rise can only be achieved using wild yeast, harvested from the previous procedure.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.alimentarium.org/en/story/panettone",
+      "title": "Alimentarium: Panettone",
+      "supports": "Since 2005, this Italian speciality has had to comply with specifications indicating the ingredients and minimum percentages to be used.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "italian panettone"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-lux-20261212-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Panettone is a top December gift; most clips are taste tests. Ours shows the legal recipe behind the name, and says where sources differ.",
+    "hook": "In Italy, panettone isn't just any Christmas bread, because the law sets its recipe.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Panettone has a legal recipe'",
+    "cta": "Follow DAAS Luxury for the rules behind holiday classics.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a descriptive title tests whether a rule reveal lifts stayed-to-watch on Luxury.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

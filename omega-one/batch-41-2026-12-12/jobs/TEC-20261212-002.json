@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261212-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Drone Over 250 Grams? Register It With the FAA",
+  "title_candidates": [
+    "Drone Over 250 Grams? Register It With the FAA",
+    "Drone Registration: $5 Lasts 3 Years Over 250 Grams",
+    "FAA Drone Registration Rules for New Owners"
+  ],
+  "description": "Drone registration: FAA rules require registering drones over 250 grams (0.55 pounds); recreational registration costs $5, covers all your drones and lasts three years; label the drone and follow Remote ID. Sources: FAA How to Register Your Drone; US DOT. Question for you: is a drone on your gift list this year?",
+  "hashtags": [
+    "#DAASTech",
+    "#Drones",
+    "#FAA",
+    "#Shorts"
+  ],
+  "tags": [
+    "drone registration",
+    "faa drone registration",
+    "250 gram drone",
+    "remote id",
+    "drone rules for beginners"
+  ],
+  "script": "Unregistered drones over 250 grams risk breaking FAA rules. Unwrapping one this holiday? Weigh it: 250 grams is 0.55 pounds. Lighter drones flown purely for fun under the recreational exception can skip registration. Anything heavier must be registered with the FAA online. For recreational flyers, it costs $5, covers every drone you own, and is valid for three years. Flying under Part 107, for work? That's $5 per drone, also for three years. You must be 13 or older to register; for a younger owner, someone 13 or older registers instead. Then label each drone with your registration number before it flies, and carry your certificate. Registered drones must also comply with Remote ID. Register once as a hobbyist, and every drone you own is covered. Follow DAAS Tech for gadget rules worth knowing before launch.",
+  "scenes": [
+    {
+      "text": "Over 250 grams? Register it",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "250 g",
+        "label": "drones heavier than this must be registered"
+      }
+    },
+    {
+      "text": "250 grams = 0.55 pounds",
+      "visual_intent": "weigh",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "250 grams",
+          "points": [
+            "metric"
+          ]
+        },
+        "right": {
+          "title": "0.55 pounds",
+          "points": [
+            "imperial"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Lighter + just for fun: skip",
+      "visual_intent": "exception",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Under 250 grams",
+          "Recreational exception",
+          "No registration needed"
+        ]
+      }
+    },
+    {
+      "text": "$5, three years",
+      "visual_intent": "fee",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Recreational",
+          "points": [
+            "$5 covers all your drones"
+          ]
+        },
+        "right": {
+          "title": "Part 107",
+          "points": [
+            "$5 per drone"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Owner must be 13+",
+      "visual_intent": "age",
+      "visual": {
+        "kind": "number",
+        "value": "13+",
+        "label": "minimum age to register"
+      }
+    },
+    {
+      "text": "Label it, carry the certificate",
+      "visual_intent": "label",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Register online",
+          "Label the drone",
+          "Carry the certificate"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Remote ID applies too",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Registered",
+          "Labeled",
+          "Remote ID compliant"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.faa.gov/uas/getting_started/register_drone",
+      "title": "FAA (updated Mar 18, 2024): How to Register Your Drone",
+      "supports": "All drones must be registered, except those that weigh 0.55 pounds or less (less than 250 grams) and are flown under the Exception for Limited Recreational Operations; Part 107 registration costs $5 per drone and is valid for three (3) years; recreational registration costs $5, covers all drones in your inventory, and is valid for three (3) years; the FAA requires that you label all drones with your registration number before you fly them; owners must be 13 years of age or older (if the owner is less than 13 years of age, a person 13 years of age or older must register the drone); registered drones must comply with Remote ID; you must carry the certificate when flying.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.transportation.gov/briefing-room/faa-announces-small-uas-registration-rule",
+      "title": "US DOT (Dec 20, 2015): FAA Announces Small UAS Registration Rule",
+      "supports": "Small unmanned aircraft weighing more than 0.55 pounds (250 grams) and less than 55 pounds must be registered; the normal registration fee is $5; the registration is valid for three years; registration is a statutory requirement that applies to all aircraft.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "drone registration"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-tec-20261212-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Drones are a top holiday gift; most unboxing videos skip the rules. Ours gives the 250-gram line, the $5 three-year fee and the labeling step.",
+    "hook": "Unregistered drones over 250 grams risk breaking FAA rules.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Over 250 grams? Register it'",
+    "cta": "Follow DAAS Tech for gadget rules worth knowing before launch.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a number title tests whether rule-risk framing lifts stayed-to-watch on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_41",
+  "created": "2026-12-12",
+  "source_manifest": "original Claude scripts in omega-one/batch-41-2026-12-12/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261212-001",
+      "draft_id": "claude-batch41-biz-20261212-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Why Business Meals Are Usually Only Half Deductible",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.6,
+      "script_sha256": "24cd706cd79cbfb602e0456461e8f2b949adfedbe30b9a96029628b515e5705c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261212-001",
+      "draft_id": "claude-batch41-fin-20261212-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "SEP IRA Contribution Limits for the Self-Employed Explained",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.8,
+      "script_sha256": "b5593127f6167cfc72ea916b1b5b162abacc2c4f524efcb659fe6aec9803b13f",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261212-001",
+      "draft_id": "claude-batch41-mon-20261212-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 75.9,
+      "script_sha256": "e2d1dc983abe3d86957854939585d9e1133ae244802e4c6681869efd10d3d0b8",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261212-001",
+      "draft_id": "claude-batch41-fac-20261212-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Cranberries Float in Flooded Bogs at Harvest",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 78.7,
+      "script_sha256": "5ed0ae3434b368d7d5badd9d41ec2d58d168d6a8f28316143c1ddceb808ee712",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261212-001",
+      "draft_id": "claude-batch41-lux-20261212-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "598929da4291b0c1ba93a1cb96fafefa8faa4381a0e4158874bd277744171db8",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261212-001",
+      "draft_id": "claude-batch41-tec-20261212-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Why Your Power Bank Must Ride in Your Carry-On",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 78.4,
+      "script_sha256": "74c35778c019a06c1afb67d73e3a51cbf3c2bc7275311172a122f76b385102f6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261212-002",
+      "draft_id": "claude-batch41-biz-20261212-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "W-2 Deadline: Is January 31 for Employees and SSA Too?",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.1,
+      "script_sha256": "1089495375b90b6f3c1f8a7c592ffdb9d81da2ada61b68a0aaff38628ebf5260",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261212-002",
+      "draft_id": "claude-batch41-fin-20261212-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Roth Conversion After 2017: Why You Can't Undo It",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "3612cd6876ea20943d7ec8aa25cdceb5ee58a5592427b82c402f272de3d1a353",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261212-002",
+      "draft_id": "claude-batch41-mon-20261212-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Hard Inquiries and Your Credit Report Explained",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 75.9,
+      "script_sha256": "0f2bc30b05693c23dc3350dc635e747bc890fa8e9eae58f6422319f7ee74281e",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261212-002",
+      "draft_id": "claude-batch41-fac-20261212-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Runny Nose in Winter? It's Not Always a Cold",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 77.3,
+      "script_sha256": "c36f5a41e524dcd65bb08773989a387d91ee1a7ace65ce3478fc20befbfda19d",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261212-002",
+      "draft_id": "claude-batch41-lux-20261212-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Why Real Italian Panettone Must Use Butter",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.8,
+      "script_sha256": "5ca13ea75d9a7c8e0b76ca5b08d04f1c2425ad7af72e4d95ec524c3b94885d60",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261212-002",
+      "draft_id": "claude-batch41-tec-20261212-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Drone Over 250 Grams? Register It With the FAA",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.5,
+      "script_sha256": "3959b68a622593d44e1bfdf023a18479ccfefe6a8736547d9e17b5f55a393dfa",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

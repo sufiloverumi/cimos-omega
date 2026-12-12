@@ -1,0 +1,295 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "SEP IRA Contribution Limits for the Self-Employed Explained",
+      "title_candidates": [
+        "SEP IRA Contribution Limits for the Self-Employed Explained",
+        "SEP IRA Rules: Same Percentage for Every Employee",
+        "SEP IRA Deadline: Open and Fund by Your Tax Due Date"
+      ],
+      "script": "A SEP IRA lets an employer contribute up to 25% of pay, capped at $72,000 for 2026. Here's how it works. Under IRS rules, contributions cannot exceed the lesser of 25% of the employee's compensation or $72,000 for 2026. Contributions come from the employer, and they can vary each year between 0% and 25%. The catch: each eligible employee must receive the same percentage, including the owner. Timing is flexible. Fidelity says a SEP must be set up and funded by the business's tax return due date, as late as October with an extension. For 2027, Fidelity reports the cap rises to $75,000. This is education, not advice. So a SEP IRA lets an employer contribute up to 25% of pay, within the 2026 cap. Follow DAAS Finance for retirement rules with sources.",
+      "scenes": [
+        {
+          "text": "SEP IRA: up to 25% of pay",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$72,000",
+            "label": "2026 SEP contribution cap"
+          }
+        },
+        {
+          "text": "Lesser of 25% or $72,000",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "25% of pay",
+              "points": [
+                "percentage limit"
+              ]
+            },
+            "right": {
+              "title": "$72,000",
+              "points": [
+                "2026 dollar cap"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Employer pays, 0% to 25%",
+          "visual_intent": "employer",
+          "visual": {
+            "kind": "bars",
+            "title": "Yearly SEP percentage range",
+            "items": [
+              [
+                "Minimum",
+                0
+              ],
+              [
+                "Maximum",
+                25
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Same percentage for everyone",
+          "visual_intent": "equal",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Owner",
+              "Each eligible employee",
+              "Same percentage"
+            ]
+          }
+        },
+        {
+          "text": "Open and fund by tax due date",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Tax year ends",
+              "Return due date",
+              "Extension: as late as October"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "2027 cap: $75,000",
+          "visual_intent": "next year",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2026: $72,000",
+              "2027: $75,000"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Education, not advice",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "25%",
+            "label": "maximum share of pay"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/sep-contribution-limits-including-grandfathered-sarseps",
+          "title": "IRS (reviewed Jun 28, 2026): SEP contribution limits (including grandfathered SARSEPs)",
+          "supports": "Contributions an employer can make to an employee's SEP-IRA cannot exceed the lesser of 25% of the employee's compensation, or $72,000 for 2026, subject to cost-of-living adjustments.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.fidelity.com/learning-center/smart-money/sep-ira-contribution-limits",
+          "title": "Fidelity (Nov 12, 2026): SEP IRA contribution limits for 2026 and 2027",
+          "supports": "The SEP IRA contribution limit for 2026 is 25% of eligible employee compensation, up to $72,000; for 2027, the limit rises to $75,000; contributions must be made by the employer and can vary each year between 0% and 25% of compensation; each eligible employee must receive the same percentage, including the owner; a SEP IRA plan for a given year must be established by the due date of the sponsoring business's income tax return, and all contributions must be deposited by the same date; this is typically April 15, but it could be as late as October 15 of the following year with a tax extension.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "sep ira contribution limits",
+      "hashtags": [
+        "#DAASFinance",
+        "#SEPIRA",
+        "#SelfEmployed",
+        "#Shorts"
+      ],
+      "tags": [
+        "sep ira contribution limits",
+        "sep ira 2026",
+        "sep ira deadline",
+        "self-employed retirement",
+        "irs sep rules"
+      ],
+      "description": "SEP IRA contribution limits: an employer can contribute the lesser of 25% of pay or $72,000 for 2026, the same percentage for every eligible employee, set up and funded by the tax return due date. Sources: IRS SEP contribution limits; Fidelity. Question for you: are you self-employed, and what retirement plan do you use? Education only, not investment advice.",
+      "factors": [
+        82,
+        74,
+        70,
+        78,
+        84,
+        72,
+        86
+      ],
+      "rationale": "Year-end retirement planning for the self-employed; most SEP Shorts give the cap but skip the same-percentage rule and the tax-due-date deadline. Ours cites the IRS page on screen.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Finance."
+    },
+    {
+      "n": 2,
+      "title": "Roth Conversion After 2017: Why You Can't Undo It",
+      "title_candidates": [
+        "Roth Conversion After 2017: Why You Can't Undo It",
+        "Roth IRA Conversion Rules: No Recharacterization Since 2018",
+        "Roth Conversion Deadline: December 31 and No Do-Overs",
+        "Can You Undo a Roth Conversion? Not Since 2018"
+      ],
+      "script": "Converted a traditional IRA to a Roth after 2017? Since January 1, 2018, you can't undo it. Before 2018, you could reverse a conversion. The Tax Cuts and Jobs Act ended recharacterization, the old undo. According to the IRS, a conversion from a traditional IRA, SEP or SIMPLE to a Roth IRA cannot be recharacterized, and neither can amounts rolled over to a Roth from plans like a 401(k). Regular contributions can still be switched by your tax filing due date. Timing matters too: TaxAct notes the distribution from the IRA has to be done by December 31 of the tax year. The converted amount can be taxed as ordinary income. This is education, not advice. Because a conversion is final, the tax estimate comes first. Follow DAAS Finance for year-end money rules.",
+      "scenes": [
+        {
+          "text": "Converted after 2017? It's final",
+          "visual_intent": "hook question",
+          "visual": {
+            "kind": "number",
+            "value": "2018",
+            "label": "Roth conversions can no longer be undone from this year"
+          }
+        },
+        {
+          "text": "Recharacterization: the old undo",
+          "visual_intent": "history",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Before 2018: conversions could be recharacterized",
+              "Jan 1, 2018: Tax Cuts and Jobs Act ends it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "No undo for conversions or rollovers",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Traditional IRA, SEP or SIMPLE conversion",
+              "Rollover from a 401(k)",
+              "Cannot be recharacterized"
+            ]
+          }
+        },
+        {
+          "text": "Contributions can still switch",
+          "visual_intent": "exception",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Conversion",
+              "points": [
+                "final"
+              ]
+            },
+            "right": {
+              "title": "Regular contribution",
+              "points": [
+                "switch by tax due date"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Distribution by December 31",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "number",
+            "value": "Dec 31",
+            "label": "IRA distribution deadline for the tax year"
+          }
+        },
+        {
+          "text": "Taxed as ordinary income",
+          "visual_intent": "tax",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Traditional IRA",
+              "Converted amount",
+              "Ordinary income tax"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Estimate the tax first",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Conversion is final",
+              "Education, not advice"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/retirement-plans/ira-faqs-recharacterization-of-ira-contributions",
+          "title": "IRS: IRA FAQs - Recharacterization of IRA Contributions",
+          "supports": "A recharacterization allows you to treat a regular contribution made to a Roth IRA or to a traditional IRA as having been made to the other type of IRA, if done by the due date for filing your tax return (including extensions); effective January 1, 2018, pursuant to the Tax Cuts and Jobs Act, a conversion from a traditional IRA, SEP or SIMPLE to a Roth IRA cannot be recharacterized; the new law also prohibits recharacterizing amounts rolled over to a Roth IRA from other retirement plans, such as 401(k) or 403(b) plans; a Roth IRA conversion made on or after January 1, 2018, cannot be recharacterized.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://support.taxact.com/support/1330/2024/roth-ira-conversion-from-an-ira-distribution-must-be-by-end-of-tax-year",
+          "title": "TaxAct: Roth IRA - Conversion From an IRA Distribution Must be by End of Tax Year",
+          "supports": "The distribution from the IRA would have to be done by December 31 of the tax year; part or all of the distribution from your traditional IRA may be included in gross income and subjected to ordinary income tax; no recharacterizations of conversions made in 2018 or later.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.morganlewis.com/pubs/update-us-tax-reform-impacts-roth-ira-conversions",
+          "title": "Morgan Lewis: Update - US Tax Reform Impacts Roth IRA Conversions",
+          "supports": "The tax legislation amended the Internal Revenue Code to eliminate a provision permitting IRA owners to recharacterize Roth IRA conversions, effective for taxable years beginning after December 31, 2017 (the 2017 tax year was the last).",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "roth conversion",
+      "hashtags": [
+        "#DAASFinance",
+        "#RothIRA",
+        "#RetirementPlanning",
+        "#Shorts"
+      ],
+      "tags": [
+        "roth conversion",
+        "roth ira conversion rules",
+        "recharacterization",
+        "roth conversion deadline",
+        "tax cuts and jobs act"
+      ],
+      "description": "Roth conversion rules: since January 1, 2018, a conversion to a Roth IRA cannot be recharacterized (undone), the IRA distribution must happen by December 31, and the converted amount can be taxed as ordinary income. Sources: IRS IRA FAQs on recharacterization; TaxAct; Morgan Lewis. Question for you: did you know conversions used to be reversible? Education only, not investment advice.",
+      "factors": [
+        80,
+        76,
+        70,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "December is Roth conversion season; many explainers still describe the pre-2018 'undo'. Ours gives the IRS rule that ended it and the December 31 timing.",
+      "hypothesis": "A question hook with a number tests whether the measured question winner holds on Finance."
+    }
+  ]
+}

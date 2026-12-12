@@ -1,0 +1,312 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Why Cranberries Float in Flooded Bogs at Harvest",
+      "title_candidates": [
+        "Why Cranberries Float in Flooded Bogs at Harvest",
+        "Cranberry Harvest: Why Flooded Bogs Make Berries Float",
+        "Cranberry Bogs Are Flooded Only at Harvest Time"
+      ],
+      "script": "Every cranberry contains four air pockets, so the berries float when bogs are flooded. Cranberries don't grow underwater. The vines sit on dry beds most of the year. At harvest, from mid-September into early November, growers flood the bed. A water reel, nicknamed an egg-beater, stirs the water and loosens the berries from the vines. Thanks to those air pockets, the fruit rises to the surface. Floating booms then round up the berries into a bright red raft. More than 90% of the crop is harvested this way. Berries sold fresh are usually dry harvested instead, combed off the vines by machine, then graded by color and their ability to bounce. Those four air pockets are why every cranberry floats in a flooded bog. Follow DAAS Facts for the science behind holiday food.",
+      "scenes": [
+        {
+          "text": "Four air pockets inside",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "4",
+            "label": "air pockets inside every cranberry"
+          }
+        },
+        {
+          "text": "Vines grow on dry beds",
+          "visual_intent": "myth",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Myth",
+              "points": [
+                "grow underwater"
+              ]
+            },
+            "right": {
+              "title": "Fact",
+              "points": [
+                "dry beds most of the year"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Flooded at harvest time",
+          "visual_intent": "season",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Mid-September: harvest begins",
+              "Early November: harvest ends"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Egg-beaters loosen berries",
+          "visual_intent": "reel",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Flood the bed",
+              "Water reel stirs",
+              "Berries loosen"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Booms corral the floating berries",
+          "visual_intent": "booms",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Berries float",
+              "Booms round them up",
+              "Red raft"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "More than 90% wet harvested",
+          "visual_intent": "share",
+          "visual": {
+            "kind": "number",
+            "value": "90%+",
+            "label": "of the crop is wet harvested"
+          }
+        },
+        {
+          "text": "Fresh berries pass a bounce test",
+          "visual_intent": "dry",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Wet harvest",
+              "points": [
+                "most of the crop"
+              ]
+            },
+            "right": {
+              "title": "Dry harvest",
+              "points": [
+                "fresh fruit, graded by bounce"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.popsci.com/environment/cranberries-bounce-float/",
+          "title": "Popular Science / The Conversation (Serina DeSalvio, Nov 23, 2023): Cranberries can bounce, float, and pollinate themselves",
+          "supports": "Every cranberry contains four air pockets, which is why they float when farmers flood bogs to harvest them; the air pockets also make raw cranberries bounce when dropped on a hard surface, a sign of freshness; cranberries ripen from mid-September through mid-November.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.cranberries.org/fall",
+          "title": "Massachusetts Cranberries (cranberries.org): How Cranberries Grow: Fall",
+          "supports": "Cranberries have pockets of air inside the fruit; bogs are flooded and water reels, nicknamed egg-beaters, stir up the water so berries float to the surface; wooden or plastic booms are used to round up the berries; more than 90% of the crop is wet harvested; dry harvesting uses walk-behind machines to comb the berries off the vines, and fresh fruit is graded by color and ability to bounce; harvest runs mid-September through early November.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.farmersalmanac.com/why-are-cranberries-harvested-underwater",
+          "title": "Farmers' Almanac (Maggie Konrad, Oct 9, 2026): Cranberries Don't Grow Underwater, So Why Are the Bogs Flooded Every Fall?",
+          "supports": "Cranberry vines grow on dry beds most of the year; flooding comes when it's time to harvest; inside each berry are tiny air pockets; a water reel loosens the berries, which are gathered with floating booms; more than 90% of cranberries are harvested this way; harvest runs from mid-September into early November.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "why cranberries float",
+      "hashtags": [
+        "#DAASFacts",
+        "#Cranberries",
+        "#ScienceFacts",
+        "#Shorts"
+      ],
+      "tags": [
+        "why cranberries float",
+        "cranberry harvest",
+        "cranberry bog",
+        "wet harvest",
+        "holiday food science"
+      ],
+      "description": "Why cranberries float: every cranberry has four air pockets, so when growers flood the dry beds at harvest, the berries rise and booms round them up; more than 90% of the crop is wet harvested. Sources: Popular Science / The Conversation; Massachusetts Cranberries; Farmers' Almanac. Question for you: did you think cranberries grew underwater?",
+      "factors": [
+        84,
+        80,
+        76,
+        74,
+        80,
+        72,
+        88
+      ],
+      "rationale": "Cranberry sauce season; most bog clips show the red raft without explaining it. Ours gives the four-air-pocket mechanism and busts the grow-underwater myth.",
+      "hypothesis": "A number hook (the measured winner) with a payoff title and a loop ending lifts average percentage viewed on Facts."
+    },
+    {
+      "n": 2,
+      "title": "Runny Nose in Winter? It's Not Always a Cold",
+      "title_candidates": [
+        "Runny Nose in Winter? It's Not Always a Cold",
+        "Runny Nose in Cold Weather Is Your Built-In Humidifier",
+        "Cold Air Runny Nose: The Science of the Winter Drip"
+      ],
+      "script": "A runny nose in freezing air isn't always a cold; often your nose is just doing its job. One of the nose's main jobs is to warm and humidify the air you breathe. The air inside your nose is kept at about 96 degrees Fahrenheit. Cold air also tends to be very dry. So when it drops below about 40 degrees, nerves signal glands to make more mucus and more liquid, keeping the nasal tissue moist. Doctors call this cold-induced rhinorrhea, and in people who exercise outdoors, it's nicknamed skier's nose. There's a second cause: condensation. Warm, moist air you breathe out meets the chilly tip of your nose, and the water gathers into heavy droplets, like breath fogging a window. That winter drip is your built-in humidifier working overtime. Follow DAAS Facts for winter science explained.",
+      "scenes": [
+        {
+          "text": "Runny nose isn't always a cold",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Assumption",
+              "points": [
+                "you're getting sick"
+              ]
+            },
+            "right": {
+              "title": "Often",
+              "points": [
+                "your nose doing its job"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Your nose warms and humidifies",
+          "visual_intent": "function",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Cold, dry air in",
+              "Nose warms and humidifies",
+              "Lungs"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Inside your nose: about 96°F",
+          "visual_intent": "temp",
+          "visual": {
+            "kind": "number",
+            "value": "96°F",
+            "label": "air temperature kept inside the nose"
+          }
+        },
+        {
+          "text": "Below 40°F, glands speed up",
+          "visual_intent": "trigger",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Below about 40°F",
+              "Nerves signal glands",
+              "More mucus and liquid"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Cold-induced rhinorrhea",
+          "visual_intent": "name",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cold-induced rhinorrhea",
+              "Skier's nose in outdoor athletes"
+            ]
+          }
+        },
+        {
+          "text": "Cause two: condensation",
+          "visual_intent": "condensation",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Warm breath out",
+              "Cold nose tip",
+              "Droplets form"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Your built-in humidifier",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Cause 1",
+              "points": [
+                "extra fluid to humidify"
+              ]
+            },
+            "right": {
+              "title": "Cause 2",
+              "points": [
+                "condensation"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-does-my-nose-run-when-its-cold-180958383/",
+          "title": "Smithsonian Magazine (Alicia Ault, Mar 21, 2016): Ask Smithsonian: Why Does My Nose Run When It's Cold?",
+          "supports": "The nose adds humidity when the air is cold and dry and works overtime when it is below 40 degrees; the air inside the nose is kept at about 96 degrees F; the reaction, called rhinorrhea, is a nervous system response mediated by chemical neurotransmitters that control the glands, to produce more mucous and more liquid to keep the nasal tissue hydrated and moist; the second cause of a cold-air-induced runny nose is simple condensation.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.npr.org/2009/01/24/99844567/why-does-cold-weather-cause-runny-noses",
+          "title": "NPR (Jan 24, 2009): Why Does Cold Weather Cause Runny Noses? (Dr. Andrew Lane, Johns Hopkins Sinus Center)",
+          "supports": "One of the main functions of the nose is to warm and humidify the air that we breathe; reflexes allow the nose to increase its fluid production; the warm air that you're breathing is condensing in the cold air; the host calls it cold-induced rhinorrhea.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.mentalfloss.com/science/biology/why-does-your-nose-run-when-its-cold-outside",
+          "title": "Mental Floss (Michele Debczak, Jan 28, 2016): Why Does Your Nose Run When It's Cold Outside?",
+          "supports": "The condition is called cold-induced rhinorrhea, and skier's nose for people who exercise in the cold; air that's cold also tends to be very dry, so to humidify it, the nose ups its fluid production; when the warm air inside your nostrils confronts cold temperatures, the moisture comes together to form larger, heavy droplets.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "runny nose in cold weather",
+      "hashtags": [
+        "#DAASFacts",
+        "#WinterScience",
+        "#ScienceFacts",
+        "#Shorts"
+      ],
+      "tags": [
+        "runny nose in cold weather",
+        "why does my nose run when it's cold",
+        "cold-induced rhinorrhea",
+        "skier's nose",
+        "winter science"
+      ],
+      "description": "Runny nose in cold weather: your nose warms and humidifies the air (inside it stays about 96 F), so below about 40 F it makes more fluid, and warm breath condenses on the cold tip. Sources: Smithsonian Magazine; NPR with Johns Hopkins Sinus Center; Mental Floss. Question for you: what's the coldest weather you've been out in?",
+      "factors": [
+        82,
+        78,
+        74,
+        74,
+        80,
+        70,
+        88
+      ],
+      "rationale": "First cold snaps of December; most clips just say 'it's normal'. Ours gives both mechanisms (reflex fluid and condensation) with the two temperatures.",
+      "hypothesis": "A contrast hook with a descriptive title tests whether myth-correction lifts stayed-to-watch on Facts."
+    }
+  ]
+}
