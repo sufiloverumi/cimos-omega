@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261212-004",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Got a Form 1099-K? What the $20,000 Threshold Means",
+  "title_candidates": [
+    "Got a Form 1099-K? What the $20,000 Threshold Means",
+    "Form 1099-K Threshold: $20,000 and 200 Transactions",
+    "Form 1099-K Rules for Payment Apps After the 2025 Law",
+    "Form 1099-K Explained for Online Sellers"
+  ],
+  "description": "Form 1099-K threshold: payment apps and marketplaces report when payments top $20,000 and more than 200 transactions, after the One, Big, Beautiful Bill reinstated the older threshold. Card payments have no threshold, all business income is still reportable, and personal payments aren't taxable. Sources: IRS Form 1099-K FAQs; IRS Understanding your Form 1099-K; IRS What to do with Form 1099-K; KPMG. Question for you: do you sell on a marketplace or get paid through an app?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#1099K",
+    "#SideHustle",
+    "#Shorts"
+  ],
+  "tags": [
+    "form 1099-k threshold",
+    "1099-k 20000",
+    "payment app taxes",
+    "online seller taxes",
+    "one big beautiful bill"
+  ],
+  "script": "Payment apps don't have to send a Form 1099-K unless you top $20,000 and 200 transactions. The One, Big, Beautiful Bill retroactively reinstated that threshold, the one in effect before the American Rescue Plan Act of 2021. And the tax rule hasn't changed: if you sell goods or services, you must report all income, form or no form. Card payments work differently; there's no threshold, so your card processor sends a 1099-K for any amount. Personal payments shouldn't appear on a 1099-K, and they aren't taxable income. Got one by mistake? Ask the issuer for a corrected form; the IRS can't fix it. Sold a personal item at a loss? That loss can't be deducted. Copies arrive by January 31, so watch your inbox. Follow DAAS Business for tax rules that keep your side hustle clean.",
+  "scenes": [
+    {
+      "text": "1099-K: $20,000 and 200 transactions",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "number",
+        "value": "$20,000",
+        "label": "payment-app threshold, plus more than 200 transactions"
+      }
+    },
+    {
+      "text": "Old threshold reinstated",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2021: American Rescue Plan Act changes",
+          "2025: One, Big, Beautiful Bill reinstates the earlier threshold"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "All income still reportable",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Form 1099-K",
+          "points": [
+            "only above the threshold"
+          ]
+        },
+        "right": {
+          "title": "Your income",
+          "points": [
+            "report all of it"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Card payments: no threshold",
+      "visual_intent": "cards",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Payment apps",
+          "points": [
+            "$20,000 and 200 transactions"
+          ]
+        },
+        "right": {
+          "title": "Card processors",
+          "points": [
+            "any amount"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Personal payments aren't income",
+      "visual_intent": "personal",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not reported on a 1099-K",
+          "Not taxable income"
+        ]
+      }
+    },
+    {
+      "text": "Wrong form? Ask the issuer",
+      "visual_intent": "fix",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Wrong Form 1099-K",
+          "Contact the issuer",
+          "Corrected form"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Copies arrive by January 31",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "Jan 31",
+        "label": "Form 1099-K copies due to you"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/form-1099-k-faqs-general-information",
+      "title": "IRS (reviewed Nov 24, 2026): Form 1099-K FAQs - General information",
+      "supports": "TPSOs are required to report when total gross payments for goods or services exceed $20,000 and there are more than 200 transactions for a payee; the One, Big, Beautiful Bill retroactively reinstated the reporting threshold in effect prior to the passage of the American Rescue Plan Act of 2021; there is no threshold amount that must be met to receive a Form 1099-K for payment card transactions; your state may have a lower reporting threshold for TPSOs; all income, no matter the amount, is taxable unless the tax law says it isn't.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.irs.gov/businesses/understanding-your-form-1099-k",
+      "title": "IRS (reviewed Nov 17, 2026): Understanding your Form 1099-K",
+      "supports": "Payment apps and online marketplaces send a Form 1099-K if your payments exceed $20,000 in more than 200 transactions, and may send you a Form 1099-K with lower amounts and/or transactions; you'll get a Form 1099-K from your payment card processor no matter how many payments you got or how much they were for; if you receive payments for selling goods or services, you must report all income; personal payments should not be reported on a Form 1099-K and aren't taxable income; they must send a copy to you by January 31.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.irs.gov/businesses/what-to-do-with-form-1099-k",
+      "title": "IRS (reviewed Nov 23, 2026): What to do with Form 1099-K",
+      "supports": "Even if you don't get a Form 1099-K, if you received payments for goods, services or property, you must report your income; a loss on the sale of a personal item can't be deducted from your taxes; request a corrected form from the issuer; don't contact the IRS, we can't correct your Form 1099-K.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://kpmg.com/us/en/taxnewsflash/news/2025/10/tnf-irs-issues-revised-faqs-on-form-1099-k-reflecting-changes-to-reporting-thresholds-enacted-by-obbba.html",
+      "title": "KPMG TaxNewsFlash (Oct 23, 2025): IRS issues revised FAQs on Form 1099-K reflecting OBBBA thresholds",
+      "supports": "OBBBA retroactively reinstated $20,000 and 200 transactions reporting thresholds for filing Form 1099-K; the revised FAQs in Fact Sheet 2025-8 supersede FAQs posted in Fact Sheet 2024-3.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "form 1099-k threshold"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-biz-20261212-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Forms arrive by January 31 and sellers saw three different thresholds announced since 2021; many Shorts still quote $600 or $5,000. Ours gives the reinstated $20,000 / 200 rule plus the card and report-all-income caveats from the IRS.",
+    "hook": "Payment apps don't have to send a Form 1099-K unless you top $20,000 and 200 transactions.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '1099-K: $20,000 and 200 transactions'",
+    "cta": "Follow DAAS Business for tax rules that keep your side hustle clean.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a number title tests whether a myth-correction opening lifts stayed-to-watch on Business.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

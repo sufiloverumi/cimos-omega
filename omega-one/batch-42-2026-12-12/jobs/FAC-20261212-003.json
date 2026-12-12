@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261212-003",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Evergreen Trees Stay Green All Winter Long",
+  "title_candidates": [
+    "Why Evergreen Trees Stay Green All Winter Long",
+    "How Evergreen Trees Survive Winter Without Dropping Needles",
+    "Evergreen Trees Do Shed Their Needles, Just Slowly"
+  ],
+  "description": "Evergreen trees in winter: conifer needles usually last three to five years, so evergreens do shed, just slowly. A waxy coating, closed stomata, resin that acts like antifreeze and a thin rolled shape keep needles alive while roots sit in frozen soil. Sources: Michigan State University Extension; MPR News; Maryland DNR; Mental Floss. Question for you: is your holiday tree a fir, a spruce or a pine?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Trees",
+    "#Shorts"
+  ],
+  "tags": [
+    "evergreen trees winter",
+    "why evergreens stay green",
+    "conifer needles",
+    "pine needles",
+    "tree science"
+  ],
+  "script": "Conifer needles usually stay on the tree for three to five years. So evergreens do shed, just not all at once; only the older needles fall each year. What keeps the rest alive? First, a waxy layer coats each needle and cuts water loss. That matters because the roots sit in frozen soil and can't replace lost water. Second, needles close their stomata, the tiny openings that let water escape. Third, resin in the needles acts like an antifreeze. The shape helps too: long, thin, tightly rolled leaves conserve water. Many also turn darker in winter. The real danger comes in March or April, when warm sun opens the needles while the roots stay frozen. So each conifer needle stays on the tree for three to five years. Follow DAAS Facts for the science of winter.",
+  "scenes": [
+    {
+      "text": "Conifer needles last 3 to 5 years",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "3-5 years",
+        "label": "typical life of a conifer needle"
+      }
+    },
+    {
+      "text": "Evergreens shed, just slowly",
+      "visual_intent": "shed",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Deciduous",
+          "points": [
+            "drop all leaves in autumn"
+          ]
+        },
+        "right": {
+          "title": "Evergreen",
+          "points": [
+            "drop older needles each year"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Waxy layer cuts water loss",
+      "visual_intent": "wax",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Waxy layer",
+          "Less water lost",
+          "Needle survives"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Frozen roots can't refill water",
+      "visual_intent": "roots",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Needles",
+          "points": [
+            "still lose water"
+          ]
+        },
+        "right": {
+          "title": "Roots",
+          "points": [
+            "locked in frozen soil"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Closed stomata, resin antifreeze",
+      "visual_intent": "defenses",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Waxy coating",
+          "Closed stomata",
+          "Resin acts as antifreeze",
+          "Thin, rolled shape"
+        ]
+      }
+    },
+    {
+      "text": "Danger: March and April sun",
+      "visual_intent": "winter burn",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Winter: dormant, roots frozen",
+          "March or April: sun opens needles, roots still frozen"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Each needle: 3 to 5 years",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "3-5",
+        "label": "years on the branch"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.canr.msu.edu/news/trees_avoid_damage_from_freezing_temperatures_part_1",
+      "title": "Michigan State University Extension (Oct 30, 2014): Trees avoid damage from freezing temperatures, Part 1",
+      "supports": "Conifers needles are typically retained for 3-5 years and lose only the older needles annually; needles are covered in a waxy layer that helps reduce water loss throughout the year; conifers close their stomata, the small openings that allow water to evaporate; the resin content of the needles acts as an antifreeze, further preventing the needles from freezing; the roots are surrounded by frozen soil and cannot replace the water being released; this usually occurs in March or April, when the sun begins to produce warm temperatures.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.mprnews.org/story/2015/06/01/how-evergreen-trees-stay-green",
+      "title": "MPR News (Jun 1, 2015): Here's how evergreen trees stay green all year",
+      "supports": "Evergreens do lose their needles, just not all at once; evergreens usually keep their needles for two to three years; the strong, waxy coatings and shape of conifer needles make them resistant to cold; a lot of their winter state has to do with the roots being locked up in the frozen ground.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://news.maryland.gov/dnr/2023/01/05/native-plant-profile-evergreens/",
+      "title": "Maryland Department of Natural Resources (Jan 5, 2023): Native Plant Profile - Evergreens",
+      "supports": "Pine needles can last up to three or four years; pines have a waxy coating that allows them to better retain water; evergreens lose leaves throughout the year as opposed to just during autumn; many evergreen leaves also turn darker in color during the winter to enable the plant to mitigate water loss problems.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.mentalfloss.com/science/ecology/why-do-some-trees-keep-their-leaves-winter",
+      "title": "Mental Floss (Dec 23, 2015): Why Do Some Trees Keep Their Leaves in Winter?",
+      "supports": "Evergreen trees lose their leaves throughout the year a little bit at a time; they have very strong leaves rolled up tight, like long, thin needles, and this shape allows the evergreens to conserve water; evergreen needles have a very waxy coating that helps save water during summer and winter.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "evergreen trees winter"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-fac-20261212-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Christmas-tree season; most 'why evergreens stay green' videos claim they never drop needles. Ours opens on the three-to-five-year needle life and names four defenses from extension sources.",
+    "hook": "Conifer needles usually stay on the tree for three to five years.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Conifer needles last 3 to 5 years'",
+    "cta": "Follow DAAS Facts for the science of winter.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Facts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 76.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

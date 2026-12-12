@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261212-003",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Why Employers Pay FUTA Tax and Workers Never Do",
+  "title_candidates": [
+    "Why Employers Pay FUTA Tax and Workers Never Do",
+    "FUTA Tax Explained for Small Business Employers",
+    "Form 940 and the Federal Unemployment Tax for Employers"
+  ],
+  "description": "FUTA tax: employers pay a 6% federal unemployment tax on the first $7,000 of each worker's wages, usually 0.6% after the 5.4% state credit. Who must file Form 940, credit reduction states, and the January 31 / February 10 due dates. Sources: IRS Topic 759; IRS FUTA credit reduction; QuickBooks. Question for you: did you know employees never pay FUTA?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Payroll",
+    "#SmallBusinessTaxes",
+    "#Shorts"
+  ],
+  "tags": [
+    "futa tax",
+    "form 940",
+    "federal unemployment tax",
+    "payroll taxes",
+    "small business employer"
+  ],
+  "script": "Employers pay a 6% federal unemployment tax on the first $7,000 of each worker's wages. That's FUTA, reported on Form 940; only employers pay it. Pay your state unemployment tax on time, and you can usually claim a credit of up to 5.4%, leaving an effective rate of 0.6%. In a credit reduction state, one that hasn't repaid federal unemployment loans, that credit shrinks by 0.3% in the first year, so the rate becomes 0.9%. You must file if you paid $1,500 or more in wages in any calendar quarter, or had an employee in 20 or more different weeks. Form 940 is due January 31, or February 10 if every deposit was on time. So budget for that federal unemployment tax on each worker's first $7,000 of wages. Follow DAAS Business for payroll rules in plain English.",
+  "scenes": [
+    {
+      "text": "FUTA: 6% on the first $7,000",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$7,000",
+        "label": "FUTA wage base per employee per year"
+      }
+    },
+    {
+      "text": "Employer pays, not the worker",
+      "visual_intent": "who pays",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Employer",
+          "points": [
+            "pays FUTA on Form 940"
+          ]
+        },
+        "right": {
+          "title": "Employee",
+          "points": [
+            "nothing withheld"
+          ]
+        }
+      }
+    },
+    {
+      "text": "5.4% credit leaves 0.6%",
+      "visual_intent": "credit",
+      "visual": {
+        "kind": "bars",
+        "title": "FUTA rate",
+        "items": [
+          [
+            "Gross rate",
+            6.0
+          ],
+          [
+            "After 5.4% credit",
+            0.6
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Credit reduction state: 0.9%",
+      "visual_intent": "reduction",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "State owes federal loans",
+          "Credit cut 0.3%",
+          "Effective rate 0.9%"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Who must file Form 940",
+      "visual_intent": "test",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "$1,500 wages in any quarter",
+          "Or an employee in 20 weeks"
+        ]
+      }
+    },
+    {
+      "text": "Due January 31, or February 10",
+      "visual_intent": "deadline",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "January 31: Form 940 due",
+          "February 10: if all deposits were on time"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Budget for the first $7,000",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "6%",
+        "label": "federal unemployment tax rate"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/taxtopics/tc759",
+      "title": "IRS Topic no. 759 (reviewed Nov 9, 2026): Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return - filing and deposit requirements",
+      "supports": "The FUTA tax rate is 6.0%; the tax applies to the first $7,000 you paid to each employee as wages during the year; you may receive a credit of up to 5.4% of FUTA taxable wages when you file your Form 940; if you're entitled to the maximum 5.4% credit, the FUTA tax rate after credit is 0.6%; you must file if you paid wages of $1,500 or more to employees in any calendar quarter, or had one or more employees for at least some part of a day in any 20 or more different weeks; the due date for filing the Form 940 is January 31, but if you deposited all FUTA tax when due, you have until February 10 to file; if your FUTA tax liability is more than $500 for the calendar year, you must deposit at least one quarterly payment.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/futa-credit-reduction",
+      "title": "IRS (reviewed Sep 8, 2026): FUTA credit reduction",
+      "supports": "A state is a credit reduction state if it has taken loans from the federal government to meet its unemployment benefit liabilities and has not repaid them in the allowable time frame; the reduction schedule is 0.3% for the first year the state is a credit reduction state, with an additional 0.3% for each later year; a 0.3% reduction takes the credit from 5.4% to 5.1%, for an effective FUTA rate of 0.9%.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://quickbooks.intuit.com/r/taxes/what-is-futa/",
+      "title": "QuickBooks: What is FUTA tax? Rates, who pays, and how to calculate",
+      "supports": "The FUTA tax rate is 6% on the first $7,000 of an employee's wages; the rate can be as low as 0.6% if you pay state unemployment taxes; only the employer pays FUTA taxes, and it is not withheld from employee wages.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "futa tax"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-biz-20261212-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Form 940 is due January 31, seven weeks out; most payroll Shorts skip FUTA entirely or confuse it with state tax. Ours gives the 6% gross, 0.6% net and 0.9% credit-reduction math from the IRS pages.",
+    "hook": "Employers pay a 6% federal unemployment tax on the first $7,000 of each worker's wages.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'FUTA: 6% on the first $7,000'",
+    "cta": "Follow DAAS Business for payroll rules in plain English.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

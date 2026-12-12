@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261212-004",
+  "channel_key": "DAAS-TECH",
+  "title": "Is Motion Smoothing Ruining Movies on Your New TV?",
+  "title_candidates": [
+    "Is Motion Smoothing Ruining Movies on Your New TV?",
+    "Motion Smoothing and the Soap Opera Effect Explained",
+    "Motion Smoothing: Turn It Off With Filmmaker Mode"
+  ],
+  "description": "Motion smoothing inserts invented frames between a film's 24 frames per second, causing the Soap Opera Effect. Each brand names it differently (TruMotion, Auto Motion Plus, MotionFlow, Smooth Motion Effect), and the UHD Alliance's Filmmaker Mode turns it off. Sources: Digital Trends; TechCrunch; Popular Science. Question for you: did your new TV come with motion smoothing switched on?",
+  "hashtags": [
+    "#DAASTech",
+    "#TVSettings",
+    "#HomeTheater",
+    "#Shorts"
+  ],
+  "tags": [
+    "motion smoothing",
+    "soap opera effect",
+    "filmmaker mode",
+    "tv picture settings",
+    "turn off motion smoothing"
+  ],
+  "script": "Motion smoothing costs movies their intended look by faking extra frames. Films are recorded at 24 frames per second, while TVs moved from 60Hz to 120Hz panels. To fill the gap, motion smoothing inserts images between the real frames. The result has a name: the Soap Opera Effect. Every brand hides it under its own label. LG calls it TruMotion, Samsung Auto Motion Plus, Sony MotionFlow, and Vizio Smooth Motion Effect. The fix came from the UHD Alliance, a group of studios, filmmakers and TV makers: Filmmaker Mode. It turns off motion smoothing, noise reduction and sharpening, and shows the intended aspect ratio and frame rate. TVs must offer a remote button or an automatic switch. Open your picture settings and pick Filmmaker Mode tonight. Follow DAAS Tech for settings worth changing.",
+  "scenes": [
+    {
+      "text": "Motion smoothing fakes frames",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Real frames",
+          "points": [
+            "what was filmed"
+          ]
+        },
+        "right": {
+          "title": "Inserted frames",
+          "points": [
+            "invented by the TV"
+          ]
+        }
+      }
+    },
+    {
+      "text": "24 fps film, 120Hz TVs",
+      "visual_intent": "gap",
+      "visual": {
+        "kind": "bars",
+        "title": "Frames vs refresh",
+        "items": [
+          [
+            "Film (fps)",
+            24
+          ],
+          [
+            "Older TV (Hz)",
+            60
+          ],
+          [
+            "Modern TV (Hz)",
+            120
+          ]
+        ],
+        "unit": "",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Inserted images fill the gap",
+      "visual_intent": "mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Real frame",
+          "Inserted image",
+          "Real frame"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The Soap Opera Effect",
+      "visual_intent": "name",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Intended",
+          "points": [
+            "film look"
+          ]
+        },
+        "right": {
+          "title": "Smoothed",
+          "points": [
+            "soap opera look"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Same feature, many names",
+      "visual_intent": "brands",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "LG: TruMotion",
+          "Samsung: Auto Motion Plus",
+          "Sony: MotionFlow",
+          "Vizio: Smooth Motion Effect"
+        ]
+      }
+    },
+    {
+      "text": "Filmmaker Mode turns it off",
+      "visual_intent": "fix",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No motion smoothing",
+          "No noise reduction or sharpening",
+          "Intended aspect ratio and frame rate"
+        ]
+      }
+    },
+    {
+      "text": "Pick Filmmaker Mode tonight",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Picture settings",
+          "Filmmaker Mode",
+          "Watch"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.digitaltrends.com/home-theater/what-is-the-soap-opera-effect-in-tvs-and-how-to-turn-it-off/",
+      "title": "Digital Trends (updated Jan 10, 2025): What is the Soap Opera Effect? How to stop motion smoothing on your TV",
+      "supports": "Motion smoothing fakes a higher frame rate by inserting images in between the actual frames; films are recorded at 24 frames per second; TVs moved from the native 60Hz refresh rate used in older TVs to more modern 120Hz panels; hence the name, the Soap Opera Effect; LG calls it TruMotion, Samsung calls it Auto Motion Plus, Sony calls it MotionFlow, Vizio calls it Smooth Motion Effect.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://techcrunch.com/2019/08/29/filmmaker-mode-will-automatically-turn-off-all-the-dumb-motion-smoothing-and-noise-reduction-on-new-tvs/",
+      "title": "TechCrunch (Aug 29, 2019): Filmmaker Mode will automatically turn off motion smoothing and noise reduction on new TVs",
+      "supports": "The UHD Alliance created Filmmaker Mode; it turns off all motion-smoothing effects, turns off noise reduction, sharpening and other after-the-fact processing, and displays the media in its intended aspect ratio and frame rate; it can be enabled manually via a button on the remote, or automatically when a video's metadata says so.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.popsci.com/story/technology/filmmaker-mode-tv-settings/",
+      "title": "Popular Science: Your next TV could have a new mode that eradicates the 'soap opera effect'",
+      "supports": "The UHD Alliance is an industry group that pulls members from movie studios, creative guilds and display manufacturers; companies are required to offer either a dedicated button on the TV's remote or an automated function; the mode sets the TV's color to an industry standard whitepoint.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "motion smoothing"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-tec-20261212-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Millions of new TVs get unboxed this month with smoothing on by default; most Shorts give one brand's menu path. Ours names the mechanism, every major brand's label and the one-button Filmmaker Mode fix.",
+    "hook": "Motion smoothing costs movies their intended look by faking extra frames.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Motion smoothing fakes frames'",
+    "cta": "Follow DAAS Tech for settings worth changing.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a question title tests whether a cost-of-default opening lifts stayed-to-watch on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Why Evergreen Trees Stay Green All Winter Long",
+      "title_candidates": [
+        "Why Evergreen Trees Stay Green All Winter Long",
+        "How Evergreen Trees Survive Winter Without Dropping Needles",
+        "Evergreen Trees Do Shed Their Needles, Just Slowly"
+      ],
+      "script": "Conifer needles usually stay on the tree for three to five years. So evergreens do shed, just not all at once; only the older needles fall each year. What keeps the rest alive? First, a waxy layer coats each needle and cuts water loss. That matters because the roots sit in frozen soil and can't replace lost water. Second, needles close their stomata, the tiny openings that let water escape. Third, resin in the needles acts like an antifreeze. The shape helps too: long, thin, tightly rolled leaves conserve water. Many also turn darker in winter. The real danger comes in March or April, when warm sun opens the needles while the roots stay frozen. So each conifer needle stays on the tree for three to five years. Follow DAAS Facts for the science of winter.",
+      "scenes": [
+        {
+          "text": "Conifer needles last 3 to 5 years",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "3-5 years",
+            "label": "typical life of a conifer needle"
+          }
+        },
+        {
+          "text": "Evergreens shed, just slowly",
+          "visual_intent": "shed",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Deciduous",
+              "points": [
+                "drop all leaves in autumn"
+              ]
+            },
+            "right": {
+              "title": "Evergreen",
+              "points": [
+                "drop older needles each year"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Waxy layer cuts water loss",
+          "visual_intent": "wax",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Waxy layer",
+              "Less water lost",
+              "Needle survives"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Frozen roots can't refill water",
+          "visual_intent": "roots",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Needles",
+              "points": [
+                "still lose water"
+              ]
+            },
+            "right": {
+              "title": "Roots",
+              "points": [
+                "locked in frozen soil"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Closed stomata, resin antifreeze",
+          "visual_intent": "defenses",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Waxy coating",
+              "Closed stomata",
+              "Resin acts as antifreeze",
+              "Thin, rolled shape"
+            ]
+          }
+        },
+        {
+          "text": "Danger: March and April sun",
+          "visual_intent": "winter burn",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Winter: dormant, roots frozen",
+              "March or April: sun opens needles, roots still frozen"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Each needle: 3 to 5 years",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "3-5",
+            "label": "years on the branch"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.canr.msu.edu/news/trees_avoid_damage_from_freezing_temperatures_part_1",
+          "title": "Michigan State University Extension (Oct 30, 2014): Trees avoid damage from freezing temperatures, Part 1",
+          "supports": "Conifers needles are typically retained for 3-5 years and lose only the older needles annually; needles are covered in a waxy layer that helps reduce water loss throughout the year; conifers close their stomata, the small openings that allow water to evaporate; the resin content of the needles acts as an antifreeze, further preventing the needles from freezing; the roots are surrounded by frozen soil and cannot replace the water being released; this usually occurs in March or April, when the sun begins to produce warm temperatures.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.mprnews.org/story/2015/06/01/how-evergreen-trees-stay-green",
+          "title": "MPR News (Jun 1, 2015): Here's how evergreen trees stay green all year",
+          "supports": "Evergreens do lose their needles, just not all at once; evergreens usually keep their needles for two to three years; the strong, waxy coatings and shape of conifer needles make them resistant to cold; a lot of their winter state has to do with the roots being locked up in the frozen ground.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://news.maryland.gov/dnr/2023/01/05/native-plant-profile-evergreens/",
+          "title": "Maryland Department of Natural Resources (Jan 5, 2023): Native Plant Profile - Evergreens",
+          "supports": "Pine needles can last up to three or four years; pines have a waxy coating that allows them to better retain water; evergreens lose leaves throughout the year as opposed to just during autumn; many evergreen leaves also turn darker in color during the winter to enable the plant to mitigate water loss problems.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.mentalfloss.com/science/ecology/why-do-some-trees-keep-their-leaves-winter",
+          "title": "Mental Floss (Dec 23, 2015): Why Do Some Trees Keep Their Leaves in Winter?",
+          "supports": "Evergreen trees lose their leaves throughout the year a little bit at a time; they have very strong leaves rolled up tight, like long, thin needles, and this shape allows the evergreens to conserve water; evergreen needles have a very waxy coating that helps save water during summer and winter.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "evergreen trees winter",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Trees",
+        "#Shorts"
+      ],
+      "tags": [
+        "evergreen trees winter",
+        "why evergreens stay green",
+        "conifer needles",
+        "pine needles",
+        "tree science"
+      ],
+      "description": "Evergreen trees in winter: conifer needles usually last three to five years, so evergreens do shed, just slowly. A waxy coating, closed stomata, resin that acts like antifreeze and a thin rolled shape keep needles alive while roots sit in frozen soil. Sources: Michigan State University Extension; MPR News; Maryland DNR; Mental Floss. Question for you: is your holiday tree a fir, a spruce or a pine?",
+      "factors": [
+        80,
+        78,
+        74,
+        74,
+        80,
+        70,
+        84
+      ],
+      "rationale": "Christmas-tree season; most 'why evergreens stay green' videos claim they never drop needles. Ours opens on the three-to-five-year needle life and names four defenses from extension sources.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Facts."
+    },
+    {
+      "n": 4,
+      "title": "Will Your Tongue Really Stick to a Frozen Pole?",
+      "title_candidates": [
+        "Will Your Tongue Really Stick to a Frozen Pole?",
+        "Why a Tongue Sticks to a Frozen Metal Pole",
+        "Tongue Stuck to a Frozen Pole: The Science and the Fix"
+      ],
+      "script": "Lick a frozen metal pole, and you risk tearing skin off your tongue. It's the famous triple dog dare from A Christmas Story, and it's real. Metal conducts heat up to 400 times better than your tongue, a Cornell chemist told Live Science. So the pole pulls heat away faster than your blood can replace it. Your saliva, about 99.5 percent water, freezes into tiny pores on both surfaces and glues them together. Norwegian researchers found 113 documented cases dating back to 1845. In tests on pig tongues, tissue tore away in more than half the trials, and the danger zone ran from 23 down to 5 degrees Fahrenheit. If it happens, don't pull: pour warm water over the spot, or breathe on it slowly. Follow DAAS Facts for the science behind winter dares.",
+      "scenes": [
+        {
+          "text": "Frozen pole? Your tongue can tear",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Frozen metal",
+              "Wet tongue",
+              "Skin can tear"
+            ]
+          }
+        },
+        {
+          "text": "The Christmas Story dare is real",
+          "visual_intent": "dare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Movie",
+              "points": [
+                "triple dog dare"
+              ]
+            },
+            "right": {
+              "title": "Science",
+              "points": [
+                "it really happens"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Metal: up to 400x better conductor",
+          "visual_intent": "conduction",
+          "visual": {
+            "kind": "number",
+            "value": "400x",
+            "label": "metal vs tongue heat conduction"
+          }
+        },
+        {
+          "text": "Saliva freezes into tiny pores",
+          "visual_intent": "freeze",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Heat drains into metal",
+              "Saliva freezes",
+              "Tongue glued to pole"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Pig tongues tore in over half",
+          "visual_intent": "tests",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Pig tongues tested",
+              "Tissue tore in over half"
+            ]
+          }
+        },
+        {
+          "text": "113 cases since 1845",
+          "visual_intent": "research",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1845: earliest documented case",
+              "Today: 113 cases; 23 F to 5 F danger zone"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Don't pull: warm water",
+          "visual_intent": "fix",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Don't pull",
+              "Pour warm water",
+              "Tongue comes free"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html",
+          "title": "Live Science: Will Your Tongue Really Stick to a Frozen Flagpole?",
+          "supports": "The metal is a much better conductor than your tongue (up to 400 times more powerful), said Cornell chemist Frank J. DiSalvo; the metal takes heat faster than your body can replenish it; water freezes inside tiny pores and surface irregularities on your tongue and the pole; pulling will remove a piece of your tongue; pour warm water on the area where the tongue meets the pole, and the tongue should come free.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843",
+          "title": "Gizmodo / TodayIFoundOut (Jan 6, 2015): How Your Tongue Actually Can Stick to Cold Metal",
+          "supports": "In the famous scene in the movie A Christmas Story, a kid triple dog dares another kid; metal is a great conductor of heat, with wood being 150 times less conductive than stainless steel; materials that are less ideal conductors of heat won't provide this same rapid effect; saliva is about 99.5 percent water and freezes when below freezing; do not pull or tug; pour warm water over where the tongue meets the pole, or try breathing hot breaths onto the area.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.discovermagazine.com/experiments-reveal-the-real-danger-of-tundra-tongue-tongues-frozen-to-metal-48778",
+          "title": "Discover Magazine (Mar 5, 2026): Experiments Reveal the Real Danger of Tundra Tongue",
+          "supports": "Norwegian researchers documented 113 cases dating back as far as 1845; they obtained 84 tongues from a slaughterhouse and pieces of tissue tore away in more than half of the tests; the danger zone was between 23 F (-5 C) and 5 F (-15 C); don't pull your tongue off too fast; warm the metal slowly, either by breathing on it or pouring warm water over the area.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "tongue stick to frozen pole",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Winter",
+        "#Shorts"
+      ],
+      "tags": [
+        "tongue stick to frozen pole",
+        "a christmas story tongue",
+        "why tongue sticks to metal",
+        "winter science",
+        "heat conduction"
+      ],
+      "description": "Tongue stick to a frozen pole? Yes: metal pulls heat away up to 400 times faster than your tongue, saliva freezes into tiny pores, and pulling can tear tissue. Researchers found 113 cases since 1845 and a danger zone of 23 to 5 F. The fix: warm water, not pulling. Sources: Live Science; Gizmodo / TodayIFoundOut; Discover Magazine. Question for you: did anyone ever dare you to try it?",
+      "factors": [
+        80,
+        80,
+        72,
+        74,
+        80,
+        70,
+        84
+      ],
+      "rationale": "A Christmas Story airs all month; most clips just say 'don't do it'. Ours gives the conduction mechanism, the 2026 Norwegian case count and the warm-water fix.",
+      "hypothesis": "A stakes hook with a question title tests whether a risk opening lifts stayed-to-watch on Facts."
+    }
+  ]
+}
