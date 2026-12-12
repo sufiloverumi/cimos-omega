@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-12T02:31:33Z (deterministic, from omega-ledger). Verified publications to date: **109**.
+Generated 2026-12-12T02:31:37Z (deterministic, from omega-ledger). Verified publications to date: **109**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
@@ -10,12 +10,12 @@ Generated 2026-12-12T02:31:33Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 18 | 5 | 6 | Mon Dec 14 03:00 PT | 0 | 1 | 1333 |
-| DAAS-TECH | 18 | 4 | 5 | Sun Dec 13 18:00 PT | 0 | 2 | 486 |
-| DAAS-FINANCE | 17 | 4 | 5 | Sun Dec 13 09:00 PT | 0 | 3 | 1246 |
-| DAAS-BUSINESS | 19 | 5 | 5 | Sun Dec 13 22:00 PT | 0 | 1 | 297 |
+| DAAS-LUXURY | 18 | 5 | 6 | Mon Dec 14 03:00 PT | 0 | 1 | 1371 |
+| DAAS-TECH | 18 | 4 | 5 | Sun Dec 13 18:00 PT | 0 | 2 | 562 |
+| DAAS-FINANCE | 17 | 4 | 5 | Sun Dec 13 09:00 PT | 0 | 3 | 1254 |
+| DAAS-BUSINESS | 19 | 5 | 5 | Sun Dec 13 22:00 PT | 0 | 1 | 306 |
 | MONEY-SYSTEMS | 19 | 5 | 5 | Mon Dec 14 00:00 PT | 0 | 1 | 186 |
-| DAAS-FACTS | 18 | 5 | 6 | Mon Dec 14 01:00 PT | 0 | 1 | 1907 |
+| DAAS-FACTS | 18 | 5 | 6 | Mon Dec 14 01:00 PT | 0 | 1 | 2715 |
 
 ## Published in the last 24 h
 - Thu Dec 10 21:00 PT DAAS-FINANCE FIN-20261207-001: https://www.youtube.com/watch?v=s6PiojQMmc8
@@ -45,4 +45,4 @@ Generated 2026-12-12T02:31:33Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-11T09:18:21Z
+- Public metrics updated: 2026-12-12T02:31:36Z
