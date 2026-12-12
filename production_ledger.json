@@ -1040,6 +1040,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "48080916389"
+    },
+    "TEC-20261209-001": {
+      "at": "2026-12-12T18:09:07Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "49008060697"
     }
   },
   "ops_requests": {
@@ -7194,6 +7201,30 @@
       "stage": "DELIVERED",
       "title": "USB-C Is Now the Law in the EU, Laptops Included",
       "verified_sha256": "03af8ba64b5ba6d0561a94bccadefbd32446dbf7de3e52569606a181e15c58a6"
+    },
+    "TEC-20261209-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 24ca005d851e0b3b9a775fec7953f01f627f10d3bdcfa8d016813f2519e1ce02",
+      "approved_at": "2026-12-12T18:09:04.077809+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "19608d2c13dea035138698beca42e42f1d527e55493043e709f5eba81eeb8c46",
+      "bytes": 3691572,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "49008060697",
+      "delivered_at": "2026-12-12T18:09:07Z",
+      "description": "Noise canceling headphones explained: microphones sample outside sound, a processor plays the same wave flipped 180 degrees, and the two cancel. It works best on steady hum below about 1 kHz; sudden sounds and voices need the passive seal. Sources: Built In; BBC Science Focus; Sonos. Question for you: what noise do you most want your headphones to block?\n\n#DAASTech #NoiseCanceling #Headphones #Shorts",
+      "duration_s": 51.2,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261209-001/19608d2c13de/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261209-001/19608d2c13de/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-49008060697",
+      "stage": "DELIVERED",
+      "title": "Noise Canceling Headphones: Why Hum Fades but Voices Don't",
+      "verified_sha256": "19608d2c13dea035138698beca42e42f1d527e55493043e709f5eba81eeb8c46"
     }
   },
   "requests": {
