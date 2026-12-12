@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261212-005",
+  "channel_key": "DAAS-FINANCE",
+  "title": "HSA Contribution Limits for 2027 Explained",
+  "title_candidates": [
+    "HSA Contribution Limits for 2027 Explained",
+    "HSA Limits 2027: $4,500 Self-Only, $9,000 Family",
+    "HSA Contribution Rules for Next Year"
+  ],
+  "description": "HSA limits 2027: $4,500 for self-only and $9,000 for family coverage (IRS Rev. Proc. 2026-24), plus a $1,000 catch-up at 55+, and the HDHP deductible and out-of-pocket thresholds you need to qualify. Sources: IRS Rev. Proc. 2026-24; Journal of Accountancy. Question for you: will you change your payroll HSA amount for 2027? Education only, not investment advice.",
+  "hashtags": [
+    "#DAASFinance",
+    "#HSA",
+    "#PersonalFinance",
+    "#Shorts"
+  ],
+  "tags": [
+    "hsa limits 2027",
+    "hsa contribution limit",
+    "health savings account",
+    "hdhp deductible 2027",
+    "hsa catch-up"
+  ],
+  "script": "In 2027, you can put up to $4,500 into an HSA with self-only coverage. Family coverage allows $9,000. Those are the IRS limits from Revenue Procedure 2026-24, up $100 and $250 from 2026. If you're 55 or older, you can add a $1,000 catch-up contribution, which is set by statute and doesn't rise with inflation. To contribute at all, you need a high deductible health plan. In 2027, that means a deductible of at least $1,750 for self-only or $3,500 for family coverage, and out-of-pocket maximums no higher than $8,700 or $17,400. If your employer takes HSA contributions from payroll, update your election before January so the new limit is used. This is education, not advice. Which 2027 HSA limit applies to your coverage? Follow DAAS Finance for rules with sources.",
+  "scenes": [
+    {
+      "text": "2027 HSA: $4,500 self-only",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$4,500",
+        "label": "2027 HSA limit, self-only coverage"
+      }
+    },
+    {
+      "text": "Family coverage: $9,000",
+      "visual_intent": "family",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 HSA limits",
+        "items": [
+          [
+            "Self-only",
+            4500
+          ],
+          [
+            "Family",
+            9000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Up $100 and $250",
+      "visual_intent": "change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Self-only",
+          "points": [
+            "up $100"
+          ]
+        },
+        "right": {
+          "title": "Family",
+          "points": [
+            "up $250"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Age 55+: $1,000 catch-up",
+      "visual_intent": "catchup",
+      "visual": {
+        "kind": "number",
+        "value": "$1,000",
+        "label": "catch-up, set by statute"
+      }
+    },
+    {
+      "text": "You need an HDHP",
+      "visual_intent": "eligibility",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Deductible at least $1,750 / $3,500",
+          "Out-of-pocket max $8,700 / $17,400"
+        ]
+      }
+    },
+    {
+      "text": "Plan payroll before January",
+      "visual_intent": "plan",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "New limit",
+          "Adjust payroll",
+          "January"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "disclaimer",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRS Rev. Proc. 2026-24",
+          "Check your plan's coverage type"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+      "title": "IRS Rev. Proc. 2026-24: 2027 inflation-adjusted amounts for HSAs",
+      "supports": "For calendar year 2027, the annual limitation on deductions for an individual with self-only coverage under a high deductible health plan is $4,500; for family coverage, $9,000; a high deductible health plan has an annual deductible not less than $1,750 for self-only coverage or $3,500 for family coverage, and out-of-pocket expenses that do not exceed $8,700 for self-only coverage or $17,400 for family coverage.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.journalofaccountancy.com/news/2026/jun/hsa-inflation-adjusted-maximum-contribution-amounts-for-2027-announced/",
+      "title": "Journal of Accountancy (Jun 1, 2026): HSA inflation-adjusted maximum contribution amounts for 2027 announced",
+      "supports": "The self-only limit will be $4,500, a $100 increase from 2026; the family maximum contribution will be $9,000, which is $250 higher than the current limit; the $1,000 catch-up contribution for individuals age 55 or older is unchanged because it is set by statute; HDHP minimum deductible $1,750 self-only or $3,500 family; out-of-pocket maximum $8,700 self-only or $17,400 family.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "hsa limits 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-fin-20261212-005",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Payroll elections for 2027 take effect in January; many Shorts still quote 2026 limits. Ours gives the IRS 2027 numbers plus the HDHP thresholds that decide eligibility.",
+    "hook": "In 2027, you can put up to $4,500 into an HSA with self-only coverage.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '2027 HSA: $4,500 self-only'",
+    "cta": "Follow DAAS Finance for rules with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a number title and a question ending tests average percentage viewed on Finance.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "batch": "daas_batch_43",
+  "created": "2026-12-12",
+  "source_manifest": "original Claude scripts in omega-one/batch-43-2026-12-12/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261212-006",
+      "draft_id": "claude-batch43-biz-20261212-006",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Section 179 Deduction: Is Buying Equipment by Dec 31 Enough?",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.7,
+      "script_sha256": "ad38fa8ddd299963ec04c68e19bc528bea7f5c55a73c48b191d28a208b93df09",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261212-005",
+      "draft_id": "claude-batch43-fac-20261212-005",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Static Shocks Get Worse in Winter Homes",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "713c929616ddc3de6243847117ca2c7093baf3ef0076aa723aa04942e12ad7e2",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261212-005",
+      "draft_id": "claude-batch43-fin-20261212-005",
+      "channel_key": "DAAS-FINANCE",
+      "title": "HSA Contribution Limits for 2027 Explained",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "425faa1bb96e8e377b61b2c21cc82b0b2bffd370d2b9107ff8d849e82fd75143",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261212-005",
+      "draft_id": "claude-batch43-mon-20261212-005",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Store Return Policies and What the Law Actually Requires",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "da2763509cc6fa5600eaca5529bc0720436bb1e2fda4d5d7e18559d8acbd5055",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261212-005",
+      "draft_id": "claude-batch43-lux-20261212-005",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Parmigiano Reggiano Fire Brand and What It Proves",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "e3afeff2ccc5f12d4ede2b85eacbfb99bd4692c30632fb5c1fbd30223b4b9d12",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261212-005",
+      "draft_id": "claude-batch43-tec-20261212-005",
+      "channel_key": "DAAS-TECH",
+      "title": "Wi-Fi Seven Explained for Anyone Buying a New Router",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "493a368c5206d22f9509ea41a12b48090f42783b9fd4ead6413d249b0b979ebf",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261212-007",
+      "draft_id": "claude-batch43-biz-20261212-007",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Sales Tax Nexus Rules for Online Sellers After Wayfair",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "fa407caa72e50ce266e640af2344385719b15d1a9637288990f15929c10ec47b",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261212-006",
+      "draft_id": "claude-batch43-fac-20261212-006",
+      "channel_key": "DAAS-FACTS",
+      "title": "Road Salt Below 15 Degrees: Why It Barely Melts Ice",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "4460795ae5860bfd339462aee92afa17407a34e292f955f66a95fbf4e1361a1b",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261212-006",
+      "draft_id": "claude-batch43-fin-20261212-006",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Inherited IRA Ten Year Rule and Who Is Exempt From It",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "688e8f4597ecb7196ad7dc3fee30b676c0466320545608f540b943040e0cf076",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261212-006",
+      "draft_id": "claude-batch43-mon-20261212-006",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Payment App Scams: Why Your Money Is So Hard to Get Back",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "ec132cf8511b88aa749a09cf64c47b879c2931e24ec8e3542733ccc695377148",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261212-005",
+      "draft_id": "claude-batch43-biz-20261212-005",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Backup Withholding: Why Payers Keep 24% Without a W-9",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 75.9,
+      "script_sha256": "3951451deb77aae2058e63940a74820a489d21f640d64722a313884d6ec2cb32",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
