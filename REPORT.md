@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-13T00:45:02Z (deterministic, from omega-ledger). Verified publications to date: **113**.
+Generated 2026-12-13T00:45:08Z (deterministic, from omega-ledger). Verified publications to date: **113**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-101 (DAAS-FINANCE) due Sat Dec 12 09:00 PT: no YouTube ID after 2 h
@@ -22,12 +22,12 @@ Generated 2026-12-13T00:45:02Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 18 | 3 | 8 | Mon Dec 14 03:00 PT | 1 | 4 | 1454 |
-| DAAS-TECH | 18 | 3 | 8 | Sun Dec 13 18:00 PT | 1 | 4 | 698 |
-| DAAS-FINANCE | 17 | 2 | 8 | Sun Dec 13 09:00 PT | 2 | 6 | 1262 |
-| DAAS-BUSINESS | 20 | 3 | 8 | Sun Dec 13 22:00 PT | 1 | 4 | 309 |
+| DAAS-LUXURY | 18 | 3 | 8 | Mon Dec 14 03:00 PT | 1 | 4 | 1504 |
+| DAAS-TECH | 18 | 3 | 8 | Sun Dec 13 18:00 PT | 1 | 4 | 715 |
+| DAAS-FINANCE | 17 | 2 | 8 | Sun Dec 13 09:00 PT | 2 | 6 | 1266 |
+| DAAS-BUSINESS | 20 | 3 | 8 | Sun Dec 13 22:00 PT | 1 | 4 | 315 |
 | MONEY-SYSTEMS | 20 | 3 | 7 | Mon Dec 14 00:00 PT | 1 | 4 | 186 |
-| DAAS-FACTS | 20 | 3 | 7 | Mon Dec 14 01:00 PT | 1 | 4 | 2758 |
+| DAAS-FACTS | 20 | 3 | 7 | Mon Dec 14 01:00 PT | 1 | 4 | 2782 |
 
 ## Published in the last 24 h
 - Sat Dec 12 01:00 PT DAAS-FACTS FAC-20261203-101: https://www.youtube.com/watch?v=6LBHRDgYGzU
@@ -53,4 +53,4 @@ Generated 2026-12-13T00:45:02Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-12T18:09:37Z
+- Public metrics updated: 2026-12-13T00:45:05Z
