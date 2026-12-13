@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-13T07:35:42Z (deterministic, from omega-ledger). Verified publications to date: **114**.
+Generated 2026-12-13T07:35:45Z (deterministic, from omega-ledger). Verified publications to date: **114**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -20,6 +20,12 @@ Generated 2026-12-13T07:35:42Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-FINANCE: 3 free in next 48 h
 - EMPTY SLOTS DAAS-BUSINESS: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 1 free in next 48 h
+- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FACTS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
@@ -54,4 +60,4 @@ Generated 2026-12-13T07:35:42Z (deterministic, from omega-ledger). Verified publ
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-13T01:00:49Z
+- Public metrics updated: 2026-12-13T07:35:44Z
