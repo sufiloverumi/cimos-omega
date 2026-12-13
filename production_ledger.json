@@ -371,6 +371,13 @@
       "released": true,
       "run_id": "49046716077"
     },
+    "FAC-20261212-002": {
+      "at": "2026-12-13T00:40:54Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "49046716077"
+    },
     "FIN-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
       "blocking": [],
@@ -5170,6 +5177,30 @@
       "stage": "DELIVERED",
       "title": "Why Cranberries Float in Flooded Bogs at Harvest",
       "verified_sha256": "1ce1cfa619bb5bf6dc1802fef3bd39f7fdc768111e5735b511ed76eef2fb1fdb"
+    },
+    "FAC-20261212-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 60206a516be8b11c5a2bfbe27ad9fc4b1287e14822afc35624924964871dbf65",
+      "approved_at": "2026-12-13T00:40:50.717759+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "9cde68617c4d7a6eb1cd7995e2ad82988334874d618b7c34c2b6d4d4e0e33a27",
+      "bytes": 3820323,
+      "channel_key": "DAAS-FACTS",
+      "deliver_run_id": "49046716077",
+      "delivered_at": "2026-12-13T00:40:54Z",
+      "description": "Runny nose in cold weather: your nose warms and humidifies the air (inside it stays about 96 F), so below about 40 F it makes more fluid, and warm breath condenses on the cold tip. Sources: Smithsonian Magazine; NPR with Johns Hopkins Sinus Center; Mental Floss. Question for you: what's the coldest weather you've been out in?\n\n#DAASFacts #WinterScience #ScienceFacts #Shorts",
+      "duration_s": 53.97,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261212-002/9cde68617c4d/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261212-002/9cde68617c4d/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-49046716077",
+      "stage": "DELIVERED",
+      "title": "Runny Nose in Winter? It's Not Always a Cold",
+      "verified_sha256": "9cde68617c4d7a6eb1cd7995e2ad82988334874d618b7c34c2b6d4d4e0e33a27"
     },
     "FIN-20261120-001": {
       "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
