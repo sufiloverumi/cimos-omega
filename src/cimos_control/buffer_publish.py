@@ -258,9 +258,48 @@ def _requalify_missing(k: str, it: dict, deps: Deps, out: dict) -> None:
     it["requalified_from"] = it.pop("reason"); out["requalified"].append(k)
 
 
-def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) -> dict:
-    """Read-only lookups for every SUBMITTED/QUARANTINED-with-id item. SENT -> CONFIRMED; failed -> QUARANTINED; pending untouched."""
-    out = {"confirmed": [], "still_pending": [], "quarantined": [], "unknown": [], "requalified": []}
+RECONCILE_AHEAD = timedelta(hours=1)        # posts due later than this are not read yet (nothing can have happened)
+RECONCILE_WINDOW = timedelta(hours=72)      # posts due within this window are read every cycle
+STALE_RECHECK = timedelta(hours=24)         # older unresolved posts are read at most once a day
+
+
+def _lookup(deps: Deps, post_id: str, hint: str | None) -> dict:
+    owner = getattr(deps.get_post, "__self__", None)
+    if isinstance(owner, MultiKeyBuffer):
+        return deps.get_post(post_id, hint=hint)
+    return deps.get_post(post_id)
+
+
+def _read_due(it: dict, now: datetime, out: dict, k: str) -> bool:
+    """T36 Buffer request budget (2026-12-13: key slot 1 exhausted its quota, retry_after ~16 days). CONFIRMED items are
+    never read; a post due more than RECONCILE_AHEAD from now is not read (it cannot have been sent); a post due more
+    than RECONCILE_WINDOW ago that is still unresolved is read at most once per STALE_RECHECK. Items without a due time
+    (drafts) are always read. Skipping a read never changes state: the item stays as it is until a later cycle reads it."""
+    if not it.get("due_at"):
+        return True
+    try:
+        due = parse_utc(it["due_at"])
+    except (TypeError, ValueError):
+        return True
+    if due > now + RECONCILE_AHEAD:
+        out["not_due_yet"].append(k); return False
+    if due < now - RECONCILE_WINDOW:
+        last = it.get("checked_at")
+        try:
+            if last and parse_utc(last) > now - STALE_RECHECK:
+                out["stale_checked_recently"].append(k); return False
+        except (TypeError, ValueError):
+            pass
+        it["checked_at"] = iso(now)
+    return True
+
+
+def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None], now: datetime | None = None) -> dict:
+    """Read-only lookups for SUBMITTED/QUARANTINED-with-id items inside the read window (_read_due). SENT -> CONFIRMED;
+    failed -> QUARANTINED; pending untouched."""
+    now = now or datetime.now(UTC)
+    out = {"confirmed": [], "still_pending": [], "quarantined": [], "unknown": [], "requalified": [],
+           "not_due_yet": [], "stale_checked_recently": []}
     for k, it in ledger.get("items", {}).items():
         if it["state"] == pl.QUARANTINED and it.get("reason") == "BUFFER_STATUS_MISSING" and it.get("provider_post_id"):
             _requalify_missing(k, it, deps, out); continue
@@ -268,8 +307,10 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None]) 
             if it["state"] == pl.INTENT:
                 it["state"] = pl.QUARANTINED; it["reason"] = "INTENT_WITHOUT_POST_ID"; out["quarantined"].append(k)
             continue
+        if not _read_due(it, now, out, k):
+            continue
         try:
-            got = deps.get_post(it["provider_post_id"]) or {}
+            got = _lookup(deps, it["provider_post_id"], it.get("channel_key")) or {}
         except Exception as exc:
             if credential_suspect(exc):
                 out["credential_problem"] = True
@@ -400,9 +441,25 @@ class MultiKeyBuffer:
 
     def __init__(self, keys: list[str], raw: Callable[[str, str], dict]):
         self.keys = [k for k in keys if k]
-        self.raw = raw                                   # raw(query, key) -> data
         self.route: dict[str, str] = {}                  # org id / channel id -> key
         self.key_errors: list[dict] = []                 # discovery failures per key slot (no key material, ever)
+        self.requests: dict[int, int] = {}               # HTTP requests sent per key slot this process (T36)
+        self.rate_limited: set[str] = set()              # keys that answered HTTP 429: not called again this process
+        self.post_route: dict[str, str] = {}             # channel_key hint -> key that last owned a post of that channel
+        self._raw = raw
+        self.raw = self._counted
+
+    def _counted(self, q: str, k: str) -> dict:
+        slot = self.keys.index(k) + 1 if k in self.keys else 0
+        if k in self.rate_limited:
+            raise RuntimeError(f"BUFFER_KEY_RATE_LIMITED key_slot={slot} (HTTP 429 earlier this cycle; no request sent)")
+        self.requests[slot] = self.requests.get(slot, 0) + 1
+        try:
+            return self._raw(q, k)
+        except RuntimeError as exc:
+            if "status=429" in str(exc):
+                self.rate_limited.add(k)
+            raise
 
     def call(self, q: str) -> dict:
         if "GetOrganizations" in q:
@@ -436,10 +493,12 @@ class MultiKeyBuffer:
                 self.route[c["id"]] = key
         return data
 
-    def get_post(self, post_id: str) -> dict:
+    def get_post(self, post_id: str, hint: str | None = None) -> dict:
         q = f'query GetPost {{ post(input: {{ id: "{_esc(post_id)}" }}) {{ id text status externalLink channelId dueAt }} }}'
         errors = []
-        for k in self.keys:                              # read-only lookup: try each account until one owns the post
+        first = self.post_route.get(hint) if hint else None
+        order = ([first] if first in self.keys else []) + [k for k in self.keys if k != first]
+        for k in order:                                  # read-only lookup: owning account first, then each other account
             try:
                 got = self.raw(q, k).get("post") or {}
             except RuntimeError as exc:
@@ -447,6 +506,8 @@ class MultiKeyBuffer:
                     errors.append(str(exc)[:200])        # a clean GraphQL "not found" answers the question; anything else does not
                 continue
             if got:
+                if hint:
+                    self.post_route[hint] = k
                 return got
         if errors:                                       # an account could not answer: "not found" is unproven (2026-12-03:
             raise RuntimeError("BUFFER_POST_LOOKUP_INCOMPLETE " + " | ".join(errors))   # 14 live posts were marked MISSING)

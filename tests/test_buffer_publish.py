@@ -297,3 +297,84 @@ def test_missing_quarantine_is_requalified_only_from_its_own_post():
     assert it[1]["state"] == pl.SUBMITTED and it[1]["buffer_status"] == "SCHEDULED" and "reason" not in it[1]
     assert it[2]["state"] == pl.QUARANTINED and it[3]["state"] == pl.QUARANTINED and it[4]["state"] == pl.QUARANTINED
     assert out["requalified"] == ks[:2] and ks[3] in out["unknown"]
+
+
+# T36: Buffer request budget (key slot 1 exhausted its quota on 2026-12-13)
+def _sub(L, cid, pid, due_at=None):
+    k = pl.begin(L, channel_key="DAAS-FINANCE", content_id=cid, media_sha256=cid[-3:] * 21 + "a")
+    pl.mark_submitted(L, k, pid)
+    if due_at:
+        L["items"][k]["due_at"] = due_at
+    return k
+
+
+def test_reconcile_reads_only_the_window_and_stale_items_once_a_day():
+    now = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
+    L = {"items": {}}
+    future = _sub(L, "FIN-20261213-101", "Pf", bp.iso(now + timedelta(hours=5)))
+    soon = _sub(L, "FIN-20261213-102", "Ps", bp.iso(now + timedelta(minutes=30)))
+    recent = _sub(L, "FIN-20261213-103", "Pr", bp.iso(now - timedelta(hours=20)))
+    old = _sub(L, "FIN-20261213-104", "Po", bp.iso(now - timedelta(hours=100)))
+    draft = _sub(L, "FIN-20261213-105", "Pd")
+    reads = []
+    get = lambda p: reads.append(p) or {"status": "scheduled"}
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=get), lambda l: None, now=now)
+    assert sorted(reads) == ["Pd", "Po", "Pr", "Ps"] and out["not_due_yet"] == [future]
+    assert L["items"][old]["checked_at"] == bp.iso(now) and "checked_at" not in L["items"][recent]
+    assert L["items"][future]["state"] == pl.SUBMITTED          # skipping a read never changes state
+    reads.clear()
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=get), lambda l: None, now=now + timedelta(hours=3))
+    assert "Po" not in reads and out["stale_checked_recently"] == [old]
+    reads.clear()
+    bp.reconcile_scheduled(L, bp.Deps(get_post=get), lambda l: None, now=now + timedelta(hours=25))
+    assert "Po" in reads and "Pd" in reads
+
+
+def test_confirmed_items_are_never_read():
+    L = {"items": {}}; k = _sub(L, "FIN-20261213-106", "Pc"); pl.confirm(L, k, "Pc")
+    reads = []
+    bp.reconcile_scheduled(L, bp.Deps(get_post=lambda p: reads.append(p) or {}), lambda l: None)
+    assert reads == []
+
+
+def test_rate_limited_key_is_not_called_again_and_requests_are_counted():
+    sent = []
+
+    def raw(q, k):
+        sent.append(k)
+        if k == "k1":
+            raise RuntimeError("BUFFER_HTTP_ERROR status=429 retry_after=1369702 body=Too many requests")
+        return {"post": {"id": "P1", "status": "scheduled"}}
+    m = bp.MultiKeyBuffer(["k1", "k2"], raw)
+    for _ in range(5):
+        assert m.get_post("P1")["id"] == "P1"
+    assert sent.count("k1") == 1 and sent.count("k2") == 5
+    assert m.requests == {1: 1, 2: 5} and m.rate_limited == {"k1"}
+    m2 = bp.MultiKeyBuffer(["k1", "k2"], lambda q, k: (_ for _ in ()).throw(RuntimeError("BUFFER_HTTP_ERROR status=429 x")) if k == "k1" else {"post": None})
+    for _ in range(2):                                             # a skipped key never turns "missing" into proof
+        with pytest.raises(RuntimeError, match="LOOKUP_INCOMPLETE"):
+            m2.get_post("P1")
+    assert m2.requests == {1: 1, 2: 2}
+
+
+def test_channel_hint_routes_lookups_to_the_owning_key_first():
+    sent = []
+
+    def raw(q, k):
+        sent.append(k)
+        return {"post": {"id": "P", "status": "scheduled"}} if k == "k2" else {"post": None}
+    m = bp.MultiKeyBuffer(["k1", "k2"], raw)
+    L = {"items": {}}
+    for i in range(4):
+        _sub(L, f"FIN-20261213-2{i}0", f"P{i}")
+    bp.reconcile_scheduled(L, bp.Deps(call=m.call, get_post=m.get_post), lambda l: None)
+    assert sent == ["k1", "k2", "k2", "k2", "k2"]                 # 5 requests instead of 8
+
+
+def test_ops_cycle_reports_buffer_request_counts():
+    from cimos_control import ops_request as orq
+    m = bp.MultiKeyBuffer(["k1", "k2"], lambda q, k: {})
+    m.requests = {1: 3, 2: 7}; m.rate_limited = {"k1"}
+    out = orq.buffer_request_count(bp.Deps(call=m.call))
+    assert out == {"total": 10, "by_key_slot": {"1": 3, "2": 7}, "rate_limited_key_slots": [1]}
+    assert orq.buffer_request_count(bp.Deps(call=lambda q: {})) == {}
