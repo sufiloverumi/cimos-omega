@@ -467,8 +467,11 @@ def main(argv=None) -> int:
     try:
         channels = bp.discover_channels_with_org(deps.call)
     except Exception as e:                                           # noqa: BLE001
-        report["schedule"] = [{"status": "CAPACITY_UNKNOWN", "reason": f"CHANNEL_DISCOVERY_FAILED {type(e).__name__}"}]
+        report["schedule"] = [{"status": "CAPACITY_UNKNOWN", "reason": f"CHANNEL_DISCOVERY_FAILED {bp.redact_error(e)}"}]
         print(json.dumps(report, indent=2)); return 0
+    key_errors = getattr(getattr(deps.call, "__self__", None), "key_errors", None)
+    if key_errors:
+        report["buffer_key_errors"] = key_errors                     # partial discovery: surfaced, never hidden
     report["schedule"] = schedule_pending(prod, pub, reg, deps, save, channels, execute=a.execute)
     print(json.dumps(report, indent=2))
     return 0
