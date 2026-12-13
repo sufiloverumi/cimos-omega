@@ -51,7 +51,16 @@ def conclusively_unauthenticated(exc: BaseException) -> bool:
 
 def credential_suspect(exc: BaseException) -> bool:
     s = _http_status(exc)
-    return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(r"UNAUTH|FORBIDDEN|NOT_AUTHORIZED", str(exc), re.IGNORECASE) is not None)
+    return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(
+        r"UNAUTH|FORBIDDEN|NOT_AUTHORIZED|not allowed to perform", str(exc), re.IGNORECASE) is not None)
+
+
+def redact_error(exc: BaseException, limit: int = 200) -> str:
+    """Short, report-safe error text: drops anything shaped like a bearer token or long secret."""
+    s = f"{type(exc).__name__}: {exc}"
+    s = re.sub(r"(?i)bearer\s+\S+", "Bearer [redacted]", s)
+    s = re.sub(r"[A-Za-z0-9_\-]{32,}", "[redacted]", s)
+    return s[:limit]
 
 
 def parse_utc(s: str) -> datetime:
@@ -393,14 +402,27 @@ class MultiKeyBuffer:
         self.keys = [k for k in keys if k]
         self.raw = raw                                   # raw(query, key) -> data
         self.route: dict[str, str] = {}                  # org id / channel id -> key
+        self.key_errors: list[dict] = []                 # discovery failures per key slot (no key material, ever)
 
     def call(self, q: str) -> dict:
         if "GetOrganizations" in q:
-            orgs, seen = [], set()
-            for k in self.keys:
-                for o in self.raw(q, k)["account"]["organizations"]:
+            # One account's failure must not hide the other account's channels (2026-12-12: one key answered
+            # "Account is not allowed to perform this action", discovery raised, and scheduling stopped for all six
+            # channels). The failed account's channels are simply not discovered, so they resolve to CHANNEL_ERROR
+            # per channel; nothing is ever treated as free capacity. If every key fails, it still raises.
+            orgs, seen, self.key_errors = [], set(), []
+            for slot, k in enumerate(self.keys, 1):
+                try:
+                    found = self.raw(q, k)["account"]["organizations"]
+                except Exception as exc:                 # noqa: BLE001
+                    self.key_errors.append({"key_slot": slot, "credential_suspect": credential_suspect(exc),
+                                            "error": redact_error(exc)})
+                    continue
+                for o in found:
                     if o["id"] not in seen:
                         seen.add(o["id"]); self.route[o["id"]] = k; orgs.append(o)
+            if self.key_errors and len(self.key_errors) == len(self.keys):
+                raise RuntimeError("BUFFER_DISCOVERY_ALL_KEYS_FAILED " + " | ".join(e["error"] for e in self.key_errors))
             return {"account": {"organizations": orgs}}
         if len(self.keys) == 1:
             return self.raw(q, self.keys[0])
