@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-13T20:24:40Z (deterministic, from omega-ledger). Verified publications to date: **115**.
+Generated 2026-12-13T20:24:45Z (deterministic, from omega-ledger). Verified publications to date: **116**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -12,13 +12,13 @@ Generated 2026-12-13T20:24:40Z (deterministic, from omega-ledger). Verified publ
 - OVERDUE TEC-20261207-002 (DAAS-TECH) due Sat Dec 12 18:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
-- OVERDUE BIZ-20261208-002 (DAAS-BUSINESS) due Sun Dec 13 10:00 PT: no YouTube ID after 2 h
 - OVERDUE FIN-20261203-101 (DAAS-FINANCE) due Fri Dec 11 21:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261203-101 (DAAS-TECH) due Fri Dec 11 18:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED FAC-20261208-001 (DAAS-FACTS): BUFFER_STATUS_ERROR
+- OWNER DECISION: QUARANTINED BIZ-20261208-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 3 free in next 48 h
@@ -32,14 +32,14 @@ Generated 2026-12-13T20:24:40Z (deterministic, from omega-ledger). Verified publ
 | DAAS-TECH | 18 | 1 | 8 | Sun Dec 13 18:00 PT | 3 | 4 | 771 |
 | DAAS-FINANCE | 17 | 0 | 8 | NONE | 4 | 6 | 1269 |
 | DAAS-BUSINESS | 21 | 1 | 8 | Sun Dec 13 22:00 PT | 3 | 4 | 334 |
-| MONEY-SYSTEMS | 21 | 5 | 7 | Wed Dec 16 00:00 PT | 0 | 4 | 186 |
+| MONEY-SYSTEMS | 22 | 5 | 6 | Wed Dec 16 00:00 PT | 0 | 4 | 186 |
 | DAAS-FACTS | 20 | 6 | 8 | Wed Dec 16 01:00 PT | 0 | 4 | 2808 |
 
 ## Published in the last 24 h
 - Sat Dec 12 13:00 PT DAAS-FACTS FAC-20261208-101: https://www.youtube.com/watch?v=UnzDHcJ0NFU
 - Sat Dec 12 22:00 PT DAAS-BUSINESS BIZ-20261208-001: https://www.youtube.com/watch?v=yomDZWgA0kM
 - Sun Dec 13 00:00 PT MONEY-SYSTEMS MON-20261208-001: https://www.youtube.com/watch?v=q0ND68rB0Ps
-- awaiting confirmation (due within 2 h): MON-20261208-002
+- Sun Dec 13 12:00 PT MONEY-SYSTEMS MON-20261208-002: https://www.youtube.com/watch?v=v7AT1mk9C0I
 
 ## Next 24 h
 - Sun Dec 13 13:00 PT DAAS-FACTS FAC-20261208-002
