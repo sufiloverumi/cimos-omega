@@ -3623,6 +3623,25 @@
       "run_id": "49021972945",
       "script_sha256": "0f2bc30b05693c23dc3350dc635e747bc890fa8e9eae58f6422319f7ee74281e"
     },
+    "MON-20261212-003": {
+      "at": "2026-12-13T20:29:32+00:00",
+      "bytes": 4004781,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 53.5,
+      "media_sha256": "d59302bc35528b045faba54e5d14691b6c08c002e311bda10bdfa5c69255429e",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "8c46fbe2c0b4fdfeec3314738869b1e95123fd2f34f862972a44371d7d051afd",
+        "experiment": "E6",
+        "mood": "reassuring-informative",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 20.6
+      },
+      "request_id": "R-20261213-003",
+      "run_id": "49159293357",
+      "script_sha256": "d3f2cebff1b2902011be5f4a2d8f2cd5433820076cb39aaa0c0d6ade95c7b8e0"
+    },
     "MON-20261212-004": {
       "at": "2026-12-13T02:30:35+00:00",
       "bytes": 3857136,
@@ -8439,6 +8458,15 @@
         "BIZ-20261212-003"
       ],
       "run_id": "49086850348",
+      "state": "HANDLED"
+    },
+    "R-20261213-003": {
+      "at": "2026-12-13T20:29:32+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "MON-20261212-003"
+      ],
+      "run_id": "49159293357",
       "state": "HANDLED"
     },
     "R-20261213-805": {
