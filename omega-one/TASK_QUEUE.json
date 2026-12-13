@@ -388,6 +388,18 @@
       "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
       "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it.",
       "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
+    },
+    {
+      "id": "T36",
+      "title": "Buffer API request budget: cut calls per ops cycle so key slot 1 does not exhaust its quota again (429, retry_after 1,369,702 s on 2026-12-13)",
+      "executor": "claude",
+      "status": "ready",
+      "priority": null,
+      "due": "2026-12-15",
+      "next_action": null,
+      "success": "Measured Buffer requests per cycle reduced (counted in cycle output) with a regression test; no lookup of CONFIRMED items; reconcile reads only items due within the last 72 h",
+      "evidence": null,
+      "source": null
     }
   ],
   "done": [
