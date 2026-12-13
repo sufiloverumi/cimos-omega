@@ -922,6 +922,13 @@
       "released": true,
       "run_id": "48080916389"
     },
+    "MON-20261212-001": {
+      "at": "2026-12-13T00:42:53Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "49046716077"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -7051,6 +7058,30 @@
       "stage": "DELIVERED",
       "title": "Mortgage Points: One Point Costs 1% of the Loan",
       "verified_sha256": "d6f2c5a64ff09f30f27e839da508932eeef34098fdf0f722f1b50dd641d25324"
+    },
+    "MON-20261212-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 60206a516be8b11c5a2bfbe27ad9fc4b1287e14822afc35624924964871dbf65",
+      "approved_at": "2026-12-13T00:42:47.494201+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "f0513dcb0d892363a6bd7643fb724f5cd58a40269a28ee9d578f3c21de223794",
+      "bytes": 4381134,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "49046716077",
+      "delivered_at": "2026-12-13T00:42:53Z",
+      "description": "Check deposit holds: under Regulation CC, banks must make the first $275 of most check deposits available the next business day (up from $225 on July 1, 2025); when longer holds are allowed. Sources: CFPB Regulation CC threshold adjustments; Federal Reserve Guide to Regulation CC. Question for you: has a bank ever held your check longer than you expected? Education only.\n\n#TheMoneySystems #Banking #PersonalFinance #Shorts",
+      "duration_s": 56.43,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-001/f0513dcb0d89/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-001/f0513dcb0d89/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-49046716077",
+      "stage": "DELIVERED",
+      "title": "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+      "verified_sha256": "f0513dcb0d892363a6bd7643fb724f5cd58a40269a28ee9d578f3c21de223794"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
