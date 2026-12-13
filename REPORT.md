@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-13T07:35:45Z (deterministic, from omega-ledger). Verified publications to date: **114**.
+Generated 2026-12-13T08:29:28Z (deterministic, from omega-ledger). Verified publications to date: **114**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -33,8 +33,8 @@ Generated 2026-12-13T07:35:45Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 18 | 3 | 8 | Mon Dec 14 03:00 PT | 1 | 4 | 1526 |
 | DAAS-TECH | 18 | 2 | 8 | Sun Dec 13 18:00 PT | 2 | 4 | 718 |
 | DAAS-FINANCE | 17 | 1 | 8 | Sun Dec 13 09:00 PT | 3 | 6 | 1266 |
-| DAAS-BUSINESS | 21 | 2 | 7 | Sun Dec 13 22:00 PT | 2 | 4 | 315 |
-| MONEY-SYSTEMS | 20 | 7 | 8 | Wed Dec 16 00:00 PT | 0 | 4 | 186 |
+| DAAS-BUSINESS | 21 | 2 | 8 | Sun Dec 13 22:00 PT | 2 | 3 | 315 |
+| MONEY-SYSTEMS | 20 | 6 | 8 | Wed Dec 16 00:00 PT | 0 | 4 | 186 |
 | DAAS-FACTS | 20 | 3 | 8 | Mon Dec 14 01:00 PT | 1 | 4 | 2771 |
 
 ## Published in the last 24 h
@@ -43,9 +43,9 @@ Generated 2026-12-13T07:35:45Z (deterministic, from omega-ledger). Verified publ
 - Sat Dec 12 12:00 PT MONEY-SYSTEMS MON-20261208-101: https://www.youtube.com/watch?v=xnu7bwv2sWQ
 - Sat Dec 12 13:00 PT DAAS-FACTS FAC-20261208-101: https://www.youtube.com/watch?v=UnzDHcJ0NFU
 - Sat Dec 12 22:00 PT DAAS-BUSINESS BIZ-20261208-001: https://www.youtube.com/watch?v=yomDZWgA0kM
+- awaiting confirmation (due within 2 h): MON-20261208-001
 
 ## Next 24 h
-- Sun Dec 13 00:00 PT MONEY-SYSTEMS MON-20261208-001
 - Sun Dec 13 01:00 PT DAAS-FACTS FAC-20261208-001
 - Sun Dec 13 03:00 PT DAAS-LUXURY LUX-20261208-001
 - Sun Dec 13 06:00 PT DAAS-TECH TEC-20261208-002
@@ -56,6 +56,7 @@ Generated 2026-12-13T07:35:45Z (deterministic, from omega-ledger). Verified publ
 - Sun Dec 13 15:00 PT DAAS-LUXURY LUX-20261208-002
 - Sun Dec 13 18:00 PT DAAS-TECH TEC-20261208-001
 - Sun Dec 13 22:00 PT DAAS-BUSINESS BIZ-20261208-004
+- Mon Dec 14 00:00 PT MONEY-SYSTEMS MON-20261208-003
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
