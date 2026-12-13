@@ -468,13 +468,25 @@ def main(argv=None) -> int:
         channels = bp.discover_channels_with_org(deps.call)
     except Exception as e:                                           # noqa: BLE001
         report["schedule"] = [{"status": "CAPACITY_UNKNOWN", "reason": f"CHANNEL_DISCOVERY_FAILED {bp.redact_error(e)}"}]
+        report["buffer_requests"] = buffer_request_count(deps)
         print(json.dumps(report, indent=2)); return 0
     key_errors = getattr(getattr(deps.call, "__self__", None), "key_errors", None)
     if key_errors:
         report["buffer_key_errors"] = key_errors                     # partial discovery: surfaced, never hidden
     report["schedule"] = schedule_pending(prod, pub, reg, deps, save, channels, execute=a.execute)
+    report["buffer_requests"] = buffer_request_count(deps)           # T36: measured requests per key slot this cycle
     print(json.dumps(report, indent=2))
     return 0
+
+
+def buffer_request_count(deps) -> dict:
+    """Requests sent per Buffer key slot this cycle (counts only, never key material)."""
+    m = getattr(deps.call, "__self__", None)
+    req = getattr(m, "requests", None)
+    if not isinstance(req, dict):
+        return {}
+    return {"total": sum(req.values()), "by_key_slot": {str(k): v for k, v in sorted(req.items())},
+            "rate_limited_key_slots": sorted(m.keys.index(k) + 1 for k in getattr(m, "rate_limited", set()) if k in m.keys)}
 
 
 if __name__ == "__main__":
