@@ -216,11 +216,11 @@
       "id": "T20",
       "title": "Tech hook audit: unrendered Tech scripts pass R3 (stake within first 8 words, scene-1 text <= 6 words)",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-10",
       "next_action": "Rewrite hooks text-only (no re-render) via a PR that passes build_batch --lint; done when 100% of unrendered Tech scripts pass R3.",
-      "evidence": "",
+      "evidence": "Audit 2026-12-13 12:50Z (ops manager): all 4 unrendered Tech scripts pass R3, no rewrite needed. TEC-20261212-002 'Unregistered drones over 250 grams risk breaking FAA rules.' / scene 1 'Over 250 grams? Register it' (5 words); TEC-20261212-003 'A 48Gbps HDMI cable carries a scannable certification label.' / '48Gbps cable? Scan the label' (5); TEC-20261212-004 'Motion smoothing costs movies their intended look...' / 'Motion smoothing fakes frames' (4); TEC-20261212-005 'Wi-Fi 7's widest channels, 320 MHz, only work...' / '320 MHz needs 6 GHz' (5). The script writer enforces the rule (Luxury/Tech stake in first 8 words, scene 1 <= 6 words) for batches 41+.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
@@ -393,12 +393,12 @@
       "id": "T36",
       "title": "Buffer API request budget: cut calls per ops cycle so key slot 1 does not exhaust its quota again (429, retry_after 1,369,702 s on 2026-12-13)",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": null,
       "due": "2026-12-15",
       "next_action": null,
       "success": "Measured Buffer requests per cycle reduced (counted in cycle output) with a regression test; no lookup of CONFIRMED items; reconcile reads only items due within the last 72 h",
-      "evidence": null,
+      "evidence": "PR #191 merged 2026-12-13 (CI Verify success on 8a2e6cf, 1064 tests). Reconcile reads only posts due within 72 h and <= 1 h ahead, stale posts once per 24 h, never CONFIRMED; a 429 key is not called again in the cycle; lookups try the channel's owning key first; each cycle reports buffer_requests per key slot. Live ledger: 12 reads instead of 27. First measured cycle count: next ops run output.",
       "source": null
     }
   ],
