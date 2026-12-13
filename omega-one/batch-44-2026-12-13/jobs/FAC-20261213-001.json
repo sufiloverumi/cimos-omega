@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261213-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Frozen Pipes Burst: Trapped Water, Not the Ice",
+  "title_candidates": [
+    "Why Frozen Pipes Burst: Trapped Water, Not the Ice",
+    "Why Frozen Pipes Burst Where There Is No Ice",
+    "Frozen Pipes and the Pressure That Splits Them",
+    "Why a Dripping Faucet Stops Frozen Pipes Bursting"
+  ],
+  "description": "Why frozen pipes burst: water expands about 9% as it freezes, but the ice plug isn't what splits the pipe. Liquid water trapped between the ice and a closed faucet builds pressure until the pipe ruptures where there's little or no ice. The 20 F danger point, the riskiest spots and why a drip helps. Sources: Live Science; Journal of Light Construction; This Old House; HowStuffWorks. Question for you: do you drip a faucet on freezing nights?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#WinterTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "why frozen pipes burst",
+    "frozen pipes",
+    "burst pipe",
+    "dripping faucet",
+    "winter plumbing science"
+  ],
+  "script": "Ice doesn't burst a frozen pipe; the liquid water trapped behind it does. When water freezes, it expands about 9% in volume. Ice usually plugs one spot first. Water caught between that ice blockage and a closed faucet has nowhere to go. As more ice forms, it pushes on that trapped water, and water barely compresses. Pressure climbs until the pipe ruptures, usually at a spot with little or no ice. Upstream of the clog, pressure stays too low to break it. The typical danger point is about 20 degrees Fahrenheit, in pipes in attics, crawl spaces and exterior walls. That's why a dripping faucet helps: it relieves the pressure. So on the coldest nights, let one tap drip, because trapped water, not ice, splits the pipe. Follow DAAS Facts for everyday science.",
+  "scenes": [
+    {
+      "text": "Trapped water bursts pipes, not ice",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Ice",
+          "points": [
+            "forms the plug"
+          ]
+        },
+        "right": {
+          "title": "Trapped water",
+          "points": [
+            "does the damage"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Water expands about 9%",
+      "visual_intent": "expansion",
+      "visual": {
+        "kind": "number",
+        "value": "9%",
+        "label": "volume increase when water freezes"
+      }
+    },
+    {
+      "text": "Ice plug meets closed faucet",
+      "visual_intent": "trap",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ice plug",
+          "Trapped water",
+          "Closed faucet"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Water barely compresses",
+      "visual_intent": "pressure",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "More ice forms",
+          "Pushes trapped water",
+          "Pressure climbs",
+          "Pipe ruptures"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "It splits where there's no ice",
+      "visual_intent": "location",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Upstream of the clog",
+          "points": [
+            "not enough pressure"
+          ]
+        },
+        "right": {
+          "title": "Between ice and faucet",
+          "points": [
+            "rupture zone"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Danger point: about 20 F",
+      "visual_intent": "risk",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "About 20 degrees Fahrenheit",
+          "Attics",
+          "Crawl spaces",
+          "Exterior walls"
+        ]
+      }
+    },
+    {
+      "text": "A drip relieves the pressure",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Coldest night",
+          "Let one tap drip",
+          "Pressure relieved"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.livescience.com/43408-why-do-freezing-pipes-burst.html",
+      "title": "Live Science: Why do freezing pipes burst?",
+      "supports": "Ice creates pressure inside the pipes that can cause a rupture; an immense amount of water pressure builds between the ice blockage and the faucet; the pipe ruptures under the pressure, usually at a spot where there's little or no ice; upstream of the clog, pipes generally aren't in danger of bursting because the pressure isn't great enough; the typical danger point is at temperatures of about 20 degrees Fahrenheit (minus 7 degrees Celsius); pipes most at risk are exposed, outside building insulation or in unheated areas like basements, attics and crawl spaces; letting the water run, even at a trickle, helps prevent the pressure from building to dangerous levels.",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "url": "https://www.jlconline.com/how-to/plumbing/understanding-how-water-pipes-freeze_o",
+      "title": "Journal of Light Construction: Understanding How Water Pipes Freeze (2022)",
+      "supports": "Water expands when it freezes, increasing in volume about 9% from its liquid state; expanding ice doesn't push against the pipe walls to cause the rupture, instead it's high-pressure liquid water that does the damage; a 1-atmosphere increase in pressure results in only a 0.005% reduction in volume (water barely compresses); the break happens where water is trapped between the ice and a closed valve.",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "url": "https://www.thisoldhouse.com/plumbing/how-a-frozen-pipe-bursts",
+      "title": "This Old House: How a Frozen Pipe Bursts",
+      "supports": "When water freezes, it expands by approximately 9% in volume, which alone isn't typically enough to burst a pipe; a blockage traps unfrozen water between this ice blockage and a closed faucet; as more ice forms, it pushes against this trapped water, increasing the pressure; insulate pipes in unheated areas such as basements, attics and exterior walls; allowing faucets to drip relieves pressure in the pipes and keeps water moving.",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "url": "https://home.howstuffworks.com/home-improvement/plumbing/what-causes-pipes-to-burst-when-they-freeze-.htm",
+      "title": "HowStuffWorks: What causes pipes to burst when they freeze?",
+      "supports": "Water expanding into ice doesn't burst pipes directly; the problem occurs when a pipe becomes blocked by ice, causing a buildup in water pressure; temperatures below 20 degrees Fahrenheit put water in pipes at risk; keep pipes away from unheated attics, crawl spaces and exterior walls; a steady drip from a faucet helps, and the real benefit is relieving the pressure.",
+      "retrieved_on": "2026-12-13"
+    }
+  ],
+  "seo": {
+    "primary_query": "why frozen pipes burst"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch44-fac-20261213-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-13 (batch 44, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Hard freezes arrive across the US in mid-December; most Shorts say expanding ice bursts pipes. Ours shows the trapped-water pressure mechanism and why the break happens where there's no ice.",
+    "hook": "Ice doesn't burst a frozen pipe; the liquid water trapped behind it does.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Trapped water bursts pipes, not ice'",
+    "cta": "Follow DAAS Facts for everyday science.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-13); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a descriptive title and a loop ending tests stayed-to-watch on Facts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 72,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 76.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-13): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

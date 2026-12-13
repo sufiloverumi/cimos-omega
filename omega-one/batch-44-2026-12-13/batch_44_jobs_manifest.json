@@ -1,0 +1,33 @@
+{
+  "batch": "daas_batch_44",
+  "created": "2026-12-13",
+  "source_manifest": "original Claude scripts in omega-one/batch-44-2026-12-13/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "FAC-20261213-001",
+      "draft_id": "claude-batch44-fac-20261213-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Frozen Pipes Burst: Trapped Water, Not the Ice",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "b3f06d59a07706ff4689bcec00a2551f9949b61f3ad2278e0dbb7ca6f77e0823",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261213-001",
+      "draft_id": "claude-batch44-mon-20261213-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Balance Transfer Rules: The 6-Month Minimum and Its Catch",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.3,
+      "script_sha256": "67d77fa1afb7ed0790f6f2ca26ff355fc252fe3de0b51a850db8937692e014b3",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

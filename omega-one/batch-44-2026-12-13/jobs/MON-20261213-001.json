@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261213-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Balance Transfer Rules: The 6-Month Minimum and Its Catch",
+  "title_candidates": [
+    "Balance Transfer Rules: The 6-Month Minimum and Its Catch",
+    "Balance Transfer Fees and the New Purchase Trap",
+    "Balance Transfer Intro Rates: What the Law Requires",
+    "Balance Transfer Cards: Why Shopping on Them Costs You"
+  ],
+  "description": "Balance transfer rules: the intro rate must last at least six months unless you're more than 60 days late, and the issuer must disclose the rate that follows. Three catches: the transfer fee, variable intro rates, and new purchases with no grace period. Sources: CFPB (two Ask CFPB answers and a blog post); OCC HelpWithMyBank. Question for you: do you use your transfer card for new purchases? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditCards",
+    "#DebtFree",
+    "#Shorts"
+  ],
+  "tags": [
+    "balance transfer",
+    "balance transfer fee",
+    "intro apr rules",
+    "credit card grace period",
+    "cfpb credit card rules"
+  ],
+  "script": "A balance transfer's intro rate must last at least six months, unless you're more than 60 days late. Your issuer must also disclose the rate that applies after it ends. Now the catches. First, the fee: usually a percentage of the amount you transfer or a fixed amount, whichever is more. Second, if the intro rate is variable, it can still change during those six months when its index, like the prime rate, moves. Third, new purchases on the same card get no grace period, so they're charged interest until you pay the entire balance, transferred amount included. And if you're more than 60 days late, the issuer can raise the rate on all balances. Will you keep shopping on your transfer card? Follow The Money Systems for credit rules with sources.",
+  "scenes": [
+    {
+      "text": "Intro rate: at least 6 months",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "6 months",
+        "label": "minimum intro rate period"
+      }
+    },
+    {
+      "text": "Issuer must disclose both rates",
+      "visual_intent": "disclosure",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Intro rate",
+          "points": [
+            "how long it lasts"
+          ]
+        },
+        "right": {
+          "title": "After the intro",
+          "points": [
+            "rate disclosed"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Catch 1: the transfer fee",
+      "visual_intent": "fee",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Percentage of transfer",
+          "points": [
+            "or"
+          ]
+        },
+        "right": {
+          "title": "Fixed amount",
+          "points": [
+            "whichever is more"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Catch 2: variable intro rates move",
+      "visual_intent": "variable",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Prime rate moves",
+          "Index changes",
+          "Intro rate changes"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Catch 3: no grace on purchases",
+      "visual_intent": "purchases",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Transferred balance",
+          "points": [
+            "intro rate"
+          ]
+        },
+        "right": {
+          "title": "New purchases",
+          "points": [
+            "interest right away"
+          ]
+        }
+      }
+    },
+    {
+      "text": "60+ days late: rate rises",
+      "visual_intent": "penalty",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Day 1-60: late",
+          "Day 61+: rate can rise on all balances"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Keep the transfer card for the transfer",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Don't shop on it",
+          "Pay on time",
+          "Know the post-intro rate"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-long-can-i-keep-a-low-rate-on-a-balance-transfer-or-other-introductory-rate-en-15/",
+      "title": "CFPB: How long can I keep a low rate on a balance transfer or other introductory rate?",
+      "supports": "The introductory rate has to stay in effect for at least six months, unless you are more than 60 days late on a payment; the card issuer is required to tell you how long you will have the introductory rate and what rate applies after the introductory period; if the introductory rate is variable, it can still change during the first six months if the index on which it is based (for example, the prime rate) changes.",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-if-im-thinking-about-consolidating-my-credit-card-debt-en-1861/",
+      "title": "CFPB: What do I need to know about consolidating my credit card debt?",
+      "supports": "The balance transfer fee is usually a certain percentage of the amount you transfer or a fixed amount, whichever is more; if you use the same credit card to make new purchases, you won't get a grace period for those purchases and you will have to pay interest until you pay the entire balance off in full, including the transferred balance; if you're more than 60 days late on a payment, the credit card company can increase your interest rate on all balances, including the transferred balance.",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "url": "https://www.helpwithmybank.gov/help-topics/credit-cards/balance-transfers/balance-transfer-promo-rate.html",
+      "title": "OCC HelpWithMyBank: How long does a promotional balance transfer rate stay in effect?",
+      "supports": "The promotional rate must generally stay in effect for at least six months; the bank is required to tell you clearly the rate that will apply after the promotional period is over.",
+      "retrieved_on": "2026-12-13"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/archive/blog/you-could-still-end-up-paying-interest-on-a-zero-percent-interest-credit-card-offer/",
+      "title": "CFPB blog (archived, 2014): You could still end up paying interest on a zero percent interest credit card offer",
+      "supports": "Any additional purchases you make with the card may get charged regular interest right away; if you don't pay off your entire balance by the due date, you will lose your grace period; the only way to avoid those charges is to pay off your whole balance, including the promotional balance and the new purchases, by the payment due date.",
+      "retrieved_on": "2026-12-13"
+    }
+  ],
+  "seo": {
+    "primary_query": "balance transfer"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch44-mon-20261213-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-13 (batch 44, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "January is peak season for moving holiday card debt to 0% transfer offers; most Shorts sell the 0% rate and skip the six-month legal floor, the fee formula and the new-purchase trap the CFPB warns about.",
+    "hook": "A balance transfer's intro rate must last at least six months, unless you're more than 60 days late.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Intro rate: at least 6 months'",
+    "cta": "Follow The Money Systems for credit rules with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-13); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a number title and a question ending tests average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-13): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
