@@ -1,0 +1,149 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 2,
+      "title": "Debt Collector Calls: The 7-in-7 Rule Explained",
+      "title_candidates": [
+        "Debt Collector Calls: The 7-in-7 Rule Explained",
+        "Debt Collector Calls Limited to 7 in 7 Days",
+        "Debt Collector Calls: What Counts and What Doesn't",
+        "Debt Collector Rules: Calls, Voicemails and Texts"
+      ],
+      "script": "A collector who calls about one debt more than seven times in seven days risks a presumed violation of law. That's the CFPB's Debt Collection Rule, effective since November 30, 2021. It bars calls within seven days after a phone conversation with you about that debt. Here's what counts. Calls that go to voicemail count toward the cap. Texts and emails don't. Collectors are generally prohibited from contacting you before 8 a.m. or after 9 p.m., or at work if they know you're not allowed personal calls there. You can ask a collector to stop contacting you. Keep a call log with dates and times, because more than seven calls in seven days about one debt is presumed to break the law. Follow The Money Systems for consumer rules with sources.",
+      "scenes": [
+        {
+          "text": "Over 7 calls in 7 days? Presumed violation",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "number",
+            "value": "7 in 7",
+            "label": "calls per debt before a presumed violation"
+          }
+        },
+        {
+          "text": "CFPB rule since November 30, 2021",
+          "visual_intent": "rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Nov 30, 2021: Debt Collection Rule effective",
+              "Now: call cap applies"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Per debt: more than 7 calls in 7 days",
+          "visual_intent": "cap",
+          "visual": {
+            "kind": "number",
+            "value": "7",
+            "label": "calls in 7 days, per debt"
+          }
+        },
+        {
+          "text": "Talked on the phone? 7-day pause",
+          "visual_intent": "cooldown",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Phone conversation about the debt",
+              "No calls for 7 days"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Voicemails count, texts don't",
+          "visual_intent": "what counts",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Counts toward cap",
+              "points": [
+                "calls to voicemail"
+              ]
+            },
+            "right": {
+              "title": "Doesn't count",
+              "points": [
+                "texts and emails"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Not before 8 a.m. or after 9 p.m.",
+          "visual_intent": "times",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Before 8 a.m.: no",
+              "After 9 p.m.: no",
+              "At work if not allowed: no"
+            ]
+          }
+        },
+        {
+          "text": "Keep a call log",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Date and time",
+              "Which debt",
+              "Voicemail or answered"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/when-and-how-often-can-a-debt-collector-call-me-on-the-phone-en-2110/",
+          "title": "CFPB: When and how often can a debt collector call me on the phone?",
+          "supports": "A debt collector is presumed to violate the law if they call you about a particular debt more than seven times within a seven-day period, or within seven days after engaging in a telephone conversation with you about the particular debt; placing a telephone call includes calls that go into voicemail; the presumptions only apply to telephone calls and don't apply to other forms of communication, including text messages and emails; they are generally prohibited from contacting you before 8 a.m. or after 9 p.m.; if they are aware you are not allowed to receive personal calls at work, they're not allowed to contact you there; you have a right to ask a debt collector to stop contacting you; the limits generally apply per debt.",
+          "retrieved_on": "2026-12-13"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/archive/blog/understand-how-cfpb-debt-collection-rule-impacts-you/",
+          "title": "CFPB blog (archived): Understand how the CFPB's Debt Collection Rule impacts you",
+          "supports": "On November 30, 2021, the CFPB's new Debt Collection Rule became effective; a collector is presumed to violate the rule by calling more than seven times within a seven-day period, or within seven days after engaging in a phone conversation with you about a particular debt; the presumptions do not apply to texts or emails.",
+          "retrieved_on": "2026-12-13"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/14/",
+          "title": "12 CFR 1006.14 (Regulation F): Harassing, oppressive, or abusive conduct",
+          "supports": "A debt collector is presumed to violate the rule by placing a telephone call to a person in connection with the collection of a particular debt more than seven times within seven consecutive days, or within seven consecutive days after having had a telephone conversation with the person about that debt; placing a telephone call includes conveying a ringless voicemail but does not include sending an electronic message such as a text message or an email.",
+          "retrieved_on": "2026-12-13"
+        }
+      ],
+      "primary_query": "debt collector calls",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#DebtCollection",
+        "#ConsumerRights",
+        "#Shorts"
+      ],
+      "tags": [
+        "debt collector calls",
+        "regulation f",
+        "7 in 7 rule",
+        "debt collection rule",
+        "cfpb debt collection"
+      ],
+      "description": "Debt collector calls are capped: under the CFPB's Debt Collection Rule, effective November 30, 2021, a collector is presumed to break the law by calling about one debt more than seven times in seven days, or within seven days after a phone conversation about it. Voicemails count; texts and emails don't. Calls before 8 a.m. or after 9 p.m. are generally off limits. Sources: CFPB Ask CFPB; CFPB blog; 12 CFR 1006.14. Question for you: has a collector ever called you more than seven times in a week? Education only.",
+      "factors": [
+        80,
+        72,
+        72,
+        76,
+        82,
+        70,
+        86
+      ],
+      "rationale": "Holiday-season spending pushes more accounts into collections in the new year; most Shorts push scripted phrases to say to collectors and skip the actual Regulation F call cap, the seven-day pause after a conversation, and the voicemail-counts, texts-don't detail.",
+      "hypothesis": "A stakes hook with a number title and a loop ending tests stayed-to-watch on Money Systems."
+    }
+  ]
+}
