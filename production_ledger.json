@@ -1110,6 +1110,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "49008060697"
+    },
+    "TEC-20261212-001": {
+      "at": "2026-12-13T00:43:51Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "49046716077"
     }
   },
   "ops_requests": {
@@ -7713,6 +7720,30 @@
       "stage": "DELIVERED",
       "title": "Noise Canceling Headphones: Why Hum Fades but Voices Don't",
       "verified_sha256": "19608d2c13dea035138698beca42e42f1d527e55493043e709f5eba81eeb8c46"
+    },
+    "TEC-20261212-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 60206a516be8b11c5a2bfbe27ad9fc4b1287e14822afc35624924964871dbf65",
+      "approved_at": "2026-12-13T00:43:40.569842+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "e72c10784c8cf52e7923a622590cedbd0fdcab30c40ea6537ec166e524acbc8b",
+      "bytes": 3594109,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "49046716077",
+      "delivered_at": "2026-12-13T00:43:51Z",
+      "description": "Power bank on a plane: FAA rules put spare lithium batteries in carry-on only; up to 100 Wh is allowed, 101-160 Wh needs airline approval (two spares), above 160 Wh is forbidden; Wh = volts x amp hours. Sources: FAA Airline Passengers and Batteries; FAA PackSafe; TSA. Question for you: how many watt hours is the power bank in your bag?\n\n#DAASTech #TravelTech #PowerBank #Shorts",
+      "duration_s": 52.1,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261212-001/e72c10784c8c/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261212-001/e72c10784c8c/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-49046716077",
+      "stage": "DELIVERED",
+      "title": "Why Your Power Bank Must Ride in Your Carry-On",
+      "verified_sha256": "e72c10784c8cf52e7923a622590cedbd0fdcab30c40ea6537ec166e524acbc8b"
     }
   },
   "requests": {
