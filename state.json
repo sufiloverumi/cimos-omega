@@ -1,17 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-13T20:29:32Z",
+  "generated_at": "2026-12-14T00:54:15Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "3f698df62c8205e7fdc38845128342d2b1763535",
-    "production_ledger_sha256": "63629f25e3a96d249f5c3771fb7b2158806b6721f894877a40711a12ff3d5be6",
+    "ledger_parent_commit": "e3f07f65d27bf96609d00a9927d9eeaebbf71bf4",
+    "production_ledger_sha256": "262b2e198340ef4d654a22ac4fc719acb5465a78954ae864ac128ea7ef00b2c3",
     "publish_ledger_sha256": "cc51578a6408794be3b2b7f51fef873c3020479f2cfe61bff7cd48b7ee41c54d"
   },
   "counts": {
     "BLOCKED": 6,
-    "DELIVERED": 8,
-    "PLANNED": 25,
-    "PRODUCED": 1,
+    "DELIVERED": 9,
+    "PLANNED": 26,
     "PUBLISHED": 116,
     "RETIRED": 8,
     "SCHEDULED": 32
@@ -25,7 +24,7 @@
     "DAAS-TECH": 3
   },
   "free_slots_next_48h_by_channel": {
-    "DAAS-LUXURY": 2,
+    "DAAS-LUXURY": 3,
     "DAAS-TECH": 3,
     "DAAS-FINANCE": 4,
     "DAAS-BUSINESS": 0,
@@ -35,7 +34,8 @@
   "free_slots_next_48h": {
     "DAAS-LUXURY": [
       "2026-12-14T23:00:00Z",
-      "2026-12-15T11:00:00Z"
+      "2026-12-15T11:00:00Z",
+      "2026-12-15T23:00:00Z"
     ],
     "DAAS-TECH": [
       "2026-12-14T14:00:00Z",
@@ -2765,11 +2765,14 @@
     {
       "content_id": "MON-20261212-003",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "49159293357",
       "media_sha256": "d59302bc35528b045faba54e5d14691b6c08c002e311bda10bdfa5c69255429e",
       "produced_at": "2026-12-13T20:29:32+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2026-12-14T00:54:09.055382+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-003/d59302bc3552/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "MON-20261212-004",
@@ -2799,6 +2802,12 @@
     },
     {
       "content_id": "MON-20261213-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20261213-002",
       "channel_key": "MONEY-SYSTEMS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
