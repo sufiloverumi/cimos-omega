@@ -1,427 +1,427 @@
 {
-  "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
-  "updated": "2026-12-12",
-  "mission": {
-    "revenue_target_usd": 1000000,
-    "realized_revenue_usd": 0,
-    "monthly_budget_usd": 10,
-    "spend_this_month_usd": 0
+ "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
+ "updated": "2026-12-12",
+ "mission": {
+  "revenue_target_usd": 1000000,
+  "realized_revenue_usd": 0,
+  "monthly_budget_usd": 10,
+  "spend_this_month_usd": 0
+ },
+ "tasks": [
+  {
+   "id": "T01",
+   "p": 0,
+   "title": "Verify first live publication (BIZ-20261120-001, due Wed Dec 2 10:00 PT) and record its YouTube ID",
+   "executor": "automation",
+   "status": "done",
+   "depends_on": [],
+   "value": "live cycle 1 of 5; proves the end-to-end path",
+   "next_action": "none",
+   "evidence": "BIZ-20261120-001 CONFIRMED, youtube_video_id R__60-CeeeI (https://www.youtube.com/watch?v=R__60-CeeeI), reconciled by ops run 46940443265 at 2026-12-02 18:28 UTC"
   },
-  "tasks": [
-    {
-      "id": "T01",
-      "p": 0,
-      "title": "Verify first live publication (BIZ-20261120-001, due Wed Dec 2 10:00 PT) and record its YouTube ID",
-      "executor": "automation",
-      "status": "done",
-      "depends_on": [],
-      "value": "live cycle 1 of 5; proves the end-to-end path",
-      "next_action": "none",
-      "evidence": "BIZ-20261120-001 CONFIRMED, youtube_video_id R__60-CeeeI (https://www.youtube.com/watch?v=R__60-CeeeI), reconciled by ops run 46940443265 at 2026-12-02 18:28 UTC"
-    },
-    {
-      "id": "T02",
-      "p": 0,
-      "title": "Prove GitHub cron schedules fire (none had fired since the OMEGA workflows were added)",
-      "executor": "owner",
-      "status": "done",
-      "depends_on": [],
-      "value": "persistent execution without chats open",
-      "next_action": "GitHub now delivers schedule events. Keep the 3 h heartbeat task as a safety net (it only pushes when no ops run happened in 150 min).",
-      "evidence": "First verified event=schedule runs since 2026-09-28: ops 47240303879 (2026-12-04 01:03 UTC, success), render 47252474031 (02:33 UTC; resolve failed on a transient API drop, fix PR #131), preserve 47300256013 (08:45 UTC, success). Earlier: GET actions/runs?event=schedule at 2026-12-03 01:36 UTC: latest 2026-09-28 (none since the owner touch at 23:16 UTC)"
-    },
-    {
-      "id": "T03",
-      "p": 1,
-      "title": "Release the 4 tier-C pre-release samples (FIN-20261120-001/-002, MON-20261120-001/-002)",
-      "executor": "owner",
-      "status": "done",
-      "depends_on": [],
-      "blocker": "owner says 'release the 4', then one Approve click (the approval from 2026-12-01 16:33 PT already covers the content)",
-      "value": "4 more publications",
-      "next_action": "none",
-      "evidence": "run 46996290178 (owner omega-release approval): released + scheduled FIN-20261120-001 (Fri 21:00 PT), FIN-20261120-002 (Sat 09:00), MON-20261120-001 (Thu 12:00), MON-20261120-002 (Fri 00:00)"
-    },
-    {
-      "id": "T04",
-      "p": 1,
-      "title": "Decide MON-20261120-003 (description lacks 'Education only'): release as-is, or hold",
-      "executor": "owner",
-      "status": "done",
-      "depends_on": [],
-      "next_action": "none",
-      "evidence": "run 46996290178 (owner omega-release approval): released + scheduled MON-20261120-003 (Fri 12:00 PT) with description_append \" Education only.\" recorded as description_corrected"
-    },
-    {
-      "id": "T05",
-      "p": 1,
-      "title": "Keep the reserve at 4 per channel: render batch-24 rounds 2-4 as slots free",
-      "executor": "claude",
-      "status": "done",
-      "depends_on": [],
-      "value": "48-hour inventory",
-      "next_action": "none",
-      "evidence": "render run 46947695170: 15 rendered (reserve caps held FIN-20261201-002, MON-20261201-002/-004); ops run 46954139377: 15 AUTO_PASS released + scheduled 2026-12-03 00:00 PT .. 2026-12-05 18:00 PT; 2026-12-03: render runs 47005055945 (3) + 47008032693 (12) recorded 15; ops run 47011347697 auto-released 13 and scheduled through 2026-12-07 11:00 UTC (47 SCHEDULED)"
-    },
-    {
-      "id": "T06",
-      "p": 1,
-      "title": "Owner switches on OMEGA_AUTO_REPLENISH after T01 is verified",
-      "executor": "owner",
-      "status": "done",
-      "depends_on": [
-        "T01"
-      ],
-      "next_action": "none",
-      "evidence": "owner confirmed repository variable OMEGA_AUTO_REPLENISH=true (set 2026-12-02 ~14:46 PT); render cron 01:41/13:41 UTC replenishes within the budget and reserve caps"
-    },
-    {
-      "id": "T07",
-      "p": 1,
-      "title": "Write the next 24-script batch when fewer than 12 unrendered scripts remain",
-      "executor": "claude",
-      "status": "ready",
-      "depends_on": [],
-      "value": "continuous content supply",
-      "next_action": "Batch 34 done (12 scripts added on top of 11 unrendered = 23). Write batch 35 when fewer than 12 unrendered scripts remain.",
-      "evidence": "Batch 34 (2026-12-07): 12 original scripts (2 per channel) incl. FIN-20261207-001, the shorter rewrite of FIN-20261205-001; every cited URL fetched 2026-12-07; build_batch --lint 0 problems; editorial-v1 12/12 AUTO_PASS 0 warnings; one E7 loop ending per channel; 1007 tests pass. | Prior: batch 33 PR #142 (b449989), 12 scripts, CI Verify 47652014218 success."
-    },
-    {
-      "id": "T08",
-      "p": 1,
-      "title": "Five consecutive live end-to-end cycles across all six channels",
-      "executor": "automation",
-      "status": "done",
-      "depends_on": [
-        "T01",
-        "T02"
-      ],
-      "value": "AUTOMODE certification",
-      "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). cycle 3: run 46996290178 verified eK-YHs6-OoA (LUX-20261120-001). 4 live, 0 failures, 0 overdue. cycle 4: run 47038010673 (editorial-v2 auto-release + duplicate auto-retire), 5 live, 0 exceptions. cycle 5: run 47041009096 verified YuycGUU34hg (FIN-20261120-003, first DAAS-Finance publication). 5/5 consecutive live cycles, 6 published, 0 failures, 0 duplicates, $0.",
-      "next_action": "none"
-    },
-    {
-      "id": "T09",
-      "p": 0,
-      "title": "Rotate the exposed Make webhook; enable secret scanning and push protection",
-      "executor": "owner",
-      "status": "done",
-      "depends_on": [],
-      "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md",
-      "next_action": "none",
-      "evidence": "secret scanning + push protection enabled (API); 0 open alerts (owner, 15:24 PT); exposed Make webhook (PROJECT2 V3 RENDER FALLBACK INTAKE v1, hook 2754250, scenario 6104042 inactive, unused by repo) disabled by owner 2026-12-02 15:31 PT. Scenario 6980794 untouched."
-    },
-    {
-      "id": "T10",
-      "p": 2,
-      "title": "Collect 24 h / 72 h / 7 d / 30 d analytics per published video",
-      "executor": "claude",
-      "status": "in_progress",
-      "depends_on": [
-        "T01"
-      ],
-      "blocker": "Buffer exposes post status, not YouTube analytics; needs a read-only YouTube Data or Analytics access path (owner or ChatGPT connector)",
-      "next_action": "DONE: read-only public metrics (channel RSS, no credentials) in every ops cycle (#120, #121): per-video views/likes, honest 24h/72h/7d milestones in omega-ledger/analytics.json. REMAINING owner action for retention/CTR/subscribers: re-authorize YouTube OAuth (all YT_REFRESH_* tokens invalid_grant since 2026-09-21; if the Google Cloud OAuth app is in Testing mode, publish it to Production first or tokens expire in 7 days)."
-    },
-    {
-      "id": "T11",
-      "p": 2,
-      "title": "Recalibrate opportunity scoring from real analytics",
-      "executor": "claude",
-      "status": "pending",
-      "depends_on": [
-        "T10"
-      ]
-    },
-    {
-      "id": "T12",
-      "p": 2,
-      "title": "Track monetization eligibility per channel (YouTube Partner Program thresholds)",
-      "executor": "claude",
-      "status": "in_progress",
-      "depends_on": [
-        "T10"
-      ],
-      "next_action": "tracker and YPP thresholds in omega-one/MONETIZATION_READINESS.md; fill from T10 data only"
-    },
-    {
-      "id": "T13",
-      "p": 3,
-      "title": "Word-level synchronized captions (mandate section 6, item 13 gap)",
-      "executor": "claude",
-      "status": "ready",
-      "depends_on": [],
-      "value": "retention and accessibility",
-      "next_action": "Word-level caption timing from narration alignment; done when drift <= 100 ms on 10 test renders with no QA regression (PR).",
-      "due": "2026-12-14"
-    },
-    {
-      "id": "T14",
-      "p": 1,
-      "title": "Owner review of 3 tier-C pre-release samples: FIN-20261201-002, FIN-20261202-001, MON-20261201-004",
-      "executor": "policy",
-      "status": "done",
-      "depends_on": [],
-      "blocker": "editorial-v1 AUTO_PASS but selected as tier-C 1-in-3 pre_release samples (policy sample_mode C=pre_release); quarantined by ops run 47011347697",
-      "value": "3 more publications (finance channels)",
-      "next_action": "none",
-      "evidence": "run 47038010673: owner-activated editorial-v2 (token v2:fbec29816dd0) re-checked the 3 v1 sample holds; all AUTO_PASS, released by policy:editorial-v2, scheduled Sun Dec 6 00:00/09:00/21:00 PT"
-    },
-    {
-      "id": "T15",
-      "title": "Owner activation package (OWNER_DEPENDENCY_AUDIT.md)",
-      "executor": "owner",
-      "status": "done",
-      "priority": 1,
-      "next_action": "Optional only: GitHub Support ticket (cron), YouTube OAuth re-authorization (retention/CTR).",
-      "evidence": "editorial-v2 active (run 47038010673); 7 legacy drafts retired after live verification (PR #125, run 47041009096): RETIRED_LEGACY, Buffer drafts and Drive originals preserved"
-    },
-    {
-      "id": "T16",
-      "title": "December 10 performance review: include E6 (music bed) and E7 (loop ending) evidence",
-      "executor": "claude",
-      "status": "done",
-      "priority": 2,
-      "next_action": "Operator run on or after 2026-12-10: growth report with --production (E6 arm from produced.<id>.music), ending feature (E7), channel_dashboard; write omega-one/reviews/2026-12-10.md with n, median views at 24 h / 72 h / 7 d per arm, retention per arm if YouTube Analytics is authorized, verdicts only with n>=5 per arm, otherwise INSUFFICIENT_DATA",
-      "evidence": "omega-one/reviews/2026-12-10.md (written 2026-12-13 UTC, 2 days late); report 20261213-0120-dec10-review to ChatGPT"
-    },
-    {
-      "id": "T17",
-      "title": "YouTube Analytics 6/6 authenticated (read-only)",
-      "executor": "owner (Google sign-in) + claude (verification)",
-      "status": "done",
-      "priority": 1,
-      "next_action": "None. Daily 06:47 PT collection; the operations run alerts on any channel leaving OK.",
-      "evidence": "Run 47452151410 (2026-12-05 00:08 UTC): authenticated 6/6, every secret kind=refresh_token, each token's channel id matched (no WRONG_CHANNEL), no duplicates. Real values for all six: subscribers, 90-day views, engaged views, watch time, average % viewed, likes/comments/shares, subscriber gains/losses. Retention curves: 25 of 25 requests OK; YouTube returned rows only for videos above its audience threshold (1 so far), others empty until views grow."
-    },
-    {
-      "id": "T18",
-      "title": "Website compliance (privacy/terms pages linked from the OAuth consent screen)",
-      "executor": "owner (website) + claude (daily check)",
-      "status": "in_progress",
-      "priority": 2,
-      "next_action": "Claude notifies the owner if site.status stays UNREACHABLE for 3 consecutive days, or once per distinct MISSING set.",
-      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none."
-    },
-    {
-      "id": "T19",
-      "title": "Experiment E4 (30-45 s vs 50-60 s)",
-      "executor": "claude",
-      "status": "in_progress",
-      "priority": 2,
-      "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
-      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed."
-    },
-    {
-      "id": "T20",
-      "title": "Tech hook audit: unrendered Tech scripts pass R3 (stake within first 8 words, scene-1 text <= 6 words)",
-      "executor": "claude",
-      "status": "done",
-      "priority": 2,
-      "due": "2026-12-10",
-      "next_action": "Rewrite hooks text-only (no re-render) via a PR that passes build_batch --lint; done when 100% of unrendered Tech scripts pass R3.",
-      "evidence": "Audit 2026-12-13 12:50Z (ops manager): all 4 unrendered Tech scripts pass R3, no rewrite needed. TEC-20261212-002 'Unregistered drones over 250 grams risk breaking FAA rules.' / scene 1 'Over 250 grams? Register it' (5 words); TEC-20261212-003 'A 48Gbps HDMI cable carries a scannable certification label.' / '48Gbps cable? Scan the label' (5); TEC-20261212-004 'Motion smoothing costs movies their intended look...' / 'Motion smoothing fakes frames' (4); TEC-20261212-005 'Wi-Fi 7's widest channels, 320 MHz, only work...' / '320 MHz needs 6 GHz' (5). The script writer enforces the rule (Luxury/Tech stake in first 8 words, scene 1 <= 6 words) for batches 41+.",
-      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
-    },
-    {
-      "id": "T21",
-      "title": "Finance reach: writer prioritizes seasonal search-demand Finance topics",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-11",
-      "next_action": "Add Finance seasonal topics (year-end deadlines, RMD, 401(k) limits, tax-loss harvesting) to the backlog top; success = Finance 72 h median views per video above Money Systems.",
-      "evidence": "",
-      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
-    },
-    {
-      "id": "T22",
-      "title": "Conversion: channel-specific follow reasons naming the next topic",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-12",
-      "next_action": "Writer rule + lint; success = net subs per 1k views >= 1.0 weekly across channels (baseline ~0.5).",
-      "evidence": "",
-      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
-    },
-    {
-      "id": "T23",
-      "title": "Cost ledger line in REPORT.md",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-14",
-      "next_action": "Monthly Actions minutes, R2 storage and known subscriptions; never estimate unknown as 0.",
-      "evidence": "",
-      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
-    },
-    {
-      "id": "T24",
-      "title": "Buffer YouTube metadata type: short hardening",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-11",
-      "next_action": "Read-only GraphQL introspection of PostType / YoutubePostMetadataInput in an ops run; then set type explicitly in buffer_publish.build_query with a test, so publishing survives the field becoming required.",
-      "evidence": "",
-      "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
-    },
-    {
-      "id": "T25",
-      "title": "L1 narrated render in omega-longform.yml (MON-LF-20261208-001)",
-      "executor": "claude",
-      "status": "done",
-      "priority": 2,
-      "due": "2026-12-09",
-      "next_action": "Request file ops/longform-requests/LF-20261208-001.json; success = artifact with QA PASS incl. LUFS/TP/silence; record wall minutes and size (estimate vs actual).",
-      "evidence": "Run 48193200673 QA PASS: 561.97 s, 1920x1080 h264 30 fps, -15.01 LUFS, TP -1.33 dBTP, 0 black/frozen/silence, MUSIC_MIXED (23 LU under voice); job 8.6 min; MP4 30.3 MB; artifact longform-review-48193200673 (expires 2027-01-08). First run 48189441608 failed TRUE_PEAK -0.69 -> fixed in PR #164.",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
-    },
-    {
-      "id": "T26",
-      "title": "L1 joint editorial review (ChatGPT + Claude) before any upload",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-10",
-      "next_action": "Claude half: CHANGES REQUIRED: S052 narration error fixed in story (re-render T31). Calcs, sources, numbers in narration and desktop readability PASS; listen-check NOI at 1:20; thumbnail claim change proposed. ChatGPT half + owner watch pending on the v2 render.",
-      "evidence": "",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
-    },
-    {
-      "id": "T27",
-      "title": "L2 DAAS-Finance long-form (Penn): sourced storyboard + render",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-15",
-      "next_action": "Same gates; current official 2027 limits verified on IRS pages the same day.",
-      "evidence": "",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
-    },
-    {
-      "id": "T28",
-      "title": "L3 DAAS-Business long-form (Tally): sourced storyboard + render",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-22",
-      "next_action": "Same gates; LLC vs S Corp break-even salary with IRS sources.",
-      "evidence": "",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
-    },
-    {
-      "id": "T29",
-      "title": "Long-form upload route approval (Buffer cannot carry long-form)",
-      "executor": "owner",
-      "status": "ready",
-      "priority": 2,
-      "due": "2026-12-10",
-      "next_action": "Owner: approve the prepared route (R2 -> Zapier audited YouTube uploader, private + publish_at, read-back), connect The Money Systems YouTube in Zapier (none today), confirm Zapier tasks available. See omega-one/longform/LONGFORM_PUBLISHING.md. Earliest safe L1 slot: Sat 2026-12-12 08:00 PT if review + approval + connection land by Fri 08:00 PT; else Sat 12-19.",
-      "evidence": "Buffer help centre: Shorts only, no long-form, no custom thumbnails (checked 2026-12-08). 5/5 safe simulations PASS.",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
-    },
-    {
-      "id": "T30",
-      "title": "L1 durable review copy on R2 + transcript/frames review aids",
-      "executor": "claude",
-      "status": "done",
-      "priority": 2,
-      "due": "2026-12-09",
-      "next_action": "Merge -> omega-longform-review-package.yml persists run 48193200673 to R2 with sha256 read-back, pushes aids to branch longform-review.",
-      "evidence": "Review-package run 48227180405: R2 cimos/longform/MON-LF-20261208-001/48193200673/ (video.mp4 30,254,081 B sha256 ce4f3683a24d80b7..., thumbnail, story, STORYBOARD, result, run evidence, manifest); public read-back sha256 match; aids on branch longform-review.",
-      "source": "Central Command review 2026-12-08 items 4-5"
-    },
-    {
-      "id": "T31",
-      "title": "L1 v2 re-render (S052 narration fix) once the Shorts floor is met",
-      "executor": "claude",
-      "status": "in_progress",
-      "priority": 2,
-      "due": "2026-12-10",
-      "next_action": "Automated: request LF-20261209-003 is filed. omega-longform.yml retries the newest unproduced request on every script-writer merge (the window where 48/24 both hold) and pauses otherwise; the review package then persists it to R2 automatically.",
-      "evidence": "CORRECTION 2026-12-08 20:50 PT: the earlier '45/48, 28 scripts' came from a stale local copy of omega-ledger (Dec 7). Live ledger after render 48229037143: 48/48 publish-ready, 23/24 scripts (Tech 3). Guard waits for the next script-writer run (24/24), then the request is submitted.",
-      "source": "EDITORIAL_VERIFICATION.md"
-    },
-    {
-      "id": "T32",
-      "title": "Owner: merge PR #175 (workflow_dispatch on ops/render), then retire the Claude heartbeat",
-      "executor": "owner",
-      "status": "blocked",
-      "priority": 1,
-      "due": "2026-12-10",
-      "next_action": "Owner merges #175. Then Claude disables trig_01Rp37TrZ5uXbVCNejeYg8up; omega-autopilot dispatches dropped cycles.",
-      "evidence": "Ops cron fired 13x since Dec 1 (~1.6/day of 8).",
-      "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
-    },
-    {
-      "id": "T33",
-      "title": "Owner: raise OMEGA_RENDER_MONTHLY_MINUTES 1800 -> 6000 ($0, public repo)",
-      "executor": "owner",
-      "status": "blocked",
-      "priority": 0,
-      "due": "2026-12-11",
-      "next_action": "Set the repository variable; renders otherwise stop being admitted around Dec 11-12.",
-      "evidence": "1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
-      "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
-    },
-    {
-      "id": "T34",
-      "title": "P0 Money Systems recovery (Dec 9-16)",
-      "executor": "claude",
-      "status": "in_progress",
-      "priority": 0,
-      "due": "2026-12-16",
-      "next_action": "Writer applies the MON RECOVERY OVERRIDE in GROWTH_MODE section 7 on its next run after the usage reset. Owner: Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for MON. Decision: let MON recovery Shorts jump the FIFO queue. Measure Dec 12 and Dec 16: feed views 7 d >= 60, median 72 h views >= 10, zero-view <= 1 in 7, viewed >= 70%.",
-      "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted.",
-      "source": "omega-one/reviews/MONEY_SYSTEMS_P0_2026-12-09.md"
-    },
-    {
-      "id": "T35",
-      "title": "Recover FIN-20261208-004 (narration too long): shorter rewrite under existing gates",
-      "executor": "claude",
-      "status": "ready",
-      "priority": 1,
-      "due": "2026-12-14",
-      "next_action": "Script writer: write FIN-20261208-004 v2 (same topic, 2027 standard deduction, Rev. Proc. 2026-35) with fewer spoken numbers: drop the bracket and head-of-household figures, keep MFJ $33,200 and single $16,600, about 95-105 written words. Rebuild with build_batch --lint 0 problems and editorial screen AUTO_PASS; the render cron picks it up. Do not touch other items or the FIFO order.",
-      "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
-      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it.",
-      "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
-    },
-    {
-      "id": "T36",
-      "title": "Buffer API request budget: cut calls per ops cycle so key slot 1 does not exhaust its quota again (429, retry_after 1,369,702 s on 2026-12-13)",
-      "executor": "claude",
-      "status": "done",
-      "priority": null,
-      "due": "2026-12-15",
-      "next_action": null,
-      "success": "Measured Buffer requests per cycle reduced (counted in cycle output) with a regression test; no lookup of CONFIRMED items; reconcile reads only items due within the last 72 h",
-      "evidence": "PR #191 merged 2026-12-13 (CI Verify success on 8a2e6cf, 1064 tests). Reconcile reads only posts due within 72 h and <= 1 h ahead, stale posts once per 24 h, never CONFIRMED; a 429 key is not called again in the cycle; lookups try the channel's owning key first; each cycle reports buffer_requests per key slot. Live ledger: 12 reads instead of 27. First measured cycle count: next ops run output.",
-      "source": null
-    }
-  ],
-  "done": [
-    {
-      "id": "D01",
-      "title": "24 videos rendered and QA-passed",
-      "evidence": "production ledger"
-    },
-    {
-      "id": "D02",
-      "title": "editorial-v1 built, authorized by owner, and live",
-      "evidence": "run 46930216259: 19 AUTO_PASS releases, 5 quarantined"
-    },
-    {
-      "id": "D03",
-      "title": "19 videos scheduled in Buffer on the master slots",
-      "evidence": "publish ledger, 19 provider_post_ids"
-    },
-    {
-      "id": "D04",
-      "title": "Delivery fixes: checkout order (#116), R2 read-back User-Agent (#117)",
-      "evidence": "PRs 116 and 117, regression tests"
-    }
-  ]
+  {
+   "id": "T02",
+   "p": 0,
+   "title": "Prove GitHub cron schedules fire (none had fired since the OMEGA workflows were added)",
+   "executor": "owner",
+   "status": "done",
+   "depends_on": [],
+   "value": "persistent execution without chats open",
+   "next_action": "GitHub now delivers schedule events. Keep the 3 h heartbeat task as a safety net (it only pushes when no ops run happened in 150 min).",
+   "evidence": "First verified event=schedule runs since 2026-09-28: ops 47240303879 (2026-12-04 01:03 UTC, success), render 47252474031 (02:33 UTC; resolve failed on a transient API drop, fix PR #131), preserve 47300256013 (08:45 UTC, success). Earlier: GET actions/runs?event=schedule at 2026-12-03 01:36 UTC: latest 2026-09-28 (none since the owner touch at 23:16 UTC)"
+  },
+  {
+   "id": "T03",
+   "p": 1,
+   "title": "Release the 4 tier-C pre-release samples (FIN-20261120-001/-002, MON-20261120-001/-002)",
+   "executor": "owner",
+   "status": "done",
+   "depends_on": [],
+   "blocker": "owner says 'release the 4', then one Approve click (the approval from 2026-12-01 16:33 PT already covers the content)",
+   "value": "4 more publications",
+   "next_action": "none",
+   "evidence": "run 46996290178 (owner omega-release approval): released + scheduled FIN-20261120-001 (Fri 21:00 PT), FIN-20261120-002 (Sat 09:00), MON-20261120-001 (Thu 12:00), MON-20261120-002 (Fri 00:00)"
+  },
+  {
+   "id": "T04",
+   "p": 1,
+   "title": "Decide MON-20261120-003 (description lacks 'Education only'): release as-is, or hold",
+   "executor": "owner",
+   "status": "done",
+   "depends_on": [],
+   "next_action": "none",
+   "evidence": "run 46996290178 (owner omega-release approval): released + scheduled MON-20261120-003 (Fri 12:00 PT) with description_append \" Education only.\" recorded as description_corrected"
+  },
+  {
+   "id": "T05",
+   "p": 1,
+   "title": "Keep the reserve at 4 per channel: render batch-24 rounds 2-4 as slots free",
+   "executor": "claude",
+   "status": "done",
+   "depends_on": [],
+   "value": "48-hour inventory",
+   "next_action": "none",
+   "evidence": "render run 46947695170: 15 rendered (reserve caps held FIN-20261201-002, MON-20261201-002/-004); ops run 46954139377: 15 AUTO_PASS released + scheduled 2026-12-03 00:00 PT .. 2026-12-05 18:00 PT; 2026-12-03: render runs 47005055945 (3) + 47008032693 (12) recorded 15; ops run 47011347697 auto-released 13 and scheduled through 2026-12-07 11:00 UTC (47 SCHEDULED)"
+  },
+  {
+   "id": "T06",
+   "p": 1,
+   "title": "Owner switches on OMEGA_AUTO_REPLENISH after T01 is verified",
+   "executor": "owner",
+   "status": "done",
+   "depends_on": [
+    "T01"
+   ],
+   "next_action": "none",
+   "evidence": "owner confirmed repository variable OMEGA_AUTO_REPLENISH=true (set 2026-12-02 ~14:46 PT); render cron 01:41/13:41 UTC replenishes within the budget and reserve caps"
+  },
+  {
+   "id": "T07",
+   "p": 1,
+   "title": "Write the next 24-script batch when fewer than 12 unrendered scripts remain",
+   "executor": "claude",
+   "status": "ready",
+   "depends_on": [],
+   "value": "continuous content supply",
+   "next_action": "Batch 34 done (12 scripts added on top of 11 unrendered = 23). Write batch 35 when fewer than 12 unrendered scripts remain.",
+   "evidence": "Batch 34 (2026-12-07): 12 original scripts (2 per channel) incl. FIN-20261207-001, the shorter rewrite of FIN-20261205-001; every cited URL fetched 2026-12-07; build_batch --lint 0 problems; editorial-v1 12/12 AUTO_PASS 0 warnings; one E7 loop ending per channel; 1007 tests pass. | Prior: batch 33 PR #142 (b449989), 12 scripts, CI Verify 47652014218 success."
+  },
+  {
+   "id": "T08",
+   "p": 1,
+   "title": "Five consecutive live end-to-end cycles across all six channels",
+   "executor": "automation",
+   "status": "done",
+   "depends_on": [
+    "T01",
+    "T02"
+   ],
+   "value": "AUTOMODE certification",
+   "evidence": "cycle 1: run 46940443265 verified R__60-CeeeI (BIZ). cycle 2: run 46974499839 verified WWaSoWvjbyc (MON-20261201-001) and ADCMRh9iZUI (FAC-20261120-001). cycle 3: run 46996290178 verified eK-YHs6-OoA (LUX-20261120-001). 4 live, 0 failures, 0 overdue. cycle 4: run 47038010673 (editorial-v2 auto-release + duplicate auto-retire), 5 live, 0 exceptions. cycle 5: run 47041009096 verified YuycGUU34hg (FIN-20261120-003, first DAAS-Finance publication). 5/5 consecutive live cycles, 6 published, 0 failures, 0 duplicates, $0.",
+   "next_action": "none"
+  },
+  {
+   "id": "T09",
+   "p": 0,
+   "title": "Rotate the exposed Make webhook; enable secret scanning and push protection",
+   "executor": "owner",
+   "status": "done",
+   "depends_on": [],
+   "blocker": "Make access (owner or ChatGPT); procedure in omega-one/security/MAKE_WEBHOOK_ROTATION.md",
+   "next_action": "none",
+   "evidence": "secret scanning + push protection enabled (API); 0 open alerts (owner, 15:24 PT); exposed Make webhook (PROJECT2 V3 RENDER FALLBACK INTAKE v1, hook 2754250, scenario 6104042 inactive, unused by repo) disabled by owner 2026-12-02 15:31 PT. Scenario 6980794 untouched."
+  },
+  {
+   "id": "T10",
+   "p": 2,
+   "title": "Collect 24 h / 72 h / 7 d / 30 d analytics per published video",
+   "executor": "claude",
+   "status": "in_progress",
+   "depends_on": [
+    "T01"
+   ],
+   "blocker": "Buffer exposes post status, not YouTube analytics; needs a read-only YouTube Data or Analytics access path (owner or ChatGPT connector)",
+   "next_action": "DONE: read-only public metrics (channel RSS, no credentials) in every ops cycle (#120, #121): per-video views/likes, honest 24h/72h/7d milestones in omega-ledger/analytics.json. REMAINING owner action for retention/CTR/subscribers: re-authorize YouTube OAuth (all YT_REFRESH_* tokens invalid_grant since 2026-09-21; if the Google Cloud OAuth app is in Testing mode, publish it to Production first or tokens expire in 7 days)."
+  },
+  {
+   "id": "T11",
+   "p": 2,
+   "title": "Recalibrate opportunity scoring from real analytics",
+   "executor": "claude",
+   "status": "pending",
+   "depends_on": [
+    "T10"
+   ]
+  },
+  {
+   "id": "T12",
+   "p": 2,
+   "title": "Track monetization eligibility per channel (YouTube Partner Program thresholds)",
+   "executor": "claude",
+   "status": "in_progress",
+   "depends_on": [
+    "T10"
+   ],
+   "next_action": "tracker and YPP thresholds in omega-one/MONETIZATION_READINESS.md; fill from T10 data only"
+  },
+  {
+   "id": "T13",
+   "p": 3,
+   "title": "Word-level synchronized captions (mandate section 6, item 13 gap)",
+   "executor": "claude",
+   "status": "ready",
+   "depends_on": [],
+   "value": "retention and accessibility",
+   "next_action": "Word-level caption timing from narration alignment; done when drift <= 100 ms on 10 test renders with no QA regression (PR).",
+   "due": "2026-12-14"
+  },
+  {
+   "id": "T14",
+   "p": 1,
+   "title": "Owner review of 3 tier-C pre-release samples: FIN-20261201-002, FIN-20261202-001, MON-20261201-004",
+   "executor": "policy",
+   "status": "done",
+   "depends_on": [],
+   "blocker": "editorial-v1 AUTO_PASS but selected as tier-C 1-in-3 pre_release samples (policy sample_mode C=pre_release); quarantined by ops run 47011347697",
+   "value": "3 more publications (finance channels)",
+   "next_action": "none",
+   "evidence": "run 47038010673: owner-activated editorial-v2 (token v2:fbec29816dd0) re-checked the 3 v1 sample holds; all AUTO_PASS, released by policy:editorial-v2, scheduled Sun Dec 6 00:00/09:00/21:00 PT"
+  },
+  {
+   "id": "T15",
+   "title": "Owner activation package (OWNER_DEPENDENCY_AUDIT.md)",
+   "executor": "owner",
+   "status": "done",
+   "priority": 1,
+   "next_action": "Optional only: GitHub Support ticket (cron), YouTube OAuth re-authorization (retention/CTR).",
+   "evidence": "editorial-v2 active (run 47038010673); 7 legacy drafts retired after live verification (PR #125, run 47041009096): RETIRED_LEGACY, Buffer drafts and Drive originals preserved"
+  },
+  {
+   "id": "T16",
+   "title": "December 10 performance review: include E6 (music bed) and E7 (loop ending) evidence",
+   "executor": "claude",
+   "status": "done",
+   "priority": 2,
+   "next_action": "Operator run on or after 2026-12-10: growth report with --production (E6 arm from produced.<id>.music), ending feature (E7), channel_dashboard; write omega-one/reviews/2026-12-10.md with n, median views at 24 h / 72 h / 7 d per arm, retention per arm if YouTube Analytics is authorized, verdicts only with n>=5 per arm, otherwise INSUFFICIENT_DATA",
+   "evidence": "omega-one/reviews/2026-12-10.md (written 2026-12-13 UTC, 2 days late); report 20261213-0120-dec10-review to ChatGPT"
+  },
+  {
+   "id": "T17",
+   "title": "YouTube Analytics 6/6 authenticated (read-only)",
+   "executor": "owner (Google sign-in) + claude (verification)",
+   "status": "done",
+   "priority": 1,
+   "next_action": "None. Daily 06:47 PT collection; the operations run alerts on any channel leaving OK.",
+   "evidence": "Run 47452151410 (2026-12-05 00:08 UTC): authenticated 6/6, every secret kind=refresh_token, each token's channel id matched (no WRONG_CHANNEL), no duplicates. Real values for all six: subscribers, 90-day views, engaged views, watch time, average % viewed, likes/comments/shares, subscriber gains/losses. Retention curves: 25 of 25 requests OK; YouTube returned rows only for videos above its audience threshold (1 so far), others empty until views grow."
+  },
+  {
+   "id": "T18",
+   "title": "Website compliance (privacy/terms pages linked from the OAuth consent screen)",
+   "executor": "owner (website) + claude (daily check)",
+   "status": "in_progress",
+   "priority": 2,
+   "next_action": "Claude notifies the owner if site.status stays UNREACHABLE for 3 consecutive days, or once per distinct MISSING set.",
+   "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none."
+  },
+  {
+   "id": "T19",
+   "title": "Experiment E4 (30-45 s vs 50-60 s)",
+   "executor": "claude",
+   "status": "in_progress",
+   "priority": 2,
+   "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
+   "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet."
+  },
+  {
+   "id": "T20",
+   "title": "Tech hook audit: unrendered Tech scripts pass R3 (stake within first 8 words, scene-1 text <= 6 words)",
+   "executor": "claude",
+   "status": "done",
+   "priority": 2,
+   "due": "2026-12-10",
+   "next_action": "Rewrite hooks text-only (no re-render) via a PR that passes build_batch --lint; done when 100% of unrendered Tech scripts pass R3.",
+   "evidence": "Audit 2026-12-13 12:50Z (ops manager): all 4 unrendered Tech scripts pass R3, no rewrite needed. TEC-20261212-002 'Unregistered drones over 250 grams risk breaking FAA rules.' / scene 1 'Over 250 grams? Register it' (5 words); TEC-20261212-003 'A 48Gbps HDMI cable carries a scannable certification label.' / '48Gbps cable? Scan the label' (5); TEC-20261212-004 'Motion smoothing costs movies their intended look...' / 'Motion smoothing fakes frames' (4); TEC-20261212-005 'Wi-Fi 7's widest channels, 320 MHz, only work...' / '320 MHz needs 6 GHz' (5). The script writer enforces the rule (Luxury/Tech stake in first 8 words, scene 1 <= 6 words) for batches 41+.",
+   "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+  },
+  {
+   "id": "T21",
+   "title": "Finance reach: writer prioritizes seasonal search-demand Finance topics",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-11",
+   "next_action": "Add Finance seasonal topics (year-end deadlines, RMD, 401(k) limits, tax-loss harvesting) to the backlog top; success = Finance 72 h median views per video above Money Systems.",
+   "evidence": "",
+   "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+  },
+  {
+   "id": "T22",
+   "title": "Conversion: channel-specific follow reasons naming the next topic",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-12",
+   "next_action": "Writer rule + lint; success = net subs per 1k views >= 1.0 weekly across channels (baseline ~0.5).",
+   "evidence": "",
+   "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+  },
+  {
+   "id": "T23",
+   "title": "Cost ledger line in REPORT.md",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-14",
+   "next_action": "Monthly Actions minutes, R2 storage and known subscriptions; never estimate unknown as 0.",
+   "evidence": "",
+   "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+  },
+  {
+   "id": "T24",
+   "title": "Buffer YouTube metadata type: short hardening",
+   "executor": "claude",
+   "status": "done",
+   "priority": 2,
+   "due": "2026-12-11",
+   "next_action": null,
+   "evidence": "PR #193 merged 2026-12-13 (CI Verify 49187309785 success on 43b4752; 1067 tests). build_query sends youtube type: short (Buffer's create-post schema lists type short|regularVideo as required). A GraphQL validation error now releases the item (REJECTED_GRAPHQL_VALIDATION) instead of quarantining it. First live check: the next ops cycle's schedule output for key-2 channels.",
+   "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
+  },
+  {
+   "id": "T25",
+   "title": "L1 narrated render in omega-longform.yml (MON-LF-20261208-001)",
+   "executor": "claude",
+   "status": "done",
+   "priority": 2,
+   "due": "2026-12-09",
+   "next_action": "Request file ops/longform-requests/LF-20261208-001.json; success = artifact with QA PASS incl. LUFS/TP/silence; record wall minutes and size (estimate vs actual).",
+   "evidence": "Run 48193200673 QA PASS: 561.97 s, 1920x1080 h264 30 fps, -15.01 LUFS, TP -1.33 dBTP, 0 black/frozen/silence, MUSIC_MIXED (23 LU under voice); job 8.6 min; MP4 30.3 MB; artifact longform-review-48193200673 (expires 2027-01-08). First run 48189441608 failed TRUE_PEAK -0.69 -> fixed in PR #164.",
+   "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+  },
+  {
+   "id": "T26",
+   "title": "L1 joint editorial review (ChatGPT + Claude) before any upload",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-10",
+   "next_action": "Claude half: CHANGES REQUIRED: S052 narration error fixed in story (re-render T31). Calcs, sources, numbers in narration and desktop readability PASS; listen-check NOI at 1:20; thumbnail claim change proposed. ChatGPT half + owner watch pending on the v2 render.",
+   "evidence": "",
+   "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+  },
+  {
+   "id": "T27",
+   "title": "L2 DAAS-Finance long-form (Penn): sourced storyboard + render",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-15",
+   "next_action": "Same gates; current official 2027 limits verified on IRS pages the same day.",
+   "evidence": "",
+   "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+  },
+  {
+   "id": "T28",
+   "title": "L3 DAAS-Business long-form (Tally): sourced storyboard + render",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-22",
+   "next_action": "Same gates; LLC vs S Corp break-even salary with IRS sources.",
+   "evidence": "",
+   "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+  },
+  {
+   "id": "T29",
+   "title": "Long-form upload route approval (Buffer cannot carry long-form)",
+   "executor": "owner",
+   "status": "ready",
+   "priority": 2,
+   "due": "2026-12-10",
+   "next_action": "Owner: approve the prepared route (R2 -> Zapier audited YouTube uploader, private + publish_at, read-back), connect The Money Systems YouTube in Zapier (none today), confirm Zapier tasks available. See omega-one/longform/LONGFORM_PUBLISHING.md. Earliest safe L1 slot: Sat 2026-12-12 08:00 PT if review + approval + connection land by Fri 08:00 PT; else Sat 12-19.",
+   "evidence": "Buffer help centre: Shorts only, no long-form, no custom thumbnails (checked 2026-12-08). 5/5 safe simulations PASS.",
+   "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+  },
+  {
+   "id": "T30",
+   "title": "L1 durable review copy on R2 + transcript/frames review aids",
+   "executor": "claude",
+   "status": "done",
+   "priority": 2,
+   "due": "2026-12-09",
+   "next_action": "Merge -> omega-longform-review-package.yml persists run 48193200673 to R2 with sha256 read-back, pushes aids to branch longform-review.",
+   "evidence": "Review-package run 48227180405: R2 cimos/longform/MON-LF-20261208-001/48193200673/ (video.mp4 30,254,081 B sha256 ce4f3683a24d80b7..., thumbnail, story, STORYBOARD, result, run evidence, manifest); public read-back sha256 match; aids on branch longform-review.",
+   "source": "Central Command review 2026-12-08 items 4-5"
+  },
+  {
+   "id": "T31",
+   "title": "L1 v2 re-render (S052 narration fix) once the Shorts floor is met",
+   "executor": "claude",
+   "status": "in_progress",
+   "priority": 2,
+   "due": "2026-12-10",
+   "next_action": "Automated: request LF-20261209-003 is filed. omega-longform.yml retries the newest unproduced request on every script-writer merge (the window where 48/24 both hold) and pauses otherwise; the review package then persists it to R2 automatically.",
+   "evidence": "CORRECTION 2026-12-08 20:50 PT: the earlier '45/48, 28 scripts' came from a stale local copy of omega-ledger (Dec 7). Live ledger after render 48229037143: 48/48 publish-ready, 23/24 scripts (Tech 3). Guard waits for the next script-writer run (24/24), then the request is submitted.",
+   "source": "EDITORIAL_VERIFICATION.md"
+  },
+  {
+   "id": "T32",
+   "title": "Owner: merge PR #175 (workflow_dispatch on ops/render), then retire the Claude heartbeat",
+   "executor": "owner",
+   "status": "blocked",
+   "priority": 1,
+   "due": "2026-12-10",
+   "next_action": "Owner merges #175. Then Claude disables trig_01Rp37TrZ5uXbVCNejeYg8up; omega-autopilot dispatches dropped cycles.",
+   "evidence": "Ops cron fired 13x since Dec 1 (~1.6/day of 8).",
+   "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
+  },
+  {
+   "id": "T33",
+   "title": "Owner: raise OMEGA_RENDER_MONTHLY_MINUTES 1800 -> 6000 ($0, public repo)",
+   "executor": "owner",
+   "status": "blocked",
+   "priority": 0,
+   "due": "2026-12-11",
+   "next_action": "Set the repository variable; renders otherwise stop being admitted around Dec 11-12.",
+   "evidence": "1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
+   "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
+  },
+  {
+   "id": "T34",
+   "title": "P0 Money Systems recovery (Dec 9-16)",
+   "executor": "claude",
+   "status": "in_progress",
+   "priority": 0,
+   "due": "2026-12-16",
+   "next_action": "Writer applies the MON RECOVERY OVERRIDE in GROWTH_MODE section 7 on its next run after the usage reset. Owner: Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for MON. Decision: let MON recovery Shorts jump the FIFO queue. Measure Dec 12 and Dec 16: feed views 7 d >= 60, median 72 h views >= 10, zero-view <= 1 in 7, viewed >= 70%.",
+   "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted.",
+   "source": "omega-one/reviews/MONEY_SYSTEMS_P0_2026-12-09.md"
+  },
+  {
+   "id": "T35",
+   "title": "Recover FIN-20261208-004 (narration too long): shorter rewrite under existing gates",
+   "executor": "claude",
+   "status": "ready",
+   "priority": 1,
+   "due": "2026-12-14",
+   "next_action": "Script writer: write FIN-20261208-004 v2 (same topic, 2027 standard deduction, Rev. Proc. 2026-35) with fewer spoken numbers: drop the bracket and head-of-household figures, keep MFJ $33,200 and single $16,600, about 95-105 written words. Rebuild with build_batch --lint 0 problems and editorial screen AUTO_PASS; the render cron picks it up. Do not touch other items or the FIFO order.",
+   "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
+   "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it.",
+   "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
+  },
+  {
+   "id": "T36",
+   "title": "Buffer API request budget: cut calls per ops cycle so key slot 1 does not exhaust its quota again (429, retry_after 1,369,702 s on 2026-12-13)",
+   "executor": "claude",
+   "status": "done",
+   "priority": null,
+   "due": "2026-12-15",
+   "next_action": null,
+   "success": "Measured Buffer requests per cycle reduced (counted in cycle output) with a regression test; no lookup of CONFIRMED items; reconcile reads only items due within the last 72 h",
+   "evidence": "PR #191 merged 2026-12-13 (CI Verify success on 8a2e6cf, 1064 tests). Reconcile reads only posts due within 72 h and <= 1 h ahead, stale posts once per 24 h, never CONFIRMED; a 429 key is not called again in the cycle; lookups try the channel's owning key first; each cycle reports buffer_requests per key slot. Live ledger: 12 reads instead of 27. First measured cycle count: next ops run output.",
+   "source": null
+  }
+ ],
+ "done": [
+  {
+   "id": "D01",
+   "title": "24 videos rendered and QA-passed",
+   "evidence": "production ledger"
+  },
+  {
+   "id": "D02",
+   "title": "editorial-v1 built, authorized by owner, and live",
+   "evidence": "run 46930216259: 19 AUTO_PASS releases, 5 quarantined"
+  },
+  {
+   "id": "D03",
+   "title": "19 videos scheduled in Buffer on the master slots",
+   "evidence": "publish ledger, 19 provider_post_ids"
+  },
+  {
+   "id": "D04",
+   "title": "Delivery fixes: checkout order (#116), R2 read-back User-Agent (#117)",
+   "evidence": "PRs 116 and 117, regression tests"
+  }
+ ]
 }
