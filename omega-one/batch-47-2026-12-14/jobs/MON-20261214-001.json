@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261214-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "International Money Transfer Sent? You Can Still Cancel",
+  "title_candidates": [
+    "Cancel an International Money Transfer: The Half-Hour Rule",
+    "International Money Transfer Sent? You Can Still Cancel",
+    "Sending Money Abroad: The Half-Hour Cancel Window",
+    "Remittance Transfer Rights: Cancel, Refund, Report"
+  ],
+  "description": "International money transfer sent? Under the federal remittance transfer rule, you have 30 minutes after paying to cancel for a full refund, fees included, unless the money was already picked up or deposited; the refund is due within three business days. Before you pay, you must see the exchange rate, fees, the amount delivered and when it's available. If money never arrives, you have 180 days to report it. Sources: CFPB; 12 CFR 1005.34. Question for you: did you know a sent transfer could be cancelled? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#SendingMoney",
+    "#ConsumerRights",
+    "#Shorts"
+  ],
+  "tags": [
+    "international money transfer",
+    "cancel money transfer",
+    "remittance transfer rule",
+    "sending money abroad",
+    "cfpb remittance"
+  ],
+  "script": "You get 30 minutes after paying to cancel an international money transfer for a full refund. That's a federal right for remittance transfers, electronic transfers of more than $15 from the U.S. to another country. The window applies regardless of the company's business hours. The catch: the money can't already be picked up or deposited. Cancel in time, and the provider must refund everything you paid, fees included, within three business days. Before you pay, the company must show the exchange rate, fees and taxes, the amount to be delivered, and when it will be available. Spot a wrong amount? Cancel. If the money never arrives, you have 180 days to report it, and providers generally get 90 days to investigate. Follow The Money Systems for the rules behind sending money.",
+  "scenes": [
+    {
+      "text": "30 minutes to cancel, full refund",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "30 min",
+        "label": "to cancel after paying"
+      }
+    },
+    {
+      "text": "Remittance: over $15, U.S. to abroad",
+      "visual_intent": "what's covered",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Covered",
+          "points": [
+            "electronic transfers over $15"
+          ]
+        },
+        "right": {
+          "title": "Direction",
+          "points": [
+            "from the U.S. to another country"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Applies regardless of business hours",
+      "visual_intent": "window",
+      "visual": {
+        "kind": "number",
+        "value": "30 min",
+        "label": "regardless of business hours"
+      }
+    },
+    {
+      "text": "Unless picked up or deposited",
+      "visual_intent": "the catch",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not yet picked up",
+          "Not yet deposited",
+          "Then you can cancel"
+        ]
+      }
+    },
+    {
+      "text": "Refund in 3 business days, fees included",
+      "visual_intent": "refund",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cancel within 30 minutes",
+          "Everything you paid, fees included",
+          "Refund within 3 business days"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check before you pay",
+      "visual_intent": "disclosures",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Exchange rate",
+          "Fees and taxes",
+          "Amount delivered",
+          "When it's available"
+        ]
+      }
+    },
+    {
+      "text": "Never arrived? 180 days to report",
+      "visual_intent": "error rights",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Day 0: funds due to be available",
+          "Up to day 180: report the error",
+          "90 days: provider generally investigates"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-remittance-transfer-and-what-are-my-rights-en-1161/",
+      "title": "CFPB: What is a remittance transfer and what are my rights?",
+      "supports": "Federal law defines remittance transfers as electronic transfers of more than $15 sent from the United States to another country; after paying, you have up to 30 minutes to cancel the remittance transfer at no charge, unless the transfer has already been picked up or deposited into the recipient's account; providers must give the exchange rate, fees and taxes, the amount of money expected to be delivered, and when the money will be available; you have 180 days to notify the provider of a mistake; providers generally have 90 days to investigate; if the money never arrives you may be able to get a refund or have the transfer resent.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/2023-04-19/34/",
+      "title": "12 CFR 1005.34 (Regulation E): Procedures for cancellation and refund of remittance transfers",
+      "supports": "A cancellation request must be received no later than 30 minutes after the sender makes payment, and the transferred funds must not have been picked up or deposited into the recipient's account; the provider shall refund, at no additional cost to the sender, the total amount of funds provided by the sender within three business days of receiving the request to cancel, including any fees and, to the extent not prohibited by law, taxes; a provider must provide the 30-minute cancellation right regardless of its normal business hours.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/consumer-tools/sending-money/",
+      "title": "CFPB: Sending money abroad",
+      "supports": "Generally you can cancel an international money transfer within 30 minutes after it is sent, unless the person receiving the money has already picked it up, and you don't pay a fee for cancellation; the receipt shows when the money will be available, the total amount expected to be delivered, the exchange rate and what to do in case of an error; you can report a problem up to 180 days from the date the funds are available, and the company has to look into it within 90 days.",
+      "retrieved_on": "2026-12-14"
+    }
+  ],
+  "seo": {
+    "primary_query": "international money transfer"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch47-mon-20261214-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-14 (batch 47, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday weeks are peak season for sending money to family abroad; most Shorts compare app fees and exchange rates and skip the federal 30-minute cancellation right, the three-business-day refund and the 180-day error window.",
+    "hook": "You get 30 minutes after paying to cancel an international money transfer for a full refund.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '30 minutes to cancel, full refund'",
+    "cta": "Follow The Money Systems for the rules behind sending money.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-14); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a payoff title and a payoff ending tests stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-14): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

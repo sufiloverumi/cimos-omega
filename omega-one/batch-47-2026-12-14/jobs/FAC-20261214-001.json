@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261214-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Frost at 36 Degrees? Why Your Windshield Freezes First",
+  "title_candidates": [
+    "Frost at 36 Degrees? Why Your Windshield Freezes First",
+    "Frost Above Freezing: Why Your Car Ices Over at 36",
+    "Why Frost Forms When the Thermometer Reads 36",
+    "Frost Isn't Frozen Dew: How Windshields Ice Over"
+  ],
+  "description": "Frost above freezing is real: your windshield can ice over when the thermometer reads 36 degrees, because official temperature is measured four to five feet up, and on clear, calm nights the air touching the glass can be up to ten degrees colder. At 32 on the surface, water vapor turns straight into ice, so frost isn't frozen dew. Sources: National Weather Service (training page, La Crosse, Louisville); Australian Bureau of Meteorology. Question for you: what's the warmest reading you've ever seen frost at?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Frost",
+    "#WinterScience",
+    "#Shorts"
+  ],
+  "tags": [
+    "frost above freezing",
+    "why does frost form",
+    "windshield frost",
+    "frost at 36 degrees",
+    "radiational cooling"
+  ],
+  "script": "Frost can coat your windshield on a night when the thermometer reads 36 degrees. The secret is where that reading comes from. Official air temperature is measured four to five feet above the ground. On clear, calm nights, your car's glass radiates heat to the sky, losing more energy than it gets back. Air touching it can run up to ten degrees colder. So it can be 36 degrees at thermometer height and 30 on the glass. Once the surface drops to 32, water vapor turns directly into ice crystals, which is why frost isn't frozen dew. Clouds send heat back down, and wind mixes in warmer air, so cloudy or breezy nights frost less. Next time the thermometer reads 36 degrees, check your windshield for frost. Follow DAAS Facts for the science behind winter weather.",
+  "scenes": [
+    {
+      "text": "Frost at 36 degrees?",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "36°F",
+        "label": "thermometer reading on a frosty night"
+      }
+    },
+    {
+      "text": "Measured 4 to 5 feet up",
+      "visual_intent": "where the reading comes from",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Thermometer",
+          "points": [
+            "4 to 5 feet above the ground"
+          ]
+        },
+        "right": {
+          "title": "Windshield",
+          "points": [
+            "right at the surface"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Clear, calm night: heat escapes",
+      "visual_intent": "radiational cooling",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Glass radiates heat to the sky",
+          "Loses more than it gets back",
+          "Surface cools"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Up to 10 degrees colder at the surface",
+      "visual_intent": "the gap",
+      "visual": {
+        "kind": "bars",
+        "title": "Same night, two heights",
+        "items": [
+          [
+            "Thermometer height",
+            36
+          ],
+          [
+            "On the glass",
+            30
+          ]
+        ],
+        "unit": "°F",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Vapor to ice: not frozen dew",
+      "visual_intent": "deposition",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Surface reaches 32°F",
+          "Water vapor",
+          "Ice crystals directly"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Clouds and wind stop it",
+      "visual_intent": "what prevents frost",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Clouds send heat back down",
+          "Wind mixes warmer air in",
+          "Clear and calm = frost"
+        ]
+      }
+    },
+    {
+      "text": "36 degrees? Check the glass",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "36°F",
+        "label": "check your windshield for frost"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm",
+      "title": "National Weather Service training page: Dew and Frost",
+      "supports": "Frost can form even when the official temperature is above freezing, even when a thermometer gives a reading in the upper 30s; temperature is measured four to five feet above the ground; during clear and calm nights the ground or a surface near it becomes much cooler; the roof of your car loses more energy than it gets, and it cools off; the ground, or any surface, must be at or below 32 for frost to form; when frost forms the water vapor goes directly to the solid state, so frost is not frozen dew; cloudy skies re-emit longwave radiation back to the surface; wind actually reduces the formation of frost by displacing the cool air just above the car.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.weather.gov/arx/why_frost",
+      "title": "National Weather Service La Crosse: What Causes Frost?",
+      "supports": "Air temperatures could be 36 F, but the air in contact with the surface could be 30 degrees or colder; the air at the surface can be up to 10 degrees cooler than 4-5 feet above the surface, where observations are typically taken; clear skies lead to radiational cooling; calm to light winds allow a thin layer of super-cooled temperatures to develop at the surface.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.weather.gov/lmk/Whyfrostformsattempsabovefreezing",
+      "title": "National Weather Service Louisville: Why Frost Forms at Temperatures Above Freezing",
+      "supports": "Frost can form on nights when temperatures only fall to 36 or 37 degrees; official temperature is taken in an instrument shelter 2 meters above ground; on a clear and calm night the temperature close to the ground easily can be 5 or more degrees cooler.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.bom.gov.au/news-and-media/what-is-frost",
+      "title": "Australian Bureau of Meteorology: What is frost?",
+      "supports": "Air temperature is measured slightly above ground, which is typically warmer than ground level; frost needs 0 °C or less at ground level; frost is most likely under a clear sky with little or no wind; clouds act as a blanket; wind mixes the cooler air near the ground with warmer air just above it.",
+      "retrieved_on": "2026-12-14"
+    }
+  ],
+  "seo": {
+    "primary_query": "frost above freezing"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch47-fac-20261214-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-14 (batch 47, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Mid-December mornings bring frosted windshields on nights forecast above freezing; most frost Shorts show time-lapses of crystals and skip why the 36-degree reading misleads (thermometer height and radiational cooling) and that frost is deposition, not frozen dew.",
+    "hook": "Frost can coat your windshield on a night when the thermometer reads 36 degrees.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Frost at 36 degrees?'",
+    "cta": "Follow DAAS Facts for the science behind winter weather.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-14); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a question title and a loop ending tests stayed-to-watch on Facts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 80,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 78.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-14): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
