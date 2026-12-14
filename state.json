@@ -1,17 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-14T12:52:42Z",
+  "generated_at": "2026-12-14T12:55:13Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "6418b0b350af256b514bdea95bd66ffd0d762c1e",
-    "production_ledger_sha256": "0142f6fb059b05d6f9e3890f2270b788547abbc55977594d1bd191ba8dacc184",
+    "ledger_parent_commit": "2f8d51867d84307a6646ecd968cc01a9487e2763",
+    "production_ledger_sha256": "bed1daa1c98ad18e68971f85f96af945f848d681a114fe4e7e5bd06c408ff03b",
     "publish_ledger_sha256": "55431f0d141689196f2945395a9545bb3eaa963abc5d979711cba85fe3c2cc62"
   },
   "counts": {
     "BLOCKED": 6,
-    "DELIVERED": 11,
+    "DELIVERED": 12,
     "PLANNED": 25,
-    "PRODUCED": 1,
     "PUBLISHED": 119,
     "RETIRED": 8,
     "SCHEDULED": 29
@@ -591,11 +590,14 @@
     {
       "content_id": "BIZ-20261212-006",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "49289558809",
       "media_sha256": "f8d180497f5e4602049a23636b3a9fcfb499dbe5d07a85eb8bf3ca337993e6a9",
       "produced_at": "2026-12-14T12:52:42+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2026-12-14T12:55:06.952318+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261212-006/f8d180497f5e/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "BIZ-20261212-007",
