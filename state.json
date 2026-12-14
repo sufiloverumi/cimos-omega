@@ -1,22 +1,23 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-14T08:26:21Z",
+  "generated_at": "2026-12-14T12:52:42Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "a69df5dafa23e56e214bfab43654219d4bde49be",
-    "production_ledger_sha256": "ab86c9ef7804249077a22e2f6afe3ed158395b07de50bb2c897943db62998c2a",
+    "ledger_parent_commit": "6418b0b350af256b514bdea95bd66ffd0d762c1e",
+    "production_ledger_sha256": "0142f6fb059b05d6f9e3890f2270b788547abbc55977594d1bd191ba8dacc184",
     "publish_ledger_sha256": "55431f0d141689196f2945395a9545bb3eaa963abc5d979711cba85fe3c2cc62"
   },
   "counts": {
     "BLOCKED": 6,
     "DELIVERED": 11,
-    "PLANNED": 26,
+    "PLANNED": 25,
+    "PRODUCED": 1,
     "PUBLISHED": 119,
     "RETIRED": 8,
     "SCHEDULED": 29
   },
   "unpublished_reserve_by_channel": {
-    "DAAS-BUSINESS": 2,
+    "DAAS-BUSINESS": 3,
     "DAAS-FACTS": 3,
     "DAAS-FINANCE": 4,
     "DAAS-LUXURY": 2,
@@ -24,7 +25,7 @@
     "DAAS-TECH": 3
   },
   "free_slots_next_48h_by_channel": {
-    "DAAS-LUXURY": 3,
+    "DAAS-LUXURY": 4,
     "DAAS-TECH": 4,
     "DAAS-FINANCE": 4,
     "DAAS-BUSINESS": 0,
@@ -35,7 +36,8 @@
     "DAAS-LUXURY": [
       "2026-12-14T23:00:00Z",
       "2026-12-15T11:00:00Z",
-      "2026-12-15T23:00:00Z"
+      "2026-12-15T23:00:00Z",
+      "2026-12-16T11:00:00Z"
     ],
     "DAAS-TECH": [
       "2026-12-14T14:00:00Z",
@@ -589,8 +591,11 @@
     {
       "content_id": "BIZ-20261212-006",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "PLANNED",
-      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+      "stage": "PRODUCED",
+      "run_id": "49289558809",
+      "media_sha256": "f8d180497f5e4602049a23636b3a9fcfb499dbe5d07a85eb8bf3ca337993e6a9",
+      "produced_at": "2026-12-14T12:52:42+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
     },
     {
       "content_id": "BIZ-20261212-007",
