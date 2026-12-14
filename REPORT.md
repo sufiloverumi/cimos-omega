@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-14T12:55:30Z (deterministic, from omega-ledger). Verified publications to date: **119**.
+Generated 2026-12-14T12:55:34Z (deterministic, from omega-ledger). Verified publications to date: **120**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -12,7 +12,6 @@ Generated 2026-12-14T12:55:30Z (deterministic, from omega-ledger). Verified publ
 - OVERDUE LUX-20261208-002 (DAAS-LUXURY) due Sun Dec 13 15:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-002 (DAAS-TECH) due Sun Dec 13 06:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261207-002 (DAAS-TECH) due Sat Dec 12 18:00 PT: no YouTube ID after 2 h
-- OVERDUE FAC-20261208-003 (DAAS-FACTS) due Mon Dec 14 01:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OVERDUE FIN-20261203-101 (DAAS-FINANCE) due Fri Dec 11 21:00 PT: no YouTube ID after 2 h
@@ -35,13 +34,14 @@ Generated 2026-12-14T12:55:30Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | 17 | 0 | 8 | NONE | 4 | 6 | 1281 |
 | DAAS-BUSINESS | 22 | 5 | 8 | Wed Dec 16 10:00 PT | 0 | 3 | 342 |
 | MONEY-SYSTEMS | 23 | 4 | 7 | Wed Dec 16 00:00 PT | 0 | 4 | 187 |
-| DAAS-FACTS | 21 | 4 | 8 | Wed Dec 16 01:00 PT | 0 | 4 | 2834 |
+| DAAS-FACTS | 22 | 4 | 7 | Wed Dec 16 01:00 PT | 0 | 4 | 2834 |
 
 ## Published in the last 24 h
 - Sun Dec 13 12:00 PT MONEY-SYSTEMS MON-20261208-002: https://www.youtube.com/watch?v=v7AT1mk9C0I
 - Sun Dec 13 13:00 PT DAAS-FACTS FAC-20261208-002: https://www.youtube.com/watch?v=QZTyq1AEmZo
 - Sun Dec 13 22:00 PT DAAS-BUSINESS BIZ-20261208-004: https://www.youtube.com/watch?v=U6PAFOi0Th8
 - Mon Dec 14 00:00 PT MONEY-SYSTEMS MON-20261208-003: https://www.youtube.com/watch?v=3xtJT15j6Pc
+- Mon Dec 14 01:00 PT DAAS-FACTS FAC-20261208-003: https://www.youtube.com/watch?v=jPG7go-CR2M
 - awaiting confirmation (due within 2 h): LUX-20261208-003
 
 ## Next 24 h
