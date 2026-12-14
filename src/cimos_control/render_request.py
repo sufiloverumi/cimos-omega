@@ -304,6 +304,10 @@ def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: st
             **({"music": _music_summary(r["music"])} if r.get("music") else {})}
         by_media[r.get("sha256")] = cid
         summary["recorded"].append(cid)
+    b = resolved.get("budget") or {}
+    if isinstance(b.get("used_minutes"), int) and not isinstance(b.get("used_minutes"), bool):   # T23 cost ledger
+        ledger["usage"] = {"month": str(now)[:7], "actions_minutes_used": b["used_minutes"],
+                           "budget_minutes": b.get("budget_minutes"), "measured_at": now, "run_id": run_id}
     reqs = ledger.setdefault("requests", {})
     for rid in resolved.get("handled", []):
         reqs.setdefault(rid, {"state": "HANDLED", "at": now, "run_id": run_id}); summary["handled"].append(rid)
