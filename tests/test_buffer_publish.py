@@ -378,3 +378,25 @@ def test_ops_cycle_reports_buffer_request_counts():
     out = orq.buffer_request_count(bp.Deps(call=m.call))
     assert out == {"total": 10, "by_key_slot": {"1": 3, "2": 7}, "rate_limited_key_slots": [1]}
     assert orq.buffer_request_count(bp.Deps(call=lambda q: {})) == {}
+
+
+def test_query_sets_youtube_type_short_explicitly_t24():
+    # Buffer's YouTube metadata declares `type` (short | regularVideo) as required; OMEGA only ships vertical Shorts.
+    q = bp.build_query(channel_id="c", title="T", description="d", media_url="https://x/v.mp4", due_at=due())
+    assert "youtube: { type: short title:" in q and "regularVideo" not in q
+
+
+def test_graphql_validation_error_is_a_definite_rejection_not_a_quarantine_t24():
+    class Raising:
+        def call(self, q): raise RuntimeError("BUFFER_GRAPHQL_ERROR [{'message': 'Value \"short\" does not exist in \"YoutubePostType\" enum.', 'extensions': {'code': 'GRAPHQL_VALIDATION_FAILED'}}]")
+        def get_post(self, i): raise AssertionError("no readback after a validation failure")
+    out, ledger, saves = run(fake=Raising(), execute=True)
+    assert out["status"] == "REJECTED_GRAPHQL_VALIDATION"
+    item = ledger["items"][out["key"]]
+    assert item["state"] == bp.pl.RELEASED and item["reason"].startswith("REJECTED_GRAPHQL_VALIDATION")
+
+
+def test_other_graphql_errors_still_quarantine_t24():
+    assert not bp.graphql_validation_failed(RuntimeError("BUFFER_GRAPHQL_ERROR [{'message': 'Internal server error'}]"))
+    assert not bp.graphql_validation_failed(RuntimeError("BUFFER_HTTP_ERROR status=500 Unknown argument"))
+    assert bp.graphql_validation_failed(RuntimeError("BUFFER_GRAPHQL_ERROR Unknown argument \"type\" on field"))

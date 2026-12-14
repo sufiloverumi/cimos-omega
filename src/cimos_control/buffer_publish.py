@@ -49,6 +49,18 @@ def conclusively_unauthenticated(exc: BaseException) -> bool:
     return _http_status(exc) == 401
 
 
+# GraphQL spec validation failures are reported before execution, so the mutation never ran and no post exists
+# (T24: if Buffer ever rejects the explicit `type: short` enum, the item is released and reported, not quarantined).
+_GQL_VALIDATION = re.compile(r"GRAPHQL_VALIDATION_FAILED|Unknown argument|is not defined by type|"
+                             r"Value \\?\"?\w+\\?\"? does not exist in|Expected value of type|"
+                             r"Field \\?\"?\w+\\?\"? of required type", re.IGNORECASE)
+
+
+def graphql_validation_failed(exc: BaseException) -> bool:
+    s = str(exc)
+    return s.startswith("BUFFER_GRAPHQL_ERROR") and _GQL_VALIDATION.search(s) is not None
+
+
 def credential_suspect(exc: BaseException) -> bool:
     s = _http_status(exc)
     return s in (401, 403) or (str(exc).startswith("BUFFER_GRAPHQL_ERROR") and re.search(
@@ -81,7 +93,7 @@ def build_query(*, channel_id: str, title: str, description: str, media_url: str
     return ("mutation CreatePost { createPost(input: { "
             f'text: "{_esc(text)}" channelId: "{_esc(channel_id)}" '
             f'schedulingType: automatic mode: customScheduled dueAt: "{iso(due_at)}" aiAssisted: true '
-            f'metadata: {{ youtube: {{ title: "{_esc(title[:100])}" categoryId: "27" privacy: public isAiGenerated: true madeForKids: false embeddable: true }} }} '
+            f'metadata: {{ youtube: {{ type: short title: "{_esc(title[:100])}" categoryId: "27" privacy: public isAiGenerated: true madeForKids: false embeddable: true }} }} '
             f'assets: [{{ video: {{ url: "{_esc(media_url)}" }} }}] '
             "}) { ... on PostActionSuccess { post { id text dueAt status externalLink channelId } } ... on MutationError { message } } }")
 
@@ -186,6 +198,11 @@ def schedule(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
             ledger["items"][k]["state"] = pl.RELEASED; ledger["items"][k]["reason"] = "CREDENTIAL_REJECTED_401"
             save(ledger)
             return {"status": "CREDENTIAL_REJECTED", "key": k, "action": "Replace BUFFER_API_KEY, then re-run plan; no post was created"}
+        if graphql_validation_failed(exc):            # rejected at validation: the mutation never executed
+            ledger["items"][k]["state"] = pl.RELEASED
+            ledger["items"][k]["reason"] = f"REJECTED_GRAPHQL_VALIDATION {redact_error(exc)}"
+            save(ledger)
+            return {"status": "REJECTED_GRAPHQL_VALIDATION", "message": redact_error(exc), "key": k}
         cred = credential_suspect(exc)
         ledger["items"][k]["state"] = pl.QUARANTINED
         ledger["items"][k]["reason"] = "CREDENTIAL_FORBIDDEN_OUTCOME_UNCONFIRMED" if cred else f"AMBIGUOUS_CALL {type(exc).__name__}"
