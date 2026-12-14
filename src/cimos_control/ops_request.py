@@ -459,6 +459,14 @@ def main(argv=None) -> int:
         save(pub)
     deps = bp._live_deps()
     report = {"retired_duplicates": retired, "reconcile": bp.reconcile_scheduled(pub, deps, save)}
+    try:                                                             # read-only YouTube-side verification fallback
+        feed = _load(str(Path(a.publish).parent / "analytics.json"), {})
+        titles = {c: r.get("title", "") for c, r in (prod.get("released") or {}).items() if isinstance(r, dict)}
+        report["feed_verification"] = bp.confirm_from_public_feed(pub, feed, titles)
+        if report["feed_verification"]["confirmed"]:
+            save(pub)
+    except Exception as e:                                           # noqa: BLE001 - never blocks the cycle
+        report["feed_verification"] = {"error": bp.redact_error(e)}
     approved = set(prod.get("released") or {}) | {c for c, e in (prod.get("editorial") or {}).items() if e.get("decision") == "AUTO_PASS"}
     report["retired_legacy"] = pl.retire_legacy_drafts(pub, datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                                        set(report["reconcile"].get("still_pending", [])), approved)

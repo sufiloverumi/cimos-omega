@@ -349,6 +349,58 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None], 
     return out
 
 
+FEED_MATCH_EARLY = timedelta(minutes=10)    # YouTube publish time may precede the slot by clock skew only
+FEED_MATCH_LATE = timedelta(hours=6)        # Buffer sends within minutes; 6 h bounds a delayed send
+
+
+def confirm_from_public_feed(ledger: dict, analytics: dict, titles: dict[str, str], now: datetime | None = None) -> dict:
+    """Read-only fallback verification from YouTube itself when Buffer cannot be read (2026-12-12: key slot 1 HTTP 429
+    for ~16 days, so LUX/TEC/FIN posts went live but stayed SUBMITTED/OVERDUE). Uses the public channel feed snapshots
+    that public_metrics already stores in analytics.json. A SUBMITTED item without a YouTube id is CONFIRMED only when
+    exactly one feed video on the SAME channel has EXACTLY the released title, was published within
+    [due - 10 min, due + 6 h], and that video id is not already held by any other ledger item (and no other item claims
+    it in this pass). Anything weaker changes nothing. Quarantined items are never touched. Nothing is ever posted."""
+    now = now or datetime.now(UTC)
+    out = {"confirmed": [], "ambiguous": []}
+    videos = (analytics or {}).get("videos") or {}
+    items = ledger.get("items", {})
+    held = {it.get("youtube_video_id") for it in items.values() if it.get("youtube_video_id")}
+    candidates: dict[str, list[str]] = {}
+    for k, it in items.items():
+        if it.get("state") != pl.SUBMITTED or it.get("youtube_video_id") or not it.get("due_at"):
+            continue
+        title = (titles.get(it.get("content_id", "")) or "").strip()
+        try:
+            due = parse_utc(it["due_at"])
+        except (TypeError, ValueError):
+            continue
+        if not title or due > now:
+            continue
+        hits = []
+        for vid, rec in videos.items():
+            if vid in held or rec.get("channel_key") != it.get("channel_key") or (rec.get("title") or "").strip() != title:
+                continue
+            try:
+                pub = parse_utc(rec.get("published") or "")
+            except (TypeError, ValueError):
+                continue
+            if due - FEED_MATCH_EARLY <= pub <= due + FEED_MATCH_LATE:
+                hits.append(vid)
+        if len(hits) > 1:
+            out["ambiguous"].append(k)
+        elif hits:
+            candidates.setdefault(hits[0], []).append(k)
+    for vid, keys in candidates.items():
+        if len(keys) != 1:
+            out["ambiguous"].extend(keys); continue
+        k = keys[0]; it = items[k]
+        pl.confirm(ledger, k, it["provider_post_id"])
+        it.update(youtube_video_id=vid, external_link=f"https://www.youtube.com/shorts/{vid}",
+                  verified_by="youtube_public_feed", verified_at=iso(now))
+        out["confirmed"].append(k)
+    return out
+
+
 def discover_channels(call: Callable[[str], dict]) -> list[dict]:
     """Read-only: every channel in every organization visible to the API key."""
     out = []
