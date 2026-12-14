@@ -2391,6 +2391,25 @@
       "run_id": "49056112152",
       "script_sha256": "a800f86be1fa413b05798d048f1cce1017e5468f6e1769938f6a50dd327be2cd"
     },
+    "FAC-20261212-004": {
+      "at": "2026-12-14T02:30:31+00:00",
+      "bytes": 3674280,
+      "channel_key": "DAAS-FACTS",
+      "duration_s": 54.17,
+      "media_sha256": "8960b82e3792d62b0c326b577be179ab40c634d2429cbb410bdebeb6d9bf1c08",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "90fd7f2d11ea630c5e8f377ac3cfe31bb6cd00e26ec41cbc5f4335caaa192f57",
+        "experiment": "E6",
+        "mood": "mysterious-curious",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 20.5
+      },
+      "request_id": "R-20261214-001",
+      "run_id": "49198107076",
+      "script_sha256": "8fdd59c4480b3c5676ec6a4114fcc865c2d24fc23823761a1c49ec09b490099e"
+    },
     "FIN-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4123745,
@@ -3667,6 +3686,25 @@
       "request_id": "R-20261213-001",
       "run_id": "49056112152",
       "script_sha256": "d8a277865f24000aca5213c1c611c5bd34c9e4253578f9ea741aa5fdbcb81616"
+    },
+    "MON-20261212-005": {
+      "at": "2026-12-14T02:30:31+00:00",
+      "bytes": 3845023,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 52.63,
+      "media_sha256": "300b85f7a6d66b32a7d084c8075f2941ae4e64b577efd9e4eee0980f751efec5",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "27bc4e0884ed6266606d5ed54de089ca7c8cc281e9f7672f5ae31e89a24daeae",
+        "experiment": "E6",
+        "mood": "reassuring-informative",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 24.0
+      },
+      "request_id": "R-20261214-001",
+      "run_id": "49198107076",
+      "script_sha256": "da2763509cc6fa5600eaca5529bc0720436bb1e2fda4d5d7e18559d8acbd5055"
     },
     "TEC-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
@@ -8503,6 +8541,16 @@
     "R-20261213-805": {
       "at": "2026-12-13T05:26:47+00:00",
       "run_id": "49071393383",
+      "state": "HANDLED"
+    },
+    "R-20261214-001": {
+      "at": "2026-12-14T02:30:31+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "FAC-20261212-004",
+        "MON-20261212-005"
+      ],
+      "run_id": "49198107076",
       "state": "HANDLED"
     }
   },
