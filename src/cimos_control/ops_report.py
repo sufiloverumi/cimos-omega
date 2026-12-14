@@ -81,7 +81,17 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
                          for i in upcoming if _t(i["due_at"]) <= now + timedelta(hours=24)],
             "awaiting_confirmation": [i.get("content_id") for i in pending], "exceptions": exceptions,
             "audience": {c: aud.get(c, {}).get("latest_views", "UNKNOWN") for c in chans},
-            "metrics_updated": (analytics or {}).get("updated", "UNKNOWN")}
+            "metrics_updated": (analytics or {}).get("updated", "UNKNOWN"), "usage": production.get("usage")}
+
+
+def cost_line(u: dict | None) -> str:
+    """T23: measured GitHub Actions minutes (from the render resolver, all workflows, billed rounding). R2 storage and
+    the Buffer/Make plan fees are not measured by the repository, so they are UNKNOWN, never 0."""
+    mins = "UNKNOWN"
+    if isinstance(u, dict) and isinstance(u.get("actions_minutes_used"), int):
+        mins = (f"{u['actions_minutes_used']} min in {u.get('month', 'UNKNOWN')} (measured {u.get('measured_at', 'UNKNOWN')}, "
+                f"resolver cap {u.get('budget_minutes', 'UNKNOWN')}; $0 billed on a public repo)")
+    return f"- Cost ledger: Actions {mins}; R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo)."
 
 
 def render(r: dict) -> str:
@@ -100,6 +110,7 @@ def render(r: dict) -> str:
     L += ["", "## Next 24 h", *([f"- {x['at']} {x['channel_key']} {x['content_id']}" for x in r["next_24h"]] or ["- nothing scheduled"]),
           "", "## Cost and revenue",
           "- Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.",
+          cost_line(r.get("usage")),
           "- Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).",
           f"- Public metrics updated: {r['metrics_updated']}"]
     return "\n".join(L) + "\n"
