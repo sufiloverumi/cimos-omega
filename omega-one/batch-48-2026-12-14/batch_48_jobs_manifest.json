@@ -1,0 +1,22 @@
+{
+  "batch": "daas_batch_48X",
+  "created": "2026-12-14",
+  "source_manifest": "original Claude scripts in omega-one/batch-48-2026-12-14/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261214-001",
+      "draft_id": "claude-batch48-biz-20261214-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Small Business Set-Asides: The Federal Rule of Two",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "2da3db89e6fc6a37144eaa244739a9a4f0a930190f3b718a904e616344082e32",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
