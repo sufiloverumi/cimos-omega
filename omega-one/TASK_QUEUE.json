@@ -210,7 +210,7 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
-      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet."
+      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet. 2026-12-14: PR #195 confirmed wave-1 TEC-20261203-101 (ZYgkjMW5hQY) and FIN-20261203-101 (iw5M8a86_aw) from the public feed; short arm can now accrue 72 h data."
     },
     {
       "id": "T20",
@@ -249,11 +249,11 @@
       "id": "T23",
       "title": "Cost ledger line in REPORT.md",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-14",
-      "next_action": "Monthly Actions minutes, R2 storage and known subscriptions; never estimate unknown as 0.",
-      "evidence": "",
+      "next_action": null,
+      "evidence": "PR #196 merged 2026-12-14 (CI Verify success on 0bf5d6b). render_request.record keeps the resolver-measured monthly Actions minutes (all workflows) as production_ledger.usage; REPORT.md prints a cost-ledger line. R2 storage and Buffer/Make plan fees print UNKNOWN. First value appears after the next render run.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
@@ -400,6 +400,16 @@
       "success": "Measured Buffer requests per cycle reduced (counted in cycle output) with a regression test; no lookup of CONFIRMED items; reconcile reads only items due within the last 72 h",
       "evidence": "PR #191 merged 2026-12-13 (CI Verify success on 8a2e6cf, 1064 tests). Reconcile reads only posts due within 72 h and <= 1 h ahead, stale posts once per 24 h, never CONFIRMED; a 429 key is not called again in the cycle; lookups try the channel's owning key first; each cycle reports buffer_requests per key slot. Live ledger: 12 reads instead of 27. First measured cycle count: next ops run output.",
       "source": null
+    },
+    {
+      "id": "T37",
+      "p": 0,
+      "title": "Publication verification while Buffer key slot 1 is rate-limited",
+      "executor": "claude",
+      "status": "done",
+      "due": "2026-12-14",
+      "next_action": null,
+      "evidence": "PR #195 merged (CI Verify success on 7d68d1b, 1073 tests). Ops cycle confirms SUBMITTED items read-only from public-feed snapshots (same channel, exact title, published due-10 min..due+6 h, unique unheld id). Ops run 49290873540 confirmed 10 overdue LUX/TEC/FIN items; verified publications 119 -> 130. Still OVERDUE (absent from the feed, never re-posted): FIN-20261208-002, LUX-20261207-001, TEC-20261208-101, LUX-20261207-002. Publish-ready count corrected to 36/48 (confirmed items had been counted as inventory); render requests R-20261214-003/004 filed."
     }
   ],
   "done": [

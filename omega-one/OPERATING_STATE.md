@@ -112,3 +112,12 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Only exception: LOW SCRIPTS (10 unrendered). Batch 33 (PR #142, 12 scripts, 2 per channel, sources fetched 2026-12-06, editorial 12/12 AUTO_PASS, CI Verify 47652014218). Unrendered: 22.
 - Render R-20261205-001 failures (TEC-20261204-002, FAC-20261204-001) were already fixed by PR #141; no open failures. Ops and render crons fired on schedule (47623059105, 47633338290).
 - All channels covered through Tue Dec 08 PT or later with 0 free slots in 48 h. Spend: $0.
+
+## 2026-12-14 13:10 UTC (Claude scheduled operations run)
+- Buffer key slot 1 is still HTTP 429 (ops run 49243733072), so LUX/TEC/FIN cannot be read or scheduled. Their already-scheduled posts did go live on YouTube.
+- PR #195: read-only public-feed verification fallback. Ops run 49290873540 confirmed 10 overdue items. Verified publications: 130.
+- Still OVERDUE (not in the feed, never re-posted): FIN-20261208-002, LUX-20261207-001, TEC-20261208-101, LUX-20261207-002. The 6 BUFFER_STATUS_ERROR quarantines still need an owner decision.
+- LUX, TEC and FIN have 0 posts scheduled ahead. Their 6 daily slots stay empty until key 1 recovers (about Dec 28) or the owner restores account-1 API capacity by a free route.
+- Inventory corrected to 36/48 (confirmed items had been counted as publish-ready). Render R-20261214-002 produced BIZ-20261212-006; R-20261214-003/004 filed. Scripts 23/24; the writer is on its 4 h schedule.
+- PR #196 (T23 cost ledger line) merged.
+- Weekly research is overdue (LATEST.md is dated 2026-12-03). This run could not fetch pages (fetch permission unavailable unattended). The daily api_docs probe shows no posts-API change (alert false).
