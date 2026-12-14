@@ -1,3 +1,5 @@
+import re
+from zoneinfo import ZoneInfo
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -385,3 +387,32 @@ def test_every_step_using_repo_code_runs_after_checkout():
             body = st.get("run", "")
             if ("cimos_control" in body or "ledger_sync.sh" in body) and not seen:
                 raise AssertionError(f"{name}: step '{st.get('name', body[:40])}' uses repo code before actions/checkout")
+
+
+def test_full_today_books_next_day_using_slot_date_in_limit_query():
+    """2026-12-13/14 regression: dailyPostingLimits without `date` checks NOW, so a full day blocked every future slot."""
+    asked = []
+
+    class DayLimited(FakeBuffer):
+        def call(self, q):
+            if "dailyPostingLimits" in q:
+                m = re.search(r'date: "([^"]+)"', q)
+                asked.append(m.group(1) if m else None)
+                day = bp.parse_utc(m.group(1)).astimezone(ZoneInfo(REG["timezone"])).date() if m else None
+                full = day is None or day == NOW.astimezone(ZoneInfo(REG["timezone"])).date()
+                ch = "ch-fac" if "ch-fac" in q else "6af24d2e62b70b94b0d7a9b4"
+                return {"dailyPostingLimits": [{"channelId": ch, "isAtLimit": full, "scheduled": 2}]}
+            return super().call(q)
+
+    fake = DayLimited()
+    out, _ = _run(fake, _released("FAC-20261120-001"))
+    assert out[0]["status"] == "SCHEDULED_VERIFIED"
+    assert all(a is not None for a in asked)                                   # date always sent
+    tz = ZoneInfo(REG["timezone"])
+    booked = bp.parse_utc(fake.created[0][1]).astimezone(tz).date()
+    assert booked > NOW.astimezone(tz).date()                                   # not today
+
+
+def test_limit_still_fails_closed_when_every_day_is_full():
+    out, _ = _run(FakeBuffer(limit=True), _released("FAC-20261120-001"))
+    assert out[0]["status"] == "SKIPPED_AT_POSTING_LIMIT"

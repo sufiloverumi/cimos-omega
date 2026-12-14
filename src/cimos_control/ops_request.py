@@ -331,6 +331,20 @@ def delivered_record(production: dict, cid: str) -> dict:
             "delivery": {"media_url": r["media_url"], "verified_sha256": r["verified_sha256"]}}
 
 
+def day_slots(registry: dict, channel_key: str, due) -> set[str]:
+    """Every registry slot (ISO UTC) on the same local calendar day as `due`."""
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo
+    c = next(c for c in registry["channels"] if c["channel_key"] == channel_key)
+    tz = ZoneInfo(registry["timezone"])
+    d = due.astimezone(tz).date()
+    out = set()
+    for s in c["slots_local"]:
+        h, m = map(int, s.split(":"))
+        out.add(bp.iso(_dt(d.year, d.month, d.day, h, m, tzinfo=tz).astimezone(bp.UTC)))
+    return out
+
+
 def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.Deps, save: Callable[[dict], None],
                      channels: list[dict], *, execute: bool) -> list[dict]:
     """FIFO (delivered_at) over approved+delivered videos with no live publish item. One channel's problem never blocks
@@ -348,11 +362,18 @@ def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.D
         try:
             ch_id = bp.resolve_channel_id(registry, key, channels)
             org = next(c.get("organizationId") for c in channels if c.get("id") == ch_id)
-            if bp.at_posting_limit(deps.call, ch_id):
-                out.append({"content_id": cid, "status": "SKIPPED_AT_POSTING_LIMIT"}); blocked.add(key); continue
             if key not in occ:
                 occ[key] = bp.live_occupancy(deps.call, org, ch_id)
-            due = bp.pick_slot(registry, key, publish, occ[key], deps.now())
+            # Check the limit for the day of the slot being booked, not for today. A full day is skipped (its slots
+            # are excluded) and the next slot tried, at most 3 days ahead, so one full day never empties the queue.
+            excluded, due = set(), None
+            for _ in range(3):
+                cand = bp.pick_slot(registry, key, publish, occ[key] | excluded, deps.now())
+                if not bp.at_posting_limit(deps.call, ch_id, cand):
+                    due = cand; break
+                excluded |= day_slots(registry, key, cand)
+            if due is None:
+                out.append({"content_id": cid, "status": "SKIPPED_AT_POSTING_LIMIT"}); blocked.add(key); continue
         except bp.CapacityUnknown as e:
             out.append({"content_id": cid, "status": "CAPACITY_UNKNOWN", "reason": str(e)}); blocked.add(key); continue
         except Exception as e:                                       # noqa: BLE001 (isolate the channel, keep going)
