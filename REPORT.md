@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-15T08:25:24Z (deterministic, from omega-ledger). Verified publications to date: **134**.
+Generated 2026-12-15T08:25:31Z (deterministic, from omega-ledger). Verified publications to date: **134**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -21,12 +21,12 @@ Generated 2026-12-15T08:25:24Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1817 |
-| DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 823 |
-| DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1285 |
-| DAAS-BUSINESS | 23 | 4 | 7 | Wed Dec 16 22:00 PT | 0 | 4 | 353 |
+| DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1838 |
+| DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 826 |
+| DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1286 |
+| DAAS-BUSINESS | 23 | 4 | 7 | Wed Dec 16 22:00 PT | 0 | 4 | 356 |
 | MONEY-SYSTEMS | 24 | 4 | 6 | Thu Dec 17 00:00 PT | 0 | 4 | 190 |
-| DAAS-FACTS | 23 | 4 | 6 | Wed Dec 16 13:00 PT | 0 | 4 | 2868 |
+| DAAS-FACTS | 23 | 4 | 6 | Wed Dec 16 13:00 PT | 0 | 4 | 2874 |
 
 ## Published in the last 24 h
 - Mon Dec 14 01:00 PT DAAS-FACTS FAC-20261208-003: https://www.youtube.com/watch?v=jPG7go-CR2M
@@ -47,4 +47,4 @@ Generated 2026-12-15T08:25:24Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions UNKNOWN; R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-15T02:25:21Z
+- Public metrics updated: 2026-12-15T08:25:26Z
