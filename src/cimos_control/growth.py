@@ -20,6 +20,7 @@ import re
 import statistics
 from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 MILESTONES = ("24", "72", "168")          # hours; 720 (30 d) is not observable from the public feed (15 newest videos)
 MIN_N, WIN_RATIO, WIN_ABS = 5, 1.5, 3
@@ -32,6 +33,25 @@ STAKES = re.compile(r"\b(?:cost|costs|penalt\w*|lose|loses|lost|uninsured|risk\w
 GREETING = re.compile(r"^(?:hey|hi|hello|welcome|what's up|whats up)\b|^(?:in this (?:video|short)|today (?:we|i)(?:'re| are|'ll| will)? ?(?:going to |gonna )?(?:talk|look|discuss))", re.I)
 STOPWORDS = set("a an the of to in on for and or is are was it its this that with by at as be you your we our".split())
 GENERIC_CTA = re.compile(r"^follow (?:daas|the money systems)[\w ]* for more\.?$", re.I)
+
+# T22: a follow reason must name a concrete theme of the channel. Words that fit any video of any channel do not count.
+CTA_FOLLOW = re.compile(r"^follow (?:daas (?:luxury|tech|finance|business|facts)|the money systems)\b(.*)$", re.I)
+CTA_FILLER = STOPWORDS | set("more clear plain simple english rules rule ways way tips facts money business finance tech luxury "
+                             "videos video sources every day daily worth knowing use useful guides stuff things content "
+                             "before from each per one new next explained decoded made learn see get follow".split())
+
+
+def _before_cta_rule(content_id: str) -> bool:
+    """Scripts with ids dated up to 2026-12-12 shipped before T22; approved scripts are never rewritten for growth rules."""
+    m = re.match(r"[A-Z]+-(\d{8})-", content_id)
+    return bool(m) and m.group(1) <= "20261212"
+
+
+def cta_is_vague(script: str) -> bool:
+    """True when the closing follow line names no theme ('Follow The Money Systems for clear money rules.')."""
+    last = [x for x in re.split(r"(?<=[.?!])\s+", (script or "").strip()) if x][-1:]
+    m = CTA_FOLLOW.match(last[0].rstrip(" .!?")) if last else None
+    return bool(m) and not [w for w in re.findall(r"[a-z0-9'-]+", m.group(1).lower()) if w not in CTA_FILLER]
 
 
 def first_sentence(script: str) -> str:
@@ -115,6 +135,8 @@ def lint_job(job: dict) -> list[str]:
     sentences = re.split(r"(?<=[.?!])\s+", script.strip())
     if sentences and GENERIC_CTA.match(sentences[-1]):
         out.append("CTA_GENERIC (end on the payoff or a reason to follow)")
+    elif cta_is_vague(script) and not _before_cta_rule(job.get("content_id", "")):
+        out.append("CTA_VAGUE (name the channel theme the viewer gets next, e.g. 'for payroll deadlines that keep you compliant')")
     # packaging accuracy (directive section 2/5): only the blocking flags fail a batch; soft advice stays in lint_batch
     from .packaging_score import check_job
     pk = check_job(job)
@@ -293,7 +315,10 @@ def compare_paired(rs: list[dict], hours: str, arm_key: str = "format", a: str =
     for r in rs:
         arm, v = r["features"].get(arm_key), r["views"].get(hours)
         if arm in (a, b) and v is not None and r.get("published"):
-            cells[(r["channel"], r["published"][:10])][arm].append(v)
+            day = datetime.fromisoformat(r["published"].replace("Z", "+00:00"))
+            if day.tzinfo is not None:                  # the 18:00-22:00 PT slots fall on the next UTC date
+                day = day.astimezone(ZoneInfo("America/Los_Angeles"))
+            cells[(r["channel"], day.date().isoformat())][arm].append(v)
     pairs = []
     for key, c in sorted(cells.items()):
         for x, y in zip(sorted(c[a]), sorted(c[b])):
@@ -329,6 +354,15 @@ def report_md(rs: list[dict], findings: dict, now: str) -> str:
         if not any_:
             L.append("- no video has reached this milestone inside the measurement window yet")
         L.append("")
+    L += ["## Randomized experiments paired by channel and Pacific day", "",
+          "Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels with very different view levels.", ""]
+    for name, key, a, b in (("E4 length", "format", "short_30_45", "standard"), ("E6 music bed", "music", "music", "none")):
+        for h in MILESTONES:
+            p = compare_paired(rs, str(h), key, a, b)
+            pv = "n/a" if p["p_value"] is None else f"{p['p_value']:.2f}"
+            L.append(f"- **{name}**, {h} h: {p['pairs']} pairs, {a} ahead in {p[f'{a}_wins']}, {b} ahead in {p[f'{b}_wins']}, "
+                     f"p={pv}; {p['status']}")
+    L.append("")
     L += ["## Next-batch guidance", ""] + [f"- {x}" for x in guidance(findings)] + [""]
     L += ["## OMEGA videos (latest public views)", "", "| Published | Channel | Content | Title style | Hook | 24 h | 72 h | 7 d | Latest |",
           "|---|---|---|---|---|---|---|---|---|"]

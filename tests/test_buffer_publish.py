@@ -400,3 +400,37 @@ def test_other_graphql_errors_still_quarantine_t24():
     assert not bp.graphql_validation_failed(RuntimeError("BUFFER_GRAPHQL_ERROR [{'message': 'Internal server error'}]"))
     assert not bp.graphql_validation_failed(RuntimeError("BUFFER_HTTP_ERROR status=500 Unknown argument"))
     assert bp.graphql_validation_failed(RuntimeError("BUFFER_GRAPHQL_ERROR Unknown argument \"type\" on field"))
+
+
+def test_quarantined_error_records_buffers_own_reason_read_only():
+    """8 BUFFER_STATUS_ERROR quarantines carried no cause (2026-12-15): the reader never asked Buffer why."""
+    sent = []
+
+    def raw(q, k):
+        assert "mutation" not in q
+        sent.append((k, "GetPostError" in q))
+        if k == "k1":
+            raise RuntimeError("BUFFER_HTTP_ERROR status=429 x")
+        if "GetPostError" in q:
+            return {"post": {"id": "PX", "error": {"message": "Daily limit " + "a" * 40}}}
+        return {"post": {"id": "PX", "status": "error", "externalLink": None}}
+    m = bp.MultiKeyBuffer(["k1", "k2"], raw)
+    L = {"items": {}}
+    k = _sub(L, "FAC-20261215-001", "PX")
+    deps = bp.Deps(call=m.call, get_post=m.get_post, get_post_error=m.get_post_error)
+    L["items"][k].update(state=pl.QUARANTINED, reason="BUFFER_STATUS_ERROR")          # an existing quarantine is back-filled
+    bp.reconcile_scheduled(L, deps, lambda l: None)
+    it = L["items"][k]
+    assert it["state"] == pl.QUARANTINED and it["reason"] == "BUFFER_STATUS_ERROR"
+    assert it["buffer_error"] == "Daily limit [redacted]"
+    n = len(sent)
+    bp.reconcile_scheduled(L, deps, lambda l: None)
+    assert len(sent) == n                                                              # recorded once, never read again
+
+
+def test_unreadable_error_reason_never_breaks_reconcile():
+    L = {"items": {}}
+    k = _sub(L, "FAC-20261215-002", "PY")
+    def boom(*a, **kw): raise RuntimeError("schema changed")
+    out = bp.reconcile_scheduled(L, bp.Deps(get_post=lambda p: {"id": p, "status": "error"}, get_post_error=boom), lambda l: None)
+    assert out["quarantined"] == [k] and "buffer_error" not in L["items"][k]

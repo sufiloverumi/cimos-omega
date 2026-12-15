@@ -66,7 +66,8 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
     aud = pm.summary(analytics) if analytics else {}
     exceptions = ([f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
                    for i in overdue]
-                  + [f"OWNER DECISION: QUARANTINED {i.get('content_id')} ({i['channel_key']}): {i.get('reason', 'see ledger')}" for i in quarantined]
+                  + [f"OWNER DECISION: QUARANTINED {i.get('content_id')} ({i['channel_key']}): {i.get('reason', 'see ledger')}"
+                     + (f" (Buffer: {i['buffer_error']})" if i.get("buffer_error") else "") for i in quarantined]
                   + [f"EMPTY SLOTS {c}: {per[c]['free_slots_48h']} free in next 48 h" for c in chans if per[c]["free_slots_48h"]]
                   + [f"LOW SCRIPTS: {sum(scripts_left.values())} unrendered scripts left (< 12)"] * (sum(scripts_left.values()) < 12)
                   + [f"LOW INVENTORY: {sum(per[c]['publish_ready'] for c in chans)} publish-ready videos (< 24, half the 48 target)"]

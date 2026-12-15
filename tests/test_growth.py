@@ -116,3 +116,28 @@ def test_youtube_analytics_adds_retention_per_arm_and_unknown_without_it():
 def test_job_index_includes_experiment_jobs():
     idx = g.job_index()
     assert "FAC-20261203-101" in idx and idx["FAC-20261203-101"]["format"] == "short_30_45" and "FAC-20261202-001" in idx
+
+
+def test_follow_reason_must_name_a_theme_t22():
+    assert g.cta_is_vague("A rule. Follow The Money Systems for clear money rules.")
+    assert g.cta_is_vague("A rule. Follow DAAS Luxury for more.")
+    assert not g.cta_is_vague("A rule. Follow DAAS Business for payroll deadlines that keep you compliant.")
+    assert not g.cta_is_vague("A rule. Follow DAAS Facts for winter science.")
+    assert not g.cta_is_vague("No follow line here.") and not g.cta_is_vague("")
+    job = {"title": "Overdraft Fees: The Opt-In Rule Banks Must Follow", "script": "Banks need your opt-in. Follow The Money Systems for clear money rules."}
+    assert any(w.startswith("CTA_VAGUE") for w in g.lint_job(job))
+    assert any(w.startswith("CTA_VAGUE") for w in g.lint_job({**job, "content_id": "MON-20261215-001"}))
+    assert not any(w.startswith("CTA_VAGUE") for w in g.lint_job({**job, "content_id": "MON-20261212-006"}))
+
+
+def test_paired_comparison_uses_the_pacific_day_not_utc():
+    """2026-12-15: 8 E4 Shorts had 24 h data but 0 pairs, because an 18:00 PT slot carries the next UTC date."""
+    row = lambda fmt, pub, v: {"channel": "DAAS-TECH", "published": pub, "features": {"format": fmt}, "views": {"24": v}}
+    rs = [row("standard", "2026-12-11T14:02:00+00:00", 4), row("short_30_45", "2026-12-12T02:02:00+00:00", 9)]
+    out = g.compare_paired(rs, "24")
+    assert out["pairs"] == 1 and out["short_30_45_wins"] == 1 and out["status"] == "INSUFFICIENT_DATA"
+
+
+def test_report_shows_paired_results_so_channel_mix_cannot_pass_as_a_winner():
+    md = g.report_md([], {}, "now")
+    assert "E6 music bed**, 72 h: 0 pairs" in md and "INSUFFICIENT_DATA" in md

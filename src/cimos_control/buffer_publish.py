@@ -69,7 +69,11 @@ def credential_suspect(exc: BaseException) -> bool:
 
 def redact_error(exc: BaseException, limit: int = 200) -> str:
     """Short, report-safe error text: drops anything shaped like a bearer token or long secret."""
-    s = f"{type(exc).__name__}: {exc}"
+    return redact_text(f"{type(exc).__name__}: {exc}", limit)
+
+
+def redact_text(text: str, limit: int = 200) -> str:
+    s = " ".join(str(text).split())
     s = re.sub(r"(?i)bearer\s+\S+", "Bearer [redacted]", s)
     s = re.sub(r"[A-Za-z0-9_\-]{32,}", "[redacted]", s)
     return s[:limit]
@@ -118,6 +122,7 @@ class Deps:
     get_post: Callable[[str], dict] | None = None
     now: Callable[[], datetime] = lambda: datetime.now(UTC)
     channels: list[dict] = field(default_factory=list)  # [{id,name,displayName,service}]
+    get_post_error: Callable[..., str | None] | None = None  # read-only: why Buffer says a post failed
 
 
 def verify_destination(registry: dict, channel_key: str, buffer_channel_id: str, channels: list[dict]) -> list[str]:
@@ -287,6 +292,22 @@ def _lookup(deps: Deps, post_id: str, hint: str | None) -> dict:
     return deps.get_post(post_id)
 
 
+ERROR_READS_PER_CYCLE = 10                  # each is at most one request per key; never repeated once recorded
+
+
+def _record_post_error(it: dict, deps: Deps) -> None:
+    """Read-only: store Buffer's own failure message (Post.error.message) next to the quarantine. Evidence only: the
+    state never changes here and nothing is re-posted. A failed read leaves the item as it was for a later cycle."""
+    if deps.get_post_error is None or it.get("buffer_error"):
+        return
+    try:
+        msg = deps.get_post_error(it["provider_post_id"], hint=it.get("channel_key"))
+    except Exception:                                # noqa: BLE001  diagnosis must never break reconciliation
+        return
+    if msg:
+        it["buffer_error"] = redact_text(msg)
+
+
 def _read_due(it: dict, now: datetime, out: dict, k: str) -> bool:
     """T36 Buffer request budget (2026-12-13: key slot 1 exhausted its quota, retry_after ~16 days). CONFIRMED items are
     never read; a post due more than RECONCILE_AHEAD from now is not read (it cannot have been sent); a post due more
@@ -345,6 +366,11 @@ def reconcile_scheduled(ledger: dict, deps: Deps, save: Callable[[dict], None], 
             it["buffer_status"] = st; out["still_pending"].append(k)
         else:
             out["unknown"].append(k)
+    missing = [i for i in ledger.get("items", {}).values()
+               if i["state"] == pl.QUARANTINED and i.get("reason") == "BUFFER_STATUS_ERROR"
+               and i.get("provider_post_id") and not i.get("buffer_error")]
+    for it in missing[:ERROR_READS_PER_CYCLE]:
+        _record_post_error(it, deps)
     save(ledger)
     return out
 
@@ -586,11 +612,28 @@ class MultiKeyBuffer:
         return {}
 
 
+    def get_post_error(self, post_id: str, hint: str | None = None) -> str | None:
+        """Read-only. A separate query on purpose: if Buffer ever changes the error type, only this diagnosis fails and
+        the status lookups keep working. Asks only the key that already owned a post of this channel, when known."""
+        q = f'query GetPostError {{ post(input: {{ id: "{_esc(post_id)}" }}) {{ id error {{ message }} }} }}'
+        owner = self.post_route.get(hint) if hint else None
+        for k in ([owner] if owner in self.keys else self.keys):
+            if k in self.rate_limited:
+                continue
+            try:
+                got = self.raw(q, k).get("post") or {}
+            except RuntimeError:
+                continue
+            if got.get("id") == post_id:
+                return (got.get("error") or {}).get("message")
+        return None
+
+
 def _live_deps() -> Deps:
     from .three_channel_buffer_launch import buffer_call
     m = MultiKeyBuffer([os.environ.get("BUFFER_API_KEY", ""), os.environ.get("BUFFER_API_KEY_2", "")],
                        lambda q, k: buffer_call(q, max_wait=900, api_key=k))
-    return Deps(call=m.call, get_post=m.get_post)
+    return Deps(call=m.call, get_post=m.get_post, get_post_error=m.get_post_error)
 
 
 def _load(p: str, default: dict) -> dict:
