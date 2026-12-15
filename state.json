@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-15T02:25:14Z",
+  "generated_at": "2026-12-15T02:25:17Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "99e35db5a26d51715250f0176dbe6c9d11386614",
+    "ledger_parent_commit": "6e6972b0414710b9d06bad7a9dbf31051893e62f",
     "production_ledger_sha256": "0868e68723276344477a37ea44d5214388188e83a01ae3ed00f47bb959c13e6b",
-    "publish_ledger_sha256": "535b0b91e86f56782cc008fa792be1e528e2fb9a6c09d403e1f6d0d16af65a9a"
+    "publish_ledger_sha256": "0f8c3ba16a40db2e3fda589083444867264e6ee2e70f1c170c4f3c42fb2cb21f"
   },
   "counts": {
     "BLOCKED": 6,
@@ -13,11 +13,10 @@
     "PLANNED": 26,
     "PUBLISHED": 134,
     "RETIRED": 8,
-    "SCHEDULED": 17,
-    "SCHEDULING": 1
+    "SCHEDULED": 18
   },
   "unpublished_reserve_by_channel": {
-    "DAAS-BUSINESS": 3,
+    "DAAS-BUSINESS": 2,
     "DAAS-FACTS": 2,
     "DAAS-FINANCE": 4,
     "DAAS-LUXURY": 2,
@@ -593,15 +592,16 @@
     {
       "content_id": "BIZ-20261212-006",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "SCHEDULING",
+      "stage": "SCHEDULED",
       "run_id": "49289558809",
       "media_sha256": "f8d180497f5e4602049a23636b3a9fcfb499dbe5d07a85eb8bf3ca337993e6a9",
       "produced_at": "2026-12-14T12:52:42+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-14T12:55:06.952318+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261212-006/f8d180497f5e/video.mp4",
+      "buffer_post_id": "6b20a50d8f61f5c2da489ab6",
       "due_at": "2026-12-17T06:00:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
       "content_id": "BIZ-20261212-007",
