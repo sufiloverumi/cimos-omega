@@ -1,0 +1,40 @@
+name: Signal Files OAuth preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/signal-files-preflight.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check only the registered Signal Files account
+        shell: python
+        env:
+          CLIENT: ${{ secrets.YT_CLIENT_ID }}
+          SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          REFRESH: ${{ secrets.YT_REFRESH_SIGNAL_FILES }}
+        run: |
+          import json, os, sys, urllib.request as http, urllib.parse, urllib.error
+          if not all(os.getenv(k) for k in ['CLIENT','SECRET','REFRESH']):
+              sys.exit('Missing OAuth configuration')
+          data = urllib.parse.urlencode(dict(client_id=os.environ['CLIENT'],
+              client_secret=os.environ['SECRET'], refresh_token=os.environ['REFRESH'],
+              grant_type='refresh_token')).encode()
+          try:
+              with http.urlopen('https://oauth2.googleapis.com/token', data, timeout=15) as r:
+                  auth = json.load(r)
+          except urllib.error.HTTPError as e:
+              reason = json.load(e).get('error')
+              sys.exit(reason if reason in ('invalid_grant','invalid_client') else 'Token request failed')
+          req = http.Request('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',
+              headers={'Authorization':'Bearer '+auth['access_token']})
+          with http.urlopen(req,timeout=15) as r:
+              if [i['id'] for i in json.load(r).get('items',[])] != ['UCQUskbhneoAOHWMAMW4lKEQ']:
+                  sys.exit('Channel mismatch')
+          if 'https://www.googleapis.com/auth/youtube.upload' not in auth.get('scope','').split():
+              sys.exit('Identity verified but upload scope unconfirmed')
+          print('Identity and upload scope verified')
