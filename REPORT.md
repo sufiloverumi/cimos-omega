@@ -1,12 +1,10 @@
 # OMEGA ONE operations report
-Generated 2026-12-15T02:24:52Z (deterministic, from omega-ledger). Verified publications to date: **132**.
+Generated 2026-12-15T02:24:55Z (deterministic, from omega-ledger). Verified publications to date: **134**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-001 (DAAS-LUXURY) due Sat Dec 12 15:00 PT: no YouTube ID after 2 h
-- OVERDUE MON-20261208-004 (MONEY-SYSTEMS) due Mon Dec 14 12:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
-- OVERDUE FAC-20261208-004 (DAAS-FACTS) due Mon Dec 14 13:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR
@@ -27,8 +25,8 @@ Generated 2026-12-15T02:24:52Z (deterministic, from omega-ledger). Verified publ
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 821 |
 | DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1283 |
 | DAAS-BUSINESS | 23 | 4 | 7 | Wed Dec 16 10:00 PT | 0 | 4 | 352 |
-| MONEY-SYSTEMS | 23 | 3 | 7 | Wed Dec 16 00:00 PT | 1 | 4 | 188 |
-| DAAS-FACTS | 22 | 3 | 7 | Wed Dec 16 01:00 PT | 1 | 4 | 2859 |
+| MONEY-SYSTEMS | 24 | 3 | 6 | Wed Dec 16 00:00 PT | 1 | 4 | 188 |
+| DAAS-FACTS | 23 | 3 | 6 | Wed Dec 16 01:00 PT | 1 | 4 | 2859 |
 
 ## Published in the last 24 h
 - Sun Dec 13 22:00 PT DAAS-BUSINESS BIZ-20261208-004: https://www.youtube.com/watch?v=U6PAFOi0Th8
@@ -36,6 +34,8 @@ Generated 2026-12-15T02:24:52Z (deterministic, from omega-ledger). Verified publ
 - Mon Dec 14 01:00 PT DAAS-FACTS FAC-20261208-003: https://www.youtube.com/watch?v=jPG7go-CR2M
 - Mon Dec 14 03:00 PT DAAS-LUXURY LUX-20261208-003: https://www.youtube.com/watch?v=4bUyADuPyn0
 - Mon Dec 14 10:00 PT DAAS-BUSINESS BIZ-20261208-003: https://www.youtube.com/watch?v=teR61-dJpBU
+- Mon Dec 14 12:00 PT MONEY-SYSTEMS MON-20261208-004: https://www.youtube.com/watch?v=L38kdLDcANU
+- Mon Dec 14 13:00 PT DAAS-FACTS FAC-20261208-004: https://www.youtube.com/watch?v=OIHkQVtVxkw
 
 ## Next 24 h
 - Mon Dec 14 22:00 PT DAAS-BUSINESS BIZ-20261212-001
