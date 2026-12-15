@@ -32,6 +32,9 @@ no artificial engagement, no misleading clickbait (every hook's payoff is delive
 - No hook type, title style or CTA line in more than half the batch.
 - Editorial requires the channel follow line ("Follow <channel>"). Make it specific ("Follow DAAS Facts for the science behind
   the season"), never the bare "Follow X for more."; no ending in more than half the batch.
+- The follow reason names a concrete theme the channel keeps covering (T22: `CTA_VAGUE` fails "for clear money rules"
+  in ids dated after 2026-12-12). Never use the same follow line twice in a batch. Prefer the theme of that channel's next queued scripts, and
+  never promise a specific video or date, because FIFO order can change.
 - Descriptions: first line = keyword plus the claim; then sources; 2-4 hashtags.
 - Packaging (`packaging_score`, enforced by `growth.lint_batch`): every number in a title is spoken in the narration; a power word
   (Secret, Hidden, Warning, Mistakes...) only when the script supports it; no clickbait phrases, no engagement bait; write 3-5
@@ -96,8 +99,19 @@ factory into a new template.
   destroying unsold textiles; cashmere fibre micron grades.
 - Tech: delivery-scam texts in December (FTC); GB vs GiB storage gap; gift-card scams (FTC); eSIM; public USB charging
   advisories (FCC/FBI).
-- Finance: year-end RMD deadline; FSA grace period vs carryover; wash-sale rule (IRS Pub 550); annual gift tax
+- **Finance, top priority (T21, 2026-12-15 to 2027-01-15; seasonal search demand, sources in research/2026-12-15.md).** Take these
+  first, in this order. Each differs from the Finance topics already covered (RMD penalty, 401(k) limit, wash sale, capital-loss cap, FSA):
+  1. Giving without itemizing: the new cash-gift deduction, up to $1,000 single / $2,000 joint, gifts by Dec 31 (verify on irs.gov).
+  2. IRA limit 2027 stays $7,500 plus $1,100 at 50+, while the 401(k) limit rises (IRS Notice 2026-66).
+  3. Roth IRA income phase-out 2027: $158,000-$173,000 single, $250,000-$260,000 joint (Notice 2026-66).
+  4. Mandatory Roth catch-up 2027: applies above $155,000 of 2026 wages (Notice 2026-66).
+  5. First RMD: waiting until April 1, 2027 can put two RMDs in one tax year (verify on irs.gov).
+  6. Saver's Match replaces part of the Saver's Credit for tax years after 2026 (Notice 2026-66, footnote 2; verify section 6433).
+  7. Exempt from withholding? A new W-4 is due Feb 16, 2027 (IRS Pub. 509 for 2027).
+- Finance (earlier list): year-end RMD deadline; FSA grace period vs carryover; wash-sale rule (IRS Pub 550); annual gift tax
   exclusion; new-year 401(k)/IRA limits (IRS announcement).
+- Business (2026-12-15 additions): 1099-NEC/MISC threshold is $2,000 for 2026 payments, was $600 (verify on irs.gov); Jan 31, 2027 is a
+  Sunday, so W-2 and 1099-NEC are due **Feb 1, 2027** (Pub. 509); IRS FIRE retired, e-file through IRIS (verify on irs.gov).
 - Business: 1099-NEC due Jan 31; Q4 estimated tax in January; break-even in one example; holiday inventory and cash
   flow; current BOI reporting status (FinCEN).
 - Money Systems: statement date vs due date (CFPB); buy-now-pay-later in a budget (CFPB); escrow shortage letters;
@@ -113,6 +127,10 @@ factory into a new template.
   - Every figure computed from a fetched regulator or .gov source; tier-C rules unchanged.
 - Facts: winter solstice vs coldest day; why breath is visible in the cold; leap seconds ending (NIST/BIPM); the
   Gregorian calendar's skipped days; Moon illusion near the horizon.
+- Facts (2026-12-15 additions): the Dec 23 supermoon, the closest full Moon since 2018 (verify on nasa.gov); why a full Moon hides the
+  Ursids (Dec 21-22); what a planet parade really is (late December).
+- Tech (2026-12-15 additions): work-from-home and seasonal-job scams (FTC alerts Dec 10 and 14); CES 2027 (Jan 6-9) only with a
+  published specification or standard as the source, never rumours.
 
 ## Sources
 

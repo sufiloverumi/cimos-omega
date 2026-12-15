@@ -49,3 +49,9 @@ zero recurring owner involvement, at ≤ $10/month, without private APIs, creden
 2. Lower the frequency to cut the session time.
 3. Approve a paid named partner (Hootsuite / Sprout / Sprinklr): this exceeds the $10 ceiling and needs a budget change.
 4. Optional, $0: ask YouTube about posts-API pilot access through YouTube API Services support. Low probability; no public form exists.
+
+## Weekly re-check 2026-12-15
+- posts reference (page updated 2026-12-11): still "in a pilot phase with access limited to select launch partners (approved Google
+  Cloud projects)"; general availability planned for 2027; no application route stated; text and image only; inserts publish at once.
+- Help 7124474: the same four platforms (Canva, Hootsuite, Sprinklr, Sprout Social); the page does not say any is free.
+- Daily probe: `community_api` NOT_AVAILABLE; `api_docs.alert` false. No compliant zero-cost automatic route. Studio stays the fallback.

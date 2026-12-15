@@ -1,66 +1,62 @@
-# Growth research digest (2026-12-03)
+# Growth research digest (2026-12-15)
 
-The first digest, from the GROWTH MODE activation. The scheduled operations run replaces this file weekly
-(`omega-one/research/<date>.md`, with the newest copied here). Platform claims are labelled by source; third-party
-claims are unverified.
+Weekly digest by the scheduled operations run (previous: 2026-12-03). Pages were read on 2026-12-15, some as stored copies up to a
+week old. Every figure must be re-verified on the primary source before scripting.
 
-## What drives Shorts (YouTube's own statements)
-- A view now counts on every start or replay (since 2025-03-31). YPP and earnings use **engaged views**, the old
-  metric, shown in Advanced Mode.
-- "Stayed to watch" (the share of viewers who keep watching past the opening) is the metric to tune hooks against.
-  It needs YouTube Analytics access (`omega-one/YOUTUBE_ANALYTICS_SETUP.md`).
-- Quality beats posting frequency. Time of day doesn't matter except for news. No particular length is favoured;
-  use what the story needs. Don't delete and re-upload. Hashtags can help, and up to 3 show near the title.
-- Shorts can run up to 3 minutes. Over 1 minute, any Content ID claim blocks the video worldwide, so use only
-  original or licensed audio.
+## Coverage of this digest
+- Read: official YouTube and API pages, IRS, FTC, and seasonal demand pages in the six niches.
+- **Not collected: competitor titles and Community post formats.** The Kurzgesagt, Modern MBA and Wall Street Millennial pages and a
+  Zack D. Films playlist returned no video titles, and channel RSS is not reachable from this environment. Competitor patterns below
+  are carried over from 2026-12-03, not refreshed.
 
-## Monetization risk (the main constraint on 12 videos a day)
-- YPP's inauthentic-content rules (renamed July 2025, clarified July 2026) target "AI-generated content made with
-  generic or unoriginal templates giving the impression of mass production", slideshows without educational value,
-  and **AI personas giving financial guidance**.
-- AI narration alone is not banned. Sameness across uploads is the risk.
-- Response in place: growth lint (no shape in more than half a batch), sources cited on screen and in descriptions,
-  worked examples, and a narrator that explains sourced facts on Finance and Money Systems.
+## Platform changes that matter
+- **YPP from 2027-02-01 (new applicants):** 1,000 subscribers plus 8,000 qualified watch hours in 365 days, or 20M qualified Shorts
+  views in 90 days. Today: 4,000 hours or 10M Shorts views. Fan funding keeps 500 subscribers plus 3,000 hours or 3M Shorts views.
+- A channel already in YPP must accept the updated terms by 2027-01-31. Shorts Creator Pool earnings then need 10M qualified Shorts
+  views in the last 90 days.
+- Image posts in the Shorts feed do not count toward YPP thresholds.
+- Community posts API: still a pilot for "approved Google Cloud projects", general availability planned for 2027, text and image only,
+  no application route stated. Details in COMMUNITY_AUTOMATION_ASSESSMENT_2026-12-07.md.
+- Buffer API quota is per account, shared by all keys and MCP connections (Free: 150 per 15 min, 600 per 24 h, 1,000 per channel per
+  30 days up to 3,000). A new key on the same account does not restore capacity.
 
-## Competitor patterns (titles and formats only)
+## Gaps queued (seasonal first), added to GROWTH_MODE.md section 7
+- Finance: cash-gift deduction without itemizing ($1,000 / $2,000); IRA limit 2027 unchanged at $7,500 + $1,100; Roth IRA phase-outs
+  2027 ($158,000-$173,000 single, $250,000-$260,000 joint); mandatory Roth catch-up above $155,000 of 2026 wages; first-RMD April 1
+  choice; Saver's Match; W-4 exemption renewal by Feb 16, 2027.
+- Business: 1099-NEC/MISC threshold $2,000 for 2026 payments; W-2 and 1099-NEC due Feb 1, 2027 (Jan 31 is a Sunday); FIRE retired,
+  IRIS required for e-filing.
+- Facts: Dec 23 supermoon (221,667 miles, closest since 2018); Ursids Dec 21-22 hidden by moonlight; the late-December planet parade.
+- Tech: work-from-home and seasonal-job scams (FTC, Dec 10 and 14); CES 2027, Jan 6-9, only from published specifications.
+- Luxury: no dated 2027 price figure was found on a primary source. Rolex's Jan 2026 rises were about 2.5-6% (trade press), so
+  "why gold watches rise faster than steel" needs a primary source first.
+- Money Systems: keep the recovery override (real-estate and cash-flow math) through Dec 16.
+
+## Competitor patterns (carried over from 2026-12-03)
 - Luxury: one object, why it costs what it does.
 - Tech: a teardown, one mechanism.
 - Finance: one concept, a worked example, then its limits.
 - Business: outcome-first company stories built from filings.
 - Facts: an everyday question, a counterintuitive mechanism, a visual reveal.
-Our differentiation: under 60 s, a regulator or primary source on screen, and one exact rule or number most
-explainers leave out.
 
-## Gaps queued (seasonal first; verify every figure on the primary source before scripting)
-Used in E4 wave 1:
-- solstice vs coldest day;
-- GB vs GiB;
-- FSA grace period vs carryover;
-- 1099-NEC Jan 31;
-- escrow shortage rules (Regulation X);
-- COSC chronometer test.
-
-Remaining:
-- delivery-scam texts (FTC);
-- public USB charging (FCC);
-- wash-sale rule (IRS Pub 550);
-- RMD year-end deadline;
-- Q4 estimated tax (IRS);
-- break-even in one example;
-- statement date vs due date (CFPB);
-- buy-now-pay-later (CFPB);
-- Champagne appellation;
-- EU ban on destroying unsold textiles;
-- leap seconds ending (NIST/BIPM);
-- Moon illusion.
+## Remaining from 2026-12-03 (check against published topics first)
+- Q4 estimated tax (IRS): first 2027 date is Jan 15 (Pub. 509), already scripted for Business.
+- Break-even in one example and delivery-scam texts are already scripted.
 
 Sources:
-- https://support.google.com/youtube/answer/12220281
-- https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted
-- https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/
-- https://support.google.com/youtube/answer/15424877
-- https://support.google.com/youtube/answer/1311392
-- https://support.google.com/youtube/answer/6390658
-- https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/
-- https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
-- https://vidiq.com/blog/post/youtube-shorts-algorithm/ (third party)
+- https://support.google.com/youtube/answer/72851
+- https://support.google.com/youtube/answer/12843009
+- https://support.google.com/youtube/answer/12504220
+- https://support.google.com/youtube/answer/7124474
+- https://developers.google.com/youtube/data/reference/rest/v3/posts
+- https://developers.google.com/youtube/data/revision_history
+- https://developers.buffer.com/guides/api-limits.html
+- https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+- https://www.irs.gov/pub/irs-pdf/p509.pdf
+- https://www.kiplinger.com/taxes/money-moves-to-make-before-2026-ends
+- https://money.com/end-of-year-money-deadlines-2026/
+- https://www.cohnreznick.com/insights/2026-form-1099-filing-changes-and-deadlines/
+- https://nationalgeographic.com/science/article/december-2026-night-sky-events
+- https://consumer.ftc.gov/consumer-alerts
+- https://www.fratellowatches.com/rolex-raised-its-prices-for-2026/
+- https://wifihifi.com/ces-2027-a-preview-of-whats-to-come-for-the-60th-anniversary-event/
