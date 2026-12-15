@@ -1,6 +1,6 @@
 {
   "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "mission": {
     "revenue_target_usd": 1000000,
     "realized_revenue_usd": 0,
@@ -153,7 +153,8 @@
       "depends_on": [],
       "value": "retention and accessibility",
       "next_action": "Word-level caption timing from narration alignment; done when drift <= 100 ms on 10 test renders with no QA regression (PR).",
-      "due": "2026-12-14"
+      "due": "2026-12-14",
+      "blocker": "OVERDUE, not started. Its acceptance test needs 10 renders, and the render minute budget is exhausted (T33)."
     },
     {
       "id": "T14",
@@ -210,7 +211,7 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
-      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet. 2026-12-14: PR #195 confirmed wave-1 TEC-20261203-101 (ZYgkjMW5hQY) and FIN-20261203-101 (iw5M8a86_aw) from the public feed; short arm can now accrue 72 h data."
+      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet. 2026-12-14: PR #195 confirmed wave-1 TEC-20261203-101 (ZYgkjMW5hQY) and FIN-20261203-101 (iw5M8a86_aw) from the public feed; short arm can now accrue 72 h data. 2026-12-15: PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). compare_paired used the UTC date, so evening slots never paired (0 pairs); fixed to the Pacific day. Now 1 pair at 24 h and 1 at 72 h of the 10 required: INSUFFICIENT_DATA."
     },
     {
       "id": "T20",
@@ -227,22 +228,22 @@
       "id": "T21",
       "title": "Finance reach: writer prioritizes seasonal search-demand Finance topics",
       "executor": "claude",
-      "status": "ready",
+      "status": "in_progress",
       "priority": 2,
       "due": "2026-12-11",
-      "next_action": "Add Finance seasonal topics (year-end deadlines, RMD, 401(k) limits, tax-loss harvesting) to the backlog top; success = Finance 72 h median views per video above Money Systems.",
-      "evidence": "",
+      "next_action": "Writer takes the Finance top-priority list (GROWTH_MODE section 7) from the next batch. Success is still the measured result: Finance 72 h median above Money Systems.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). Seven sourced seasonal topics at the top of the Finance backlog (research/2026-12-15.md). Delivered 4 days late. Outcome so far: growth report 2026-12-15, Finance and Money Systems 72 h medians are in GROWTH_REPORT.md; new topics are not yet published.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
       "id": "T22",
       "title": "Conversion: channel-specific follow reasons naming the next topic",
       "executor": "claude",
-      "status": "ready",
+      "status": "in_progress",
       "priority": 2,
       "due": "2026-12-12",
-      "next_action": "Writer rule + lint; success = net subs per 1k views >= 1.0 weekly across channels (baseline ~0.5).",
-      "evidence": "",
+      "next_action": "Measure net subscribers per 1,000 views weekly; target >= 1.0.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). CTA_VAGUE lint blocks follow lines with no theme for ids dated after 2026-12-12; writer rule in GROWTH_MODE section 3. Delivered 3 days late. Outcome not yet measurable.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
@@ -298,7 +299,8 @@
       "due": "2026-12-15",
       "next_action": "Same gates; current official 2027 limits verified on IRS pages the same day.",
       "evidence": "",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)",
+      "blocker": "NOT DELIVERED by the due date. A render needs Actions minutes (T33), and the L1 review (T26) and upload route (T29) are still open. 2027 limits were read from IRS Notice 2026-66 on 2026-12-15."
     },
     {
       "id": "T28",
@@ -410,6 +412,16 @@
       "due": "2026-12-14",
       "next_action": null,
       "evidence": "PR #195 merged (CI Verify success on 7d68d1b, 1073 tests). Ops cycle confirms SUBMITTED items read-only from public-feed snapshots (same channel, exact title, published due-10 min..due+6 h, unique unheld id). Ops run 49290873540 confirmed 10 overdue LUX/TEC/FIN items; verified publications 119 -> 130. Still OVERDUE (absent from the feed, never re-posted): FIN-20261208-002, LUX-20261207-001, TEC-20261208-101, LUX-20261207-002. Publish-ready count corrected to 36/48 (confirmed items had been counted as inventory); render requests R-20261214-003/004 filed."
+    },
+    {
+      "id": "T38",
+      "title": "Diagnose the 8 BUFFER_STATUS_ERROR quarantines from Buffer's own error text",
+      "executor": "claude",
+      "status": "in_progress",
+      "priority": 0,
+      "due": "2026-12-16",
+      "next_action": "After the next ops cycle, read buffer_error in publish_ledger.json (also shown in REPORT.md) for the 7 key-slot-2 items; fix the cause through a PR. FIN-20261207-002 is on key slot 1 and stays unreadable until its quota resets. Never re-post without reconciliation and an owner decision.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). Two new failures since the last run: BIZ-20261212-001 (due Dec 14 22:00 PT) and MON-20261212-001 (due Dec 15 00:00 PT). None of the 8 titles is in the public feed snapshots."
     }
   ],
   "done": [

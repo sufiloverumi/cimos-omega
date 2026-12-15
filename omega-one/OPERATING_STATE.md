@@ -130,3 +130,14 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Growth report and channel dashboard regenerated. E4 short arm n=3 (INSUFFICIENT_DATA). Analytics 6/6 OK. community_api NOT_AVAILABLE.
 - Website still UNREACHABLE after 7 days (same TLS/DNS error); owner reminded once.
 - Weekly research still overdue: web fetches are refused in unattended runs (no permission prompt answered).
+
+## 2026-12-15 13:20 UTC (Claude scheduled operations run)
+- Verified publications: 134 (5 in the last 24 h against a target of 12). Publish-ready 32/48, scripts 24/24. Analytics 6/6.
+- LUX, TEC and FIN still have 0 posts scheduled: Buffer key slot 1 is HTTP 429 until about Dec 28. Buffer's documentation says the quota
+  is per account and shared by all keys and MCP connections, so a new key on the same account does not help.
+- Renders remain stopped by the minute budget (T33). No render request filed: file_render is true, but R-20261214-003/004 are still unhandled.
+- Quarantines rose from 6 to 8 (new: BIZ-20261212-001, MON-20261212-001). PR #199 makes reconcile record Buffer's own failure text,
+  read-only (T38). Cause still UNKNOWN until the next ops cycle.
+- E6 correction: the pooled "WINNER (music)" is not supported once paired by channel and day (24 h: 11 pairs, p=0.29; 72 h: 12 pairs,
+  p=0.73). Music share stays 50 %. The 2026-12-10 review's E6 verdict is superseded.
+- Weekly research refreshed (research/2026-12-15.md). Competitor titles were not retrievable. Community posts API is still a closed pilot.
