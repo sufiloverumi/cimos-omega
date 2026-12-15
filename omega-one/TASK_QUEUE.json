@@ -201,7 +201,7 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Claude notifies the owner if site.status stays UNREACHABLE for 3 consecutive days, or once per distinct MISSING set.",
-      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none."
+      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none. 2026-12-15 00:50Z: still UNREACHABLE, same error, 7 days unresolved; owner notified once (7-day reminder)."
     },
     {
       "id": "T19",
@@ -363,7 +363,7 @@
       "priority": 0,
       "due": "2026-12-11",
       "next_action": "Set the repository variable; renders otherwise stop being admitted around Dec 11-12.",
-      "evidence": "1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
+      "evidence": "2026-12-15 00:50Z: measured 1,797 of 1,800 billed min used Dec 1-14 (CI 556, render 535, ops 497, preserve 61, analytics 56, long-form 63, autopilot 26). Render run 49291815425 admitted 0 jobs; R-20261214-003/004 pending (MINUTE_BUDGET_EXHAUSTED in local resolve). No render can run until the variable is raised or Jan 1. Prior: 1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
       "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
     },
     {
@@ -386,7 +386,7 @@
       "due": "2026-12-14",
       "next_action": "Script writer: write FIN-20261208-004 v2 (same topic, 2027 standard deduction, Rev. Proc. 2026-35) with fewer spoken numbers: drop the bracket and head-of-household figures, keep MFJ $33,200 and single $16,600, about 95-105 written words. Rebuild with build_batch --lint 0 problems and editorial screen AUTO_PASS; the render cron picks it up. Do not touch other items or the FIFO order.",
       "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
-      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it.",
+      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it. 2026-12-15: owner-account PR #182 (codex/finance-duration-1211) holds a 133-word repair measured 55.22 s; awaiting its owner review. Render blocked by T33 in any case.",
       "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
     },
     {

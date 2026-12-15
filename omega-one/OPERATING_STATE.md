@@ -121,3 +121,12 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Inventory corrected to 36/48 (confirmed items had been counted as publish-ready). Render R-20261214-002 produced BIZ-20261212-006; R-20261214-003/004 filed. Scripts 23/24; the writer is on its 4 h schedule.
 - PR #196 (T23 cost ledger line) merged.
 - Weekly research is overdue (LATEST.md is dated 2026-12-03). This run could not fetch pages (fetch permission unavailable unattended). The daily api_docs probe shows no posts-API change (alert false).
+
+## 2026-12-15 00:50 UTC (Claude scheduled operations run)
+- Render minute budget exhausted: 1,797 of 1,800 billed Actions minutes used Dec 1-14 (CI 556, render 535, ops 497). Render run 49291815425 admitted 0 jobs; R-20261214-003/004 stay pending. No new render requests filed. Renders resume only when the owner raises OMEGA_RENDER_MONTHLY_MINUTES (T33, $0 on a public repo) or on Jan 1.
+- Inventory 34/48 (LUX 4, TEC 4, FIN 5, BIZ 7, MON 7, FAC 7); scripts 24/24. Verified publications: 132.
+- PR #198 (Buffer posting limit checked at the slot date; fixes 0 items scheduled since Dec 13 for BIZ/FAC/MON): egg-info build files removed, CI Verify started on 17c535f.
+- Buffer key slot 1 still HTTP 429: LUX/TEC/FIN have 0 posts scheduled ahead. 4 OVERDUE and 6 BUFFER_STATUS_ERROR quarantines unchanged (never re-posted).
+- Growth report and channel dashboard regenerated. E4 short arm n=3 (INSUFFICIENT_DATA). Analytics 6/6 OK. community_api NOT_AVAILABLE.
+- Website still UNREACHABLE after 7 days (same TLS/DNS error); owner reminded once.
+- Weekly research still overdue: web fetches are refused in unattended runs (no permission prompt answered).
