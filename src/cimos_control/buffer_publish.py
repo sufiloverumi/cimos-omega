@@ -450,9 +450,12 @@ def live_occupancy(call: Callable[[str], dict], org_id: str, channel_id: str, ma
     raise CapacityUnknown("QUEUE_TOO_LARGE_TO_READ")
 
 
-def at_posting_limit(call: Callable[[str], dict], channel_id: str) -> bool:
+def at_posting_limit(call: Callable[[str], dict], channel_id: str, at: datetime | None = None) -> bool:
+    """Buffer dailyPostingLimits. `date` is the intended posting time (Buffer docs, DailyPostingLimitsInput); omitted it
+    defaults to NOW, which made every future slot look blocked whenever today was full (2026-12-13/14: 0 items scheduled)."""
+    date_arg = f', date: "{iso(at)}"' if at is not None else ""
     try:
-        rows = call('query Limits { dailyPostingLimits(input: { channelIds: ["' + _esc(channel_id) + '"] }) { channelId isAtLimit scheduled } }')["dailyPostingLimits"]
+        rows = call('query Limits { dailyPostingLimits(input: { channelIds: ["' + _esc(channel_id) + '"]' + date_arg + ' }) { channelId isAtLimit scheduled } }')["dailyPostingLimits"]
         row = next(r for r in rows if r.get("channelId") == channel_id)
         return bool(row["isAtLimit"])
     except Exception as exc:
