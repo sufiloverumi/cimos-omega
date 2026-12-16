@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-16T02:25:32Z (deterministic, from omega-ledger). Verified publications to date: **136**.
+Generated 2026-12-16T08:32:56Z (deterministic, from omega-ledger). Verified publications to date: **136**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -8,9 +8,11 @@ Generated 2026-12-16T02:25:32Z (deterministic, from omega-ledger). Verified publ
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED MON-20261212-001 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED BIZ-20261212-004 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
 - OWNER DECISION: QUARANTINED FAC-20261212-002 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED MON-20261212-004 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FAC-20261212-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FAC-20261208-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261208-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -19,8 +21,8 @@ Generated 2026-12-16T02:25:32Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-LUXURY: 4 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 4 free in next 48 h
-- EMPTY SLOTS DAAS-BUSINESS: 1 free in next 48 h
-- EMPTY SLOTS MONEY-SYSTEMS: 1 free in next 48 h
+- EMPTY SLOTS DAAS-BUSINESS: 2 free in next 48 h
+- EMPTY SLOTS MONEY-SYSTEMS: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
 
 ## Channels
@@ -29,8 +31,8 @@ Generated 2026-12-16T02:25:32Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1859 |
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 835 |
 | DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1287 |
-| DAAS-BUSINESS | 24 | 3 | 6 | Wed Dec 16 22:00 PT | 1 | 4 | 365 |
-| MONEY-SYSTEMS | 25 | 3 | 5 | Thu Dec 17 00:00 PT | 1 | 4 | 193 |
+| DAAS-BUSINESS | 24 | 2 | 6 | Wed Dec 16 22:00 PT | 2 | 4 | 365 |
+| MONEY-SYSTEMS | 25 | 2 | 5 | Thu Dec 17 00:00 PT | 2 | 4 | 193 |
 | DAAS-FACTS | 23 | 2 | 6 | Wed Dec 16 13:00 PT | 2 | 4 | 2881 |
 
 ## Published in the last 24 h
@@ -38,12 +40,12 @@ Generated 2026-12-16T02:25:32Z (deterministic, from omega-ledger). Verified publ
 - Tue Dec 15 12:00 PT MONEY-SYSTEMS MON-20261212-002: https://www.youtube.com/watch?v=DBODMBIH2go
 
 ## Next 24 h
-- Tue Dec 15 22:00 PT DAAS-BUSINESS BIZ-20261212-004
-- Wed Dec 16 00:00 PT MONEY-SYSTEMS MON-20261212-004
 - Wed Dec 16 01:00 PT DAAS-FACTS FAC-20261212-003
 - Wed Dec 16 10:00 PT DAAS-BUSINESS BIZ-20261212-003
 - Wed Dec 16 12:00 PT MONEY-SYSTEMS MON-20261212-003
 - Wed Dec 16 13:00 PT DAAS-FACTS FAC-20261212-004
+- Wed Dec 16 22:00 PT DAAS-BUSINESS BIZ-20261212-006
+- Thu Dec 17 00:00 PT MONEY-SYSTEMS MON-20261212-005
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
