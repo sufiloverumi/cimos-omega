@@ -204,7 +204,7 @@ def test_schedules_fifo_into_slots_free_in_ledger_and_live_buffer_queue():
     fake = FakeBuffer(queue={"ch-fac": ["2026-12-01T21:00:00Z"]})     # 13:00 PT slot taken by a hand-made Buffer post
     out, pub = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"))
     assert [o["status"] for o in out] == ["SCHEDULED_VERIFIED", "SCHEDULED_VERIFIED"]
-    assert [d for _, d in fake.created] == [bp.iso(bp.parse_utc(x)) for x in ("2026-12-02T09:00:00Z", "2026-12-02T21:00:00Z")]  # 01:00 then 13:00 PT
+    assert [d for _, d in fake.created] == [bp.iso(bp.parse_utc(x)) for x in ("2026-12-02T09:00:00Z", "2026-12-02T21:15:00Z")]  # 01:00, then 13:15 PT (third post in 24 h)
     assert all(i["state"] == pl.SUBMITTED for i in pub["items"].values())
     out2, _ = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"), pub)             # idempotent: nothing new
     assert out2 == [] and len(fake.created) == 2
@@ -416,3 +416,50 @@ def test_full_today_books_next_day_using_slot_date_in_limit_query():
 def test_limit_still_fails_closed_when_every_day_is_full():
     out, _ = _run(FakeBuffer(limit=True), _released("FAC-20261120-001"))
     assert out[0]["status"] == "SKIPPED_AT_POSTING_LIMIT"
+
+
+# --- Buffer's rolling 24 h limit (T38) ----------------------------------------------------------------
+def _utc(x):
+    return bp.parse_utc(x)
+
+
+def test_rolling_limit_reproduces_the_dec_failures_and_shifts_by_minutes():
+    """FAC-20261208-001 (2026-12-13 09:00Z) failed: posts due 24 h and 12 h earlier had both gone out inside 24 h."""
+    dues = {_utc("2026-12-12T09:00:00Z"), _utc("2026-12-12T21:00:00Z")}
+    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), dues) == _utc("2026-12-13T09:15:00Z")
+    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), {_utc("2026-12-12T21:00:00Z")}) == _utc("2026-12-13T09:00:00Z")
+    late = {_utc("2026-12-12T10:00:00Z"), _utc("2026-12-12T21:00:00Z")}                  # would need +75 min: skip the slot
+    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), late) is None
+    gap = {_utc("2026-12-12T21:00:00Z"), _utc("2026-12-13T21:00:00Z")}                   # filling a gap must not sink a later post
+    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), gap) is None
+
+
+def test_a_week_of_scheduling_never_exceed_two_posts_per_rolling_24h():
+    cids = [f"FAC-20261120-{n:03d}" for n in range(1, 14)]
+    prod = json.loads(json.dumps(PROD)); prod["released"] = {}
+    for i, cid in enumerate(cids):
+        sha = f"{i:064x}"
+        prod["released"][cid] = {"stage": "DELIVERED", "channel_key": "DAAS-FACTS", "approved_by": "Pat Editor", "approved_at": "t",
+                                 "approved_media_sha256": sha, "verified_sha256": sha, "media_url": f"https://r2/{cid}.mp4",
+                                 "title": "Why does ice float?", "description": "d", "delivered_at": f"2026-12-01T10:{i:02d}:00Z"}
+    fake = FakeBuffer()
+    out, pub = _run(fake, prod)
+    assert [o["status"] for o in out] == ["SCHEDULED_VERIFIED"] * len(cids)
+    dues = sorted(_utc(d) for _, d in fake.created)
+    assert all(b - a >= bp.ROLLING_WINDOW for a, b in zip(dues, dues[2:]))
+    slots = [bp.registry_slot(REG, "DAAS-FACTS", d) for d in dues]
+    assert None not in slots and len(set(slots)) == len(cids)                             # one post per slot
+    assert (dues[-1] - dues[0]).total_seconds() / 3600 <= 12 * len(cids) + 12             # at most about one slot lost
+
+
+def test_failed_posts_do_not_count_toward_the_limit_but_ambiguous_ones_do():
+    it = lambda reason: {"items": {"a": {"channel_key": "DAAS-FACTS", "state": pl.QUARANTINED, "reason": reason, "due_at": "2026-12-12T09:00:00.000Z"}}}
+    assert bp.channel_dues(it("BUFFER_STATUS_ERROR"), "DAAS-FACTS") == set()
+    assert len(bp.channel_dues(it("AMBIGUOUS_CALL TimeoutError"), "DAAS-FACTS")) == 1
+
+
+def test_shifted_post_still_occupies_its_slot():
+    from cimos_control import ops_state
+    pub = {"items": {"a": {"channel_key": "DAAS-FACTS", "state": pl.SUBMITTED, "due_at": "2026-12-02T09:45:00.000Z"}}}
+    assert bp.pick_slot(REG, "DAAS-FACTS", pub, set(), _utc("2026-12-02T08:00:00Z")) == _utc("2026-12-02T21:00:00Z")
+    assert "2026-12-02T09:00:00Z" not in ops_state.free_slots(REG, pub, _utc("2026-12-02T08:00:00Z"))["DAAS-FACTS"]

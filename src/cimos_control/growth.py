@@ -243,13 +243,17 @@ def learn(rs: list[dict]) -> dict:
     return out
 
 
+# Decided only by the paired comparison (E4, E6); length is E4's arm under another name. A pooled winner here is channel mix.
+PAIRED_ONLY = {"format", "length", "music"}
+
+
 def guidance(findings: dict) -> list[str]:
     """What the next batch must do. Winners (72 h first, then 24 h) are exploited in 2 of 4 scripts per channel;
     the other 2 keep exploring, so a small-sample winner can never lock the whole factory into one template."""
     g = []
     for h in ("72", "24"):
         for dim, d in findings.get(h, {}).items():
-            if dim != "channel" and d["verdict"]["status"] == "WINNER":
+            if dim != "channel" and dim not in PAIRED_ONLY and d["verdict"]["status"] == "WINNER":
                 g.append(f"{dim}={d['verdict']['arm']} won at {h} h (median {d['verdict']['median']} vs {d['verdict']['next_best_median']}): "
                          "use it in 2 of 4 scripts per channel, keep 2 exploring other arms")
         if g:

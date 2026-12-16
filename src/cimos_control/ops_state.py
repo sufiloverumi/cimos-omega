@@ -17,6 +17,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import buffer_publish as bp
 from . import publish_ledger as pl
 from . import render_request as rr
 
@@ -52,12 +53,13 @@ def _publish_stage(it: dict) -> str:
 def free_slots(registry: dict, publish: dict, now: datetime, hours: int = 48) -> dict[str, list[str]]:
     """Registry slots in the next `hours` that no live publish-ledger item occupies (ledger view; Buffer is the authority)."""
     tz = ZoneInfo(registry["timezone"])
-    def _norm(ts):   # Buffer stores "...:00.000Z"; slots are "...:00Z". Compare instants, not strings.
+    def _slot(key, ts):   # compare instants, not strings; a post may go out minutes after its slot (rolling limit)
         try:
-            return datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        except ValueError:
-            return ts
-    taken = {(i.get("channel_key"), _norm(i.get("due_at"))) for i in publish.get("items", {}).values()
+            slot = bp.registry_slot(registry, key, bp.parse_utc(str(ts)))
+            return slot and slot.strftime("%Y-%m-%dT%H:%M:%SZ")
+        except (ValueError, KeyError, StopIteration):
+            return None
+    taken = {(i.get("channel_key"), _slot(i.get("channel_key"), i["due_at"])) for i in publish.get("items", {}).values()
              if i.get("state") != pl.RELEASED and i.get("due_at")}
     out: dict[str, list[str]] = {}
     end = now + timedelta(hours=hours)
