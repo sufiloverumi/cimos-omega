@@ -24,6 +24,12 @@ from . import publish_ledger as pl
 from .recovery_controller import atomic_write_json
 
 MIN_LEAD = timedelta(minutes=15)
+# Buffer's YouTube limit (Free plan) is 2 posts per channel per rolling 24-hour period, enforced when the post is sent
+# (support.buffer.com "Daily posting limits"). Two fixed slots a day put a third post in that window, because each post
+# goes out a few minutes after its due time (up to 12 min measured 2026-12-06..15).
+ROLLING_LIMIT = 2
+ROLLING_WINDOW = timedelta(hours=24, minutes=15)
+MAX_SLOT_SHIFT = timedelta(minutes=60)               # a post may go out this much after its registry slot, never before
 SENT_OK = {"SENT", "PUBLISHED"}
 PENDING = {"QUEUED", "SCHEDULED", "SENDING", "PROCESSING", "PENDING", "DRAFT"}
 FAILED = {"FAILED", "ERROR", "REJECTED", "CANCELLED"}
@@ -90,6 +96,43 @@ def iso(d: datetime) -> str:
     return d.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def registry_slot(registry: dict, channel_key: str, due: datetime) -> datetime | None:
+    """The registry slot `due` belongs to: 0..MAX_SLOT_SHIFT after it. None when it belongs to no slot."""
+    tz = ZoneInfo(registry["timezone"])
+    local = due.astimezone(tz)
+    for day in (local.date(), local.date() - timedelta(days=1)):
+        for s in cr.channel(registry, channel_key)["slots_local"]:
+            h, m = map(int, s.split(":"))
+            slot = datetime(day.year, day.month, day.day, h, m, tzinfo=tz).astimezone(UTC)
+            if timedelta(0) <= due - slot <= MAX_SLOT_SHIFT:
+                return slot
+    return None
+
+
+def channel_dues(ledger: dict, channel_key: str, live: set[str] = frozenset()) -> set[datetime]:
+    """Times that count toward the rolling limit: our posts plus Buffer's live queue. A post Buffer itself reports as
+    failed was never sent, so it does not count; any other quarantine might have been, so it does."""
+    mine = {i["due_at"] for i in ledger.get("items", {}).values()
+            if i.get("channel_key") == channel_key and i.get("due_at") and i.get("state") != pl.RELEASED
+            and not (i.get("state") == pl.QUARANTINED and i.get("reason") == "BUFFER_STATUS_ERROR")}
+    return {parse_utc(x) for x in mine | set(live)}
+
+
+def fit_rolling_limit(slot: datetime, dues: set[datetime]) -> datetime | None:
+    """Earliest time from `slot` (at most MAX_SLOT_SHIFT later) at which this post, and every post already booked after
+    it, keeps at most ROLLING_LIMIT posts in any ROLLING_WINDOW. None: the slot cannot be used."""
+    before = sorted(d for d in dues if d <= slot + MAX_SLOT_SHIFT)
+    t = max(slot, before[-ROLLING_LIMIT] + ROLLING_WINDOW) if len(before) >= ROLLING_LIMIT else slot
+    if t - slot > MAX_SLOT_SHIFT:
+        return None
+    seq = sorted([*dues, t])
+    at = seq.index(t)
+    for i in range(max(0, at - ROLLING_LIMIT), at + 1):
+        if i + ROLLING_LIMIT < len(seq) and seq[i + ROLLING_LIMIT] - seq[i] < ROLLING_WINDOW:
+            return None
+    return t
+
+
 def build_query(*, channel_id: str, title: str, description: str, media_url: str, due_at: datetime) -> str:
     if not media_url.startswith("https://"):
         raise ValueError("MEDIA_URL_NOT_HTTPS")
@@ -107,11 +150,12 @@ def next_slot(registry: dict, channel_key: str, now: datetime, taken: set[str] =
     c = cr.channel(registry, channel_key)
     tz = ZoneInfo(registry["timezone"])
     local_now = now.astimezone(tz)
+    busy = [parse_utc(t) for t in taken if t]
     for day in range(8):
         for s in sorted(c["slots_local"]):
             h, m = map(int, s.split(":"))
             due = datetime.combine((local_now + timedelta(days=day)).date(), datetime.min.time(), tz).replace(hour=h, minute=m).astimezone(UTC)
-            if due >= now + MIN_LEAD and iso(due) not in taken:
+            if due >= now + MIN_LEAD and not any(due <= b <= due + MAX_SLOT_SHIFT for b in busy):
                 return due
     raise RuntimeError("NO_FREE_SLOT_IN_7_DAYS")
 
@@ -160,8 +204,8 @@ def validate(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
         p.append("CHANNEL_NOT_PUBLISH_READY_NO_YOUTUBE_ID")
     if due_at < deps.now() + MIN_LEAD:
         p.append("DUE_AT_LESS_THAN_15_MIN_AHEAD")
-    tz = ZoneInfo(registry["timezone"])
-    if due_at.astimezone(tz).strftime("%H:%M") not in cr.channel(registry, key)["slots_local"]:
+    slot = registry_slot(registry, key, due_at)
+    if slot is None:
         p.append("DUE_AT_NOT_A_REGISTRY_SLOT")
     p += verify_destination(registry, key, buffer_channel_id, deps.channels)
     it = ledger.get("items", {}).get(pl.key_for(key, record.get("content_id", "")))
@@ -174,7 +218,7 @@ def validate(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
         if record.get("source_filename") and other.get("content_id") == record["source_filename"] and other["state"] != pl.RELEASED:
             p.append(f"BUFFER_DRAFT_ALREADY_EXISTS_FOR_FILE state={other['state']} (delete/replace it in Buffer, let reconcile quarantine it, then a named human releases it)")
     taken = {i.get("due_at") for i in ledger.get("items", {}).values() if i.get("channel_key") == key and i["state"] != pl.RELEASED}
-    if iso(due_at) in taken:
+    if iso(due_at) in taken or (slot and any(slot == registry_slot(registry, key, parse_utc(t)) for t in taken if t)):
         p.append("SLOT_ALREADY_TAKEN_ON_CHANNEL")
     return p
 

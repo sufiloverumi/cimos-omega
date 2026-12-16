@@ -141,3 +141,12 @@ def test_paired_comparison_uses_the_pacific_day_not_utc():
 def test_report_shows_paired_results_so_channel_mix_cannot_pass_as_a_winner():
     md = g.report_md([], {}, "now")
     assert "E6 music bed**, 72 h: 0 pairs" in md and "INSUFFICIENT_DATA" in md
+
+
+def test_pooled_winner_never_becomes_guidance_for_a_randomized_experiment():
+    """2026-12-16: pooled data named short_30_45 the winner with one valid pair; only compare_paired may decide E4 and E6."""
+    won = lambda arm: {"arms": {}, "verdict": {"status": "WINNER", "arm": arm, "median": 20, "next_best_median": 10}}
+    f = {"72": {"format": won("short_30_45"), "length": won("<110w"), "music": won("music"), "ending": won("question")}, "24": {}, "168": {}}
+    out = g.guidance(f)
+    assert any("ending=question won" in x for x in out)
+    assert not any(x.startswith(("format=", "length=", "music=")) for x in out)
