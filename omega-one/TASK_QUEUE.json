@@ -1,6 +1,6 @@
 {
   "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "mission": {
     "revenue_target_usd": 1000000,
     "realized_revenue_usd": 0,
@@ -211,7 +211,7 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
-      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet. 2026-12-14: PR #195 confirmed wave-1 TEC-20261203-101 (ZYgkjMW5hQY) and FIN-20261203-101 (iw5M8a86_aw) from the public feed; short arm can now accrue 72 h data. 2026-12-15: PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). compare_paired used the UTC date, so evening slots never paired (0 pairs); fixed to the Pacific day. Now 1 pair at 24 h and 1 at 72 h of the 10 required: INSUFFICIENT_DATA."
+      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet. 2026-12-14: PR #195 confirmed wave-1 TEC-20261203-101 (ZYgkjMW5hQY) and FIN-20261203-101 (iw5M8a86_aw) from the public feed; short arm can now accrue 72 h data. 2026-12-15: PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). compare_paired used the UTC date, so evening slots never paired (0 pairs); fixed to the Pacific day. Now 1 pair at 24 h and 1 at 72 h of the 10 required: INSUFFICIENT_DATA. 2026-12-16 00:45Z: E4 paired 24 h n=1, 72 h n=1: INSUFFICIENT_DATA. Pooled 'short_30_45' lead (8 vs 100+) is not a verdict; PR #200 stops pooled E4/E6 leads from reaching batch guidance."
     },
     {
       "id": "T20",
@@ -375,8 +375,8 @@
       "status": "in_progress",
       "priority": 0,
       "due": "2026-12-16",
-      "next_action": "Writer applies the MON RECOVERY OVERRIDE in GROWTH_MODE section 7 on its next run after the usage reset. Owner: Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for MON. Decision: let MON recovery Shorts jump the FIFO queue. Measure Dec 12 and Dec 16: feed views 7 d >= 60, median 72 h views >= 10, zero-view <= 1 in 7, viewed >= 70%.",
-      "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted.",
+      "next_action": "Owner: read Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for Money Systems and check Studio for any channel notice. That separates a distribution problem from a content problem. Decide after that whether to keep 2 posts a day there.",
+      "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted. 2026-12-15 (analytics collected 11:42Z, covers data through about Dec 12): RECOVERY TARGET MISSED. SHORTS-feed views 7 d = 0 (target >= 60); the 10 views came from search. The last 7 videos with 72 h data all have 0 public views at 72 h (target median >= 10). Viewed vs swiped away UNKNOWN (Studio only).",
       "source": "omega-one/reviews/MONEY_SYSTEMS_P0_2026-12-09.md"
     },
     {
@@ -417,11 +417,11 @@
       "id": "T38",
       "title": "Diagnose the 8 BUFFER_STATUS_ERROR quarantines from Buffer's own error text",
       "executor": "claude",
-      "status": "in_progress",
+      "status": "done",
       "priority": 0,
       "due": "2026-12-16",
-      "next_action": "After the next ops cycle, read buffer_error in publish_ledger.json (also shown in REPORT.md) for the 7 key-slot-2 items; fix the cause through a PR. FIN-20261207-002 is on key slot 1 and stays unreadable until its quota resets. Never re-post without reconciliation and an owner decision.",
-      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). Two new failures since the last run: BIZ-20261212-001 (due Dec 14 22:00 PT) and MON-20261212-001 (due Dec 15 00:00 PT). None of the 8 titles is in the public feed snapshots."
+      "next_action": "None for the cause. Owner decision: allow the videos Buffer reports as failed for the posting limit to be queued again (Buffer error text plus absence from YouTube shows they never went out), or leave them retired.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). Two new failures since the last run: BIZ-20261212-001 (due Dec 14 22:00 PT) and MON-20261212-001 (due Dec 15 00:00 PT). None of the 8 titles is in the public feed snapshots. 2026-12-16 00:55Z CAUSE: Buffer's Free plan allows 2 YouTube Shorts per channel per 24-hour period, not per calendar day (support.buffer.com/articles/daily-posting-limits-kJ0JtpsdvD). All 8 items with Buffer's error text (BIZ 3, FAC 3, MON 2) had 2 posts sent in the previous 24 h; posts go out 1-12 min after their due time, so the third post on 12 h slots is borderline. The same pattern fits FIN-20261207-002 and the 4 OVERDUE items (Buffer text unreadable, key 1 is 429). Fix: PR #200 merged (CI Verify 49686437680 success on adf0da8): posts go out 0-60 min after the slot, or skip it. Not yet seen live. Posts already in Buffer keep their times and can still fail."
     }
   ],
   "done": [

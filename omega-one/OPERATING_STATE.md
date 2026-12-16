@@ -141,3 +141,12 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - E6 correction: the pooled "WINNER (music)" is not supported once paired by channel and day (24 h: 11 pairs, p=0.29; 72 h: 12 pairs,
   p=0.73). Music share stays 50 %. The 2026-12-10 review's E6 verdict is superseded.
 - Weekly research refreshed (research/2026-12-15.md). Competitor titles were not retrievable. Community posts API is still a closed pilot.
+
+## 2026-12-16 00:55 UTC (Claude scheduled operations run)
+- Verified publications: 136 (3 in the last 24 h to 20:25Z, target 12). Publish-ready 30/48, scripts 24/24. Analytics 6/6.
+- T38 cause found: Buffer's Free plan counts 2 YouTube posts per channel per rolling 24 h. Fixed 12 h slots put a third post in that
+  window. PR #200 moves new posts up to 60 min after their slot or skips it (about 1.8 a day per channel sustained). Live effect not yet seen.
+- The posts already in Buffer (BIZ, MON, FAC to Dec 17 00:00 PT) keep their times and can still fail. 9 quarantined videos wait for an owner decision.
+- LUX, TEC and FIN still have nothing scheduled: Buffer key slot 1 is HTTP 429.
+- Renders still stopped by the minute budget (T33); R-20261214-003/004 stay pending, so no new request was filed.
+- Money Systems (T34) missed its recovery target: 0 Shorts-feed views in 7 days.
