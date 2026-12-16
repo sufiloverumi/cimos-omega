@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-16T08:33:04Z (deterministic, from omega-ledger). Verified publications to date: **136**.
+Generated 2026-12-16T19:27:53Z (deterministic, from omega-ledger). Verified publications to date: **138**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -21,9 +21,9 @@ Generated 2026-12-16T08:33:04Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-LUXURY: 4 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 4 free in next 48 h
-- EMPTY SLOTS DAAS-BUSINESS: 2 free in next 48 h
+- EMPTY SLOTS DAAS-BUSINESS: 3 free in next 48 h
 - EMPTY SLOTS MONEY-SYSTEMS: 2 free in next 48 h
-- EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
+- EMPTY SLOTS DAAS-FACTS: 3 free in next 48 h
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
@@ -31,17 +31,16 @@ Generated 2026-12-16T08:33:04Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1862 |
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 839 |
 | DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1287 |
-| DAAS-BUSINESS | 24 | 2 | 6 | Wed Dec 16 22:00 PT | 2 | 4 | 366 |
+| DAAS-BUSINESS | 25 | 1 | 5 | Wed Dec 16 22:00 PT | 3 | 4 | 366 |
 | MONEY-SYSTEMS | 25 | 2 | 5 | Thu Dec 17 00:00 PT | 2 | 4 | 196 |
-| DAAS-FACTS | 23 | 2 | 6 | Wed Dec 16 13:00 PT | 2 | 4 | 2881 |
+| DAAS-FACTS | 24 | 1 | 5 | Wed Dec 16 13:00 PT | 3 | 4 | 2881 |
 
 ## Published in the last 24 h
-- Tue Dec 15 10:00 PT DAAS-BUSINESS BIZ-20261212-002: https://www.youtube.com/watch?v=K_A6iV1AY4Q
 - Tue Dec 15 12:00 PT MONEY-SYSTEMS MON-20261212-002: https://www.youtube.com/watch?v=DBODMBIH2go
+- Wed Dec 16 01:00 PT DAAS-FACTS FAC-20261212-003: https://www.youtube.com/watch?v=CPIJ0oqtK9A
+- Wed Dec 16 10:00 PT DAAS-BUSINESS BIZ-20261212-003: https://www.youtube.com/watch?v=r1wu2lk5isU
 
 ## Next 24 h
-- Wed Dec 16 01:00 PT DAAS-FACTS FAC-20261212-003
-- Wed Dec 16 10:00 PT DAAS-BUSINESS BIZ-20261212-003
 - Wed Dec 16 12:00 PT MONEY-SYSTEMS MON-20261212-003
 - Wed Dec 16 13:00 PT DAAS-FACTS FAC-20261212-004
 - Wed Dec 16 22:00 PT DAAS-BUSINESS BIZ-20261212-006
