@@ -14,7 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import ops_state
+from . import ops_state, render_request
 from . import public_metrics as pm
 from . import publish_ledger as pl
 
@@ -51,8 +51,9 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
     scripts_left = {c: sum(1 for cid, ch in planned.items() if ch == c and cid not in produced) for c in chans}
     released = production.get("released", {})
     unscheduled = {c: sum(1 for cid, r in released.items() if r.get("channel_key", "") == c
-                          and not any(i.get("content_id") == cid and i.get("state") in ("SUBMITTED", "CONFIRMED", "INTENT")
+                          and not any(i.get("content_id") == cid and i.get("state") != pl.RELEASED
                                       for i in items)) for c in chans}
+    inventory = render_request.inventory_by_channel(production, publish, now=now)
     per = {}
     for c in chans:
         up = [i for i in upcoming if i["channel_key"] == c]
@@ -60,9 +61,7 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
         per[c] = {"published": sum(1 for i in confirmed if i["channel_key"] == c), "scheduled_ahead": len(up),
                   "covered_until": _pt(last) if last else "NONE", "free_slots_48h": len(free.get(c, [])),
                   "unrendered_scripts": scripts_left[c], "released_unscheduled": unscheduled[c],
-                  # publish-ready = rendered and not yet published (scheduled ahead + awaiting release/scheduling); target 8
-                  "publish_ready": sum(1 for cid, rec in produced.items() if rec.get("channel_key") == c
-                                       and not any(i.get("content_id") == cid and i.get("state") == "CONFIRMED" for i in items))}
+                  "publish_ready": inventory.get(c, 0)}
     aud = pm.summary(analytics) if analytics else {}
     exceptions = ([f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
                    for i in overdue]

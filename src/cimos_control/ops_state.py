@@ -134,6 +134,7 @@ def build(manifests: list[dict], production: dict, publish: dict, registry: dict
         "source": {"ledger_parent_commit": ledger_commit, "production_ledger_sha256": digest(production),
                    "publish_ledger_sha256": digest(publish)},
         "counts": dict(sorted(stages.items())),
+        "available_reserve_by_channel": rr.available_reserve_by_channel(production, publish),
         "unpublished_reserve_by_channel": rr.reserve_by_channel(production, publish),
         "free_slots_next_48h_by_channel": {k: len(v) for k, v in slots.items()},
         "free_slots_next_48h": slots,
