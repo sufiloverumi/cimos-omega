@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-17T01:47:31Z (deterministic, from omega-ledger). Verified publications to date: **138**.
+Generated 2026-12-17T09:46:45Z (deterministic, from omega-ledger). Verified publications to date: **139**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -8,6 +8,7 @@ Generated 2026-12-17T01:47:31Z (deterministic, from omega-ledger). Verified publ
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED MON-20261212-001 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED BIZ-20261212-006 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261212-004 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
@@ -23,8 +24,8 @@ Generated 2026-12-17T01:47:31Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-LUXURY: 4 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 4 free in next 48 h
-- EMPTY SLOTS DAAS-BUSINESS: 3 free in next 48 h
-- EMPTY SLOTS MONEY-SYSTEMS: 3 free in next 48 h
+- EMPTY SLOTS DAAS-BUSINESS: 4 free in next 48 h
+- EMPTY SLOTS MONEY-SYSTEMS: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 4 free in next 48 h
 
 ## Channels
@@ -33,17 +34,16 @@ Generated 2026-12-17T01:47:31Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1876 |
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 844 |
 | DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1290 |
-| DAAS-BUSINESS | 25 | 1 | 5 | Wed Dec 16 22:00 PT | 3 | 4 | 383 |
-| MONEY-SYSTEMS | 25 | 1 | 5 | Thu Dec 17 00:00 PT | 3 | 4 | 196 |
+| DAAS-BUSINESS | 25 | 0 | 5 | NONE | 4 | 4 | 383 |
+| MONEY-SYSTEMS | 26 | 0 | 4 | NONE | 4 | 4 | 196 |
 | DAAS-FACTS | 24 | 0 | 5 | NONE | 4 | 4 | 2889 |
 
 ## Published in the last 24 h
-- Wed Dec 16 01:00 PT DAAS-FACTS FAC-20261212-003: https://www.youtube.com/watch?v=CPIJ0oqtK9A
 - Wed Dec 16 10:00 PT DAAS-BUSINESS BIZ-20261212-003: https://www.youtube.com/watch?v=r1wu2lk5isU
+- Thu Dec 17 00:00 PT MONEY-SYSTEMS MON-20261212-005: https://www.youtube.com/watch?v=Vk62NWaljA4
 
 ## Next 24 h
-- Wed Dec 16 22:00 PT DAAS-BUSINESS BIZ-20261212-006
-- Thu Dec 17 00:00 PT MONEY-SYSTEMS MON-20261212-005
+- nothing scheduled
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
