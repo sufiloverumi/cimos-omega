@@ -33,6 +33,7 @@ def test_stage_is_the_furthest_durable_evidence_and_every_item_has_a_next_action
     assert by["TEC-20261120-001"]["stage"] == "PLANNED" and by["001_llc.mp4"]["stage"] == "BUFFER_DRAFT"
     assert all(x["next_action"] for x in s["items"]) and s["counts"]["PLANNED"] == 1
     assert s["unpublished_reserve_by_channel"] == {"DAAS-FACTS": 1}       # quarantined item is not yet published
+    assert s["available_reserve_by_channel"] == {}  # blocked is still recorded but cannot fill a slot
     # Facts slots in the next 48 h: Dec 1 13:00 PT is past, 12-02 01:00 PT taken (b), so 12-02 13:00, 12-03 01:00 free
     assert s["free_slots_next_48h"]["DAAS-FACTS"] == ["2026-12-02T21:00:00Z", "2026-12-03T09:00:00Z"]
     assert s["free_slots_next_48h_by_channel"]["DAAS-TECH"] == 4

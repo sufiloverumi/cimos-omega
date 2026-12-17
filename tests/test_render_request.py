@@ -401,7 +401,8 @@ def test_api_gives_up_after_bounded_attempts(monkeypatch):
 
 # --- 2026-12-07 inventory model: 48 publish-ready (8 per channel) + 24 unrendered scripts -----------------
 def _scheduled(led, state="SUBMITTED"):
-    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state}
+    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state,
+                                         "due_at": "2099-01-01T00:00:00Z"}
                       for cid, r in led["produced"].items()}}
 
 
@@ -447,3 +448,20 @@ def test_script_batch_round_robin_lowest_first():
     _, small = rr.script_batch({"DAAS-TECH": 1, "DAAS-FACTS": 3}, {"DAAS-TECH": 3, "DAAS-FACTS": 1}, {}, limit=3)
     assert small == {"DAAS-FACTS": 2, "DAAS-TECH": 1}
     assert rr.script_batch({c: 0 for c in need}, {}, {}) == ([], {})
+
+
+def test_held_and_ambiguous_content_cannot_cover_slots():
+    rows = _ledger(**{f"F{i}": "DAAS-FACTS" for i in range(7)})
+    pub = _scheduled(rows)
+    for row, state in zip(pub["items"].values(), ["QUARANTINED", "INTENT", "RETIRED_DUPLICATE",
+                                                  "RELEASED_ABSENT", "CONFIRMED", "SUBMITTED", "SUBMITTED"]):
+        row["state"] = state
+    pub["items"]["i-F6"]["due_at"] = "2020-01-01T00:00:00Z"
+    assert rr.inventory_by_channel(rows, pub) == {"DAAS-FACTS": 2}
+    assert rr.available_reserve_by_channel(rows, pub) == {"DAAS-FACTS": 1}
+    assert len(rows["produced"]) == 7
+
+
+def test_script_demand_is_channel_specific(monkeypatch):
+    monkeypatch.setattr(rr,"_auto_candidates",lambda queue:[dict(content_id=str(i),channel_key="DAAS-FACTS") for i in range(24)])
+    assert rr.plan({}, {})["write_scripts"] is True
