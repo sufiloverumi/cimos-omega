@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-17T22:03:51Z (deterministic, from omega-ledger). Verified publications to date: **139**.
+Generated 2026-12-18T05:19:56Z (deterministic, from omega-ledger). Verified publications to date: **139**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -34,9 +34,9 @@ Generated 2026-12-17T22:03:51Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1878 |
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 845 |
 | DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1293 |
-| DAAS-BUSINESS | 25 | 0 | 5 | NONE | 4 | 4 | 406 |
+| DAAS-BUSINESS | 25 | 0 | 5 | NONE | 4 | 4 | 412 |
 | MONEY-SYSTEMS | 26 | 0 | 4 | NONE | 4 | 4 | 198 |
-| DAAS-FACTS | 24 | 0 | 5 | NONE | 4 | 4 | 2891 |
+| DAAS-FACTS | 24 | 0 | 5 | NONE | 4 | 4 | 2893 |
 
 ## Published in the last 24 h
 - Thu Dec 17 00:00 PT MONEY-SYSTEMS MON-20261212-005: https://www.youtube.com/watch?v=Vk62NWaljA4
@@ -48,4 +48,4 @@ Generated 2026-12-17T22:03:51Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions UNKNOWN; R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-17T22:03:50Z
+- Public metrics updated: 2026-12-18T05:19:54Z
