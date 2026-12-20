@@ -150,3 +150,12 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - LUX, TEC and FIN still have nothing scheduled: Buffer key slot 1 is HTTP 429.
 - Renders still stopped by the minute budget (T33); R-20261214-003/004 stay pending, so no new request was filed.
 - Money Systems (T34) missed its recovery target: 0 Shorts-feed views in 7 days.
+
+## 2026-12-20 00:40 UTC (Claude scheduled operations run)
+- PRODUCTION STALLED: 0 publications since MON-20261212-005 (due 2026-12-17 08:00Z). Verified publications: 139. 0 posts scheduled ahead on all six channels.
+- Cause, per channel: LUX/TEC/FIN have 8 released videos, but Buffer key slot 1 is still HTTP 429 (ops run 50556006724: CHANNEL_ERROR / REGISTRY_BUFFER_CHANNEL_NOT_VISIBLE_TO_API_KEY). BIZ/MON/FAC have no released video left that is not quarantined: their whole remaining stock (BIZ 5, FAC 5, MON 4) is BUFFER_STATUS_ERROR quarantine waiting for the owner decision recorded in T38. PR #200's rolling-24 h spacing has not been exercised live because nothing new reached those channels.
+- Renders still stopped by the 1,800-minute monthly budget (render run 50520135071 admitted 0; T33). R-20261214-003/004 still pending, so no new request filed. Plan: publish-ready 27/48 as counted (includes 15 quarantined), scripts 24/24, write_scripts false.
+- All three OMEGA scheduled tasks (ops heartbeat, script writer, coordination responder) last ran SUCCEEDED. Coordination: 0 open for claude. Analytics 6/6 OK (run 50526151692); community_api NOT_AVAILABLE; api_docs alert false.
+- Website still UNREACHABLE (same TLS handshake error); next reminder due about 2026-12-22.
+- Experiments (paired by channel and Pacific day): E4 INSUFFICIENT_DATA (1-2 pairs). E6 music: NO_CLEAR_DIFFERENCE at 24 h (12 pairs, p=0.51), 72 h (15, p=1.00) and 7 d (14, p=0.55); music share stays 50 %.
+- Community week 2026-W52 packs not written this run (36 sourced posts; carried to the next run). No Studio results have ever been recorded in community_ledger.json for W50 or W51.
