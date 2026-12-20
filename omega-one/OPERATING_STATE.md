@@ -159,3 +159,10 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Website still UNREACHABLE (same TLS handshake error); next reminder due about 2026-12-22.
 - Experiments (paired by channel and Pacific day): E4 INSUFFICIENT_DATA (1-2 pairs). E6 music: NO_CLEAR_DIFFERENCE at 24 h (12 pairs, p=0.51), 72 h (15, p=1.00) and 7 d (14, p=0.55); music share stays 50 %.
 - Community week 2026-W52 packs not written this run (36 sourced posts; carried to the next run). No Studio results have ever been recorded in community_ledger.json for W50 or W51.
+
+## 2026-12-20 12:50 UTC (Claude scheduled operations run)
+- Still stalled: 0 publications in the last 24 h (verified total 139), 0 posts scheduled ahead on all six channels. Ops cycles run (12:10Z run 50623354173 succeeded): key slot 1 still HTTP 429 on its first request every cycle (Buffer's monthly API window; reset expected about Dec 28), so LUX/TEC/FIN cannot be scheduled. BIZ/MON/FAC stock is all BUFFER_STATUS_ERROR quarantine waiting for the owner decision in T38. 4 OVERDUE items unchanged; never re-posted.
+- Renders: still no admission (T33 minute budget). Publish-ready counted 27/48, of which 15 are quarantined (12 actually schedulable, all on LUX/TEC/FIN). Scripts 24/24. No render request filed (R-20261214-003/004 still pending).
+- Analytics last ran 2026-12-19 18:52Z (within 26 h). Growth report and dashboard regenerated 2026-12-20 00:40Z. Research LATEST 2026-12-15 (under 7 days). Coordination: 0 open for claude.
+- Community 2026-W52 NOT prepared: every web page fetch in this unattended run was refused at the permission layer (PROVENANCE_REQUIRED), so no figure could be verified, and packs need verified figures. The planner output was discarded rather than committed half-done. W52 (Dec 21-27) has no pack; next attempt is the W53 run on Thursday Dec 24 or later.
+- The connected Buffer account in Claude's session (created 2026-12-09, 3 channels: STOIC/TITAN/NIRVANA WITHIN) is not one of the six OMEGA channels, so it cannot be used to check the quarantined or OVERDUE posts. Read-only, nothing changed.
