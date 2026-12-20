@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-20T08:24:53Z (deterministic, from omega-ledger). Verified publications to date: **139**.
+Generated 2026-12-20T08:24:57Z (deterministic, from omega-ledger). Verified publications to date: **139**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -27,22 +27,16 @@ Generated 2026-12-20T08:24:53Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-BUSINESS: 4 free in next 48 h
 - EMPTY SLOTS MONEY-SYSTEMS: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 4 free in next 48 h
-- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-FACTS: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1932 |
+| DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1937 |
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 908 |
-| DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1435 |
-| DAAS-BUSINESS | 25 | 0 | 5 | NONE | 4 | 4 | 443 |
+| DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1436 |
+| DAAS-BUSINESS | 25 | 0 | 5 | NONE | 4 | 4 | 444 |
 | MONEY-SYSTEMS | 26 | 0 | 4 | NONE | 4 | 4 | 201 |
-| DAAS-FACTS | 24 | 0 | 5 | NONE | 4 | 4 | 2911 |
+| DAAS-FACTS | 24 | 0 | 5 | NONE | 4 | 4 | 2914 |
 
 ## Published in the last 24 h
 - none
@@ -54,4 +48,4 @@ Generated 2026-12-20T08:24:53Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions UNKNOWN; R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-20T04:57:42Z
+- Public metrics updated: 2026-12-20T08:24:56Z
