@@ -1,0 +1,219 @@
+{
+ "schema": 1,
+ "channel_key": "DAAS-FINANCE",
+ "week": "2026-W52",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "FIN-P-2026W52-01",
+   "day": "2026-12-21",
+   "time_local": "10:00",
+   "type": "image",
+   "text": "The 401(k) limit rises by $1,000 in 2027, to $25,500.\n\nAt 50 or older, the regular catch-up adds $8,500. The IRA limit doesn't move: it stays at $7,500. Contributing through payroll? Check your election in January.\n\nEducation only, not advice. Source: IRS.",
+   "image": {
+    "headline": "401(k) limit: 2026 vs 2027",
+    "visual": {
+     "kind": "bars",
+     "title": "Employee limit, dollars",
+     "items": [
+      [
+       "2026",
+       24500
+      ],
+      [
+       "2027",
+       25500
+      ]
+     ],
+     "highlight": 1
+    }
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#401k"
+   ],
+   "computed": [
+    {
+     "expr": "25500-24500",
+     "states": 1000
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+     "title": "IRS: 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+     "supports": "2027: 401(k), 403(b), governmental 457 and TSP limit $25,500, up from $24,500 for 2026; catch-up at age 50 or older $8,500, up from $8,000; ages 60 to 63 higher catch-up $11,750 instead of $8,500; IRA limit remains $7,500; IRA catch-up remains $1,100.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W52-02",
+   "day": "2026-12-22",
+   "time_local": "10:00",
+   "type": "poll",
+   "text": "Which 2027 money change should we explain in the next Short? Education only.",
+   "poll": {
+    "options": [
+     "New 401(k) and IRA limits",
+     "The new standard deduction",
+     "The higher gift exclusion",
+     "Catch-up rules at ages 60 to 63"
+    ]
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#NewYear"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "FIN-P-2026W52-03",
+   "day": "2026-12-23",
+   "time_local": "10:00",
+   "type": "quiz",
+   "text": "You turn 73 this year. What's the latest you can take your first required IRA withdrawal?",
+   "quiz": {
+    "options": [
+     "December 31 this year",
+     "April 1 next year",
+     "April 15 next year",
+     "Whenever you like"
+    ],
+    "correct": 1,
+    "explanation": "The first required withdrawal can wait until April 1 of the next year. But the second is due by December 31 of that same year, so waiting can put two in one tax year. Education only (IRS)."
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#RMD"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+     "title": "IRS: Retirement plan and IRA required minimum distributions FAQs",
+     "supports": "You generally must start taking withdrawals when you reach age 73; you can delay the first RMD until April 1 of the following year; example: the second RMD is due by December 31 of that year; a missed RMD carries a 25% excise tax, 10% if corrected within two years; Roth IRAs have no RMDs while the owner is alive.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W52-04",
+   "day": "2026-12-24",
+   "time_local": "10:00",
+   "type": "promo",
+   "text": "The IRS caps the net investment loss you can deduct against other income at $3,000 a year.\n\nThe full answer in under a minute: Capital Loss Deduction: The $3,000 IRS Cap Explained",
+   "video_id": "xZhLv_0BgTo",
+   "hashtags": [
+    "#DAASfinance"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/taxtopics/tc409",
+     "title": "IRS Topic no. 409, Capital gains and losses (last reviewed November 9, 2026)",
+     "supports": "The amount of the excess loss that you can claim to lower your income is the lesser of $3,000 ($1,500 if married filing separately) or your total net loss shown on line 16 of Schedule D; if your net capital loss is more than this limit, you can carry the loss forward to later years."
+    },
+    {
+     "url": "https://www.kiplinger.com/taxes/the-irs-capital-loss-carryover-rule",
+     "title": "Kiplinger (September 10, 2026): The $3,000 IRS Rule That Can Lower Your Taxable Income",
+     "supports": "You generally may deduct the lesser of your net capital loss or $3,000 against other income; married filing separately $1,500; fictional simplified example: $10,000 of capital losses and $4,000 of capital gains make a $6,000 net capital loss; you can generally use $3,000 to reduce other income on your 2026 federal return and carry the remaining $3,000 forward; the loss generally becomes realized when you sell; if you acquire substantially identical securities within the 30-day period before or after the sale, the loss may be disallowed."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=xZhLv_0BgTo",
+     "title": "our own Short",
+     "supports": ""
+    }
+   ],
+   "computed": [],
+   "auto": true
+  },
+  {
+   "post_id": "FIN-P-2026W52-05",
+   "day": "2026-12-25",
+   "time_local": "10:00",
+   "type": "image",
+   "text": "In 2027, a married couple's first $33,200 of income can be deducted without listing a single expense.\n\nThat's the standard deduction for joint filers, up $1,000 from 2026. Single filers get $16,600 and heads of household $24,925. These amounts are for returns generally filed in 2028.\n\nEducation only, not advice. Source: IRS.",
+   "image": {
+    "headline": "2027 standard deduction",
+    "visual": {
+     "kind": "bars",
+     "title": "Deduction, dollars",
+     "items": [
+      [
+       "Single",
+       16600
+      ],
+      [
+       "Head of household",
+       24925
+      ],
+      [
+       "Joint",
+       33200
+      ]
+     ],
+     "highlight": 2
+    }
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#Taxes"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+     "title": "IRS: Tax inflation adjustments for tax year 2027",
+     "supports": "2027 standard deduction: married filing jointly $33,200, up $1,000 from 2026; single and married filing separately $16,600; head of household $24,925; annual gift exclusion $20,000, up from $19,000 for 2026; these amounts generally apply to returns filed in 2028.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W52-06",
+   "day": "2026-12-26",
+   "time_local": "10:00",
+   "type": "text",
+   "text": "Giving money to family? The yearly gift exclusion goes from $19,000 to $20,000 in 2027.\n\nThat's the annual exclusion for gifts, and 2026 gifts still fall under the $19,000 figure.\n\nEducation only, not advice. Source: IRS.\n\nWe cover one 2027 change at a time; subscribe if you want them before January.",
+   "hashtags": [
+    "#DAASFinance",
+    "#GiftTax"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+     "title": "IRS: Tax inflation adjustments for tax year 2027",
+     "supports": "2027 standard deduction: married filing jointly $33,200, up $1,000 from 2026; single and married filing separately $16,600; head of household $24,925; annual gift exclusion $20,000, up from $19,000 for 2026; these amounts generally apply to returns filed in 2028.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W52-07",
+   "day": "2026-12-27",
+   "time_local": "10:00",
+   "type": "quiz",
+   "text": "In 2027, which age group gets the biggest 401(k) catch-up?",
+   "quiz": {
+    "options": [
+     "50 to 59",
+     "60 to 63",
+     "64 to 70",
+     "Everyone over 50 gets the same"
+    ],
+    "correct": 1,
+    "explanation": "Ages 60 to 63 can add up to $11,750 in most plans, instead of the regular $8,500 catch-up, on top of the $25,500 limit. The extra amount came with SECURE 2.0. Education only (IRS)."
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#Retirement"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+     "title": "IRS: 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+     "supports": "2027: 401(k), 403(b), governmental 457 and TSP limit $25,500, up from $24,500 for 2026; catch-up at age 50 or older $8,500, up from $8,000; ages 60 to 63 higher catch-up $11,750 instead of $8,500; IRA limit remains $7,500; IRA catch-up remains $1,100. The higher catch-up comes from SECURE 2.0.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  }
+ ]
+}
