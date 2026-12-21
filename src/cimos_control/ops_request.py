@@ -366,7 +366,7 @@ def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.D
                 occ[key] = bp.live_occupancy(deps.call, org, ch_id)
             # Check the limit for the day of the slot being booked, not for today. A full day is skipped (its slots
             # are excluded) and the next slot tried, at most 3 days ahead, so one full day never empties the queue.
-            # A slot that would put a third post in Buffer's rolling 24 h is moved by minutes or skipped (T38).
+            # A slot that would put a second post in Buffer's rolling 24 h is moved by minutes or skipped (T38).
             excluded, due, full_days = set(), None, 0
             while full_days < 3:
                 slot = bp.pick_slot(registry, key, publish, occ[key] | excluded, deps.now())

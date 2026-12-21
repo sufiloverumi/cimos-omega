@@ -204,7 +204,7 @@ def test_schedules_fifo_into_slots_free_in_ledger_and_live_buffer_queue():
     fake = FakeBuffer(queue={"ch-fac": ["2026-12-01T21:00:00Z"]})     # 13:00 PT slot taken by a hand-made Buffer post
     out, pub = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"))
     assert [o["status"] for o in out] == ["SCHEDULED_VERIFIED", "SCHEDULED_VERIFIED"]
-    assert [d for _, d in fake.created] == [bp.iso(bp.parse_utc(x)) for x in ("2026-12-02T09:00:00Z", "2026-12-02T21:15:00Z")]  # 01:00, then 13:15 PT (third post in 24 h)
+    assert [d for _, d in fake.created] == [bp.iso(bp.parse_utc(x)) for x in ("2026-12-02T21:15:00Z", "2026-12-03T21:30:00Z")]  # one post per 24 h 15 min: 13:15, then 13:30 PT
     assert all(i["state"] == pl.SUBMITTED for i in pub["items"].values())
     out2, _ = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"), pub)             # idempotent: nothing new
     assert out2 == [] and len(fake.created) == 2
@@ -424,18 +424,18 @@ def _utc(x):
 
 
 def test_rolling_limit_reproduces_the_dec_failures_and_shifts_by_minutes():
-    """FAC-20261208-001 (2026-12-13 09:00Z) failed: posts due 24 h and 12 h earlier had both gone out inside 24 h."""
-    dues = {_utc("2026-12-12T09:00:00Z"), _utc("2026-12-12T21:00:00Z")}
-    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), dues) == _utc("2026-12-13T09:15:00Z")
-    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), {_utc("2026-12-12T21:00:00Z")}) == _utc("2026-12-13T09:00:00Z")
-    late = {_utc("2026-12-12T10:00:00Z"), _utc("2026-12-12T21:00:00Z")}                  # would need +75 min: skip the slot
-    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), late) is None
-    gap = {_utc("2026-12-12T21:00:00Z"), _utc("2026-12-13T21:00:00Z")}                   # filling a gap must not sink a later post
-    assert bp.fit_rolling_limit(_utc("2026-12-13T09:00:00Z"), gap) is None
+    """MON-20261212-003 (2026-12-16 20:00Z) failed 24 h after the 2026-12-15 20:04Z send: one post per rolling 24 h."""
+    fit = bp.fit_rolling_limit
+    assert bp.ROLLING_LIMIT == 1
+    assert fit(_utc("2026-12-16T20:00:00Z"), {_utc("2026-12-15T20:00:00Z")}) == _utc("2026-12-16T20:15:00Z")
+    assert fit(_utc("2026-12-13T09:00:00Z"), {_utc("2026-12-12T21:00:00Z")}) is None                  # 12 h later: skip the slot
+    assert fit(_utc("2026-12-13T09:00:00Z"), {_utc("2026-12-12T10:00:00Z")}) is None                  # would need +75 min
+    gap = {_utc("2026-12-12T08:00:00Z"), _utc("2026-12-13T21:00:00Z")}                                # filling a gap must not sink a later post
+    assert fit(_utc("2026-12-13T09:00:00Z"), gap) is None
 
 
-def test_a_week_of_scheduling_never_exceed_two_posts_per_rolling_24h():
-    cids = [f"FAC-20261120-{n:03d}" for n in range(1, 14)]
+def test_a_week_of_scheduling_never_exceeds_one_post_per_rolling_24h():
+    cids = [f"FAC-20261120-{n:03d}" for n in range(1, 7)]
     prod = json.loads(json.dumps(PROD)); prod["released"] = {}
     for i, cid in enumerate(cids):
         sha = f"{i:064x}"
@@ -446,10 +446,10 @@ def test_a_week_of_scheduling_never_exceed_two_posts_per_rolling_24h():
     out, pub = _run(fake, prod)
     assert [o["status"] for o in out] == ["SCHEDULED_VERIFIED"] * len(cids)
     dues = sorted(_utc(d) for _, d in fake.created)
-    assert all(b - a >= bp.ROLLING_WINDOW for a, b in zip(dues, dues[2:]))
+    assert all(b - a >= bp.ROLLING_WINDOW for a, b in zip(dues, dues[1:]))
     slots = [bp.registry_slot(REG, "DAAS-FACTS", d) for d in dues]
     assert None not in slots and len(set(slots)) == len(cids)                             # one post per slot
-    assert (dues[-1] - dues[0]).total_seconds() / 3600 <= 12 * len(cids) + 12             # at most about one slot lost
+    assert (dues[-1] - dues[0]).total_seconds() / 3600 <= 24 * len(cids) + 12             # at most about one slot lost
 
 
 def test_failed_posts_do_not_count_toward_the_limit_but_ambiguous_ones_do():
