@@ -1,19 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-21T18:41:56Z",
+  "generated_at": "2026-12-21T18:41:59Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "f3b79c5a32c25b16038bbc6388363cbd1ef58c2c",
+    "ledger_parent_commit": "26d4cfeea520f3ac6e34473045ca20a602b54903",
     "production_ledger_sha256": "41759602f30e5491d27af85b29480326c30c0144a58ef31d49325ceb4994f2d5",
-    "publish_ledger_sha256": "c7cabce6768f6fc586aa027339da3b64f1be10a926b0e183fc048ae0d6ff1b36"
+    "publish_ledger_sha256": "06e53517351740afe7b385ba64a5d9e4e386bc93ebe5f644316aed9305c5b0c6"
   },
   "counts": {
     "BLOCKED": 5,
-    "DELIVERED": 14,
+    "DELIVERED": 13,
     "PLANNED": 26,
     "PUBLISHED": 139,
     "RETIRED": 8,
-    "SCHEDULED": 8
+    "SCHEDULED": 8,
+    "SCHEDULING": 1
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 3,
@@ -28,7 +29,7 @@
     "DAAS-TECH": 4,
     "DAAS-FINANCE": 4,
     "DAAS-BUSINESS": 2,
-    "MONEY-SYSTEMS": 4,
+    "MONEY-SYSTEMS": 3,
     "DAAS-FACTS": 2
   },
   "free_slots_next_48h": {
@@ -55,7 +56,6 @@
       "2026-12-23T18:00:00Z"
     ],
     "MONEY-SYSTEMS": [
-      "2026-12-21T20:00:00Z",
       "2026-12-22T08:00:00Z",
       "2026-12-22T20:00:00Z",
       "2026-12-23T08:00:00Z"
@@ -2825,14 +2825,15 @@
     {
       "content_id": "MON-20261212-001",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "49021972945",
       "media_sha256": "f0513dcb0d892363a6bd7643fb724f5cd58a40269a28ee9d578f3c21de223794",
       "produced_at": "2026-12-12T20:44:36+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-13T00:42:47.494201+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-001/f0513dcb0d89/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-21T20:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "MON-20261212-002",
