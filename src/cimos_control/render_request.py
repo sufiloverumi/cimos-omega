@@ -50,7 +50,7 @@ DEFAULT_QUEUE = "ALL"            # every omega-one/batch-*/batch_*_jobs_manifest
 QUEUE_GLOB = "omega-one/batch-*/batch_*_jobs_manifest.json"
 KEYS = {"request_id", "phase", "jobs", "requested_by", "max_jobs", "queue", "force_rerender", "rerender_reason", "notes",
         "budget_confirmed_by"}   # budget_confirmed_by accepted for old requests but never trusted
-CONSUMED = {"SUBMITTED", "CONFIRMED"}   # publish-ledger states that take a video out of reserve
+
 
 
 def empty_ledger() -> dict:
@@ -123,22 +123,44 @@ def validate(req: object, path: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- reserve and AUTO
-def inventory_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
-    """Publish-ready inventory: produced and not yet published (CONFIRMED). Scheduled-ahead videos count: they are rendered
-    stock that covers the coming slots. This is the quantity AUTO fills toward INVENTORY_TARGET_PER_CHANNEL."""
-    items = (publish_ledger or {}).get("items", {}).values()
-    published = {i.get("media_sha256") for i in items if i.get("state") == "CONFIRMED"} | \
-                {i.get("content_id") for i in items if i.get("state") == "CONFIRMED"}
-    out: dict[str, int] = {}
+def _available(ledger, publish_ledger, *, scheduled, now=None):
+    """Count eligible render stock only. Never remove the durable duplicate fence."""
+    now = now or dt.datetime.now(dt.UTC)
+    blocked_ids, blocked_hashes = set(), set()
+    for row in (publish_ledger or {}).get("items", {}).values():
+        if row.get("state") == "RELEASED_ABSENT":
+            continue
+        if scheduled and row.get("state") == "SUBMITTED":
+            try:
+                if dt.datetime.fromisoformat(row.get("due_at")) > now:
+                    continue
+            except (ValueError, TypeError):
+                pass
+        blocked_ids.add(row.get("content_id"))
+        if row.get("media_sha256"):
+            blocked_hashes.add(row["media_sha256"])
+    out = {}
     for cid, rec in ledger.get("produced", {}).items():
-        if rec.get("media_sha256") not in published and cid not in published:
-            out[rec.get("channel_key", "")] = out.get(rec.get("channel_key", ""), 0) + 1
+        if cid in blocked_ids or rec.get("media_sha256") in blocked_hashes:
+            continue
+        key = rec.get("channel_key", "")
+        out[key] = out.get(key, 0) + 1
     return out
+
+
+def inventory_by_channel(ledger: dict, publish_ledger: dict, *, now=None) -> dict[str, int]:
+    """Rendered inventory including scheduled future coverage. Editorial release is a separate gate."""
+    return _available(ledger, publish_ledger, scheduled=True, now=now)
+
+
+def available_reserve_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
+    """Unallocated renders. Exclude every active or unresolved publication claim."""
+    return _available(ledger, publish_ledger, scheduled=False)
 
 
 def reserve_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
     """Produced but not yet scheduled/published, per channel (media hash matched against the publish ledger)."""
-    consumed = {i.get("media_sha256") for i in (publish_ledger or {}).get("items", {}).values() if i.get("state") in CONSUMED}
+    consumed = {i.get("media_sha256") for i in (publish_ledger or {}).get("items", {}).values() if i.get("state") in {"SUBMITTED", "CONFIRMED"}}
     out: dict[str, int] = {}
     for rec in ledger.get("produced", {}).values():
         if rec.get("media_sha256") not in consumed:
@@ -394,7 +416,7 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
             "unrendered_total": sum(scripts.values()), "script_target": SCRIPT_TARGET_TOTAL,
             "file_render": renderable > 0, "max_jobs": min(MAX_JOBS_PER_REQUEST, renderable), "renderable_now": renderable,
             "requests_needed": -(-renderable // MAX_JOBS_PER_REQUEST),
-            "write_scripts": sum(scripts.values()) < SCRIPT_TARGET_TOTAL,
+            "write_scripts": any(need.values()),
             "scripts_needed_per_channel": need, "script_priority": order, "next_script_batch": batch,
             "scripts_needed_total": sum(need.values())}
 
