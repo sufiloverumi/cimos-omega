@@ -1,25 +1,15 @@
 # OMEGA ONE operations report
-Generated 2026-12-21T15:14:28Z (deterministic, from omega-ledger). Verified publications to date: **139**.
+Generated 2026-12-21T18:41:24Z (deterministic, from omega-ledger). Verified publications to date: **139**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-001 (DAAS-LUXURY) due Sat Dec 12 15:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
-- OWNER DECISION: QUARANTINED MON-20261212-001 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED BIZ-20261212-006 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED BIZ-20261212-004 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
-- OWNER DECISION: QUARANTINED FAC-20261212-002 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED MON-20261212-004 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED FAC-20261212-004 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FAC-20261212-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED FAC-20261208-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED BIZ-20261208-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED MON-20261212-003 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED BIZ-20261212-001 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 4 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 4 free in next 48 h
