@@ -149,12 +149,12 @@
       "p": 3,
       "title": "Word-level synchronized captions (mandate section 6, item 13 gap)",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "depends_on": [],
       "value": "retention and accessibility",
-      "next_action": "Word-level caption timing from narration alignment; done when drift <= 100 ms on 10 test renders with no QA regression (PR).",
+      "next_action": "None for the build. PROPOSED: enable word_share 0.5 in omega-one/policy/caption_policy.json by a separate PR once E4 and E6 have verdicts.",
       "due": "2026-12-14",
-      "blocker": "OVERDUE, not started. Its acceptance test needs 10 renders, and the render minute budget is exhausted (T33)."
+      "evidence": "PR #206 merged 2026-12-21 (CI Verify 50813794798 success on ebb2557). Delivered 7 days late, OFF by default. 10 sandbox test renders with real Kokoro narration: 10/10 pass the production QA gate; highlight within 33 ms of plan in the MP4; largest gap to detected sound onsets 31-60 ms in 8 videos, in the other 2 the larger gaps were traced to pauses inside one written item ('$8,500', 'U.S.'). No production video uses it yet."
     },
     {
       "id": "T14",
@@ -389,7 +389,7 @@
       "due": "2026-12-14",
       "next_action": "Script writer: write FIN-20261208-004 v2 (same topic, 2027 standard deduction, Rev. Proc. 2026-35) with fewer spoken numbers: drop the bracket and head-of-household figures, keep MFJ $33,200 and single $16,600, about 95-105 written words. Rebuild with build_batch --lint 0 problems and editorial screen AUTO_PASS; the render cron picks it up. Do not touch other items or the FIFO order.",
       "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
-      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it. 2026-12-15: owner-account PR #182 (codex/finance-duration-1211) holds a 133-word repair measured 55.22 s; awaiting its owner review. Render blocked by T33 in any case.",
+      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it. 2026-12-15: owner-account PR #182 (codex/finance-duration-1211) holds a 133-word repair measured 55.22 s; awaiting its owner review. Render blocked by T33 in any case. 2026-12-21: same defect measured on FIN-20261212-005 (63.3 s at the 1.10 speed clamp, gate 59 s): it will also stop at narration and needs the same shorter rewrite. FIN-20261205-001 (59.66 s before) now fits at 58.85 s after PR #205.",
       "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
     },
     {

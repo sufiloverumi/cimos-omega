@@ -173,3 +173,11 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Page-fetch blocker resolved: WebFetch refuses a URL taken from a repo file (PROVENANCE_REQUIRED) but accepts one that a WebSearch in the same run returned. Search first, then fetch the returned URLs.
 - Growth report and dashboard regenerated. Analytics 6/6 (2026-12-20 18:53Z). community_api NOT_AVAILABLE, api_docs alert false. Website still UNREACHABLE with the same error; reminder due about 2026-12-22.
 - Owner notified in this run of the stall and its two decisions (T38, T33). Do not repeat while the state is unchanged.
+
+## 2026-12-21 14:00 UTC (Claude scheduled operations run)
+- Stall unchanged: 0 publications since 2026-12-17 08:00Z (139 verified), 0 scheduled on all six channels. Same causes: Buffer key slot 1 HTTP 429 (run 50759641710), BIZ/FAC/MON quarantines (T38), minute budget 2,075 of 1,800 (T33). Of 27 counted publish-ready, 15 are quarantined, 4 are OVERDUE in Buffer and 8 can be scheduled. Owner already notified; not repeated.
+- NARRATION DEFECT found and fixed for new renders (PR #205, #206): Kokoro spoke "$72,000" as "dollar seventy two thousand", "401(k)" as "four hundred one k", APR as "apra", IRA as "eera", SEC as "seck", FDIC as one word, and paused inside "U.S.". 55 committed batch scripts contain such text, mostly Finance, Business and Money Systems. Only the narrator's text changes. On the 13 affected unrendered scripts, before/after durations moved by under 1.3 s and none newly fails the 50-59 s gate.
+- Already rendered with the old narration: 33 published videos and 13 unpublished (4 READY, 8 QUARANTINED, 1 OVERDUE). They are not re-rendered (standing rule). Any effect on Finance/Money Systems retention is UNKNOWN; compare new against old renders once publishing resumes.
+- T13 word-level captions built and merged, OFF by default (PR #206).
+- FIN-20261212-005 will fail the narration gate (63.3 s); added to T35.
+- Useful: the pinned Kokoro model downloads in Claude's sandbox, so narration and test renders can be checked without Actions minutes.
