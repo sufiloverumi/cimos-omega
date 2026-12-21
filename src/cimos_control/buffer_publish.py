@@ -24,10 +24,10 @@ from . import publish_ledger as pl
 from .recovery_controller import atomic_write_json
 
 MIN_LEAD = timedelta(minutes=15)
-# Buffer's YouTube limit (Free plan) is 2 posts per channel per rolling 24-hour period, enforced when the post is sent
-# (support.buffer.com "Daily posting limits"). Two fixed slots a day put a third post in that window, because each post
-# goes out a few minutes after its due time (up to 12 min measured 2026-12-06..15).
-ROLLING_LIMIT = 2
+# Buffer's YouTube Shorts limit (Free plan) is 1 post per channel per rolling 24-hour period, enforced when the post is
+# sent (support.buffer.com "Daily posting limits", read 2026-12-21; it was 2 until about 2026-12-14). Each post goes out a
+# few minutes after its due time (up to 12 min measured 2026-12-06..15), so even one fixed daily slot fails without a shift.
+ROLLING_LIMIT = 1
 ROLLING_WINDOW = timedelta(hours=24, minutes=15)
 MAX_SLOT_SHIFT = timedelta(minutes=60)               # a post may go out this much after its registry slot, never before
 SENT_OK = {"SENT", "PUBLISHED"}
