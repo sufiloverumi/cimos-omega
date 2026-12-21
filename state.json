@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-21T23:52:46Z",
+  "generated_at": "2026-12-21T23:58:23Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "465171b5311627910d85a6a7b16533292e234688",
+    "ledger_parent_commit": "e82497b8a293191faabd6403146720bf45661d2b",
     "production_ledger_sha256": "c11c93d688e1ba14fc446e73ce308587b323c53aacc3b5f2b1a5f2470c46ef06",
-    "publish_ledger_sha256": "397f50ab960395626601ae917f2cc2b9199215abf2a877f83268e27cd3870deb"
+    "publish_ledger_sha256": "2ff5f17706e8324f0103a650afd6de2137bedb45971a2a36668795fa5f660567"
   },
   "counts": {
     "BLOCKED": 5,
@@ -27,7 +27,7 @@
   "free_slots_next_48h_by_channel": {
     "DAAS-LUXURY": 2,
     "DAAS-TECH": 2,
-    "DAAS-FINANCE": 2,
+    "DAAS-FINANCE": 3,
     "DAAS-BUSINESS": 2,
     "MONEY-SYSTEMS": 2,
     "DAAS-FACTS": 2
@@ -42,6 +42,7 @@
       "2026-12-23T14:00:00Z"
     ],
     "DAAS-FINANCE": [
+      "2026-12-22T05:00:00Z",
       "2026-12-22T17:00:00Z",
       "2026-12-23T17:00:00Z"
     ],
@@ -1500,7 +1501,7 @@
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-12T14:25:44.787313+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261208-003/19ee220d6161/video.mp4",
-      "due_at": "2026-12-23T05:00:00.000Z",
+      "due_at": "2026-12-24T05:00:00.000Z",
       "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
@@ -1535,7 +1536,7 @@
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-13T00:41:30.950774+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261212-001/8aec0e95aa8e/video.mp4",
-      "due_at": "2026-12-24T05:00:00.000Z",
+      "due_at": "2026-12-25T05:00:00.000Z",
       "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
@@ -1548,7 +1549,7 @@
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-13T00:41:54.379520+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261212-002/a80c4b7ddcc5/video.mp4",
-      "due_at": "2026-12-22T05:00:00.000Z",
+      "due_at": "2026-12-23T05:00:00.000Z",
       "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
