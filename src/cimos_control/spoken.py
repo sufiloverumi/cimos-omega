@@ -17,6 +17,7 @@ _SCALE = {"k": "thousand", "m": "million", "b": "billion", "t": "trillion"}
 _NUM = r"\d[\d,]*(?:\.\d+)?"
 _MONEY = re.compile(rf"(?P<neg>[-\u2212])?\$(?P<n>{_NUM})(?:(?P<suffix>[KMBT])\b|\s+(?P<scale>thousand|million|billion|trillion)\b)?(?P<plus>\+)?")
 _RANGE = re.compile(rf"\$({_NUM})[-\u2013\u2014]\$?({_NUM})(?![\d-])")
+_SPAN = re.compile(rf"\b(from|between|run|runs|cost|costs) \$({_NUM}) (to|and) (?=\${_NUM}(?!\s+(?:thousand|million|billion|trillion)\b|[KMBT]\b))")
 _DETERMINER = re.compile(r"\b(?:a|an|the|that|this|each|every|another|its|his|her|their|your|our|own|separate|extra|full|flat)\s+$", re.I)
 _FUNCTION = frozenset("""a about above across after against ago all also an and any are as at back because been before below between but by
 can cannot could did do does down during each even every extra for forward from generally had has have he her his i if in instead into is it
@@ -79,6 +80,7 @@ def _money(m: re.Match) -> str:
 def spoken_form(script: str) -> str:
     """The text to synthesize. Text without the listed symbols comes back unchanged."""
     out = _RANGE.sub(r"\1 to $\2", script)              # "$20-$40" -> "20 to $40" -> "20 to 40 dollars"
+    out = _SPAN.sub(r"\1 \2 \3 ", out)                      # "from $10,000 to $15,000": the unit is said once, at the end
     out = _MONEY.sub(_money, out)
     out = _PLAN.sub(lambda m: f"four oh {'one' if m[1] == '1' else 'three'} {m[2].upper()}", out)
     out = re.sub(r"\bP/E\b", "P-E", out)
