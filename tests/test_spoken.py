@@ -32,6 +32,8 @@ from cimos_control.spoken import SPELLED, spoken_form
     ("Its P/E is fifteen", "Its P-E is fifteen"),
     ("the FDIC and two IRAs", "the F-D-I-C and two I-R-A's"),
     ("The FAA's rule", "The F-AA's rule"),
+    ("from the U.S. to 7 p.m., or", "from the U-S to 7 P-M, or"),
+    ("sent to the U.S.", "sent to the U-S."),
     ("In 1944, the", "In nineteen forty-four, the"),
     ("October 4, 1582 was", "October 4, fifteen eighty-two was"),
     ("until 1904.", "until nineteen oh four."),

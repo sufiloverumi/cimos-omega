@@ -1,0 +1,8 @@
+{
+  "experiment": "T13",
+  "enabled": false,
+  "word_share": 0.5,
+  "rule": "Off. When enabled, a stable hash of content_id gives word_share of NEW renders a one-line strip with the spoken words, the current word highlighted; the others keep scene captions only. A job may pin its arm with {\"captions\": {\"word_level\": true|false}}. Approved videos are never re-rendered.",
+  "activation": "After E4 and E6 have verdicts, so experiments do not overlap (ROADMAP_2026-12-08.md). Needs a separate PR.",
+  "read_at": "Average percentage viewed per arm at 72 h and 7 d, paired by channel and Pacific day."
+}
