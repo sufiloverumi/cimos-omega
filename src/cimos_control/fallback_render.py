@@ -72,10 +72,12 @@ def audio_duration(voice: Path) -> float:
 
 
 def render(scenes: list[dict], voice: Path, out: Path, *, channel_key: str, work: Path, preset: str = "veryfast",
-           durations: list[float] | None = None, motion: str = "zoom", reveal: bool = True) -> dict:
+           durations: list[float] | None = None, motion: str = "zoom", reveal: bool = True,
+           strip: dict | None = None) -> dict:
     """scenes: [{"text": "...", "visual_intent": "..."}]. durations: per-scene seconds aligned to the narration (default: equal split).
     motion: "zoom" (default, unchanged) or "pan" (about 25 % faster to encode, files about 4x smaller; slightly plainer movement).
-    reveal: diagram scenes build up one element at a time over the first 60 % of the scene, then hold the full diagram."""
+    reveal: diagram scenes build up one element at a time over the first 60 % of the scene, then hold the full diagram.
+    strip: word-level caption frames from word_captions.build, overlaid on the finished picture so they follow the audio clock."""
     if not scenes:
         raise ValueError("NO_SCENES")
     if not voice.is_file():
@@ -121,7 +123,10 @@ def render(scenes: list[dict], voice: Path, out: Path, *, channel_key: str, work
         chains.append(move + f";[m{i}][{ov}:v]overlay=0:0:eof_action=repeat,setsar=1[v{i}]")   # caption above the motion, never moved
     cmd += ["-i", str(voice)]
     voice_in = n_in
-    graph = ";".join(chains) + ";" + "".join(f"[v{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=1:a=0[v]"
+    graph = ";".join(chains) + ";" + "".join(f"[v{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=1:a=0" + ("[pic]" if strip else "[v]")
+    if strip:
+        cmd += ["-framerate", "30", "-i", strip["pattern"]]
+        graph += f";[pic][{voice_in + 1}:v]overlay=0:{strip['top']}:eof_action=pass,format=yuv420p[v]"
     cmd += ["-filter_complex", graph, "-map", "[v]", "-map", f"{voice_in}:a", "-r", "30", "-c:v", "libx264", "-preset", preset,
             "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import os
 import re
@@ -11,6 +12,7 @@ from typing import Any
 from PIL import Image, ImageDraw
 
 from .spoken import spoken_form
+from .word_captions import timings_path
 
 
 _CHANNEL_BASE = {
@@ -124,6 +126,18 @@ def voice_for(channel_key: str) -> str:
     return voices[hashlib.sha256(channel_key.encode()).digest()[0] % len(voices)]
 
 
+def _save_timings(script: str, kokoro: Any, spoken: list, wav: Path) -> None:
+    """When each phoneme is spoken, next to the narration (word_captions reads it). Evidence only: it never fails a narration."""
+    path = timings_path(wav)
+    path.unlink(missing_ok=True)               # a re-narration must not keep the timings of the first take
+    try:
+        if spoken:
+            words = [[w, kokoro.tokenizer.phonemize(spoken_form(w), "en-us")] for w in script.split()]
+            path.write_text(json.dumps({"words": words, "phonemes": [[t.phoneme, round(t.start, 4), round(t.end, 4)] for t in spoken]}))
+    except Exception:  # noqa: BLE001
+        path.unlink(missing_ok=True)
+
+
 def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
     """Synthesize local production narration with Kokoro only.
 
@@ -145,9 +159,12 @@ def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
     speed = float(os.environ.get("CIMOS_KOKORO_SPEED", "0.92"))   # default unchanged; raise toward 1.0 if narration overruns the 60 s gate
     if not 0.8 <= speed <= 1.1:
         raise RuntimeError("CIMOS_KOKORO_SPEED must be between 0.8 and 1.1")
-    samples, rate = _kokoro(model_path, voices_path).create(
-        spoken_form(script), voice=voice, speed=speed, lang="en-us"
-    )
+    text, kokoro = spoken_form(script), _kokoro(model_path, voices_path)
+    if hasattr(kokoro, "create_timed"):        # create() is create_timed() without the timings: the audio is the same
+        samples, rate, spoken = kokoro.create_timed(text, voice=voice, speed=speed, lang="en-us")
+        _save_timings(script, kokoro, spoken, output_path)
+    else:
+        samples, rate = kokoro.create(text, voice=voice, speed=speed, lang="en-us")
     raw = output_path.parent / f"{output_path.stem}-kokoro-raw.wav"
     sf.write(raw, samples, rate)
     subprocess.run([

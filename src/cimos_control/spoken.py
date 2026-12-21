@@ -33,6 +33,7 @@ _DECADES = {"0": "hundreds", "1": "tens", "2": "twenties", "3": "thirties", "4":
 _MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 _YEAR = re.compile(rf"(?P<lead>\b(?:[Ii]n|[Ss]ince|until|till|circa|Act|(?:back|up) to|(?:{_MONTHS})(?:\s+\d{{1,2}},)?)\s+)(?P<y>1[1-9]\d\d)\b(?![\d,.]*\d|%|-)")
 _DECADE = re.compile(r"\b(1[1-9]|20)(\d)0s\b")
+_DOTTED = re.compile(r"\b(?:[A-Za-z]\.){2,4}(\s*$)?")          # each dot is spoken as a pause: "U.S." took 0.4 s longer than "U-S"
 _PLAN = re.compile(r"\b40([13])\s?\(?([kb])\)?(?![\w)])", re.I)
 
 
@@ -83,6 +84,7 @@ def spoken_form(script: str) -> str:
     out = _SPAN.sub(r"\1 \2 \3 ", out)                      # "from $10,000 to $15,000": the unit is said once, at the end
     out = _MONEY.sub(_money, out)
     out = _PLAN.sub(lambda m: f"four oh {'one' if m[1] == '1' else 'three'} {m[2].upper()}", out)
+    out = _DOTTED.sub(lambda m: "-".join(re.findall("[A-Za-z]", m[0])).upper() + ("." if m[1] is not None else ""), out)
     out = re.sub(r"\bP/E\b", "P-E", out)
     out = _DECADE.sub(_decade, out)
     out = _YEAR.sub(_year, out)
