@@ -10,6 +10,8 @@ from typing import Any
 
 from PIL import Image, ImageDraw
 
+from .spoken import spoken_form
+
 
 _CHANNEL_BASE = {
     "DAAS-BUSINESS": (18, 42, 77),
@@ -144,7 +146,7 @@ def synthesize_voice(script: str, output_path: Path, channel_key: str) -> None:
     if not 0.8 <= speed <= 1.1:
         raise RuntimeError("CIMOS_KOKORO_SPEED must be between 0.8 and 1.1")
     samples, rate = _kokoro(model_path, voices_path).create(
-        script, voice=voice, speed=speed, lang="en-us"
+        spoken_form(script), voice=voice, speed=speed, lang="en-us"
     )
     raw = output_path.parent / f"{output_path.stem}-kokoro-raw.wav"
     sf.write(raw, samples, rate)

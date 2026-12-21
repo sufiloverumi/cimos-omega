@@ -1,0 +1,74 @@
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from cimos_control import local_media
+from cimos_control.spoken import SPELLED, spoken_form
+
+
+@pytest.mark.parametrize("written,said", [
+    ("costs $72,000 now", "costs 72,000 dollars now"),
+    ("stays at $19,000. Next", "stays at 19,000 dollars. Next"),
+    ("$33,200, up from $32,200", "33,200 dollars, up from 32,200 dollars"),
+    ("the $25, if they", "the 25 dollars, if they"),
+    ("a $200 holiday gift", "a 200 dollar holiday gift"),
+    ("a separate $5,000 limit", "a separate 5,000 dollar limit"),
+    ("That $5,000 is reduced", "That 5,000 dollars is reduced"),
+    ("a $4 million threshold", "a 4 million dollar threshold"),
+    ("paid $2.2 million over", "paid 2.2 million dollars over"),
+    ("a $500-a-month plan", "a 500 dollar-a-month plan"),
+    ("just $1 more", "just 1 dollar more"),
+    ("$19.99 a month", "19 dollars and 99 cents a month"),
+    ("only $0.50 each", "only 50 cents each"),
+    ("about $10K", "about 10 thousand dollars"),
+    ("run $20 to $30.", "run 20 to 30 dollars."),
+    ("from $10,000 to $15,000, and", "from 10,000 to 15,000 dollars, and"),
+    ("from $500,000 to $1 million", "from 500,000 dollars to 1 million dollars"),
+    ("Add $500 to $2,000", "Add 500 dollars to 2,000 dollars"),
+    ("run $20-$30.", "run 20 to 30 dollars."),
+    ("into a 401(k), and a 403(b).", "into a four oh one K, and a four oh three B."),
+    ("Its P/E is fifteen", "Its P-E is fifteen"),
+    ("the FDIC and two IRAs", "the F-D-I-C and two I-R-A's"),
+    ("The FAA's rule", "The F-AA's rule"),
+    ("In 1944, the", "In nineteen forty-four, the"),
+    ("October 4, 1582 was", "October 4, fifteen eighty-two was"),
+    ("until 1904.", "until nineteen oh four."),
+    ("the 1990s boom", "the nineteen nineties boom"),
+])
+def test_spoken_form(written, said):
+    assert spoken_form(written) == said
+
+
+@pytest.mark.parametrize("text", [
+    "Rates rose 25% in 2026 to 4.35 percent.", "1,200 miles and 1500 watts", "NASA, HUD, FICO, SEP and the IRS", "in 1,500 homes",
+    "Section 529 plans", "a 5-year term", "SECURE Act",
+])
+def test_everything_else_is_untouched(text):
+    assert spoken_form(text) == text
+
+
+def test_no_dollar_sign_or_spelled_name_survives_in_any_committed_script():
+    import json
+    import re
+    root = Path(__file__).resolve().parents[1] / "omega-one"
+    scripts = [json.loads(p.read_text()).get("script", "") for p in root.glob("batch-*/jobs/*.json")]
+    assert len(scripts) > 100
+    for s in map(spoken_form, scripts):
+        assert "$" not in s
+        assert not re.search(r"\b(" + "|".join(SPELLED) + r")\b", s)
+        assert spoken_form(s) == s                       # idempotent
+
+
+def test_the_narrator_receives_the_spoken_form(tmp_path, monkeypatch):
+    heard = []
+    fake = SimpleNamespace(create=lambda text, **kw: (heard.append(text) or [0.0], 24000))
+    for var, name in (("CIMOS_KOKORO_MODEL_PATH", "m"), ("CIMOS_KOKORO_VOICES_PATH", "v")):
+        (tmp_path / name).write_bytes(b"x"); monkeypatch.setenv(var, str(tmp_path / name))
+    monkeypatch.setitem(sys.modules, "soundfile", SimpleNamespace(write=lambda *a: None))
+    monkeypatch.setitem(sys.modules, "kokoro_onnx", SimpleNamespace(Kokoro=object))
+    monkeypatch.setattr(local_media, "_kokoro", lambda *a: fake)
+    monkeypatch.setattr(local_media.subprocess, "run", lambda *a, **k: None)
+    local_media.synthesize_voice("The FDIC covers $250,000.", tmp_path / "v.wav", "MONEY-SYSTEMS")
+    assert heard == ["The F-D-I-C covers 250,000 dollars."]
