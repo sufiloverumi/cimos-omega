@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-21T18:41:37Z (deterministic, from omega-ledger). Verified publications to date: **139**.
+Generated 2026-12-21T18:41:39Z (deterministic, from omega-ledger). Verified publications to date: **139**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -24,7 +24,7 @@ Generated 2026-12-21T18:41:37Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 22 | 0 | 4 | NONE | 4 | 4 | 1954 |
 | DAAS-TECH | 22 | 0 | 4 | NONE | 4 | 4 | 914 |
 | DAAS-FINANCE | 20 | 0 | 5 | NONE | 4 | 6 | 1436 |
-| DAAS-BUSINESS | 25 | 0 | 5 | NONE | 3 | 4 | 447 |
+| DAAS-BUSINESS | 25 | 1 | 5 | Mon Dec 21 22:00 PT | 3 | 4 | 447 |
 | MONEY-SYSTEMS | 26 | 0 | 4 | NONE | 4 | 4 | 201 |
 | DAAS-FACTS | 24 | 1 | 5 | Mon Dec 21 13:00 PT | 3 | 4 | 2915 |
 
@@ -33,6 +33,7 @@ Generated 2026-12-21T18:41:37Z (deterministic, from omega-ledger). Verified publ
 
 ## Next 24 h
 - Mon Dec 21 13:00 PT DAAS-FACTS FAC-20261208-001
+- Mon Dec 21 22:00 PT DAAS-BUSINESS BIZ-20261208-002
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
