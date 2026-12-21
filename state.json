@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-21T18:42:14Z",
+  "generated_at": "2026-12-21T18:42:18Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "5fac28fc06194fa94383df60030a3f5481e6d134",
+    "ledger_parent_commit": "c280baef21cdb21985f2801680c4debca4417164",
     "production_ledger_sha256": "41759602f30e5491d27af85b29480326c30c0144a58ef31d49325ceb4994f2d5",
-    "publish_ledger_sha256": "a65168dbd945dd456447a75511d5a19b4f52b64cec88e965a360ded30c0ac02f"
+    "publish_ledger_sha256": "35683da59de201fa518f801749b1079e3e05a14f99756713b004147c07528fe1"
   },
   "counts": {
     "BLOCKED": 5,
@@ -13,15 +13,14 @@
     "PLANNED": 26,
     "PUBLISHED": 139,
     "RETIRED": 8,
-    "SCHEDULED": 10,
-    "SCHEDULING": 1
+    "SCHEDULED": 11
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 2,
     "DAAS-FACTS": 3,
     "DAAS-FINANCE": 4,
     "DAAS-LUXURY": 2,
-    "MONEY-SYSTEMS": 3,
+    "MONEY-SYSTEMS": 2,
     "DAAS-TECH": 3
   },
   "free_slots_next_48h_by_channel": {
@@ -2868,15 +2867,16 @@
     {
       "content_id": "MON-20261212-004",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "SCHEDULING",
+      "stage": "SCHEDULED",
       "run_id": "49056112152",
       "media_sha256": "f44df009bc2ad29ca5cc55837a0c0c80bcf78e07f1587717dd9040274129cfef",
       "produced_at": "2026-12-13T02:30:35+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-13T07:34:52.390357+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-004/f44df009bc2a/video.mp4",
+      "buffer_post_id": "6b297309559f09b033cb6671",
       "due_at": "2026-12-22T20:15:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
     },
     {
       "content_id": "MON-20261212-005",
