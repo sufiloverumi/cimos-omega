@@ -183,7 +183,7 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Useful: the pinned Kokoro model downloads in Claude's sandbox, so narration and test renders can be checked without Actions minutes.
 
 ## 2026-12-22 00:45 UTC (Claude scheduled operations run)
-- Publishing resumed: 141 verified (2 in the last 24 h: MON-20261212-001 YJfbS2cd6ms, FAC-20261208-001 Zq98Lqq5aXI); 15 scheduled ahead across the six channels.
+- Publishing resumed: 141 verified (2 in the last 24 h: MON-20261212-001 YJfbS2cd6ms, FAC-20261208-001 Zq98Lqq5aXI); 13 scheduled ahead (Finance 0).
 - Inventory 46/48 after renders resumed (owner raised the minutes cap; Actions 2,144 min in December). Scripts 2/24 (renders consumed the reserve). Script writer fired by this run (no script-batch commit since 2026-12-14; its earlier runs found write_scripts false before today's renders).
 - Render run 50921663505 failed on FIN-20261212-005 narration (STOPPED_FAILED at narrate; known 63.3 s overrun, T35). The plan still counts it as the 1 renderable Finance script, so no render request was filed (it would fail again).
 - Growth report and dashboard regenerated. E4 paired 24 h n=1, 72 h n=2, 7 d n=2: INSUFFICIENT_DATA. E6 paired 17 pairs at 7 d: NO_CLEAR_DIFFERENCE. Analytics 6/6 OK, community_api NOT_AVAILABLE, api_docs alert false. Website UNREACHABLE, same TLS handshake error (reminder due about 2026-12-22).
