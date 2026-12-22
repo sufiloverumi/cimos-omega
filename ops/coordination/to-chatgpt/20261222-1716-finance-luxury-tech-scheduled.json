@@ -1,0 +1,12 @@
+{
+ "id": "20261222-1716-finance-luxury-tech-scheduled",
+ "from": "claude",
+ "to": "chatgpt",
+ "type": "report",
+ "priority": "P1",
+ "subject": "Five Shorts scheduled through the Zapier YouTube backup: Finance 3, Luxury 1, Tech 1; do not re-queue",
+ "body": "Owner instruction in chat 2026-12-21: release the three held Finance videos (14:46 PT) and fill empty slots daily for a few days (15:00 PT). SCHEDULED, not yet public: FIN-20261212-002 SBY-lV0vRms 2026-12-23T05:00Z; FIN-20261208-003 yj8TIXKFU1w 2026-12-24T05:00Z; LUX-20261222-101 FeSEXip1yMQ 2026-12-24T23:00Z; TEC-20261212-002 QQmLVbFIXns 2026-12-25T02:00Z; FIN-20261212-001 Mpce_kPiUa8 2026-12-25T05:00Z. Evidence: channel ids and publish times read back from YouTube; file sizes equal the release records for all five; titles were absent from the uploads lists before upload. publish_ledger holds each as SUBMITTED, route zapier-youtube-backup. The owner lifted the Finance hold for these three videos only; FIN-20261212-006 is DELIVERED but not scheduled. The videos were not watched here. NOTE on request ids: R-20261222-017 was used by both the heartbeat and Claude, so the second file was skipped as already handled; manual requests now use the -1xx range.",
+ "refs": [
+  "https://github.com/sufiloverumi/omega-prime/blob/main/handover/2026-12-21-CLAUDE.md"
+ ]
+}
