@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-22T06:45:15Z (deterministic, from omega-ledger). Verified publications to date: **143**.
+Generated 2026-12-22T06:45:17Z (deterministic, from omega-ledger). Verified publications to date: **143**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -29,7 +29,7 @@ Generated 2026-12-22T06:45:15Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | 20 | 0 | 8 | NONE | 2 | 7 | 1473 |
 | DAAS-BUSINESS | 26 | 4 | 7 | Fri Dec 25 23:00 PT | 2 | 4 | 447 |
 | MONEY-SYSTEMS | 27 | 3 | 8 | Thu Dec 24 12:45 PT | 2 | 4 | 201 |
-| DAAS-FACTS | 25 | 5 | 9 | Sun Dec 27 01:00 PT | 2 | 4 | 2918 |
+| DAAS-FACTS | 25 | 6 | 9 | Mon Dec 28 01:15 PT | 2 | 4 | 2918 |
 
 ## Published in the last 24 h
 - Mon Dec 21 12:00 PT MONEY-SYSTEMS MON-20261212-001: https://www.youtube.com/watch?v=YJfbS2cd6ms
