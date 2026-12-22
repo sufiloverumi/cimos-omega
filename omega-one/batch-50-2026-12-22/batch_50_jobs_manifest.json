@@ -1,0 +1,121 @@
+{
+  "batch": "daas_batch_50X",
+  "created": "2026-12-22",
+  "source_manifest": "original Claude scripts in omega-one/batch-50-2026-12-22/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "MON-20261222-003",
+      "draft_id": "claude-batch50-mon-20261222-003",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "72313bc891ccb70591f74c7f638d8ca925e6d268e144b29d878ad684a451d5dd",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261222-003",
+      "draft_id": "claude-batch50-fac-20261222-003",
+      "channel_key": "DAAS-FACTS",
+      "title": "Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.5,
+      "script_sha256": "e08351c0e6422b8806183199da91d82aed3f444563f73e0590f2b2c74d32a6ee",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261222-003",
+      "draft_id": "claude-batch50-lux-20261222-003",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 76.6,
+      "script_sha256": "eb20be1d496d13fa1196cbb470a3f799a8b4784137f31aafadf8d732504012fd",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261222-003",
+      "draft_id": "claude-batch50-tec-20261222-003",
+      "channel_key": "DAAS-TECH",
+      "title": "Unpaid Toll Text? The FBI Says It's a Smishing Scam",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 77.9,
+      "script_sha256": "0b2403408c6ee496537a0ebd008fb0e695e65b87746d5eb763d8141fe9923b99",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261222-003",
+      "draft_id": "claude-batch50-fin-20261222-003",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Roth Catch-Up Rule 2027: Earn Over $155,000?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 78.4,
+      "script_sha256": "fbe1825d90d1eb614bb1b94ad32addfa60474c725fe6011c55d1ec99bcb9a502",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261222-003",
+      "draft_id": "claude-batch50-biz-20261222-003",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Social Security Wage Base 2027: Tax Stops at $192,300",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "060efea0efecd5ef26e4502807f12ea5bbb81825a6cfb410b665dbe86391472b",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261222-004",
+      "draft_id": "claude-batch50-mon-20261222-004",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Closing Disclosure Late? Don't Close Your Mortgage Yet",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 75.1,
+      "script_sha256": "92a445cca45c17647fd27069a20a9aafaa45f099a0de70fe9997a62ea69cb6c9",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261222-004",
+      "draft_id": "claude-batch50-fac-20261222-004",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why a Ball Drops on New Year's Eve: Sailors' Clocks",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "74d58e6702fef1c916fbaf06064f5dc4ba0a875e550c29a8626df8f1286e5cff",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261222-004",
+      "draft_id": "claude-batch50-lux-20261222-004",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Kobe Beef Isn't a Breed: Pedigree, Place and Weight",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "e250636f87a42b8aef197476f59809e0219a79aa7ad7c782a42e47fa6d4d791a",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261222-004",
+      "draft_id": "claude-batch50-tec-20261222-004",
+      "channel_key": "DAAS-TECH",
+      "title": "Tech Support Pop-Up Scam: Never Call the Number",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "825df9a24e19bfcb03fff817e8a6310c911cdc01f813edf676279ddb5a17aef5",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

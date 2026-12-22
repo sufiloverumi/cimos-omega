@@ -1,0 +1,165 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Social Security Wage Base 2027: Tax Stops at $192,300",
+      "title_candidates": [
+        "Social Security Wage Base 2027: Tax Stops at $192,300",
+        "Social Security Tax Limit 2027 for Employers",
+        "Social Security Tax Cap 2027: What Employers Must Update",
+        "2027 Social Security Wage Base: $11,922.60 Max Tax"
+      ],
+      "script": "Social Security tax stops on wages above $192,300 in 2027, up from $184,500 in 2026. That's the contribution and benefit base the Social Security Administration set for earnings in 2027. Employees and employers each pay 6.2 percent on wages up to that cap, so the most either one pays is $11,922.60, an increase of $483.60 from 2026. Self-employed people pay 12.4 percent on earnings up to the same base. Medicare works differently: the 1.45% each side pays has no wage limit. And wages paid in excess of $200,000 in 2027 are subject to an extra 0.9% Medicare tax, withheld from the employee's wages only. So Medicare withholding keeps going after Social Security stops. Update your payroll system to the new $192,300 base before the first 2027 paycheck. Follow DAAS Business for payroll changes that keep you compliant.",
+      "scenes": [
+        {
+          "text": "Wage base 2027: $192,300",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "bars",
+            "title": "Social Security wage base",
+            "items": [
+              [
+                "2026",
+                184500
+              ],
+              [
+                "2027",
+                192300
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Set by the SSA for 2027",
+          "visual_intent": "the source",
+          "visual": {
+            "kind": "number",
+            "value": "$192,300",
+            "label": "contribution and benefit base"
+          }
+        },
+        {
+          "text": "6.2% each, max $11,922.60",
+          "visual_intent": "the math",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employee",
+              "points": [
+                "6.2%, max $11,922.60"
+              ]
+            },
+            "right": {
+              "title": "Employer",
+              "points": [
+                "6.2%, max $11,922.60"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Self-employed: 12.4%",
+          "visual_intent": "self-employment",
+          "visual": {
+            "kind": "number",
+            "value": "12.4%",
+            "label": "up to $192,300"
+          }
+        },
+        {
+          "text": "Medicare 1.45%: no cap",
+          "visual_intent": "Medicare",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Social Security",
+              "points": [
+                "stops at $192,300"
+              ]
+            },
+            "right": {
+              "title": "Medicare",
+              "points": [
+                "no wage limit"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Over $200,000: extra 0.9%",
+          "visual_intent": "additional Medicare",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Wages pass $200,000",
+              "Withhold extra 0.9%",
+              "Employee pays it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Update payroll to $192,300",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "New wage base",
+              "Max $11,922.60 each",
+              "Additional Medicare over $200,000"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ssa.gov/oact/cola/cbb.html",
+          "title": "SSA Office of the Chief Actuary: Contribution and Benefit Base",
+          "supports": "For earnings in 2027, this base is $192,300; 2026: $184,500; the OASDI tax rate for wages paid in 2027 is set by statute at 6.2 percent for employees and employers, each; an employee with earnings equal to or larger than the base would contribute $11,922.60 to the OASDI program in 2027; the OASDI tax rate for self-employment income in 2027 is 12.4 percent; HI tax rates are 1.45 percent for employees and employers, each, with no limitation on HI-taxable earnings.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.payroll.org/news-resources/news/news-detail/2026/10/14/social-security-wage-base-increases-to-$192-300-for-2027",
+          "title": "PayrollOrg (Oct. 14, 2026): Social Security Wage Base Increases to $192,300 for 2027",
+          "supports": "The 2027 social security wage base will be $192,300, an increase of $7,800 from $184,500 in 2026; the maximum social security tax employees and employers will each pay in 2027 is $11,922.60, an increase of $483.60 from $11,439 in 2026; there is no limit to the wages subject to the Medicare tax; wages paid in excess of $200,000 in 2027 will be subject to an extra 0.9% Medicare tax, withheld from employees' wages only.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.thetaxadviser.com/news/2026/oct/social-security-wage-base-and-cola-announced-for-2027/",
+          "title": "The Tax Adviser / Journal of Accountancy (Oct. 14, 2026): Social Security wage base and COLA announced for 2027",
+          "supports": "Individual taxable earnings of up to $192,300 annually will be subject to Social Security tax in 2027, an increase from $184,500 in 2026; the employee and employer each will pay $11,922.60 in OASDI tax in 2027; the Medicare hospital insurance tax of 1.45% each for employees and employers remains unchanged and has no wage limit; additional 0.9% Medicare tax for individuals with earned income exceeding $200,000.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "Social Security wage base",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Payroll",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "Social Security wage base 2027",
+        "Social Security tax limit 2027",
+        "payroll tax 2027",
+        "OASDI wage base",
+        "additional Medicare tax"
+      ],
+      "description": "Social Security wage base 2027: Social Security tax stops at $192,300 of wages (up from $184,500), so employees and employers each pay at most $11,922.60 at 6.2%; the self-employed pay 12.4%. Medicare's 1.45% has no cap, and wages over $200,000 get an extra 0.9% Medicare tax withheld from the employee only. Sources: SSA Office of the Chief Actuary; PayrollOrg; The Tax Adviser. Question for you: is your payroll system set to $192,300 yet?",
+      "factors": [
+        82,
+        74,
+        72,
+        80,
+        84,
+        72,
+        80
+      ],
+      "rationale": "Business seasonal priority: payroll systems switch to 2027 figures before the first January paycheck; no Business script covers the wage base, and most posts give the cap without the max-tax figure, the self-employed rate or the uncapped Medicare side.",
+      "hypothesis": "A number hook with an old-vs-new figure and a number title lifts saves on Business payroll Shorts."
+    }
+  ]
+}

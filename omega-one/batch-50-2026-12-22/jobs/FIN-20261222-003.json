@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261222-003",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Roth Catch-Up Rule 2027: Earn Over $155,000?",
+  "title_candidates": [
+    "Roth Catch-Up Rule 2027: Earn Over $155,000?",
+    "Roth Catch-Up Rule: The $155,000 Wage Test for 2027",
+    "401(k) Catch-Up Must Be Roth in 2027 for High Earners",
+    "Roth Catch-Up 2027: Who Must Switch and Why"
+  ],
+  "description": "Roth catch-up rule 2027: if your 2026 wages from the employer sponsoring your plan top $155,000 (up from $150,000, IRS Notice 2026-66), your 2027 catch-up contributions must be Roth. Amounts don't change: $25,500 plus an $8,500 age-50 catch-up ($34,000), or $11,750 at ages 60-63. Education only, not advice. Sources: IRS Notice 2026-66; IRS IR-2026-136; IRS IR-2025-91; Current Federal Tax Developments. Question for you: does your plan offer a Roth option?",
+  "hashtags": [
+    "#DAASFinance",
+    "#401k",
+    "#RetirementPlanning",
+    "#Shorts"
+  ],
+  "tags": [
+    "Roth catch-up",
+    "Roth catch-up rule 2027",
+    "mandatory Roth catch-up",
+    "401k catch-up 2027",
+    "SECURE 2.0 Roth catch-up",
+    "$155,000 threshold"
+  ],
+  "script": "Earn over $155,000 from your employer in 2026, and your 2027 catch-up contributions must be Roth. Final IRS rules make the Roth catch-up requirement generally apply to tax years beginning after Dec. 31, 2026. The test uses your 2026 wages from the employer sponsoring your plan. IRS Notice 2026-66 raised that threshold from $150,000 to $155,000. The rule changes the type of catch-up, not the amount. In 2027, the regular 401(k) limit is $25,500, and the age 50 catch-up rises to $8,500, so you can contribute up to $34,000. Ages 60 to 63 get a higher catch-up of $11,750. Under the threshold, the rule doesn't require Roth. Check your 2026 W-2 wages and whether your plan offers Roth. This is education, not advice. Follow DAAS Finance for retirement rules before they hit your paycheck.",
+  "scenes": [
+    {
+      "text": "Over $155,000? Catch-ups go Roth",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$155,000",
+        "label": "2026 wages from your employer"
+      }
+    },
+    {
+      "text": "Applies from 2027",
+      "visual_intent": "final rules",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec. 31, 2026: last year before the rule",
+          "2027: Roth catch-up requirement applies"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Test: 2026 wages, same employer",
+      "visual_intent": "the test",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2026 wages",
+          "From the plan's employer",
+          "Over $155,000?"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$150,000 to $155,000",
+      "visual_intent": "indexed",
+      "visual": {
+        "kind": "bars",
+        "title": "Roth catch-up wage threshold",
+        "items": [
+          [
+            "2026",
+            150000
+          ],
+          [
+            "2027",
+            155000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "$25,500 + $8,500 = $34,000",
+      "visual_intent": "the amounts",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 401(k)",
+        "items": [
+          [
+            "Regular limit",
+            25500
+          ],
+          [
+            "Age 50 catch-up",
+            8500
+          ],
+          [
+            "Total",
+            34000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Ages 60-63: $11,750",
+      "visual_intent": "higher catch-up",
+      "visual": {
+        "kind": "number",
+        "value": "$11,750",
+        "label": "catch-up at ages 60 to 63"
+      }
+    },
+    {
+      "text": "Check your W-2 and plan",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "2026 W-2 wages",
+          "Plan offers Roth?",
+          "Education, not advice"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
+      "title": "IRS Notice 2026-66: 2027 limitations adjusted as provided in section 415(d), etc.",
+      "supports": "The Roth catch-up wage threshold for 2026, used to determine whether an individual's catch-up contributions for 2027 must be designated Roth contributions, is increased from $150,000 to $155,000; the age 50 catch-up limit is increased from $8,000 to $8,500; the age 60 to 63 catch-up increases from $11,250 to $11,750; the section 402(g)(1) elective deferral limit is increased from $24,500 to $25,500.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "title": "IRS IR-2026-136 (Nov. 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+      "supports": "The 401(k) limit is increased to $25,500, up from $24,500 for 2026; the catch-up contribution limit for employees aged 50 and over is increased to $8,500; participants can contribute up to $34,000 each year, starting in 2027; for 2027, the higher catch-up contribution limit for employees aged 60, 61, 62 and 63 is $11,750.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/node/151046",
+      "title": "IRS IR-2025-91 (Sept. 15, 2025): Treasury, IRS issue final regulations on new Roth catch-up rule",
+      "supports": "The provisions in the final regulations relating to the Roth catch-up requirement generally apply to contributions in taxable years beginning after Dec. 31, 2026; a later applicability date for certain governmental and collectively bargained plans.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.currentfederaltaxdevelopments.com/blog/2026/11/12/technical-analysis-of-irs-notice-2026-66-statutory-mechanics-and-practice-implications-of-the-2027-cost-of-living-adjustments-for-qualified-plans-and-iras",
+      "title": "Current Federal Tax Developments (Nov. 12, 2026): Technical analysis of IRS Notice 2026-66",
+      "supports": "The wage threshold evaluated from the 2026 calendar year is increased from $150,000 to $155,000; the Roth mandate applies to wages from the employer sponsoring the plan that exceeded the threshold in the preceding calendar year; plan administrators must evaluate 2026 Form W-2 wages against the $155,000 threshold; age 50 catch-up $8,500; ages 60-63 $11,750.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "Roth catch-up"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-fin-20261222-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Finance T21 priority 4 (GROWTH_MODE section 7): the mandatory Roth catch-up starts in 2027; existing Finance scripts cover the 401(k) and IRA limits but not this rule, and most posts state the old $145,000 figure or skip that the test uses prior-year wages from the plan's employer.",
+    "hook": "Earn over $155,000 from your employer in 2026, and your 2027 catch-up contributions must be Roth.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Over $155,000? Catch-ups go Roth'",
+    "cta": "Follow DAAS Finance for retirement rules before they hit your paycheck.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a question title tests whether a high-earner rule holds Finance viewers in the new-year window.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 82,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 82
+    },
+    "opportunity_score": 78.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

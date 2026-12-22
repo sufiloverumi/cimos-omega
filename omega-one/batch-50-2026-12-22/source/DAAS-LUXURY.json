@@ -1,0 +1,328 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 3,
+      "title": "Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
+      "title_candidates": [
+        "Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
+        "Champagne Bottle Sizes Explained: Magnum to Melchizedek",
+        "Champagne Bottle Names: What a Methuselah Holds",
+        "Champagne Bottle Sizes: 14 Official Formats"
+      ],
+      "script": "One Champagne bottle can hold 30 liters, as much as 40 standard bottles. The standard bottle is 750ml, a size the Bordeaux wine council says was set in 1866. The Comité Champagne lists 14 sizes. The smallest is the quart at 20 centilitres, then the half bottle at 37.5. A magnum is effectively a double bottle, 1.5 liters. A Jeroboam holds 3 liters, a Rehoboam 4.5 and a Methuselah 6, the same as 8 bottles. Then come the Salmanazar at 9 liters, the Balthazar at 12 and the Nebuchadnezzar at 15. The giants include the Primat at 27 liters and, at the top, the Melchizedek, also called Midas, at 30. Next time a Methuselah reaches the table, count on 8 bottles. Follow DAAS Luxury for the rules behind celebration bottles.",
+      "scenes": [
+        {
+          "text": "30 liters in one bottle",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "30 L",
+            "label": "Melchizedek, about 40 bottles"
+          }
+        },
+        {
+          "text": "Standard bottle: 750ml since 1866",
+          "visual_intent": "baseline",
+          "visual": {
+            "kind": "number",
+            "value": "750ml",
+            "label": "the standard bottle"
+          }
+        },
+        {
+          "text": "14 official sizes",
+          "visual_intent": "the list",
+          "visual": {
+            "kind": "bars",
+            "title": "Small formats",
+            "items": [
+              [
+                "Quart",
+                20
+              ],
+              [
+                "Half",
+                37.5
+              ],
+              [
+                "Bottle",
+                75
+              ]
+            ],
+            "unit": "cl",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Magnum: a double bottle",
+          "visual_intent": "magnum",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Bottle",
+              "points": [
+                "750ml"
+              ]
+            },
+            "right": {
+              "title": "Magnum",
+              "points": [
+                "1.5 L"
+              ]
+            }
+          }
+        },
+        {
+          "text": "3, 4.5 and 6 liters",
+          "visual_intent": "mid sizes",
+          "visual": {
+            "kind": "bars",
+            "title": "Large formats",
+            "items": [
+              [
+                "Jeroboam",
+                3
+              ],
+              [
+                "Rehoboam",
+                4.5
+              ],
+              [
+                "Methuselah",
+                6
+              ]
+            ],
+            "unit": "L",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "9, 12 and 15 liters",
+          "visual_intent": "big sizes",
+          "visual": {
+            "kind": "bars",
+            "title": "Larger formats",
+            "items": [
+              [
+                "Salmanazar",
+                9
+              ],
+              [
+                "Balthazar",
+                12
+              ],
+              [
+                "Nebuchadnezzar",
+                15
+              ]
+            ],
+            "unit": "L",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Primat 27 L, Melchizedek 30 L",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Primat: 27 liters",
+              "Melchizedek (Midas): 30 liters",
+              "Methuselah: 8 bottles"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://champagne.education/sites/default/files/2024-05/Factsheet-Champagne-Bottle-Sizes-EN.pdf",
+          "title": "Comité Champagne: Factsheet, Champagne Bottle Sizes (2024)",
+          "supports": "The 14 Champagne bottle sizes: Quart 20 cl; Demie 37,5 cl; Bouteille 75 cl; Magnum 1,5 L; Jeroboam 3 L; Rehoboam 4,5 L; Mathusalem 6 L; Salmanazar 9 L; Balthazar 12 L; Nabuchodonosor 15 L; Salomon 18 L; Souverain 26,25 L; Primat 27 L; Melchizedec ou Midas 30 L.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.decanter.com/learn/wine-bottle-sizes-methuselah-vs-balthazar-440193/",
+          "title": "Decanter: Wine bottle sizes from 187.5ml to nine litres (updated Dec 12, 2025)",
+          "supports": "A 'bottle' only refers to 750ml; the CIVB (Bordeaux wine council) says 750ml was set as the standard in 1866; a magnum is effectively a 'double bottle', holding 1.5 litres; Jeroboam 3 L; Rehoboam 4.5 L (6 bottles); Methuselah 6 L (8 bottles); Salmanazar 9 L (12); Balthazar 12 L (16); Nebuchadnezzar 15 L (20); Primat 27 L (36); Melchizedek/Midas 30 L (40 bottles).",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "champagne bottle sizes",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Champagne",
+        "#NewYearsEve",
+        "#Shorts"
+      ],
+      "tags": [
+        "champagne bottle sizes",
+        "magnum champagne",
+        "methuselah bottle",
+        "jeroboam",
+        "large format champagne",
+        "Melchizedek bottle"
+      ],
+      "description": "Champagne bottle sizes: the Comité Champagne lists 14 formats, from the 20 cl quart to the 30-liter Melchizedek (Midas), about 40 standard bottles. A magnum is 1.5 L, a Jeroboam 3 L, a Methuselah 6 L (8 bottles), a Nebuchadnezzar 15 L. Sources: Comité Champagne bottle-size factsheet; Decanter. Question for you: what's the biggest bottle you've ever opened?",
+      "factors": [
+        80,
+        78,
+        74,
+        74,
+        80,
+        72,
+        78
+      ],
+      "rationale": "Seasonal: New Year's Eve is Champagne's biggest week; existing Champagne scripts cover sweetness and the name, not formats, and most bottle-size lists mix Bordeaux and Champagne capacities instead of the Comité's official 14.",
+      "hypothesis": "A big-number hook (30 liters in one bottle) with a number title lifts stayed-to-watch on Luxury in a seasonal week."
+    },
+    {
+      "n": 4,
+      "title": "Kobe Beef Isn't a Breed: Pedigree, Place and Weight",
+      "title_candidates": [
+        "Kobe Beef Isn't a Breed: Pedigree, Place and Weight",
+        "Kobe Beef Certification: Pedigree, Place and Weight",
+        "Real Kobe Beef: The Rules Behind the Chrysanthemum Stamp",
+        "Kobe Beef Isn't a Breed. It's a Certificate"
+      ],
+      "script": "Kobe beef isn't a breed; it's a certification with a hard limit of 499.9 kg. The calf must come from Tajima cattle lineage and be born at a registered breeding farm in Hyogo Prefecture. Only a heifer or a steer qualifies. Each animal gets an ear tag with a 10-digit ID number that traces its lineage, birthplace and sale. It's slaughtered at a slaughterhouse in Hyogo, then graded. The marbling index, BMS, must be No.6 or higher, meat quality 4 or above, and yield grade A or B. The gross carcass weight must be 499.9 kg or less. Only then is the beef stamped with the Japanese chrysanthemum mark. It was first exported to Macao in February, 2012. So Kobe beef is a certification: pedigree, place and weight. Follow DAAS Luxury for the grading rules behind premium food.",
+      "scenes": [
+        {
+          "text": "Kobe isn't a breed",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Breed",
+              "points": [
+                "Tajima cattle"
+              ]
+            },
+            "right": {
+              "title": "Kobe beef",
+              "points": [
+                "a certification"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Tajima lineage, born in Hyogo",
+          "visual_intent": "pedigree and place",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Tajima cattle lineage",
+              "Registered farm in Hyogo",
+              "Heifer or steer only"
+            ]
+          }
+        },
+        {
+          "text": "A 10-digit ID for every animal",
+          "visual_intent": "traceability",
+          "visual": {
+            "kind": "number",
+            "value": "10 digits",
+            "label": "individual ID on the ear tag"
+          }
+        },
+        {
+          "text": "Slaughtered in Hyogo, then graded",
+          "visual_intent": "process",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Raised in Hyogo",
+              "Slaughtered in Hyogo",
+              "Graded"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "BMS 6+, quality 4+, yield A or B",
+          "visual_intent": "grading",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Marbling (BMS) No.6 or higher",
+              "Meat quality 4 or above",
+              "Yield grade A or B"
+            ]
+          }
+        },
+        {
+          "text": "Carcass: 499.9 kg or less",
+          "visual_intent": "weight limit",
+          "visual": {
+            "kind": "number",
+            "value": "499.9 kg",
+            "label": "maximum gross carcass weight"
+          }
+        },
+        {
+          "text": "Then the chrysanthemum stamp",
+          "visual_intent": "loop payoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pedigree",
+              "Place",
+              "Weight",
+              "Chrysanthemum mark"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://kobe-niku.jp/en/contents/about/criteria.html",
+          "title": "Kobe Beef Marketing & Distribution Promotion Association: Kobe Beef criteria",
+          "supports": "Calves of Tajima cattle lineage born at breeding farms (designated producers) in Hyogo Prefecture are registered; each gets an ear tag marked with a 10-digit individual ID number; cattle is slaughtered at one of the slaughterhouses in Hyogo Prefecture; BMS (marbling index) No.6 or higher; yield A or B; gross carcass weight of 499.9 kg or less; the 'Japanese chrysanthemum' mark is stamped only on beef that has been officially certified as Kobe Beef.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://kobe-niku.jp/en/contents/about/definition.html",
+          "title": "Kobe Beef Marketing & Distribution Promotion Association: Bylaws",
+          "supports": "Only a heifer or a steer of Tajima Beef; the breeding farm should be in Hyogo Prefecture and registered by the Association; BMS level 6 and above; meat quality 4 or above; carcass weight up to 499.9kg.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://kobe-niku.jp/en/contents/faq",
+          "title": "Kobe Beef Association FAQ",
+          "supports": "By the 10-digit individual ID number you can tell a cow's lineage, where it was born and raised, the market it was sold at, and whether it is certified Kobe beef; Kobe Beef started to be exported to Macao for the first time in February, 2012; gross carcass weight is 499.9 kg or less.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "Kobe beef",
+      "hashtags": [
+        "#DAASLuxury",
+        "#KobeBeef",
+        "#Wagyu",
+        "#Shorts"
+      ],
+      "tags": [
+        "Kobe beef",
+        "real Kobe beef",
+        "Kobe beef certification",
+        "Tajima cattle",
+        "Kobe beef rules",
+        "wagyu vs Kobe"
+      ],
+      "description": "Kobe beef is a certification, not a breed: Tajima cattle lineage born on a registered farm in Hyogo, heifer or steer only, a 10-digit ID, slaughter in Hyogo, marbling BMS 6 or higher, meat quality 4 or above, yield A or B, and a gross carcass weight of 499.9 kg or less before the chrysanthemum stamp. Sources: Kobe Beef Association criteria, bylaws and FAQ. Question for you: have you ever checked a Kobe ID number?",
+      "factors": [
+        80,
+        78,
+        72,
+        76,
+        78,
+        72,
+        80
+      ],
+      "rationale": "Holiday dining season; the A5 Wagyu script covers grading only, and most Kobe explainers stop at 'from Kobe' without the weight cap, the 10-digit ID or the heifer-or-steer rule.",
+      "hypothesis": "A myth-busting contrast hook with a payoff title and a loop ending lifts stayed-to-watch on Luxury food Shorts."
+    }
+  ]
+}

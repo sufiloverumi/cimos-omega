@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261222-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
+  "title_candidates": [
+    "Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
+    "Champagne Bottle Sizes Explained: Magnum to Melchizedek",
+    "Champagne Bottle Names: What a Methuselah Holds",
+    "Champagne Bottle Sizes: 14 Official Formats"
+  ],
+  "description": "Champagne bottle sizes: the Comité Champagne lists 14 formats, from the 20 cl quart to the 30-liter Melchizedek (Midas), about 40 standard bottles. A magnum is 1.5 L, a Jeroboam 3 L, a Methuselah 6 L (8 bottles), a Nebuchadnezzar 15 L. Sources: Comité Champagne bottle-size factsheet; Decanter. Question for you: what's the biggest bottle you've ever opened?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Champagne",
+    "#NewYearsEve",
+    "#Shorts"
+  ],
+  "tags": [
+    "champagne bottle sizes",
+    "magnum champagne",
+    "methuselah bottle",
+    "jeroboam",
+    "large format champagne",
+    "Melchizedek bottle"
+  ],
+  "script": "One Champagne bottle can hold 30 liters, as much as 40 standard bottles. The standard bottle is 750ml, a size the Bordeaux wine council says was set in 1866. The Comité Champagne lists 14 sizes. The smallest is the quart at 20 centilitres, then the half bottle at 37.5. A magnum is effectively a double bottle, 1.5 liters. A Jeroboam holds 3 liters, a Rehoboam 4.5 and a Methuselah 6, the same as 8 bottles. Then come the Salmanazar at 9 liters, the Balthazar at 12 and the Nebuchadnezzar at 15. The giants include the Primat at 27 liters and, at the top, the Melchizedek, also called Midas, at 30. Next time a Methuselah reaches the table, count on 8 bottles. Follow DAAS Luxury for the rules behind celebration bottles.",
+  "scenes": [
+    {
+      "text": "30 liters in one bottle",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "30 L",
+        "label": "Melchizedek, about 40 bottles"
+      }
+    },
+    {
+      "text": "Standard bottle: 750ml since 1866",
+      "visual_intent": "baseline",
+      "visual": {
+        "kind": "number",
+        "value": "750ml",
+        "label": "the standard bottle"
+      }
+    },
+    {
+      "text": "14 official sizes",
+      "visual_intent": "the list",
+      "visual": {
+        "kind": "bars",
+        "title": "Small formats",
+        "items": [
+          [
+            "Quart",
+            20
+          ],
+          [
+            "Half",
+            37.5
+          ],
+          [
+            "Bottle",
+            75
+          ]
+        ],
+        "unit": "cl",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Magnum: a double bottle",
+      "visual_intent": "magnum",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Bottle",
+          "points": [
+            "750ml"
+          ]
+        },
+        "right": {
+          "title": "Magnum",
+          "points": [
+            "1.5 L"
+          ]
+        }
+      }
+    },
+    {
+      "text": "3, 4.5 and 6 liters",
+      "visual_intent": "mid sizes",
+      "visual": {
+        "kind": "bars",
+        "title": "Large formats",
+        "items": [
+          [
+            "Jeroboam",
+            3
+          ],
+          [
+            "Rehoboam",
+            4.5
+          ],
+          [
+            "Methuselah",
+            6
+          ]
+        ],
+        "unit": "L",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "9, 12 and 15 liters",
+      "visual_intent": "big sizes",
+      "visual": {
+        "kind": "bars",
+        "title": "Larger formats",
+        "items": [
+          [
+            "Salmanazar",
+            9
+          ],
+          [
+            "Balthazar",
+            12
+          ],
+          [
+            "Nebuchadnezzar",
+            15
+          ]
+        ],
+        "unit": "L",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Primat 27 L, Melchizedek 30 L",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Primat: 27 liters",
+          "Melchizedek (Midas): 30 liters",
+          "Methuselah: 8 bottles"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://champagne.education/sites/default/files/2024-05/Factsheet-Champagne-Bottle-Sizes-EN.pdf",
+      "title": "Comité Champagne: Factsheet, Champagne Bottle Sizes (2024)",
+      "supports": "The 14 Champagne bottle sizes: Quart 20 cl; Demie 37,5 cl; Bouteille 75 cl; Magnum 1,5 L; Jeroboam 3 L; Rehoboam 4,5 L; Mathusalem 6 L; Salmanazar 9 L; Balthazar 12 L; Nabuchodonosor 15 L; Salomon 18 L; Souverain 26,25 L; Primat 27 L; Melchizedec ou Midas 30 L.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.decanter.com/learn/wine-bottle-sizes-methuselah-vs-balthazar-440193/",
+      "title": "Decanter: Wine bottle sizes from 187.5ml to nine litres (updated Dec 12, 2025)",
+      "supports": "A 'bottle' only refers to 750ml; the CIVB (Bordeaux wine council) says 750ml was set as the standard in 1866; a magnum is effectively a 'double bottle', holding 1.5 litres; Jeroboam 3 L; Rehoboam 4.5 L (6 bottles); Methuselah 6 L (8 bottles); Salmanazar 9 L (12); Balthazar 12 L (16); Nebuchadnezzar 15 L (20); Primat 27 L (36); Melchizedek/Midas 30 L (40 bottles).",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "champagne bottle sizes"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-lux-20261222-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Seasonal: New Year's Eve is Champagne's biggest week; existing Champagne scripts cover sweetness and the name, not formats, and most bottle-size lists mix Bordeaux and Champagne capacities instead of the Comité's official 14.",
+    "hook": "One Champagne bottle can hold 30 liters, as much as 40 standard bottles.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '30 liters in one bottle'",
+    "cta": "Follow DAAS Luxury for the rules behind celebration bottles.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A big-number hook (30 liters in one bottle) with a number title lifts stayed-to-watch on Luxury in a seasonal week.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

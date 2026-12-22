@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261222-003",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
+  "title_candidates": [
+    "Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
+    "Debt-to-Income Ratio Explained With One CFPB Example",
+    "DTI Ratio: The 36% Guideline and the 43% Ceiling",
+    "Debt-to-Income Ratio: What Lenders See Before You Apply"
+  ],
+  "description": "Debt-to-income ratio in one example: $2,000 of monthly debt payments on $6,000 of gross monthly income is a 33% DTI (CFPB). The CFPB's planning tool suggests 36% or less for homeowners, mortgage included (some lenders go to 43% or higher), and 15-20% or less for renters, rent excluded. Education only. Sources: CFPB Ask CFPB; CFPB Your Money, Your Goals DTI tool. Question for you: what does your own DTI come to?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage",
+    "#DebtToIncome",
+    "#Shorts"
+  ],
+  "tags": [
+    "debt-to-income ratio",
+    "DTI ratio",
+    "how to calculate DTI",
+    "43 percent DTI",
+    "mortgage approval",
+    "CFPB DTI"
+  ],
+  "script": "$2,000 of debt payments on $6,000 of income: that's a 33% debt-to-income ratio. The Consumer Financial Protection Bureau defines DTI as all your monthly debt payments divided by your gross monthly income. Its example: a $1500 mortgage, a $100 auto loan and $400 of other debts make $2,000 a month. Divide by $6,000 of gross income, and the DTI is 33%. Lenders use it to judge your ability to repay, and their limits differ. The CFPB's planning tool suggests homeowners keep total DTI at 36 percent or less, mortgage included, though some lenders go up to 43 percent or higher. For renters, leaving rent out, the guide is 15-20 percent or less. Run your own two numbers before you apply. Follow The Money Systems for the loan math lenders run on you.",
+  "scenes": [
+    {
+      "text": "$2,000 on $6,000 = 33% DTI",
+      "visual_intent": "hook two numbers",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Monthly debt payments",
+          "points": [
+            "$2,000"
+          ]
+        },
+        "right": {
+          "title": "Gross monthly income",
+          "points": [
+            "$6,000"
+          ]
+        }
+      }
+    },
+    {
+      "text": "DTI: debts divided by income",
+      "visual_intent": "definition",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Add monthly debt payments",
+          "Divide by gross monthly income",
+          "Debt-to-income ratio"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$1500 + $100 + $400 = $2,000",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "bars",
+        "title": "Monthly debt payments",
+        "items": [
+          [
+            "Mortgage",
+            1500
+          ],
+          [
+            "Auto loan",
+            100
+          ],
+          [
+            "Other debts",
+            400
+          ]
+        ],
+        "unit": "$",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "$2,000 / $6,000 = 33%",
+      "visual_intent": "result",
+      "visual": {
+        "kind": "number",
+        "value": "33%",
+        "label": "debt-to-income ratio"
+      }
+    },
+    {
+      "text": "Lenders set different limits",
+      "visual_intent": "why it matters",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Measures ability to repay",
+          "Limits differ by lender",
+          "Limits differ by loan"
+        ]
+      }
+    },
+    {
+      "text": "Homeowners: 36% guide, 43% ceiling",
+      "visual_intent": "benchmarks",
+      "visual": {
+        "kind": "bars",
+        "title": "CFPB planning guides",
+        "items": [
+          [
+            "Homeowners",
+            36
+          ],
+          [
+            "Some lenders",
+            43
+          ],
+          [
+            "Renters",
+            20
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Run your two numbers first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Total monthly debts",
+          "Gross monthly income",
+          "Check DTI before applying"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-why-is-the-43-debt-to-income-ratio-important-en-1791/",
+      "title": "CFPB Ask: What is a debt-to-income ratio?",
+      "supports": "Your debt-to-income ratio (DTI) is all your monthly debt payments divided by your gross monthly income; this number is one way lenders measure your ability to manage the monthly payments to repay the money you plan to borrow; different loan products and lenders will have different DTI limits; example: if you pay $1500 a month for your mortgage and another $100 a month for an auto loan and $400 a month for the rest of your debts, your monthly debt payments are $2,000; if your gross monthly income is $6,000, then your debt-to-income ratio is 33 percent ($2,000 is 33% of $6,000).",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_income_calc_tool_2018-11_ADA.pdf",
+      "title": "CFPB Your Money, Your Goals: Debt-to-income calculator",
+      "supports": "Divide your total monthly debt payment by your gross monthly income, before taxes and insurance, and multiply by 100; homeowners: consider maintaining a debt-to-income ratio for all debts of 36 percent or less, your home mortgage is included; some lenders will go up to 43 percent or higher; renters: consider maintaining a debt-to-income ratio for all debts of 15-20 percent or less, your rent is not included; lenders use your debt-to-income ratio when considering your loan application.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "debt-to-income ratio"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-mon-20261222-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Loan-approval math is core Money Systems cash-flow content; no batch covers DTI, and most explainers quote 43% as a law without the CFPB's own worked example or the separate homeowner and renter guides.",
+    "hook": "$2,000 of debt payments on $6,000 of income: that's a 33% debt-to-income ratio.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$2,000 on $6,000 = 33% DTI'",
+    "cta": "Follow The Money Systems for the loan math lenders run on you.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A two-number worked-example hook ($2,000 on $6,000) with the payoff number in sentence one lifts stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 76.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

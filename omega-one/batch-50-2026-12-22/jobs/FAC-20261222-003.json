@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261222-003",
+  "channel_key": "DAAS-FACTS",
+  "title": "Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
+  "title_candidates": [
+    "Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
+    "Quadrantid Meteor Shower 2027: When to Watch",
+    "Quadrantids 2027: The Meteor Shower With a 6-Hour Peak",
+    "Quadrantid Meteor Shower: Why Its Peak Is So Short"
+  ],
+  "description": "Quadrantid meteor shower 2027: up to about 100 meteors an hour, but the peak lasts only about 4-6 hours, predicted around 3:30 UTC on January 4 (the evening of January 3 in North America), under a thin crescent Moon. Its parent is asteroid 2003 EH1, and its name comes from a constellation dropped in 1922. Sources: EarthSky; Star Walk. Question for you: will you set an alarm for it?",
+  "hashtags": [
+    "#DAASFacts",
+    "#MeteorShower",
+    "#Astronomy",
+    "#Shorts"
+  ],
+  "tags": [
+    "Quadrantid meteor shower",
+    "Quadrantids 2027",
+    "meteor shower January 2027",
+    "2003 EH1",
+    "best time to see meteors"
+  ],
+  "script": "The Quadrantids can top 100 meteors an hour, but the peak lasts only about 4-6 hours. For 2027, EarthSky says the peak is predicted around 3:30 UTC on January 4, which is the evening of January 3 in North America. A thin waning crescent Moon won't wash out much. The shower's chief parent isn't a comet but an asteroid named 2003 EH1. The name comes from Quadrans Muralis, a constellation created in 1795 and dropped in 1922, and the meteors now appear to come from Boötes. That radiant sits far to the north, so the shower isn't great from the Southern Hemisphere. Before dawn is the best time to watch, no matter where you are. Miss those few hours, and you wait another year. Follow DAAS Facts for the sky events worth setting an alarm for.",
+  "scenes": [
+    {
+      "text": "100 an hour, for 4-6 hours",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "bars",
+        "title": "Quadrantids 2027",
+        "items": [
+          [
+            "Meteors per hour",
+            100
+          ],
+          [
+            "Peak hours",
+            6
+          ]
+        ],
+        "unit": "",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Peak: Jan 4, 3:30 UTC",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Jan 3 evening: North America",
+          "Jan 4, 3:30 UTC: predicted peak"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Thin waning crescent Moon",
+      "visual_intent": "moon",
+      "visual": {
+        "kind": "number",
+        "value": "Crescent",
+        "label": "little moonlight"
+      }
+    },
+    {
+      "text": "Parent: asteroid 2003 EH1",
+      "visual_intent": "origin",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Most famous showers",
+          "points": [
+            "named for their radiant"
+          ]
+        },
+        "right": {
+          "title": "Quadrantids",
+          "points": [
+            "asteroid 2003 EH1"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A constellation dropped in 1922",
+      "visual_intent": "the name",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1795: Quadrans Muralis created",
+          "1922: dropped",
+          "Today: radiant in Boötes"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Best from the north, before dawn",
+      "visual_intent": "where and when",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Northern Hemisphere",
+          "Before dawn",
+          "Dark sky"
+        ]
+      }
+    },
+    {
+      "text": "Miss it, wait a year",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Check your time zone",
+          "Go out before dawn",
+          "Look northeast"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/",
+      "title": "EarthSky: 2027 Quadrantid meteor shower has narrow peak on January 3-4 (Dec 18, 2026)",
+      "supports": "Some 100 meteors per hour under a dark sky; an exceedingly narrow peak, in this case lasting only about 4-6 hours; AMS and IMO predicting 3:30 UTC on January 4, the evening of January 3 for North America; the moon in a waning crescent phase; the chief object that spawns the Quadrantids is an asteroid named 2003 EH1; Quadrans Muralis was created by Lalande in 1795 and dropped by the IAU in 1922; the radiant appears in the constellation Boötes; the radiant is far north, so the shower isn't great for the Southern Hemisphere; before dawn is the best time to watch, no matter where you are.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://starwalk.space/en/news/20056067-5690-9270-BC92-E3218DE7E486",
+      "title": "Star Walk: Quadrantids 2027: The First Major Meteor Shower of the Year",
+      "supports": "Peak of activity: January 4, around 3:30 GMT/UTC; meteors/hour: 120; the peak will last only about six hours; thin waning crescent Moon; parent body: asteroid 2003 EH1; radiant location: constellation Bootes; the name comes from the now-defunct constellation Quadrans Muralis, introduced by Jerome Lalande in 1795; visible from the Northern Hemisphere; active December 28 to January 12.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "Quadrantid meteor shower"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-fac-20261222-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Seasonal: the first major shower of 2027 peaks within two weeks; no batch covers it, and most posts give a date without the few-hour peak, the asteroid parent or the vanished constellation behind the name.",
+    "hook": "The Quadrantids can top 100 meteors an hour, but the peak lasts only about 4-6 hours.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '100 an hour, for 4-6 hours'",
+    "cta": "Follow DAAS Facts for the sky events worth setting an alarm for.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook (100 an hour, but only hours long) with a number title lifts stayed-to-watch on Facts sky-event Shorts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 74,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 77.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

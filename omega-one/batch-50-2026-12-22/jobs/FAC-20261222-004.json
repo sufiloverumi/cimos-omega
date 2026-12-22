@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261222-004",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why a Ball Drops on New Year's Eve: Sailors' Clocks",
+  "title_candidates": [
+    "Why a Ball Drops on New Year's Eve: Sailors' Clocks",
+    "New Year's Ball Drop: It Began as a Signal for Ships",
+    "The Ball Drop Was a Navy Time Signal First",
+    "Times Square Ball Drop History Starts With Sailors"
+  ],
+  "description": "Ball drop history: the Times Square New Year's Eve ball copies the time ball, a signal sailors used to check their chronometers and find longitude (Portsmouth 1829, Greenwich 1833, New York 1877). The first ball in 1907 was iron and wood, 700 pounds, with 100 light bulbs, and it has dropped every year except 1942 and 1943. Sources: South Street Seaport Museum; Smithsonian Magazine; NPR. Question for you: will you think of sailors at midnight?",
+  "hashtags": [
+    "#DAASFacts",
+    "#NewYearsEve",
+    "#History",
+    "#Shorts"
+  ],
+  "tags": [
+    "ball drop history",
+    "Times Square ball drop",
+    "time ball",
+    "why does the ball drop",
+    "New Year's Eve history"
+  ],
+  "script": "The Times Square ball drop copies a signal sailors once used to set their ship clocks. Knowing the correct time let sailors work out their longitude. In 1829, Royal Navy Captain Robert Wauchope set up a time ball mechanism in Portsmouth, England, and in 1833 the Royal Observatory at Greenwich put a time ball on its roof, which still drops at 1 p.m. Captains watched it fall and checked their chronometers. New York got one in 1877, on the Western Union building. In 1907, the first New Year's Eve ball descended in Times Square: iron and wood, 700 pounds, 100 light bulbs. It has dropped every year except 1942 and 1943, during wartime dimouts. So every New Year's countdown ends on a signal built for sailors' clocks. Follow DAAS Facts for the history hiding inside holiday traditions.",
+  "scenes": [
+    {
+      "text": "The ball drop was a ship signal",
+      "visual_intent": "hook statement",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Then",
+          "points": [
+            "time ball for sailors"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "New Year's Eve ball"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Correct time = longitude",
+      "visual_intent": "why sailors cared",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Know the exact time",
+          "Compare with local time",
+          "Find longitude"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "1829 Portsmouth, 1833 Greenwich",
+      "visual_intent": "first time balls",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1829: Portsmouth time ball",
+          "1833: Greenwich time ball"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Ball falls, captains check clocks",
+      "visual_intent": "how it worked",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ball drops at 1 p.m.",
+          "Captains watch",
+          "Chronometers checked"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "New York's time ball: 1877",
+      "visual_intent": "New York",
+      "visual": {
+        "kind": "number",
+        "value": "1877",
+        "label": "Western Union building time ball"
+      }
+    },
+    {
+      "text": "1907: 700 pounds, 100 bulbs",
+      "visual_intent": "first New Year's ball",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Iron and wood",
+          "700 pounds",
+          "100 light bulbs"
+        ]
+      }
+    },
+    {
+      "text": "Skipped only 1942 and 1943",
+      "visual_intent": "loop payoff",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1907: first drop",
+          "1942-1943: wartime dimouts",
+          "Today: still dropping"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://southstreetseaportmuseum.org/time-balls/",
+      "title": "South Street Seaport Museum: Time Balls (Oct 31, 2024)",
+      "supports": "Knowing the correct time enabled sailors to determine their longitude; in 1829, Royal Navy Captain Robert Wauchope set up a time ball mechanism in Portsmouth, England; in 1833 the Royal Observatory in Greenwich erected its own time ball that is still active today; when captains saw the ball drop they checked their chronometers against the official time; New Yorkers first got their own real time ball in September of 1877, on the Western Union Building at 195 Broadway.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/",
+      "title": "Smithsonian Magazine: The First-Ever Times Square Ball Drop Was Held in 1907 (Dec 31, 2024)",
+      "supports": "The first ball drop in 1907 used an iron and wood ball weighing 700 pounds, five feet in diameter and covered in 100 lightbulbs; in 1833, the Royal Observatory at Greenwich installed a time ball on its roof so ships could coordinate their times; the ball has dropped every year except 1942 and 1943, when wartime dimouts prohibited excessive light.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.npr.org/2024/12/31/nx-s1-5235245/new-years-eve-ball-drop-times-square",
+      "title": "NPR: Why do we drop a ball on New Year's Eve? (Dec 31, 2024)",
+      "supports": "The ball drop has been a fixture of New Year's Eve since 1907; the original was a 700-pound ball of iron and wood with 100 light bulbs; the Greenwich time ball drops at 1 p.m.; the ball dropped every year except 1942 and 1943, due to lighting restrictions during World War II.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "ball drop"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-fac-20261222-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Seasonal: New Year's Eve falls inside the next 10 days; no batch covers it, and most ball-drop posts start in 1907 and skip the navigation time ball that explains why a falling ball marks a moment at all.",
+    "hook": "The Times Square ball drop copies a signal sailors once used to set their ship clocks.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'The ball drop was a ship signal'",
+    "cta": "Follow DAAS Facts for the history hiding inside holiday traditions.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A plain statement hook with a payoff title and a loop ending tests whether a history reveal holds Facts viewers without a number.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 74,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 76.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

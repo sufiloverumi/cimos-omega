@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261222-004",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Closing Disclosure Late? Don't Close Your Mortgage Yet",
+  "title_candidates": [
+    "Closing Disclosure Late? Don't Close Your Mortgage Yet",
+    "Loan Estimate and Closing Disclosure Timing",
+    "Closing Disclosure Rules: Two Forms, Two Deadlines",
+    "Closing Disclosure and Loan Estimate Deadlines Explained"
+  ],
+  "description": "Closing Disclosure rules: your lender must provide a three-page Loan Estimate within three business days of your application, and you must receive the five-page Closing Disclosure at least three business days before closing. Compare the two for errors and fee increases; if it hasn't arrived, the CFPB says request it and don't close until you review it. Education only. Sources: CFPB Ask CFPB (Loan Estimate; Closing Disclosure); CFPB blog. Question for you: did your last lender meet both deadlines?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage",
+    "#HomeBuying",
+    "#Shorts"
+  ],
+  "tags": [
+    "closing disclosure",
+    "loan estimate",
+    "three day rule mortgage",
+    "mortgage closing",
+    "TRID",
+    "CFPB closing disclosure"
+  ],
+  "script": "Before you close a mortgage, your lender owes you two forms, each on a three-business-day deadline. First, the lender must provide your Loan Estimate within three business days of receiving your application. It's a three-page form with the estimated rate, payment and closing costs, on one standard form for easy comparison. Second, you must receive the Closing Disclosure at least three business days before your closing. It's a five-page form covering the key features, costs and risks of the loan. Compare it with your Loan Estimate, check for errors and ask why any fee increased. If it hasn't arrived, the CFPB says request one immediately and don't close until you review it. Two forms, two deadlines: make your lender meet both. Follow The Money Systems for the cash math behind every closing.",
+  "scenes": [
+    {
+      "text": "2 forms, 3 business days each",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Loan Estimate",
+          "points": [
+            "3 business days after applying"
+          ]
+        },
+        "right": {
+          "title": "Closing Disclosure",
+          "points": [
+            "3 business days before closing"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Loan Estimate: 3 business days",
+      "visual_intent": "first deadline",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Application: lender receives it",
+          "3 business days: Loan Estimate due"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "3 pages: rate, payment, costs",
+      "visual_intent": "what it shows",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Estimated interest rate",
+          "Monthly payment",
+          "Total closing costs"
+        ]
+      }
+    },
+    {
+      "text": "Closing Disclosure: 3 days before",
+      "visual_intent": "second deadline",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Closing Disclosure: received",
+          "3 business days: then closing"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "5 pages: features, costs, risks",
+      "visual_intent": "what it shows",
+      "visual": {
+        "kind": "number",
+        "value": "5 pages",
+        "label": "Closing Disclosure"
+      }
+    },
+    {
+      "text": "Compare it to your Loan Estimate",
+      "visual_intent": "use the days",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Check for errors",
+          "Ask why fees increased",
+          "Match the Loan Estimate"
+        ]
+      }
+    },
+    {
+      "text": "No disclosure? Don't close",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Request it immediately",
+          "Review it",
+          "Then close"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/slug-en-1995",
+      "title": "CFPB Ask: What is a Loan Estimate?",
+      "supports": "A Loan Estimate is a three-page form that you receive after applying for a mortgage; the lender must provide you a Loan Estimate within three business days of receiving your application; it includes the estimated interest rate, monthly payment, and total closing costs for the loan; all lenders are required to use the same standard Loan Estimate form, which makes it easier to compare mortgage loans.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-do-not-get-a-closing-disclosure-three-days-before-my-mortgage-closing-en-1911",
+      "title": "CFPB Ask: What should I do if I do not get a Closing Disclosure three days before my mortgage closing?",
+      "supports": "Your lender is required to send you a Closing Disclosure that you must receive at least three business days before your closing; if you have not received this document, you should request one from your lender immediately; you should also not go through with the closing until you receive and review the Closing Disclosure; compare them to your Loan Estimate; make sure that there are no errors and that you understand the reason for any increase in fees or discrepancies.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/about-us/blog/know-before-you-owe-closing-disclosure/",
+      "title": "CFPB blog: Know Before You Owe: Closing Disclosure",
+      "supports": "The Closing Disclosure is a five-page form that helps you understand the key features, costs, and risks of your mortgage loan; the rule requires lenders to send you the Closing Disclosure at least three business days before you finalize your loan; this gives you time to compare your Closing Disclosure to your Loan Estimate.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "closing disclosure"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-mon-20261222-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Closing costs are the biggest one-time cash event in real-estate math; no MON script covers the two TRID deadlines, and most home-buying Shorts mention only the Closing Disclosure, not the paired Loan Estimate clock or what to do when it is late.",
+    "hook": "Before you close a mortgage, your lender owes you two forms, each on a three-business-day deadline.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '2 forms, 3 business days each'",
+    "cta": "Follow The Money Systems for the cash math behind every closing.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook (two forms, a deadline) with a question title and a loop ending holds viewers on Money Systems.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 78,
+      "seo_discoverability": 78,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 75.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
