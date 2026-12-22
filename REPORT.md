@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-22T17:13:39Z (deterministic, from omega-ledger). Verified publications to date: **143**.
+Generated 2026-12-22T17:14:51Z (deterministic, from omega-ledger). Verified publications to date: **143**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -9,8 +9,6 @@ Generated 2026-12-22T17:13:39Z (deterministic, from omega-ledger). Verified publ
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
-- OWNER DECISION: QUARANTINED FIN-20261208-003 (DAAS-FINANCE): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED FIN-20261212-001 (DAAS-FINANCE): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED FAC-20261212-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
@@ -23,9 +21,9 @@ Generated 2026-12-22T17:13:39Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 22 | 2 | 9 | Wed Dec 23 15:00 PT | 2 | 4 | 1958 |
-| DAAS-TECH | 23 | 2 | 7 | Wed Dec 23 18:00 PT | 2 | 4 | 914 |
-| DAAS-FINANCE | 20 | 1 | 8 | Tue Dec 22 21:00 PT | 2 | 7 | 1505 |
+| DAAS-LUXURY | 22 | 3 | 9 | Thu Dec 24 15:00 PT | 2 | 4 | 1958 |
+| DAAS-TECH | 23 | 3 | 7 | Thu Dec 24 18:00 PT | 2 | 4 | 914 |
+| DAAS-FINANCE | 20 | 3 | 8 | Thu Dec 24 21:00 PT | 2 | 7 | 1505 |
 | DAAS-BUSINESS | 26 | 4 | 7 | Fri Dec 25 23:00 PT | 2 | 4 | 448 |
 | MONEY-SYSTEMS | 27 | 3 | 8 | Thu Dec 24 12:45 PT | 2 | 4 | 201 |
 | DAAS-FACTS | 25 | 6 | 9 | Mon Dec 28 01:15 PT | 2 | 4 | 2918 |
