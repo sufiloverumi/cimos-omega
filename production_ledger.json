@@ -449,6 +449,13 @@
       "released": true,
       "run_id": "50953554836"
     },
+    "FAC-20261212-006": {
+      "at": "2026-12-22T02:27:45Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "50953554836"
+    },
     "FAC-20261214-001": {
       "at": "2026-12-22T02:24:56Z",
       "blocking": [
@@ -6420,6 +6427,30 @@
       "stage": "DELIVERED",
       "title": "Why Static Shocks Get Worse in Winter Homes",
       "verified_sha256": "9d6aa62bc78ed33312bf84a2d4c927a984da6943d5a7f037921b9d7d82e29207"
+    },
+    "FAC-20261212-006": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7bf5683272b3719ced3a3ddd4e0442cabfca19894f8d8036ab501d9e8fd3df7c",
+      "approved_at": "2026-12-22T02:27:36.283965+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "c0826e945c06cb4eb04492e94e239784fc47c01c3b28f06bc5b55fe50591a980",
+      "bytes": 3847802,
+      "channel_key": "DAAS-FACTS",
+      "deliver_run_id": "50953554836",
+      "delivered_at": "2026-12-22T02:27:45Z",
+      "description": "Road salt temperature limits: at 30 F one pound of salt melts about 46 pounds of ice, at 20 F about 9, and below 15 F it slows to a crawl; below -6 F it stops entirely. Colder deicers and how much salt your driveway needs. Sources: Cargill; Minnesota Pollution Control Agency; University of Minnesota LTAP. Question for you: does your town switch deicers in a deep freeze?\n\n#DAASFacts #Winter #Science #Shorts",
+      "duration_s": 54.07,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261212-006/c0826e945c06/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261212-006/c0826e945c06/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-50953554836",
+      "stage": "DELIVERED",
+      "title": "Road Salt Below 15 Degrees: Why It Barely Melts Ice",
+      "verified_sha256": "c0826e945c06cb4eb04492e94e239784fc47c01c3b28f06bc5b55fe50591a980"
     },
     "FIN-20261120-001": {
       "approval_notes": "Owner instruction in chat 2026-12-02 15:36 PT: \"Approve and deploy\" (after review links for these videos were shared); GitHub omega-release approval required",
