@@ -145,7 +145,9 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
     def s_qa(ctx):
         # the renderer measures caption glyph boxes against the safe zone; pass that measurement on instead of assuming PASS
         safe = (ctx.get("data", {}).get("render") or {}).get("caption_safe_zone", "FAIL")
-        qa = run_checks(out / "video.mp4", caption_safe_zone=safe, duration_window=(prof.min_s, prof.max_s))
+        animated = ((ctx.get("data", {}).get("render") or {}).get("style") or {}).get("status") == "ANIMATED"
+        extra = {"narration": wav} if animated else {}     # its music is meant to be heard: measure the voice, not the beat
+        qa = run_checks(out / "video.mp4", caption_safe_zone=safe, duration_window=(prof.min_s, prof.max_s), **extra)
         return {"verdict": qa["verdict"], "final_av": qa["final_av"], "technical": qa["technical"], "duration_s": qa.get("duration_s"),
                 "audio_qa": qa.get("audio_qa")}   # keep the narration measurements for the reviewer and the evidence record
 
