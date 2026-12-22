@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-22T02:28:43Z (deterministic, from omega-ledger). Verified publications to date: **141**.
+Generated 2026-12-22T02:28:46Z (deterministic, from omega-ledger). Verified publications to date: **141**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -9,7 +9,10 @@ Generated 2026-12-22T02:28:43Z (deterministic, from omega-ledger). Verified publ
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
+- OWNER DECISION: QUARANTINED FIN-20261208-003 (DAAS-FINANCE): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED FIN-20261212-001 (DAAS-FINANCE): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED FAC-20261212-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED FIN-20261212-002 (DAAS-FINANCE): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
