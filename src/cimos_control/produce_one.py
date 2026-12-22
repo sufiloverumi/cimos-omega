@@ -129,6 +129,9 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
                 track = mixed
                 total2 = audio_duration(mixed)   # keep scene timing aligned to the exact mixed length (same narration, +- a few samples)
                 durs = [d * total2 / total for d in durs]
+        animated = _animated(job, wav, out, total, scene_durations(job["script"], len(job["scenes"]), wav, total))
+        if animated.get("status") == "ANIMATED":
+            return animated["result"]
         strip, captions = None, {"arm": word_captions.arm_for(job, deps.caption_policy())}
         if captions["arm"] == "word":   # isolated like music: any problem keeps the scene captions and never fails the video
             try:
@@ -137,7 +140,7 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
             except Exception as exc:  # noqa: BLE001
                 captions.update(status="WORD_CAPTIONS_DROPPED", error=str(exc)[:300])
         res = render(job["scenes"], track, out / "video.mp4", channel_key=job["channel_key"], work=out / "work", durations=durs, strip=strip)
-        return {**res, "music": music, "captions": captions}
+        return {**res, "music": music, "captions": captions, "style": animated}
 
     def s_qa(ctx):
         # the renderer measures caption glyph boxes against the safe zone; pass that measurement on instead of assuming PASS
@@ -170,9 +173,39 @@ def produce(job_path: Path, out: Path, deps: Deps, *, voice_wav: Path | None = N
               "editorial": {"approved": False}, "delivery": None, "created_at": deps.now(), "spec": job.get("spec"),
               "metrics": _metrics(timings, t_start, cpu0, out, qa["duration_s"]),
               "music": (ck["render"]["data"] or {}).get("music"),
-              "captions": (ck["render"]["data"] or {}).get("captions")}
+              "captions": (ck["render"]["data"] or {}).get("captions"), "style": (ck["render"]["data"] or {}).get("style")}
     atomic_write_json(rec_path, record)
     return {"status": record["status"], "record": str(rec_path)}
+
+
+MOTION_POLICY = Path("omega-one/policy/motion_policy.json")
+MIN_WORD_ALIGNMENT = 0.90
+
+
+def _animated(job: dict, wav: Path, out: Path, total: float, durs: list[float]) -> dict:
+    """Owner-approved animated style. Isolated: any problem is recorded and the still-diagram renderer makes the video instead."""
+    try:
+        policy = json.loads(MOTION_POLICY.read_text())
+    except FileNotFoundError:
+        return {"status": "OFF"}
+    if not policy.get("enabled") or job["channel_key"] not in policy.get("channels", []):
+        return {"status": "OFF"}
+    try:
+        from . import motion_audio, motion_render
+        t = json.loads(word_captions.timings_path(wav).read_text())
+        words, matched = word_captions.align([tuple(w) for w in t["words"]], [tuple(p) for p in t["phonemes"]])
+        if matched < MIN_WORD_ALIGNMENT:
+            raise ValueError(f"WORD_ALIGNMENT_{matched:.2f}")
+        track = out / "voice_music.wav"
+        music = motion_audio.mix(wav, job["channel_key"], track, seed=job["content_id"], work=out / "work" / "motion", scenes=job["scenes"], durations=durs)
+        if music["status"] != "MUSIC_MIXED":
+            raise ValueError(music["status"])
+        res = motion_render.render(job["scenes"], track, out / "video.mp4", channel_key=job["channel_key"], title=job["title"],
+                                   durations=durs, words=words, total=total)
+        return {"status": "ANIMATED", "result": {**res, "music": music, "captions": {"arm": "word", "status": "ANIMATED", "aligned": round(matched, 3)},
+                                                 "style": {"status": "ANIMATED", "policy": policy.get("version")}}}
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "FELL_BACK_TO_STILL_STYLE", "error": f"{type(exc).__name__}: {exc}"[:300]}
 
 
 def _cpu() -> float:
@@ -266,6 +299,12 @@ def main(argv=None) -> int:
     ap2.add_argument("--token", required=True); ap2.add_argument("--evaluation-sha256", required=True)
     d = sub.add_parser("deliver"); d.add_argument("--record", required=True); d.add_argument("--execute", action="store_true")
     n = ap.parse_args(argv)
+    try:   # owner-approved pace for the animated style; the duration gate below still adjusts it when a script needs it
+        motion = json.loads(MOTION_POLICY.read_text())
+        if motion.get("enabled") and motion.get("voice_speed"):
+            os.environ.setdefault("CIMOS_KOKORO_SPEED", str(motion["voice_speed"]))
+    except FileNotFoundError:
+        pass
     deps = Deps()
     if n.cmd == "produce":
         out = produce(Path(n.job), Path(n.out), deps, voice_wav=Path(n.voice_wav) if n.voice_wav else None, allow_fixture=n.allow_fixture)
