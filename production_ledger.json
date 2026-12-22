@@ -203,12 +203,34 @@
       "released": true,
       "run_id": "49046716077"
     },
+    "BIZ-20261212-005": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SNR_DB=15.5']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
     "BIZ-20261212-006": {
       "at": "2026-12-14T12:55:13Z",
       "decision": "AUTO_PASS",
       "policy": "editorial-v3",
       "released": true,
       "run_id": "49290873540"
+    },
+    "BIZ-20261213-001": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SNR_DB=15.9']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
     },
     "FAC-20261120-001": {
       "at": "2026-12-02T17:02:00Z",
@@ -413,6 +435,17 @@
       "released": true,
       "run_id": "49243733072"
     },
+    "FAC-20261214-001": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.665', 'SNR_DB=15.0']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
     "FIN-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
       "blocking": [],
@@ -591,6 +624,28 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "49046716077"
+    },
+    "FIN-20261212-003": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.68', 'SNR_DB=16.0']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "FIN-20261212-004": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.642', 'SNR_DB=15.5']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
     },
     "LUX-20261120-001": {
       "at": "2026-12-02T17:04:28Z",
@@ -773,6 +828,50 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "49046716077"
+    },
+    "LUX-20261212-002": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.681', 'SNR_DB=15.6']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "LUX-20261212-003": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SNR_DB=15.1']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "LUX-20261212-004": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.695', 'SNR_DB=15.0']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "LUX-20261212-005": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.688', 'SNR_DB=15.1']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
     },
     "MON-20261120-001": {
       "at": "2026-12-02T16:42:00Z",
@@ -992,6 +1091,50 @@
       "released": true,
       "run_id": "49243733072"
     },
+    "MON-20261212-006": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.648', 'SNR_DB=15.2']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "MON-20261213-001": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.617', 'SNR_DB=15.5']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "MON-20261213-002": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SNR_DB=15.2']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
+    "MON-20261214-001": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.683', 'SNR_DB=15.1']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -1173,6 +1316,17 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "49046716077"
+    },
+    "TEC-20261212-005": {
+      "at": "2026-12-22T02:24:56Z",
+      "blocking": [
+        "AUDIO_WARN ['SPEECH_RATIO=0.697', 'SNR_DB=15.3']"
+      ],
+      "decision": "ESCALATE",
+      "next": "human release request (release / release_batch) or fix and re-render",
+      "policy": "editorial-v3",
+      "run_id": "50953554836",
+      "warnings": []
     }
   },
   "ops_requests": {
