@@ -1,0 +1,322 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
+      "title_candidates": [
+        "Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
+        "Debt-to-Income Ratio Explained With One CFPB Example",
+        "DTI Ratio: The 36% Guideline and the 43% Ceiling",
+        "Debt-to-Income Ratio: What Lenders See Before You Apply"
+      ],
+      "script": "$2,000 of debt payments on $6,000 of income: that's a 33% debt-to-income ratio. The Consumer Financial Protection Bureau defines DTI as all your monthly debt payments divided by your gross monthly income. Its example: a $1500 mortgage, a $100 auto loan and $400 of other debts make $2,000 a month. Divide by $6,000 of gross income, and the DTI is 33%. Lenders use it to judge your ability to repay, and their limits differ. The CFPB's planning tool suggests homeowners keep total DTI at 36 percent or less, mortgage included, though some lenders go up to 43 percent or higher. For renters, leaving rent out, the guide is 15-20 percent or less. Run your own two numbers before you apply. Follow The Money Systems for the loan math lenders run on you.",
+      "scenes": [
+        {
+          "text": "$2,000 on $6,000 = 33% DTI",
+          "visual_intent": "hook two numbers",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Monthly debt payments",
+              "points": [
+                "$2,000"
+              ]
+            },
+            "right": {
+              "title": "Gross monthly income",
+              "points": [
+                "$6,000"
+              ]
+            }
+          }
+        },
+        {
+          "text": "DTI: debts divided by income",
+          "visual_intent": "definition",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Add monthly debt payments",
+              "Divide by gross monthly income",
+              "Debt-to-income ratio"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$1500 + $100 + $400 = $2,000",
+          "visual_intent": "worked example",
+          "visual": {
+            "kind": "bars",
+            "title": "Monthly debt payments",
+            "items": [
+              [
+                "Mortgage",
+                1500
+              ],
+              [
+                "Auto loan",
+                100
+              ],
+              [
+                "Other debts",
+                400
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "$2,000 / $6,000 = 33%",
+          "visual_intent": "result",
+          "visual": {
+            "kind": "number",
+            "value": "33%",
+            "label": "debt-to-income ratio"
+          }
+        },
+        {
+          "text": "Lenders set different limits",
+          "visual_intent": "why it matters",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Measures ability to repay",
+              "Limits differ by lender",
+              "Limits differ by loan"
+            ]
+          }
+        },
+        {
+          "text": "Homeowners: 36% guide, 43% ceiling",
+          "visual_intent": "benchmarks",
+          "visual": {
+            "kind": "bars",
+            "title": "CFPB planning guides",
+            "items": [
+              [
+                "Homeowners",
+                36
+              ],
+              [
+                "Some lenders",
+                43
+              ],
+              [
+                "Renters",
+                20
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Run your two numbers first",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Total monthly debts",
+              "Gross monthly income",
+              "Check DTI before applying"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-why-is-the-43-debt-to-income-ratio-important-en-1791/",
+          "title": "CFPB Ask: What is a debt-to-income ratio?",
+          "supports": "Your debt-to-income ratio (DTI) is all your monthly debt payments divided by your gross monthly income; this number is one way lenders measure your ability to manage the monthly payments to repay the money you plan to borrow; different loan products and lenders will have different DTI limits; example: if you pay $1500 a month for your mortgage and another $100 a month for an auto loan and $400 a month for the rest of your debts, your monthly debt payments are $2,000; if your gross monthly income is $6,000, then your debt-to-income ratio is 33 percent ($2,000 is 33% of $6,000).",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_debt_income_calc_tool_2018-11_ADA.pdf",
+          "title": "CFPB Your Money, Your Goals: Debt-to-income calculator",
+          "supports": "Divide your total monthly debt payment by your gross monthly income, before taxes and insurance, and multiply by 100; homeowners: consider maintaining a debt-to-income ratio for all debts of 36 percent or less, your home mortgage is included; some lenders will go up to 43 percent or higher; renters: consider maintaining a debt-to-income ratio for all debts of 15-20 percent or less, your rent is not included; lenders use your debt-to-income ratio when considering your loan application.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "debt-to-income ratio",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Mortgage",
+        "#DebtToIncome",
+        "#Shorts"
+      ],
+      "tags": [
+        "debt-to-income ratio",
+        "DTI ratio",
+        "how to calculate DTI",
+        "43 percent DTI",
+        "mortgage approval",
+        "CFPB DTI"
+      ],
+      "description": "Debt-to-income ratio in one example: $2,000 of monthly debt payments on $6,000 of gross monthly income is a 33% DTI (CFPB). The CFPB's planning tool suggests 36% or less for homeowners, mortgage included (some lenders go to 43% or higher), and 15-20% or less for renters, rent excluded. Education only. Sources: CFPB Ask CFPB; CFPB Your Money, Your Goals DTI tool. Question for you: what does your own DTI come to?",
+      "factors": [
+        80,
+        76,
+        72,
+        78,
+        80,
+        72,
+        80
+      ],
+      "rationale": "Loan-approval math is core Money Systems cash-flow content; no batch covers DTI, and most explainers quote 43% as a law without the CFPB's own worked example or the separate homeowner and renter guides.",
+      "hypothesis": "A two-number worked-example hook ($2,000 on $6,000) with the payoff number in sentence one lifts stayed-to-watch on Money Systems."
+    },
+    {
+      "n": 4,
+      "title": "Closing Disclosure Late? Don't Close Your Mortgage Yet",
+      "title_candidates": [
+        "Closing Disclosure Late? Don't Close Your Mortgage Yet",
+        "Loan Estimate and Closing Disclosure Timing",
+        "Closing Disclosure Rules: Two Forms, Two Deadlines",
+        "Closing Disclosure and Loan Estimate Deadlines Explained"
+      ],
+      "script": "Before you close a mortgage, your lender owes you two forms, each on a three-business-day deadline. First, the lender must provide your Loan Estimate within three business days of receiving your application. It's a three-page form with the estimated rate, payment and closing costs, on one standard form for easy comparison. Second, you must receive the Closing Disclosure at least three business days before your closing. It's a five-page form covering the key features, costs and risks of the loan. Compare it with your Loan Estimate, check for errors and ask why any fee increased. If it hasn't arrived, the CFPB says request one immediately and don't close until you review it. Two forms, two deadlines: make your lender meet both. Follow The Money Systems for the cash math behind every closing.",
+      "scenes": [
+        {
+          "text": "2 forms, 3 business days each",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Loan Estimate",
+              "points": [
+                "3 business days after applying"
+              ]
+            },
+            "right": {
+              "title": "Closing Disclosure",
+              "points": [
+                "3 business days before closing"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Loan Estimate: 3 business days",
+          "visual_intent": "first deadline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Application: lender receives it",
+              "3 business days: Loan Estimate due"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "3 pages: rate, payment, costs",
+          "visual_intent": "what it shows",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Estimated interest rate",
+              "Monthly payment",
+              "Total closing costs"
+            ]
+          }
+        },
+        {
+          "text": "Closing Disclosure: 3 days before",
+          "visual_intent": "second deadline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Closing Disclosure: received",
+              "3 business days: then closing"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "5 pages: features, costs, risks",
+          "visual_intent": "what it shows",
+          "visual": {
+            "kind": "number",
+            "value": "5 pages",
+            "label": "Closing Disclosure"
+          }
+        },
+        {
+          "text": "Compare it to your Loan Estimate",
+          "visual_intent": "use the days",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Check for errors",
+              "Ask why fees increased",
+              "Match the Loan Estimate"
+            ]
+          }
+        },
+        {
+          "text": "No disclosure? Don't close",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Request it immediately",
+              "Review it",
+              "Then close"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/slug-en-1995",
+          "title": "CFPB Ask: What is a Loan Estimate?",
+          "supports": "A Loan Estimate is a three-page form that you receive after applying for a mortgage; the lender must provide you a Loan Estimate within three business days of receiving your application; it includes the estimated interest rate, monthly payment, and total closing costs for the loan; all lenders are required to use the same standard Loan Estimate form, which makes it easier to compare mortgage loans.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-do-not-get-a-closing-disclosure-three-days-before-my-mortgage-closing-en-1911",
+          "title": "CFPB Ask: What should I do if I do not get a Closing Disclosure three days before my mortgage closing?",
+          "supports": "Your lender is required to send you a Closing Disclosure that you must receive at least three business days before your closing; if you have not received this document, you should request one from your lender immediately; you should also not go through with the closing until you receive and review the Closing Disclosure; compare them to your Loan Estimate; make sure that there are no errors and that you understand the reason for any increase in fees or discrepancies.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/about-us/blog/know-before-you-owe-closing-disclosure/",
+          "title": "CFPB blog: Know Before You Owe: Closing Disclosure",
+          "supports": "The Closing Disclosure is a five-page form that helps you understand the key features, costs, and risks of your mortgage loan; the rule requires lenders to send you the Closing Disclosure at least three business days before you finalize your loan; this gives you time to compare your Closing Disclosure to your Loan Estimate.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "closing disclosure",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Mortgage",
+        "#HomeBuying",
+        "#Shorts"
+      ],
+      "tags": [
+        "closing disclosure",
+        "loan estimate",
+        "three day rule mortgage",
+        "mortgage closing",
+        "TRID",
+        "CFPB closing disclosure"
+      ],
+      "description": "Closing Disclosure rules: your lender must provide a three-page Loan Estimate within three business days of your application, and you must receive the five-page Closing Disclosure at least three business days before closing. Compare the two for errors and fee increases; if it hasn't arrived, the CFPB says request it and don't close until you review it. Education only. Sources: CFPB Ask CFPB (Loan Estimate; Closing Disclosure); CFPB blog. Question for you: did your last lender meet both deadlines?",
+      "factors": [
+        78,
+        74,
+        70,
+        78,
+        78,
+        72,
+        80
+      ],
+      "rationale": "Closing costs are the biggest one-time cash event in real-estate math; no MON script covers the two TRID deadlines, and most home-buying Shorts mention only the Closing Disclosure, not the paired Loan Estimate clock or what to do when it is late.",
+      "hypothesis": "A stakes hook (two forms, a deadline) with a question title and a loop ending holds viewers on Money Systems."
+    }
+  ]
+}

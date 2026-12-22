@@ -1,0 +1,306 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
+      "title_candidates": [
+        "Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
+        "Quadrantid Meteor Shower 2027: When to Watch",
+        "Quadrantids 2027: The Meteor Shower With a 6-Hour Peak",
+        "Quadrantid Meteor Shower: Why Its Peak Is So Short"
+      ],
+      "script": "The Quadrantids can top 100 meteors an hour, but the peak lasts only about 4-6 hours. For 2027, EarthSky says the peak is predicted around 3:30 UTC on January 4, which is the evening of January 3 in North America. A thin waning crescent Moon won't wash out much. The shower's chief parent isn't a comet but an asteroid named 2003 EH1. The name comes from Quadrans Muralis, a constellation created in 1795 and dropped in 1922, and the meteors now appear to come from Boötes. That radiant sits far to the north, so the shower isn't great from the Southern Hemisphere. Before dawn is the best time to watch, no matter where you are. Miss those few hours, and you wait another year. Follow DAAS Facts for the sky events worth setting an alarm for.",
+      "scenes": [
+        {
+          "text": "100 an hour, for 4-6 hours",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "bars",
+            "title": "Quadrantids 2027",
+            "items": [
+              [
+                "Meteors per hour",
+                100
+              ],
+              [
+                "Peak hours",
+                6
+              ]
+            ],
+            "unit": "",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Peak: Jan 4, 3:30 UTC",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Jan 3 evening: North America",
+              "Jan 4, 3:30 UTC: predicted peak"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Thin waning crescent Moon",
+          "visual_intent": "moon",
+          "visual": {
+            "kind": "number",
+            "value": "Crescent",
+            "label": "little moonlight"
+          }
+        },
+        {
+          "text": "Parent: asteroid 2003 EH1",
+          "visual_intent": "origin",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Most famous showers",
+              "points": [
+                "named for their radiant"
+              ]
+            },
+            "right": {
+              "title": "Quadrantids",
+              "points": [
+                "asteroid 2003 EH1"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A constellation dropped in 1922",
+          "visual_intent": "the name",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1795: Quadrans Muralis created",
+              "1922: dropped",
+              "Today: radiant in Boötes"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Best from the north, before dawn",
+          "visual_intent": "where and when",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Northern Hemisphere",
+              "Before dawn",
+              "Dark sky"
+            ]
+          }
+        },
+        {
+          "text": "Miss it, wait a year",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Check your time zone",
+              "Go out before dawn",
+              "Look northeast"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/",
+          "title": "EarthSky: 2027 Quadrantid meteor shower has narrow peak on January 3-4 (Dec 18, 2026)",
+          "supports": "Some 100 meteors per hour under a dark sky; an exceedingly narrow peak, in this case lasting only about 4-6 hours; AMS and IMO predicting 3:30 UTC on January 4, the evening of January 3 for North America; the moon in a waning crescent phase; the chief object that spawns the Quadrantids is an asteroid named 2003 EH1; Quadrans Muralis was created by Lalande in 1795 and dropped by the IAU in 1922; the radiant appears in the constellation Boötes; the radiant is far north, so the shower isn't great for the Southern Hemisphere; before dawn is the best time to watch, no matter where you are.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://starwalk.space/en/news/20056067-5690-9270-BC92-E3218DE7E486",
+          "title": "Star Walk: Quadrantids 2027: The First Major Meteor Shower of the Year",
+          "supports": "Peak of activity: January 4, around 3:30 GMT/UTC; meteors/hour: 120; the peak will last only about six hours; thin waning crescent Moon; parent body: asteroid 2003 EH1; radiant location: constellation Bootes; the name comes from the now-defunct constellation Quadrans Muralis, introduced by Jerome Lalande in 1795; visible from the Northern Hemisphere; active December 28 to January 12.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "Quadrantid meteor shower",
+      "hashtags": [
+        "#DAASFacts",
+        "#MeteorShower",
+        "#Astronomy",
+        "#Shorts"
+      ],
+      "tags": [
+        "Quadrantid meteor shower",
+        "Quadrantids 2027",
+        "meteor shower January 2027",
+        "2003 EH1",
+        "best time to see meteors"
+      ],
+      "description": "Quadrantid meteor shower 2027: up to about 100 meteors an hour, but the peak lasts only about 4-6 hours, predicted around 3:30 UTC on January 4 (the evening of January 3 in North America), under a thin crescent Moon. Its parent is asteroid 2003 EH1, and its name comes from a constellation dropped in 1922. Sources: EarthSky; Star Walk. Question for you: will you set an alarm for it?",
+      "factors": [
+        82,
+        78,
+        74,
+        76,
+        80,
+        74,
+        78
+      ],
+      "rationale": "Seasonal: the first major shower of 2027 peaks within two weeks; no batch covers it, and most posts give a date without the few-hour peak, the asteroid parent or the vanished constellation behind the name.",
+      "hypothesis": "A contrast hook (100 an hour, but only hours long) with a number title lifts stayed-to-watch on Facts sky-event Shorts."
+    },
+    {
+      "n": 4,
+      "title": "Why a Ball Drops on New Year's Eve: Sailors' Clocks",
+      "title_candidates": [
+        "Why a Ball Drops on New Year's Eve: Sailors' Clocks",
+        "New Year's Ball Drop: It Began as a Signal for Ships",
+        "The Ball Drop Was a Navy Time Signal First",
+        "Times Square Ball Drop History Starts With Sailors"
+      ],
+      "script": "The Times Square ball drop copies a signal sailors once used to set their ship clocks. Knowing the correct time let sailors work out their longitude. In 1829, Royal Navy Captain Robert Wauchope set up a time ball mechanism in Portsmouth, England, and in 1833 the Royal Observatory at Greenwich put a time ball on its roof, which still drops at 1 p.m. Captains watched it fall and checked their chronometers. New York got one in 1877, on the Western Union building. In 1907, the first New Year's Eve ball descended in Times Square: iron and wood, 700 pounds, 100 light bulbs. It has dropped every year except 1942 and 1943, during wartime dimouts. So every New Year's countdown ends on a signal built for sailors' clocks. Follow DAAS Facts for the history hiding inside holiday traditions.",
+      "scenes": [
+        {
+          "text": "The ball drop was a ship signal",
+          "visual_intent": "hook statement",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Then",
+              "points": [
+                "time ball for sailors"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "New Year's Eve ball"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Correct time = longitude",
+          "visual_intent": "why sailors cared",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Know the exact time",
+              "Compare with local time",
+              "Find longitude"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "1829 Portsmouth, 1833 Greenwich",
+          "visual_intent": "first time balls",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1829: Portsmouth time ball",
+              "1833: Greenwich time ball"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Ball falls, captains check clocks",
+          "visual_intent": "how it worked",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Ball drops at 1 p.m.",
+              "Captains watch",
+              "Chronometers checked"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "New York's time ball: 1877",
+          "visual_intent": "New York",
+          "visual": {
+            "kind": "number",
+            "value": "1877",
+            "label": "Western Union building time ball"
+          }
+        },
+        {
+          "text": "1907: 700 pounds, 100 bulbs",
+          "visual_intent": "first New Year's ball",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Iron and wood",
+              "700 pounds",
+              "100 light bulbs"
+            ]
+          }
+        },
+        {
+          "text": "Skipped only 1942 and 1943",
+          "visual_intent": "loop payoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1907: first drop",
+              "1942-1943: wartime dimouts",
+              "Today: still dropping"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://southstreetseaportmuseum.org/time-balls/",
+          "title": "South Street Seaport Museum: Time Balls (Oct 31, 2024)",
+          "supports": "Knowing the correct time enabled sailors to determine their longitude; in 1829, Royal Navy Captain Robert Wauchope set up a time ball mechanism in Portsmouth, England; in 1833 the Royal Observatory in Greenwich erected its own time ball that is still active today; when captains saw the ball drop they checked their chronometers against the official time; New Yorkers first got their own real time ball in September of 1877, on the Western Union Building at 195 Broadway.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/",
+          "title": "Smithsonian Magazine: The First-Ever Times Square Ball Drop Was Held in 1907 (Dec 31, 2024)",
+          "supports": "The first ball drop in 1907 used an iron and wood ball weighing 700 pounds, five feet in diameter and covered in 100 lightbulbs; in 1833, the Royal Observatory at Greenwich installed a time ball on its roof so ships could coordinate their times; the ball has dropped every year except 1942 and 1943, when wartime dimouts prohibited excessive light.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.npr.org/2024/12/31/nx-s1-5235245/new-years-eve-ball-drop-times-square",
+          "title": "NPR: Why do we drop a ball on New Year's Eve? (Dec 31, 2024)",
+          "supports": "The ball drop has been a fixture of New Year's Eve since 1907; the original was a 700-pound ball of iron and wood with 100 light bulbs; the Greenwich time ball drops at 1 p.m.; the ball dropped every year except 1942 and 1943, due to lighting restrictions during World War II.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "ball drop",
+      "hashtags": [
+        "#DAASFacts",
+        "#NewYearsEve",
+        "#History",
+        "#Shorts"
+      ],
+      "tags": [
+        "ball drop history",
+        "Times Square ball drop",
+        "time ball",
+        "why does the ball drop",
+        "New Year's Eve history"
+      ],
+      "description": "Ball drop history: the Times Square New Year's Eve ball copies the time ball, a signal sailors used to check their chronometers and find longitude (Portsmouth 1829, Greenwich 1833, New York 1877). The first ball in 1907 was iron and wood, 700 pounds, with 100 light bulbs, and it has dropped every year except 1942 and 1943. Sources: South Street Seaport Museum; Smithsonian Magazine; NPR. Question for you: will you think of sailors at midnight?",
+      "factors": [
+        80,
+        80,
+        72,
+        74,
+        78,
+        74,
+        76
+      ],
+      "rationale": "Seasonal: New Year's Eve falls inside the next 10 days; no batch covers it, and most ball-drop posts start in 1907 and skip the navigation time ball that explains why a falling ball marks a moment at all.",
+      "hypothesis": "A plain statement hook with a payoff title and a loop ending tests whether a history reveal holds Facts viewers without a number."
+    }
+  ]
+}
