@@ -1,17 +1,17 @@
 # OMEGA ONE growth report
 Medians, ratios, milestones and verdicts are OMEGA calculations, not YouTube metrics (YouTube API Developer Policies III.E.4.h).
-Generated 2026-12-21T00:47:36Z by `cimos_control.growth` (deterministic, from omega-ledger). Correlations from small samples, not proof. Public feed only: 30-day views and retention are UNKNOWN.
+Generated 2026-12-22T00:38:32Z by `cimos_control.growth` (deterministic, from omega-ledger). Correlations from small samples, not proof. Public feed only: 30-day views and retention are UNKNOWN.
 
 ## Experiment arms by milestone
 
 ### Average percentage viewed (YouTube Analytics)
-- **channel**: DAAS-BUSINESS n=31 median=41.06%, DAAS-FACTS n=38 median=35.739999999999995%, DAAS-FINANCE n=20 median=50.324999999999996%, DAAS-LUXURY n=26 median=40.79%, DAAS-TECH n=23 median=35.8%, MONEY-SYSTEMS n=19 median=4.74%
-- **ending**: loop n=27 median=43.65%, payoff n=81 median=41.06%, question n=19 median=48.91%
+- **channel**: DAAS-BUSINESS n=32 median=40.585%, DAAS-FACTS n=39 median=35.9%, DAAS-FINANCE n=21 median=50.13000000000001%, DAAS-LUXURY n=27 median=44.66%, DAAS-TECH n=24 median=38.78%, MONEY-SYSTEMS n=18 median=6.61%
+- **ending**: loop n=27 median=43.65%, payoff n=81 median=41.06%, question n=19 median=48.54%
 - **format**: short_30_45 n=8 median=57.654999999999994%, standard n=119 median=42.36%
-- **hook_type**: contrast n=23 median=40.11%, number n=31 median=45.13%, question n=45 median=41.06%, stakes n=12 median=57.754999999999995%, statement n=16 median=44.155%
+- **hook_type**: contrast n=23 median=40.11%, number n=31 median=45.66%, question n=45 median=41.06%, stakes n=12 median=57.89%, statement n=16 median=44.155%
 - **length**: 130-138w n=119 median=42.36%, <110w n=8 median=57.654999999999994%
-- **music**: music n=38 median=42.555%, none n=37 median=50.24999999999999%
-- **title_style**: bare_label n=43 median=35.58%, descriptive n=36 median=26.64%, number n=34 median=50.324999999999996%, payoff n=21 median=37.15%, question n=23 median=41.81%
+- **music**: music n=38 median=42.555%, none n=37 median=49.53%
+- **title_style**: bare_label n=43 median=35.58%, descriptive n=38 median=27.295%, number n=34 median=51.035%, payoff n=21 median=37.15%, question n=25 median=39.47%
 
 ### 24 h
 - **channel**: DAAS-BUSINESS n=25 median=8, DAAS-FACTS n=24 median=21.0, DAAS-FINANCE n=20 median=10.0, DAAS-LUXURY n=22 median=21.0, DAAS-TECH n=20 median=21.0, MONEY-SYSTEMS n=26 median=0.0; verdict NO_CLEAR_DIFFERENCE
@@ -23,22 +23,22 @@ Generated 2026-12-21T00:47:36Z by `cimos_control.growth` (deterministic, from om
 - **title_style**: bare_label n=40 median=9.0, descriptive n=22 median=18.5, number n=32 median=18.0, payoff n=19 median=17, question n=24 median=7.5; verdict NO_CLEAR_DIFFERENCE
 
 ### 72 h
-- **channel**: DAAS-BUSINESS n=24 median=10.0, DAAS-FACTS n=23 median=32, DAAS-FINANCE n=19 median=10, DAAS-LUXURY n=21 median=28, DAAS-TECH n=19 median=22, MONEY-SYSTEMS n=25 median=0; verdict NO_CLEAR_DIFFERENCE
+- **channel**: DAAS-BUSINESS n=25 median=10, DAAS-FACTS n=24 median=31.5, DAAS-FINANCE n=20 median=11.0, DAAS-LUXURY n=22 median=29.5, DAAS-TECH n=20 median=22.5, MONEY-SYSTEMS n=26 median=0.0; verdict NO_CLEAR_DIFFERENCE
 - **ending**: loop n=30 median=10.0, payoff n=80 median=13.0, question n=21 median=13; verdict NO_CLEAR_DIFFERENCE
 - **format**: short_30_45 n=9 median=31, standard n=122 median=12.0; verdict WINNER (short_30_45)
 - **hook_type**: contrast n=24 median=8.5, number n=31 median=24, question n=44 median=11.0, stakes n=17 median=6, statement n=15 median=19; verdict NO_CLEAR_DIFFERENCE
 - **length**: 130-138w n=121 median=12, <110w n=9 median=31, >138w n=1 median=0; verdict WINNER (<110w)
 - **music**: music n=38 median=18.5, none n=41 median=10; verdict WINNER (music)
-- **title_style**: bare_label n=40 median=9.5, descriptive n=18 median=23.5, number n=34 median=19.5, payoff n=18 median=15.0, question n=21 median=10; verdict NO_CLEAR_DIFFERENCE
+- **title_style**: bare_label n=40 median=9.5, descriptive n=20 median=23.5, number n=35 median=20, payoff n=18 median=15.0, question n=24 median=9.5; verdict NO_CLEAR_DIFFERENCE
 
 ### 168 h
-- **channel**: DAAS-BUSINESS n=20 median=9.5, DAAS-FACTS n=20 median=35.0, DAAS-FINANCE n=19 median=12, DAAS-LUXURY n=19 median=28, DAAS-TECH n=19 median=24, MONEY-SYSTEMS n=21 median=0; verdict NO_CLEAR_DIFFERENCE
-- **ending**: loop n=23 median=10, payoff n=78 median=12.5, question n=17 median=22; verdict WINNER (question)
-- **format**: short_30_45 n=9 median=31, standard n=109 median=12; verdict WINNER (short_30_45)
-- **hook_type**: contrast n=25 median=9, number n=25 median=25, question n=40 median=11.0, stakes n=16 median=7.0, statement n=12 median=23.5; verdict NO_CLEAR_DIFFERENCE
-- **length**: 130-138w n=108 median=12.5, <110w n=9 median=31, >138w n=1 median=0; verdict WINNER (<110w)
-- **music**: music n=36 median=21.5, none n=35 median=12; verdict WINNER (music)
-- **title_style**: bare_label n=35 median=9, descriptive n=14 median=24.5, number n=33 median=20, payoff n=17 median=26, question n=19 median=9; verdict NO_CLEAR_DIFFERENCE
+- **channel**: DAAS-BUSINESS n=22 median=9.5, DAAS-FACTS n=22 median=32.0, DAAS-FINANCE n=19 median=12, DAAS-LUXURY n=21 median=28, DAAS-TECH n=20 median=23.0, MONEY-SYSTEMS n=23 median=0; verdict NO_CLEAR_DIFFERENCE
+- **ending**: loop n=28 median=10.5, payoff n=79 median=13, question n=20 median=16.5; verdict NO_CLEAR_DIFFERENCE
+- **format**: short_30_45 n=9 median=31, standard n=118 median=13.0; verdict WINNER (short_30_45)
+- **hook_type**: contrast n=27 median=9, number n=28 median=25.5, question n=40 median=11.0, stakes n=16 median=7.0, statement n=16 median=20.0; verdict NO_CLEAR_DIFFERENCE
+- **length**: 130-138w n=117 median=13, <110w n=9 median=31, >138w n=1 median=0; verdict WINNER (<110w)
+- **music**: music n=40 median=21.0, none n=40 median=12.0; verdict WINNER (music)
+- **title_style**: bare_label n=35 median=9, descriptive n=14 median=24.5, number n=36 median=20.5, payoff n=20 median=20.5, question n=22 median=9.5; verdict NO_CLEAR_DIFFERENCE
 
 ## Randomized experiments paired by channel and Pacific day
 
@@ -49,7 +49,7 @@ Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels
 - **E4 length**, 168 h: 2 pairs, short_30_45 ahead in 1, standard ahead in 1, p=1.00; INSUFFICIENT_DATA
 - **E6 music bed**, 24 h: 12 pairs, music ahead in 6, none ahead in 3, p=0.51; NO_CLEAR_DIFFERENCE
 - **E6 music bed**, 72 h: 15 pairs, music ahead in 6, none ahead in 5, p=1.00; NO_CLEAR_DIFFERENCE
-- **E6 music bed**, 168 h: 16 pairs, music ahead in 8, none ahead in 5, p=0.58; NO_CLEAR_DIFFERENCE
+- **E6 music bed**, 168 h: 17 pairs, music ahead in 8, none ahead in 6, p=0.79; NO_CLEAR_DIFFERENCE
 
 ## Next-batch guidance
 
@@ -123,7 +123,7 @@ Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels
 | 2026-12-07T18:05 | DAAS-BUSINESS | BIZ-20261202-002 | number | number | 12 | 13 | 14 | 14 |
 | 2026-12-07T20:03 | MONEY-SYSTEMS | MON-20261202-003 | number | contrast | 0 | UNKNOWN | 0 | 0 |
 | 2026-12-07T21:03 | DAAS-FACTS | FAC-20261202-003 | payoff | contrast | 849 | UNKNOWN | 987 | 987 |
-| 2026-12-07T23:03 | DAAS-LUXURY | LUX-20261202-001 | number | stakes | 67 | 74 | 75 | 76 |
+| 2026-12-07T23:03 | DAAS-LUXURY | LUX-20261202-001 | number | stakes | 67 | 74 | 75 | 77 |
 | 2026-12-08T02:02 | DAAS-TECH | TEC-20261202-001 | descriptive | contrast | 19 | 20 | 22 | 22 |
 | 2026-12-08T05:01 | DAAS-FINANCE | FIN-20261202-003 | number | number | 20 | 20 | 21 | 22 |
 | 2026-12-08T06:01 | DAAS-BUSINESS | BIZ-20261204-002 | number | number | 4 | 6 | 6 | 6 |
@@ -135,7 +135,7 @@ Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels
 | 2026-12-08T18:06 | DAAS-BUSINESS | BIZ-20261204-001 | question | number | 10 | 11 | 11 | 11 |
 | 2026-12-08T20:04 | MONEY-SYSTEMS | MON-20261204-002 | payoff | contrast | 0 | 8 | 8 | 8 |
 | 2026-12-08T21:03 | DAAS-FACTS | FAC-20261204-001 | descriptive | contrast | 9 | 9 | 9 | 9 |
-| 2026-12-08T23:02 | DAAS-LUXURY | LUX-20261204-002 | payoff | statement | 25 | 27 | 28 | 28 |
+| 2026-12-08T23:02 | DAAS-LUXURY | LUX-20261204-002 | payoff | statement | 25 | 27 | 28 | 29 |
 | 2026-12-09T02:02 | DAAS-TECH | TEC-20261204-002 | question | contrast | 7 | 7 | 8 | 8 |
 | 2026-12-09T05:01 | DAAS-FINANCE | FIN-20261204-001 | number | number | UNKNOWN | 24 | 25 | 29 |
 | 2026-12-09T06:01 | DAAS-BUSINESS | BIZ-20261205-002 | number | stakes | UNKNOWN | 10 | 10 | 10 |
@@ -153,7 +153,7 @@ Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels
 | 2026-12-10T06:01 | DAAS-BUSINESS | BIZ-20261206-002 | question | contrast | 8 | 8 | 8 | 8 |
 | 2026-12-10T08:02 | MONEY-SYSTEMS | MON-20261206-001 | question | contrast | 0 | 0 | 0 | 0 |
 | 2026-12-10T09:03 | DAAS-FACTS | FAC-20261206-001 | question | number | 73 | 88 | 88 | 88 |
-| 2026-12-10T11:03 | DAAS-LUXURY | LUX-20261206-001 | number | statement | UNKNOWN | 35 | 39 | 39 |
+| 2026-12-10T11:03 | DAAS-LUXURY | LUX-20261206-001 | number | statement | UNKNOWN | 35 | 39 | 40 |
 | 2026-12-10T14:04 | DAAS-TECH | TEC-20261206-001 | payoff | stakes | UNKNOWN | 10 | 10 | 10 |
 | 2026-12-10T17:07 | DAAS-FINANCE | FIN-20261206-002 | number | stakes | 15 | 15 | 16 | 16 |
 | 2026-12-10T18:06 | DAAS-BUSINESS | BIZ-20261206-001 | question | number | 16 | 17 | 19 | 19 |
@@ -172,7 +172,7 @@ Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels
 | 2026-12-12T02:02 | DAAS-TECH | TEC-20261203-101 | question | contrast | UNKNOWN | 200 | 213 | 214 |
 | 2026-12-12T05:02 | DAAS-FINANCE | FIN-20261203-101 | payoff | statement | 5 | 5 | 5 | 5 |
 | 2026-12-12T09:03 | DAAS-FACTS | FAC-20261203-101 | payoff | contrast | 25 | 31 | 31 | 31 |
-| 2026-12-12T11:02 | DAAS-LUXURY | LUX-20261208-101 | number | number | 102 | 149 | 167 | 176 |
+| 2026-12-12T11:02 | DAAS-LUXURY | LUX-20261208-101 | number | number | 102 | 149 | 167 | 178 |
 | 2026-12-12T17:05 | DAAS-FINANCE | FIN-20261208-101 | payoff | stakes | 8 | 10 | 10 | 10 |
 | 2026-12-12T18:05 | DAAS-BUSINESS | BIZ-20261208-101 | question | number | 7 | 10 | 10 | 10 |
 | 2026-12-12T20:03 | MONEY-SYSTEMS | MON-20261208-101 | number | stakes | 0 | 0 | 0 | 0 |
@@ -180,22 +180,24 @@ Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels
 | 2026-12-13T02:01 | DAAS-TECH | TEC-20261207-002 | payoff | number | 24 | 26 | 26 | 26 |
 | 2026-12-13T06:01 | DAAS-BUSINESS | BIZ-20261208-001 | number | stakes | 18 | 19 | 20 | 20 |
 | 2026-12-13T08:02 | MONEY-SYSTEMS | MON-20261208-001 | question | contrast | 1 | 1 | 1 | 1 |
-| 2026-12-13T11:03 | DAAS-LUXURY | LUX-20261208-001 | payoff | statement | 93 | 114 | 117 | 118 |
-| 2026-12-13T14:03 | DAAS-TECH | TEC-20261208-002 | number | statement | 18 | 19 | 21 | 21 |
+| 2026-12-13T11:03 | DAAS-LUXURY | LUX-20261208-001 | payoff | statement | 93 | 114 | 117 | 119 |
+| 2026-12-13T14:03 | DAAS-TECH | TEC-20261208-002 | number | statement | 18 | 19 | 21 | 22 |
 | 2026-12-13T17:05 | DAAS-FINANCE | FIN-20261208-001 | number | number | 7 | 9 | 12 | 12 |
 | 2026-12-13T20:03 | MONEY-SYSTEMS | MON-20261208-002 | number | stakes | 0 | 0 | 0 | 0 |
 | 2026-12-13T21:02 | DAAS-FACTS | FAC-20261208-002 | payoff | statement | 21 | 22 | 22 | 22 |
-| 2026-12-13T23:02 | DAAS-LUXURY | LUX-20261208-002 | number | number | 59 | 87 | UNKNOWN | 89 |
-| 2026-12-14T02:02 | DAAS-TECH | TEC-20261208-001 | payoff | statement | 17 | 18 | UNKNOWN | 19 |
-| 2026-12-14T06:01 | DAAS-BUSINESS | BIZ-20261208-004 | payoff | statement | 9 | 12 | UNKNOWN | 14 |
-| 2026-12-14T08:03 | MONEY-SYSTEMS | MON-20261208-003 | question | statement | 1 | 1 | UNKNOWN | 1 |
-| 2026-12-14T09:02 | DAAS-FACTS | FAC-20261208-003 | number | number | 21 | 25 | UNKNOWN | 29 |
-| 2026-12-14T11:04 | DAAS-LUXURY | LUX-20261208-003 | question | statement | 10 | 12 | UNKNOWN | 12 |
-| 2026-12-14T18:04 | DAAS-BUSINESS | BIZ-20261208-003 | number | number | 2 | 5 | UNKNOWN | 7 |
-| 2026-12-14T20:04 | MONEY-SYSTEMS | MON-20261208-004 | payoff | contrast | 3 | 3 | UNKNOWN | 3 |
-| 2026-12-14T21:03 | DAAS-FACTS | FAC-20261208-004 | question | contrast | 11 | 13 | UNKNOWN | 13 |
+| 2026-12-13T23:02 | DAAS-LUXURY | LUX-20261208-002 | number | number | 59 | 87 | 90 | 92 |
+| 2026-12-14T02:02 | DAAS-TECH | TEC-20261208-001 | payoff | statement | 17 | 18 | 19 | 19 |
+| 2026-12-14T06:01 | DAAS-BUSINESS | BIZ-20261208-004 | payoff | statement | 9 | 12 | 14 | 14 |
+| 2026-12-14T08:03 | MONEY-SYSTEMS | MON-20261208-003 | question | statement | 1 | 1 | 1 | 1 |
+| 2026-12-14T09:02 | DAAS-FACTS | FAC-20261208-003 | number | number | 21 | 25 | 29 | 29 |
+| 2026-12-14T11:04 | DAAS-LUXURY | LUX-20261208-003 | question | statement | 10 | 12 | 14 | 14 |
+| 2026-12-14T18:04 | DAAS-BUSINESS | BIZ-20261208-003 | number | number | 2 | 5 | 7 | 7 |
+| 2026-12-14T20:04 | MONEY-SYSTEMS | MON-20261208-004 | payoff | contrast | 3 | 3 | 3 | 3 |
+| 2026-12-14T21:03 | DAAS-FACTS | FAC-20261208-004 | question | contrast | 11 | 13 | 13 | 13 |
 | 2026-12-15T18:06 | DAAS-BUSINESS | BIZ-20261212-002 | question | stakes | 6 | 9 | UNKNOWN | 10 |
 | 2026-12-15T20:04 | MONEY-SYSTEMS | MON-20261212-002 | descriptive | stakes | 0 | 0 | UNKNOWN | 0 |
 | 2026-12-16T09:03 | DAAS-FACTS | FAC-20261212-003 | descriptive | number | 8 | 10 | UNKNOWN | 10 |
-| 2026-12-16T18:08 | DAAS-BUSINESS | BIZ-20261212-003 | descriptive | number | 29 | 57 | UNKNOWN | 59 |
+| 2026-12-16T18:08 | DAAS-BUSINESS | BIZ-20261212-003 | descriptive | number | 29 | 57 | UNKNOWN | 60 |
 | 2026-12-17T08:03 | MONEY-SYSTEMS | MON-20261212-005 | descriptive | number | 4 | 4 | UNKNOWN | 4 |
+| 2026-12-21T20:00 | MONEY-SYSTEMS | MON-20261212-001 | number | number | UNKNOWN | UNKNOWN | UNKNOWN | 0 |
+| 2026-12-21T21:01 | DAAS-FACTS | FAC-20261208-001 | question | contrast | UNKNOWN | UNKNOWN | UNKNOWN | 2 |
