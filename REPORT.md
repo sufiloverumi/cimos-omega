@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-22T17:14:51Z (deterministic, from omega-ledger). Verified publications to date: **143**.
+Generated 2026-12-22T20:02:57Z (deterministic, from omega-ledger). Verified publications to date: **143**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -29,7 +29,6 @@ Generated 2026-12-22T17:14:51Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FACTS | 25 | 6 | 9 | Mon Dec 28 01:15 PT | 2 | 4 | 2918 |
 
 ## Published in the last 24 h
-- Mon Dec 21 12:00 PT MONEY-SYSTEMS MON-20261212-001: https://www.youtube.com/watch?v=YJfbS2cd6ms
 - Mon Dec 21 13:00 PT DAAS-FACTS FAC-20261208-001: https://www.youtube.com/watch?v=Zq98Lqq5aXI
 - Mon Dec 21 18:00 PT DAAS-TECH TEC-20261208-003: https://www.youtube.com/watch?v=XcW-u2p9fUM
 - Mon Dec 21 22:00 PT DAAS-BUSINESS BIZ-20261208-002: https://www.youtube.com/watch?v=44UaunT1qwQ
@@ -44,6 +43,6 @@ Generated 2026-12-22T17:14:51Z (deterministic, from omega-ledger). Verified publ
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
-- Cost ledger: Actions 2389 min in 2026-12 (measured 2026-12-22T14:25:18+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
+- Cost ledger: Actions 2398 min in 2026-12 (measured 2026-12-22T20:02:57+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
 - Public metrics updated: 2026-12-22T16:44:32Z
