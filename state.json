@@ -1,20 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-22T06:44:41Z",
+  "generated_at": "2026-12-22T06:45:04Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "a2611f50ece82f1153accfb92cabb3afad316437",
+    "ledger_parent_commit": "ae25def896a7df72167f61e7a8919679aa093c72",
     "production_ledger_sha256": "e01857b0da43c2a4534c067770287713c6e0ed12009746e334c4c93f5d2f3574",
-    "publish_ledger_sha256": "af8c84024707054d001573a13d38047c2e214ad53d0c4f1cb05ecfdfbf2d16ce"
+    "publish_ledger_sha256": "637c1e59c90e7fd4dc05ea8f42f51f126efe9f03ce828300f9df397c97e75020"
   },
   "counts": {
     "BLOCKED": 8,
     "DELIVERED": 7,
     "PLANNED": 27,
     "PRODUCED": 14,
-    "PUBLISHED": 141,
+    "PUBLISHED": 142,
     "RETIRED": 8,
-    "SCHEDULED": 21
+    "SCHEDULED": 20
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 3,
@@ -499,7 +499,7 @@
     {
       "content_id": "BIZ-20261208-002",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "48473775306",
       "media_sha256": "66b6d271ce62e93ccc622f95f1174536e4a8b3b973ca4c8ef15cd04301839501",
       "produced_at": "2026-12-10T04:54:27+00:00",
@@ -508,7 +508,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261208-002/66b6d271ce62/video.mp4",
       "buffer_post_id": "6b2972e3559f09b033cb4eaf",
       "due_at": "2026-12-22T06:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/44UaunT1qwQ",
+      "youtube_video_id": "44UaunT1qwQ",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "BIZ-20261208-003",
