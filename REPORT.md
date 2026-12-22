@@ -1,9 +1,10 @@
 # OMEGA ONE operations report
-Generated 2026-12-22T02:41:13Z (deterministic, from omega-ledger). Verified publications to date: **141**.
+Generated 2026-12-22T06:43:13Z (deterministic, from omega-ledger). Verified publications to date: **141**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-001 (DAAS-LUXURY) due Sat Dec 12 15:00 PT: no YouTube ID after 2 h
+- OVERDUE TEC-20261208-003 (DAAS-TECH) due Mon Dec 21 18:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -16,7 +17,7 @@ Generated 2026-12-22T02:41:13Z (deterministic, from omega-ledger). Verified publ
 - OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
-- EMPTY SLOTS DAAS-FINANCE: 3 free in next 48 h
+- EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
 - EMPTY SLOTS DAAS-BUSINESS: 2 free in next 48 h
 - EMPTY SLOTS MONEY-SYSTEMS: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
@@ -26,22 +27,22 @@ Generated 2026-12-22T02:41:13Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 22 | 2 | 9 | Wed Dec 23 15:00 PT | 2 | 4 | 1951 |
 | DAAS-TECH | 22 | 2 | 8 | Wed Dec 23 18:00 PT | 2 | 4 | 914 |
-| DAAS-FINANCE | 20 | 0 | 8 | NONE | 3 | 6 | 1473 |
-| DAAS-BUSINESS | 25 | 5 | 8 | Fri Dec 25 23:00 PT | 2 | 4 | 447 |
-| MONEY-SYSTEMS | 27 | 2 | 8 | Wed Dec 23 12:30 PT | 2 | 3 | 201 |
+| DAAS-FINANCE | 20 | 0 | 8 | NONE | 2 | 7 | 1473 |
+| DAAS-BUSINESS | 25 | 4 | 8 | Fri Dec 25 23:00 PT | 2 | 4 | 447 |
+| MONEY-SYSTEMS | 27 | 2 | 8 | Wed Dec 23 12:30 PT | 2 | 4 | 201 |
 | DAAS-FACTS | 25 | 5 | 9 | Sun Dec 27 01:00 PT | 2 | 4 | 2918 |
 
 ## Published in the last 24 h
 - Mon Dec 21 12:00 PT MONEY-SYSTEMS MON-20261212-001: https://www.youtube.com/watch?v=YJfbS2cd6ms
 - Mon Dec 21 13:00 PT DAAS-FACTS FAC-20261208-001: https://www.youtube.com/watch?v=Zq98Lqq5aXI
-- awaiting confirmation (due within 2 h): TEC-20261208-003
+- awaiting confirmation (due within 2 h): BIZ-20261208-002
 
 ## Next 24 h
-- Mon Dec 21 22:00 PT DAAS-BUSINESS BIZ-20261208-002
 - Tue Dec 22 12:15 PT MONEY-SYSTEMS MON-20261212-004
 - Tue Dec 22 13:15 PT DAAS-FACTS FAC-20261212-002
 - Tue Dec 22 15:00 PT DAAS-LUXURY LUX-20261209-001
 - Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001
+- Tue Dec 22 22:15 PT DAAS-BUSINESS BIZ-20261212-001
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
