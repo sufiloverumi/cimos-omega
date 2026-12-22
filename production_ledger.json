@@ -3396,6 +3396,29 @@
         "status": "ANIMATED"
       }
     },
+    "FIN-20261212-006": {
+      "at": "2026-12-22T02:29:28+00:00",
+      "bytes": 9601815,
+      "channel_key": "DAAS-FINANCE",
+      "duration_s": 53.41,
+      "media_sha256": "78072d8d520084932dbe7d3e67571f4b0d8c9f6955d6d3ef24175f2fbb3c20e9",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "3798aab72834eff337c030d5031df852d6a2e6ba2d3e61a13ac6ae083022d6e6",
+        "experiment": null,
+        "mood": "calm-confident",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20261222-017",
+      "run_id": "50953559440",
+      "script_sha256": "688e8f4597ecb7196ad7dc3fee30b676c0466320545608f540b943040e0cf076",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
     "LUX-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4207534,
@@ -4477,6 +4500,29 @@
       "request_id": "R-20261221-012",
       "run_id": "50940521211",
       "script_sha256": "6b8ee33cd6dbcbe0a8e7cb277dc0676e6efc5a144182c18f15f18aaeaaaeffb9",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
+    "MON-20261222-001": {
+      "at": "2026-12-22T02:29:28+00:00",
+      "bytes": 11424067,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 58.98,
+      "media_sha256": "d1c6cde1813a2a66e5a841ecd64f258ee514d1093e001b30b2767d12eca50840",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "bd75d95e8f6d32b02e0e975c7cb2f3a3c61a05e19daeeb0794b13a79d8dadf1a",
+        "experiment": null,
+        "mood": "reassuring-informative",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20261222-017",
+      "run_id": "50953559440",
+      "script_sha256": "bc6adac0d9cf0745827a919a785187ffc544e312d797eeff1edc0a405563e4a6",
       "style": {
         "policy": "animated-v1",
         "status": "ANIMATED"
@@ -9862,14 +9908,24 @@
       ],
       "run_id": "50943443960",
       "state": "HANDLED"
+    },
+    "R-20261222-017": {
+      "at": "2026-12-22T02:29:28+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "FIN-20261212-006",
+        "MON-20261222-001"
+      ],
+      "run_id": "50953559440",
+      "state": "HANDLED"
     }
   },
   "schema": 1,
   "usage": {
-    "actions_minutes_used": 2319,
+    "actions_minutes_used": 2328,
     "budget_minutes": 3000,
-    "measured_at": "2026-12-22T01:57:48+00:00",
+    "measured_at": "2026-12-22T02:29:28+00:00",
     "month": "2026-12",
-    "run_id": "50943443960"
+    "run_id": "50953559440"
   }
 }
