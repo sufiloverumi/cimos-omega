@@ -2956,6 +2956,29 @@
         "status": "ANIMATED"
       }
     },
+    "FAC-20261222-101": {
+      "at": "2026-12-22T02:41:13+00:00",
+      "bytes": 6521034,
+      "channel_key": "DAAS-FACTS",
+      "duration_s": 31.86,
+      "media_sha256": "f8035216c5f2a07f9ab317289da9ab4c4968d57f0f8ee1e21fcb984008ff6d08",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "6cb507fdca34efe988f271f8f7b9d51e0a9481ce0d1d1fa07725200f1c5a01ad",
+        "experiment": null,
+        "mood": "mysterious-curious",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 10.9
+      },
+      "request_id": "R-20261222-101",
+      "run_id": "50955641746",
+      "script_sha256": "3c0b5ebb22c0b88939b5033d375b77d14fa00565956c682438e750f37a46c4b9",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
     "FIN-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4123745,
@@ -3910,6 +3933,29 @@
       "request_id": "R-20261221-013",
       "run_id": "50940521211",
       "script_sha256": "e3afeff2ccc5f12d4ede2b85eacbfb99bd4692c30632fb5c1fbd30223b4b9d12",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
+    "LUX-20261222-101": {
+      "at": "2026-12-22T02:41:13+00:00",
+      "bytes": 7212917,
+      "channel_key": "DAAS-LUXURY",
+      "duration_s": 34.16,
+      "media_sha256": "8f755f238a796a4652ccce083a87e0ca321230eb7d1e2de1ff6a2f9512c22e3a",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "395c0aac1cbc113b7d658058a7a65a43fe31ee585f031714a963becd50c43f66",
+        "experiment": null,
+        "mood": "elegant-cinematic",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20261222-101",
+      "run_id": "50955641746",
+      "script_sha256": "a072c41b31a3161e70ec87a96a383b85348a148c6bb5b5daafe57114fbb290a8",
       "style": {
         "policy": "animated-v1",
         "status": "ANIMATED"
@@ -9918,14 +9964,24 @@
       ],
       "run_id": "50953559440",
       "state": "HANDLED"
+    },
+    "R-20261222-101": {
+      "at": "2026-12-22T02:41:13+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "FAC-20261222-101",
+        "LUX-20261222-101"
+      ],
+      "run_id": "50955641746",
+      "state": "HANDLED"
     }
   },
   "schema": 1,
   "usage": {
-    "actions_minutes_used": 2328,
+    "actions_minutes_used": 2353,
     "budget_minutes": 3000,
-    "measured_at": "2026-12-22T02:29:28+00:00",
+    "measured_at": "2026-12-22T02:41:13+00:00",
     "month": "2026-12",
-    "run_id": "50953559440"
+    "run_id": "50955641746"
   }
 }
