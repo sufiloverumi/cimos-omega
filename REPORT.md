@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-22T14:24:43Z (deterministic, from omega-ledger). Verified publications to date: **143**.
+Generated 2026-12-22T14:24:47Z (deterministic, from omega-ledger). Verified publications to date: **143**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -20,19 +20,14 @@ Generated 2026-12-22T14:24:43Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-BUSINESS: 2 free in next 48 h
 - EMPTY SLOTS MONEY-SYSTEMS: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
-- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 22 | 2 | 9 | Wed Dec 23 15:00 PT | 2 | 4 | 1951 |
-| DAAS-TECH | 23 | 2 | 7 | Wed Dec 23 18:00 PT | 2 | 4 | 914 |
-| DAAS-FINANCE | 20 | 0 | 8 | NONE | 2 | 7 | 1473 |
-| DAAS-BUSINESS | 26 | 4 | 7 | Fri Dec 25 23:00 PT | 2 | 4 | 447 |
+| DAAS-LUXURY | 22 | 2 | 9 | Wed Dec 23 15:00 PT | 2 | 4 | 1958 |
+| DAAS-TECH | 23 | 2 | 7 | Wed Dec 23 18:00 PT | 2 | 4 | 915 |
+| DAAS-FINANCE | 20 | 0 | 8 | NONE | 2 | 7 | 1505 |
+| DAAS-BUSINESS | 26 | 4 | 7 | Fri Dec 25 23:00 PT | 2 | 4 | 448 |
 | MONEY-SYSTEMS | 27 | 3 | 8 | Thu Dec 24 12:45 PT | 2 | 4 | 201 |
 | DAAS-FACTS | 25 | 6 | 9 | Mon Dec 28 01:15 PT | 2 | 4 | 2918 |
 
@@ -53,4 +48,4 @@ Generated 2026-12-22T14:24:43Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 2383 min in 2026-12 (measured 2026-12-22T08:25:09+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-22T06:45:22Z
+- Public metrics updated: 2026-12-22T14:24:46Z
