@@ -202,7 +202,7 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Claude notifies the owner if site.status stays UNREACHABLE for 3 consecutive days, or once per distinct MISSING set.",
-      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none. 2026-12-15 00:50Z: still UNREACHABLE, same error, 7 days unresolved; owner notified once (7-day reminder)."
+      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none. 2026-12-15 00:50Z: still UNREACHABLE, same error, 7 days unresolved; owner notified once (7-day reminder). 2026-12-22 12:40Z: site_compliance 2026-12-21 22:16Z still UNREACHABLE, same TLS handshake error, 14 days unresolved; owner notified once (second 7-day reminder). Next reminder only if the error changes or after 2026-12-29."
     },
     {
       "id": "T19",
@@ -312,7 +312,7 @@
       "next_action": "Same gates; LLC vs S Corp break-even salary with IRS sources.",
       "evidence": "",
       "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)",
-      "blocker": "Due 2026-12-22 and will not be delivered on time: a render needs Actions minutes (T33), and the upload route (T29) and L1 review (T26) are still open."
+      "blocker": "Due 2026-12-22, NOT DELIVERED. Render minutes (T33) are no longer the limit (owner raised the cap; renders resumed 2026-12-21), but the L1 review (T26) and the long-form upload route (T29, owner) are still open, so an L3 render would have no review or upload path."
     },
     {
       "id": "T29",

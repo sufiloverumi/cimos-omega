@@ -131,6 +131,11 @@ factory into a new template.
   Ursids (Dec 21-22); what a planet parade really is (late December).
 - Tech (2026-12-15 additions): work-from-home and seasonal-job scams (FTC alerts Dec 10 and 14); CES 2027 (Jan 6-9) only with a
   published specification or standard as the source, never rumours.
+- Facts (2026-12-22 additions, sources in research/2026-12-22.md): perihelion Jan 3 (closest to the Sun in northern winter); the
+  Quadrantids night of Jan 3/4 with a thin crescent Moon; the Jan 22 Wolf Moon as 2027's only supermoon (verify on nasa.gov).
+- Tech (2026-12-22 additions): FTC-Chairman impersonation scams (FTC alert 2026-12-17); what "buyer protection" on buy-now-pay-later
+  does and does not cover (FTC v. Klarna allegations 2026-12-16; state as allegations).
+- Luxury (2026-12-22): no confirmed Jan 2027 Rolex price change; no 2027 price figure until a primary source publishes one.
 
 ## Sources
 

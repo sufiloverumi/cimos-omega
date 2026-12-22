@@ -55,3 +55,9 @@ zero recurring owner involvement, at ≤ $10/month, without private APIs, creden
   Cloud projects)"; general availability planned for 2027; no application route stated; text and image only; inserts publish at once.
 - Help 7124474: the same four platforms (Canva, Hootsuite, Sprinklr, Sprout Social); the page does not say any is free.
 - Daily probe: `community_api` NOT_AVAILABLE; `api_docs.alert` false. No compliant zero-cost automatic route. Studio stays the fallback.
+
+## Weekly re-check 2026-12-22
+- posts and posts.insert reference (pages updated 2026-12-11): unchanged; pilot for approved Google Cloud projects, GA planned 2027,
+  no application route, text and image only, immediate publish (no scheduling).
+- Help 7124474 not re-read this week (2026-12-15 reading stands). Daily probe: `community_api` NOT_AVAILABLE; `api_docs.alert`
+  false (2026-12-21 22:16Z). No compliant zero-cost automatic route. Studio stays the fallback.

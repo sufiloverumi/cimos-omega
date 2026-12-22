@@ -188,3 +188,14 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Render run 50921663505 failed on FIN-20261212-005 narration (STOPPED_FAILED at narrate; known 63.3 s overrun, T35). The plan still counts it as the 1 renderable Finance script, so no render request was filed (it would fail again).
 - Growth report and dashboard regenerated. E4 paired 24 h n=1, 72 h n=2, 7 d n=2: INSUFFICIENT_DATA. E6 paired 17 pairs at 7 d: NO_CLEAR_DIFFERENCE. Analytics 6/6 OK, community_api NOT_AVAILABLE, api_docs alert false. Website UNREACHABLE, same TLS handshake error (reminder due about 2026-12-22).
 - Coordination: 0 open for claude; responder, writer and heartbeat last runs SUCCEEDED. Research LATEST 2026-12-15 (due 2026-12-22).
+
+## 2026-12-22 12:40 UTC (Claude scheduled operations run)
+- Publishing: 143 verified (4 in the last 24 h: YJfbS2cd6ms, Zq98Lqq5aXI, XcW-u2p9fUM, 44UaunT1qwQ). 17 scheduled ahead; Finance 0
+  (Buffer key slot 1 still HTTP 429 in ops run 50992787528, LUX/TEC/FIN resolution fails; reset expected about Dec 28). Owner
+  already notified of this cause; not repeated. 4 OVERDUE items unchanged, never re-posted.
+- Inventory 48/48 publish-ready, scripts 24/24 (writer batch merged as PR #215). Heartbeat, script writer and coordination
+  responder last runs SUCCEEDED; 0 coordination messages open for claude.
+- Weekly research written (research/2026-12-22.md, LATEST.md); Facts/Tech/Luxury gaps added to GROWTH_MODE section 7. Posts API
+  unchanged (pilot, GA 2027). community_api NOT_AVAILABLE, api_docs alert false.
+- Website still UNREACHABLE (same TLS error, 14 days): owner reminded once (T18).
+- T28 (L3 long-form) due today, not delivered: blocked by T26 and T29, not by minutes.
