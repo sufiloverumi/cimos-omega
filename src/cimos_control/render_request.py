@@ -29,6 +29,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REQ_DIR = "ops/render-requests/"
@@ -256,31 +257,39 @@ def billed_minutes(jobs: list[dict], now: dt.datetime) -> int:
     return total
 
 
+USAGE_WORKERS = 8    # read-only calls, one per run; counted one by one they outgrew the 5-minute resolve job on 2026-12-22
+
+
 def fetch_usage(repo: str, month_start: dt.datetime, fetch: Callable[[str], dict], now: dt.datetime) -> int:
     """All jobs of ALL workflow runs in the repository created this month (failed, cancelled and retried included)."""
-    used, page = 0, 1
+    def of_run(r: dict) -> int:
+        used, jpage = 0, 1
+        while True:
+            jobs = fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{r.get('run_attempt', 1)}/jobs?per_page=100&page={jpage}").get("jobs", [])
+            used += billed_minutes(jobs, now)
+            if len(jobs) < 100:
+                break
+            jpage += 1
+        for a in range(1, int(r.get("run_attempt", 1))):    # earlier attempts (re-runs) are billed too
+            used += billed_minutes(fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100").get("jobs", []), now)
+        return used
+
+    runs, page = [], 1
     while True:
-        runs = fetch(f"repos/{repo}/actions/runs?per_page=100&page={page}&created=>={month_start:%Y-%m-%d}").get("workflow_runs", [])
-        for r in runs:
-            jpage = 1
-            while True:
-                jobs = fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{r.get('run_attempt', 1)}/jobs?per_page=100&page={jpage}").get("jobs", [])
-                used += billed_minutes(jobs, now)
-                if len(jobs) < 100:
-                    break
-                jpage += 1
-            for a in range(1, int(r.get("run_attempt", 1))):    # earlier attempts (re-runs) are billed too
-                used += billed_minutes(fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100").get("jobs", []), now)
-        if len(runs) < 100:
-            return used
+        got = fetch(f"repos/{repo}/actions/runs?per_page=100&page={page}&created=>={month_start:%Y-%m-%d}").get("workflow_runs", [])
+        runs += got
+        if len(got) < 100:
+            break
         page += 1
+    with ThreadPoolExecutor(USAGE_WORKERS) as pool:         # any failed read raises here: the budget stays fail-closed
+        return sum(pool.map(of_run, runs))
 
 
 def _music_summary(m: dict) -> dict:
     """E6 evidence kept in the production ledger: the arm actually rendered and the licensing/ducking proof."""
     arm = "music" if m.get("status") == "MUSIC_MIXED" else "none"
     return {"arm": arm, "assigned": m.get("arm"), "status": m.get("status", "NARRATION_ONLY"), "experiment": m.get("experiment"),
-            "mood": (m.get("bed") or {}).get("mood"), "bed_sha256": m.get("bed_sha256"), "voice_over_bed_lu": m.get("voice_over_bed_lu")}
+            "mood": (m.get("bed") or {}).get("mood") or m.get("mood"), "bed_sha256": m.get("bed_sha256"), "voice_over_bed_lu": m.get("voice_over_bed_lu")}
 
 
 def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: str) -> dict:
@@ -301,7 +310,8 @@ def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: st
         ledger.setdefault("produced", {})[cid] = {"channel_key": r.get("channel_key"), "media_sha256": r.get("sha256"),
             "script_sha256": (r.get("spec") or {}).get("script_sha256"), "bytes": r.get("bytes"), "duration_s": r.get("duration_s"),
             "run_id": run_id, "request_id": req, "at": now,
-            **({"music": _music_summary(r["music"])} if r.get("music") else {})}
+            **({"music": _music_summary(r["music"])} if r.get("music") else {}),
+            **({"style": {k: r["style"][k] for k in ("status", "policy", "error") if k in r["style"]}} if r.get("style") else {})}
         by_media[r.get("sha256")] = cid
         summary["recorded"].append(cid)
     b = resolved.get("budget") or {}

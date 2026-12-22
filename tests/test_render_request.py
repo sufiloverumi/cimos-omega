@@ -447,3 +447,23 @@ def test_script_batch_round_robin_lowest_first():
     _, small = rr.script_batch({"DAAS-TECH": 1, "DAAS-FACTS": 3}, {"DAAS-TECH": 3, "DAAS-FACTS": 1}, {}, limit=3)
     assert small == {"DAAS-FACTS": 2, "DAAS-TECH": 1}
     assert rr.script_batch({c: 0 for c in need}, {}, {}) == ([], {})
+
+
+def test_usage_counts_every_run_attempt_and_page_and_fails_closed():
+    now = dt.datetime(2026, 12, 22, tzinfo=dt.UTC)
+    job = {"started_at": "2026-12-01T00:00:00Z", "completed_at": "2026-12-01T00:01:30Z", "conclusion": "success"}      # 2 minutes
+    runs = [{"id": i, "run_attempt": 2 if i == 5 else 1} for i in range(130)]
+
+    def fetch(url):
+        if "/jobs?" in url:
+            return {"jobs": [job]}
+        page = int(url.split("page=")[2].split("&")[0])
+        return {"workflow_runs": runs[(page - 1) * 100:page * 100]}
+    assert rr.fetch_usage("o/r", now.replace(day=1), fetch, now) == 131 * 2
+
+    def broken(url):
+        if "/runs/7/" in url:
+            raise OSError("api down")
+        return fetch(url)
+    with pytest.raises(OSError):
+        rr.fetch_usage("o/r", now.replace(day=1), broken, now)
