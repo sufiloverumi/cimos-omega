@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261222-101",
+  "channel_key": "DAAS-FACTS",
+  "format": "short_30_45",
+  "title": "Why Blue Fireworks Are the Hardest Color to Make",
+  "description": "Blue fireworks are the hardest color to make: copper gives the blue, but too much heat washes it out to white. Strontium makes red, barium green, sodium yellow. Sources: PBS NOVA; USGS; The World. Question for you: which firework color is your favorite?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Fireworks",
+    "#NewYearsEve"
+  ],
+  "tags": [
+    "blue fireworks",
+    "why are blue fireworks rare",
+    "firework colors",
+    "firework chemistry",
+    "new years eve"
+  ],
+  "script": "Blue is the hardest firework color to make, and heat is the reason. Each color comes from a hot metal. Strontium burns red. Barium burns green. Sodium burns yellow. Mix strontium with copper and you get purple. Copper alone makes blue, and copper is fussy. The gas has to get very hot to glow. Overheat it, and the blue washes out to white. So this New Year's Eve, look for a deep blue burst, because that is the hardest one to make. Follow DAAS Facts for the science behind the show.",
+  "scenes": [
+    {
+      "text": "Blue is the hardest firework color",
+      "visual_intent": "hook",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Red",
+          "Green",
+          "Blue: the hard one"
+        ]
+      }
+    },
+    {
+      "text": "Each color comes from a metal",
+      "visual_intent": "mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Metal salt",
+          "Heat",
+          "Colored light"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Red, green and yellow",
+      "visual_intent": "metals",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Strontium: red",
+          "Barium: green",
+          "Sodium: yellow"
+        ]
+      }
+    },
+    {
+      "text": "Purple is a mix",
+      "visual_intent": "mixing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Strontium",
+          "+ copper",
+          "Purple"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Copper makes blue",
+      "visual_intent": "blue",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Right heat",
+          "points": [
+            "deep blue"
+          ]
+        },
+        "right": {
+          "title": "Too hot",
+          "points": [
+            "washes out to white"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Too much heat turns it white",
+      "visual_intent": "failure",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Copper gas",
+          "Overheated",
+          "Fades to white"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Look for the deep blue one",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Copper makes blue",
+          "Too hot turns white",
+          "Deep blue takes skill"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors",
+      "title": "PBS NOVA: The science of fireworks",
+      "supports": "Strontium and lithium make deep reds; sodium yellow; barium green; blue comes from a copper gas that burns at very high temperature; overheating washes the color out, turning blue to white; a vivid blue firework is an aerial feat of chemistry.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.usgs.gov/media/images/what-minerals-produce-colors-fireworks",
+      "title": "USGS: What minerals produce the colors in fireworks",
+      "supports": "Red: strontium; yellow: sodium; green: barium; blue: copper; purple: strontium and copper.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://theworld.org/stories/2019/07/03/red-white-rarely-blue-science-fireworks-colors-explained",
+      "title": "The World: Red, white but rarely blue, by chemist Paul E. Smith (Purdue; Pyrotechnics Guild International)",
+      "supports": "Blue is the most difficult firework color to produce, says pyrotechnic chemist Paul E. Smith; copper gives the blue flame; the flame's temperature shifts the color seen.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "blue fireworks"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-fac-20261222-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Seasonal: New Year's Eve fireworks; most explainers list the metals and skip why blue fails. E4 short-format wave 3, opening on the answer.",
+    "hook": "Blue is the hardest firework color to make, and heat is the reason.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Blue is the hardest firework color'",
+    "cta": "Follow DAAS Facts for the science behind the show.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-22); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A surprising claim answered in the first sentence, on a seasonal topic, holds viewers past the halfway point in the short format.",
+    "factors": {
+      "audience_demand": 18,
+      "hook_strength": 17,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 18,
+      "monetization_potential": 14,
+      "production_efficiency": 17
+    },
+    "opportunity_score": 16.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}

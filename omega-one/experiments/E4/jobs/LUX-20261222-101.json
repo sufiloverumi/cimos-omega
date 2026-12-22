@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261222-101",
+  "channel_key": "DAAS-LUXURY",
+  "format": "short_30_45",
+  "title": "Champagne Cork Speed: Up to 50 MPH if It's Warm",
+  "description": "Champagne cork speed can reach 50 mph from a warm bottle holding up to 90 psi. Chill to 45 F, cover with a towel, hold the cork and twist the bottle. Sources: American Academy of Ophthalmology; NBC News. Question for you: do you pop it loud or open it quietly?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Champagne",
+    "#NewYearsEve",
+    "#Shorts"
+  ],
+  "tags": [
+    "champagne cork speed",
+    "how to open champagne",
+    "champagne safety",
+    "new years eve",
+    "champagne pressure"
+  ],
+  "script": "A champagne cork can leave the bottle at fifty miles per hour. That can shatter glass, eye doctors warn. The bottle can hold ninety pounds per square inch, more than a typical car tire. Warmth makes it worse, because pressure climbs with temperature. So chill it to forty five degrees Fahrenheit or colder, and never shake it. Point it away from people. Cover the top with a towel, hold the cork, and twist the bottle, not the cork. Do it right, and that fifty mile per hour cork never flies. Follow DAAS Luxury before your New Year's toast.",
+  "scenes": [
+    {
+      "text": "A cork can hit 50 mph",
+      "visual_intent": "hook",
+      "visual": {
+        "kind": "number",
+        "value": "50 mph",
+        "label": "top champagne cork speed"
+      }
+    },
+    {
+      "text": "Fast enough to shatter glass",
+      "visual_intent": "stake",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Warm bottle",
+          "Cork flies",
+          "Glass shatters"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "90 psi beats a car tire",
+      "visual_intent": "pressure",
+      "visual": {
+        "kind": "number",
+        "value": "90 psi",
+        "label": "pressure a bottle can hold"
+      }
+    },
+    {
+      "text": "Warmth raises the pressure",
+      "visual_intent": "cause",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Warmer wine",
+          "More pressure",
+          "Faster cork"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Chill to 45 F or colder",
+      "visual_intent": "fix",
+      "visual": {
+        "kind": "number",
+        "value": "45 F",
+        "label": "or colder before opening"
+      }
+    },
+    {
+      "text": "Open it like this",
+      "visual_intent": "steps",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Point it away",
+          "Towel over the top",
+          "Hold the cork",
+          "Twist the bottle"
+        ]
+      }
+    },
+    {
+      "text": "Cold bottle, quiet cork",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Warm and shaken",
+          "points": [
+            "cork can hit 50 mph"
+          ]
+        },
+        "right": {
+          "title": "Cold and still",
+          "points": [
+            "cork stays in hand"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://aao.org/newsroom/news-releases/detail/ophthalmologists-warn-flying-champagne-corks-cause",
+      "title": "American Academy of Ophthalmology: Uncork with Care during Holiday Celebrations",
+      "supports": "Champagne bottles contain pressure as high as 90 (ninety) pounds per square inch, more than a typical car tire; a cork can launch at 50 mph (fifty miles per hour), fast enough to shatter glass; chill to 45 (forty five) degrees Fahrenheit or colder; do not shake; point the bottle away from yourself and bystanders; towel over the top; grasp the cork and twist the bottle.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.nbcnews.com/science/cosmic-log/science-champagne-bubbles-again-new-years-eve-flna1c7782230",
+      "title": "NBC News: The science of champagne bubbles",
+      "supports": "CO2 pressure increases with temperature, so warmer wine makes a bigger pop; a popped cork can travel as fast as 50 mph (fifty miles per hour).",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "champagne cork speed"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-e4-lux-20261222-101",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (growth experiment E4 pilot)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Seasonal: New Year's Eve; combines the surprising number with the exact safe opening steps. E4 short-format wave 3, opening on the number.",
+    "hook": "A champagne cork can leave the bottle at fifty miles per hour.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 78-100 words targeting about 38 s; one bounded speed retry if outside 30-44 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'A cork can hit 50 mph'",
+    "cta": "Follow DAAS Luxury before your New Year's toast.",
+    "retention": "Fact, stake or number hook in the first sentence, payoff delivered before the end, seven scene changes in about 38 s (E4 short format)",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-22); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number viewers can picture in the first sentence plus a practical payoff holds viewers in the short format.",
+    "factors": {
+      "audience_demand": 18,
+      "hook_strength": 17,
+      "retention_potential": 16,
+      "originality": 14,
+      "seo_discoverability": 18,
+      "monetization_potential": 14,
+      "production_efficiency": 17
+    },
+    "opportunity_score": 16.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior; E4 measures format, not this score",
+    "experiment": {
+      "id": "E4",
+      "arm": "short_30_45",
+      "control": "standard 50-60 s videos on the same channel and day"
+    }
+  }
+}
