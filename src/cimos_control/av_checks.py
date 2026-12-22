@@ -62,8 +62,10 @@ def duration_exception_problems(exc: dict, path: Path, duration_s: float, today:
 
 
 def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True, duration_exception: dict | None = None, today: str | None = None,
-               audio_gate: bool = True, duration_window: tuple[float, float] = (50.0, 60.0)) -> dict:
-    """caption_safe_zone must come from the renderer that placed captions; default PASS only for renderers that guarantee it."""
+               audio_gate: bool = True, narration: Path | None = None, duration_window: tuple[float, float] = (50.0, 60.0)) -> dict:
+    """caption_safe_zone must come from the renderer that placed captions; default PASS only for renderers that guarantee it.
+    narration: the voice track before music. The narration gate then measures the voice itself, because an audible beat between
+    words is not background noise; the finished mix must still contain sound."""
     tech = verify(path)
     out = {"file": path.name, "technical": tech, "final_av": None, "verdict": "HOLD"}
     if not tech["ok"]:
@@ -90,7 +92,12 @@ def run_checks(path: Path, *, caption_safe_zone: str = "PASS", fast: bool = True
     if audio_gate and out["verdict"] in ("ELIGIBLE_FOR_EDITORIAL_REVIEW", EXC_VERDICT):
         # Narration track: leading/trailing silence, speech ratio, gaps, noise floor. FAIL blocks; WARN goes to the reviewer.
         from .audio_qa import analyze as audio_analyze
-        out["audio_qa"] = audio_analyze(path)
+        out["audio_qa"] = audio_analyze(narration or path)
+        if narration is not None:
+            mixed = audio_analyze(path)["metrics"]
+            out["audio_qa"] = {**out["audio_qa"], "measured_on": "narration", "mix": mixed}
+            if mixed.get("no_audio"):
+                out["audio_qa"]["status"] = "FAIL"; out["audio_qa"]["reasons"] = [*out["audio_qa"].get("reasons", []), "MIX_HAS_NO_AUDIO"]
         if out["audio_qa"]["status"] == "FAIL":
             out["verdict"] = "FAIL_AUDIO_QA"
     return out

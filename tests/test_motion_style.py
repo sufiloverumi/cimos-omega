@@ -42,3 +42,19 @@ def test_policy_covers_all_channels_and_failure_falls_back(tmp_path):
     assert set(policy["channels"]) == set(mr.TH) and policy["review_after"] == "2027-01-04"
     got = po._animated({"channel_key": "DAAS-TECH", "content_id": "X", "title": "t", "scenes": []}, tmp_path / "missing.wav", tmp_path, 1.0, [])
     assert got["status"] == "FELL_BACK_TO_STILL_STYLE"
+
+
+def test_audible_music_is_not_noise_but_a_noisy_voice_or_silent_mix_still_fails(tmp_path, monkeypatch):
+    from cimos_control import audio_qa, av_checks as ac
+    clean = {"status": "PASS", "reasons": [], "metrics": {"no_audio": False}}
+    monkeypatch.setattr(ac, "verify", lambda p: {"ok": True})
+    monkeypatch.setattr(ac, "probe_output", lambda p: type("E", (), {"duration_seconds": 54.0})())
+    monkeypatch.setattr(ac, "fast_final_av", lambda *a, **k: {"final_av_qa_status": "FINAL_AV_QA_PASS"})
+
+    def verdict(voice, mix):
+        monkeypatch.setattr(audio_qa, "analyze", lambda p: dict(voice if p.name == "voice.wav" else mix))
+        return ac.run_checks(tmp_path / "video.mp4", narration=tmp_path / "voice.wav")["verdict"]
+    beat = {"status": "FAIL", "reasons": ["SNR_DB=14.8"], "metrics": {"no_audio": False}}
+    assert verdict(clean, beat) == "ELIGIBLE_FOR_EDITORIAL_REVIEW"
+    assert verdict(beat, clean) == "FAIL_AUDIO_QA"
+    assert verdict(clean, {"status": "FAIL", "reasons": [], "metrics": {"no_audio": True}}) == "FAIL_AUDIO_QA"
