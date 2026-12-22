@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_49X",
+  "created": "2026-12-22",
+  "source_manifest": "original Claude scripts in omega-one/batch-49-2026-12-22/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "MON-20261222-001",
+      "draft_id": "claude-batch49-mon-20261222-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Remove PMI From Your Mortgage: 80% vs 78%",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 75.8,
+      "script_sha256": "bc6adac0d9cf0745827a919a785187ffc544e312d797eeff1edc0a405563e4a6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261222-001",
+      "draft_id": "claude-batch49-fac-20261222-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Supermoon Explained: 14% Bigger, 30% Brighter",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "4062e2a12c523a0ca1b620418d14b0e25fc89ae27b55dcfca1dd7a9eec74eb22",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261222-001",
+      "draft_id": "claude-batch49-lux-20261222-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Haute Couture Label: Only 13 Houses Hold It",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 76.7,
+      "script_sha256": "87b6faa63825614de9ad37456a81b1dd8ba0d0ff394493c045531aa33a8075f6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261222-002",
+      "draft_id": "claude-batch49-tec-20261222-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Voice Cloning Scams: Hang Up and Call Back",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 77.6,
+      "script_sha256": "72b51ce753c91d913efc9299d35ae0678956a7b30969be88e2c939bc9390c0ea",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261222-001",
+      "draft_id": "claude-batch49-fin-20261222-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Charitable Deduction Without Itemizing: Up to $2,000",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 78.5,
+      "script_sha256": "b771dfe4876086d69db6c764fa59b4b16ef28b9f9fe16b53f3d1ab93607253ed",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261222-001",
+      "draft_id": "claude-batch49-biz-20261222-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "1099-NEC Threshold 2026: $2,000, Not $600",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 78.4,
+      "script_sha256": "3f7437c7e88bd5c49547a1f32cc473745cb3140e33e95b4714723bf7af575527",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261222-002",
+      "draft_id": "claude-batch49-mon-20261222-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Canceled Debt Tax: Why Forgiven Debt Can Count as Income",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 75.2,
+      "script_sha256": "ec5c99da9ec0502515ce7aac23d418f0331f280235cf28a6f28ed9142ee39c73",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261222-002",
+      "draft_id": "claude-batch49-fac-20261222-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Stars Twinkle but Planets Shine Steady",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 73.5,
+      "script_sha256": "8a04a6062d36ead57ec29351ca40914805d851f8bb63c7ba958dfd21fdc66fa6",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261222-002",
+      "draft_id": "claude-batch49-lux-20261222-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "What Makes Tequila Tequila? The 51 Percent Rule",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 75.2,
+      "script_sha256": "3244735bed7ea7b445d7e70a2a214088c850f3378658c8e4e10ebfca2662ad22",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261222-001",
+      "draft_id": "claude-batch49-tec-20261222-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Holiday Job Scams: Never Pay to Get Paid",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 77.2,
+      "script_sha256": "83bc6e7977d4edc87d9a13cf4da0b8114401c8dfb065fa7b8f98d3c0b9865b43",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261222-002",
+      "draft_id": "claude-batch49-fin-20261222-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "IRA Limit 2027: Why Isn't It Rising Like the 401(k)?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "f8f213d4f884070796a7f90657b72a9e9f4e385e0713975270a38f84bb46b3bf",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261222-002",
+      "draft_id": "claude-batch49-biz-20261222-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "FIRE Is Gone: What 1099 Filers Must Do in 2027",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 75.9,
+      "script_sha256": "ca60fd413f76ba3166532dbb125f3d0a144c7f08fb7d5f9529e8e986f76c6ff3",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

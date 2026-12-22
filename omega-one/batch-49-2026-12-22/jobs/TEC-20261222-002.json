@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261222-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Voice Cloning Scams: Hang Up and Call Back",
+  "title_candidates": [
+    "Voice Cloning Scams: Hang Up and Call Back",
+    "Voice Cloning Scam Calls Sound Like Family",
+    "AI Voice Cloning Scams: How to Check the Call",
+    "Grandkid Scam Calls Now Use Cloned Voices"
+  ],
+  "description": "Voice cloning scams: the FTC warns that scammers use digital tools to clone a loved one's voice, or fake a video, then ask for secret, urgent payment by wire, crypto, payment app or gift card. The fix: hang up and call back on a number you know is theirs, or check with family. Sources: FTC Consumer Alerts (Nov 18, 2026; March 20, 2023). Question for you: does your family have a plan for a call like this?",
+  "hashtags": [
+    "#DAASTech",
+    "#AIScams",
+    "#ScamAlert",
+    "#Shorts"
+  ],
+  "tags": [
+    "voice cloning scams",
+    "AI voice scam",
+    "grandparent scam",
+    "family emergency scam",
+    "deepfake call",
+    "FTC scam alert"
+  ],
+  "script": "A scammer can clone your grandchild's voice for a panicked call. In November, the FTC warned that some scammers use digital tools to clone a loved one's voice, or create fake videos. The caller says they're in trouble and need money fast, maybe for bail or car repairs. Then they ask you to keep it a secret. The payment request gives it away: a wire through Western Union or MoneyGram, cryptocurrency, a payment app, or the numbers off the back of a gift card. Slow down. Hang up, then call the person back on a phone number you know is theirs, or check with another family member. A voice can be faked, so a call back on a known number is what proves the call is real. Follow DAAS Tech for AI scams and how to beat them.",
+  "scenes": [
+    {
+      "text": "Scammers can clone a voice",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Short voice clip",
+          "Voice cloning tool",
+          "Panicked fake call"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "FTC warning, November 2026",
+      "visual_intent": "the warning",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cloned voices",
+          "Fake videos",
+          "Family emergency story"
+        ]
+      }
+    },
+    {
+      "text": "Trouble, money fast, keep it secret",
+      "visual_intent": "the script",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "I'm in trouble",
+          "Send money now",
+          "Keep it secret"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Video calls can be faked too",
+      "visual_intent": "deepfake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Voice",
+          "points": [
+            "can be cloned"
+          ]
+        },
+        "right": {
+          "title": "Image",
+          "points": [
+            "can be faked"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Red flag: how they want payment",
+      "visual_intent": "payment",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Wire transfer",
+          "Cryptocurrency",
+          "Payment app",
+          "Gift card numbers"
+        ]
+      }
+    },
+    {
+      "text": "Slow down and hang up",
+      "visual_intent": "the move",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Hang up",
+          "Call a number you know",
+          "Check with family"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A known number proves the call",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Incoming voice",
+          "points": [
+            "can be faked"
+          ]
+        },
+        "right": {
+          "title": "Your call back",
+          "points": [
+            "verifies"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams",
+      "title": "FTC Consumer Alert: \"Grandpa, I need your help!\" How to spot and avoid grandkid scams (Nov 18, 2026)",
+      "supports": "Some scammers use digital tools to create fake videos or clone your loved one's voice; the caller says they're in trouble and need money ASAP, maybe for bail or car repairs; then the caller will tell you to keep it a secret; if they ask you to join a video call, know that a person's image can be faked, too; slow down, hang up or tell the person you'll call them right back; call another family member or friend to help you figure out whether the story is true; never send money to anyone who insists on wiring money through Western Union or MoneyGram, cryptocurrency, a payment app or a gift card (the numbers off the back of the card).",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+      "title": "FTC Consumer Alert: Scammers use AI to enhance their family emergency schemes (March 20, 2023)",
+      "supports": "All he needs is a short audio clip of your family member's voice and a voice-cloning program; don't trust the voice; call the person who supposedly contacted you and verify the story; use a phone number you know is theirs; scammers ask for gift card numbers and PINs, wire transfers or cryptocurrency.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "voice cloning scams"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-tec-20261222-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Holiday family calls and travel make the emergency script plausible; the FTC's November 2026 alert adds fake video calls, and most voice-clone coverage stops at fear while this script gives the one check that works (call back on a known number) and the payment red flags.",
+    "hook": "A scammer can clone your grandchild's voice for a panicked call.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Scammers can clone a voice'",
+    "cta": "Follow DAAS Tech for AI scams and how to beat them.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a loop ending that restates the single defense lifts completion on Tech AI-safety Shorts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 78,
+      "seo_discoverability": 72,
+      "monetization_potential": 74,
+      "production_efficiency": 82
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261222-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Stars Twinkle but Planets Shine Steady",
+  "title_candidates": [
+    "Why Stars Twinkle but Planets Shine Steady",
+    "Why Stars Twinkle: The Air Bends Their Light",
+    "Stars Twinkle, Planets Don't: Here's the Reason",
+    "Why Do Planets Not Twinkle Like Stars Do?"
+  ],
+  "description": "Why stars twinkle: stars look like pinpoints, so air layers at different temperatures (warm air bends light less, cool air more) make their narrow beam shift and flicker. Planets show tiny disks whose shifts average out, so they shine steadily, except low near the horizon. Sources: EarthSky; Hong Kong Observatory; UW-Madison News. Question for you: which bright 'star' near the Moon this week was really a planet?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Astronomy",
+    "#Science",
+    "#Shorts"
+  ],
+  "tags": [
+    "why stars twinkle",
+    "why planets don't twinkle",
+    "scintillation",
+    "stars vs planets",
+    "night sky science"
+  ],
+  "script": "Stars twinkle but planets usually don't, and the difference is how big they look. Stars are so far away that they appear only as pinpoints. Their light crosses layers of air at different temperatures, and each layer bends it slightly. Warm air bends light less and cool air bends it more, and air temperature typically drops 6.5 degrees Celsius for every kilometre you go up. As air pockets rise and fall, a star's narrow beam keeps shifting, so it flickers. Planets are much closer, so they show tiny disks. Light from different parts of a disk zigs and zags too, but the shifts average out. Near the horizon you look through more air, so even planets can twinkle there. Without an atmosphere, stars wouldn't twinkle at all. Follow DAAS Facts for the physics behind everyday sights.",
+  "scenes": [
+    {
+      "text": "Stars twinkle, planets usually don't",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Star",
+          "points": [
+            "pinpoint: twinkles"
+          ]
+        },
+        "right": {
+          "title": "Planet",
+          "points": [
+            "tiny disk: steady"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Stars look like pinpoints",
+      "visual_intent": "point source",
+      "visual": {
+        "kind": "number",
+        "value": "1",
+        "label": "pinpoint of light, even in large telescopes"
+      }
+    },
+    {
+      "text": "Air layers bend starlight",
+      "visual_intent": "refraction",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Starlight enters the air",
+          "Warm and cool layers",
+          "Path bends"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "6.5 degrees Celsius per kilometre",
+      "visual_intent": "temperature drop",
+      "visual": {
+        "kind": "number",
+        "value": "6.5 C",
+        "label": "cooler per kilometre up"
+      }
+    },
+    {
+      "text": "Shifting beam makes it flicker",
+      "visual_intent": "name it",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Air pockets rise and fall",
+          "Beam shifts",
+          "Star flickers"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Planet disks average out",
+      "visual_intent": "why planets are steady",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Closer to Earth",
+          "Tiny disk, not a point",
+          "Shifts cancel out"
+        ]
+      }
+    },
+    {
+      "text": "No atmosphere, no twinkling",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Low near the horizon",
+          "points": [
+            "planets can twinkle"
+          ]
+        },
+        "right": {
+          "title": "No atmosphere",
+          "points": [
+            "stars wouldn't twinkle"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://earthsky.org/space/why-dont-planets-twinkle-as-stars-do/",
+      "title": "EarthSky: Why do stars twinkle, but planets don't?",
+      "supports": "Stars twinkle because they're so far away from Earth that, even through large telescopes, they appear only as pinpoints; the atmosphere's temperature and density layers disturb the pinpoint light (scintillation); planets shine more steadily because they're closer to Earth and appear as tiny disks, and the zigs and zags of light from different parts of the disk cancel each other out; you might see planets twinkling low in the sky, because toward any horizon you're looking through more atmosphere.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.hko.gov.hk/en/education/earth-science/optical-phenomena/00356-why-do-stars-twinkle.html",
+      "title": "Hong Kong Observatory: Why do stars twinkle?",
+      "supports": "What distorts the light coming from a star is temperature variations in the air; warm air bends light less, while cool air bends more; air temperature typically decreases by 6.5 degrees Celsius for every kilometre you go up; any star except the sun is so far away that it sends practically a single ray of light toward us.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
+      "title": "UW-Madison News: Curiosities: Why do stars appear to twinkle in the night sky?",
+      "supports": "Stars twinkle because we view them through our atmosphere; without air, stars do not twinkle at all; a ray bends slightly each time it enters warmer or cooler air, and with rising and falling air pockets the path of starlight constantly shifts; planets are so much closer that we can see their disks, so their points average out and they generally don't twinkle nearly as much.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "why stars twinkle"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-fac-20261222-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Winter nights and this week's supermoon put people outside looking up; most twinkle explainers stop at 'turbulence' while the Hong Kong Observatory notes it is temperature variation that bends the light, and few explain why planets near the horizon can twinkle too.",
+    "hook": "Stars twinkle but planets usually don't, and the difference is how big they look.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Stars twinkle, planets usually don't'",
+    "cta": "Follow DAAS Facts for the physics behind everyday sights.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a descriptive title tests whether evergreen sky physics holds retention on Facts beside a dated event Short.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 72,
+      "retention_potential": 74,
+      "originality": 72,
+      "seo_discoverability": 74,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 73.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

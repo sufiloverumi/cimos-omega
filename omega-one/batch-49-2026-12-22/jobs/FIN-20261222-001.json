@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261222-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Charitable Deduction Without Itemizing: Up to $2,000",
+  "title_candidates": [
+    "Charitable Deduction Without Itemizing: Up to $2,000",
+    "Charitable Deduction 2026: $1,000 Without Itemizing",
+    "Charitable Deduction for Non-Itemizers: The New Rule",
+    "Can You Deduct Charity Without Itemizing in 2026?"
+  ],
+  "description": "Charitable deduction without itemizing: beginning with tax year 2026, non-itemizers can deduct up to $1,000 of cash gifts to qualified charities ($2,000 married filing jointly). Noncash gifts and gifts to donor advised funds or supporting organizations don't qualify; keep records, and get a written acknowledgment for gifts of $250 or more. Education only, not tax advice. Sources: IRS IR-2026-135; IRS Topic 506; Kiplinger. Question for you: will this change how you give this year?",
+  "hashtags": [
+    "#DAASFinance",
+    "#TaxTips",
+    "#Charity",
+    "#Shorts"
+  ],
+  "tags": [
+    "charitable deduction without itemizing",
+    "charitable deduction 2026",
+    "non-itemizer charity deduction",
+    "standard deduction charity",
+    "IRS charitable contributions"
+  ],
+  "script": "Beginning with tax year 2026, you can deduct up to $1,000 of cash gifts to charity without itemizing. Married couples filing jointly can deduct up to $2,000. The IRS says this deduction is only for taxpayers who don't itemize, and Kiplinger reports roughly 90% of households claim the standard deduction. Only cash contributions to qualified charitable organizations count. Noncash gifts don't qualify, and neither do cash gifts to donor advised funds or supporting organizations. Keep records of qualifying gifts made during 2026, such as a receipt, a canceled check or a bank record. For any single gift of $250 or more, you also need a written acknowledgment from the charity. This is education, not advice. So up to $1,000, or $2,000 jointly, you can deduct without itemizing. Follow DAAS Finance for tax breaks with sources.",
+  "scenes": [
+    {
+      "text": "Deduct $1,000 without itemizing",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "bars",
+        "title": "New charity deduction, no itemizing",
+        "items": [
+          [
+            "Single",
+            1000
+          ],
+          [
+            "Married filing jointly",
+            2000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Married filing jointly: $2,000",
+      "visual_intent": "joint limit",
+      "visual": {
+        "kind": "number",
+        "value": "$2,000",
+        "label": "married filing jointly"
+      }
+    },
+    {
+      "text": "Only for non-itemizers",
+      "visual_intent": "who qualifies",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Standard deduction",
+          "points": [
+            "eligible"
+          ]
+        },
+        "right": {
+          "title": "Itemizers",
+          "points": [
+            "not this deduction"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Cash to qualified charities only",
+      "visual_intent": "what counts",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cash gifts",
+          "Qualified charities",
+          "Made during 2026"
+        ]
+      }
+    },
+    {
+      "text": "Not eligible",
+      "visual_intent": "exclusions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Noncash gifts",
+          "Donor advised funds",
+          "Supporting organizations"
+        ]
+      }
+    },
+    {
+      "text": "$250 or more: written acknowledgment",
+      "visual_intent": "records",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Receipt or bank record",
+          "Gift of $250 or more",
+          "Written acknowledgment"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Up to $1,000, or $2,000 jointly",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "$1,000",
+        "label": "deductible without itemizing"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize",
+      "title": "IRS IR-2026-135 (Nov. 10, 2026): Permanent charitable contribution deduction begins for taxpayers who do not itemize",
+      "supports": "Beginning with tax year 2026, individuals who do not itemize may deduct up to $1,000 in qualifying cash contributions or $2,000 for married couples filing jointly; the deduction is available only to taxpayers who do not itemize deductions; only qualifying cash contributions are eligible, noncash contributions do not qualify; contributions generally must be made to qualified charitable organizations; cash contributions to supporting organizations or to establish or maintain a donor advised fund do not qualify; keep records of qualifying contributions made during 2026, such as receipts, canceled checks, bank records; additional eligibility requirements, contribution limits and recordkeeping rules may apply.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/taxtopics/tc506",
+      "title": "IRS Topic no. 506, Charitable contributions",
+      "supports": "Beginning with tax year 2026, if you do not itemize, you may deduct up to $1,000 ($2,000 if filing jointly); for contributions of cash, check, or other monetary gift (regardless of amount), you must maintain a bank record or a written communication from the qualified organization; for any contribution of $250 or more you must obtain and keep a contemporaneous written acknowledgment from the qualified organization.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.kiplinger.com/taxes/standard-deduction-filers-get-a-new-charitable-tax-break",
+      "title": "Kiplinger: 144 Million Standard Deduction Filers Get a New Charitable Tax Break",
+      "supports": "Roughly 90% of U.S. households claim the 2026 standard deduction rather than itemizing; non-itemizers can now claim a tax deduction of up to $1,000 for single filers or $2,000 for married couples filing jointly.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "charitable deduction without itemizing"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-fin-20261222-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "T21 Finance priority 1 with year-end giving demand; most coverage says 'up to $2,000' but skips that donor advised funds and supporting organizations are excluded and that the $250 acknowledgment rule still applies.",
+    "hook": "Beginning with tax year 2026, you can deduct up to $1,000 of cash gifts to charity without itemizing.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Deduct $1,000 without itemizing'",
+    "cta": "Follow DAAS Finance for tax breaks with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook on a new seasonal tax break with a loop ending lifts views on Finance in the giving window.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 82,
+      "monetization_potential": 74,
+      "production_efficiency": 82
+    },
+    "opportunity_score": 78.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

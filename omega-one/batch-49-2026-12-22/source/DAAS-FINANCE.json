@@ -1,0 +1,298 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "Charitable Deduction Without Itemizing: Up to $2,000",
+      "title_candidates": [
+        "Charitable Deduction Without Itemizing: Up to $2,000",
+        "Charitable Deduction 2026: $1,000 Without Itemizing",
+        "Charitable Deduction for Non-Itemizers: The New Rule",
+        "Can You Deduct Charity Without Itemizing in 2026?"
+      ],
+      "script": "Beginning with tax year 2026, you can deduct up to $1,000 of cash gifts to charity without itemizing. Married couples filing jointly can deduct up to $2,000. The IRS says this deduction is only for taxpayers who don't itemize, and Kiplinger reports roughly 90% of households claim the standard deduction. Only cash contributions to qualified charitable organizations count. Noncash gifts don't qualify, and neither do cash gifts to donor advised funds or supporting organizations. Keep records of qualifying gifts made during 2026, such as a receipt, a canceled check or a bank record. For any single gift of $250 or more, you also need a written acknowledgment from the charity. This is education, not advice. So up to $1,000, or $2,000 jointly, you can deduct without itemizing. Follow DAAS Finance for tax breaks with sources.",
+      "scenes": [
+        {
+          "text": "Deduct $1,000 without itemizing",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "bars",
+            "title": "New charity deduction, no itemizing",
+            "items": [
+              [
+                "Single",
+                1000
+              ],
+              [
+                "Married filing jointly",
+                2000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Married filing jointly: $2,000",
+          "visual_intent": "joint limit",
+          "visual": {
+            "kind": "number",
+            "value": "$2,000",
+            "label": "married filing jointly"
+          }
+        },
+        {
+          "text": "Only for non-itemizers",
+          "visual_intent": "who qualifies",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Standard deduction",
+              "points": [
+                "eligible"
+              ]
+            },
+            "right": {
+              "title": "Itemizers",
+              "points": [
+                "not this deduction"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Cash to qualified charities only",
+          "visual_intent": "what counts",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cash gifts",
+              "Qualified charities",
+              "Made during 2026"
+            ]
+          }
+        },
+        {
+          "text": "Not eligible",
+          "visual_intent": "exclusions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Noncash gifts",
+              "Donor advised funds",
+              "Supporting organizations"
+            ]
+          }
+        },
+        {
+          "text": "$250 or more: written acknowledgment",
+          "visual_intent": "records",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Receipt or bank record",
+              "Gift of $250 or more",
+              "Written acknowledgment"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Up to $1,000, or $2,000 jointly",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "$1,000",
+            "label": "deductible without itemizing"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize",
+          "title": "IRS IR-2026-135 (Nov. 10, 2026): Permanent charitable contribution deduction begins for taxpayers who do not itemize",
+          "supports": "Beginning with tax year 2026, individuals who do not itemize may deduct up to $1,000 in qualifying cash contributions or $2,000 for married couples filing jointly; the deduction is available only to taxpayers who do not itemize deductions; only qualifying cash contributions are eligible, noncash contributions do not qualify; contributions generally must be made to qualified charitable organizations; cash contributions to supporting organizations or to establish or maintain a donor advised fund do not qualify; keep records of qualifying contributions made during 2026, such as receipts, canceled checks, bank records; additional eligibility requirements, contribution limits and recordkeeping rules may apply.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.irs.gov/taxtopics/tc506",
+          "title": "IRS Topic no. 506, Charitable contributions",
+          "supports": "Beginning with tax year 2026, if you do not itemize, you may deduct up to $1,000 ($2,000 if filing jointly); for contributions of cash, check, or other monetary gift (regardless of amount), you must maintain a bank record or a written communication from the qualified organization; for any contribution of $250 or more you must obtain and keep a contemporaneous written acknowledgment from the qualified organization.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/standard-deduction-filers-get-a-new-charitable-tax-break",
+          "title": "Kiplinger: 144 Million Standard Deduction Filers Get a New Charitable Tax Break",
+          "supports": "Roughly 90% of U.S. households claim the 2026 standard deduction rather than itemizing; non-itemizers can now claim a tax deduction of up to $1,000 for single filers or $2,000 for married couples filing jointly.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "charitable deduction without itemizing",
+      "hashtags": [
+        "#DAASFinance",
+        "#TaxTips",
+        "#Charity",
+        "#Shorts"
+      ],
+      "tags": [
+        "charitable deduction without itemizing",
+        "charitable deduction 2026",
+        "non-itemizer charity deduction",
+        "standard deduction charity",
+        "IRS charitable contributions"
+      ],
+      "description": "Charitable deduction without itemizing: beginning with tax year 2026, non-itemizers can deduct up to $1,000 of cash gifts to qualified charities ($2,000 married filing jointly). Noncash gifts and gifts to donor advised funds or supporting organizations don't qualify; keep records, and get a written acknowledgment for gifts of $250 or more. Education only, not tax advice. Sources: IRS IR-2026-135; IRS Topic 506; Kiplinger. Question for you: will this change how you give this year?",
+      "factors": [
+        84,
+        78,
+        72,
+        80,
+        82,
+        74,
+        82
+      ],
+      "rationale": "T21 Finance priority 1 with year-end giving demand; most coverage says 'up to $2,000' but skips that donor advised funds and supporting organizations are excluded and that the $250 acknowledgment rule still applies.",
+      "hypothesis": "A number hook on a new seasonal tax break with a loop ending lifts views on Finance in the giving window."
+    },
+    {
+      "n": 2,
+      "title": "IRA Limit 2027: Why Isn't It Rising Like the 401(k)?",
+      "title_candidates": [
+        "IRA Limit 2027: Why Isn't It Rising Like the 401(k)?",
+        "IRA Limit 2027 Stays $7,500 While the 401(k) Rises",
+        "IRA Contribution Limit 2027: $7,500 Plus $1,100",
+        "Roth IRA Income Limits 2027: The New Phase-Outs"
+      ],
+      "script": "Your 401(k) limit rises in 2027, but the IRA limit doesn't: it stays at $7,500. That's from the IRS announcement of Notice 2026-66. If you're 50 or older, the IRA catch-up contribution also stays at $1,100. Meanwhile the 401(k) limit climbs to $25,500, up from $24,500 for 2026. What does change for IRAs is who can contribute to a Roth. For singles and heads of household, the Roth IRA income phase-out range rises to between $158,000 and $173,000. For married couples filing jointly, it's between $250,000 and $260,000. Above the top of your range, you can't contribute directly to a Roth IRA. The deduction phase-out ranges for traditional IRAs move up too. This is education, not advice. Which 2027 limit matters most for your saving plan? Follow DAAS Finance for retirement limits with sources.",
+      "scenes": [
+        {
+          "text": "IRA limit 2027 stays $7,500",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "401(k) 2027",
+              "points": [
+                "$25,500, up"
+              ]
+            },
+            "right": {
+              "title": "IRA 2027",
+              "points": [
+                "$7,500, unchanged"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Notice 2026-66",
+          "visual_intent": "source",
+          "visual": {
+            "kind": "number",
+            "value": "2026-66",
+            "label": "IRS notice for 2027 limits"
+          }
+        },
+        {
+          "text": "Age 50+: catch-up stays $1,100",
+          "visual_intent": "catch-up",
+          "visual": {
+            "kind": "number",
+            "value": "$1,100",
+            "label": "IRA catch-up at 50 or older, unchanged"
+          }
+        },
+        {
+          "text": "401(k): $24,500 to $25,500",
+          "visual_intent": "contrast",
+          "visual": {
+            "kind": "bars",
+            "title": "401(k) limit",
+            "items": [
+              [
+                "2026",
+                24500
+              ],
+              [
+                "2027",
+                25500
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Roth phase-out, single: $158,000-$173,000",
+          "visual_intent": "single range",
+          "visual": {
+            "kind": "number",
+            "value": "$158,000-$173,000",
+            "label": "single and head of household"
+          }
+        },
+        {
+          "text": "Joint: $250,000-$260,000",
+          "visual_intent": "joint range",
+          "visual": {
+            "kind": "number",
+            "value": "$250,000-$260,000",
+            "label": "married filing jointly"
+          }
+        },
+        {
+          "text": "Above the range: no direct Roth",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "IRA limit unchanged",
+              "Roth ranges rise",
+              "Traditional IRA ranges rise"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "title": "IRS IR-2026-136 (Nov. 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+          "supports": "The 401(k) limit is increased to $25,500, up from $24,500 for 2026; the limit on annual contributions to an Individual Retirement Account remains $7,500; the IRA catch-up contribution limit for individuals aged 50 and over remains $1,100; the Roth IRA income phase-out range is increased to between $158,000 and $173,000 for singles and heads of household, and to between $250,000 and $260,000 for married couples filing jointly; the traditional IRA deduction phase-out ranges also increase (for example, $83,000 to $93,000 for single taxpayers covered by a workplace plan); guidance in Notice 2026-66.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.journalofaccountancy.com/news/2026/nov/inflation-adjustments-to-retirement-account-limits-issued-for-2027/",
+          "title": "Journal of Accountancy: Inflation adjustments to retirement account limits issued for 2027 (Nov. 12, 2026)",
+          "supports": "Notice 2026-66: the 401(k) limit will increase to $25,500 in 2027, up from $24,500 in 2026; the IRA limit remains $7,500 for 2027, and the IRA catch-up contribution limit for individuals 50 and older remains $1,100; Roth IRA phase-out $158,000 to $173,000 for singles and heads of household and $250,000 to $260,000 for married filing jointly.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "IRA limit 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#RetirementPlanning",
+        "#RothIRA",
+        "#Shorts"
+      ],
+      "tags": [
+        "IRA limit 2027",
+        "IRA contribution limit 2027",
+        "Roth IRA income limit 2027",
+        "IRA catch-up 2027",
+        "Notice 2026-66"
+      ],
+      "description": "IRA limit 2027 stays at $7,500 (plus a $1,100 catch-up at 50 or older) while the 401(k) limit rises to $25,500, per IRS Notice 2026-66. What does change: the Roth IRA income phase-out, $158,000-$173,000 for singles and heads of household and $250,000-$260,000 for joint filers. Education only, not investment or tax advice. Sources: IRS IR-2026-136; Journal of Accountancy. Question for you: which 2027 limit matters most for your plan?",
+      "factors": [
+        80,
+        74,
+        72,
+        80,
+        80,
+        72,
+        80
+      ],
+      "rationale": "T21 Finance priorities 2 and 3 (IRA limit unchanged; Roth phase-outs 2027); Finance already covered the 401(k) and HSA limits for 2027 but not the IRA, and many year-end lists assume every limit rose.",
+      "hypothesis": "A contrast hook (401(k) up, IRA flat) with a question title and a question ending tests comment rate on Finance."
+    }
+  ]
+}

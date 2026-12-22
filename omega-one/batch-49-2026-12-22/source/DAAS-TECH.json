@@ -1,0 +1,325 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Holiday Job Scams: Never Pay to Get Paid",
+      "title_candidates": [
+        "Holiday Job Scams: Never Pay to Get Paid",
+        "Job Scam Losses Hit $501 Million: The Signs",
+        "Seasonal Job Scams: The Fake Check Trick",
+        "Remote Job Text? How the Scam Works"
+      ],
+      "script": "Job scam losses reported to the FTC jumped from $90 million to $501 million between 2020 and 2024. Reports tripled too, and the holiday hiring rush gives scammers cover. This month the FTC warned that fake seasonal job ads are borrowing the names of well-known companies. A text offers a remote job with daily pay but no details, and asks you to reply YES. Then comes a check to deposit, with part of the money sent on to someone else. The check can bounce later, and the loss is yours. Or a task job asks you to deposit your own money. The FTC's rule is blunt: never pay to get paid or to get a job. Confirm any offer through contact details you already know are real. Follow DAAS Tech for the scams spreading this season.",
+      "scenes": [
+        {
+          "text": "Job scam losses hit $501 million",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "bars",
+            "title": "Reported job scam losses",
+            "items": [
+              [
+                "2020",
+                90
+              ],
+              [
+                "2024",
+                501
+              ]
+            ],
+            "unit": "$ million",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Reports tripled, 2020 to 2024",
+          "visual_intent": "trend",
+          "visual": {
+            "kind": "number",
+            "value": "3x",
+            "label": "job scam reports, 2020 to 2024"
+          }
+        },
+        {
+          "text": "Fake ads borrow big names",
+          "visual_intent": "the holiday twist",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Seasonal job ad",
+              "Well-known company name",
+              "Not the real employer"
+            ]
+          }
+        },
+        {
+          "text": "Text: remote job, reply YES",
+          "visual_intent": "step one",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Unexpected text",
+              "High pay, no details",
+              "Reply YES"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Deposit a check, send money back",
+          "visual_intent": "step two",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Fake check deposited",
+              "Money sent on",
+              "Check bounces later"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Never pay to get paid",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Real employer",
+              "points": [
+                "pays you"
+              ]
+            },
+            "right": {
+              "title": "Scammer",
+              "points": [
+                "asks you to pay"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Verify with contacts you know",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Ignore job texts",
+              "Never pay for a job",
+              "Verify independently"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/all-scams/job-scams",
+          "title": "FTC Consumer Advice: Job Scams",
+          "supports": "Reports to the FTC about job scams have tripled from 2020 to 2024, and reported losses jumped from $90 million to $501 million in that time; reshipping scams ask you to receive shipments, repackage them and send them on.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam",
+          "title": "FTC Consumer Alert: That job offer text is probably a scam (April 30, 2026)",
+          "supports": "Fake recruiters offer remote positions and mention pay (sometimes daily or weekly rates) without any details on the actual job; they ask you to reply with YES or INTERESTED; they might say they have a check you need to deposit and then ask you to send them money back; in task scams they'll eventually ask you to deposit your own money; never pay to get paid or get a job.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.denver7.com/news/investigations/ftc-warns-of-work-from-home-job-scams-targeting-holiday-job-seekers",
+          "title": "Denver7: FTC warns of work-from-home job scams targeting holiday job seekers (Dec 14, 2026)",
+          "supports": "You're instructed to deposit the check, send part of the money to a designated vendor and keep the rest; even if the money initially appears in your bank account, the check can later bounce; don't send money or provide sensitive personal information until you've verified the employer.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://securityboulevard.com/2026/12/ftc-warns-of-fake-holiday-job-ads-how-to-spot-a-seasonal-job-scam/",
+          "title": "Security Boulevard: FTC Warns of Fake Holiday Job Ads (Dec 14, 2026)",
+          "supports": "The FTC's December 10, 2026 alert warned that fake ads are borrowing the names of well-known companies; confirm the job with the employer using a phone number or email address you already know is real.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "holiday job scams",
+      "hashtags": [
+        "#DAASTech",
+        "#ScamAlert",
+        "#JobScams",
+        "#Shorts"
+      ],
+      "tags": [
+        "holiday job scams",
+        "job scams",
+        "fake check scam",
+        "work from home scam",
+        "job offer text scam",
+        "FTC job scam warning"
+      ],
+      "description": "Holiday job scams: job scam losses reported to the FTC jumped from $90 million to $501 million between 2020 and 2024, and fake seasonal ads now borrow well-known company names. The text, the fake check, the task scam, and the FTC rule: never pay to get paid or to get a job. Sources: FTC Consumer Advice and Consumer Alerts; Denver7; Security Boulevard. Question for you: have you ever received a job offer text you never applied for?",
+      "factors": [
+        82,
+        78,
+        72,
+        80,
+        74,
+        74,
+        80
+      ],
+      "rationale": "Seasonal research priority (FTC alerts Dec 10 and 14); Tech has covered delivery, gift-card and QR scams but not job scams, and most coverage repeats red flags without the FTC's $90 million to $501 million loss trend or how the fake-check step works.",
+      "hypothesis": "A stakes hook with a hard dollar trend drives stayed-to-watch on Tech scam Shorts."
+    },
+    {
+      "n": 2,
+      "title": "Voice Cloning Scams: Hang Up and Call Back",
+      "title_candidates": [
+        "Voice Cloning Scams: Hang Up and Call Back",
+        "Voice Cloning Scam Calls Sound Like Family",
+        "AI Voice Cloning Scams: How to Check the Call",
+        "Grandkid Scam Calls Now Use Cloned Voices"
+      ],
+      "script": "A scammer can clone your grandchild's voice for a panicked call. In November, the FTC warned that some scammers use digital tools to clone a loved one's voice, or create fake videos. The caller says they're in trouble and need money fast, maybe for bail or car repairs. Then they ask you to keep it a secret. The payment request gives it away: a wire through Western Union or MoneyGram, cryptocurrency, a payment app, or the numbers off the back of a gift card. Slow down. Hang up, then call the person back on a phone number you know is theirs, or check with another family member. A voice can be faked, so a call back on a known number is what proves the call is real. Follow DAAS Tech for AI scams and how to beat them.",
+      "scenes": [
+        {
+          "text": "Scammers can clone a voice",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Short voice clip",
+              "Voice cloning tool",
+              "Panicked fake call"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "FTC warning, November 2026",
+          "visual_intent": "the warning",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cloned voices",
+              "Fake videos",
+              "Family emergency story"
+            ]
+          }
+        },
+        {
+          "text": "Trouble, money fast, keep it secret",
+          "visual_intent": "the script",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "I'm in trouble",
+              "Send money now",
+              "Keep it secret"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Video calls can be faked too",
+          "visual_intent": "deepfake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Voice",
+              "points": [
+                "can be cloned"
+              ]
+            },
+            "right": {
+              "title": "Image",
+              "points": [
+                "can be faked"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Red flag: how they want payment",
+          "visual_intent": "payment",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Wire transfer",
+              "Cryptocurrency",
+              "Payment app",
+              "Gift card numbers"
+            ]
+          }
+        },
+        {
+          "text": "Slow down and hang up",
+          "visual_intent": "the move",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Hang up",
+              "Call a number you know",
+              "Check with family"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "A known number proves the call",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Incoming voice",
+              "points": [
+                "can be faked"
+              ]
+            },
+            "right": {
+              "title": "Your call back",
+              "points": [
+                "verifies"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams",
+          "title": "FTC Consumer Alert: \"Grandpa, I need your help!\" How to spot and avoid grandkid scams (Nov 18, 2026)",
+          "supports": "Some scammers use digital tools to create fake videos or clone your loved one's voice; the caller says they're in trouble and need money ASAP, maybe for bail or car repairs; then the caller will tell you to keep it a secret; if they ask you to join a video call, know that a person's image can be faked, too; slow down, hang up or tell the person you'll call them right back; call another family member or friend to help you figure out whether the story is true; never send money to anyone who insists on wiring money through Western Union or MoneyGram, cryptocurrency, a payment app or a gift card (the numbers off the back of the card).",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+          "title": "FTC Consumer Alert: Scammers use AI to enhance their family emergency schemes (March 20, 2023)",
+          "supports": "All he needs is a short audio clip of your family member's voice and a voice-cloning program; don't trust the voice; call the person who supposedly contacted you and verify the story; use a phone number you know is theirs; scammers ask for gift card numbers and PINs, wire transfers or cryptocurrency.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "voice cloning scams",
+      "hashtags": [
+        "#DAASTech",
+        "#AIScams",
+        "#ScamAlert",
+        "#Shorts"
+      ],
+      "tags": [
+        "voice cloning scams",
+        "AI voice scam",
+        "grandparent scam",
+        "family emergency scam",
+        "deepfake call",
+        "FTC scam alert"
+      ],
+      "description": "Voice cloning scams: the FTC warns that scammers use digital tools to clone a loved one's voice, or fake a video, then ask for secret, urgent payment by wire, crypto, payment app or gift card. The fix: hang up and call back on a number you know is theirs, or check with family. Sources: FTC Consumer Alerts (Nov 18, 2026; March 20, 2023). Question for you: does your family have a plan for a call like this?",
+      "factors": [
+        82,
+        80,
+        74,
+        78,
+        72,
+        74,
+        82
+      ],
+      "rationale": "Holiday family calls and travel make the emergency script plausible; the FTC's November 2026 alert adds fake video calls, and most voice-clone coverage stops at fear while this script gives the one check that works (call back on a known number) and the payment red flags.",
+      "hypothesis": "A stakes hook with a loop ending that restates the single defense lifts completion on Tech AI-safety Shorts."
+    }
+  ]
+}

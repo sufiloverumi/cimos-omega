@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261222-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "What Makes Tequila Tequila? The 51 Percent Rule",
+  "title_candidates": [
+    "Tequila Labels: Why Not Every Bottle Is Pure Agave",
+    "Tequila Rules: Only 51% Must Come From Agave",
+    "What Makes Tequila Tequila? The 51 Percent Rule",
+    "Tequila vs Agave Spirit: What US Law Requires"
+  ],
+  "description": "Tequila labels and US law: under 27 CFR 5.148, tequila needs at least 51% agave, with up to 49% from other sugars, distilled below 95% ABV and bottled at 40% (80 proof) or more, and it must be made in Mexico. A 2006 US-Mexico agreement kept bulk tequila shipping for bottling abroad. Sources: eCFR 27 CFR 5.148; TTB. Question for you: do you check the agave share before buying a bottle?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Tequila",
+    "#Spirits",
+    "#Shorts"
+  ],
+  "tags": [
+    "tequila labels",
+    "tequila 51 percent agave",
+    "what is tequila",
+    "agave spirits",
+    "tequila rules",
+    "27 CFR 5.148"
+  ],
+  "script": "Tequila isn't always pure agave: US rules require just 51 percent. That's the federal standard for agave spirits, 27 CFR 5.148. At least 51 percent must come from plants in the genus Agave, and up to 49 percent may come from other sugars. It must be distilled at less than 95 percent alcohol by volume and bottled at 40 percent or more. Tequila is a distinctive product of Mexico, so it must be made there. A 2006 agreement between the United States and Mexico kept bulk shipments of finished tequila flowing for bottling abroad, a trade then valued at $400 million a year. So on a US shelf, the word tequila alone guarantees a majority of agave, at least 51 percent, not all of it. Follow DAAS Luxury for what premium spirit labels really promise.",
+  "scenes": [
+    {
+      "text": "Tequila isn't always pure agave",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "bars",
+        "title": "US minimum in tequila",
+        "items": [
+          [
+            "Agave",
+            51
+          ],
+          [
+            "Other sugars, up to",
+            49
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Federal rule: 27 CFR 5.148",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "number",
+        "value": "5.148",
+        "label": "US standard for agave spirits"
+      }
+    },
+    {
+      "text": "51% agave, up to 49% other sugars",
+      "visual_intent": "the split",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Agave",
+          "points": [
+            "at least 51%"
+          ]
+        },
+        "right": {
+          "title": "Other sugars",
+          "points": [
+            "up to 49%"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Distilled under 95%, bottled at 40%",
+      "visual_intent": "strength",
+      "visual": {
+        "kind": "bars",
+        "title": "Alcohol by volume",
+        "items": [
+          [
+            "Distilled below",
+            95
+          ],
+          [
+            "Bottled at least",
+            40
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Made only in Mexico",
+      "visual_intent": "origin",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Agave in Mexico",
+          "Distilled in Mexico",
+          "Tequila"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "2006: bulk tequila keeps flowing",
+      "visual_intent": "trade deal",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2006: US and Mexico agreement",
+          "Then: $400 million a year in bulk"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Tequila: at least 51% agave",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "51%",
+        "label": "agave guaranteed by the word tequila"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.148",
+      "title": "eCFR: 27 CFR 5.148 Agave spirits",
+      "supports": "Agave spirits: at least 51 percent is derived from plant species in the genus Agave and up to 49 percent is derived from other sugars; distilled at less than 95 percent alcohol by volume (190 proof); bottled at or above 40 percent alcohol by volume (80 proof); Tequila is an agave spirit that is a distinctive product of Mexico; Tequila must be made in Mexico.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.ttb.gov/itd/ttbgov-trade-in-tequila-agreement",
+      "title": "TTB: Trade in Tequila Agreement",
+      "supports": "On January 17, 2006, in Washington DC, the US Trade Representative and Mexico's Secretary of Economy signed an agreement on cross-border trade in tequila; while 'Tequila' can only be produced in Mexico, bulk shipments of finished tequila destined for bottling abroad had been allowed; bulk exports valued at $400 million per year.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "tequila"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-lux-20261222-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Holiday spirit gifting; Luxury has explained Scotch, bourbon and cognac labels but not tequila, and most tequila explainers repeat Mexican-standard terms without the US federal 51 percent rule or the bulk bottling agreement.",
+    "hook": "Tequila isn't always pure agave: US rules require just 51 percent.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Tequila isn't always pure agave'",
+    "cta": "Follow DAAS Luxury for what premium spirit labels really promise.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook (isn't always pure agave) with a loop ending lifts completion on Luxury spirits Shorts.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 74,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 75.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

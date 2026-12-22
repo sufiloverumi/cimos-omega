@@ -1,0 +1,328 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "1099-NEC Threshold 2026: $2,000, Not $600",
+      "title_candidates": [
+        "1099-NEC Threshold 2026: $2,000, Not $600",
+        "1099-NEC Threshold Jumps From $600 to $2,000",
+        "Do You Still File a 1099-NEC at $600?",
+        "1099 Reporting Threshold: The New $2,000 Rule"
+      ],
+      "script": "The Form 1099-NEC threshold jumped from $600 to $2,000 for payments made after December 31, 2025. The One, Big, Beautiful Bill Act raised the base threshold in section 6041, and for calendar years after 2026 it will be indexed to inflation. So for 2026, you generally report nonemployee pay once your total payments to a contractor reach $2,000. NATP's example: four $600 payments to the same contractor add up to $2,400, so that contractor still gets a form. Royalties stay reportable at $10 or more, and gross proceeds paid to an attorney still use $600. Form 1099-NEC is due on or before January 31, or the next business day when that date falls on a weekend. So for payments made in 2026, the 1099-NEC threshold is $2,000, not $600. Follow DAAS Business for contractor paperwork rules.",
+      "scenes": [
+        {
+          "text": "1099-NEC: $600 is now $2,000",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "bars",
+            "title": "1099-NEC threshold",
+            "items": [
+              [
+                "Before 2026",
+                600
+              ],
+              [
+                "2026 payments",
+                2000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Indexed to inflation after 2026",
+          "visual_intent": "the law",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "July 4, 2025: law raises the threshold",
+              "After 2026: indexed to inflation"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Report at $2,000 total per contractor",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Add up the year's payments",
+              "Total reaches $2,000",
+              "File 1099-NEC"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Four $600 payments = $2,400",
+          "visual_intent": "worked example",
+          "visual": {
+            "kind": "bars",
+            "title": "One contractor in 2026",
+            "items": [
+              [
+                "Payment 1",
+                600
+              ],
+              [
+                "Payment 2",
+                600
+              ],
+              [
+                "Payment 3",
+                600
+              ],
+              [
+                "Payment 4",
+                600
+              ],
+              [
+                "Total",
+                2400
+              ]
+            ],
+            "unit": "$",
+            "highlight": 4
+          }
+        },
+        {
+          "text": "Not every box moved",
+          "visual_intent": "exceptions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Royalties: $10 or more",
+              "Attorney gross proceeds: $600",
+              "Rents: $2,000"
+            ]
+          }
+        },
+        {
+          "text": "Due January 31",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "number",
+            "value": "Jan 31",
+            "label": "or the next business day if a weekend"
+          }
+        },
+        {
+          "text": "2026 payments: $2,000 threshold",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Old threshold",
+              "points": [
+                "$600"
+              ]
+            },
+            "right": {
+              "title": "2026 payments",
+              "points": [
+                "$2,000"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/2026/04/17/2026-07519/increase-in-threshold-for-requiring-information-reporting-with-respect-to-certain-payees-extension",
+          "title": "Federal Register (Apr. 17, 2026), REG-113229-25: Increase in Threshold for Requiring Information Reporting With Respect to Certain Payees",
+          "supports": "The One, Big, Beautiful Bill Act (OBBBA), Public Law 119-21 (July 4, 2025); OBBBA section 70433(a) increased the $600 threshold in section 6041 to a base threshold of $2,000 for payments made after December 31, 2025; for calendar years after 2026, this base threshold will be indexed to inflation; the dollar amount for calendar year 2026 is $2,000; the statutory thresholds apply regardless of the proposed regulations.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf",
+          "title": "IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+          "supports": "For tax years beginning after 2025, the minimum threshold amount for reporting certain payments is increased to $2,000 and may be adjusted for inflation beginning in calendar year 2027; file Form 1099-NEC on or before January 31; if any date falls on a Saturday, Sunday, or legal holiday, the due date is the next business day; royalties of $10 or more; rents of $2,000 or more; gross proceeds paid to an attorney totaling $600 or more.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.natptax.com/news-insights/blog/form-1099-filing-changes-under-the-new-2-000-threshold/",
+          "title": "NATP: Form 1099 filing changes under the new $2,000 threshold (Aug 26, 2026)",
+          "supports": "The threshold has increased to $2,000 for payments made after Dec. 31, 2025, but you can't simply replace $600 with $2,000 across the board; a client who makes four $600 payments to the same independent contractor during 2026 has paid that contractor $2,400; royalties generally remain reportable at $10 or more; gross proceeds of $600 or more paid to an attorney.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "1099-NEC threshold",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Form1099",
+        "#Shorts"
+      ],
+      "tags": [
+        "1099-NEC threshold",
+        "1099 threshold 2026",
+        "1099-NEC $2,000",
+        "1099 reporting rules",
+        "contractor tax forms"
+      ],
+      "description": "1099-NEC threshold: for payments made after December 31, 2025, the reporting threshold is $2,000, up from $600, and it will be indexed to inflation after 2026. It's the yearly total per contractor that counts (four $600 payments = $2,400, still reportable); royalties stay at $10 and attorney gross proceeds at $600. Sources: Federal Register REG-113229-25; IRS 2026 Form 1099-MISC/NEC instructions; NATP. Question for you: how many contractors cross $2,000 for you this year?",
+      "factors": [
+        84,
+        76,
+        72,
+        82,
+        84,
+        72,
+        82
+      ],
+      "rationale": "Business seasonal priority (research/LATEST.md): the first 1099 season under the $2,000 threshold; the existing 1099-NEC script covers only the deadline, and most posts say 'it's $2,000 now' without the per-contractor total rule or the boxes that did not move.",
+      "hypothesis": "A number hook with an old-vs-new number title and a loop ending lifts saves on Business filing-season Shorts."
+    },
+    {
+      "n": 2,
+      "title": "FIRE Is Gone: What 1099 Filers Must Do in 2027",
+      "title_candidates": [
+        "IRS FIRE System Retired: E-File Information Returns in IRIS",
+        "FIRE System Retired: How to E-File Your 1099s Now",
+        "IRS IRIS Replaces FIRE for Information Returns",
+        "FIRE Is Gone: What 1099 Filers Must Do in 2027"
+      ],
+      "script": "The IRS no longer accepts information returns through FIRE, its old e-file system. The last day to file through FIRE was November 19, 2026, at 3 p.m. Eastern. Beginning January 1, 2027, you must use IRIS, the Information Returns Intake System, for current-year returns, prior-year returns and corrections. That includes fixing returns you originally filed through FIRE. A Transmitter Control Code issued for FIRE won't work in IRIS, so you need to apply for an IRIS TCC. Small filers have a free route: the IRIS Taxpayer Portal can e-file up to 100 returns at a time. And e-filing is required once you have 10 or more information returns in total. So if your 1099 process still points to FIRE, switch it to IRIS now. Follow DAAS Business for filing changes that affect payroll and contractors.",
+      "scenes": [
+        {
+          "text": "FIRE no longer accepts returns",
+          "visual_intent": "hook statement",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "FIRE",
+              "points": [
+                "retired"
+              ]
+            },
+            "right": {
+              "title": "IRIS",
+              "points": [
+                "required"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Last FIRE day: Nov 19, 2026",
+          "visual_intent": "the cutoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Nov 19, 2026, 3 p.m. ET: last FIRE filing",
+              "Jan 1, 2027: IRIS required"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "IRIS: current, prior, corrections",
+          "visual_intent": "scope",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Current-year returns",
+              "Prior-year returns",
+              "Corrections"
+            ]
+          }
+        },
+        {
+          "text": "Old FIRE TCC won't work",
+          "visual_intent": "access",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "FIRE TCC",
+              "Not valid in IRIS",
+              "Apply for an IRIS TCC"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Free portal: 100 returns at a time",
+          "visual_intent": "small filers",
+          "visual": {
+            "kind": "number",
+            "value": "100",
+            "label": "returns per batch in the IRIS Taxpayer Portal"
+          }
+        },
+        {
+          "text": "10 or more returns: e-file",
+          "visual_intent": "e-file rule",
+          "visual": {
+            "kind": "number",
+            "value": "10",
+            "label": "information returns, in total"
+          }
+        },
+        {
+          "text": "Switch your 1099s to IRIS",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Apply for IRIS TCC",
+              "File 1099s in IRIS",
+              "Correct old returns in IRIS"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/fire",
+          "title": "IRS: Filing Information Returns Electronically (FIRE)",
+          "supports": "The IRS no longer accepts information returns through the Filing Information Returns Electronically (FIRE) System; beginning January 1, 2027, you must use the Information Returns Intake System (IRIS) to electronically file information returns, including current-year returns, prior-year returns and corrections; beginning January 2027, you must use IRIS to correct information returns previously filed through FIRE; apply for an IRIS Transmitter Control Code (TCC); you cannot use a TCC issued for FIRE to file through IRIS.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/irs-reminder-information-return-e-file-system-transitioning-to-a-new-platform",
+          "title": "IRS IR-2026-99 (Aug. 24, 2026): Information return e-file system transitioning to a new platform",
+          "supports": "Nov. 19, 2026, at 3 p.m. ET: Last day to file information returns through the FIRE system; current FIRE users must transition to IRIS to file tax year 2026 information returns during the 2027 filing season; the IRIS Taxpayer Portal is a free, web-based filing system that allows filers to e-file up to 100 returns at a time.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf",
+          "title": "IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+          "supports": "The e-file threshold was lowered to 10 (calculated by aggregating all information returns), effective for information returns required to be filed on or after January 1, 2024; IRIS is an online portal for e-filing information returns.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "FIRE",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#IRS",
+        "#Shorts"
+      ],
+      "tags": [
+        "FIRE system retired",
+        "IRS IRIS",
+        "Information Returns Intake System",
+        "e-file 1099",
+        "IRIS TCC",
+        "IRS FIRE"
+      ],
+      "description": "FIRE system retired: the IRS no longer accepts information returns through FIRE (last day Nov 19, 2026); from January 1, 2027, IRIS is required for current-year and prior-year returns and corrections. A FIRE TCC won't work in IRIS, the free IRIS Taxpayer Portal files up to 100 returns at a time, and e-filing is required at 10 returns. Sources: IRS FIRE page; IRS IR-2026-99; IRS 2026 Form 1099 instructions. Question for you: has your 1099 software already moved to IRIS?",
+      "factors": [
+        80,
+        72,
+        70,
+        82,
+        82,
+        70,
+        80
+      ],
+      "rationale": "Business seasonal priority (research/LATEST.md: FIRE retired, IRIS required); no script covers the e-file platform change, and most 1099 guides still describe FIRE or skip that a FIRE TCC does not carry over.",
+      "hypothesis": "A plain statement hook with a payoff title tests whether a deadline-free compliance change still holds viewers on Business."
+    }
+  ]
+}
