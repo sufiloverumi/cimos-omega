@@ -55,6 +55,16 @@ Every source was fetched on 2026-12-08 (Library of Congress, Live Science, Europ
 `build_pilot.py --lint`: 0 problems; active policy (editorial-v3) 6/6 AUTO_PASS. Items carry their own `created`
 date so wave-1 jobs stay byte-identical (`--check` OK for all 12).
 
+## Wave 3 (prepared 2026-12-22; same builder, same gates, animated style)
+| Content | Channel | Title |
+|---|---|---|
+| FAC-20261222-101 | DAAS-Facts | Why Blue Fireworks Are the Hardest Color to Make |
+| LUX-20261222-101 | DAAS-Luxury | Champagne Cork Speed: Up to 50 MPH if It's Warm |
+
+Best before New Year's Eve. Early read on 2026-12-22, unpaired and small: 9 short videos had a median of 31 views at 72 h and
+58 percent viewed; 66 standard videos since Dec 8 had 14 views and 44 percent. This is a reason to continue, not a verdict.
+These two also carry the animated style, so compare them with other animated videos only.
+
 ## Safety
 - Code: `cimos_control/duration_profile.py`. Standard videos keep exactly the 50-60 s gate (full test suite unchanged).
 - The pilot jobs are in no batch manifest, so automatic replenishment can never render them. A test enforces this.
