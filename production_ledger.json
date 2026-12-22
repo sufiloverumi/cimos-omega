@@ -2147,23 +2147,27 @@
       "script_sha256": "ad38fa8ddd299963ec04c68e19bc528bea7f5c55a73c48b191d28a208b93df09"
     },
     "BIZ-20261212-007": {
-      "at": "2026-12-21T23:52:46+00:00",
-      "bytes": 4010591,
+      "at": "2026-12-22T01:57:48+00:00",
+      "bytes": 10908598,
       "channel_key": "DAAS-BUSINESS",
-      "duration_s": 55.13,
-      "media_sha256": "92d034515f4fe59dfa5955afe2c18478042bf701317226b3ed29c3a3d46c7c8d",
+      "duration_s": 58.04,
+      "media_sha256": "895fcf051dca76e0d9a08a9a6ba1debc86722f72cfbc3e0d2f16d9e7852d2829",
       "music": {
         "arm": "music",
         "assigned": "music",
-        "bed_sha256": "ebbdd02f6139b3171c85f69c3b8a829b3e7c723ec6b17883dbb5f84f6827dbcb",
-        "experiment": "E6",
+        "bed_sha256": "01ab7d1fcb7f03a2851155df779b5f7626c4db3ce92e37afe75a881e21e92747",
+        "experiment": null,
         "mood": "motivational-focused",
         "status": "MUSIC_MIXED",
-        "voice_over_bed_lu": 23.8
+        "voice_over_bed_lu": 11.5
       },
-      "request_id": "R-20261214-004",
-      "run_id": "50921663505",
-      "script_sha256": "fa407caa72e50ce266e640af2344385719b15d1a9637288990f15929c10ec47b"
+      "request_id": "R-20261222-016",
+      "run_id": "50943443960",
+      "script_sha256": "fa407caa72e50ce266e640af2344385719b15d1a9637288990f15929c10ec47b",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
     },
     "BIZ-20261213-001": {
       "at": "2026-12-22T01:52:16+00:00",
@@ -2698,23 +2702,27 @@
       "script_sha256": "4460795ae5860bfd339462aee92afa17407a34e292f955f66a95fbf4e1361a1b"
     },
     "FAC-20261213-001": {
-      "at": "2026-12-21T23:52:46+00:00",
-      "bytes": 3864926,
+      "at": "2026-12-22T01:57:48+00:00",
+      "bytes": 10808107,
       "channel_key": "DAAS-FACTS",
-      "duration_s": 54.33,
-      "media_sha256": "acfdfef1a817234de141f47dbf01d9895c1efe38fb17b18968a96ab3ca6fc2f7",
+      "duration_s": 54.29,
+      "media_sha256": "eac7876a5292bb0518e7404e2df22c5d3e522c3f844989a53a71bf911091b32a",
       "music": {
         "arm": "music",
         "assigned": "music",
-        "bed_sha256": "e02a08a63926edb3db5a995d1d6d1e6685ec36571c0dc36e37b2cc460bb82b41",
-        "experiment": "E6",
+        "bed_sha256": "92291f33e60cb3926fcb0c7d7a53101234f002fd794db3a44eb4967dcb03f10d",
+        "experiment": null,
         "mood": "mysterious-curious",
         "status": "MUSIC_MIXED",
-        "voice_over_bed_lu": 22.1
+        "voice_over_bed_lu": 11.5
       },
-      "request_id": "R-20261220-001",
-      "run_id": "50921663505",
-      "script_sha256": "b3f06d59a07706ff4689bcec00a2551f9949b61f3ad2278e0dbb7ca6f77e0823"
+      "request_id": "R-20261222-016",
+      "run_id": "50943443960",
+      "script_sha256": "b3f06d59a07706ff4689bcec00a2551f9949b61f3ad2278e0dbb7ca6f77e0823",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
     },
     "FAC-20261214-001": {
       "at": "2026-12-22T01:52:16+00:00",
@@ -9467,14 +9475,24 @@
       "at": "2026-12-21T21:56:16+00:00",
       "run_id": "50907717475",
       "state": "HANDLED"
+    },
+    "R-20261222-016": {
+      "at": "2026-12-22T01:57:48+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "BIZ-20261212-007",
+        "FAC-20261213-001"
+      ],
+      "run_id": "50943443960",
+      "state": "HANDLED"
     }
   },
   "schema": 1,
   "usage": {
-    "actions_minutes_used": 2229,
+    "actions_minutes_used": 2319,
     "budget_minutes": 3000,
-    "measured_at": "2026-12-22T01:52:16+00:00",
+    "measured_at": "2026-12-22T01:57:48+00:00",
     "month": "2026-12",
-    "run_id": "50940521211"
+    "run_id": "50943443960"
   }
 }
