@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261222-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Canceled Debt Tax: Why Forgiven Debt Can Count as Income",
+  "title_candidates": [
+    "Canceled Debt Tax: Why Forgiven Debt Can Count as Income",
+    "Canceled Debt Is Taxable: The Part You Didn't Pay",
+    "Debt Settlement Taxes: Why Forgiven Debt Counts as Income",
+    "Canceled Debt: When Forgiveness Becomes Taxable"
+  ],
+  "description": "Canceled debt tax: settle a $1,000 debt for $400 and the IRS counts $600 as canceled debt, which is generally taxable. Lenders report it on Form 1099-C; gifts and inheritances aren't canceled debt, and bankruptcy or insolvency can exclude it (Form 982). Main-home mortgage debt discharged after 2025 lost its old exclusion. Sources: IRS Publication 4681; IRS Topics 431 and 432. Question for you: did you know a settlement could show up on your tax return? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#DebtFree",
+    "#TaxTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "canceled debt tax",
+    "debt settlement taxes",
+    "Form 1099-C",
+    "is forgiven debt taxable",
+    "insolvency exclusion",
+    "Form 982"
+  ],
+  "script": "Settle a $1,000 debt for $400, and the IRS says you have $600 of canceled debt. Generally, when a debt you're personally liable for is forgiven for less than the full amount owed, the canceled amount is taxable. A commercial lender that cancels a debt issues Form 1099-C to report it. There are exceptions. Debt forgiven as a gift, bequest or inheritance doesn't count. Debt canceled in a Title 11 bankruptcy case is excluded from income, and so is debt canceled to the extent you're insolvent. You report excluded amounts on Form 982. One change: canceled mortgage debt on a main home discharged after 2025 no longer gets its old exclusion. So before you settle a debt, plan for tax on the part you didn't pay. Follow The Money Systems for debt payoff math.",
+  "scenes": [
+    {
+      "text": "Settle $1,000 for $400: $600 canceled",
+      "visual_intent": "hook worked example",
+      "visual": {
+        "kind": "bars",
+        "title": "A settled debt",
+        "items": [
+          [
+            "Owed",
+            1000
+          ],
+          [
+            "Paid",
+            400
+          ],
+          [
+            "Canceled",
+            600
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Canceled amount: generally taxable",
+      "visual_intent": "general rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Debt forgiven for less",
+          "Canceled amount",
+          "Taxable income"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Lender files Form 1099-C",
+      "visual_intent": "reporting",
+      "visual": {
+        "kind": "number",
+        "value": "1099-C",
+        "label": "Cancellation of Debt"
+      }
+    },
+    {
+      "text": "Not canceled debt",
+      "visual_intent": "exceptions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Gifts",
+          "Bequests",
+          "Inheritances"
+        ]
+      }
+    },
+    {
+      "text": "Excluded from income",
+      "visual_intent": "exclusions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Title 11 bankruptcy",
+          "To the extent insolvent",
+          "Report on Form 982"
+        ]
+      }
+    },
+    {
+      "text": "Main-home mortgage after 2025",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Discharged before 2026",
+          "points": [
+            "old exclusion"
+          ]
+        },
+        "right": {
+          "title": "Discharged after 2025",
+          "points": [
+            "no exclusion"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Settling a debt? Plan for tax",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "$600",
+        "label": "the part you didn't pay"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/publications/p4681",
+      "title": "IRS Publication 4681 (2025), Canceled Debts, Foreclosures, Repossessions, and Abandonments",
+      "supports": "Generally, if a debt for which you are personally liable is forgiven or discharged for less than the full amount owed, the debt is considered canceled; example: You owed your friend $1,000. Your friend agreed to accept and you paid $400 in satisfaction of the entire debt. You have canceled debt of $600. Form 1099-C means an applicable entity (a financial institution, a credit union, an organization whose significant business is lending money) has reported an identifiable event. Qualified principal residence indebtedness cannot be excluded from income for discharges completed after December 31, 2025.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/taxtopics/tc431",
+      "title": "IRS Topic no. 431, Canceled debt - Is it taxable or not?",
+      "supports": "If your debt is canceled, forgiven, or discharged for less than the amount owed, the amount of the canceled debt is taxable; exceptions: amounts canceled as gifts, bequests, devises, or inheritances; exclusions: debt canceled in a Title 11 bankruptcy case, debt canceled to the extent insolvent, qualified principal residence indebtedness discharged before January 1, 2026; excluded amounts are reported on Form 982.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/taxtopics/tc432",
+      "title": "IRS Topic no. 432, Form 1099-A and Form 1099-C, Cancellation of Debt",
+      "supports": "A commercial lender canceling a debt will issue a Form 1099-C, Cancellation of Debt to report the cancellation. On Form 1099-C, the lender reports the amount of the canceled debt.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "canceled debt tax"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-mon-20261222-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Debt settlement is a cash-flow decision viewers make in January; no MON script covers the tax side, and settlement ads rarely mention that the forgiven part is generally taxable income or the 2025 end of the main-home exclusion.",
+    "hook": "Settle a $1,000 debt for $400, and the IRS says you have $600 of canceled debt.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Settle $1,000 for $400: $600 canceled'",
+    "cta": "Follow The Money Systems for debt payoff math.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A worked-example two-number hook ($1,000 for $400) with a loop ending holds viewers on Money Systems.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 78,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 75.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

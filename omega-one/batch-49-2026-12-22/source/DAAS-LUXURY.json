@@ -1,0 +1,310 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "Haute Couture Label: Only 13 Houses Hold It",
+      "title_candidates": [
+        "Haute Couture Label: Only 13 Houses Hold It",
+        "Haute Couture Is a Legal Label: Only 13 Houses",
+        "What Haute Couture Legally Means in France",
+        "Haute Couture Rules: 25 Looks, 20 Staff, Paris"
+      ],
+      "script": "Only 13 fashion houses currently hold France's official haute couture label. The term has been legally protected since 1945, when a ministerial order set enforceable criteria. Today the label is granted by ministerial decision, on the advice of a commission within the Fédération de la Haute Couture et de la Mode, and it lasts only one year before renewal. The pieces must be original, made to measure and by hand, in workshops in France, with a staff of at least 20 employees. Each house shows in Paris in January and July, with at least 25 looks. The circle keeps shrinking: there were 106 accredited houses in 1946 and just 19 by 1967. That's why so few designers may use the term. Follow DAAS Luxury for the legal labels behind true craftsmanship.",
+      "scenes": [
+        {
+          "text": "Only 13 haute couture houses",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "13",
+            "label": "houses with the official label"
+          }
+        },
+        {
+          "text": "Legally protected since 1945",
+          "visual_intent": "the law",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1945: ministerial order sets criteria",
+              "Each year: label renewed"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Granted by ministerial decision",
+          "visual_intent": "who decides",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "House applies",
+              "Fédération commission advises",
+              "Ministry decides"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Made to measure, by hand",
+          "visual_intent": "criteria",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Original designs",
+              "Made to measure, by hand",
+              "Workshops in France",
+              "At least 20 employees"
+            ]
+          }
+        },
+        {
+          "text": "Paris, January and July: 25 looks",
+          "visual_intent": "shows",
+          "visual": {
+            "kind": "number",
+            "value": "25",
+            "label": "looks per show, at least"
+          }
+        },
+        {
+          "text": "106 houses in 1946, 19 by 1967",
+          "visual_intent": "decline",
+          "visual": {
+            "kind": "bars",
+            "title": "Accredited houses",
+            "items": [
+              [
+                "1946",
+                106
+              ],
+              [
+                "1967",
+                19
+              ],
+              [
+                "Today",
+                13
+              ]
+            ],
+            "unit": "houses",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "13 houses, renewed every year",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "number",
+            "value": "13",
+            "label": "houses, renewed every year"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fashionunited.com/news/fashion/haute-couture-a-french-exception-under-high-protection/2026012670211",
+          "title": "FashionUnited (AFP): Haute couture, a French exception under high protection (Jan 26, 2026)",
+          "supports": "Only 13 houses hold the 'haute couture' accreditation; it has been legally protected and regulated since 1945 by the French Ministry of Industry; the label is granted by ministerial decision, following the advice of a control and classification commission created within the FHCM (Fédération de la Haute Couture et de la Mode); the label is granted for only one year and must be renewed; the designs must be original, made-to-measure and by hand, in workshops based in France; the commission requires a staff of at least twenty (20) employees; two annual shows in Paris, in January and July, featuring a minimum of 25 looks.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://blogs.loc.gov/law/2025/07/what-haute-couture-really-means-in-french-law/",
+          "title": "Library of Congress, In Custodia Legis: What \"Haute Couture\" Really Means in French Law (July 8, 2025)",
+          "supports": "In 1945 the government officially stepped in; a ministerial order of April 6, 1945 laid out the exact legally enforceable criteria; custom garments made to a client's exact measurements, two collections a year in Paris, each featuring at least 25 original looks; there were 106 accredited houses in 1946, by 1967 that number was down to 19; in 1943 about 20,000 people regularly bought haute couture, by 1990 it was 200.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.france.fr/en/news/article/everything-you-need-to-know-about-haute-couture",
+          "title": "France.fr: Everything You Need To Know About Haute-Couture",
+          "supports": "Haute couture has legal significance with strict criteria laid out in 1945; made-to-order designs for private clients; at least 25 original designs twice a year (January & July); the Fédération de la Haute Couture et de la Mode regulates the haute couture industry in Paris.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "haute couture",
+      "hashtags": [
+        "#DAASLuxury",
+        "#HauteCouture",
+        "#Fashion",
+        "#Shorts"
+      ],
+      "tags": [
+        "haute couture",
+        "haute couture meaning",
+        "haute couture rules",
+        "Paris couture week",
+        "Federation de la Haute Couture",
+        "luxury fashion law"
+      ],
+      "description": "Haute couture is a legal label in France: only 13 houses hold it. Protected since 1945, it is granted by ministerial decision for one year at a time; pieces must be original, made to measure and by hand in French workshops with at least 20 employees, shown in Paris in January and July with at least 25 looks. 106 houses in 1946, 19 by 1967. Sources: AFP via FashionUnited; Library of Congress; France.fr. Question for you: which couture house would you guess is still on the list?",
+      "factors": [
+        80,
+        76,
+        78,
+        74,
+        76,
+        72,
+        80
+      ],
+      "rationale": "Paris couture week returns in January; Luxury has covered food, drink and jewellery labels but never fashion's own protected term, and most explainers treat haute couture as a style rather than a renewable legal label with numeric criteria.",
+      "hypothesis": "A number hook about scarcity (13 houses) with a number title performs on Luxury outside food and drink."
+    },
+    {
+      "n": 2,
+      "title": "What Makes Tequila Tequila? The 51 Percent Rule",
+      "title_candidates": [
+        "Tequila Labels: Why Not Every Bottle Is Pure Agave",
+        "Tequila Rules: Only 51% Must Come From Agave",
+        "What Makes Tequila Tequila? The 51 Percent Rule",
+        "Tequila vs Agave Spirit: What US Law Requires"
+      ],
+      "script": "Tequila isn't always pure agave: US rules require just 51 percent. That's the federal standard for agave spirits, 27 CFR 5.148. At least 51 percent must come from plants in the genus Agave, and up to 49 percent may come from other sugars. It must be distilled at less than 95 percent alcohol by volume and bottled at 40 percent or more. Tequila is a distinctive product of Mexico, so it must be made there. A 2006 agreement between the United States and Mexico kept bulk shipments of finished tequila flowing for bottling abroad, a trade then valued at $400 million a year. So on a US shelf, the word tequila alone guarantees a majority of agave, at least 51 percent, not all of it. Follow DAAS Luxury for what premium spirit labels really promise.",
+      "scenes": [
+        {
+          "text": "Tequila isn't always pure agave",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "bars",
+            "title": "US minimum in tequila",
+            "items": [
+              [
+                "Agave",
+                51
+              ],
+              [
+                "Other sugars, up to",
+                49
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Federal rule: 27 CFR 5.148",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "number",
+            "value": "5.148",
+            "label": "US standard for agave spirits"
+          }
+        },
+        {
+          "text": "51% agave, up to 49% other sugars",
+          "visual_intent": "the split",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Agave",
+              "points": [
+                "at least 51%"
+              ]
+            },
+            "right": {
+              "title": "Other sugars",
+              "points": [
+                "up to 49%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Distilled under 95%, bottled at 40%",
+          "visual_intent": "strength",
+          "visual": {
+            "kind": "bars",
+            "title": "Alcohol by volume",
+            "items": [
+              [
+                "Distilled below",
+                95
+              ],
+              [
+                "Bottled at least",
+                40
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Made only in Mexico",
+          "visual_intent": "origin",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Agave in Mexico",
+              "Distilled in Mexico",
+              "Tequila"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "2006: bulk tequila keeps flowing",
+          "visual_intent": "trade deal",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2006: US and Mexico agreement",
+              "Then: $400 million a year in bulk"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Tequila: at least 51% agave",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "51%",
+            "label": "agave guaranteed by the word tequila"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.148",
+          "title": "eCFR: 27 CFR 5.148 Agave spirits",
+          "supports": "Agave spirits: at least 51 percent is derived from plant species in the genus Agave and up to 49 percent is derived from other sugars; distilled at less than 95 percent alcohol by volume (190 proof); bottled at or above 40 percent alcohol by volume (80 proof); Tequila is an agave spirit that is a distinctive product of Mexico; Tequila must be made in Mexico.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.ttb.gov/itd/ttbgov-trade-in-tequila-agreement",
+          "title": "TTB: Trade in Tequila Agreement",
+          "supports": "On January 17, 2006, in Washington DC, the US Trade Representative and Mexico's Secretary of Economy signed an agreement on cross-border trade in tequila; while 'Tequila' can only be produced in Mexico, bulk shipments of finished tequila destined for bottling abroad had been allowed; bulk exports valued at $400 million per year.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "tequila",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Tequila",
+        "#Spirits",
+        "#Shorts"
+      ],
+      "tags": [
+        "tequila labels",
+        "tequila 51 percent agave",
+        "what is tequila",
+        "agave spirits",
+        "tequila rules",
+        "27 CFR 5.148"
+      ],
+      "description": "Tequila labels and US law: under 27 CFR 5.148, tequila needs at least 51% agave, with up to 49% from other sugars, distilled below 95% ABV and bottled at 40% (80 proof) or more, and it must be made in Mexico. A 2006 US-Mexico agreement kept bulk tequila shipping for bottling abroad. Sources: eCFR 27 CFR 5.148; TTB. Question for you: do you check the agave share before buying a bottle?",
+      "factors": [
+        78,
+        76,
+        72,
+        76,
+        74,
+        72,
+        80
+      ],
+      "rationale": "Holiday spirit gifting; Luxury has explained Scotch, bourbon and cognac labels but not tequila, and most tequila explainers repeat Mexican-standard terms without the US federal 51 percent rule or the bulk bottling agreement.",
+      "hypothesis": "A contrast hook (isn't always pure agave) with a loop ending lifts completion on Luxury spirits Shorts."
+    }
+  ]
+}

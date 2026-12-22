@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261222-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "IRA Limit 2027: Why Isn't It Rising Like the 401(k)?",
+  "title_candidates": [
+    "IRA Limit 2027: Why Isn't It Rising Like the 401(k)?",
+    "IRA Limit 2027 Stays $7,500 While the 401(k) Rises",
+    "IRA Contribution Limit 2027: $7,500 Plus $1,100",
+    "Roth IRA Income Limits 2027: The New Phase-Outs"
+  ],
+  "description": "IRA limit 2027 stays at $7,500 (plus a $1,100 catch-up at 50 or older) while the 401(k) limit rises to $25,500, per IRS Notice 2026-66. What does change: the Roth IRA income phase-out, $158,000-$173,000 for singles and heads of household and $250,000-$260,000 for joint filers. Education only, not investment or tax advice. Sources: IRS IR-2026-136; Journal of Accountancy. Question for you: which 2027 limit matters most for your plan?",
+  "hashtags": [
+    "#DAASFinance",
+    "#RetirementPlanning",
+    "#RothIRA",
+    "#Shorts"
+  ],
+  "tags": [
+    "IRA limit 2027",
+    "IRA contribution limit 2027",
+    "Roth IRA income limit 2027",
+    "IRA catch-up 2027",
+    "Notice 2026-66"
+  ],
+  "script": "Your 401(k) limit rises in 2027, but the IRA limit doesn't: it stays at $7,500. That's from the IRS announcement of Notice 2026-66. If you're 50 or older, the IRA catch-up contribution also stays at $1,100. Meanwhile the 401(k) limit climbs to $25,500, up from $24,500 for 2026. What does change for IRAs is who can contribute to a Roth. For singles and heads of household, the Roth IRA income phase-out range rises to between $158,000 and $173,000. For married couples filing jointly, it's between $250,000 and $260,000. Above the top of your range, you can't contribute directly to a Roth IRA. The deduction phase-out ranges for traditional IRAs move up too. This is education, not advice. Which 2027 limit matters most for your saving plan? Follow DAAS Finance for retirement limits with sources.",
+  "scenes": [
+    {
+      "text": "IRA limit 2027 stays $7,500",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "401(k) 2027",
+          "points": [
+            "$25,500, up"
+          ]
+        },
+        "right": {
+          "title": "IRA 2027",
+          "points": [
+            "$7,500, unchanged"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Notice 2026-66",
+      "visual_intent": "source",
+      "visual": {
+        "kind": "number",
+        "value": "2026-66",
+        "label": "IRS notice for 2027 limits"
+      }
+    },
+    {
+      "text": "Age 50+: catch-up stays $1,100",
+      "visual_intent": "catch-up",
+      "visual": {
+        "kind": "number",
+        "value": "$1,100",
+        "label": "IRA catch-up at 50 or older, unchanged"
+      }
+    },
+    {
+      "text": "401(k): $24,500 to $25,500",
+      "visual_intent": "contrast",
+      "visual": {
+        "kind": "bars",
+        "title": "401(k) limit",
+        "items": [
+          [
+            "2026",
+            24500
+          ],
+          [
+            "2027",
+            25500
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Roth phase-out, single: $158,000-$173,000",
+      "visual_intent": "single range",
+      "visual": {
+        "kind": "number",
+        "value": "$158,000-$173,000",
+        "label": "single and head of household"
+      }
+    },
+    {
+      "text": "Joint: $250,000-$260,000",
+      "visual_intent": "joint range",
+      "visual": {
+        "kind": "number",
+        "value": "$250,000-$260,000",
+        "label": "married filing jointly"
+      }
+    },
+    {
+      "text": "Above the range: no direct Roth",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "IRA limit unchanged",
+          "Roth ranges rise",
+          "Traditional IRA ranges rise"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "title": "IRS IR-2026-136 (Nov. 12, 2026): 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+      "supports": "The 401(k) limit is increased to $25,500, up from $24,500 for 2026; the limit on annual contributions to an Individual Retirement Account remains $7,500; the IRA catch-up contribution limit for individuals aged 50 and over remains $1,100; the Roth IRA income phase-out range is increased to between $158,000 and $173,000 for singles and heads of household, and to between $250,000 and $260,000 for married couples filing jointly; the traditional IRA deduction phase-out ranges also increase (for example, $83,000 to $93,000 for single taxpayers covered by a workplace plan); guidance in Notice 2026-66.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.journalofaccountancy.com/news/2026/nov/inflation-adjustments-to-retirement-account-limits-issued-for-2027/",
+      "title": "Journal of Accountancy: Inflation adjustments to retirement account limits issued for 2027 (Nov. 12, 2026)",
+      "supports": "Notice 2026-66: the 401(k) limit will increase to $25,500 in 2027, up from $24,500 in 2026; the IRA limit remains $7,500 for 2027, and the IRA catch-up contribution limit for individuals 50 and older remains $1,100; Roth IRA phase-out $158,000 to $173,000 for singles and heads of household and $250,000 to $260,000 for married filing jointly.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "IRA limit 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-fin-20261222-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "T21 Finance priorities 2 and 3 (IRA limit unchanged; Roth phase-outs 2027); Finance already covered the 401(k) and HSA limits for 2027 but not the IRA, and many year-end lists assume every limit rose.",
+    "hook": "Your 401(k) limit rises in 2027, but the IRA limit doesn't: it stays at $7,500.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'IRA limit 2027 stays $7,500'",
+    "cta": "Follow DAAS Finance for retirement limits with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook (401(k) up, IRA flat) with a question title and a question ending tests comment rate on Finance.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 76.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

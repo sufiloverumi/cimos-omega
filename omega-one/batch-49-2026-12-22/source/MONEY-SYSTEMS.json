@@ -1,0 +1,321 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Remove PMI From Your Mortgage: 80% vs 78%",
+      "title_candidates": [
+        "PMI Removal: Ask at 80%, Automatic at 78%",
+        "PMI Removal Rules: The 80% and 78% Thresholds",
+        "Remove PMI From Your Mortgage: 80% vs 78%",
+        "PMI Cancellation: When Your Lender Must Drop It"
+      ],
+      "script": "80% vs 78%: two numbers decide when private mortgage insurance leaves your loan. Under the Homeowners Protection Act, for loans made after July 29, 1999, you can ask to cancel PMI once your balance reaches 80% of your home's original value. Original value means the sales price or appraisal, whichever was lower. You need a good payment history, you must be current, and you may need to show the value hasn't declined. If you never ask, PMI must end automatically when the balance is first scheduled to reach 78%, if you're current. As a backstop, it ends at the midpoint of the loan, 15 years on a 30-year mortgage. Extra payments can't move up that 78% date, so request it at 80%. Follow The Money Systems for mortgage math that trims your payment.",
+      "scenes": [
+        {
+          "text": "80% vs 78%: when PMI ends",
+          "visual_intent": "hook two numbers",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Ask to cancel",
+              "points": [
+                "80% of original value"
+              ]
+            },
+            "right": {
+              "title": "Automatic end",
+              "points": [
+                "78% on schedule"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Loans made after July 29, 1999",
+          "visual_intent": "the law",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1998: Homeowners Protection Act",
+              "July 29, 1999: loans covered"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Original value: sales price or appraisal",
+          "visual_intent": "definition",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Sales price",
+              "points": [
+                "at purchase"
+              ]
+            },
+            "right": {
+              "title": "Appraised value",
+              "points": [
+                "at closing"
+              ]
+            }
+          }
+        },
+        {
+          "text": "To ask at 80%",
+          "visual_intent": "conditions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Good payment history",
+              "Current on the loan",
+              "Value has not declined"
+            ]
+          }
+        },
+        {
+          "text": "78%: PMI ends automatically",
+          "visual_intent": "automatic rule",
+          "visual": {
+            "kind": "number",
+            "value": "78%",
+            "label": "of original value, on the original schedule"
+          }
+        },
+        {
+          "text": "Backstop: 15 years on a 30-year loan",
+          "visual_intent": "midpoint",
+          "visual": {
+            "kind": "bars",
+            "title": "PMI end points",
+            "items": [
+              [
+                "Request",
+                80
+              ],
+              [
+                "Automatic",
+                78
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Extra payments: ask at 80%",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Pay down to 80%",
+              "Request cancellation",
+              "PMI removed"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpwithmybank.gov/help-topics/mortgages-home-equity/private-mortgage-insurance/pmi-removal.html",
+          "title": "HelpWithMyBank.gov (OCC): At what point can I remove the Private Mortgage Insurance (PMI) from my loan?",
+          "supports": "The Homeowners Protection Act of 1998; for loans made after July 29, 1999, the borrower may request to have PMI cancelled when the loan-to-value (LTV) ratio reaches 80 percent based on actual payments or the initial amortization schedule; PMI must be cancelled automatically once the LTV reaches 78 percent based on the original amortization schedule, or when the midpoint of the amortization period is reached (i.e., 15 years on a 30-year mortgage); original value is the contract sales price or the appraised value of your home at the time it was purchased.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://files-prod.consumerfinance.gov/f/documents/201508_cfpb_compliance-bulletin_private-mortgage-insurance-cancellation-and-te_jpbfQUl.pdf",
+          "title": "CFPB Compliance Bulletin 2015-03: Private Mortgage Insurance Cancellation and Termination",
+          "supports": "The HPA became effective on July 29, 1999 and applies to residential mortgage loans consummated on or after July 29, 1999; borrower-requested cancellation when the principal balance reaches 80 percent of the original value; the borrower must have a good payment history, must be current, and may be required to show the value has not declined; original value generally means the lesser of the sales price or the appraised value at the time of loan consummation; automatic termination on the date the principal balance is first scheduled to reach 78 percent of the original value, if the borrower is current; a borrower cannot advance the termination date by making additional payments; final termination at the midpoint of the amortization period (after the 180th payment on a 30-year loan).",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "remove PMI",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Mortgage",
+        "#PMI",
+        "#Shorts"
+      ],
+      "tags": [
+        "PMI removal",
+        "remove PMI",
+        "Homeowners Protection Act",
+        "PMI 78 percent",
+        "PMI 80 percent",
+        "mortgage insurance cancellation"
+      ],
+      "description": "Remove PMI from your mortgage: under the Homeowners Protection Act, for loans made after July 29, 1999, you can ask to cancel private mortgage insurance at 80% of your home's original value, and it must end automatically when the balance is first scheduled to reach 78%, or at the loan's midpoint (15 years on a 30-year mortgage). Extra payments don't move the 78% date. Sources: HelpWithMyBank.gov (OCC); CFPB Compliance Bulletin 2015-03. Question for you: how far is your balance from 80%?",
+      "factors": [
+        80,
+        74,
+        70,
+        78,
+        80,
+        72,
+        82
+      ],
+      "rationale": "Real-estate cash-flow math is the Money Systems priority; no PMI script exists in any batch, and most PMI explainers blur the 80% request rule and the 78% automatic rule or miss that extra payments cannot advance the automatic date.",
+      "hypothesis": "An E-MON1 two-number hook (80% vs 78%) with the payoff number in the first sentence lifts stayed-to-watch on Money Systems."
+    },
+    {
+      "n": 2,
+      "title": "Canceled Debt Tax: Why Forgiven Debt Can Count as Income",
+      "title_candidates": [
+        "Canceled Debt Tax: Why Forgiven Debt Can Count as Income",
+        "Canceled Debt Is Taxable: The Part You Didn't Pay",
+        "Debt Settlement Taxes: Why Forgiven Debt Counts as Income",
+        "Canceled Debt: When Forgiveness Becomes Taxable"
+      ],
+      "script": "Settle a $1,000 debt for $400, and the IRS says you have $600 of canceled debt. Generally, when a debt you're personally liable for is forgiven for less than the full amount owed, the canceled amount is taxable. A commercial lender that cancels a debt issues Form 1099-C to report it. There are exceptions. Debt forgiven as a gift, bequest or inheritance doesn't count. Debt canceled in a Title 11 bankruptcy case is excluded from income, and so is debt canceled to the extent you're insolvent. You report excluded amounts on Form 982. One change: canceled mortgage debt on a main home discharged after 2025 no longer gets its old exclusion. So before you settle a debt, plan for tax on the part you didn't pay. Follow The Money Systems for debt payoff math.",
+      "scenes": [
+        {
+          "text": "Settle $1,000 for $400: $600 canceled",
+          "visual_intent": "hook worked example",
+          "visual": {
+            "kind": "bars",
+            "title": "A settled debt",
+            "items": [
+              [
+                "Owed",
+                1000
+              ],
+              [
+                "Paid",
+                400
+              ],
+              [
+                "Canceled",
+                600
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Canceled amount: generally taxable",
+          "visual_intent": "general rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Debt forgiven for less",
+              "Canceled amount",
+              "Taxable income"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Lender files Form 1099-C",
+          "visual_intent": "reporting",
+          "visual": {
+            "kind": "number",
+            "value": "1099-C",
+            "label": "Cancellation of Debt"
+          }
+        },
+        {
+          "text": "Not canceled debt",
+          "visual_intent": "exceptions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Gifts",
+              "Bequests",
+              "Inheritances"
+            ]
+          }
+        },
+        {
+          "text": "Excluded from income",
+          "visual_intent": "exclusions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Title 11 bankruptcy",
+              "To the extent insolvent",
+              "Report on Form 982"
+            ]
+          }
+        },
+        {
+          "text": "Main-home mortgage after 2025",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Discharged before 2026",
+              "points": [
+                "old exclusion"
+              ]
+            },
+            "right": {
+              "title": "Discharged after 2025",
+              "points": [
+                "no exclusion"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Settling a debt? Plan for tax",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "$600",
+            "label": "the part you didn't pay"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/publications/p4681",
+          "title": "IRS Publication 4681 (2025), Canceled Debts, Foreclosures, Repossessions, and Abandonments",
+          "supports": "Generally, if a debt for which you are personally liable is forgiven or discharged for less than the full amount owed, the debt is considered canceled; example: You owed your friend $1,000. Your friend agreed to accept and you paid $400 in satisfaction of the entire debt. You have canceled debt of $600. Form 1099-C means an applicable entity (a financial institution, a credit union, an organization whose significant business is lending money) has reported an identifiable event. Qualified principal residence indebtedness cannot be excluded from income for discharges completed after December 31, 2025.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.irs.gov/taxtopics/tc431",
+          "title": "IRS Topic no. 431, Canceled debt - Is it taxable or not?",
+          "supports": "If your debt is canceled, forgiven, or discharged for less than the amount owed, the amount of the canceled debt is taxable; exceptions: amounts canceled as gifts, bequests, devises, or inheritances; exclusions: debt canceled in a Title 11 bankruptcy case, debt canceled to the extent insolvent, qualified principal residence indebtedness discharged before January 1, 2026; excluded amounts are reported on Form 982.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.irs.gov/taxtopics/tc432",
+          "title": "IRS Topic no. 432, Form 1099-A and Form 1099-C, Cancellation of Debt",
+          "supports": "A commercial lender canceling a debt will issue a Form 1099-C, Cancellation of Debt to report the cancellation. On Form 1099-C, the lender reports the amount of the canceled debt.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "canceled debt tax",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#DebtFree",
+        "#TaxTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "canceled debt tax",
+        "debt settlement taxes",
+        "Form 1099-C",
+        "is forgiven debt taxable",
+        "insolvency exclusion",
+        "Form 982"
+      ],
+      "description": "Canceled debt tax: settle a $1,000 debt for $400 and the IRS counts $600 as canceled debt, which is generally taxable. Lenders report it on Form 1099-C; gifts and inheritances aren't canceled debt, and bankruptcy or insolvency can exclude it (Form 982). Main-home mortgage debt discharged after 2025 lost its old exclusion. Sources: IRS Publication 4681; IRS Topics 431 and 432. Question for you: did you know a settlement could show up on your tax return?",
+      "factors": [
+        78,
+        76,
+        70,
+        76,
+        78,
+        72,
+        80
+      ],
+      "rationale": "Debt settlement is a cash-flow decision viewers make in January; no MON script covers the tax side, and settlement ads rarely mention that the forgiven part is generally taxable income or the 2025 end of the main-home exclusion.",
+      "hypothesis": "A worked-example two-number hook ($1,000 for $400) with a loop ending holds viewers on Money Systems."
+    }
+  ]
+}

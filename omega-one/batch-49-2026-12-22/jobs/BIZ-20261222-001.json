@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261222-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "1099-NEC Threshold 2026: $2,000, Not $600",
+  "title_candidates": [
+    "1099-NEC Threshold 2026: $2,000, Not $600",
+    "1099-NEC Threshold Jumps From $600 to $2,000",
+    "Do You Still File a 1099-NEC at $600?",
+    "1099 Reporting Threshold: The New $2,000 Rule"
+  ],
+  "description": "1099-NEC threshold: for payments made after December 31, 2025, the reporting threshold is $2,000, up from $600, and it will be indexed to inflation after 2026. It's the yearly total per contractor that counts (four $600 payments = $2,400, still reportable); royalties stay at $10 and attorney gross proceeds at $600. Sources: Federal Register REG-113229-25; IRS 2026 Form 1099-MISC/NEC instructions; NATP. Question for you: how many contractors cross $2,000 for you this year?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Form1099",
+    "#Shorts"
+  ],
+  "tags": [
+    "1099-NEC threshold",
+    "1099 threshold 2026",
+    "1099-NEC $2,000",
+    "1099 reporting rules",
+    "contractor tax forms"
+  ],
+  "script": "The Form 1099-NEC threshold jumped from $600 to $2,000 for payments made after December 31, 2025. The One, Big, Beautiful Bill Act raised the base threshold in section 6041, and for calendar years after 2026 it will be indexed to inflation. So for 2026, you generally report nonemployee pay once your total payments to a contractor reach $2,000. NATP's example: four $600 payments to the same contractor add up to $2,400, so that contractor still gets a form. Royalties stay reportable at $10 or more, and gross proceeds paid to an attorney still use $600. Form 1099-NEC is due on or before January 31, or the next business day when that date falls on a weekend. So for payments made in 2026, the 1099-NEC threshold is $2,000, not $600. Follow DAAS Business for contractor paperwork rules.",
+  "scenes": [
+    {
+      "text": "1099-NEC: $600 is now $2,000",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "bars",
+        "title": "1099-NEC threshold",
+        "items": [
+          [
+            "Before 2026",
+            600
+          ],
+          [
+            "2026 payments",
+            2000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Indexed to inflation after 2026",
+      "visual_intent": "the law",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "July 4, 2025: law raises the threshold",
+          "After 2026: indexed to inflation"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Report at $2,000 total per contractor",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Add up the year's payments",
+          "Total reaches $2,000",
+          "File 1099-NEC"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Four $600 payments = $2,400",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "bars",
+        "title": "One contractor in 2026",
+        "items": [
+          [
+            "Payment 1",
+            600
+          ],
+          [
+            "Payment 2",
+            600
+          ],
+          [
+            "Payment 3",
+            600
+          ],
+          [
+            "Payment 4",
+            600
+          ],
+          [
+            "Total",
+            2400
+          ]
+        ],
+        "unit": "$",
+        "highlight": 4
+      }
+    },
+    {
+      "text": "Not every box moved",
+      "visual_intent": "exceptions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Royalties: $10 or more",
+          "Attorney gross proceeds: $600",
+          "Rents: $2,000"
+        ]
+      }
+    },
+    {
+      "text": "Due January 31",
+      "visual_intent": "deadline",
+      "visual": {
+        "kind": "number",
+        "value": "Jan 31",
+        "label": "or the next business day if a weekend"
+      }
+    },
+    {
+      "text": "2026 payments: $2,000 threshold",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old threshold",
+          "points": [
+            "$600"
+          ]
+        },
+        "right": {
+          "title": "2026 payments",
+          "points": [
+            "$2,000"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.federalregister.gov/documents/2026/04/17/2026-07519/increase-in-threshold-for-requiring-information-reporting-with-respect-to-certain-payees-extension",
+      "title": "Federal Register (Apr. 17, 2026), REG-113229-25: Increase in Threshold for Requiring Information Reporting With Respect to Certain Payees",
+      "supports": "The One, Big, Beautiful Bill Act (OBBBA), Public Law 119-21 (July 4, 2025); OBBBA section 70433(a) increased the $600 threshold in section 6041 to a base threshold of $2,000 for payments made after December 31, 2025; for calendar years after 2026, this base threshold will be indexed to inflation; the dollar amount for calendar year 2026 is $2,000; the statutory thresholds apply regardless of the proposed regulations.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf",
+      "title": "IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+      "supports": "For tax years beginning after 2025, the minimum threshold amount for reporting certain payments is increased to $2,000 and may be adjusted for inflation beginning in calendar year 2027; file Form 1099-NEC on or before January 31; if any date falls on a Saturday, Sunday, or legal holiday, the due date is the next business day; royalties of $10 or more; rents of $2,000 or more; gross proceeds paid to an attorney totaling $600 or more.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.natptax.com/news-insights/blog/form-1099-filing-changes-under-the-new-2-000-threshold/",
+      "title": "NATP: Form 1099 filing changes under the new $2,000 threshold (Aug 26, 2026)",
+      "supports": "The threshold has increased to $2,000 for payments made after Dec. 31, 2025, but you can't simply replace $600 with $2,000 across the board; a client who makes four $600 payments to the same independent contractor during 2026 has paid that contractor $2,400; royalties generally remain reportable at $10 or more; gross proceeds of $600 or more paid to an attorney.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "1099-NEC threshold"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-biz-20261222-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Business seasonal priority (research/LATEST.md): the first 1099 season under the $2,000 threshold; the existing 1099-NEC script covers only the deadline, and most posts say 'it's $2,000 now' without the per-contractor total rule or the boxes that did not move.",
+    "hook": "The Form 1099-NEC threshold jumped from $600 to $2,000 for payments made after December 31, 2025.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '1099-NEC: $600 is now $2,000'",
+    "cta": "Follow DAAS Business for contractor paperwork rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with an old-vs-new number title and a loop ending lifts saves on Business filing-season Shorts.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 82,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 82
+    },
+    "opportunity_score": 78.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

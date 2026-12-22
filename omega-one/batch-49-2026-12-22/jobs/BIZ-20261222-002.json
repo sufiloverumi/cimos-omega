@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261222-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "FIRE Is Gone: What 1099 Filers Must Do in 2027",
+  "title_candidates": [
+    "IRS FIRE System Retired: E-File Information Returns in IRIS",
+    "FIRE System Retired: How to E-File Your 1099s Now",
+    "IRS IRIS Replaces FIRE for Information Returns",
+    "FIRE Is Gone: What 1099 Filers Must Do in 2027"
+  ],
+  "description": "FIRE system retired: the IRS no longer accepts information returns through FIRE (last day Nov 19, 2026); from January 1, 2027, IRIS is required for current-year and prior-year returns and corrections. A FIRE TCC won't work in IRIS, the free IRIS Taxpayer Portal files up to 100 returns at a time, and e-filing is required at 10 returns. Sources: IRS FIRE page; IRS IR-2026-99; IRS 2026 Form 1099 instructions. Question for you: has your 1099 software already moved to IRIS?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#IRS",
+    "#Shorts"
+  ],
+  "tags": [
+    "FIRE system retired",
+    "IRS IRIS",
+    "Information Returns Intake System",
+    "e-file 1099",
+    "IRIS TCC",
+    "IRS FIRE"
+  ],
+  "script": "The IRS no longer accepts information returns through FIRE, its old e-file system. The last day to file through FIRE was November 19, 2026, at 3 p.m. Eastern. Beginning January 1, 2027, you must use IRIS, the Information Returns Intake System, for current-year returns, prior-year returns and corrections. That includes fixing returns you originally filed through FIRE. A Transmitter Control Code issued for FIRE won't work in IRIS, so you need to apply for an IRIS TCC. Small filers have a free route: the IRIS Taxpayer Portal can e-file up to 100 returns at a time. And e-filing is required once you have 10 or more information returns in total. So if your 1099 process still points to FIRE, switch it to IRIS now. Follow DAAS Business for filing changes that affect payroll and contractors.",
+  "scenes": [
+    {
+      "text": "FIRE no longer accepts returns",
+      "visual_intent": "hook statement",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "FIRE",
+          "points": [
+            "retired"
+          ]
+        },
+        "right": {
+          "title": "IRIS",
+          "points": [
+            "required"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Last FIRE day: Nov 19, 2026",
+      "visual_intent": "the cutoff",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Nov 19, 2026, 3 p.m. ET: last FIRE filing",
+          "Jan 1, 2027: IRIS required"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "IRIS: current, prior, corrections",
+      "visual_intent": "scope",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Current-year returns",
+          "Prior-year returns",
+          "Corrections"
+        ]
+      }
+    },
+    {
+      "text": "Old FIRE TCC won't work",
+      "visual_intent": "access",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "FIRE TCC",
+          "Not valid in IRIS",
+          "Apply for an IRIS TCC"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Free portal: 100 returns at a time",
+      "visual_intent": "small filers",
+      "visual": {
+        "kind": "number",
+        "value": "100",
+        "label": "returns per batch in the IRIS Taxpayer Portal"
+      }
+    },
+    {
+      "text": "10 or more returns: e-file",
+      "visual_intent": "e-file rule",
+      "visual": {
+        "kind": "number",
+        "value": "10",
+        "label": "information returns, in total"
+      }
+    },
+    {
+      "text": "Switch your 1099s to IRIS",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Apply for IRIS TCC",
+          "File 1099s in IRIS",
+          "Correct old returns in IRIS"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/fire",
+      "title": "IRS: Filing Information Returns Electronically (FIRE)",
+      "supports": "The IRS no longer accepts information returns through the Filing Information Returns Electronically (FIRE) System; beginning January 1, 2027, you must use the Information Returns Intake System (IRIS) to electronically file information returns, including current-year returns, prior-year returns and corrections; beginning January 2027, you must use IRIS to correct information returns previously filed through FIRE; apply for an IRIS Transmitter Control Code (TCC); you cannot use a TCC issued for FIRE to file through IRIS.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/irs-reminder-information-return-e-file-system-transitioning-to-a-new-platform",
+      "title": "IRS IR-2026-99 (Aug. 24, 2026): Information return e-file system transitioning to a new platform",
+      "supports": "Nov. 19, 2026, at 3 p.m. ET: Last day to file information returns through the FIRE system; current FIRE users must transition to IRIS to file tax year 2026 information returns during the 2027 filing season; the IRIS Taxpayer Portal is a free, web-based filing system that allows filers to e-file up to 100 returns at a time.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2026.pdf",
+      "title": "IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+      "supports": "The e-file threshold was lowered to 10 (calculated by aggregating all information returns), effective for information returns required to be filed on or after January 1, 2024; IRIS is an online portal for e-filing information returns.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "FIRE"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-biz-20261222-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Business seasonal priority (research/LATEST.md: FIRE retired, IRIS required); no script covers the e-file platform change, and most 1099 guides still describe FIRE or skip that a FIRE TCC does not carry over.",
+    "hook": "The IRS no longer accepts information returns through FIRE, its old e-file system.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'FIRE no longer accepts returns'",
+    "cta": "Follow DAAS Business for filing changes that affect payroll and contractors.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A plain statement hook with a payoff title tests whether a deadline-free compliance change still holds viewers on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 82,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
