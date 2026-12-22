@@ -1,0 +1,172 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 5,
+      "title": "Adjustable-Rate Mortgage Caps Explained With 5/1/5",
+      "title_candidates": [
+        "Adjustable-Rate Mortgage Caps: How 5% Can Become 10%",
+        "Adjustable-Rate Mortgage Caps Explained With 5/1/5",
+        "ARM Rate Caps: What 5/1/5 Means for Your Payment",
+        "Adjustable-Rate Mortgage: Know Your Highest Payment"
+      ],
+      "script": "A 5% adjustable-rate mortgage can reach 10%, but its caps show how. The CFPB says an ARM's rate is an index plus a margin, an extra percentage the lender adds. Caps limit how far it can move. Lenders often show three numbers, like 5/1/5. The first caps the first change after the fixed period, the second each later change, and the third the change over the loan's life. In the CFPB's sample, a $350,000 loan starts at 5% with 5/1/5 caps, so the maximum is 5% plus 5, or 10%. Principal and interest is $1,878.88 a month for seven years, then can reach $2,854 in years 8 and 9. Ask for your highest possible payment. Its caps show how high 5% can reach. Follow The Money Systems for the loan math behind your payment.",
+      "scenes": [
+        {
+          "text": "5% today, up to 10% later",
+          "visual_intent": "hook two numbers",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Initial rate",
+              "points": [
+                "5%"
+              ]
+            },
+            "right": {
+              "title": "Maximum rate",
+              "points": [
+                "10%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Rate = index + margin",
+          "visual_intent": "how the rate is set",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Index",
+              "+ lender's margin",
+              "ARM interest rate"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Caps limit every move",
+          "visual_intent": "caps",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Initial adjustment cap",
+              "Subsequent adjustment cap",
+              "Lifetime cap"
+            ]
+          }
+        },
+        {
+          "text": "5/1/5: three caps",
+          "visual_intent": "notation",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "5: first change",
+              "1: each later change",
+              "5: over the loan's life"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$350,000 at 5%: max 10%",
+          "visual_intent": "CFPB sample",
+          "visual": {
+            "kind": "bars",
+            "title": "CFPB sample ARM",
+            "items": [
+              [
+                "Initial rate",
+                5
+              ],
+              [
+                "Lifetime cap",
+                5
+              ],
+              [
+                "Maximum rate",
+                10
+              ]
+            ],
+            "unit": "%",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "$1,878.88 to $2,854",
+          "visual_intent": "payment change",
+          "visual": {
+            "kind": "bars",
+            "title": "Principal and interest",
+            "items": [
+              [
+                "Years 1-7",
+                1878.88
+              ],
+              [
+                "Years 8-9 max",
+                2854
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "5% today, 10% at most",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Ask for the highest payment",
+              "Compare caps across lenders",
+              "Check the Loan Estimate"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-rate-caps-with-an-adjustable-rate-mortgage-arm-and-how-do-they-work-en-1951/",
+          "title": "CFPB Ask: What are rate caps with an adjustable-rate mortgage (ARM), and how do they work?",
+          "supports": "There are three kinds of caps: an initial adjustment cap on the first change after the fixed-rate period, commonly two or five percent; a subsequent adjustment cap on the adjustment periods that follow, most commonly one or two percent; a lifetime adjustment cap, most commonly five percent, over the life of the loan; compare rate caps when comparing ARMs; ask the lender to calculate the highest payment you may ever have to pay on the loan you are considering; it is also on the Loan Estimate.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://files.consumerfinance.gov/f/documents/cfpb_charm-booklet-web.pdf_202610.pdf",
+          "title": "CFPB Consumer Handbook on Adjustable-Rate Mortgages (last updated September 2026)",
+          "supports": "Interest rate = index + margin; the margin is an extra percentage that the lender adds to the index; sometimes lenders show caps as three numbers, such as 2/1/5 or 5/1/5: the first is the maximum change at the end of the initial fixed term, the second the maximum for each subsequent change, the third the maximum change over the life of the loan; with an initial rate of 5% and 5/1/5 caps, the maximum rate can be 5% initial + 5% cap = 10%; sample Loan Estimate: loan amount $350,000, initial interest rate 5%, minimum/maximum interest rate 2.75% / 10%, first change beginning of 85th month, principal and interest $1,878.88 in years 1-7, $1,506 min to $2,854 max in years 8-9; what is the maximum my payment could be?",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "adjustable-rate mortgage",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Mortgage",
+        "#RealEstate",
+        "#Shorts"
+      ],
+      "tags": [
+        "adjustable-rate mortgage",
+        "ARM rate caps",
+        "5/1/5 caps",
+        "ARM index and margin",
+        "adjustable rate mortgage explained",
+        "CFPB ARM"
+      ],
+      "description": "Adjustable-rate mortgage caps in one CFPB example: the rate is an index plus the lender's margin, and caps like 5/1/5 limit the first change, each later change and the lifetime change. A $350,000 loan at 5% with 5/1/5 caps can reach 10%; principal and interest of $1,878.88 can rise to as much as $2,854 in years 8-9. Ask your lender for the highest possible payment. Education only. Sources: CFPB Ask CFPB (ARM rate caps); CFPB Consumer Handbook on Adjustable-Rate Mortgages. Question for you: do you know your loan's caps?",
+      "factors": [
+        80,
+        76,
+        72,
+        78,
+        80,
+        72,
+        80
+      ],
+      "rationale": "Real-estate math is the Money Systems core; no MON script covers ARMs, and most ARM explainers name the caps without the CFPB's own 5/1/5 example or the payment jump from $1,878.88 to $2,854.",
+      "hypothesis": "A two-number hook (5% today, 10% at most) with a payoff title and a loop ending lifts stayed-to-watch on Money Systems."
+    }
+  ]
+}
