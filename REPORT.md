@@ -1,10 +1,9 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T05:59:09Z (deterministic, from omega-ledger). Verified publications to date: **146**.
+Generated 2026-12-23T05:59:10Z (deterministic, from omega-ledger). Verified publications to date: **147**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-001 (DAAS-LUXURY) due Sat Dec 12 15:00 PT: no YouTube ID after 2 h
-- OVERDUE TEC-20261212-001 (DAAS-TECH) due Tue Dec 22 18:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -23,7 +22,7 @@ Generated 2026-12-23T05:59:09Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1960 |
-| DAAS-TECH | 23 | 2 | 7 | Thu Dec 24 18:00 PT | 2 | 5 | 915 |
+| DAAS-TECH | 24 | 2 | 6 | Thu Dec 24 18:00 PT | 2 | 5 | 915 |
 | DAAS-FINANCE | 20 | 2 | 8 | Thu Dec 24 21:00 PT | 2 | 7 | 1502 |
 | DAAS-BUSINESS | 26 | 4 | 8 | Fri Dec 25 23:00 PT | 2 | 4 | 451 |
 | MONEY-SYSTEMS | 28 | 2 | 7 | Thu Dec 24 12:45 PT | 2 | 4 | 201 |
@@ -34,6 +33,7 @@ Generated 2026-12-23T05:59:09Z (deterministic, from omega-ledger). Verified publ
 - Tue Dec 22 12:15 PT MONEY-SYSTEMS MON-20261212-004: https://www.youtube.com/watch?v=WMW3WAqg7Rw
 - Tue Dec 22 13:15 PT DAAS-FACTS FAC-20261212-002: https://www.youtube.com/watch?v=u-MdtTL-pac
 - Tue Dec 22 15:00 PT DAAS-LUXURY LUX-20261209-001: https://www.youtube.com/watch?v=gcpUq26dbP8
+- Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001: https://www.youtube.com/watch?v=N2QFK-fJlOY
 - awaiting confirmation (due within 2 h): FIN-20261212-002
 
 ## Next 24 h
