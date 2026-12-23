@@ -1,0 +1,44 @@
+{
+  "batch": "daas_batch_56X",
+  "created": "2026-12-23",
+  "source_manifest": "original Claude scripts in omega-one/batch-56-2026-12-23/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "FIN-20261223-003",
+      "draft_id": "claude-batch56-fin-20261223-003",
+      "channel_key": "DAAS-FINANCE",
+      "title": "First RMD: Why April 1 Can Mean Two RMDs in One Year",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "f6342c07158e343ed4243a6456ed2775363e9e14acb4e80b0b2bce9c0eb0ca6a",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261223-004",
+      "draft_id": "claude-batch56-tec-20261223-004",
+      "channel_key": "DAAS-TECH",
+      "title": "eSIM Explained: Why the US iPhone 14 Has No SIM Tray",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "fe23912376810f34a339efdcfa59ad12a132bb260faab2f9f5cbca29372024ac",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261223-004",
+      "draft_id": "claude-batch56-fin-20261223-004",
+      "channel_key": "DAAS-FINANCE",
+      "title": "W-4 Exempt From Withholding in 2027? Check 2 Conditions",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "d96850e8a9868505a51e738734be50d3d5e05006b1c50bf774cf1efb99653f41",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

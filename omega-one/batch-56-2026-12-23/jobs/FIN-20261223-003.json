@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261223-003",
+  "channel_key": "DAAS-FINANCE",
+  "title": "First RMD: Why April 1 Can Mean Two RMDs in One Year",
+  "title_candidates": [
+    "First RMD at 73: Delay It and Take Two Next Year",
+    "First RMD: Why April 1 Can Mean Two RMDs in One Year",
+    "Required Minimum Distribution at 73: The April 1 Rule",
+    "First RMD: Delay It and You Take Two in One Year"
+  ],
+  "description": "First RMD at 73: your first required minimum distribution is for the year you reach 73, and you can delay it until April 1 of the following year. Every later RMD is due by December 31, so delaying the first means two RMDs in one year. In an IRS example the delayed first distribution was taxable in the year it was taken, along with the regular one. Roth IRA owners have no RMDs while alive; many workplace plan participants who still work can wait, unless they own 5% of the business. Missed RMD excise tax: 25%, or 10% if corrected within two years. Education only, not advice. Sources: IRS RMD FAQs; IRS Publication 590-B (2025); IRS IR-2023-43. Question for you: would you take your first RMD in the year you turn 73, or wait until April 1?",
+  "hashtags": [
+    "#DAASFinance",
+    "#RMD",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "first RMD",
+    "required minimum distribution",
+    "RMD at 73",
+    "RMD April 1 deadline",
+    "two RMDs in one year",
+    "RMD 2027",
+    "IRA withdrawals"
+  ],
+  "script": "Reach 73 this year, and you could take two required minimum distributions next year. Your first RMD is for the year you reach 73. You can delay it until April 1 of the following year. Every later RMD is due by December 31. Delay this year's, and two RMDs land next year. In an IRS example, both counted as taxable income that year. Roth IRA owners have no RMDs while alive. Still working? Many workplace plans let you wait until you retire, unless you own 5% of the business. Skip one and the excise tax can be 25%, or 10% if corrected within two years. This is education, not advice. So before you delay, check whether two RMDs in one tax year fits your plan. Follow DAAS Finance for IRS retirement rules, checked against the source.",
+  "scenes": [
+    {
+      "text": "Reach 73: two RMDs next year?",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Year you reach 73: first RMD year",
+          "Next year, by April 1: first RMD, delayed",
+          "Next year, by Dec 31: second RMD"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "First RMD: the year you reach 73",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "number",
+        "value": "73",
+        "label": "age your first RMD is for"
+      }
+    },
+    {
+      "text": "Delay allowed to April 1",
+      "visual_intent": "the delay",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "First RMD",
+          "points": [
+            "by April 1 of the next year"
+          ]
+        },
+        "right": {
+          "title": "Every later RMD",
+          "points": [
+            "by December 31"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Two in one tax year",
+      "visual_intent": "the catch",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Delayed first RMD",
+          "Regular RMD same year",
+          "Both taxable that year"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Roth IRA owners: no RMDs",
+      "visual_intent": "exception",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Traditional IRA",
+          "points": [
+            "RMDs from 73"
+          ]
+        },
+        "right": {
+          "title": "Roth IRA, owner alive",
+          "points": [
+            "No RMDs"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Miss one: up to 25%",
+      "visual_intent": "excise tax",
+      "visual": {
+        "kind": "bars",
+        "title": "Excise tax on a missed RMD",
+        "items": [
+          [
+            "Not corrected",
+            25
+          ],
+          [
+            "Corrected within two years",
+            10
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Check before you delay",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Your first RMD year",
+          "April 1 or December 31",
+          "Two RMDs, one tax year"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "title": "IRS: Retirement plan and IRA required minimum distributions FAQs (last reviewed 29-Jan-2026)",
+      "supports": "You must take your first required minimum distribution for the year in which you reach age 73. However, you can delay taking the first RMD until April 1 of the following year. If you reach age 73 in 2024, you must take your first RMD by April 1, 2025, and the second RMD by Dec. 31, 2025. The RMD rules do not apply to Roth IRAs or Designated Roth accounts while the owner is alive. Participants in a workplace retirement plan can delay taking their RMDs until the year they retire, unless they're a 5% owner of the business sponsoring the plan. A missed RMD may be subject to an excise tax of 25%, 10% if the RMD is timely corrected within two years.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.irs.gov/publications/p590b",
+      "title": "IRS Publication 590-B (2025), Distributions from Individual Retirement Arrangements (IRAs)",
+      "supports": "Age 73 for tax years 2023 and later. You must begin receiving required minimum distributions by April 1 of the year following the year you reach age 73. The required minimum distribution for any year after the year you reach age 73 must be made by December 31 of that later year. If you are the original owner of a Roth IRA, you don't have to take distributions regardless of your age. Example: You turn 75 years old in 2026.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/irs-reminder-to-many-retirees-last-day-to-start-taking-money-out-of-iras-and-401ks-is-april-1",
+      "title": "IRS news release IR-2023-43 (March 9, 2023): last day to start taking money out of IRAs and 401(k)s is April 1",
+      "supports": "For all later years, the RMD must be made by Dec. 31. Even though the first distribution is actually the required 2022 distribution, it's taxable in 2023 and reported on the 2023 tax return, along with the regular 2023 distribution. Most participants who are still working for that employer can wait until April 1 of the year after they retire. This RMD exception does not apply to 5% owners of the business sponsoring the retirement plan or to participants in SEP and SIMPLE IRA plans.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "first RMD"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch56-fin-20261223-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 56, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Finance T21 priority item 5 (GROWTH_MODE section 7; seasonal: people reaching 73 in 2026 decide by December 31 whether to take the first RMD now or by April 1, 2027): the earlier RMD video covers the 25% penalty, not the April 1 choice; most first-RMD videos say 'you have until April 1' without the second December 31 RMD in the same year.",
+    "hook": "Reach 73 this year, and you could take two required minimum distributions next year.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Reach 73: two RMDs next year?'",
+    "cta": "Follow DAAS Finance for IRS retirement rules, checked against the source.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (two RMDs in one year) with a number title and a payoff ending holds viewers on Finance as well as stakes hooks do.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
