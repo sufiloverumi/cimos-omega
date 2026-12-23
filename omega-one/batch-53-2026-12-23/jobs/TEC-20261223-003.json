@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261223-003",
+  "channel_key": "DAAS-TECH",
+  "title": "iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
+  "title_candidates": [
+    "iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
+    "iPhone Trade-In Checklist: Sign Out, Then Erase",
+    "Trading In Your iPhone? Do These Steps in Order",
+    "iPhone Trade-In Mistake That Wipes Your iCloud Photos"
+  ],
+  "description": "iPhone trade-in prep: Apple warns that manually deleting items while signed in to iCloud removes them from iCloud and all your devices. Back up, unpair your Apple Watch, sign out of your Apple Account, then Erase All Content and Settings (and the eSIM profile); erasing turns off Find My and Activation Lock. The FTC adds: remove SIM and SD cards and remove the phone from trusted devices for multi-factor accounts. Sources: Apple Support trade-in guide; FTC consumer alert (Jan. 2025); FTC phone data guide. Question for you: are you trading in or handing down your old phone?",
+  "hashtags": [
+    "#DAASTech",
+    "#iPhoneTips",
+    "#TechTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "iPhone trade-in",
+    "how to prepare iPhone for trade-in",
+    "erase iPhone before selling",
+    "Activation Lock",
+    "sign out Apple Account",
+    "sell old phone safely"
+  ],
+  "script": "Hand-deleting photos on your old iPhone wipes them from iCloud while you're signed in. Apple says manually deleting items then removes them from its servers and every connected device. Trading in after the holidays? Follow Apple's order. First, back up. Unpair your Apple Watch, and cancel or transfer AppleCare. Then sign out of your Apple Account, and choose Erase All Content and Settings. With an eSIM, pick the option that erases the eSIM profile too. Erasing turns off Find My and Activation Lock. The FTC adds two steps: remove your SIM and any SD card, and remove the phone from trusted devices for multi-factor accounts. Leaving Android? Apple says not signing out affects trade-in eligibility. So never hand-delete anything; sign out, then erase the whole phone. Follow DAAS Tech for setting up your new phone safely.",
+  "scenes": [
+    {
+      "text": "Hand-deleting wipes iCloud photos",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Hand-delete while signed in",
+          "points": [
+            "Gone from iCloud"
+          ]
+        },
+        "right": {
+          "title": "Sign out, then erase",
+          "points": [
+            "iCloud copy kept"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Gone from every connected device",
+      "visual_intent": "why",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Delete on old phone",
+          "Removed from iCloud",
+          "Removed everywhere"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Step one: back up",
+      "visual_intent": "start",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Back up",
+          "Unpair Apple Watch",
+          "Cancel or transfer AppleCare"
+        ]
+      }
+    },
+    {
+      "text": "Sign out, then erase",
+      "visual_intent": "core order",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sign out of Apple Account",
+          "Erase All Content and Settings",
+          "Erase eSIM profile"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Find My and Activation Lock off",
+      "visual_intent": "what erase does",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Find My off",
+          "Activation Lock off",
+          "Content removed"
+        ]
+      }
+    },
+    {
+      "text": "The FTC's two extra steps",
+      "visual_intent": "FTC steps",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Remove SIM and SD card",
+          "Remove from trusted devices"
+        ]
+      }
+    },
+    {
+      "text": "Never hand-delete. Sign out, erase",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Back up",
+          "Sign out",
+          "Erase the whole phone"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://support.apple.com/en-us/HT201351",
+      "title": "Apple Support: What to do before you sell, give away, or trade in your iPhone or iPad",
+      "supports": "Create a backup; to remove personal information: if you paired an Apple Watch, unpair your Apple Watch; cancel or transfer any AppleCare plan; sign out of iCloud and the App Store (Apple Account); go to Settings > General > Transfer or Reset > Erase All Content and Settings; when you're signed in to iCloud with your Apple Account, manually deleting items permanently removes them from iCloud servers and all your devices signed in to iCloud; if your device uses an eSIM, choose the option to erase the device and the eSIM profile; erasing turns off Find My and Activation Lock; trading in an Android device: back up your data, sign out of your account, erase the device, remove any SIM cards and memory cards; failing to sign out of your Android account will impact the trade-in eligibility of your device.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one",
+      "title": "FTC Consumer Alert (Jan. 2025): What to know before you upgrade your phone. And how to protect your new one",
+      "supports": "Four steps: save your information (back up); remove SIM and SD cards, since the SIM may have your personal information on it; unlink accounts connected to the device by removing the phone from trusted devices for any multi-factor authentication accounts; erase your personal information by restoring your phone to the factory settings.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone",
+      "title": "FTC Consumer Advice: How To Remove Your Personal Information Before You Get Rid of Your Phone",
+      "supports": "Back up your phone; remove the SIM card, which may store your personal information, and any SD memory card; erase your personal information by restoring or resetting the phone, linking to Apple's trade-in guide and Android's factory reset guide.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "iPhone trade-in"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch53-tec-20261223-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 53, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Seasonal (post-holiday phone upgrades, next 7 days): Tech covers passkeys, batteries and scams but no device hand-off; most trade-in videos say 'just factory reset' and skip Apple's warning that hand-deleting while signed in removes items from iCloud, and the FTC's trusted-device step.",
+    "hook": "Hand-deleting photos on your old iPhone wipes them from iCloud while you're signed in.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Hand-deleting wipes iCloud photos'",
+    "cta": "Follow DAAS Tech for setting up your new phone safely.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A mistake-warning hook with a keyword-first 'why' title and a loop ending lifts stayed-to-watch on Tech in upgrade season.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 76.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
