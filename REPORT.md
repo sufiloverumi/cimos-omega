@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T21:31:47Z (deterministic, from omega-ledger). Verified publications to date: **150**.
+Generated 2026-12-23T21:48:09Z (deterministic, from omega-ledger). Verified publications to date: **150**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -13,7 +13,7 @@ Generated 2026-12-23T21:31:47Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1987 |
 | DAAS-TECH | 24 | 4 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 931 |
-| DAAS-FINANCE | 21 | 2 | 2 | Thu Dec 24 21:00 PT | 2 | 8 | 1511 |
+| DAAS-FINANCE | 21 | 2 | 6 | Thu Dec 24 21:00 PT | 2 | 8 | 1511 |
 | DAAS-BUSINESS | 27 | 7 | 7 | Wed Dec 30 10:45 PT | 2 | 4 | 459 |
 | MONEY-SYSTEMS | 29 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 203 |
 | DAAS-FACTS | 26 | 6 | 7 | Wed Dec 30 01:45 PT | 2 | 4 | 2920 |
@@ -42,6 +42,7 @@ Generated 2026-12-23T21:31:47Z (deterministic, from omega-ledger). Verified publ
 - Wed Dec 23 21:00 PT DAAS-FINANCE FIN-20261208-003
 - Wed Dec 23 22:30 PT DAAS-BUSINESS BIZ-20261212-004
 - Thu Dec 24 12:45 PT MONEY-SYSTEMS MON-20261222-001
+- Thu Dec 24 13:45 PT DAAS-FACTS FAC-20261212-005
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
