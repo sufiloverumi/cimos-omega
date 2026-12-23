@@ -1,20 +1,21 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-23T18:46:25Z",
+  "generated_at": "2026-12-23T18:46:27Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "c926cc27b231dd7cf88546baf9037d43e0b7f70b",
+    "ledger_parent_commit": "cd3848486a1d60024605bd854d79ba5c82b9c786",
     "production_ledger_sha256": "bec9e88eaac272f6082b7f866787197f712a03e0522b5804170bbb5978fdb136",
-    "publish_ledger_sha256": "eb5b7c569bf90f8c72658ef13044c4ba8b87344a373cfa94091242ff8981da0c"
+    "publish_ledger_sha256": "1424485d057fc8a5c14dc6d5b6f5a7123428e9067caeb7406a989e9274e83057"
   },
   "counts": {
     "BLOCKED": 5,
-    "DELIVERED": 14,
+    "DELIVERED": 13,
     "PLANNED": 29,
     "PRODUCED": 2,
     "PUBLISHED": 149,
     "RETIRED": 8,
-    "SCHEDULED": 26
+    "SCHEDULED": 26,
+    "SCHEDULING": 1
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 2,
@@ -3286,14 +3287,15 @@
     {
       "content_id": "MON-20261213-001",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "5aed9b25607f0a92d5022b50a6fcb6ec57eeb75b1a9c964643952be094e8d822",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:43:16.144615+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261213-001/5aed9b25607f/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-28T08:15:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "MON-20261213-002",
