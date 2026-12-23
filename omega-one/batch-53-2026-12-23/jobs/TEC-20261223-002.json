@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261223-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Klarna Buyer Protection: The $16 Million FTC Settlement",
+  "title_candidates": [
+    "Klarna Buyer Protection: The $16 Million FTC Settlement",
+    "Klarna Buyer Protection Wasn't Always Included, FTC Says",
+    "Buy Now Pay Later Buyer Protection: What Klarna Left Out",
+    "Klarna FTC Case: Concert Tickets and Flights Excluded"
+  ],
+  "description": "Klarna buyer protection: Klarna will pay $16 million to settle FTC allegations that it advertised buyer protection as always included while excluding services and event purchases such as concert tickets, flights and accommodations, plus One-Time Card purchases. The FTC says exclusions were buried behind hyperlinks and nested menus; these are FTC allegations, and the order bars misleading claims about refunds and dispute rights. Sources: FTC press release (Dec. 15, 2026); FTC consumer alert (Dec. 16, 2026). Question for you: do you check a pay-later app's exclusions before buying tickets?",
+  "hashtags": [
+    "#DAASTech",
+    "#BuyNowPayLater",
+    "#ConsumerTech",
+    "#Shorts"
+  ],
+  "tags": [
+    "Klarna buyer protection",
+    "Klarna FTC settlement",
+    "buy now pay later buyer protection",
+    "Klarna One-Time Card",
+    "BNPL refunds",
+    "FTC Klarna"
+  ],
+  "script": "Klarna will pay $16 million over buyer protection it advertised as always included. That's the FTC's December settlement with the buy now, pay later company. The FTC alleges Klarna promised protection on every purchase, with full reimbursement when merchants fail to deliver or misrepresent products. But according to the FTC, services and event purchases were excluded, like concert tickets, flights and accommodations. So were purchases made with Klarna's One-Time Card. Exclusions were allegedly buried in long, nested menus, or not disclosed at all. Thousands of customers couldn't get refunds through Klarna, and many lost hundreds or thousands of dollars, the FTC says. The order bars misleading claims about refunds and dispute rights. Before you pay later for tickets or travel, find the exclusions list. Follow DAAS Tech for the fine print behind payment app promises.",
+  "scenes": [
+    {
+      "text": "Klarna pays $16 million",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$16M",
+        "label": "Klarna settlement over buyer protection claims"
+      }
+    },
+    {
+      "text": "FTC settlement, December 2026",
+      "visual_intent": "the case",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 15: FTC proposed order",
+          "Dec 16: FTC consumer alert"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The promise: every purchase",
+      "visual_intent": "alleged claim",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Always included",
+          "Every purchase",
+          "Full reimbursement"
+        ]
+      }
+    },
+    {
+      "text": "Excluded, the FTC says",
+      "visual_intent": "exclusions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Concert tickets",
+          "Flights",
+          "Accommodations"
+        ]
+      }
+    },
+    {
+      "text": "One-Time Card purchases too",
+      "visual_intent": "another gap",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Advertised",
+          "points": [
+            "Every purchase"
+          ]
+        },
+        "right": {
+          "title": "Alleged reality",
+          "points": [
+            "Big categories excluded"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Buried in nested menus",
+      "visual_intent": "how it was hidden",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Checkout badge",
+          "Hyperlink",
+          "Long nested menus"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Find the exclusions list first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Tickets or travel?",
+          "Read the exclusions",
+          "Report at ReportFraud.ftc.gov"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-secures-16-million-order-against-buy-now-pay-later-fintech-klarna-falsely-promising-buyer",
+      "title": "FTC press release (Dec. 15, 2026): FTC Secures $16 Million Order Against Buy Now, Pay Later Fintech Klarna for Falsely Promising Buyer Protection",
+      "supports": "Klarna will pay $16 million to settle Federal Trade Commission allegations; the FTC alleges Klarna claimed buyer protection is always included, protection on every purchase, full reimbursement when merchants fail to deliver or misrepresent products; thousands of consumers could not get refunds through Klarna and many lost hundreds or thousands of dollars; services and event purchases such as concert tickets, flights and accommodations were excluded, as were purchases made with Klarna's One-Time Card; exclusions were buried behind hyperlinks and in long, nested menus, and not all exclusions were disclosed; the proposed order prohibits misleading claims about refunds, returns, dispute rights and other protections; report at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/ftc-alleges-klarna-made-misleading-claims-about-buyer-protection",
+      "title": "FTC Consumer Alert (Dec. 16, 2026): FTC alleges Klarna made misleading claims about buyer protection",
+      "supports": "In ads and at checkout, Klarna claimed buyer protection is always included; the FTC alleges several large categories of purchases (for example, concert tickets, flights, accommodations, and more) were excluded, buried on the website or not disclosed at all; thousands of customers couldn't get refunds through Klarna and many lost hundreds or thousands of dollars; Klarna will pay $16 million and is prohibited from making misleading claims in the future; tell the FTC at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "Klarna buyer protection"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch53-tec-20261223-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 53, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Tech 2026-12-22 research queue (GROWTH_MODE section 7): the FTC's Dec. 15-16 Klarna order is new and lands in holiday ticket and travel season; Tech covers scams but no pay-later app, and most coverage reports the $16 million without naming which purchases the FTC says were excluded.",
+    "hook": "Klarna will pay $16 million over buyer protection it advertised as always included.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Klarna pays $16 million'",
+    "cta": "Follow DAAS Tech for the fine print behind payment app promises.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number-first stake hook with a keyword-first settlement title lifts stayed-to-watch on Tech.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 80,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

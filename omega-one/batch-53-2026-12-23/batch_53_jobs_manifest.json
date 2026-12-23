@@ -1,0 +1,44 @@
+{
+  "batch": "daas_batch_53X",
+  "created": "2026-12-23",
+  "source_manifest": "original Claude scripts in omega-one/batch-53-2026-12-23/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "TEC-20261223-003",
+      "draft_id": "claude-batch53-tec-20261223-003",
+      "channel_key": "DAAS-TECH",
+      "title": "iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.7,
+      "script_sha256": "88fd4f0b0fd9beaefc103cc87b808616318fc796827e824017ef9f6b24b6e036",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261223-001",
+      "draft_id": "claude-batch53-mon-20261223-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Mortgage Rate Lock Explained: 30, 45 or 60 Days",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 75.2,
+      "script_sha256": "b4e4bc298a752f7715fec6f007be2d43c0d398a94cf037d653b444693568e52f",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261223-002",
+      "draft_id": "claude-batch53-tec-20261223-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Klarna Buyer Protection: The $16 Million FTC Settlement",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.5,
+      "script_sha256": "6ca466dcced97ac67297f90dc19ca0c7c1ddb47a9c76c863820757e32d51abce",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

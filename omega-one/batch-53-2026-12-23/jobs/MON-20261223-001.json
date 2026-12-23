@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261223-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Mortgage Rate Lock Explained: 30, 45 or 60 Days",
+  "title_candidates": [
+    "Mortgage Rate Lock: What Happens if It Expires",
+    "Mortgage Rate Lock Explained: 30, 45 or 60 Days",
+    "Rate Lock on Your Loan Estimate: Where to Check",
+    "Mortgage Rate Lock: When a Locked Rate Can Still Change"
+  ],
+  "description": "Mortgage rate lock explained: the CFPB says locks are typically 30, 45 or 60 days, and extending one may be expensive. Check the top of page 1 of your Loan Estimate for whether your rate is locked and until when; the extension cost isn't shown, so ask. A locked rate can still change if your loan amount, credit score, verified income or appraisal changes, and the Federal Reserve suggests a written lock agreement. Education only, not financial advice. Sources: CFPB Ask CFPB (rate lock); Federal Reserve consumer guide to mortgage lock-ins. Question for you: how long was the rate lock on your last mortgage?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage",
+    "#HomeBuying",
+    "#Shorts"
+  ],
+  "tags": [
+    "mortgage rate lock",
+    "rate lock expiration",
+    "rate lock extension",
+    "Loan Estimate rate lock",
+    "locked mortgage rate",
+    "home buying basics"
+  ],
+  "script": "Mortgage rate locks typically last 30, 45 or 60 days, and extending one can be expensive. A rate lock means your rate won't change between the offer and closing, if you close in time and your application doesn't change. The CFPB says check the top of page one of your Loan Estimate to see whether your rate is locked, and for how long. It won't show extension costs, so ask. A locked rate can still change if your loan amount, credit score or verified income changes, or the appraisal comes in higher or lower than expected. The Federal Reserve says if you don't close in time, you might lose the rate and points. It advises written lock agreements. This is education, not advice. Follow The Money Systems for plain-English mortgage terms.",
+  "scenes": [
+    {
+      "text": "Rate locks: 30, 45 or 60 days",
+      "visual_intent": "hook numbers",
+      "visual": {
+        "kind": "bars",
+        "title": "Typical rate lock periods",
+        "items": [
+          [
+            "Short",
+            30
+          ],
+          [
+            "Mid",
+            45
+          ],
+          [
+            "Long",
+            60
+          ]
+        ],
+        "unit": "days",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Locked from offer to closing",
+      "visual_intent": "definition",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Rate offer",
+          "Lock period",
+          "Close in time"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check page 1 of your Loan Estimate",
+      "visual_intent": "where to look",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Locked: yes or no",
+          "Until what date",
+          "Top of page 1"
+        ]
+      }
+    },
+    {
+      "text": "Extension cost isn't listed",
+      "visual_intent": "the gap",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Loan Estimate shows",
+          "points": [
+            "Lock and its length"
+          ]
+        },
+        "right": {
+          "title": "Not shown",
+          "points": [
+            "Extension cost"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A locked rate can still change",
+      "visual_intent": "exceptions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Loan amount or credit score",
+          "Verified income",
+          "Appraisal higher or lower"
+        ]
+      }
+    },
+    {
+      "text": "Miss it: lose rate and points",
+      "visual_intent": "expiry risk",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Lock ends: not closed",
+          "Result: rate and points may be lost"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Get the lock in writing",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ask about extension cost",
+          "Get the lock in writing",
+          "Close before it expires"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/whats-a-rate-lock-en-143/",
+      "title": "CFPB, Ask CFPB: What's a lock-in or a rate lock on a mortgage?",
+      "supports": "A rate lock means your rate won't change between the offer and closing, as long as you close within the specified time frame and there are no changes to your application; rate locks are typically available for 30, 45, or 60 days, and sometimes longer; it may be expensive to extend if your transaction needs more time; look at the top of page 1 of your Loan Estimate to see whether your rate is locked and for how long; the Loan Estimate does not tell you what an extension costs, so ask; the rate can still change if there are changes in your application, including loan amount, credit score or verified income, or an appraisal higher or lower than expected.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.federalreserve.gov/pubs/lockins/default.htm",
+      "title": "Federal Reserve Board: A Consumer's Guide to Mortgage Lock-Ins",
+      "supports": "A lock-in (rate-lock) is a lender's promise to hold a certain interest rate and a certain number of points for a specified period; lock-ins of 30 to 60 days are common; if you do not settle within the lock-in period, you might lose the interest rate and the number of points; it is wise to obtain written, rather than verbal, lock-in agreements.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "mortgage rate lock"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch53-mon-20261223-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 53, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Money Systems real-estate track (GROWTH_MODE section 7 override line: real-estate and cash-flow topics): MON covers points, PMI, escrow, DTI, ARM caps and Loan Estimate timing but not rate locks; most rate-lock videos skip the CFPB's list of changes that can move a locked rate and where the lock appears on the Loan Estimate.",
+    "hook": "Mortgage rate locks typically last 30, 45 or 60 days, and extending one can be expensive.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Rate locks: 30, 45 or 60 days'",
+    "cta": "Follow The Money Systems for plain-English mortgage terms.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A three-number hook with a keyword-first title lifts stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 75.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

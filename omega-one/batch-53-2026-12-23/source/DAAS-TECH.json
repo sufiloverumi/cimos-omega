@@ -1,0 +1,302 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 2,
+      "title": "Klarna Buyer Protection: The $16 Million FTC Settlement",
+      "title_candidates": [
+        "Klarna Buyer Protection: The $16 Million FTC Settlement",
+        "Klarna Buyer Protection Wasn't Always Included, FTC Says",
+        "Buy Now Pay Later Buyer Protection: What Klarna Left Out",
+        "Klarna FTC Case: Concert Tickets and Flights Excluded"
+      ],
+      "script": "Klarna will pay $16 million over buyer protection it advertised as always included. That's the FTC's December settlement with the buy now, pay later company. The FTC alleges Klarna promised protection on every purchase, with full reimbursement when merchants fail to deliver or misrepresent products. But according to the FTC, services and event purchases were excluded, like concert tickets, flights and accommodations. So were purchases made with Klarna's One-Time Card. Exclusions were allegedly buried in long, nested menus, or not disclosed at all. Thousands of customers couldn't get refunds through Klarna, and many lost hundreds or thousands of dollars, the FTC says. The order bars misleading claims about refunds and dispute rights. Before you pay later for tickets or travel, find the exclusions list. Follow DAAS Tech for the fine print behind payment app promises.",
+      "scenes": [
+        {
+          "text": "Klarna pays $16 million",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$16M",
+            "label": "Klarna settlement over buyer protection claims"
+          }
+        },
+        {
+          "text": "FTC settlement, December 2026",
+          "visual_intent": "the case",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Dec 15: FTC proposed order",
+              "Dec 16: FTC consumer alert"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The promise: every purchase",
+          "visual_intent": "alleged claim",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Always included",
+              "Every purchase",
+              "Full reimbursement"
+            ]
+          }
+        },
+        {
+          "text": "Excluded, the FTC says",
+          "visual_intent": "exclusions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Concert tickets",
+              "Flights",
+              "Accommodations"
+            ]
+          }
+        },
+        {
+          "text": "One-Time Card purchases too",
+          "visual_intent": "another gap",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Advertised",
+              "points": [
+                "Every purchase"
+              ]
+            },
+            "right": {
+              "title": "Alleged reality",
+              "points": [
+                "Big categories excluded"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Buried in nested menus",
+          "visual_intent": "how it was hidden",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Checkout badge",
+              "Hyperlink",
+              "Long nested menus"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Find the exclusions list first",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Tickets or travel?",
+              "Read the exclusions",
+              "Report at ReportFraud.ftc.gov"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-secures-16-million-order-against-buy-now-pay-later-fintech-klarna-falsely-promising-buyer",
+          "title": "FTC press release (Dec. 15, 2026): FTC Secures $16 Million Order Against Buy Now, Pay Later Fintech Klarna for Falsely Promising Buyer Protection",
+          "supports": "Klarna will pay $16 million to settle Federal Trade Commission allegations; the FTC alleges Klarna claimed buyer protection is always included, protection on every purchase, full reimbursement when merchants fail to deliver or misrepresent products; thousands of consumers could not get refunds through Klarna and many lost hundreds or thousands of dollars; services and event purchases such as concert tickets, flights and accommodations were excluded, as were purchases made with Klarna's One-Time Card; exclusions were buried behind hyperlinks and in long, nested menus, and not all exclusions were disclosed; the proposed order prohibits misleading claims about refunds, returns, dispute rights and other protections; report at ReportFraud.ftc.gov.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/ftc-alleges-klarna-made-misleading-claims-about-buyer-protection",
+          "title": "FTC Consumer Alert (Dec. 16, 2026): FTC alleges Klarna made misleading claims about buyer protection",
+          "supports": "In ads and at checkout, Klarna claimed buyer protection is always included; the FTC alleges several large categories of purchases (for example, concert tickets, flights, accommodations, and more) were excluded, buried on the website or not disclosed at all; thousands of customers couldn't get refunds through Klarna and many lost hundreds or thousands of dollars; Klarna will pay $16 million and is prohibited from making misleading claims in the future; tell the FTC at ReportFraud.ftc.gov.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "Klarna buyer protection",
+      "hashtags": [
+        "#DAASTech",
+        "#BuyNowPayLater",
+        "#ConsumerTech",
+        "#Shorts"
+      ],
+      "tags": [
+        "Klarna buyer protection",
+        "Klarna FTC settlement",
+        "buy now pay later buyer protection",
+        "Klarna One-Time Card",
+        "BNPL refunds",
+        "FTC Klarna"
+      ],
+      "description": "Klarna buyer protection: Klarna will pay $16 million to settle FTC allegations that it advertised buyer protection as always included while excluding services and event purchases such as concert tickets, flights and accommodations, plus One-Time Card purchases. The FTC says exclusions were buried behind hyperlinks and nested menus; these are FTC allegations, and the order bars misleading claims about refunds and dispute rights. Sources: FTC press release (Dec. 15, 2026); FTC consumer alert (Dec. 16, 2026). Question for you: do you check a pay-later app's exclusions before buying tickets?",
+      "factors": [
+        80,
+        76,
+        70,
+        80,
+        82,
+        72,
+        78
+      ],
+      "rationale": "Tech 2026-12-22 research queue (GROWTH_MODE section 7): the FTC's Dec. 15-16 Klarna order is new and lands in holiday ticket and travel season; Tech covers scams but no pay-later app, and most coverage reports the $16 million without naming which purchases the FTC says were excluded.",
+      "hypothesis": "A number-first stake hook with a keyword-first settlement title lifts stayed-to-watch on Tech."
+    },
+    {
+      "n": 3,
+      "title": "iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
+      "title_candidates": [
+        "iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
+        "iPhone Trade-In Checklist: Sign Out, Then Erase",
+        "Trading In Your iPhone? Do These Steps in Order",
+        "iPhone Trade-In Mistake That Wipes Your iCloud Photos"
+      ],
+      "script": "Hand-deleting photos on your old iPhone wipes them from iCloud while you're signed in. Apple says manually deleting items then removes them from its servers and every connected device. Trading in after the holidays? Follow Apple's order. First, back up. Unpair your Apple Watch, and cancel or transfer AppleCare. Then sign out of your Apple Account, and choose Erase All Content and Settings. With an eSIM, pick the option that erases the eSIM profile too. Erasing turns off Find My and Activation Lock. The FTC adds two steps: remove your SIM and any SD card, and remove the phone from trusted devices for multi-factor accounts. Leaving Android? Apple says not signing out affects trade-in eligibility. So never hand-delete anything; sign out, then erase the whole phone. Follow DAAS Tech for setting up your new phone safely.",
+      "scenes": [
+        {
+          "text": "Hand-deleting wipes iCloud photos",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Hand-delete while signed in",
+              "points": [
+                "Gone from iCloud"
+              ]
+            },
+            "right": {
+              "title": "Sign out, then erase",
+              "points": [
+                "iCloud copy kept"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Gone from every connected device",
+          "visual_intent": "why",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Delete on old phone",
+              "Removed from iCloud",
+              "Removed everywhere"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Step one: back up",
+          "visual_intent": "start",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Back up",
+              "Unpair Apple Watch",
+              "Cancel or transfer AppleCare"
+            ]
+          }
+        },
+        {
+          "text": "Sign out, then erase",
+          "visual_intent": "core order",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Sign out of Apple Account",
+              "Erase All Content and Settings",
+              "Erase eSIM profile"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Find My and Activation Lock off",
+          "visual_intent": "what erase does",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Find My off",
+              "Activation Lock off",
+              "Content removed"
+            ]
+          }
+        },
+        {
+          "text": "The FTC's two extra steps",
+          "visual_intent": "FTC steps",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Remove SIM and SD card",
+              "Remove from trusted devices"
+            ]
+          }
+        },
+        {
+          "text": "Never hand-delete. Sign out, erase",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Back up",
+              "Sign out",
+              "Erase the whole phone"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/HT201351",
+          "title": "Apple Support: What to do before you sell, give away, or trade in your iPhone or iPad",
+          "supports": "Create a backup; to remove personal information: if you paired an Apple Watch, unpair your Apple Watch; cancel or transfer any AppleCare plan; sign out of iCloud and the App Store (Apple Account); go to Settings > General > Transfer or Reset > Erase All Content and Settings; when you're signed in to iCloud with your Apple Account, manually deleting items permanently removes them from iCloud servers and all your devices signed in to iCloud; if your device uses an eSIM, choose the option to erase the device and the eSIM profile; erasing turns off Find My and Activation Lock; trading in an Android device: back up your data, sign out of your account, erase the device, remove any SIM cards and memory cards; failing to sign out of your Android account will impact the trade-in eligibility of your device.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one",
+          "title": "FTC Consumer Alert (Jan. 2025): What to know before you upgrade your phone. And how to protect your new one",
+          "supports": "Four steps: save your information (back up); remove SIM and SD cards, since the SIM may have your personal information on it; unlink accounts connected to the device by removing the phone from trusted devices for any multi-factor authentication accounts; erase your personal information by restoring your phone to the factory settings.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone",
+          "title": "FTC Consumer Advice: How To Remove Your Personal Information Before You Get Rid of Your Phone",
+          "supports": "Back up your phone; remove the SIM card, which may store your personal information, and any SD memory card; erase your personal information by restoring or resetting the phone, linking to Apple's trade-in guide and Android's factory reset guide.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "iPhone trade-in",
+      "hashtags": [
+        "#DAASTech",
+        "#iPhoneTips",
+        "#TechTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "iPhone trade-in",
+        "how to prepare iPhone for trade-in",
+        "erase iPhone before selling",
+        "Activation Lock",
+        "sign out Apple Account",
+        "sell old phone safely"
+      ],
+      "description": "iPhone trade-in prep: Apple warns that manually deleting items while signed in to iCloud removes them from iCloud and all your devices. Back up, unpair your Apple Watch, sign out of your Apple Account, then Erase All Content and Settings (and the eSIM profile); erasing turns off Find My and Activation Lock. The FTC adds: remove SIM and SD cards and remove the phone from trusted devices for multi-factor accounts. Sources: Apple Support trade-in guide; FTC consumer alert (Jan. 2025); FTC phone data guide. Question for you: are you trading in or handing down your old phone?",
+      "factors": [
+        82,
+        74,
+        72,
+        78,
+        84,
+        70,
+        80
+      ],
+      "rationale": "Seasonal (post-holiday phone upgrades, next 7 days): Tech covers passkeys, batteries and scams but no device hand-off; most trade-in videos say 'just factory reset' and skip Apple's warning that hand-deleting while signed in removes items from iCloud, and the FTC's trusted-device step.",
+      "hypothesis": "A mistake-warning hook with a keyword-first 'why' title and a loop ending lifts stayed-to-watch on Tech in upgrade season."
+    }
+  ]
+}
