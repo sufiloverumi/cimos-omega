@@ -1128,15 +1128,11 @@
       "run_id": "49243733072"
     },
     "MON-20261212-006": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.648', 'SNR_DB=15.2']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:42:19Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "MON-20261213-001": {
       "at": "2026-12-22T02:24:56Z",
@@ -8920,6 +8916,30 @@
       "stage": "DELIVERED",
       "title": "Store Return Policies and What the Law Actually Requires",
       "verified_sha256": "300b85f7a6d66b32a7d084c8075f2941ae4e64b577efd9e4eee0980f751efec5"
+    },
+    "MON-20261212-006": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:42:10.752662+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "748ab62b2934dc133b1ab2ed084265071cac6559365b408fe8231ea0eb826f6e",
+      "bytes": 10287931,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:42:19Z",
+      "description": "Payment app scams: the FTC says sending money by app is like sending cash, very hard to get back. How impostors pose as your bank or a familiar contact, the pay-only red flags, and what to do about payments you didn't authorize. Sources: FTC consumer alerts (2023; mobile payments). Question for you: do you confirm a recipient before you hit send? Education only.\n\n#TheMoneySystems #ScamAlert #ConsumerRights #Shorts",
+      "duration_s": 53.22,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-006/748ab62b2934/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261212-006/748ab62b2934/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Payment App Scams: Why Your Money Is So Hard to Get Back",
+      "verified_sha256": "748ab62b2934dc133b1ab2ed084265071cac6559365b408fe8231ea0eb826f6e"
     },
     "MON-20261222-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",
