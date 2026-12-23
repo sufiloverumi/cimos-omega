@@ -14,7 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import ops_state
+from . import ops_state, render_request
 from . import public_metrics as pm
 from . import publish_ledger as pl
 
@@ -35,6 +35,21 @@ def _pt(t: datetime) -> str:
     return t.astimezone(PT).strftime("%a %b %d %H:%M PT")
 
 
+def already_public(items: list[dict], released: dict, publish: dict, analytics: dict | None) -> dict[str, str]:
+    """content_id -> video id for overdue/quarantined items whose exact released title is on the SAME channel's public feed
+    exactly once, on a video no ledger item holds, published after the slot. Report only: the ledger state is not changed."""
+    held = {i.get("youtube_video_id") for i in publish.get("items", {}).values() if i.get("youtube_video_id")}
+    out: dict[str, str] = {}
+    for i in items:
+        title, due = (released.get(i.get("content_id"), {}).get("title") or "").strip(), _t(i.get("due_at"))
+        hits = [v for v, r in ((analytics or {}).get("videos") or {}).items()
+                if title and due and v not in held and r.get("channel_key") == i["channel_key"]
+                and (r.get("title") or "").strip() == title and (_t(r.get("published")) or due - timedelta(days=1)) >= due]
+        if len(hits) == 1:
+            out[i["content_id"]] = hits[0]
+    return out
+
+
 def build(production: dict, publish: dict, registry: dict, now: datetime, analytics: dict | None = None,
           manifests: list[dict] | None = None) -> dict:
     items = [i for i in publish.get("items", {}).values() if i.get("channel_key")]
@@ -53,6 +68,8 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
     unscheduled = {c: sum(1 for cid, r in released.items() if r.get("channel_key", "") == c
                           and not any(i.get("content_id") == cid and i.get("state") in ("SUBMITTED", "CONFIRMED", "INTENT")
                                       for i in items)) for c in chans}
+    inventory = render_request.inventory_by_channel(production, publish, now)   # same count AUTO fills toward its target
+    live = already_public(overdue + quarantined, released, publish, analytics)
     per = {}
     for c in chans:
         up = [i for i in upcoming if i["channel_key"] == c]
@@ -60,14 +77,12 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
         per[c] = {"published": sum(1 for i in confirmed if i["channel_key"] == c), "scheduled_ahead": len(up),
                   "covered_until": _pt(last) if last else "NONE", "free_slots_48h": len(free.get(c, [])),
                   "unrendered_scripts": scripts_left[c], "released_unscheduled": unscheduled[c],
-                  # publish-ready = rendered and not yet published (scheduled ahead + awaiting release/scheduling); target 8
-                  "publish_ready": sum(1 for cid, rec in produced.items() if rec.get("channel_key") == c
-                                       and not any(i.get("content_id") == cid and i.get("state") == "CONFIRMED" for i in items))}
+                  "publish_ready": inventory.get(c, 0)}
     aud = pm.summary(analytics) if analytics else {}
     exceptions = ([f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
-                   for i in overdue]
+                   for i in overdue if i.get("content_id") not in live]
                   + [f"OWNER DECISION: QUARANTINED {i.get('content_id')} ({i['channel_key']}): {i.get('reason', 'see ledger')}"
-                     + (f" (Buffer: {i['buffer_error']})" if i.get("buffer_error") else "") for i in quarantined]
+                     + (f" (Buffer: {i['buffer_error']})" if i.get("buffer_error") else "") for i in quarantined if i.get("content_id") not in live]
                   + [f"EMPTY SLOTS {c}: {per[c]['free_slots_48h']} free in next 48 h" for c in chans if per[c]["free_slots_48h"]]
                   + [f"LOW SCRIPTS: {sum(scripts_left.values())} unrendered scripts left (< 12)"] * (sum(scripts_left.values()) < 12)
                   + [f"LOW INVENTORY: {sum(per[c]['publish_ready'] for c in chans)} publish-ready videos (< 24, half the 48 target)"]
@@ -80,7 +95,7 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
                                "youtube_video_id": i.get("youtube_video_id")} for i in recent],
             "next_24h": [{"content_id": i.get("content_id"), "channel_key": i["channel_key"], "at": _pt(_t(i["due_at"]))}
                          for i in upcoming if _t(i["due_at"]) <= now + timedelta(hours=24)],
-            "awaiting_confirmation": [i.get("content_id") for i in pending], "exceptions": exceptions,
+            "awaiting_confirmation": [i.get("content_id") for i in pending], "exceptions": exceptions, "already_public": live,
             "audience": {c: aud.get(c, {}).get("latest_views", "UNKNOWN") for c in chans},
             "metrics_updated": (analytics or {}).get("updated", "UNKNOWN"), "usage": production.get("usage")}
 
@@ -106,6 +121,9 @@ def render(r: dict) -> str:
                  f"{p['unrendered_scripts']} | {r['audience'].get(c, 'UNKNOWN')} |")
     L += ["", "## Published in the last 24 h", *([f"- {x['at']} {x['channel_key']} {x['content_id']}: "
           f"https://www.youtube.com/watch?v={x['youtube_video_id']}" for x in r["published_24h"]] or ["- none"])]
+    if r.get("already_public"):
+        L += ["", "## Already public (old Buffer failures later posted another way; never re-post)",
+              *[f"- {c}: https://www.youtube.com/watch?v={v}" for c, v in r["already_public"].items()]]
     if r["awaiting_confirmation"]:
         L.append(f"- awaiting confirmation (due within {OVERDUE_H} h): {', '.join(r['awaiting_confirmation'])}")
     L += ["", "## Next 24 h", *([f"- {x['at']} {x['channel_key']} {x['content_id']}" for x in r["next_24h"]] or ["- nothing scheduled"]),

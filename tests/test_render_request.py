@@ -401,7 +401,7 @@ def test_api_gives_up_after_bounded_attempts(monkeypatch):
 
 # --- 2026-12-07 inventory model: 48 publish-ready (8 per channel) + 24 unrendered scripts -----------------
 def _scheduled(led, state="SUBMITTED"):
-    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state}
+    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state, "due_at": "2099-01-01T00:00:00.000Z"}
                       for cid, r in led["produced"].items()}}
 
 
@@ -467,3 +467,26 @@ def test_usage_counts_every_run_attempt_and_page_and_fails_closed():
         return fetch(url)
     with pytest.raises(OSError):
         rr.fetch_usage("o/r", now.replace(day=1), broken, now)
+
+
+# --- 2026-12-23: 47 "publish-ready" were reported while about half could not be published -----------------
+def test_blocked_overdue_and_held_videos_are_not_inventory():
+    led = _ledger(**{f"F{i}": "DAAS-FACTS" for i in range(8)})
+    pub = _scheduled(led)
+    for row, state in zip(pub["items"].values(), ["QUARANTINED", "INTENT", "RETIRED_DUPLICATE", "CONFIRMED", "SUBMITTED",
+                                                  "SUBMITTED", "RELEASED_ABSENT"]):
+        row["state"] = state
+    pub["items"]["i-F5"]["due_at"] = "2020-01-01T00:00:00.000Z"          # overdue: does not cover a coming slot
+    del pub["items"]["i-F7"]
+    assert rr.inventory_by_channel(led, pub) == {"DAAS-FACTS": 3}        # F4 scheduled, F6 proven absent, F7 awaiting review
+    led["produced"]["F7"]["at"] = "2026-12-22T01:00:00+00:00"
+    led["editorial"] = {"F7": {"decision": "ESCALATE", "at": "2026-12-22T02:00:00Z"}}
+    assert rr.inventory_by_channel(led, pub) == {"DAAS-FACTS": 2}        # held by the editorial policy
+    led["produced"]["F7"]["at"] = "2026-12-23T17:00:00+00:00"
+    assert rr.inventory_by_channel(led, pub) == {"DAAS-FACTS": 3}        # re-rendered since: waiting for its own review
+
+
+def test_one_channel_without_scripts_asks_for_scripts_even_when_the_total_is_full(monkeypatch):
+    monkeypatch.setattr(rr, "_auto_candidates", lambda q: [{"content_id": str(i), "channel_key": "DAAS-FACTS"} for i in range(24)])
+    p = rr.plan({}, {})
+    assert p["unrendered_total"] == 24 and p["write_scripts"] is True and "DAAS-FACTS" not in p["next_script_batch"]
