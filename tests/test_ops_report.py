@@ -46,3 +46,9 @@ def test_old_failure_already_on_the_channel_feed_is_not_an_owner_decision():
     for videos in ({"vid1": {**v, "channel_key": "DAAS-FACTS"}}, {"vid1": v, "vid2": v}, {"vid1": {**v, "title": "USB-C"}},
                    {"vid1": {**v, "published": "2026-12-01T00:00:00+00:00"}}):                    # wrong, ambiguous or older: still reported
         assert "QUARANTINED TEC-1" in "\n".join(rep.build(prod, pub, REG, NOW, {"videos": videos})["exceptions"])
+
+
+def test_a_paused_channel_running_dry_is_not_an_exception():
+    reg = {**REG, "channels": REG["channels"] + [{"channel_key": "MONEY-SYSTEMS", "slots_local": ["00:00", "12:00"]}]}
+    ex = "\n".join(rep.build(PROD, PUB, reg, NOW, None, MAN)["exceptions"])
+    assert "EMPTY SLOTS MONEY-SYSTEMS" not in ex and "EMPTY SLOTS DAAS-TECH" in ex and "LOW INVENTORY" in ex

@@ -78,15 +78,16 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
                   "covered_until": _pt(last) if last else "NONE", "free_slots_48h": len(free.get(c, [])),
                   "unrendered_scripts": scripts_left[c], "released_unscheduled": unscheduled[c],
                   "publish_ready": inventory.get(c, 0)}
+    active = [c for c in chans if c not in render_request.PRODUCTION_PAUSED]      # a paused channel running dry is intended
+    low_s, low_i = sum(scripts_left[c] for c in active), sum(per[c]["publish_ready"] for c in active)
     aud = pm.summary(analytics) if analytics else {}
     exceptions = ([f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
                    for i in overdue if i.get("content_id") not in live]
                   + [f"OWNER DECISION: QUARANTINED {i.get('content_id')} ({i['channel_key']}): {i.get('reason', 'see ledger')}"
                      + (f" (Buffer: {i['buffer_error']})" if i.get("buffer_error") else "") for i in quarantined if i.get("content_id") not in live]
-                  + [f"EMPTY SLOTS {c}: {per[c]['free_slots_48h']} free in next 48 h" for c in chans if per[c]["free_slots_48h"]]
-                  + [f"LOW SCRIPTS: {sum(scripts_left.values())} unrendered scripts left (< 12)"] * (sum(scripts_left.values()) < 12)
-                  + [f"LOW INVENTORY: {sum(per[c]['publish_ready'] for c in chans)} publish-ready videos (< 24, half the 48 target)"]
-                  * (sum(per[c]["publish_ready"] for c in chans) < 24)
+                  + [f"EMPTY SLOTS {c}: {per[c]['free_slots_48h']} free in next 48 h" for c in active if per[c]["free_slots_48h"]]
+                  + [f"LOW SCRIPTS: {low_s} unrendered scripts left (< {2 * len(active)})"] * (low_s < 2 * len(active))
+                  + [f"LOW INVENTORY: {low_i} publish-ready videos (< {4 * len(active)}, half the target)"] * (low_i < 4 * len(active))
                   + [f"METRICS FEED {k}: {v['last_error']}" for k, v in (analytics or {}).get("channels", {}).items() if v.get("last_error")])
     recent = sorted((i for i in confirmed if _t(i.get("due_at")) and _t(i["due_at"]) > now - timedelta(hours=24)),
                     key=lambda i: i["due_at"])

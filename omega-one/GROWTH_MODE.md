@@ -4,6 +4,25 @@ Activated 2026-12-03 by owner directive. Priority: subscribers, qualified (engag
 readiness over raw volume. Same six channels, same slots, same editorial gates, same $10/month ceiling, no paid tools,
 no artificial engagement, no misleading clickbait (every hook's payoff is delivered in the video).
 
+## 0. Current direction (owner decision 2026-12-23; overrides anything below that conflicts)
+
+Why: the six channels had 6 subscribers and 7,767 views in 90 days (YouTube Analytics, collected 2026-12-22). Median views
+per video: 12. The limit is audience, not publishing capacity.
+
+1. **Paused:** no new scripts or renders for DAAS-BUSINESS and MONEY-SYSTEMS (`render_request.PRODUCTION_PAUSED`). Finished and
+   scheduled videos still publish. Do not fill their empty slots and do not write their scripts.
+2. **Topics:** at least half of each batch follows the four best videos (44 % of all views). This is a small sample, a direction
+   and not proof:
+   - Facts: something the viewer can see outside this week, or a dated sky event ("Autumn Leaves Were Yellow All Summer" 988;
+     Geminid peak night 854).
+   - Finance: a new-year official limit with the number in the title ("How Much Can You Gift in 2026? $19,000" 993).
+   - Luxury: how a watch or gem measure works (watch power reserve 685).
+   - Tech: no clear winner (best 214, storage sizes). Prefer everyday device numbers people search for.
+3. **Infrastructure freeze:** fix only what stops publishing or puts a channel at risk. No new tools, platforms or dashboards.
+4. **Decision date 2027-01-31, per channel:** continue only if its 28-day views are at least double the 2026-12-22 value
+   (Facts 2,687; Luxury 1,725; Finance 1,417; Tech 812). The owner confirms any stop.
+5. NIRVANA WITHIN product sales come before OMEGA growth when time or attention is limited.
+
 ## 1. Measured baseline (public feed, 2026-12-03 20:25 UTC)
 
 - OMEGA publications: 13 verified at 20:25 UTC; on the public feed they total 63 views and 2 likes (about 4.8 views
