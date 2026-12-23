@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T18:46:54Z (deterministic, from omega-ledger). Verified publications to date: **149**.
+Generated 2026-12-23T18:46:57Z (deterministic, from omega-ledger). Verified publications to date: **149**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -13,12 +13,12 @@ Generated 2026-12-23T18:46:54Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 23 | 2 | 6 | Thu Dec 24 15:00 PT | 2 | 4 | 1982 |
+| DAAS-LUXURY | 23 | 2 | 6 | Thu Dec 24 15:00 PT | 2 | 4 | 1983 |
 | DAAS-TECH | 24 | 4 | 7 | Sat Dec 26 18:00 PT | 2 | 5 | 931 |
-| DAAS-FINANCE | 21 | 2 | 4 | Thu Dec 24 21:00 PT | 2 | 7 | 1508 |
+| DAAS-FINANCE | 21 | 2 | 4 | Thu Dec 24 21:00 PT | 2 | 7 | 1510 |
 | DAAS-BUSINESS | 27 | 6 | 6 | Tue Dec 29 10:30 PT | 2 | 5 | 459 |
-| MONEY-SYSTEMS | 28 | 7 | 7 | Wed Dec 30 00:45 PT | 2 | 4 | 202 |
-| DAAS-FACTS | 26 | 6 | 6 | Tue Dec 29 01:30 PT | 2 | 4 | 2922 |
+| MONEY-SYSTEMS | 28 | 7 | 7 | Wed Dec 30 00:45 PT | 2 | 4 | 203 |
+| DAAS-FACTS | 26 | 6 | 6 | Tue Dec 29 01:30 PT | 2 | 4 | 2920 |
 
 ## Published in the last 24 h
 - Tue Dec 22 12:15 PT MONEY-SYSTEMS MON-20261212-004: https://www.youtube.com/watch?v=WMW3WAqg7Rw
@@ -50,4 +50,4 @@ Generated 2026-12-23T18:46:54Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 2498 min in 2026-12 (measured 2026-12-23T17:41:25+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-23T13:46:15Z
+- Public metrics updated: 2026-12-23T18:46:56Z
