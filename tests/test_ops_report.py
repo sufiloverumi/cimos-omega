@@ -34,3 +34,15 @@ def test_rendered_markdown_has_every_section():
     for h in ("## Exceptions", "## Channels", "## Published in the last 24 h", "## Next 24 h", "## Cost and revenue"):
         assert h in md
     assert "https://www.youtube.com/watch?v=ADCMRh9iZUI" in md and "Revenue: UNKNOWN" in md
+
+
+def test_old_failure_already_on_the_channel_feed_is_not_an_owner_decision():
+    pub = {"items": {"q": {**PUB["items"]["b"], "state": "QUARANTINED", "reason": "BUFFER_STATUS_ERROR"}}}
+    prod = {"produced": {}, "released": {"TEC-1": {"channel_key": "DAAS-TECH", "title": "USB-C Law"}}}
+    v = {"channel_key": "DAAS-TECH", "title": "USB-C Law", "published": "2026-12-02T20:00:00+00:00"}
+    r = rep.build(prod, pub, REG, NOW, {"videos": {"vid1": v}})
+    assert r["already_public"] == {"TEC-1": "vid1"} and "TEC-1" not in "\n".join(r["exceptions"])
+    assert "never re-post" in rep.render(r) and pub["items"]["q"]["state"] == "QUARANTINED"      # ledger untouched
+    for videos in ({"vid1": {**v, "channel_key": "DAAS-FACTS"}}, {"vid1": v, "vid2": v}, {"vid1": {**v, "title": "USB-C"}},
+                   {"vid1": {**v, "published": "2026-12-01T00:00:00+00:00"}}):                    # wrong, ambiguous or older: still reported
+        assert "QUARANTINED TEC-1" in "\n".join(rep.build(prod, pub, REG, NOW, {"videos": videos})["exceptions"])

@@ -463,3 +463,16 @@ def test_shifted_post_still_occupies_its_slot():
     pub = {"items": {"a": {"channel_key": "DAAS-FACTS", "state": pl.SUBMITTED, "due_at": "2026-12-02T09:45:00.000Z"}}}
     assert bp.pick_slot(REG, "DAAS-FACTS", pub, set(), _utc("2026-12-02T08:00:00Z")) == _utc("2026-12-02T21:00:00Z")
     assert "2026-12-02T09:00:00Z" not in ops_state.free_slots(REG, pub, _utc("2026-12-02T08:00:00Z"))["DAAS-FACTS"]
+
+
+def test_a_newer_render_of_an_escalated_item_gets_its_own_review():
+    row = {"run_id": "1", "media_sha256": "a" * 64, "at": "2026-12-22T01:00:00+00:00"}
+    prod = {"produced": {"LUX-20261212-002": row},
+            "editorial": {"LUX-20261212-002": {"decision": "ESCALATE", "policy": "editorial-v3", "at": "2026-12-22T02:00:00Z"}}}
+    assert op.auto_candidates(prod, set(), "editorial-v3") == []                      # final for the bytes it judged
+    row.update(at="2026-12-23T17:41:25+00:00", run_id="2", media_sha256="b" * 64)     # fixed and re-rendered
+    c = op.auto_candidates(prod, set(), "editorial-v3")
+    assert [(x["run_id"], x["media_sha256"]) for x in c] == [("2", "b" * 64)]
+    assert op.auto_candidates(prod, {"LUX-20261212-002"}, "editorial-v3") == []       # an open human request still owns it
+    row["at"] = None
+    assert op.auto_candidates(prod, set(), "editorial-v3") == []                      # unreadable time: stays held

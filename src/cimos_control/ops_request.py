@@ -261,12 +261,16 @@ def auto_candidates(production: dict, open_request_cids: set[str], active_policy
     """Rendered, not released, not already decided by the editorial policy, and not inside an open human request.
 
     Exception: a SAMPLE_PRE_RELEASE hold recorded under a different policy version than the active one is evaluated
-    again (a random sample hold is a policy artefact, not a finding). ESCALATE decisions are never re-evaluated."""
+    again (a random sample hold is a policy artefact, not a finding).
+    An ESCALATE decision is final for the render it was made about. A newer render of the same content id is different
+    bytes ("fix and re-render"), so it gets its own review, under the same policy and gates."""
+    from .render_request import rendered_after
     if active_policy is None:
         from . import editorial_policy as ep
         active_policy = ep.load_policy().get("version")
     ed = production.get("editorial") or {}
-    decided = {c for c, e in ed.items() if not (e.get("decision") == "SAMPLE_PRE_RELEASE" and e.get("policy") != active_policy)}
+    decided = {c for c, e in ed.items() if not (e.get("decision") == "SAMPLE_PRE_RELEASE" and e.get("policy") != active_policy)
+               and not (e.get("decision") == "ESCALATE" and rendered_after(production, c, e.get("at")))}
     done = set(production.get("released") or {}) | decided | open_request_cids
     return [{"content_id": c, "run_id": str(r["run_id"]), "artifact": artifact_name(c, r), "media_sha256": r["media_sha256"]}
             for c, r in sorted(production.get("produced", {}).items()) if c not in done and r.get("media_sha256") and r.get("run_id")]

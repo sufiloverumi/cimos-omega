@@ -124,15 +124,45 @@ def validate(req: object, path: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- reserve and AUTO
-def inventory_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
-    """Publish-ready inventory: produced and not yet published (CONFIRMED). Scheduled-ahead videos count: they are rendered
-    stock that covers the coming slots. This is the quantity AUTO fills toward INVENTORY_TARGET_PER_CHANNEL."""
-    items = (publish_ledger or {}).get("items", {}).values()
-    published = {i.get("media_sha256") for i in items if i.get("state") == "CONFIRMED"} | \
-                {i.get("content_id") for i in items if i.get("state") == "CONFIRMED"}
+def held_by_editorial(ledger: dict, cid: str) -> bool:
+    """The editorial policy looked at THIS render and did not pass it. A decision older than the current render was about
+    earlier bytes: the new render is not held, it is waiting for its own review (ops_request.auto_candidates)."""
+    e = (ledger.get("editorial") or {}).get(cid)
+    if not e or e.get("decision") == "AUTO_PASS" or cid in (ledger.get("released") or {}):
+        return False
+    return not rendered_after(ledger, cid, e.get("at"))
+
+
+def rendered_after(ledger: dict, cid: str, decided_at: str | None) -> bool:
+    """True only when both timestamps are readable and the current render is newer than the decision."""
+    try:
+        made = dt.datetime.fromisoformat(str(ledger["produced"][cid]["at"]).replace("Z", "+00:00"))
+        return made > dt.datetime.fromisoformat(str(decided_at).replace("Z", "+00:00"))
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def inventory_by_channel(ledger: dict, publish_ledger: dict, now: dt.datetime | None = None) -> dict[str, int]:
+    """Publish-ready inventory: rendered videos that can still fill a slot. Scheduled-ahead videos count (they cover the
+    coming slots) and so do renders waiting for review. Not counted (2026-12-23: 47 were reported, about half were usable):
+    published, quarantined, retired or overdue items, and renders the editorial policy holds.
+    This is the quantity AUTO fills toward INVENTORY_TARGET_PER_CHANNEL."""
+    now = now or dt.datetime.now(dt.UTC)
+    taken: set[str | None] = set()
+    for i in (publish_ledger or {}).get("items", {}).values():
+        if i.get("state") == "RELEASED_ABSENT":           # proven absent at the provider: free to schedule again
+            continue
+        if i.get("state") == "SUBMITTED":
+            try:
+                if dt.datetime.fromisoformat(str(i.get("due_at")).replace("Z", "+00:00")) > now:
+                    continue
+            except (ValueError, TypeError):
+                pass
+        taken |= {i.get("media_sha256"), i.get("content_id")}
+    taken.discard(None)
     out: dict[str, int] = {}
     for cid, rec in ledger.get("produced", {}).items():
-        if rec.get("media_sha256") not in published and cid not in published:
+        if rec.get("media_sha256") not in taken and cid not in taken and not held_by_editorial(ledger, cid):
             out[rec.get("channel_key", "")] = out.get(rec.get("channel_key", ""), 0) + 1
     return out
 
@@ -404,7 +434,7 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
             "unrendered_total": sum(scripts.values()), "script_target": SCRIPT_TARGET_TOTAL,
             "file_render": renderable > 0, "max_jobs": min(MAX_JOBS_PER_REQUEST, renderable), "renderable_now": renderable,
             "requests_needed": -(-renderable // MAX_JOBS_PER_REQUEST),
-            "write_scripts": sum(scripts.values()) < SCRIPT_TARGET_TOTAL,
+            "write_scripts": any(need.values()),   # one empty channel is a shortage even if others have a surplus
             "scripts_needed_per_channel": need, "script_priority": order, "next_script_batch": batch,
             "scripts_needed_total": sum(need.values())}
 
