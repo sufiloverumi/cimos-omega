@@ -1,12 +1,11 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T12:42:48Z (deterministic, from omega-ledger). Verified publications to date: **148**.
+Generated 2026-12-23T13:46:12Z (deterministic, from omega-ledger). Verified publications to date: **149**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-001 (DAAS-LUXURY) due Sat Dec 12 15:00 PT: no YouTube ID after 2 h
 - OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
-- OVERDUE FIN-20261212-002 (DAAS-FINANCE) due Tue Dec 22 21:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
@@ -24,7 +23,7 @@ Generated 2026-12-23T12:42:48Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1981 |
 | DAAS-TECH | 24 | 2 | 8 | Thu Dec 24 18:00 PT | 2 | 5 | 931 |
-| DAAS-FINANCE | 20 | 2 | 8 | Thu Dec 24 21:00 PT | 2 | 7 | 1508 |
+| DAAS-FINANCE | 21 | 2 | 7 | Thu Dec 24 21:00 PT | 2 | 7 | 1508 |
 | DAAS-BUSINESS | 27 | 4 | 7 | Sun Dec 27 10:00 PT | 2 | 4 | 459 |
 | MONEY-SYSTEMS | 28 | 3 | 8 | Fri Dec 25 13:00 PT | 2 | 4 | 202 |
 | DAAS-FACTS | 26 | 5 | 8 | Mon Dec 28 01:15 PT | 2 | 4 | 2922 |
@@ -34,6 +33,7 @@ Generated 2026-12-23T12:42:48Z (deterministic, from omega-ledger). Verified publ
 - Tue Dec 22 13:15 PT DAAS-FACTS FAC-20261212-002: https://www.youtube.com/watch?v=u-MdtTL-pac
 - Tue Dec 22 15:00 PT DAAS-LUXURY LUX-20261209-001: https://www.youtube.com/watch?v=gcpUq26dbP8
 - Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001: https://www.youtube.com/watch?v=N2QFK-fJlOY
+- Tue Dec 22 21:00 PT DAAS-FINANCE FIN-20261212-002: https://www.youtube.com/watch?v=SBY-lV0vRms
 - Tue Dec 22 22:15 PT DAAS-BUSINESS BIZ-20261212-001: https://www.youtube.com/watch?v=hbj3vZFEfrQ
 
 ## Next 24 h
