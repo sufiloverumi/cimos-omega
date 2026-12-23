@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T20:45:25Z (deterministic, from omega-ledger). Verified publications to date: **149**.
+Generated 2026-12-23T20:45:54Z (deterministic, from omega-ledger). Verified publications to date: **150**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -15,7 +15,7 @@ Generated 2026-12-23T20:45:25Z (deterministic, from omega-ledger). Verified publ
 | DAAS-TECH | 24 | 4 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 931 |
 | DAAS-FINANCE | 21 | 2 | 6 | Thu Dec 24 21:00 PT | 2 | 7 | 1510 |
 | DAAS-BUSINESS | 27 | 6 | 7 | Tue Dec 29 10:30 PT | 2 | 4 | 459 |
-| MONEY-SYSTEMS | 28 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 203 |
+| MONEY-SYSTEMS | 29 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 203 |
 | DAAS-FACTS | 26 | 6 | 8 | Tue Dec 29 01:30 PT | 2 | 2 | 2920 |
 
 ## Published in the last 24 h
@@ -24,6 +24,7 @@ Generated 2026-12-23T20:45:25Z (deterministic, from omega-ledger). Verified publ
 - Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001: https://www.youtube.com/watch?v=N2QFK-fJlOY
 - Tue Dec 22 21:00 PT DAAS-FINANCE FIN-20261212-002: https://www.youtube.com/watch?v=SBY-lV0vRms
 - Tue Dec 22 22:15 PT DAAS-BUSINESS BIZ-20261212-001: https://www.youtube.com/watch?v=hbj3vZFEfrQ
+- Wed Dec 23 12:30 PT MONEY-SYSTEMS MON-20261212-003: https://www.youtube.com/watch?v=9w4Pq766PP8
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
@@ -34,7 +35,6 @@ Generated 2026-12-23T20:45:25Z (deterministic, from omega-ledger). Verified publ
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
-- awaiting confirmation (due within 2 h): MON-20261212-003
 
 ## Next 24 h
 - Wed Dec 23 13:30 PT DAAS-FACTS FAC-20261212-004
