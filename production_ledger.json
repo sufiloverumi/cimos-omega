@@ -1138,15 +1138,11 @@
       "run_id": "51409036176"
     },
     "MON-20261213-002": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SNR_DB=15.2']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:44:32Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "MON-20261214-001": {
       "at": "2026-12-22T02:24:56Z",
@@ -8976,6 +8972,30 @@
       "stage": "DELIVERED",
       "title": "Balance Transfer Rules: The 6-Month Minimum and Its Catch",
       "verified_sha256": "5aed9b25607f0a92d5022b50a6fcb6ec57eeb75b1a9c964643952be094e8d822"
+    },
+    "MON-20261213-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:44:28.242408+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "b161b98f2f70cf82d1c79cc71bcfa67f4bb3ea530c6c42844d1d391a2302231d",
+      "bytes": 10449168,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:44:32Z",
+      "description": "Debt collector calls are capped: under the CFPB's Debt Collection Rule, effective November 30, 2021, a collector is presumed to break the law by calling about one debt more than seven times in seven days, or within seven days after a phone conversation about it. Voicemails count; texts and emails don't. Calls before 8 a.m. or after 9 p.m. are generally off limits. Sources: CFPB Ask CFPB; CFPB blog; 12 CFR 1006.14. Question for you: has a collector ever called you more than seven times in a week? Education only.\n\n#TheMoneySystems #DebtCollection #ConsumerRights #Shorts",
+      "duration_s": 51.7,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261213-002/b161b98f2f70/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261213-002/b161b98f2f70/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Debt Collector Calls: The 7-in-7 Rule Explained",
+      "verified_sha256": "b161b98f2f70cf82d1c79cc71bcfa67f4bb3ea530c6c42844d1d391a2302231d"
     },
     "MON-20261222-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",
