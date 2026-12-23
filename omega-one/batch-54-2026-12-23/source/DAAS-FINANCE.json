@@ -1,0 +1,172 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "IRA Rollover Rule: 60 Days, and Only One a Year",
+      "title_candidates": [
+        "IRA Rollover Rule: 60 Days, and Only One a Year",
+        "IRA Rollover Rules: The Limit the IRS Can't Waive",
+        "One IRA Rollover per Year: What Counts and What Doesn't",
+        "IRA Rollover vs Direct Transfer: Why the Method Matters"
+      ],
+      "script": "The IRS can waive a missed 60-day rollover deadline, but never the one-rollover-per-year rule. You have 60 days from receiving an IRA distribution to roll it over. Since 2015, you get only one rollover between IRAs in any 12-month period, across all your IRAs, Roth, SEP and SIMPLE included. A second is taxable income, may face the 10% early withdrawal tax, and left in an IRA, can be an excess contribution taxed 6% yearly. What doesn't count? Trustee-to-trustee transfers, Roth conversions, and rollovers to or from employer plans. Plan payouts sent to you face 20% withholding you must replace from other funds. The IRS says direct rollovers are generally to your advantage. This is education, not advice. So move money directly, and the once-a-year rollover rule never applies. Follow DAAS Finance for retirement account rules with sources.",
+      "scenes": [
+        {
+          "text": "Missed 60 days? Waivable. This rule? Never",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "60-day deadline",
+              "points": [
+                "IRS may waive"
+              ]
+            },
+            "right": {
+              "title": "One rollover per year",
+              "points": [
+                "IRS can't waive"
+              ]
+            }
+          }
+        },
+        {
+          "text": "60 days to roll it over",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Day 0: IRA distribution received",
+              "Day 60: rollover deadline"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "One rollover per 12 months",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "All your IRAs counted together",
+              "Traditional and Roth",
+              "SEP and SIMPLE"
+            ]
+          }
+        },
+        {
+          "text": "A second one costs you",
+          "visual_intent": "consequences",
+          "visual": {
+            "kind": "bars",
+            "title": "Possible costs of a second rollover",
+            "items": [
+              [
+                "Early withdrawal tax",
+                10
+              ],
+              [
+                "Excess contribution tax, yearly",
+                6
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "These don't count",
+          "visual_intent": "exceptions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Trustee-to-trustee transfers",
+              "Roth conversions",
+              "To or from employer plans"
+            ]
+          }
+        },
+        {
+          "text": "Plan payout to you: 20% withheld",
+          "visual_intent": "withholding trap",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Paid to you",
+              "points": [
+                "20% withheld, replace it"
+              ]
+            },
+            "right": {
+              "title": "Direct rollover",
+              "points": [
+                "No withholding"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Move it directly",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Ask for a direct rollover",
+              "Or trustee-to-trustee transfer",
+              "No once-a-year limit"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/rollovers-of-retirement-plan-and-ira-distributions",
+          "title": "IRS: Rollovers of retirement plan and IRA distributions (last reviewed May 31, 2026)",
+          "supports": "You have 60 days from the date you receive an IRA or retirement plan distribution to roll it over; beginning after January 1, 2015, you can make only one rollover from an IRA to another (or the same) IRA in any 12-month period, regardless of the number of IRAs you own; the limit applies by aggregating all of an individual's IRAs, including SEP and SIMPLE IRAs as well as traditional and Roth IRAs; the one-per-year limit does not apply to trustee-to-trustee transfers to another IRA, rollovers from traditional IRAs to Roth IRAs (conversions), IRA-to-plan, plan-to-IRA or plan-to-plan rollovers; a second rollover must be included in gross income, you may be subject to the 10% early withdrawal tax, and amounts paid into an IRA may be an excess contribution taxed at 6% per year as long as they remain in the IRA; retirement plan distributions paid to you are subject to mandatory withholding of 20%, even if you intend to roll over later, and you must use other funds to make up for the amount withheld; withholding does not apply if you roll over directly; the IRS may waive the 60-day rollover requirement in certain situations.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://taxmap.irs.gov/taxmap/pubs/p590a-008.htm",
+          "title": "IRS Publication 590-A, Contributions to IRAs: Can You Move Retirement Plan Assets?",
+          "supports": "You generally must make the rollover contribution by the 60th day after the day you receive the distribution; trustee-to-trustee transfers between IRAs aren't limited and conversions aren't limited; the once-a-year limit doesn't apply to eligible rollover distributions from an employer plan; if an eligible rollover distribution is paid directly to you, the payer must withhold 20% of it, and you can make up the amount withheld with funds from other sources; if you decide to roll over any part of a distribution, the direct rollover option will generally be to your advantage; the IRS can waive only the 60-day rollover requirement, for example, the IRS can't waive the IRA one-rollover-per-year rule.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/a-14-32.pdf",
+          "title": "IRS Announcement 2014-32: Application of One-Per-Year Limit on IRA Rollovers",
+          "supports": "The IRS will apply the Bobrow interpretation of section 408(d)(3)(B) (one rollover per year across all of an individual's IRAs) for distributions that occur on or after January 1, 2015; the one-rollover-per-year limitation does not apply to a rollover to or from a qualified plan, nor to trustee-to-trustee transfers; a rollover from a traditional IRA to a Roth IRA (a conversion) is not subject to the limitation.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "IRA rollover rule",
+      "hashtags": [
+        "#DAASFinance",
+        "#RetirementPlanning",
+        "#IRA",
+        "#Shorts"
+      ],
+      "tags": [
+        "IRA rollover rule",
+        "one rollover per year rule",
+        "60-day rollover",
+        "IRA rollover vs transfer",
+        "direct rollover",
+        "20% withholding rollover"
+      ],
+      "description": "IRA rollover rule: you have 60 days to roll over an IRA distribution, and since 2015 only one IRA-to-IRA rollover is allowed in any 12-month period across all your IRAs. The IRS may waive a missed 60-day deadline, but it can't waive the one-rollover-per-year rule. Trustee-to-trustee transfers, Roth conversions and rollovers to or from employer plans don't count; plan payouts sent to you face 20% withholding. Education only, not advice. Sources: IRS rollovers page; IRS Publication 590-A; IRS Announcement 2014-32. Question for you: have you ever moved an IRA by check instead of a direct transfer?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Finance retirement track (seasonal: year-end and new-year job changes and account consolidations in the next 7 days): Finance covers contribution limits, RMDs, Roth conversions and inherited IRAs but not rollovers; most rollover videos give the 60 days without the aggregation across all IRAs, the IRS saying it can't waive the once-a-year rule, or the 20% withholding make-up.",
+      "hypothesis": "A stakes hook (deadline) with a keyword-first number title and a loop ending lifts stayed-to-watch on Finance."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 2,
+      "title": "Accountable Plan: Why Some Reimbursements Become Wages",
+      "title_candidates": [
+        "Accountable Plan: Why Some Reimbursements Become Wages",
+        "Accountable Plan Rules: Reimburse Employees Tax-Free",
+        "Employee Expense Reimbursement: The IRS Accountable Plan",
+        "Accountable Plan vs Nonaccountable Plan: What Changes"
+      ],
+      "script": "Reimburse an employee without an accountable plan, and the IRS treats that money as taxable wages. Under an accountable plan, reimbursements are excluded from wages and not subject to withholding. The plan needs three rules. First, a business connection to the expense. Second, adequate accounting, with receipts, within a reasonable period. Third, the employee returns any excess within a reasonable period. The IRS gives safe harbors. Advances within 30 days of the expense. Accounting within 60 days after it's paid. Excess returned within 120 days. Miss a rule, and it's generally treated as nonaccountable, reported as pay in W-2 box 1. And since 2017, most employees can't deduct unreimbursed work expenses. So write the three rules down, and keep reimbursements out of taxable wages. Follow DAAS Business for expense and payroll rules small employers miss.",
+      "scenes": [
+        {
+          "text": "No plan? Reimbursements become wages",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Accountable plan",
+              "points": [
+                "Excluded from wages"
+              ]
+            },
+            "right": {
+              "title": "No accountable plan",
+              "points": [
+                "Taxable wages"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Excluded from wages, no withholding",
+          "visual_intent": "the benefit",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not wages",
+              "No withholding",
+              "Not in W-2 box 1"
+            ]
+          }
+        },
+        {
+          "text": "Three rules",
+          "visual_intent": "requirements",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Business connection",
+              "Adequate accounting",
+              "Return any excess"
+            ]
+          }
+        },
+        {
+          "text": "IRS safe harbors",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "bars",
+            "title": "Fixed date safe harbors",
+            "items": [
+              [
+                "Advance",
+                30
+              ],
+              [
+                "Account",
+                60
+              ],
+              [
+                "Return excess",
+                120
+              ]
+            ],
+            "unit": "days",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Miss a rule: box 1 wages",
+          "visual_intent": "consequence",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Rule missed",
+              "Nonaccountable plan",
+              "Reported as pay in box 1"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Employees can't deduct it",
+          "visual_intent": "why it matters",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Before 2018",
+              "points": [
+                "Form 2106 for most employees"
+              ]
+            },
+            "right": {
+              "title": "Since 2017 suspension",
+              "points": [
+                "Only listed categories"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Write the three rules down",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Written plan",
+              "Receipts in 60 days",
+              "Excess back in 120 days"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/publications/p463",
+          "title": "IRS Publication 463 (2025), Travel, Gift, and Car Expenses, chapter 6: Accountable Plans",
+          "supports": "To be an accountable plan, the arrangement must include all of these rules: expenses must have a business connection; you must adequately account to your employer within a reasonable period of time; you must return any excess reimbursement or allowance within a reasonable period of time. Safe harbors treated as a reasonable period: you receive an advance within 30 days of the time you have an expense; you adequately account within 60 days after they were paid or incurred; you return any excess reimbursement within 120 days after the expense was paid or incurred; or a periodic statement (at least quarterly) and you comply within 120 days. You adequately account with a record entered at or near the time, along with documentary evidence (such as receipts). Reimbursements that fail to meet all three rules are generally treated as reimbursed under a nonaccountable plan; excess not returned within a reasonable time is treated as paid under a nonaccountable plan. If you meet the three rules, your employer shouldn't include any reimbursements in box 1 of your Form W-2; nonaccountable reimbursements are combined with wages and reported in box 1 of Form W-2; reimbursements under nonaccountable plans are reported as pay. Due to the suspension of miscellaneous itemized deductions subject to the 2% floor, employees who don't fit a listed category may not use Form 2106; the suspension applies to tax years beginning after 2017.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-pdf/p5137.pdf",
+          "title": "IRS Publication 5137 (Rev. 10-2022), Fringe Benefit Guide: Nontaxable Benefits Provided Under an Accountable Plan",
+          "supports": "Three requirements: there is a business connection to the expenditure; there is adequate accounting by the recipient within a reasonable period of time; excess reimbursements or advances are returned within a reasonable period of time. Payments under an accountable plan are excluded from wages and are not subject to withholding, and are not reported on Form W-2. Nonaccountable plan payments are taxable wages subject to all withholding. Fixed date method: the advance must be made within 30 days of when an expense is paid or incurred; the expense must be substantiated within 60 days after it is paid or incurred; any excess must be returned within 120 days after the expense is paid or incurred.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/rr-03-106.pdf",
+          "title": "IRS Revenue Ruling 2003-106 (accountable plan requirements)",
+          "supports": "Cites the three accountable plan elements: business connection, substantiation, and return of excess; amounts paid under an accountable plan are excluded from the employee's gross income and are exempt from the withholding and payment of employment taxes; if an arrangement does not satisfy one or more of these requirements, amounts are subject to withholding and payment of employment taxes; an expense substantiated within 60 days after it is paid or incurred is treated as substantiated within a reasonable period.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "accountable plan",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Payroll",
+        "#Shorts"
+      ],
+      "tags": [
+        "accountable plan",
+        "accountable plan rules",
+        "employee expense reimbursement",
+        "nonaccountable plan",
+        "tax-free reimbursement",
+        "IRS Publication 463"
+      ],
+      "description": "Accountable plan rules: under an IRS accountable plan, employee expense reimbursements are excluded from wages and not subject to withholding. The plan needs a business connection, adequate accounting within a reasonable period, and return of any excess. IRS safe harbors: advances within 30 days, accounting within 60 days, excess returned within 120 days. Miss a rule and the payment is generally treated as nonaccountable and reported as pay in box 1 of Form W-2. Sources: IRS Publication 463 (2025), chapter 6; IRS Publication 5137; Rev. Rul. 2003-106. Question for you: does your business have a written reimbursement policy?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Business payroll track (seasonal: year-end expense reports and new-year payroll setup in the next 7 days): Business covers meals, mileage, gifts, home office and payroll forms but no reimbursement plan; most accountable-plan videos skip the IRS 30/60/120-day safe harbors and that a missed rule turns the payment into box 1 wages.",
+      "hypothesis": "A contrast stake hook with a keyword-first payoff title and a loop ending lifts stayed-to-watch on Business."
+    }
+  ]
+}
