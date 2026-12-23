@@ -221,7 +221,7 @@ ITEMS = {
   "description": "Holiday job scams: job scam losses reported to the FTC jumped from $90 million to $501 million between 2020 and 2024, and fake seasonal ads now borrow well-known company names. The text, the fake check, the task scam, and the FTC rule: never pay to get paid or to get a job. Sources: FTC Consumer Advice and Consumer Alerts; Denver7; Security Boulevard. Question for you: have you ever received a job offer text you never applied for?",
   "factors": [82, 78, 72, 80, 74, 74, 80], "rationale": "Seasonal research priority (FTC alerts Dec 10 and 14); Tech has covered delivery, gift-card and QR scams but not job scams, and most coverage repeats red flags without the FTC's $90 million to $501 million loss trend or how the fake-check step works.",
   "hypothesis": "A stakes hook with a hard dollar trend drives stayed-to-watch on Tech scam Shorts."},
- {"n": 2, "title": "Voice Cloning Scams: Hang Up and Call Back",
+ {"n": 2, "title": "Voice Cloning Scam Warning: Hang Up and Call Back",
   "title_candidates": ["Voice Cloning Scams: Hang Up and Call Back",
                        "Voice Cloning Scam Calls Sound Like Family",
                        "AI Voice Cloning Scams: How to Check the Call",

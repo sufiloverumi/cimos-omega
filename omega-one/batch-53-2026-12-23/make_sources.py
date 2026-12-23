@@ -71,7 +71,7 @@ ITEMS = {
   "description": "Klarna buyer protection: Klarna will pay $16 million to settle FTC allegations that it advertised buyer protection as always included while excluding services and event purchases such as concert tickets, flights and accommodations, plus One-Time Card purchases. The FTC says exclusions were buried behind hyperlinks and nested menus; these are FTC allegations, and the order bars misleading claims about refunds and dispute rights. Sources: FTC press release (Dec. 15, 2026); FTC consumer alert (Dec. 16, 2026). Question for you: do you check a pay-later app's exclusions before buying tickets?",
   "factors": [80, 76, 70, 80, 82, 72, 78], "rationale": "Tech 2026-12-22 research queue (GROWTH_MODE section 7): the FTC's Dec. 15-16 Klarna order is new and lands in holiday ticket and travel season; Tech covers scams but no pay-later app, and most coverage reports the $16 million without naming which purchases the FTC says were excluded.",
   "hypothesis": "A number-first stake hook with a keyword-first settlement title lifts stayed-to-watch on Tech."},
- {"n": 3, "title": "iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
+ {"n": 3, "title": "iPhone Trade-In: Never Delete Your Photos by Hand",
   "title_candidates": ["iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
                        "iPhone Trade-In Checklist: Sign Out, Then Erase",
                        "Trading In Your iPhone? Do These Steps in Order",

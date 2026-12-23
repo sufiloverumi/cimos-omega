@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 from . import ops_state, render_request
 from . import public_metrics as pm
 from . import publish_ledger as pl
+from .title_style import plain
 
 PT = ZoneInfo("America/Los_Angeles")
 OVERDUE_H = 2
@@ -41,10 +42,10 @@ def already_public(items: list[dict], released: dict, publish: dict, analytics: 
     held = {i.get("youtube_video_id") for i in publish.get("items", {}).values() if i.get("youtube_video_id")}
     out: dict[str, str] = {}
     for i in items:
-        title, due = (released.get(i.get("content_id"), {}).get("title") or "").strip(), _t(i.get("due_at"))
+        title, due = plain(released.get(i.get("content_id"), {}).get("title")), _t(i.get("due_at"))
         hits = [v for v, r in ((analytics or {}).get("videos") or {}).items()
                 if title and due and v not in held and r.get("channel_key") == i["channel_key"]
-                and (r.get("title") or "").strip() == title and (_t(r.get("published")) or due - timedelta(days=1)) >= due]
+                and plain(r.get("title")) == title and (_t(r.get("published")) or due - timedelta(days=1)) >= due]
         if len(hits) == 1:
             out[i["content_id"]] = hits[0]
     return out

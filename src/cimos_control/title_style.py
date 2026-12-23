@@ -1,0 +1,73 @@
+"""Owner rule 2026-12-23: every posted title carries one emoji, every description opens with one, and every new script's
+title and description carry a number, "$", days, "million" or a strong keyword.
+
+The emoji is added when the Buffer post is created, so approved videos waiting in stock are covered without changing
+their approved record. It is picked from the title's own words, else from the channel's set by a hash of the title.
+Numbers and claims are never added here: packaging_score still blocks a figure or power word the script does not support.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u231A-\u23FF\u2B50]")
+_MARKS = re.compile(EMOJI.pattern[:-1] + "\uFE0F\u200D]")
+TITLE_MAX = 100          # YouTube's limit
+TOPICS = (
+    (r"scams?|fraud\w*|warning|mistakes?|never|don'?t", "⚠️"), (r"mortgage\w*|house|home|rent\w*|closing", "🏠"),
+    (r"ira|roth|401\(?k\)?|retire\w*|529|hsa|rmds?", "🏦"), (r"deadline|due|days?|late|hours?", "⏰"),
+    (r"champagne|wine|brut", "🍾"), (r"tequila|whisky|whiskey|cognac", "🥃"), (r"beef|ham|iberico", "🥩"),
+    (r"cheese|parmigiano\w*", "🧀"), (r"panettone|cake|chocolate", "🍰"), (r"watch\w*|chronomet\w*|clocks?", "⌚"),
+    (r"diamonds?|gems?|gold|jewel\w*|pearls?", "💎"), (r"couture|fashion|silk|leather|cashmere", "👗"),
+    (r"moon|supermoon|eclipse", "🌕"), (r"stars?|meteors?|planets?|galaxy|space|nasa", "🌠"),
+    (r"ocean|sea|water|rain|snow|ice", "🌊"), (r"earth|earthquakes?|volcano\w*", "🌍"),
+    (r"phones?|iphone|android", "📱"), (r"tv|hdmi|movies?", "📺"), (r"wi-?fi|router", "📶"),
+    (r"passwords?|passkeys?|privacy|security|hack\w*", "🔐"), (r"ai|chatgpt|voice", "🤖"),
+    (r"tax\w*|irs|deductions?|1099\S*|w-2|form", "🧾"), (r"credit|debt|loans?|bank\w*|payment\w*", "💳"),
+    (r"\w*\$\w*|money|income|gift\w*|sav\w*|cash|costs?|price\w*", "💰"),
+)
+DEFAULTS = {"DAAS-FINANCE": ("💰", "📈", "🏦"), "MONEY-SYSTEMS": ("💵", "💡", "📊"), "DAAS-BUSINESS": ("💼", "📊", "🚀"),
+            "DAAS-TECH": ("💡", "⚡", "🔍"), "DAAS-LUXURY": ("✨", "👑", "💎"), "DAAS-FACTS": ("🤯", "🔍", "😮")}
+HOOK = re.compile(
+    r"\d|[$%]|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|millions?|billions?"
+    r"|days?|weeks?|months?|years?|hours?|minutes?|deadline|free|secret|hidden|never|always|stop|truth|myth|mistakes?"
+    r"|warning|surprising|scams?|penalt\w+|limit)\b", re.I)
+RULE_FROM = "20261224"     # ids dated before the rule are not failed by it
+
+
+def pick(title: str, channel_key: str) -> str:
+    if "$" in title:
+        return "💰"
+    for rx, emoji in TOPICS:
+        if re.search(rf"(?<!\w)(?:{rx})(?!\w)", title, re.I):
+            return emoji
+    options = DEFAULTS.get(channel_key, ("✨",))
+    return options[int(hashlib.sha256(title.encode()).hexdigest(), 16) % len(options)]
+
+
+def styled_title(title: str, channel_key: str) -> str:
+    if EMOJI.search(title):
+        return title
+    emoji = pick(title, channel_key)
+    return f"{title} {emoji}" if len(title) + len(emoji) + 1 <= TITLE_MAX else title
+
+
+def styled_description(description: str, title: str, channel_key: str) -> str:
+    return description if not description or EMOJI.search(description[:125]) else f"{pick(title, channel_key)} {description}"
+
+
+def plain(text: str | None) -> str:
+    """The text without emoji, for matching a public title with the approved one."""
+    return re.sub(r"\s+", " ", _MARKS.sub("", text or "")).strip()
+
+
+def rule_problems(job: dict) -> list[str]:
+    m = re.match(r"[A-Z]+-(\d{8})-", job.get("content_id", ""))
+    if not m or m.group(1) < RULE_FROM:
+        return []
+    out = []
+    if not HOOK.search(plain(job.get("title"))):
+        out.append("TITLE_NO_VIRAL_HOOK (owner rule: a true $ amount, number, days, million, or a strong keyword in every title)")
+    if not HOOK.search(plain(job.get("description"))[:125]):
+        out.append("DESC_NO_VIRAL_HOOK (owner rule: the same in the first 125 characters of every description)")
+    return out
