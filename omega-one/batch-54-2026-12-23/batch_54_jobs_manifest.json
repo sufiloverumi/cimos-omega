@@ -1,0 +1,33 @@
+{
+  "batch": "daas_batch_54X",
+  "created": "2026-12-23",
+  "source_manifest": "original Claude scripts in omega-one/batch-54-2026-12-23/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261223-002",
+      "draft_id": "claude-batch54-biz-20261223-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Accountable Plan: Why Some Reimbursements Become Wages",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "6e4800fec0b58ac2fe85c240415fa7f47d9b3e42a9cd9d798a89b9a9a69f1cf4",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261223-001",
+      "draft_id": "claude-batch54-fin-20261223-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "IRA Rollover Rule: 60 Days, and Only One a Year",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "c7f4bab02072837d8cfe14d139d91615020a2e64d0ebfd3635b71511cbac7301",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
