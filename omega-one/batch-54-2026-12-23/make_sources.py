@@ -48,7 +48,7 @@ def tl(*events):
 
 ITEMS = {
 "DAAS-BUSINESS": [
- {"n": 2, "title": "Accountable Plan: 3 Rules That Keep Reimbursements Tax-Free",
+ {"n": 2, "title": "Accountable Plan: Break These 3 Rules and It's Wages",
   "title_candidates": ["Accountable Plan: Why Some Reimbursements Become Wages",
                        "Accountable Plan Rules: Reimburse Employees Tax-Free",
                        "Employee Expense Reimbursement: The IRS Accountable Plan",
@@ -83,7 +83,7 @@ ITEMS = {
   "factors": [80, 74, 72, 78, 82, 70, 78], "rationale": "Business payroll track (seasonal: year-end expense reports and new-year payroll setup in the next 7 days): Business covers meals, mileage, gifts, home office and payroll forms but no reimbursement plan; most accountable-plan videos skip the IRS 30/60/120-day safe harbors and that a missed rule turns the payment into box 1 wages.",
   "hypothesis": "A contrast stake hook with a keyword-first payoff title and a loop ending lifts stayed-to-watch on Business."}],
 "DAAS-FINANCE": [
- {"n": 1, "title": "IRA Rollover Rule: 60 Days, and Only One a Year",
+ {"n": 1, "title": "The IRS Can Never Waive This IRA Rollover Rule",
   "title_candidates": ["IRA Rollover Rule: 60 Days, and Only One a Year",
                        "IRA Rollover Rules: The Limit the IRS Can't Waive",
                        "One IRA Rollover per Year: What Counts and What Doesn't",

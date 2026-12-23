@@ -104,7 +104,7 @@ ITEMS = {
   "factors": [80, 82, 74, 74, 80, 70, 86], "rationale": "Backlog-adjacent security gap (eSIM/SIM): most Shorts dramatize hacks; ours explains the carrier con step with the FCC's own wording.",
   "hypothesis": "A statement hook about a hidden risk holds viewers as well as question hooks on Tech."}],
 "DAAS-FINANCE": [
- {"n": 1, "title": "How Much Can You Put in a 401(k) in 2027?",
+ {"n": 1, "title": "How Much Can You Put in a 401(k) in 2027? $25,500",
   "title_candidates": ["2027 401(k) Limit Rises to $25,500, Plus Catch-Ups", "401(k) Limit 2027: $25,500, IRA Stays $7,500",
                        "New 401(k) Limits for 2027 Explained", "How Much Can You Put in a 401(k) in 2027?"],
   "script": "In 2027, you can put up to $25,500 into a 401(k), $1,000 more than in 2026. The IRS announced the new limits in November. If you are 50 or older, the regular catch-up rises to $8,500, up from $8,000, so the total can reach $34,000. Between ages 60 and 63, a higher catch-up applies: $11,750 instead of $8,500. Individual Retirement Accounts stay the same. The IRA limit remains $7,500, and the IRA catch-up for people 50 and older remains $1,100. The same deferral limit covers 403(b) plans, most 457 plans and the federal Thrift Savings Plan. These are ceilings, not targets, and your plan's own rules still apply. This is education, not investment advice. Which of these limits matters most for you next year? Follow DAAS Finance for more retirement rules explained.",

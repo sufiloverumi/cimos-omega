@@ -55,3 +55,22 @@ def test_lint_cli_fails_a_new_batch_without_a_hook(tmp_path):
            "description": "Real panettone uses butter.", "script": "Real panettone uses butter by law."}
     (tmp_path / "LUX-20261224-001.json").write_text(json.dumps(job))
     assert g.main(["lint", str(tmp_path)]) == 1
+
+
+@pytest.mark.parametrize("title,frame", [
+    ("HSA Limits 2027: $4,500 Alone vs $9,000 for Family", "contrast"), ("Never Delete Photos Before an iPhone Trade-In", "stakes"),
+    ("The Real Reason a Ball Drops on New Year's Eve", "curiosity"), ("Klarna to Pay $16 Million Over Buyer Protection", "number"),
+    ("Panettone Labels", "none")])
+def test_title_frames(title, frame):
+    assert ts.title_frame(title) == frame
+    assert g.features(title, None, "DAAS-TECH")["title_frame"] == frame
+
+
+def test_late_hooks_and_invented_first_person_stories_fail_new_scripts():
+    job = {"content_id": "FIN-20261224-001", "description": "The limit is $7,500."}
+    names = lambda t: [p.split()[0] for p in ts.rule_problems({**job, "title": t})]
+    assert names("Retirement Account Contribution Rules: $7,500") == ["TITLE_NO_VIRAL_HOOK_EARLY"]
+    for t in ("How I Saved $10,000 in 30 Days", "I Tried 7 Budgets", "My $200K Mistake"):
+        assert names(t) == ["TITLE_FAKE_FIRST_PERSON"]
+    for t in ("Series I Bonds: 1 Rule", "World War I Ended at 11 A.M.", "Your IRA Limit Is $7,500", "Stop: Never Call the Number on a Pop-Up"):
+        assert names(t) == []

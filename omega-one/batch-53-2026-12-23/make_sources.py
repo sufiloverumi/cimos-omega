@@ -49,7 +49,7 @@ def tl(*events):
 
 ITEMS = {
 "DAAS-TECH": [
- {"n": 2, "title": "Klarna Buyer Protection: The $16 Million FTC Settlement",
+ {"n": 2, "title": "Klarna to Pay $16 Million Over Buyer Protection",
   "title_candidates": ["Klarna Buyer Protection: The $16 Million FTC Settlement",
                        "Klarna Buyer Protection Wasn't Always Included, FTC Says",
                        "Buy Now Pay Later Buyer Protection: What Klarna Left Out",
@@ -71,7 +71,7 @@ ITEMS = {
   "description": "Klarna buyer protection: Klarna will pay $16 million to settle FTC allegations that it advertised buyer protection as always included while excluding services and event purchases such as concert tickets, flights and accommodations, plus One-Time Card purchases. The FTC says exclusions were buried behind hyperlinks and nested menus; these are FTC allegations, and the order bars misleading claims about refunds and dispute rights. Sources: FTC press release (Dec. 15, 2026); FTC consumer alert (Dec. 16, 2026). Question for you: do you check a pay-later app's exclusions before buying tickets?",
   "factors": [80, 76, 70, 80, 82, 72, 78], "rationale": "Tech 2026-12-22 research queue (GROWTH_MODE section 7): the FTC's Dec. 15-16 Klarna order is new and lands in holiday ticket and travel season; Tech covers scams but no pay-later app, and most coverage reports the $16 million without naming which purchases the FTC says were excluded.",
   "hypothesis": "A number-first stake hook with a keyword-first settlement title lifts stayed-to-watch on Tech."},
- {"n": 3, "title": "iPhone Trade-In: Never Delete Your Photos by Hand",
+ {"n": 3, "title": "Never Delete Photos Before an iPhone Trade-In",
   "title_candidates": ["iPhone Trade-In: Why You Shouldn't Delete Photos by Hand",
                        "iPhone Trade-In Checklist: Sign Out, Then Erase",
                        "Trading In Your iPhone? Do These Steps in Order",
@@ -96,7 +96,7 @@ ITEMS = {
   "factors": [82, 74, 72, 78, 84, 70, 80], "rationale": "Seasonal (post-holiday phone upgrades, next 7 days): Tech covers passkeys, batteries and scams but no device hand-off; most trade-in videos say 'just factory reset' and skip Apple's warning that hand-deleting while signed in removes items from iCloud, and the FTC's trusted-device step.",
   "hypothesis": "A mistake-warning hook with a keyword-first 'why' title and a loop ending lifts stayed-to-watch on Tech in upgrade season."}],
 "MONEY-SYSTEMS": [
- {"n": 1, "title": "Mortgage Rate Lock Explained: 30, 45 or 60 Days",
+ {"n": 1, "title": "Your 30-Day Mortgage Rate Lock Can Run Out Before Closing",
   "title_candidates": ["Mortgage Rate Lock: What Happens if It Expires",
                        "Mortgage Rate Lock Explained: 30, 45 or 60 Days",
                        "Rate Lock on Your Loan Estimate: Where to Check",

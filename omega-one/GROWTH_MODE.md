@@ -54,6 +54,14 @@ per video: 12. The limit is audience, not publishing capacity.
   them. The figure or word must be true to the script: `NUMBER_NOT_IN_SCRIPT` and `POWER_WORD_UNSUPPORTED` still block.
 - **Mandatory: one emoji in every title and at the start of every description.** `title_style` adds it when the post is created, so
   write titles without one (at most 60 characters). A title with its own fitting emoji is kept as written; never more than one.
+- **Title frameworks (owner approved 2026-12-23).** Write each title in one of these, with the hook in the first 30 characters:
+  - *Contrast:* two real figures or a flipped belief ("HSA Limits 2027: $4,500 Alone vs $9,000 for Family").
+  - *Stakes or warning:* what goes wrong, or "never/stop/don't" ("Never Delete Photos Before an iPhone Trade-In").
+  - *Curiosity:* open a question the video answers ("The Real Reason a Ball Drops on New Year's Eve").
+  - *Number first:* the figure is the story ("Klarna to Pay $16 Million Over Buyer Protection").
+  Keep the search keyword in the first 40 characters. Start from the stake or the figure, never from a dry label ("X Explained", "X Rules").
+  Never write first-person stories ("How I made...", "I tried... for 30 days"): the narrator is AI (`TITLE_FAKE_FIRST_PERSON`).
+  No framework in more than half a batch (`TITLE_FRAME_MONOCULTURE`); the growth report compares views per `title_frame`.
 - No hook type, title style or CTA line in more than half the batch.
 - Editorial requires the channel follow line ("Follow <channel>"). Make it specific ("Follow DAAS Facts for the science behind
   the season"), never the bare "Follow X for more."; no ending in more than half the batch.

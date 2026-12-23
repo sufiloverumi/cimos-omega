@@ -60,7 +60,7 @@ S_FTC_TS = s("https://www.consumer.ftc.gov/articles/0346-tech-support-scams", "F
 
 ITEMS = {
 "MONEY-SYSTEMS": [
- {"n": 3, "title": "Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
+ {"n": 3, "title": "Earn $6,000, Pay $2,000 in Debt? Your DTI Is 33%",
   "title_candidates": ["Debt-to-Income Ratio: Why $2,000 on $6,000 Is 33%",
                        "Debt-to-Income Ratio Explained With One CFPB Example",
                        "DTI Ratio: The 36% Guideline and the 43% Ceiling",
@@ -84,7 +84,7 @@ ITEMS = {
   "description": "Debt-to-income ratio in one example: $2,000 of monthly debt payments on $6,000 of gross monthly income is a 33% DTI (CFPB). The CFPB's planning tool suggests 36% or less for homeowners, mortgage included (some lenders go to 43% or higher), and 15-20% or less for renters, rent excluded. Education only. Sources: CFPB Ask CFPB; CFPB Your Money, Your Goals DTI tool. Question for you: what does your own DTI come to?",
   "factors": [80, 76, 72, 78, 80, 72, 80], "rationale": "Loan-approval math is core Money Systems cash-flow content; no batch covers DTI, and most explainers quote 43% as a law without the CFPB's own worked example or the separate homeowner and renter guides.",
   "hypothesis": "A two-number worked-example hook ($2,000 on $6,000) with the payoff number in sentence one lifts stayed-to-watch on Money Systems."},
- {"n": 4, "title": "Closing Disclosure: The 3-Business-Day Mortgage Rule",
+ {"n": 4, "title": "No Closing Disclosure 3 Business Days Out? Don't Close",
   "title_candidates": ["Closing Disclosure Late? Don't Close Your Mortgage Yet",
                        "Loan Estimate and Closing Disclosure Timing",
                        "Closing Disclosure Rules: Two Forms, Two Deadlines",
@@ -104,7 +104,7 @@ ITEMS = {
   "factors": [78, 74, 70, 78, 78, 72, 80], "rationale": "Closing costs are the biggest one-time cash event in real-estate math; no MON script covers the two TRID deadlines, and most home-buying Shorts mention only the Closing Disclosure, not the paired Loan Estimate clock or what to do when it is late.",
   "hypothesis": "A stakes hook (two forms, a deadline) with a question title and a loop ending holds viewers on Money Systems."}],
 "DAAS-FACTS": [
- {"n": 3, "title": "Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
+ {"n": 3, "title": "100 Meteors an Hour: Miss the Quadrantids, Wait a Year",
   "title_candidates": ["Quadrantid Meteor Shower 2027: 100 an Hour, Brief Peak",
                        "Quadrantid Meteor Shower 2027: When to Watch",
                        "Quadrantids 2027: The Meteor Shower With a 6-Hour Peak",
@@ -126,7 +126,7 @@ ITEMS = {
   "description": "Quadrantid meteor shower 2027: up to about 100 meteors an hour, but the peak lasts only about 4-6 hours, predicted around 3:30 UTC on January 4 (the evening of January 3 in North America), under a thin crescent Moon. Its parent is asteroid 2003 EH1, and its name comes from a constellation dropped in 1922. Sources: EarthSky; Star Walk. Question for you: will you set an alarm for it?",
   "factors": [82, 78, 74, 76, 80, 74, 78], "rationale": "Seasonal: the first major shower of 2027 peaks within two weeks; no batch covers it, and most posts give a date without the few-hour peak, the asteroid parent or the vanished constellation behind the name.",
   "hypothesis": "A contrast hook (100 an hour, but only hours long) with a number title lifts stayed-to-watch on Facts sky-event Shorts."},
- {"n": 4, "title": "New Year's Eve Ball Drop: It Began With Sailors in 1829",
+ {"n": 4, "title": "The Real Reason a Ball Drops on New Year's Eve",
   "title_candidates": ["Why a Ball Drops on New Year's Eve: Sailors' Clocks",
                        "New Year's Ball Drop: It Began as a Signal for Ships",
                        "The Ball Drop Was a Navy Time Signal First",
@@ -152,7 +152,7 @@ ITEMS = {
   "factors": [80, 80, 72, 74, 78, 74, 76], "rationale": "Seasonal: New Year's Eve falls inside the next 10 days; no batch covers it, and most ball-drop posts start in 1907 and skip the navigation time ball that explains why a falling ball marks a moment at all.",
   "hypothesis": "A plain statement hook with a payoff title and a loop ending tests whether a history reveal holds Facts viewers without a number."}],
 "DAAS-LUXURY": [
- {"n": 3, "title": "Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
+ {"n": 3, "title": "This Champagne Bottle Holds 40 Bottles of Champagne",
   "title_candidates": ["Champagne Bottle Sizes: From 20 cl to a 30-Liter Giant",
                        "Champagne Bottle Sizes Explained: Magnum to Melchizedek",
                        "Champagne Bottle Names: What a Methuselah Holds",
@@ -174,7 +174,7 @@ ITEMS = {
   "description": "Champagne bottle sizes: the Comité Champagne lists 14 formats, from the 20 cl quart to the 30-liter Melchizedek (Midas), about 40 standard bottles. A magnum is 1.5 L, a Jeroboam 3 L, a Methuselah 6 L (8 bottles), a Nebuchadnezzar 15 L. Sources: Comité Champagne bottle-size factsheet; Decanter. Question for you: what's the biggest bottle you've ever opened?",
   "factors": [80, 78, 74, 74, 80, 72, 78], "rationale": "Seasonal: New Year's Eve is Champagne's biggest week; existing Champagne scripts cover sweetness and the name, not formats, and most bottle-size lists mix Bordeaux and Champagne capacities instead of the Comité's official 14.",
   "hypothesis": "A big-number hook (30 liters in one bottle) with a number title lifts stayed-to-watch on Luxury in a seasonal week."},
- {"n": 4, "title": "Kobe Beef Isn't a Breed: The Strict 499.9 kg Limit",
+ {"n": 4, "title": "Kobe Beef Isn't a Breed: Over 499.9 kg and It's Out",
   "title_candidates": ["Kobe Beef Isn't a Breed: Pedigree, Place and Weight",
                        "Kobe Beef Certification: Pedigree, Place and Weight",
                        "Real Kobe Beef: The Rules Behind the Chrysanthemum Stamp",
@@ -275,7 +275,7 @@ ITEMS = {
   "factors": [84, 76, 72, 82, 84, 72, 82], "rationale": "Finance T21 priority 4 (GROWTH_MODE section 7): the mandatory Roth catch-up starts in 2027; existing Finance scripts cover the 401(k) and IRA limits but not this rule, and most posts state the old $145,000 figure or skip that the test uses prior-year wages from the plan's employer.",
   "hypothesis": "A number hook with a question title tests whether a high-earner rule holds Finance viewers in the new-year window."}],
 "DAAS-BUSINESS": [
- {"n": 3, "title": "Social Security Wage Base 2027: Tax Stops at $192,300",
+ {"n": 3, "title": "Social Security Tax Stops at $192,300 in 2027",
   "title_candidates": ["Social Security Wage Base 2027: Tax Stops at $192,300",
                        "Social Security Tax Limit 2027 for Employers",
                        "Social Security Tax Cap 2027: What Employers Must Update",

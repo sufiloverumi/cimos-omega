@@ -74,7 +74,7 @@ ITEMS = {
   "factors": [84, 76, 72, 82, 84, 72, 82], "rationale": "Finance T21 priority 3 (GROWTH_MODE section 7): new-year contribution planning; Finance already covers the 2027 IRA limit and the Roth catch-up, but not the Roth IRA income phase-out, and most posts give only the single range without the 2026 comparison or the fixed $0-$10,000 separate-filer range.",
   "hypothesis": "A hard-cutoff number hook with a keyword-first number title lifts stayed-to-watch on Finance in the new-year window."}],
 "MONEY-SYSTEMS": [
- {"n": 5, "title": "Adjustable-Rate Mortgage Caps Explained With 5/1/5",
+ {"n": 5, "title": "A 5% Adjustable-Rate Mortgage Can Reach 10%",
   "title_candidates": ["Adjustable-Rate Mortgage Caps: How 5% Can Become 10%",
                        "Adjustable-Rate Mortgage Caps Explained With 5/1/5",
                        "ARM Rate Caps: What 5/1/5 Means for Your Payment",

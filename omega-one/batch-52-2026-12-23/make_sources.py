@@ -49,7 +49,7 @@ def tl(*events):
 
 ITEMS = {
 "DAAS-TECH": [
- {"n": 1, "title": "FTC Chairman Scam: He Will Never Ask for Your Money",
+ {"n": 1, "title": "Mail Your Money in a Shoebox? The FTC Chairman Scam",
   "title_candidates": ["FTC Chairman Scam: Told to Mail Money in a Shoebox?",
                        "FTC Chairman Scam: He Will Never Ask for Your Money",
                        "FTC Chairman Impersonation Scam: The Shoebox Trick",
@@ -74,7 +74,7 @@ ITEMS = {
   "factors": [82, 78, 70, 80, 82, 72, 80], "rationale": "Tech 2026-12-22 research queue (GROWTH_MODE section 7): the FTC's Dec. 17 Chairman-impersonation alert is new and seasonal; Tech covers delivery, toll, voice-clone and pop-up scams but no government-impostor call, and most coverage repeats the warning without the FTC's three 'never' rules (withdraw, mail, courier).",
   "hypothesis": "A contrast hook naming a real official and an absurd ask (a shoebox of cash) with a question title lifts stayed-to-watch on Tech."}],
 "DAAS-BUSINESS": [
- {"n": 1, "title": "Form 941 Due February 1, 2027: Or February 10?",
+ {"n": 1, "title": "Form 941: Feb 1 or Feb 10? One Thing Decides",
   "title_candidates": ["Form 941 Deadline: February 10 Only If You Deposited on Time",
                        "Form 941 Due February 1, 2027: Or February 10?",
                        "Form 941 for Q4 2026: The February 10 Rule",
