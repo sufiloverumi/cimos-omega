@@ -896,15 +896,11 @@
       "run_id": "51409036176"
     },
     "LUX-20261212-005": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.688', 'SNR_DB=15.1']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:41:43Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "LUX-20261222-101": {
       "at": "2026-12-22T06:44:41Z",
@@ -8151,6 +8147,30 @@
       "stage": "DELIVERED",
       "title": "Extra Dry vs Brut Champagne: Which One Is Sweeter",
       "verified_sha256": "821964cfc98cd64f7e76b367110805f9637b38e83b068dd2099338f335704109"
+    },
+    "LUX-20261212-005": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:41:35.671717+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "a577e8b46bd0a0ca2fead73888d92ebafdcc66c5d4f141e432ce609a1ac438ef",
+      "bytes": 9497947,
+      "channel_key": "DAAS-LUXURY",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:41:43Z",
+      "description": "Parmigiano Reggiano's fire brand proves a wheel passed its selection exam after at least 12 months of aging. Milk, salt and rennet only, five provinces, the casein plate and dotted rind lettering, and the extra mark from 18 months. Sources: Consorzio del Formaggio Parmigiano Reggiano (FAQ; seals and marks). Question for you: have you ever checked the rind before buying?\n\n#DAASLuxury #ParmigianoReggiano #ItalianFood #Shorts",
+      "duration_s": 51.15,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-005/a577e8b46bd0/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-005/a577e8b46bd0/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Parmigiano Reggiano Fire Brand and What It Proves",
+      "verified_sha256": "a577e8b46bd0a0ca2fead73888d92ebafdcc66c5d4f141e432ce609a1ac438ef"
     },
     "LUX-20261222-101": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",
