@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from cimos_control import local_media
-from cimos_control.spoken import SPELLED, spoken_form
+from cimos_control.spoken import FIRST_TAKE_S, SPELLED, estimate_seconds, spoken_form
 
 
 @pytest.mark.parametrize("written,said", [
@@ -74,3 +74,32 @@ def test_the_narrator_receives_the_spoken_form(tmp_path, monkeypatch):
     monkeypatch.setattr(local_media.subprocess, "run", lambda *a, **k: None)
     local_media.synthesize_voice("The FDIC covers $250,000.", tmp_path / "v.wav", "MONEY-SYSTEMS")
     assert heard == ["The F-D-I-C covers 250,000 dollars."]
+
+
+def _script(content_id):
+    import json
+    root = Path(__file__).resolve().parents[1] / "omega-one"
+    return json.loads(next(root.glob(f"batch-*/jobs/{content_id}.json")).read_text())
+
+
+def test_estimate_matches_measured_narration():
+    # seconds measured with the pinned Kokoro model at speed 0.92, 4.5% added as in the pipeline
+    for cid, measured in (("FAC-20261222-004", 57.9), ("LUX-20261222-004", 53.2), ("TEC-20261223-001", 47.2), ("FIN-20261223-002", 63.8)):
+        assert abs(estimate_seconds(_script(cid)["script"]) - measured) <= 5, cid
+
+
+def test_the_repaired_scripts_now_fit():
+    lo, hi = FIRST_TAKE_S
+    for cid in ("FIN-20261205-001", "FIN-20261208-004", "FIN-20261212-005", "FIN-20261222-002", "FIN-20261222-003", "FIN-20261222-004",
+                "TEC-20261222-002"):
+        assert lo <= estimate_seconds(_script(cid)["script"]) <= hi, cid
+
+
+def test_lint_stops_a_script_that_cannot_fit_from_the_rule_date():
+    from cimos_control.growth import lint_job
+    figures = " ".join(["The range rises to between $158,000 and $173,000 for singles."] * 13)
+    job = {"content_id": "FIN-20261224-001", "title": "t", "script": figures}
+    assert any(w.startswith("NARRATION_TOO_LONG") for w in lint_job(job))
+    assert any(w.startswith("NARRATION_TOO_SHORT") for w in lint_job({**job, "script": "It is a tip. " * 34}))
+    assert not any("NARRATION" in w for w in lint_job({**job, "content_id": "FIN-20261222-001"}))
+    assert not any("NARRATION" in w for w in lint_job({**job, "format": "short_30_45", "script": "It is a tip. " * 20}))

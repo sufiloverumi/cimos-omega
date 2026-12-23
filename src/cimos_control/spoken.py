@@ -90,3 +90,30 @@ def spoken_form(script: str) -> str:
     out = _YEAR.sub(_year, out)
     # "A-A" is read "ay uh"; "AA" is read as two clear letters (F-AA, AA-R-P)
     return _SPELLED.sub(lambda m: "-".join(m[1]).replace("A-A", "AA") + ("'s" if m[2] else ""), out)
+
+
+_ONES = ("", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+         "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen")
+_TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+# Narration length, fitted on 27 scripts synthesized with the pinned Kokoro model at speed 0.92 (2026-12-23), then raised 4.5% to match
+# three measured pipeline runs. Error is about 2 s, at most 5 s.
+_LETTER_S, _PAUSE_S = 0.0753, 0.1273
+# produce_one may change the speed once, within 0.80-1.10, to reach 50-59 s. That rescues a first take of about 45-68 s.
+FIRST_TAKE_S = (46.0, 66.0)
+
+
+def _say(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + _ONES[n % 10]
+    for size, name in ((10**12, "trillion"), (10**9, "billion"), (10**6, "million"), (1000, "thousand"), (100, "hundred")):
+        if n >= size:
+            return _say(n // size) + name + _say(n % size)
+    return ""
+
+
+def estimate_seconds(script: str) -> float:
+    """Expected narration length. A word count cannot see that "$173,000" takes as long to say as six ordinary words."""
+    text = re.sub(r"\d[\d,]*", lambda m: _say(int(m[0].replace(",", ""))) or "zero", spoken_form(script))
+    return round(_LETTER_S * len(re.findall("[A-Za-z]", text)) + _PAUSE_S * len(re.findall("[.?!:,;]", text)), 1)

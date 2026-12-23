@@ -45,6 +45,9 @@ per video: 12. The limit is audience, not publishing capacity.
 
 ## 3. Rules every new batch must meet (enforced by `cimos_control.growth.lint_batch`)
 
+- Narration length is checked, not only words: every script must be estimated at 46-66 s (`spoken.estimate_seconds`; lint
+  `NARRATION_TOO_LONG` / `NARRATION_TOO_SHORT`). Long dollar figures are slow to say: speak the three or four that matter
+  and put the rest on screen.
 - First sentence is the surprising fact, the stake, or the concrete number, at most 20 words; never a bare
   "Why/How/Is…?" question without a number. Scene 1's on-screen text echoes it.
 - Title: keyword first, at most 60 characters, states the payoff or the surprising number; never a 1-4 word label.
