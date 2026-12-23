@@ -200,7 +200,8 @@ def _run(fake, prod, pub=None):
     return op.schedule_pending(prod, pub, REG, deps, lambda led: None, CHANNELS, execute=True), pub
 
 
-def test_finance_hold_keeps_existing_booking_and_allows_other_channels():
+def test_finance_hold_keeps_existing_booking_and_allows_other_channels(monkeypatch):
+    monkeypatch.setattr(bp, "PUBLISHING_HOLDS", frozenset({"DAAS-FINANCE"}))
     fake = FakeBuffer()
     prod = _released("FIN-20261212-001", "FIN-20261212-006", "FAC-20261120-001")
     for cid, row in prod["released"].items():
