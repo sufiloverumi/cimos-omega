@@ -879,15 +879,11 @@
       "run_id": "49046716077"
     },
     "LUX-20261212-002": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.681', 'SNR_DB=15.6']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:39:48Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "LUX-20261212-003": {
       "at": "2026-12-22T02:24:56Z",
@@ -8071,6 +8067,30 @@
       "stage": "DELIVERED",
       "title": "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
       "verified_sha256": "e01efb19ae45165218523e27610c145d2e5d0023e2150f6fe1699e532182a05c"
+    },
+    "LUX-20261212-002": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:39:40.990590+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "923bcab8f3b5723378d6f5bdd9320b870e138c3cde0ac839ab063eaa3d809a06",
+      "bytes": 10452758,
+      "channel_key": "DAAS-LUXURY",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:39:48Z",
+      "description": "Italian panettone has a legal recipe: a 2005 decree sets minimums (Smithsonian reports 20 percent candied fruit, 16 percent butter, 4 percent yolk), butter only and a wild-yeast starter. Sources: Smithsonian Magazine; 9colonne; Alimentarium. Question for you: panettone or pandoro at your holiday table?\n\n#DAASLuxury #Panettone #ItalianFood #Shorts",
+      "duration_s": 55.95,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-002/923bcab8f3b5/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-002/923bcab8f3b5/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Why Real Italian Panettone Must Use Butter",
+      "verified_sha256": "923bcab8f3b5723378d6f5bdd9320b870e138c3cde0ac839ab063eaa3d809a06"
     },
     "LUX-20261222-101": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",

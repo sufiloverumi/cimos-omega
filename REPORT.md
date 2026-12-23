@@ -1,16 +1,8 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T17:41:25Z (deterministic, from omega-ledger). Verified publications to date: **149**.
+Generated 2026-12-23T18:39:49Z (deterministic, from omega-ledger). Verified publications to date: **149**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
-- OVERDUE LUX-20261207-001 (DAAS-LUXURY) due Sat Dec 12 15:00 PT: no YouTube ID after 2 h
-- OVERDUE TEC-20261208-101 (DAAS-TECH) due Sat Dec 12 06:00 PT: no YouTube ID after 2 h
-- OVERDUE LUX-20261207-002 (DAAS-LUXURY) due Fri Dec 11 03:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED MON-20261203-101 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED FIN-20261207-002 (DAAS-FINANCE): BUFFER_STATUS_ERROR
-- OWNER DECISION: QUARANTINED FAC-20261212-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED BIZ-20261203-101 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
@@ -21,12 +13,12 @@ Generated 2026-12-23T17:41:25Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1982 |
-| DAAS-TECH | 24 | 4 | 8 | Sat Dec 26 18:00 PT | 2 | 5 | 931 |
-| DAAS-FINANCE | 21 | 2 | 8 | Thu Dec 24 21:00 PT | 2 | 6 | 1508 |
-| DAAS-BUSINESS | 27 | 4 | 7 | Sun Dec 27 10:00 PT | 2 | 4 | 459 |
-| MONEY-SYSTEMS | 28 | 3 | 8 | Fri Dec 25 13:00 PT | 2 | 4 | 202 |
-| DAAS-FACTS | 26 | 5 | 8 | Mon Dec 28 01:15 PT | 2 | 4 | 2922 |
+| DAAS-LUXURY | 23 | 2 | 6 | Thu Dec 24 15:00 PT | 2 | 4 | 1982 |
+| DAAS-TECH | 24 | 4 | 7 | Sat Dec 26 18:00 PT | 2 | 5 | 931 |
+| DAAS-FINANCE | 21 | 2 | 4 | Thu Dec 24 21:00 PT | 2 | 7 | 1508 |
+| DAAS-BUSINESS | 27 | 4 | 6 | Sun Dec 27 10:00 PT | 2 | 5 | 459 |
+| MONEY-SYSTEMS | 28 | 3 | 7 | Fri Dec 25 13:00 PT | 2 | 4 | 202 |
+| DAAS-FACTS | 26 | 5 | 6 | Mon Dec 28 01:15 PT | 2 | 4 | 2922 |
 
 ## Published in the last 24 h
 - Tue Dec 22 12:15 PT MONEY-SYSTEMS MON-20261212-004: https://www.youtube.com/watch?v=WMW3WAqg7Rw
@@ -35,6 +27,16 @@ Generated 2026-12-23T17:41:25Z (deterministic, from omega-ledger). Verified publ
 - Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001: https://www.youtube.com/watch?v=N2QFK-fJlOY
 - Tue Dec 22 21:00 PT DAAS-FINANCE FIN-20261212-002: https://www.youtube.com/watch?v=SBY-lV0vRms
 - Tue Dec 22 22:15 PT DAAS-BUSINESS BIZ-20261212-001: https://www.youtube.com/watch?v=hbj3vZFEfrQ
+
+## Already public (old Buffer failures later posted another way; never re-post)
+- FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
+- LUX-20261207-001: https://www.youtube.com/watch?v=x_78f-d76Oo
+- TEC-20261208-101: https://www.youtube.com/watch?v=szmDALomGvY
+- LUX-20261207-002: https://www.youtube.com/watch?v=rvEmzzhgzLk
+- MON-20261203-101: https://www.youtube.com/watch?v=5Ucl1AduREk
+- FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
+- FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
+- BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
 
 ## Next 24 h
 - Wed Dec 23 12:30 PT MONEY-SYSTEMS MON-20261212-003
