@@ -199,3 +199,10 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
   unchanged (pilot, GA 2027). community_api NOT_AVAILABLE, api_docs alert false.
 - Website still UNREACHABLE (same TLS error, 14 days): owner reminded once (T18).
 - T28 (L3 long-form) due today, not delivered: blocked by T26 and T29, not by minutes.
+
+## 2026-12-23 12:45 UTC (Claude scheduled operations run)
+- Ops gap: no ops run from 05:57Z to 12:38Z, none queued; pushed O-20261223-002 reconcile, run 51334511163 succeeded. Verified publications 148 (5 in the last 24 h, latest BIZ-20261212-001 hbj3vZFEfrQ).
+- Inventory 48/48, scripts 24/24 (writer batches 52 and 53 merged, PRs #216, #217). Heartbeat, writer and responder last runs SUCCEEDED; 0 coordination messages open for claude.
+- Isolated QA failure: TEC-20261222-002 FAILED_QA in render run 51227672643 (narration 44.5 s, render 50.0 s; the QA reason is only in the run summary/artifact, which this sandbox cannot download). Not retried; other TEC items rendered in run 51280166930. Diagnose only if it fails again.
+- FIN-20261212-002 shows OVERDUE (due Dec 22 21:00 PT): it is one of the three Finance videos the owner cleared for the Zapier backup upload on Dec 22 (Daily slot fill task verifies it). Not re-posted.
+- Minutes forecast: 2,457 of the 3,000 OMEGA_RENDER_MONTHLY_MINUTES cap used by Dec 23 (about 107/day), so render admission likely stops around Dec 27-28 until Jan 1; 48 ready videos cover about 4 days. Owner decision already on record (T33); the Daily slot fill task reports it.
