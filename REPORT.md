@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T18:46:19Z (deterministic, from omega-ledger). Verified publications to date: **149**.
+Generated 2026-12-23T18:46:20Z (deterministic, from omega-ledger). Verified publications to date: **149**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -17,7 +17,7 @@ Generated 2026-12-23T18:46:19Z (deterministic, from omega-ledger). Verified publ
 | DAAS-TECH | 24 | 4 | 7 | Sat Dec 26 18:00 PT | 2 | 5 | 931 |
 | DAAS-FINANCE | 21 | 2 | 4 | Thu Dec 24 21:00 PT | 2 | 7 | 1508 |
 | DAAS-BUSINESS | 27 | 5 | 6 | Mon Dec 28 10:15 PT | 2 | 5 | 459 |
-| MONEY-SYSTEMS | 28 | 3 | 7 | Fri Dec 25 13:00 PT | 2 | 4 | 202 |
+| MONEY-SYSTEMS | 28 | 3 | 6 | Fri Dec 25 13:00 PT | 2 | 4 | 202 |
 | DAAS-FACTS | 26 | 5 | 6 | Mon Dec 28 01:15 PT | 2 | 4 | 2922 |
 
 ## Published in the last 24 h
