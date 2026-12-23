@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T12:42:42Z (deterministic, from omega-ledger). Verified publications to date: **148**.
+Generated 2026-12-23T12:42:48Z (deterministic, from omega-ledger). Verified publications to date: **148**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261208-002 (DAAS-FINANCE) due Sat Dec 12 21:00 PT: no YouTube ID after 2 h
@@ -18,22 +18,16 @@ Generated 2026-12-23T12:42:42Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-BUSINESS: 2 free in next 48 h
 - EMPTY SLOTS MONEY-SYSTEMS: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
-- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-FACTS: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
-- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1960 |
-| DAAS-TECH | 24 | 2 | 8 | Thu Dec 24 18:00 PT | 2 | 5 | 915 |
-| DAAS-FINANCE | 20 | 2 | 8 | Thu Dec 24 21:00 PT | 2 | 7 | 1502 |
-| DAAS-BUSINESS | 27 | 4 | 7 | Sun Dec 27 10:00 PT | 2 | 4 | 451 |
-| MONEY-SYSTEMS | 28 | 3 | 8 | Fri Dec 25 13:00 PT | 2 | 4 | 201 |
-| DAAS-FACTS | 26 | 5 | 8 | Mon Dec 28 01:15 PT | 2 | 4 | 2920 |
+| DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1981 |
+| DAAS-TECH | 24 | 2 | 8 | Thu Dec 24 18:00 PT | 2 | 5 | 931 |
+| DAAS-FINANCE | 20 | 2 | 8 | Thu Dec 24 21:00 PT | 2 | 7 | 1508 |
+| DAAS-BUSINESS | 27 | 4 | 7 | Sun Dec 27 10:00 PT | 2 | 4 | 459 |
+| MONEY-SYSTEMS | 28 | 3 | 8 | Fri Dec 25 13:00 PT | 2 | 4 | 202 |
+| DAAS-FACTS | 26 | 5 | 8 | Mon Dec 28 01:15 PT | 2 | 4 | 2922 |
 
 ## Published in the last 24 h
 - Tue Dec 22 12:15 PT MONEY-SYSTEMS MON-20261212-004: https://www.youtube.com/watch?v=WMW3WAqg7Rw
@@ -54,4 +48,4 @@ Generated 2026-12-23T12:42:42Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 2457 min in 2026-12 (measured 2026-12-23T07:58:30+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-23T05:59:18Z
+- Public metrics updated: 2026-12-23T12:42:44Z
