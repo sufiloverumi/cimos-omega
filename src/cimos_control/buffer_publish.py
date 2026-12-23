@@ -23,6 +23,9 @@ from . import channel_registry as cr
 from . import publish_ledger as pl
 from .recovery_controller import atomic_write_json
 
+# The three Finance submissions authorized on Dec 21 remain subject to reconciliation.
+# Further bookings require renewed owner authorization. Keep this independent of channel identity.
+PUBLISHING_HOLDS = frozenset({"DAAS-FINANCE"})
 MIN_LEAD = timedelta(minutes=15)
 # Buffer's YouTube Shorts limit (Free plan) is 1 post per channel per rolling 24-hour period, enforced when the post is
 # sent (support.buffer.com "Daily posting limits", read 2026-12-21; it was 2 until about 2026-12-14). Each post goes out a
@@ -200,6 +203,8 @@ def validate(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
     key = record.get("channel_key")
     if key not in {c["channel_key"] for c in registry["channels"]}:
         return p + ["UNKNOWN_CHANNEL"]
+    if key in PUBLISHING_HOLDS:
+        p.append("CHANNEL_PUBLISHING_ON_HOLD")
     if not cr.channel(registry, key)["publish_ready"]:
         p.append("CHANNEL_NOT_PUBLISH_READY_NO_YOUTUBE_ID")
     if due_at < deps.now() + MIN_LEAD:
