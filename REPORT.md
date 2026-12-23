@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T21:48:09Z (deterministic, from omega-ledger). Verified publications to date: **150**.
+Generated 2026-12-23T22:14:06Z (deterministic, from omega-ledger). Verified publications to date: **150**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -12,8 +12,8 @@ Generated 2026-12-23T21:48:09Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 23 | 2 | 8 | Thu Dec 24 15:00 PT | 2 | 4 | 1987 |
-| DAAS-TECH | 24 | 4 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 931 |
-| DAAS-FINANCE | 21 | 2 | 6 | Thu Dec 24 21:00 PT | 2 | 8 | 1511 |
+| DAAS-TECH | 24 | 4 | 8 | Sat Dec 26 18:00 PT | 2 | 5 | 931 |
+| DAAS-FINANCE | 21 | 2 | 5 | Thu Dec 24 21:00 PT | 2 | 10 | 1511 |
 | DAAS-BUSINESS | 27 | 7 | 7 | Wed Dec 30 10:45 PT | 2 | 4 | 459 |
 | MONEY-SYSTEMS | 29 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 203 |
 | DAAS-FACTS | 26 | 6 | 7 | Wed Dec 30 01:45 PT | 2 | 4 | 2920 |
