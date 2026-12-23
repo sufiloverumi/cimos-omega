@@ -1385,15 +1385,11 @@
       "run_id": "50953554836"
     },
     "TEC-20261212-005": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.697', 'SNR_DB=15.3']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:42:54Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "TEC-20261222-001": {
       "at": "2026-12-23T12:41:41Z",
@@ -9684,6 +9680,30 @@
       "stage": "DELIVERED",
       "title": "Is Motion Smoothing Ruining Movies on Your New TV?",
       "verified_sha256": "46841cdd1f6055a9589eb070176bf00d526b54c6cf0b169ec7e018716cf0400c"
+    },
+    "TEC-20261212-005": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:42:46.466032+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "ca92de4697eef710e7e82a9fac82ba35e0129d4f1559cf045d9f1f0f61963c89",
+      "bytes": 10714709,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:42:54Z",
+      "description": "Wi-Fi 7's 320 MHz channels need the 6 GHz band; multi-link operation and 4K QAM (20% higher rates than 1024 QAM) are the other headline features, per the Wi-Fi Alliance's January 8, 2024 launch. Two checks before you buy a new router. Sources: Wi-Fi Alliance; Tom's Hardware. Question for you: do your devices support Wi-Fi 7 yet?\n\n#DAASTech #WiFi7 #HomeNetwork #Shorts",
+      "duration_s": 57.36,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261212-005/ca92de4697ee/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261212-005/ca92de4697ee/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Wi-Fi Seven Explained for Anyone Buying a New Router",
+      "verified_sha256": "ca92de4697eef710e7e82a9fac82ba35e0129d4f1559cf045d9f1f0f61963c89"
     },
     "TEC-20261222-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation fd74379e6a05d882e90e381e9397c03b9883a913fcf33a47de30bd9a4136465b",
