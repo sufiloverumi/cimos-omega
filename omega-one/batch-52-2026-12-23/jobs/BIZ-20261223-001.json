@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261223-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Form 941 Due February 1, 2027: Or February 10?",
+  "title_candidates": [
+    "Form 941 Deadline: February 10 Only If You Deposited on Time",
+    "Form 941 Due February 1, 2027: Or February 10?",
+    "Form 941 for Q4 2026: The February 10 Rule",
+    "Form 941 Explained: What the Quarterly Payroll Return Reports"
+  ],
+  "description": "Form 941 for the fourth quarter of 2026 is due February 1, 2027, or February 10 if you deposited the quarter's taxes timely, properly and in full (IRS Publication 509). The return reports wages, reported tips, federal income tax withheld and both shares of Social Security and Medicare; depositing alone does not replace it, and a liability under $2,500 can be paid with a timely filed return. Sources: IRS Publication 509 (2027); Instructions for Form 941; IRS Topic 758; IRS employment tax due dates. Question for you: are your payroll deposits monthly or semiweekly?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#PayrollTax",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "Form 941",
+    "Form 941 due date 2027",
+    "Form 941 fourth quarter 2026",
+    "quarterly payroll tax return",
+    "February 10 Form 941",
+    "employer payroll taxes"
+  ],
+  "script": "Your fourth-quarter Form 941 is due February 1, but employers who deposited on time get until February 10. Form 941 is the quarterly payroll return. It reports wages paid, tips employees reported, federal income tax withheld, and both the employer and employee shares of Social Security and Medicare. For the fourth quarter of 2026, the IRS 2027 tax calendar lists February 1. You may file by February 10 instead, but only if you deposited the quarter's taxes timely, properly, and in full. Depositing alone does not report the taxes or replace the return. If your tax liability is less than $2,500, you can pay it in full with a timely filed return. So deposit on time, and February 10 becomes your Form 941 date. Follow DAAS Business for the payroll filings every employer owes.",
+  "scenes": [
+    {
+      "text": "Form 941: Feb 1, or Feb 10",
+      "visual_intent": "hook two dates",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Due date",
+          "points": [
+            "February 1"
+          ]
+        },
+        "right": {
+          "title": "Deposited on time",
+          "points": [
+            "February 10"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The quarterly payroll return",
+      "visual_intent": "what it is",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay wages",
+          "Deposit taxes",
+          "File Form 941 each quarter"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "What Form 941 reports",
+      "visual_intent": "contents",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Wages and reported tips",
+          "Federal income tax withheld",
+          "Both shares of Social Security and Medicare"
+        ]
+      }
+    },
+    {
+      "text": "Q4 2026 return: February 1",
+      "visual_intent": "base date",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 31: quarter ends",
+          "Feb 1: IRS 2027 calendar date"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Feb 10: timely, proper, in full",
+      "visual_intent": "the extension",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Deposited timely",
+          "Deposited properly",
+          "Deposited in full"
+        ]
+      }
+    },
+    {
+      "text": "Depositing is not filing",
+      "visual_intent": "the trap",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Deposit",
+          "points": [
+            "Pays the tax"
+          ]
+        },
+        "right": {
+          "title": "Form 941",
+          "points": [
+            "Reports the tax"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Deposit on time, file by Feb 10",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "bars",
+        "title": "Form 941 dates, Q4 2026 (February)",
+        "items": [
+          [
+            "Due date",
+            1
+          ],
+          [
+            "Deposited on time",
+            10
+          ]
+        ],
+        "unit": "day",
+        "highlight": 1
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/pub/irs-pdf/p509.pdf",
+      "title": "IRS Publication 509 (2027), Tax Calendars",
+      "supports": "Employer's calendar, February 1: File Form 941 for the fourth quarter of 2026; if your tax liability is less than $2,500, you can pay it in full with a timely filed return; if you deposited the tax for the quarter timely, properly, and in full, you have until February 10 to file the return. February 10: File Form 941 for the fourth quarter of 2026; this due date applies only if you deposited the tax for the quarter timely, properly, and in full. If a due date falls on a Saturday, Sunday, or legal holiday, the act is timely if performed no later than the next day that isn't a Saturday, Sunday, or legal holiday.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.irs.gov/pub/irs-pdf/i941.pdf",
+      "title": "IRS Instructions for Form 941 (Rev. March 2026)",
+      "supports": "If you pay wages subject to federal income tax withholding or social security and Medicare taxes, you must file Form 941 quarterly to report wages you've paid, tips your employees reported to you, federal income tax you withheld, and both the employer and the employee share of social security and Medicare taxes; your Form 941 is due by the last day of the month that follows the end of the quarter (Oct.-Dec. quarter due Jan. 31); if you made timely deposits in full payment of your taxes for the quarter, you may file by the 10th day of the 2nd month that follows the end of the quarter.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.irs.gov/taxtopics/tc758",
+      "title": "IRS Topic no. 758, Form 941 and Form 944",
+      "supports": "Form 941 is generally due by the last day of the month following the end of the quarter; generally, employers are required to deposit their employment taxes rather than pay the taxes when the Form 941 or Form 944 is filed.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates",
+      "title": "IRS: Employment tax due dates",
+      "supports": "Depositing the taxes alone does not report the taxes or relieve you of the requirement to file a return; monthly depositors deposit employment taxes on payments made during a month by the 15th day of the following month.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "Form 941"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch52-biz-20261223-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 52, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Business 2026-12-22 research queue (Feb 1 employer filings, verify on Pub. 509): Business covers W-2, 1099-NEC, FUTA and IRIS but not Form 941, and most deadline lists give only one date without the February 10 timely-deposit rule or the deposit-is-not-filing point.",
+    "hook": "Your fourth-quarter Form 941 is due February 1, but employers who deposited on time get until February 10.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Form 941: Feb 1, or Feb 10'",
+    "cta": "Follow DAAS Business for the payroll filings every employer owes.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A two-date contrast hook with a keyword-first number title and a loop ending lifts stayed-to-watch on Business in the payroll-filing window.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 80,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

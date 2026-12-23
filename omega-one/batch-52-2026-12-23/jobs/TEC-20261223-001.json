@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261223-001",
+  "channel_key": "DAAS-TECH",
+  "title": "FTC Chairman Scam: He Will Never Ask for Your Money",
+  "title_candidates": [
+    "FTC Chairman Scam: Told to Mail Money in a Shoebox?",
+    "FTC Chairman Scam: He Will Never Ask for Your Money",
+    "FTC Chairman Impersonation Scam: The Shoebox Trick",
+    "FTC Impostor Calls: Hang Up and Check the .gov Site"
+  ],
+  "description": "FTC Chairman scam: callers posing as FTC Chairman Andrew Ferguson now tell people to put their money in a shoebox and mail it to 'protect' it. The FTC's Dec. 17 alert says no one there will ever tell you to withdraw money, mail it or give it to a courier, threaten arrest, or demand money to fix a problem. Hang up and find contact details on the official .gov site; report at ReportFraud.ftc.gov. Sources: FTC consumer alert (Dec. 17, 2026); FTC press release (Oct. 29, 2026); FTC Impersonators alert listing. Question for you: has anyone called you claiming to be from a government agency?",
+  "hashtags": [
+    "#DAASTech",
+    "#ScamAlert",
+    "#CyberSafety",
+    "#Shorts"
+  ],
+  "tags": [
+    "FTC Chairman scam",
+    "Andrew Ferguson scam",
+    "FTC impersonation scam",
+    "government impostor scam",
+    "shoebox cash scam",
+    "tech support pop-up scam"
+  ],
+  "script": "FTC Chairman Andrew Ferguson will never tell you to mail your money in a shoebox. Yet the FTC warned on December 17 that impostors now ask for exactly that. It starts with an unexpected call or text about a fraudulent charge, or a computer pop-up with a number to call. Then someone claiming to be Ferguson says you're in trouble, but he can clear your name and secure your money. Just mail your money in a shoebox. The FTC says no one there will ever tell you to withdraw your money, mail it, or give it to a courier, or threaten to arrest you. Impostor scams have been the top reported fraud category for years. Hang up, and find contact details on the official .gov website. Follow DAAS Tech for the warning signs behind government impostor calls.",
+  "scenes": [
+    {
+      "text": "FTC Chairman never wants your money",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$0",
+        "label": "money the FTC will ever ask you to mail"
+      }
+    },
+    {
+      "text": "New twist: a shoebox of cash",
+      "visual_intent": "the alert",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 17: FTC consumer alert",
+          "Ask: mail money in a shoebox"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Call, text or pop-up first",
+      "visual_intent": "how it starts",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Unexpected call or text",
+          "Fake fraudulent charge",
+          "Pop-up with a number"
+        ]
+      }
+    },
+    {
+      "text": "'This is Chairman Ferguson'",
+      "visual_intent": "the pitch",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "You're in trouble",
+          "Clear your name",
+          "Secure your money"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The FTC never asks for this",
+      "visual_intent": "red flags",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Withdraw your money",
+          "Mail it",
+          "Hand it to a courier"
+        ]
+      }
+    },
+    {
+      "text": "No arrests, no fix-it fees",
+      "visual_intent": "threats",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Scammer",
+          "points": [
+            "Threatens arrest"
+          ]
+        },
+        "right": {
+          "title": "Real FTC",
+          "points": [
+            "Never demands money"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Hang up. Check the .gov site",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Hang up",
+          "Find the official .gov site",
+          "Report it to the FTC"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
+      "title": "FTC Consumer Alert (Dec. 17, 2026): Scammers are still pretending to be Chairman Andrew Ferguson",
+      "supports": "Scammers pretending to be FTC Chairman Andrew Ferguson now ask you to put your money in a shoebox and mail it to him to protect it; you get an unexpected call or text about a supposed fraudulent charge on one of your accounts, or a warning pops up on your computer giving you a number to call; someone who says they're FTC Chairman Andrew Ferguson says you're in trouble and can help clear your name and secure your money if you put all your money in a shoebox and send it; FTC Chairman Ferguson will never tell you to do that; no one from the FTC will ever tell you to withdraw your money, mail it, or give it to a courier; no one from the FTC will ever threaten to arrest you, fine you, or demand money to fix a problem; hang up and check the official (.gov) website for contact information; report at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-highlights-efforts-combat-imposter-scams-protect-consumers",
+      "title": "FTC press release (Oct. 29, 2026): FTC Highlights Efforts to Combat Imposter Scams and Protect Consumers",
+      "supports": "Christopher Mufarrige, Director of the Bureau of Consumer Protection: imposter scams have been the top reported fraud category over the past several years with consumers reporting billions in losses; the FTC will never demand money, make threats, tell you to transfer money, or promise you a prize; report at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://consumer.ftc.gov/ftc-impersonators",
+      "title": "FTC Consumer Advice: FTC Impersonators (alert listing)",
+      "supports": "Listing of FTC consumer alerts about FTC impersonators, including the Dec. 17, 2026 Chairman Ferguson alert, 'The FTC is not calling to deactivate your phone number' (Oct. 22, 2026) and 'No, that's not an FTC commissioner on the phone' (Sept. 19, 2025): nobody who works at the FTC will ever tell you to move your money to protect it.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "FTC Chairman scam"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch52-tec-20261223-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 52, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Tech 2026-12-22 research queue (GROWTH_MODE section 7): the FTC's Dec. 17 Chairman-impersonation alert is new and seasonal; Tech covers delivery, toll, voice-clone and pop-up scams but no government-impostor call, and most coverage repeats the warning without the FTC's three 'never' rules (withdraw, mail, courier).",
+    "hook": "FTC Chairman Andrew Ferguson will never tell you to mail your money in a shoebox.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'FTC Chairman never wants your money'",
+    "cta": "Follow DAAS Tech for the warning signs behind government impostor calls.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook naming a real official and an absurd ask (a shoebox of cash) with a question title lifts stayed-to-watch on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 70,
+      "originality": 80,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

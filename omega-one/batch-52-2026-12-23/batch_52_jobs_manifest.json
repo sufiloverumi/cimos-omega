@@ -1,0 +1,33 @@
+{
+  "batch": "daas_batch_52X",
+  "created": "2026-12-23",
+  "source_manifest": "original Claude scripts in omega-one/batch-52-2026-12-23/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "TEC-20261223-001",
+      "draft_id": "claude-batch52-tec-20261223-001",
+      "channel_key": "DAAS-TECH",
+      "title": "FTC Chairman Scam: He Will Never Ask for Your Money",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "6af845839076deeed5578c4ff4de168887843690e56feb50481ef610fc828b3a",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261223-001",
+      "draft_id": "claude-batch52-biz-20261223-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Form 941 Due February 1, 2027: Or February 10?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "c326e5aeb007e216f1093d347c250da76324e8486159c9a94a8b84b22e3d7f72",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
