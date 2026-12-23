@@ -22,7 +22,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .title_style import plain, rule_problems
+from .title_style import plain, rule_problems, title_frame
 
 MILESTONES = ("24", "72", "168")          # hours; 720 (30 d) is not observable from the public feed (15 newest videos)
 MIN_N, WIN_RATIO, WIN_ABS = 5, 1.5, 3
@@ -112,7 +112,7 @@ def length_bucket(script: str) -> str:
 
 
 def features(title: str, script: str | None, channel_key: str, fmt: str | None = None) -> dict:
-    f = {"channel": channel_key, "title_style": title_style(title)}
+    f = {"channel": channel_key, "title_style": title_style(title), "title_frame": title_frame(title)}
     if script:
         f.update(hook_type=hook_type(script), length=length_bucket(script), format=fmt or "standard", ending=ending_type(script))
     return f
@@ -155,7 +155,8 @@ def lint_batch(jobs: list[dict]) -> dict:
     mass-produced uploads, so one hook shape or one title shape across a batch is itself a risk)."""
     per = {j.get("content_id", f"#{i}"): lint_job(j) for i, j in enumerate(jobs)}
     batch = []
-    for name, fn in (("HOOK_TYPE", lambda j: hook_type(j.get("script", ""))), ("TITLE_STYLE", lambda j: title_style(j.get("title", "")))):
+    for name, fn in (("HOOK_TYPE", lambda j: hook_type(j.get("script", ""))), ("TITLE_STYLE", lambda j: title_style(j.get("title", ""))),
+                     ("TITLE_FRAME", lambda j: title_frame(j.get("title", "")))):
         counts: dict[str, int] = {}
         for j in jobs:
             counts[fn(j)] = counts.get(fn(j), 0) + 1
@@ -392,7 +393,7 @@ def main(argv=None) -> int:
         jobs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(Path(a.jobs_dir) / "*.json")))]
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
-        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "TITLE_NO_VIRAL", "DESC_NO_VIRAL", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
+        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "TITLE_NO_VIRAL", "TITLE_FAKE", "DESC_NO_VIRAL", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
     yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
     prod = json.loads(Path(a.production).read_text()).get("produced", {}) if a.production and Path(a.production).is_file() else None
     rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt, prod)

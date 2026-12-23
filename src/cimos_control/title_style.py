@@ -32,6 +32,15 @@ HOOK = re.compile(
     r"\d|[$%]|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|millions?|billions?"
     r"|days?|weeks?|months?|years?|hours?|minutes?|deadline|free|secret|hidden|never|always|stop|truth|myth|mistakes?"
     r"|warning|surprising|scams?|penalt\w+|limit)\b", re.I)
+# Title frameworks (owner approved 2026-12-23): contrast, stakes, curiosity, number. Order matters: the first match names the frame.
+EARLY_CHARS = 30           # the hook belongs in the first 30 characters
+FRAMES = (
+    ("contrast", re.compile(r"\bvs\b|\$[\d,.]+.*\$[\d,.]+|\bnot\b|\bisn'?t\b|\bbut\b|\binstead\b", re.I)),
+    ("stakes", re.compile(r"\b(?:never|stop|don'?t|can'?t|miss|lose|without|before|scams?|warning|mistakes?|penalt\w+|deadline|break)\b", re.I)),
+    ("curiosity", re.compile(r"\?|\b(?:real reason|why|what|secret|hidden|truth|myth|nobody|only)\b", re.I)),
+    ("number", re.compile(r"\d|\$|%")))
+# nobody did these things: the videos are AI-narrated, so a first-person claim would be invented
+FAKE_STORY = re.compile(r"(?:^|[,:(]\s*|\b(?:[Hh]ow|[Ww]hy|[Ww]hat|[Ww]hen|[Ii]f|and|because)\s+)(?:I(?:'m|'ve|'d)?|[Ww]e)\s+\w|\b[Mm]y\b", re.M)
 RULE_FROM = "20261224"     # ids dated before the rule are not failed by it
 
 
@@ -61,6 +70,17 @@ def plain(text: str | None) -> str:
     return re.sub(r"\s+", " ", _MARKS.sub("", text or "")).strip()
 
 
+def title_frame(title: str) -> str:
+    t = plain(title)
+    return next((name for name, rx in FRAMES if rx.search(t)), "none")
+
+
+def hook_is_early(title: str) -> bool:
+    """The number, stake, contrast or question starts within the first 30 characters."""
+    t = plain(title)
+    return any(m.start() < EARLY_CHARS for rx in (HOOK, *(rx for _, rx in FRAMES)) for m in [rx.search(t)] if m)
+
+
 def rule_problems(job: dict) -> list[str]:
     m = re.match(r"[A-Z]+-(\d{8})-", job.get("content_id", ""))
     if not m or m.group(1) < RULE_FROM:
@@ -68,6 +88,10 @@ def rule_problems(job: dict) -> list[str]:
     out = []
     if not HOOK.search(plain(job.get("title"))):
         out.append("TITLE_NO_VIRAL_HOOK (owner rule: a true $ amount, number, days, million, or a strong keyword in every title)")
+    elif not hook_is_early(job.get("title", "")):
+        out.append(f"TITLE_NO_VIRAL_HOOK_EARLY (put the number, stake or question in the first {EARLY_CHARS} characters)")
+    if FAKE_STORY.search(plain(job.get("title"))):
+        out.append("TITLE_FAKE_FIRST_PERSON (no 'I did...' or 'my...' titles: the narrator is AI, so the story would be invented)")
     if not HOOK.search(plain(job.get("description"))[:125]):
         out.append("DESC_NO_VIRAL_HOOK (owner rule: the same in the first 125 characters of every description)")
     return out

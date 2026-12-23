@@ -167,7 +167,7 @@ ITEMS = {
   "factors": [80, 74, 74, 74, 82, 72, 86], "rationale": "First deep freezes of the season hit this week; most explainers stop at 'salt lowers the freezing point'. Ours gives the pounds-melted curve, the 15 F practical limit and the mug-per-250-square-feet rule.",
   "hypothesis": "A contrast hook with a number title and a loop ending tests stayed-to-watch on Facts."}],
 "DAAS-FINANCE": [
- {"n": 5, "title": "HSA Contribution Limits for 2027 Explained",
+ {"n": 5, "title": "HSA Limits 2027: $4,500 Alone vs $9,000 for Family",
   "title_candidates": ["HSA Contribution Limits for 2027 Explained",
                        "HSA Limits 2027: $4,500 Self-Only, $9,000 Family",
                        "HSA Contribution Rules for Next Year"],
