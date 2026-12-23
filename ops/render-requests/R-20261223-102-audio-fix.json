@@ -1,0 +1,16 @@
+{
+ "request_id": "R-20261223-102",
+ "phase": "produce",
+ "requested_by": "Claude, on the owner instruction in chat (automode, daily slot fill)",
+ "jobs": [
+  "omega-one/batch-46-2026-12-13/jobs/MON-20261213-002.json",
+  "omega-one/batch-47-2026-12-14/jobs/MON-20261214-001.json",
+  "omega-one/batch-43-2026-12-12/jobs/BIZ-20261212-005.json",
+  "omega-one/batch-45-2026-12-13/jobs/BIZ-20261213-001.json",
+  "omega-one/batch-47-2026-12-14/jobs/FAC-20261214-001.json",
+  "omega-one/batch-43-2026-12-12/jobs/TEC-20261212-005.json"
+ ],
+ "max_jobs": 6,
+ "force_rerender": true,
+ "rerender_reason": "Rendered in run 50940521211 before the narration gate fix in PR 212; the approved music was read as noise, so editorial-v3 escalated them with AUDIO_WARN. None is released."
+}
