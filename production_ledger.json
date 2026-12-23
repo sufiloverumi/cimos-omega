@@ -1141,15 +1141,11 @@
       "run_id": "51409036176"
     },
     "MON-20261214-001": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.683', 'SNR_DB=15.1']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:45:27Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "MON-20261222-001": {
       "at": "2026-12-22T06:43:49Z",
@@ -9016,6 +9012,30 @@
       "stage": "DELIVERED",
       "title": "Debt Collector Calls: The 7-in-7 Rule Explained",
       "verified_sha256": "b161b98f2f70cf82d1c79cc71bcfa67f4bb3ea530c6c42844d1d391a2302231d"
+    },
+    "MON-20261214-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:45:22.715752+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "b522315e64e912e2c4bfd1d43ed3b391c0e074150859e1c345a3a1c71cb2f603",
+      "bytes": 11539477,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:45:27Z",
+      "description": "International money transfer sent? Under the federal remittance transfer rule, you have 30 minutes after paying to cancel for a full refund, fees included, unless the money was already picked up or deposited; the refund is due within three business days. Before you pay, you must see the exchange rate, fees, the amount delivered and when it's available. If money never arrives, you have 180 days to report it. Sources: CFPB; 12 CFR 1005.34. Question for you: did you know a sent transfer could be cancelled? Education only.\n\n#TheMoneySystems #SendingMoney #ConsumerRights #Shorts",
+      "duration_s": 52.49,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261214-001/b522315e64e9/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261214-001/b522315e64e9/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "International Money Transfer Sent? You Can Still Cancel",
+      "verified_sha256": "b522315e64e912e2c4bfd1d43ed3b391c0e074150859e1c345a3a1c71cb2f603"
     },
     "MON-20261222-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",
