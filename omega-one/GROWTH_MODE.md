@@ -48,6 +48,12 @@ per video: 12. The limit is audience, not publishing capacity.
 - First sentence is the surprising fact, the stake, or the concrete number, at most 20 words; never a bare
   "Why/How/Is…?" question without a number. Scene 1's on-screen text echoes it.
 - Title: keyword first, at most 60 characters, states the payoff or the surprising number; never a 1-4 word label.
+- **Mandatory (owner rule 2026-12-23): every title carries a true `$` amount, number, days, "million" or a strong keyword**
+  (secret, hidden, never, mistake, warning, deadline, limit...), and so do the first 125 characters of every description.
+  `TITLE_NO_VIRAL_HOOK` / `DESC_NO_VIRAL_HOOK` fail ids dated from 2026-12-24. Prefer `$` and big numbers when the source has
+  them. The figure or word must be true to the script: `NUMBER_NOT_IN_SCRIPT` and `POWER_WORD_UNSUPPORTED` still block.
+- **Mandatory: one emoji in every title and at the start of every description.** `title_style` adds it when the post is created, so
+  write titles without one (at most 60 characters). A title with its own fitting emoji is kept as written; never more than one.
 - No hook type, title style or CTA line in more than half the batch.
 - Editorial requires the channel follow line ("Follow <channel>"). Make it specific ("Follow DAAS Facts for the science behind
   the season"), never the bare "Follow X for more."; no ending in more than half the batch.

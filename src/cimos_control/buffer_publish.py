@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 from . import channel_registry as cr
 from . import publish_ledger as pl
+from . import title_style as ts
 from .recovery_controller import atomic_write_json
 
 # Channels whose NEW bookings are refused; existing submissions are kept. Independent of channel identity.
@@ -233,7 +234,9 @@ def schedule(record: dict, registry: dict, ledger: dict, buffer_channel_id: str,
     problems = validate(record, registry, ledger, buffer_channel_id, due_at, deps)
     if problems:
         return {"status": "REFUSED", "problems": problems}
-    query = build_query(channel_id=buffer_channel_id, title=record["title"], description=record["description"],
+    key = record["channel_key"]
+    query = build_query(channel_id=buffer_channel_id, title=ts.styled_title(record["title"], key),
+                        description=ts.styled_description(record["description"], record["title"], key),
                         media_url=record["delivery"]["media_url"], due_at=due_at)
     if not execute:
         return {"status": "DRY_RUN_OK", "due_at": iso(due_at), "query": query, "would_call_buffer": False}
@@ -444,7 +447,7 @@ def confirm_from_public_feed(ledger: dict, analytics: dict, titles: dict[str, st
     for k, it in items.items():
         if it.get("state") != pl.SUBMITTED or it.get("youtube_video_id") or not it.get("due_at"):
             continue
-        title = (titles.get(it.get("content_id", "")) or "").strip()
+        title = ts.plain(titles.get(it.get("content_id", "")))
         try:
             due = parse_utc(it["due_at"])
         except (TypeError, ValueError):
@@ -453,7 +456,7 @@ def confirm_from_public_feed(ledger: dict, analytics: dict, titles: dict[str, st
             continue
         hits = []
         for vid, rec in videos.items():
-            if vid in held or rec.get("channel_key") != it.get("channel_key") or (rec.get("title") or "").strip() != title:
+            if vid in held or rec.get("channel_key") != it.get("channel_key") or ts.plain(rec.get("title")) != title:
                 continue
             try:
                 pub = parse_utc(rec.get("published") or "")

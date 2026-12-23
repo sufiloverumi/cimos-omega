@@ -22,6 +22,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from .title_style import plain, rule_problems
+
 MILESTONES = ("24", "72", "168")          # hours; 720 (30 d) is not observable from the public feed (15 newest videos)
 MIN_N, WIN_RATIO, WIN_ABS = 5, 1.5, 3
 NUM_WORDS = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|percent)"
@@ -76,7 +78,7 @@ def hook_type(script: str) -> str:
 
 
 def title_style(title: str) -> str:
-    t = re.sub(r"#\w+", "", title or "").strip()
+    t = plain(re.sub(r"#\w+", "", title or ""))
     if not t:
         return "unknown"
     if "?" in t:
@@ -126,6 +128,7 @@ def lint_job(job: dict) -> list[str]:
         out.append("TITLE_BARE_LABEL (state the payoff or the surprising number)")
     if len(title) > 60:
         out.append("TITLE_OVER_60_CHARS")
+    out += rule_problems(job)
     if hook.endswith("?") and QUESTION_OPENER.match(hook) and not NUMBER.search(hook):
         out.append("HOOK_GENERIC_QUESTION (open on the surprising fact, stake or number instead)")
     if len(hook.split()) > 20:
@@ -389,7 +392,7 @@ def main(argv=None) -> int:
         jobs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(Path(a.jobs_dir) / "*.json")))]
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
-        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
+        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "TITLE_NO_VIRAL", "DESC_NO_VIRAL", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
     yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
     prod = json.loads(Path(a.production).read_text()).get("produced", {}) if a.production and Path(a.production).is_file() else None
     rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt, prod)

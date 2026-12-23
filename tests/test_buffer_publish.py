@@ -1,12 +1,14 @@
 import subprocess
 import copy
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import pytest
 from cimos_control import buffer_publish as bp
 from cimos_control import channel_registry as cr
 from cimos_control import publish_ledger as pl
+from cimos_control import title_style as ts
 
 REG = cr.load_registry(bp.REGISTRY)
 NOW = datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc)   # 16:00 PT Nov 27
@@ -65,6 +67,14 @@ def test_finance_hold_blocks_new_bookings_before_creating_an_intent(monkeypatch)
 def test_query_uses_customScheduled_and_dueAt_not_shareNow():
     q = bp.build_query(channel_id="c", title='T "q"', description="d", media_url="https://x/v.mp4", due_at=due())
     assert "mode: customScheduled" in q and 'dueAt: "' in q and "shareNow" not in q and '\\"q\\"' in q
+
+
+def test_posted_title_and_description_carry_an_emoji_and_readback_still_verifies():
+    out, _, _ = run(execute=False)
+    title = json.loads('"' + re.search(r'short title: "(.*?)" categoryId', out["query"])[1] + '"')
+    text = json.loads('"' + re.search(r'text: "(.*?)" channelId', out["query"])[1] + '"')
+    assert ts.EMOJI.search(title) and title.startswith("Three habits ") and text.startswith(title + "\n\n")
+    assert ts.EMOJI.match(text.split("\n\n")[1]) and "Three habits" in text      # what _verify_readback looks for
 
 
 def test_next_slot_is_registry_slot_ahead_of_now_and_skips_taken():
