@@ -22,7 +22,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .title_style import plain, rule_problems, title_frame
+from .spoken import FIRST_TAKE_S, estimate_seconds
+from .title_style import RULE_FROM, plain, rule_problems, title_frame
 
 MILESTONES = ("24", "72", "168")          # hours; 720 (30 d) is not observable from the public feed (15 newest videos)
 MIN_N, WIN_RATIO, WIN_ABS = 5, 1.5, 3
@@ -140,6 +141,13 @@ def lint_job(job: dict) -> list[str]:
         out.append("CTA_GENERIC (end on the payoff or a reason to follow)")
     elif cta_is_vague(script) and not _before_cta_rule(job.get("content_id", "")):
         out.append("CTA_VAGUE (name the channel theme the viewer gets next, e.g. 'for payroll deadlines that keep you compliant')")
+    # narration length: a script outside this range fails its render twice, after the minutes are spent
+    if script and (job.get("format") or "standard") == "standard" and job.get("content_id", "")[4:12] >= RULE_FROM:
+        est, (lo, hi) = estimate_seconds(script), FIRST_TAKE_S
+        if est > hi:
+            out.append(f"NARRATION_TOO_LONG about {est:.0f} s, limit {hi:.0f} (say fewer long figures; put them on screen)")
+        elif est < lo:
+            out.append(f"NARRATION_TOO_SHORT about {est:.0f} s, minimum {lo:.0f} (use fuller words or add a sourced detail)")
     # packaging accuracy (directive section 2/5): only the blocking flags fail a batch; soft advice stays in lint_batch
     from .packaging_score import check_job
     pk = check_job(job)
