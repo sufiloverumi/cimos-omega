@@ -11,6 +11,15 @@ JOB = "omega-one/batch-18-2026-11-30/jobs/FAC-20261120-001.json"
 JOB2 = "omega-one/batch-18-2026-11-30/jobs/TEC-20261120-002.json"
 
 
+OWNER_PAUSED = rr.PRODUCTION_PAUSED
+
+
+@pytest.fixture(autouse=True)
+def _no_channel_paused(monkeypatch):
+    """The six-channel fairness and target rules are tested without a pause; the pause has its own tests below."""
+    monkeypatch.setattr(rr, "PRODUCTION_PAUSED", frozenset())
+
+
 @pytest.fixture()
 def req():
     d = Path("ops/render-requests"); d.mkdir(parents=True, exist_ok=True)
@@ -490,3 +499,14 @@ def test_one_channel_without_scripts_asks_for_scripts_even_when_the_total_is_ful
     monkeypatch.setattr(rr, "_auto_candidates", lambda q: [{"content_id": str(i), "channel_key": "DAAS-FACTS"} for i in range(24)])
     p = rr.plan({}, {})
     assert p["unrendered_total"] == 24 and p["write_scripts"] is True and "DAAS-FACTS" not in p["next_script_batch"]
+
+
+def test_paused_channels_get_no_new_renders_or_scripts_and_the_others_still_do(req, monkeypatch):
+    assert OWNER_PAUSED == {"DAAS-BUSINESS", "MONEY-SYSTEMS"}            # owner decision 2026-12-23
+    monkeypatch.setattr(rr, "PRODUCTION_PAUSED", OWNER_PAUSED)
+    r = rr.resolve([req("R-20261223-901-auto.json", base(request_id="R-20261223-901", jobs="AUTO", max_jobs=6))], _ledger(), **ON)
+    got = {x["content_id"][:3] for x in r["include"]}
+    assert got == {"FAC", "FIN", "LUX", "TEC"} and len(r["include"]) == 6
+    p = rr.plan({}, {}, queue="omega-one/does-not-exist.json")
+    assert p["inventory_target"] == 32 and p["script_target"] == 16 and p["write_scripts"] is True
+    assert not OWNER_PAUSED & set(p["next_script_batch"]) and all(p["deficit"][c] == 0 for c in OWNER_PAUSED)

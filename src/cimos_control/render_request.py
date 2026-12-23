@@ -43,6 +43,9 @@ RESERVE_CAP_TOTAL = 24
 INVENTORY_TARGET_PER_CHANNEL = 8
 INVENTORY_TARGET_TOTAL = 48
 SCRIPT_TARGET_TOTAL = 24
+# No NEW renders (AUTO) or scripts for these channels. Finished and scheduled videos still publish. Owner decision
+# 2026-12-23: weakest reach of the six (90-day views 540 and 242; median views per video 10 and 1). To resume, empty the set.
+PRODUCTION_PAUSED = frozenset({"DAAS-BUSINESS", "MONEY-SYSTEMS"})
 MAX_JOBS_PER_REQUEST = MAX_JOBS   # a request stays within the validated per-request limit; file more requests for more
 RID = re.compile(r"^R-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
@@ -243,6 +246,7 @@ def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: in
         if req["jobs"] == "AUTO":
             cands = [c for c in _auto_candidates(req.get("queue", DEFAULT_QUEUE))
                      if c["content_id"] not in done and c["content_id"] not in failed_before
+                     and c["channel_key"] not in PRODUCTION_PAUSED
                      and c["content_id"] not in seen_cids and not _job_problems(c["job"])[0]]
             picked = []
             while cands and len(picked) < limit:
@@ -425,13 +429,15 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
         if c["content_id"] not in failed:
             scripts[c["channel_key"]] = scripts.get(c["channel_key"], 0) + 1
     chans = sorted(set(inv) | set(scripts) | {c for c in ("DAAS-LUXURY", "DAAS-TECH", "DAAS-FINANCE", "DAAS-BUSINESS", "MONEY-SYSTEMS", "DAAS-FACTS")})
-    deficit = {c: max(0, INVENTORY_TARGET_PER_CHANNEL - inv.get(c, 0)) for c in chans}
+    active = [c for c in chans if c not in PRODUCTION_PAUSED]
+    deficit = {c: max(0, INVENTORY_TARGET_PER_CHANNEL - inv.get(c, 0)) if c in active else 0 for c in chans}
     renderable = sum(min(deficit[c], scripts.get(c, 0)) for c in chans)
-    need = {c: max(0, SCRIPT_TARGET_TOTAL // len(chans) - scripts.get(c, 0)) for c in chans}
+    per_channel = SCRIPT_TARGET_TOTAL // len(chans)
+    need = {c: max(0, per_channel - scripts.get(c, 0)) if c in active else 0 for c in chans}
     order, batch = script_batch(need, scripts, inv)
     return {"inventory": {c: inv.get(c, 0) for c in chans}, "inventory_total": sum(inv.get(c, 0) for c in chans),
-            "inventory_target": INVENTORY_TARGET_TOTAL, "deficit": deficit, "unrendered_scripts": {c: scripts.get(c, 0) for c in chans},
-            "unrendered_total": sum(scripts.values()), "script_target": SCRIPT_TARGET_TOTAL,
+            "inventory_target": INVENTORY_TARGET_PER_CHANNEL * len(active), "paused_channels": sorted(PRODUCTION_PAUSED), "deficit": deficit, "unrendered_scripts": {c: scripts.get(c, 0) for c in chans},
+            "unrendered_total": sum(scripts.values()), "script_target": per_channel * len(active),
             "file_render": renderable > 0, "max_jobs": min(MAX_JOBS_PER_REQUEST, renderable), "renderable_now": renderable,
             "requests_needed": -(-renderable // MAX_JOBS_PER_REQUEST),
             "write_scripts": any(need.values()),   # one empty channel is a shortage even if others have a surplus

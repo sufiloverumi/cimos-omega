@@ -33,3 +33,9 @@ def test_ai_health_ok_degraded_and_runway():
     assert ap.ai_health({"unrendered_total": 24, "inventory_total": 48}, None, 7, NOW)["status"] == "AI_DEGRADED"
     assert ap.ai_health({"unrendered_total": 24, "inventory_total": 48}, None, 1, NOW)["status"] == "OK"
     assert "Runway" in ap.issue_body(bad)
+
+
+def test_paused_channels_do_not_look_like_an_ai_outage():
+    p = {"unrendered_total": 16, "inventory_total": 32, "script_target": 16, "scripts_needed_total": 0}
+    assert ap.ai_health(p, None, 0, NOW)["status"] == "OK"
+    assert ap.ai_health({**p, "scripts_needed_total": 2}, None, 0, NOW)["status"] == "AI_DEGRADED"
