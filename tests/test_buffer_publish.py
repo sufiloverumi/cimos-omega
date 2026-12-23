@@ -48,7 +48,12 @@ def run(r=None, ledger=None, fake=None, execute=True, confirm=None, d=None, ch="
     return out, ledger, saves
 
 
+def test_no_channel_is_on_hold():
+    assert bp.PUBLISHING_HOLDS == frozenset()       # owner decision 2026-12-23: Finance posts daily
+
+
 def test_finance_hold_blocks_new_bookings_before_creating_an_intent(monkeypatch):
+    monkeypatch.setattr(bp, "PUBLISHING_HOLDS", frozenset({"DAAS-FINANCE"}))
     monkeypatch.setattr(bp, "verify_destination", lambda *args: [])
     fake = Fake()
     finance = rec(channel_key="DAAS-FINANCE", content_id="FIN-20261212-006")
