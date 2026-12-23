@@ -10,6 +10,7 @@ on:
   push:
     branches: [main]
     paths: ['ops/render-requests/*.json']
+  workflow_dispatch:           # omega-autopilot: same as a scheduled run (AUTO replenishment, OMEGA_AUTO_REPLENISH gate)
   schedule:
     - cron: '41 1,13 * * *' # FIXED UTC 01:41/13:41 = 17:41/05:41 PST, 18:41/06:41 PDT; replenishment only if
                                  # OMEGA_AUTO_REPLENISH=true. Render timing is not slot-critical (videos wait for approval).
@@ -20,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resolve:
-    if: github.event_name != 'schedule' || vars.OMEGA_AUTO_REPLENISH == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || vars.OMEGA_AUTO_REPLENISH == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -34,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Scheduled replenishment request (in-run only, never committed; id R-<date>-8<HH>, used once via the ledger)
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           rid="R-$(date -u +%Y%m%d)-8$(date -u +%H)"
