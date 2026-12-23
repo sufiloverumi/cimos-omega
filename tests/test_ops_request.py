@@ -200,6 +200,21 @@ def _run(fake, prod, pub=None):
     return op.schedule_pending(prod, pub, REG, deps, lambda led: None, CHANNELS, execute=True), pub
 
 
+def test_finance_hold_keeps_existing_booking_and_allows_other_channels():
+    fake = FakeBuffer()
+    prod = _released("FIN-20261212-001", "FIN-20261212-006", "FAC-20261120-001")
+    for cid, row in prod["released"].items():
+        if cid.startswith("FIN-"):
+            row["channel_key"] = "DAAS-FINANCE"
+    existing = {"content_id": "FIN-20261212-001", "channel_key": "DAAS-FINANCE",
+                "state": "SUBMITTED", "media_sha256": "0" * 64, "due_at": "2026-12-25T05:00:00Z"}
+    out, pub = _run(fake, prod, {"items": {"booked": existing.copy()}})
+    assert [(x["content_id"], x["status"]) for x in out] == [
+        ("FIN-20261212-006", "SKIPPED_CHANNEL_ON_HOLD"), ("FAC-20261120-001", "SCHEDULED_VERIFIED")]
+    assert pub["items"]["booked"] == existing
+    assert [channel for channel, _ in fake.created] == ["ch-fac"]
+
+
 def test_schedules_fifo_into_slots_free_in_ledger_and_live_buffer_queue():
     fake = FakeBuffer(queue={"ch-fac": ["2026-12-01T21:00:00Z"]})     # 13:00 PT slot taken by a hand-made Buffer post
     out, pub = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"))

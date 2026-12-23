@@ -361,6 +361,9 @@ def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.D
     occ: dict[str, set[str]] = {}
     for cid, r in todo:
         key = r["channel_key"]
+        if key in bp.PUBLISHING_HOLDS:
+            out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_ON_HOLD"})
+            continue
         if key in blocked:
             out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_BLOCKED_THIS_CYCLE"}); continue
         try:

@@ -48,6 +48,15 @@ def run(r=None, ledger=None, fake=None, execute=True, confirm=None, d=None, ch="
     return out, ledger, saves
 
 
+def test_finance_hold_blocks_new_bookings_before_creating_an_intent(monkeypatch):
+    monkeypatch.setattr(bp, "verify_destination", lambda *args: [])
+    fake = Fake()
+    finance = rec(channel_key="DAAS-FINANCE", content_id="FIN-20261212-006")
+    out, ledger, saves = run(r=finance, d=bp.next_slot(REG, "DAAS-FINANCE", NOW), fake=fake)
+    assert out == {"status": "REFUSED", "problems": ["CHANNEL_PUBLISHING_ON_HOLD"]}
+    assert not ledger["items"] and not saves and not fake.calls
+
+
 def test_query_uses_customScheduled_and_dueAt_not_shareNow():
     q = bp.build_query(channel_id="c", title='T "q"', description="d", media_url="https://x/v.mp4", due_at=due())
     assert "mode: customScheduled" in q and 'dueAt: "' in q and "shareNow" not in q and '\\"q\\"' in q
