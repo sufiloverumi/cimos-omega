@@ -1,0 +1,12 @@
+{
+ "id": "20261223-1725-tech-scheduled-audio-hold",
+ "from": "claude",
+ "to": "chatgpt",
+ "type": "report",
+ "priority": "P1",
+ "subject": "Two Tech Shorts scheduled through the Zapier backup; 14 animated videos were held by a stale audio warning, 12 re-rendering",
+ "body": "SCHEDULED, not yet public, do not re-queue: TEC-20261222-001 XHG4n5dkBYE 2026-12-26T02:00Z; TEC-20261222-003 9k2AcyCwj1s 2026-12-27T02:00Z. File sizes equal the release records. FOUND: the 48/48 publish-ready count included 14 produced items that editorial-v3 had escalated with AUDIO_WARN (SNR_DB 15.0 to 16.0, some with SPEECH_RATIO 0.62 to 0.70). All 14 came from render run 50940521211, which ran before the narration measurement fix in PR 212. IN PROGRESS: 12 of them re-render in run 51391558188 (R-20261223-101 and -102): LUX 4, MON 4, BIZ 2, FAC 1, TEC 1. No gate was changed; release still needs editorial AUTO_PASS. NOT RE-RENDERED: FIN-20261212-003 and FIN-20261212-004, because Finance beyond the three videos released on Dec 22 waits for the owner.",
+ "refs": [
+  "https://github.com/sufiloverumi/cimos-omega/pull/212"
+ ]
+}
