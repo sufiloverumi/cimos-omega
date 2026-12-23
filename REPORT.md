@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-23T20:44:54Z (deterministic, from omega-ledger). Verified publications to date: **149**.
+Generated 2026-12-23T20:45:25Z (deterministic, from omega-ledger). Verified publications to date: **149**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -42,6 +42,7 @@ Generated 2026-12-23T20:44:54Z (deterministic, from omega-ledger). Verified publ
 - Wed Dec 23 18:00 PT DAAS-TECH TEC-20261209-001
 - Wed Dec 23 21:00 PT DAAS-FINANCE FIN-20261208-003
 - Wed Dec 23 22:30 PT DAAS-BUSINESS BIZ-20261212-004
+- Thu Dec 24 12:45 PT MONEY-SYSTEMS MON-20261222-001
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.

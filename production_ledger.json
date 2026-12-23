@@ -1418,6 +1418,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "51334511163"
+    },
+    "TEC-20261222-004": {
+      "at": "2026-12-23T20:45:25Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "51433247710"
     }
   },
   "ops_requests": {
@@ -10222,6 +10229,30 @@
       "stage": "DELIVERED",
       "title": "Unpaid Toll Text? The FBI Says It's a Smishing Scam",
       "verified_sha256": "eeea58d1bdeecfbf53d04c44838524798487cb1504e9f1f0e86cabaa1e52eaaf"
+    },
+    "TEC-20261222-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 03288b4540b524fc5d2852a26923e82213df1a7eb03f429232bd22a0c74a51bc",
+      "approved_at": "2026-12-23T20:45:16.468779+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "5be6729497882f3067638415b043b2c319b104ad4d7e1a7ebb056a099f8ce2c6",
+      "bytes": 10564454,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "51433247710",
+      "delivered_at": "2026-12-23T20:45:25Z",
+      "description": "Tech support pop-up scams: the FTC says real security pop-ups never ask you to call a phone number, and real tech companies won't call, email or text about a problem with your computer. Callers fake a virus scan, ask for remote access and want gift cards, wires or crypto; in one FTC case people paid $27-$58 plus $199-$499 upsells, and $26 million went back in refunds. Sources: FTC tech support scams page; FTC consumer alerts (2025, 2024). Question for you: has a pop-up ever told you to call?\n\n#DAASTech #ScamAlert #CyberSecurity #Shorts",
+      "duration_s": 56.55,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261222-004/5be672949788/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261222-004/5be672949788/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51433247710",
+      "stage": "DELIVERED",
+      "title": "Tech Support Pop-Up Scam: Never Call the Number",
+      "verified_sha256": "5be6729497882f3067638415b043b2c319b104ad4d7e1a7ebb056a099f8ce2c6"
     }
   },
   "requests": {
