@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-23T02:29:59Z",
+  "generated_at": "2026-12-23T05:58:49Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "717ff4daf3b35be49572c50da0681d525d22d54a",
-    "production_ledger_sha256": "0e3e4e69a34cbb5b65c2db734fb3dc04d25990177bfe3a769579c04cce2d3105",
+    "ledger_parent_commit": "96764780b9e94b862338ce162a7f6dcad25287e5",
+    "production_ledger_sha256": "736b768510105aa2207d9e21d3d8cbc55c841b318b9bce7b400c8b525443cee3",
     "publish_ledger_sha256": "3b054d7182869d85b7c8c742e072120e3ce54e46435b85ef049addc505d1af09"
   },
   "counts": {
     "BLOCKED": 5,
-    "DELIVERED": 3,
-    "PLANNED": 26,
-    "PRODUCED": 15,
+    "DELIVERED": 4,
+    "PLANNED": 28,
+    "PRODUCED": 14,
     "PUBLISHED": 146,
     "RETIRED": 8,
     "SCHEDULED": 23
@@ -675,11 +675,14 @@
     {
       "content_id": "BIZ-20261214-001",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "51227672643",
       "media_sha256": "60207aad3fbd0524fa2493f12c0ffcb93ea25294b4e3d999a62a582a046fff6b",
       "produced_at": "2026-12-23T02:29:59+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2026-12-23T05:58:43.254193+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261214-001/60207aad3fbd/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "BIZ-20261222-001",
@@ -695,6 +698,12 @@
     },
     {
       "content_id": "BIZ-20261222-003",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20261223-001",
       "channel_key": "DAAS-BUSINESS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
@@ -2662,6 +2671,12 @@
     },
     {
       "content_id": "TEC-20261222-004",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261223-001",
       "channel_key": "DAAS-TECH",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
