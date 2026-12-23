@@ -1425,6 +1425,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "51334511163"
+    },
+    "TEC-20261222-003": {
+      "at": "2026-12-23T12:42:13Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "51334511163"
     }
   },
   "ops_requests": {
@@ -9552,6 +9559,30 @@
       "stage": "DELIVERED",
       "title": "Holiday Job Scams: Never Pay to Get Paid",
       "verified_sha256": "75cc2ae6fef01776ea48eae83f6a211d45fc1bc332989016905a1e4362328c86"
+    },
+    "TEC-20261222-003": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation fd74379e6a05d882e90e381e9397c03b9883a913fcf33a47de30bd9a4136465b",
+      "approved_at": "2026-12-23T12:42:05.754346+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "eeea58d1bdeecfbf53d04c44838524798487cb1504e9f1f0e86cabaa1e52eaaf",
+      "bytes": 10121551,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "51334511163",
+      "delivered_at": "2026-12-23T12:42:13Z",
+      "description": "Unpaid toll text scam: the FBI's IC3 logged over 2,000 complaints about texts demanding a $12.51 toll to avoid a $50.00 late fee, and one group registered over 10,000 scam domains. Don't tap or reply Y: check your account on the toll service's real website, delete the text, and report the number and link to IC3. Sources: FBI IC3 PSA; AP via ABC News; Infosecurity Magazine. Question for you: have you received one of these texts?\n\n#DAASTech #ScamAlert #Smishing #Shorts",
+      "duration_s": 53.66,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261222-003/eeea58d1bdee/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261222-003/eeea58d1bdee/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51334511163",
+      "stage": "DELIVERED",
+      "title": "Unpaid Toll Text? The FBI Says It's a Smishing Scam",
+      "verified_sha256": "eeea58d1bdeecfbf53d04c44838524798487cb1504e9f1f0e86cabaa1e52eaaf"
     }
   },
   "requests": {
