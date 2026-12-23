@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261223-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Stilton Cheese Rules: Three Counties, Never Pressed",
+  "title_candidates": [
+    "Stilton Cheese: Why It Can't Be Made in Stilton",
+    "Why Can't Stilton Village Make Stilton Cheese?",
+    "Stilton Cheese Rules: Three Counties, Never Pressed",
+    "Blue Stilton PDO: Six Dairies, Three Counties"
+  ],
+  "description": "Stilton cheese rules: it can never be made in Stilton village, which is in Cambridgeshire. The protected name allows only Derbyshire, Leicestershire and Nottinghamshire, with PDO status since 1996. Rules: pasteurized cow's milk, a cylinder never pressed and forming its own crust, Penicillium roqueforti blue mould, at least 48% milk fat in the dry matter. In October 2013 Defra rejected an application to add the village; six major dairies make over a million cheeses a year. Sources: UK PDO specification (gov.uk); DairyReporter and ITV News (October 2013); Slow Food Foundation. Question for you: is Stilton on your holiday cheese board?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Stilton",
+    "#Cheese",
+    "#Shorts"
+  ],
+  "tags": [
+    "Stilton cheese",
+    "Blue Stilton",
+    "Stilton PDO",
+    "why Stilton can't be made in Stilton",
+    "British cheese rules",
+    "Christmas cheese"
+  ],
+  "script": "Stilton cheese can never be made in Stilton, the village it's named after. The village is in Cambridgeshire. The protected name allows only three counties: Derbyshire, Leicestershire and Nottinghamshire. Stilton has held protected designation of origin status since 1996. And the rules go further. Pasteurized cow's milk only. A cylinder, never pressed, forming its own crust. Blue mould, Penicillium roqueforti, added to the milk or sprayed onto the curds. And at least 48 percent milk fat in the dry matter. In October 2013, Defra rejected an application to add the village. A local pub landlord called it ridiculous. Six major dairies make over a million of these cheeses a year. So a world-famous name comes from a place the law leaves out. Follow DAAS Luxury for the origin rules behind famous foods.",
+  "scenes": [
+    {
+      "text": "Never made in Stilton",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Stilton village",
+          "points": [
+            "Cambridgeshire"
+          ]
+        },
+        "right": {
+          "title": "Stilton cheese",
+          "points": [
+            "Three other counties"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Three counties only",
+      "visual_intent": "the area",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Derbyshire",
+          "Leicestershire",
+          "Nottinghamshire"
+        ]
+      }
+    },
+    {
+      "text": "Protected origin since 1996",
+      "visual_intent": "the protection",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1996: protected designation of origin",
+          "Oct 2013: Defra rejects adding the village"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Pasteurized, never pressed",
+      "visual_intent": "the method",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Pasteurized cow's milk",
+          "Cylinder, never pressed",
+          "Forms its own crust"
+        ]
+      }
+    },
+    {
+      "text": "Penicillium roqueforti",
+      "visual_intent": "the blue",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Mould added to milk or curds",
+          "Cheese pierced",
+          "Blue veins"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "At least 48% fat in dry matter",
+      "visual_intent": "the spec",
+      "visual": {
+        "kind": "number",
+        "value": "48%",
+        "label": "minimum milk fat in the dry matter"
+      }
+    },
+    {
+      "text": "Six major dairies",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "number",
+        "value": "1,000,000+",
+        "label": "cheeses a year from six major dairies"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf",
+      "title": "UK protected food name specification: Stilton cheese (Blue Stilton / White Stilton), PDO (gov.uk)",
+      "supports": "Geographical area: the Counties of Leicestershire, Derbyshire and Nottinghamshire; each variety can be made only from pasteurised cow's milk; made in cylindrical form, with no applied pressure and forming its own crust or coat; a blue mould, penicillium roqueforti, is added to the milk and/or sprayed onto the curds; fat: minimum 48 % milk fat in the dry matter; Stilton cheeses have been made in the defined area for more than 250 years; applicant group: Stilton Cheese Makers Association.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.dairyreporter.com/Article/2013/10/24/Make-Stilton-in-Stilton-No%21-Defra-rejects-Stilton-PDO-amendment/",
+      "title": "DairyReporter (24-Oct-2013): Make Stilton in Stilton? No! Defra rejects Stilton PDO amendment",
+      "supports": "Defra rejected The Original Cheese Company's application (October 2013); the village of Stilton in neighbouring Cambridgeshire; cheese can only be sold under the name 'Stilton' if it is made in Leicestershire, Derbyshire, or Nottinghamshire.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://itv.com/news/central/2013-10-22/stiltons-bid-to-make-stilton-fails",
+      "title": "ITV News Central (22 October 2013): Stilton's bid to make Stilton fails",
+      "supports": "Defra rejected the application to amend the Protected Designation of Origin (PDO) to include Stilton; The Bell Inn in Stilton, Cambridgeshire; Stilton can only be produced in Leicestershire, Derbyshire and Nottinghamshire; landlord Liam McGivern: 'It's ridiculous that we can't make Stilton in Stilton.'",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.fondazioneslowfood.com/en/slow-food-presidia/defense-traditional-production-raw-milk-stilton/",
+      "title": "Slow Food Foundation: Defense of traditional production of raw milk Stilton",
+      "supports": "In 1996 Stilton obtained PDO status from the European Union; the legislation insists on the obligatory use of pasteurized milk; never being pressed during the production process; the six major dairies together produce over a million cheeses a year.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "Stilton cheese"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch55-lux-20261223-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 55, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury origin-rules track (seasonal: Stilton is a Christmas cheese-board staple in the next 7 days): Luxury covers Parmigiano, Iberico, Champagne and Kobe but no British PDO; most Stilton videos mention the three counties but skip the never-pressed and 48% fat rules and the rejected October 2013 bid to add the village.",
+    "hook": "Stilton cheese can never be made in Stilton, the village it's named after.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Never made in Stilton'",
+    "cta": "Follow DAAS Luxury for the origin rules behind famous foods.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast paradox hook (never made in Stilton) with a keyword-first payoff title and a payoff ending lifts stayed-to-watch on Luxury.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261223-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Is Ice Slippery? It's Not Pressure, Even at -30°C",
+  "title_candidates": [
+    "Why Is Ice Slippery? It's Not Pressure, Even at -30°C",
+    "Why Is Ice Slippery? The Hidden Liquid Layer",
+    "Why Ice Is Slippery: The Pressure Myth Explained",
+    "Ice Is Slippery Even When You Stand Still. Here's Why"
+  ],
+  "description": "Why is ice slippery? Not because your weight melts it: skating works at -30°C, and pressure can't lower water's melting point below -22°C. John Joly's 1886 calculation gave 466 atmospheres and only -3.5°C. Friction heating (1939) helps a moving skate but not someone standing still. The leading answer is a liquid-like layer on the ice surface, measured at most 12 nm thick at -24°C and 70 nm near melting; scientists still debate why it forms. Sources: Physics Today (2005); West Texas A&M (2013); Science News (2024); Quanta Magazine (2025). Question for you: did you learn the pressure explanation in school?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Physics",
+    "#Shorts"
+  ],
+  "tags": [
+    "why is ice slippery",
+    "ice slippery science",
+    "pressure melting myth",
+    "liquid-like layer ice",
+    "premelting",
+    "ice skating physics"
+  ],
+  "script": "Skaters glide on ice as cold as minus 30 degrees Celsius, far too cold for pressure to melt it. The textbook answer: a blade's weight melts a film of water. In 1886, John Joly calculated 466 atmospheres, lowering the melting point to only minus 3.5 degrees. And no amount of pressure pushes it below minus 22. Friction heating, proposed in 1939, helps a moving skate, but ice is slippery even when you stand still. The leading answer is a liquid-like layer on the surface of ice, even well below freezing. It's been measured at most 70 nanometers thick near melting, and 12 at minus 24. Scientists still debate why it forms. So at minus 30, it isn't pressure that lets skaters glide; it's that layer. Follow DAAS Facts for everyday science with surprising mechanisms.",
+  "scenes": [
+    {
+      "text": "Skaters glide at -30°C",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "-30°C",
+        "label": "skating still possible"
+      }
+    },
+    {
+      "text": "The textbook answer: pressure",
+      "visual_intent": "old theory",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Blade weight",
+          "Pressure melts ice",
+          "Film of water"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "1886: only -3.5°C",
+      "visual_intent": "the numbers",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Joly 1886",
+          "points": [
+            "466 atmospheres"
+          ]
+        },
+        "right": {
+          "title": "Melting point",
+          "points": [
+            "only -3.5°C"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Never below -22°C",
+      "visual_intent": "pressure limit",
+      "visual": {
+        "kind": "bars",
+        "title": "Lowest melting point under pressure vs skating",
+        "items": [
+          [
+            "Pressure limit",
+            22
+          ],
+          [
+            "Skating",
+            30
+          ]
+        ],
+        "unit": "degrees below 0 °C",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Friction? Not when standing still",
+      "visual_intent": "second theory",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Moving skate",
+          "points": [
+            "Friction heats"
+          ]
+        },
+        "right": {
+          "title": "Standing still",
+          "points": [
+            "Still slippery"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A liquid-like surface layer",
+      "visual_intent": "the answer",
+      "visual": {
+        "kind": "bars",
+        "title": "Layer thickness, upper limit",
+        "items": [
+          [
+            "-24°C",
+            12
+          ],
+          [
+            "-0.7°C",
+            70
+          ]
+        ],
+        "unit": "nm",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "It's that layer",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Ice surface",
+          "Liquid-like layer",
+          "Skaters glide"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://physicstoday.aip.org/features/why-is-ice-slippery",
+      "title": "Physics Today (2005), Robert Rosenberg: Why is ice slippery?",
+      "supports": "Asking why ice is slippery is thus roughly equivalent to asking how a liquid or liquid-like layer can occur on the ice surface. Joly (1886) calculated a pressure of 466 atmospheres and a corresponding melting point of -3.5 C. Skating is possible in climates as cold as -30 C. Bowden and Hughes, in a 1939 article, proposed frictional heating. In 1859 Michael Faraday postulated that a thin film of liquid covers the surface of ice (lecture 7 June 1850). Doppenschmidt and Butt (1998): the upper limit in thickness of the liquid-like layer varied from 12 nm at -24 C to 70 nm at -0.7 C.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://wtamu.edu/~cbaird/sq/2013/12/10/why-is-ice-slippery/",
+      "title": "Christopher S. Baird, West Texas A&M University: Why is ice slippery? (2013)",
+      "supports": "A thin layer of liquid water is what makes ice slippery and not directly the ice itself. No matter how much pressure you apply, you can't lower the melting point of water below -22 degrees Celsius. Pressure melting was proposed by John Joly in 1886; while pressure can play a role, it is not the dominant effect. Frictional heating (Bowden and Hughes, 1939) cannot explain why a slippery layer forms even if the object is perfectly motionless. Ice has been found to always have a thin liquid layer on its surface, even at temperature well below freezing.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.sciencenews.org/article/ice-slippery-molecules-water",
+      "title": "Science News (2024-05-22): Here's how ice may get so slippery",
+      "supports": "Frozen water's slipperiness comes from a liquidlike layer on its surface; the idea of a liquidlike coating was first pondered by British scientist Michael Faraday in the 1850s.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.quantamagazine.org/why-is-ice-slippery-a-new-hypothesis-slides-into-the-chat-20251208/",
+      "title": "Quanta Magazine (2025-12-08): Why is ice slippery? A new hypothesis",
+      "supports": "Scientists generally agree that this lubricating, liquidlike layer is what makes ice slippery. They disagree, though, about why the layer forms. Bowden and Hughes calculated that for pressure melting the skier would have to weigh thousands of kilograms.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is ice slippery"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch55-fac-20261223-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 55, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Facts winter-science track (seasonal: icy sidewalks, skating and holiday rinks in the next 7 days): Facts covers frozen pipes, road salt, frost and tongue-on-pole but not why ice is slippery; most videos still teach pressure melting, or stop at 'a water layer' without the -22°C pressure limit, the 466-atmosphere figure, or that the cause is still debated.",
+    "hook": "Skaters glide on ice as cold as minus 30 degrees Celsius, far too cold for pressure to melt it.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Skaters glide at -30°C'",
+    "cta": "Follow DAAS Facts for everyday science with surprising mechanisms.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (-30°C) with a question-keyword title and a loop ending lifts stayed-to-watch on Facts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

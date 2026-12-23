@@ -1,0 +1,301 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "What Makes Harris Tweed Real? The 3-Part Legal Test",
+      "title_candidates": [
+        "Harris Tweed Act 1993: Handwoven at Home, by Law",
+        "Harris Tweed Rules: Why It Must Be Woven at Home",
+        "What Makes Harris Tweed Real? The 3-Part Legal Test",
+        "Harris Tweed Orb Label: What the Law Requires"
+      ],
+      "script": "By law, Harris Tweed must be handwoven by islanders in their own homes. Not in a factory. That's the Harris Tweed Act 1993, an Act of Parliament dated July 20, 1993. Its definition has three parts. Handwoven by the islanders at their homes in the Outer Hebrides. Finished in the Outer Hebrides. And made from pure virgin wool, dyed and spun in the Outer Hebrides. All three, on the islands. Cloth that misses one isn't Harris Tweed under the Act. The Act also created the Harris Tweed Authority, successor to an association formed in 1909. That same year, it registered the trademark: an orb topped by a Maltese cross. So every genuine length starts the same way: handwoven by islanders in their own homes. Follow DAAS Luxury for the laws behind luxury labels.",
+      "scenes": [
+        {
+          "text": "By law: woven at home",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Harris Tweed",
+              "points": [
+                "Handwoven at home"
+              ]
+            },
+            "right": {
+              "title": "Factory loom cloth",
+              "points": [
+                "Not Harris Tweed"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Harris Tweed Act 1993",
+          "visual_intent": "the law",
+          "visual": {
+            "kind": "number",
+            "value": "1993",
+            "label": "Act of Parliament defines Harris Tweed"
+          }
+        },
+        {
+          "text": "Three-part legal test",
+          "visual_intent": "definition",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Handwoven at islanders' homes",
+              "Finished in the Outer Hebrides",
+              "Virgin wool dyed and spun there"
+            ]
+          }
+        },
+        {
+          "text": "Miss one: not Harris Tweed",
+          "visual_intent": "consequence",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Fails one part",
+              "Outside the definition",
+              "Can't be Harris Tweed under the Act"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The orb, since 1909",
+          "visual_intent": "the trademark",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1909: association formed, orb trademark registered",
+              "1993: Harris Tweed Authority created"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Orb and Maltese cross",
+          "visual_intent": "the mark",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Orb",
+              "Topped by a Maltese cross",
+              "Registered in 1909"
+            ]
+          }
+        },
+        {
+          "text": "Handwoven at home",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Island wool",
+              "Woven at home",
+              "Finished on the islands"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://legislation.gov.uk/ukla/1993/11/section/7/enacted/data.html",
+          "title": "Harris Tweed Act 1993, section 7: Definition of Harris Tweed (legislation.gov.uk)",
+          "supports": "In this Act 'Harris Tweed' means a tweed which has been handwoven by the islanders at their homes in the Outer Hebrides, finished in the Outer Hebrides, and made from pure virgin wool dyed and spun in the Outer Hebrides.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.legislation.gov.uk/ukla/1993/11/introduction/enacted",
+          "title": "Harris Tweed Act 1993, introduction and recitals (legislation.gov.uk)",
+          "supports": "Harris Tweed Act 1993, 1993 chapter xi, 20th July 1993; provides for the establishment of a Harris Tweed Authority and for the Authority to become the successor to The Harris Tweed Association Limited; in 1909 The Harris Tweed Association Limited was formed; in the same year the Company registered the trade mark incorporating an orb surmounted by a Maltese cross.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "Harris Tweed",
+      "hashtags": [
+        "#DAASLuxury",
+        "#HarrisTweed",
+        "#Craftsmanship",
+        "#Shorts"
+      ],
+      "tags": [
+        "Harris Tweed",
+        "Harris Tweed Act 1993",
+        "Harris Tweed orb",
+        "what is Harris Tweed",
+        "handwoven tweed",
+        "Outer Hebrides tweed"
+      ],
+      "description": "Harris Tweed is defined by law: the Harris Tweed Act 1993 says it must be handwoven by the islanders at their homes in the Outer Hebrides, finished there, and made from pure virgin wool dyed and spun there. The Act created the Harris Tweed Authority, successor to the association formed in 1909, which registered the orb trademark that year. Sources: Harris Tweed Act 1993 (legislation.gov.uk), section 7 and the Act's introduction and recitals. Question for you: do you own anything with the orb label?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Luxury legal-definition track (seasonal: winter tweed jackets and holiday gifting in the next 7 days): Luxury covers cashmere, couture, hallmarks and spirits labels but no fabric made by statute; most Harris Tweed videos show the looms but skip the Act's three-part definition and the 1909 orb trademark.",
+      "hypothesis": "A legal-stake statement hook with a keyword-first number title and a loop ending lifts stayed-to-watch on Luxury."
+    },
+    {
+      "n": 2,
+      "title": "Stilton Cheese Rules: Three Counties, Never Pressed",
+      "title_candidates": [
+        "Stilton Cheese: Why It Can't Be Made in Stilton",
+        "Why Can't Stilton Village Make Stilton Cheese?",
+        "Stilton Cheese Rules: Three Counties, Never Pressed",
+        "Blue Stilton PDO: Six Dairies, Three Counties"
+      ],
+      "script": "Stilton cheese can never be made in Stilton, the village it's named after. The village is in Cambridgeshire. The protected name allows only three counties: Derbyshire, Leicestershire and Nottinghamshire. Stilton has held protected designation of origin status since 1996. And the rules go further. Pasteurized cow's milk only. A cylinder, never pressed, forming its own crust. Blue mould, Penicillium roqueforti, added to the milk or sprayed onto the curds. And at least 48 percent milk fat in the dry matter. In October 2013, Defra rejected an application to add the village. A local pub landlord called it ridiculous. Six major dairies make over a million of these cheeses a year. So a world-famous name comes from a place the law leaves out. Follow DAAS Luxury for the origin rules behind famous foods.",
+      "scenes": [
+        {
+          "text": "Never made in Stilton",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Stilton village",
+              "points": [
+                "Cambridgeshire"
+              ]
+            },
+            "right": {
+              "title": "Stilton cheese",
+              "points": [
+                "Three other counties"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Three counties only",
+          "visual_intent": "the area",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Derbyshire",
+              "Leicestershire",
+              "Nottinghamshire"
+            ]
+          }
+        },
+        {
+          "text": "Protected origin since 1996",
+          "visual_intent": "the protection",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1996: protected designation of origin",
+              "Oct 2013: Defra rejects adding the village"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Pasteurized, never pressed",
+          "visual_intent": "the method",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Pasteurized cow's milk",
+              "Cylinder, never pressed",
+              "Forms its own crust"
+            ]
+          }
+        },
+        {
+          "text": "Penicillium roqueforti",
+          "visual_intent": "the blue",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Mould added to milk or curds",
+              "Cheese pierced",
+              "Blue veins"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "At least 48% fat in dry matter",
+          "visual_intent": "the spec",
+          "visual": {
+            "kind": "number",
+            "value": "48%",
+            "label": "minimum milk fat in the dry matter"
+          }
+        },
+        {
+          "text": "Six major dairies",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "number",
+            "value": "1,000,000+",
+            "label": "cheeses a year from six major dairies"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://assets.publishing.service.gov.uk/media/5fd3677c8fa8f54d564af06b/pfn-stilton-cheese.pdf",
+          "title": "UK protected food name specification: Stilton cheese (Blue Stilton / White Stilton), PDO (gov.uk)",
+          "supports": "Geographical area: the Counties of Leicestershire, Derbyshire and Nottinghamshire; each variety can be made only from pasteurised cow's milk; made in cylindrical form, with no applied pressure and forming its own crust or coat; a blue mould, penicillium roqueforti, is added to the milk and/or sprayed onto the curds; fat: minimum 48 % milk fat in the dry matter; Stilton cheeses have been made in the defined area for more than 250 years; applicant group: Stilton Cheese Makers Association.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.dairyreporter.com/Article/2013/10/24/Make-Stilton-in-Stilton-No%21-Defra-rejects-Stilton-PDO-amendment/",
+          "title": "DairyReporter (24-Oct-2013): Make Stilton in Stilton? No! Defra rejects Stilton PDO amendment",
+          "supports": "Defra rejected The Original Cheese Company's application (October 2013); the village of Stilton in neighbouring Cambridgeshire; cheese can only be sold under the name 'Stilton' if it is made in Leicestershire, Derbyshire, or Nottinghamshire.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://itv.com/news/central/2013-10-22/stiltons-bid-to-make-stilton-fails",
+          "title": "ITV News Central (22 October 2013): Stilton's bid to make Stilton fails",
+          "supports": "Defra rejected the application to amend the Protected Designation of Origin (PDO) to include Stilton; The Bell Inn in Stilton, Cambridgeshire; Stilton can only be produced in Leicestershire, Derbyshire and Nottinghamshire; landlord Liam McGivern: 'It's ridiculous that we can't make Stilton in Stilton.'",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.fondazioneslowfood.com/en/slow-food-presidia/defense-traditional-production-raw-milk-stilton/",
+          "title": "Slow Food Foundation: Defense of traditional production of raw milk Stilton",
+          "supports": "In 1996 Stilton obtained PDO status from the European Union; the legislation insists on the obligatory use of pasteurized milk; never being pressed during the production process; the six major dairies together produce over a million cheeses a year.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "Stilton cheese",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Stilton",
+        "#Cheese",
+        "#Shorts"
+      ],
+      "tags": [
+        "Stilton cheese",
+        "Blue Stilton",
+        "Stilton PDO",
+        "why Stilton can't be made in Stilton",
+        "British cheese rules",
+        "Christmas cheese"
+      ],
+      "description": "Stilton cheese rules: it can never be made in Stilton village, which is in Cambridgeshire. The protected name allows only Derbyshire, Leicestershire and Nottinghamshire, with PDO status since 1996. Rules: pasteurized cow's milk, a cylinder never pressed and forming its own crust, Penicillium roqueforti blue mould, at least 48% milk fat in the dry matter. In October 2013 Defra rejected an application to add the village; six major dairies make over a million cheeses a year. Sources: UK PDO specification (gov.uk); DairyReporter and ITV News (October 2013); Slow Food Foundation. Question for you: is Stilton on your holiday cheese board?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Luxury origin-rules track (seasonal: Stilton is a Christmas cheese-board staple in the next 7 days): Luxury covers Parmigiano, Iberico, Champagne and Kobe but no British PDO; most Stilton videos mention the three counties but skip the never-pressed and 48% fat rules and the rejected October 2013 bid to add the village.",
+      "hypothesis": "A contrast paradox hook (never made in Stilton) with a keyword-first payoff title and a payoff ending lifts stayed-to-watch on Luxury."
+    }
+  ]
+}

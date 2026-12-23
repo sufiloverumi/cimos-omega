@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261223-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Venus Morning Star: Widest From the Sun on January 3",
+  "title_candidates": [
+    "Venus Morning Star: Widest From the Sun on January 3",
+    "Venus Morning Star January 2027: Look East Before Dawn",
+    "That Bright Star Before Dawn Is Venus. Here's Why",
+    "Venus Greatest Elongation 2027: 47 Degrees From the Sun"
+  ],
+  "description": "Venus morning star: the brilliant 'star' in the east before dawn this January is the planet Venus. On January 3, 2027 it reaches greatest western elongation, about 47 degrees from the Sun, its widest. West of the Sun means it rises first and shines as the morning star, at about magnitude -4.5, the brightest planet visible from Earth. The cycle repeats about every 584 days, and Venus stays in the predawn sky until late June or early July 2027. Sources: EarthSky; Star Walk; timeanddate; hemel.waarnemen.com. Question for you: have you ever mistaken Venus for a star or a plane?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Astronomy",
+    "#Venus",
+    "#Shorts"
+  ],
+  "tags": [
+    "Venus morning star",
+    "Venus greatest elongation 2027",
+    "Venus January 2027",
+    "morning star",
+    "bright star before dawn",
+    "night sky January 2027"
+  ],
+  "script": "The brilliant morning star before dawn this January isn't a star at all. It's the planet Venus. You'll only ever see it in the east before sunrise, or the west after sunset, never overhead at midnight. On January 3, 2027, it reaches greatest western elongation, its widest angle from the Sun, about 47 degrees. It never gets much farther. Western means it sits west of the Sun, so it shows up in the morning sky as the morning star. At about magnitude minus 4.5, it's the brightest planet visible from Earth. This cycle repeats about every 584 days. And Venus stays in the eastern predawn sky until late June or early July 2027. So look low in the east around sunrise, and catch it. Follow DAAS Facts for night-sky events with the science behind them.",
+  "scenes": [
+    {
+      "text": "That morning star? It's Venus",
+      "visual_intent": "hook reveal",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Looks like",
+          "points": [
+            "A bright star"
+          ]
+        },
+        "right": {
+          "title": "Actually",
+          "points": [
+            "The planet Venus"
+          ]
+        }
+      }
+    },
+    {
+      "text": "East at dawn, west at dusk",
+      "visual_intent": "where to look",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before sunrise",
+          "points": [
+            "East"
+          ]
+        },
+        "right": {
+          "title": "After sunset",
+          "points": [
+            "West"
+          ]
+        }
+      }
+    },
+    {
+      "text": "January 3: 47° from the Sun",
+      "visual_intent": "the event",
+      "visual": {
+        "kind": "number",
+        "value": "47°",
+        "label": "greatest western elongation, Jan 3, 2027"
+      }
+    },
+    {
+      "text": "West of the Sun = morning star",
+      "visual_intent": "the geometry",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Venus west of the Sun",
+          "Rises before the Sun",
+          "Morning star"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Brightest planet: about -4.5",
+      "visual_intent": "brightness",
+      "visual": {
+        "kind": "number",
+        "value": "-4.5",
+        "label": "approximate magnitude"
+      }
+    },
+    {
+      "text": "Every 584 days",
+      "visual_intent": "the cycle",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Jan 3, 2027: greatest western elongation",
+          "Late June to early July 2027: leaves the predawn sky"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Look low in the east",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Before sunrise",
+          "Low in the east",
+          "Brightest point of light"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/",
+      "title": "EarthSky: Venus greatest elongation before sunrise (January 3, 2027)",
+      "supports": "Venus's greatest elongation will fall on January 3, 2027; greatest elongation distance for Venus will be 47 degrees; it's now the glorious 'morning star' for all of Earth; it's always east before sunrise, or west after sunset (never overhead at midnight); Venus is the brightest planet visible from Earth; it'll remain in the eastern predawn sky until late June or early July 2027.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://starwalk.space/en/news/what-is-elongation",
+      "title": "Star Walk: Greatest elongations of Mercury and Venus in 2027",
+      "supports": "On January 3, at 17:58 GMT, Venus reaches greatest western elongation, appearing 46 degrees 57 minutes from the Sun, a brilliant 'Morning Star' (mag -4.5); at greatest western elongation, they are visible as morning objects; the cycle repeats about 584 days (19 months).",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.timeanddate.com/astronomy/what-is-greatest-elongation.html",
+      "title": "timeanddate: What is greatest elongation?",
+      "supports": "Venus shines as the Morning Star at greatest western elongation and as the Evening Star at greatest eastern elongation; Venus ranges from 45 to 47 degrees removed from the Sun at these events; the cycle is about 584 days.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://hemel.waarnemen.com/venus/elongaties/venuselongatie_20270103.html",
+      "title": "hemel.waarnemen.com: Venus elongation 3 January 2027 (Dutch)",
+      "supports": "On Sunday 3 January 2027 Venus is at a distance of 47.0 degrees west of the Sun, magnitude -4.6; Venus is therefore currently the morning star, rising before the Sun in the east.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "Venus morning star"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch55-fac-20261223-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 55, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Facts night-sky track (seasonal: Venus greatest western elongation on January 3, inside the next 7-14 days, listed in research LATEST.md): Facts covers meteor showers, supermoons and twinkling but not Venus; most 'morning star' videos give no reason it is only seen near dawn or dusk, or what 'western elongation' means.",
+    "hook": "The brilliant morning star before dawn this January isn't a star at all.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'That morning star? It's Venus'",
+    "cta": "Follow DAAS Facts for night-sky events with the science behind them.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast reveal hook (it isn't a star) with a keyword-first date title and a practical payoff ending lifts stayed-to-watch on Facts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

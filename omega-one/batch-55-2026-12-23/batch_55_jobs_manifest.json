@@ -1,0 +1,66 @@
+{
+  "batch": "daas_batch_55X",
+  "created": "2026-12-23",
+  "source_manifest": "original Claude scripts in omega-one/batch-55-2026-12-23/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "FAC-20261223-001",
+      "draft_id": "claude-batch55-fac-20261223-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Is Ice Slippery? It's Not Pressure, Even at -30°C",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "952d246e20ec0f127199f9f3fcf2ad786686b24e24ba58cd385734ebb3af2c91",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261223-001",
+      "draft_id": "claude-batch55-lux-20261223-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "What Makes Harris Tweed Real? The 3-Part Legal Test",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "118b81877238795acaa4fb05ad998bbc769b2f174182cb60cb148f67a32e560e",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20261223-002",
+      "draft_id": "claude-batch55-fin-20261223-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Estimated Tax Penalty: The 90%, 100% and 110% Rules",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "39e97019ddbe9fec478903cfb43af417195c8980cb62acd5cba5d9742e3fa409",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20261223-002",
+      "draft_id": "claude-batch55-fac-20261223-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Venus Morning Star: Widest From the Sun on January 3",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "4a1f77302dddc7d1723180aba7d966d1cf7f0290862689b872cb3397f0398bfb",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261223-002",
+      "draft_id": "claude-batch55-lux-20261223-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Stilton Cheese Rules: Three Counties, Never Pressed",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "9ce3ad9e7921fac79944125d90a9b6edaa93f0ee3f30744f919bf02a21becc56",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
