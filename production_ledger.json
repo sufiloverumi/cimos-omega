@@ -463,15 +463,11 @@
       "run_id": "50953554836"
     },
     "FAC-20261214-001": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.665', 'SNR_DB=15.0']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:45:02Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "FAC-20261222-101": {
       "at": "2026-12-22T06:44:20Z",
@@ -6807,6 +6803,30 @@
       "stage": "DELIVERED",
       "title": "Why Frozen Pipes Burst: Trapped Water, Not the Ice",
       "verified_sha256": "eac7876a5292bb0518e7404e2df22c5d3e522c3f844989a53a71bf911091b32a"
+    },
+    "FAC-20261214-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:44:56.268775+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "483d5c0e8eac0c645f376d4380222ba82158e81639b15e33e4928d07a2293928",
+      "bytes": 11068461,
+      "channel_key": "DAAS-FACTS",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:45:02Z",
+      "description": "Frost above freezing is real: your windshield can ice over when the thermometer reads 36 degrees, because official temperature is measured four to five feet up, and on clear, calm nights the air touching the glass can be up to ten degrees colder. At 32 on the surface, water vapor turns straight into ice, so frost isn't frozen dew. Sources: National Weather Service (training page, La Crosse, Louisville); Australian Bureau of Meteorology. Question for you: what's the warmest reading you've ever seen frost at?\n\n#DAASFacts #Frost #WinterScience #Shorts",
+      "duration_s": 55.12,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261214-001/483d5c0e8eac/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261214-001/483d5c0e8eac/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Frost at 36 Degrees? Why Your Windshield Freezes First",
+      "verified_sha256": "483d5c0e8eac0c645f376d4380222ba82158e81639b15e33e4928d07a2293928"
     },
     "FAC-20261222-101": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",
