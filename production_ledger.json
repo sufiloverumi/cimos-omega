@@ -893,15 +893,11 @@
       "run_id": "51409036176"
     },
     "LUX-20261212-004": {
-      "at": "2026-12-22T02:24:56Z",
-      "blocking": [
-        "AUDIO_WARN ['SPEECH_RATIO=0.695', 'SNR_DB=15.0']"
-      ],
-      "decision": "ESCALATE",
-      "next": "human release request (release / release_batch) or fix and re-render",
+      "at": "2026-12-23T18:40:44Z",
+      "decision": "AUTO_PASS",
       "policy": "editorial-v3",
-      "run_id": "50953554836",
-      "warnings": []
+      "released": true,
+      "run_id": "51409036176"
     },
     "LUX-20261212-005": {
       "at": "2026-12-22T02:24:56Z",
@@ -8111,6 +8107,30 @@
       "stage": "DELIVERED",
       "title": "Iberico Ham Labels Explained From Black to White",
       "verified_sha256": "cd4d51755c6afff8759b7bfbd98a51076746b649b3de5c79ae00a0c154d7d17a"
+    },
+    "LUX-20261212-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 2efd7544aadb99b9aaf82890fde5bfbfe3673c2f4abfa9b4e345d0426080bad0",
+      "approved_at": "2026-12-23T18:40:36.193612+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "821964cfc98cd64f7e76b367110805f9637b38e83b068dd2099338f335704109",
+      "bytes": 9526596,
+      "channel_key": "DAAS-LUXURY",
+      "deliver_run_id": "51409036176",
+      "delivered_at": "2026-12-23T18:40:44Z",
+      "description": "Extra Dry vs Brut: Extra Dry Champagne (12-17 g/L sugar) is sweeter than Brut (under 12 g/L). The full scale from Brut Nature to Doux, sugar per glass, and why sources' ranges overlap. Sources: Decanter; Wine Folly; Difford's Guide. Question for you: which do you pour for New Year's, Brut or something sweeter?\n\n#DAASLuxury #Champagne #Wine #Shorts",
+      "duration_s": 50.0,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-004/821964cfc98c/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-004/821964cfc98c/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-51409036176",
+      "stage": "DELIVERED",
+      "title": "Extra Dry vs Brut Champagne: Which One Is Sweeter",
+      "verified_sha256": "821964cfc98cd64f7e76b367110805f9637b38e83b068dd2099338f335704109"
     },
     "LUX-20261222-101": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 7d5d861ea5da5bba3ff6b47b82cbaa8eadfe63798e61ad9bed5f523f3bf68582",
