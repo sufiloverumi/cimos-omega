@@ -1,8 +1,7 @@
 # OMEGA ONE operations report
-Generated 2026-12-24T01:32:54Z (deterministic, from omega-ledger). Verified publications to date: **151**.
+Generated 2026-12-24T01:32:58Z (deterministic, from omega-ledger). Verified publications to date: **151**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE LUX-20261212-001 (DAAS-LUXURY) due Wed Dec 23 15:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 3 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
@@ -12,12 +11,12 @@ Generated 2026-12-24T01:32:54Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 23 | 1 | 7 | Thu Dec 24 15:00 PT | 3 | 4 | 1987 |
-| DAAS-TECH | 24 | 4 | 9 | Sat Dec 26 18:00 PT | 2 | 4 | 931 |
+| DAAS-LUXURY | 23 | 1 | 7 | Thu Dec 24 15:00 PT | 3 | 4 | 1993 |
+| DAAS-TECH | 24 | 4 | 9 | Sat Dec 26 18:00 PT | 2 | 4 | 934 |
 | DAAS-FINANCE | 21 | 2 | 12 | Thu Dec 24 21:00 PT | 2 | 4 | 1511 |
-| DAAS-BUSINESS | 27 | 7 | 7 | Wed Dec 30 10:45 PT | 2 | 4 | 459 |
-| MONEY-SYSTEMS | 29 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 203 |
-| DAAS-FACTS | 27 | 6 | 7 | Wed Dec 30 01:45 PT | 2 | 4 | 2920 |
+| DAAS-BUSINESS | 27 | 7 | 7 | Wed Dec 30 10:45 PT | 2 | 4 | 462 |
+| MONEY-SYSTEMS | 29 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 204 |
+| DAAS-FACTS | 27 | 6 | 7 | Wed Dec 30 01:45 PT | 2 | 4 | 2921 |
 
 ## Published in the last 24 h
 - Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001: https://www.youtube.com/watch?v=N2QFK-fJlOY
@@ -29,6 +28,7 @@ Generated 2026-12-24T01:32:54Z (deterministic, from omega-ledger). Verified publ
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
 - LUX-20261207-001: https://www.youtube.com/watch?v=x_78f-d76Oo
+- LUX-20261212-001: https://www.youtube.com/watch?v=K63zvSk3P4M
 - TEC-20261208-101: https://www.youtube.com/watch?v=szmDALomGvY
 - LUX-20261207-002: https://www.youtube.com/watch?v=rvEmzzhgzLk
 - MON-20261203-101: https://www.youtube.com/watch?v=5Ucl1AduREk
@@ -48,4 +48,4 @@ Generated 2026-12-24T01:32:54Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 2734 min in 2026-12 (measured 2026-12-23T22:31:48+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-23T20:46:12Z
+- Public metrics updated: 2026-12-24T01:32:57Z
