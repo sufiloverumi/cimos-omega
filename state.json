@@ -1,19 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-24T14:53:00Z",
+  "generated_at": "2026-12-24T17:13:24Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "246698881e9798d68fa29059eff7f6ee07d1c4e0",
+    "ledger_parent_commit": "0cb4512cbe100cd4e302e5fd405a2571493117cf",
     "production_ledger_sha256": "fcedb0d2bd23aed01907083f16b533c1bff7def91e3b626b714ceefb747b35b8",
-    "publish_ledger_sha256": "35ba5c0cff4f8bcd1046853115298c87607950d203a5068233d9b24fac5a8d7e"
+    "publish_ledger_sha256": "d212484a0513b7470410fc8bf64215a52733f35ce51c6ace216e5533493c681e"
   },
   "counts": {
     "BLOCKED": 5,
-    "DELIVERED": 18,
-    "PLANNED": 22,
+    "DELIVERED": 14,
+    "PLANNED": 24,
     "PUBLISHED": 155,
     "RETIRED": 8,
-    "SCHEDULED": 33
+    "SCHEDULED": 33,
+    "SCHEDULING": 4
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -24,7 +25,7 @@
     "DAAS-TECH": 5
   },
   "free_slots_next_48h_by_channel": {
-    "DAAS-LUXURY": 3,
+    "DAAS-LUXURY": 2,
     "DAAS-TECH": 2,
     "DAAS-FINANCE": 2,
     "DAAS-BUSINESS": 2,
@@ -34,7 +35,6 @@
   "free_slots_next_48h": {
     "DAAS-LUXURY": [
       "2026-12-25T11:00:00Z",
-      "2026-12-25T23:00:00Z",
       "2026-12-26T11:00:00Z"
     ],
     "DAAS-TECH": [
@@ -42,8 +42,8 @@
       "2026-12-26T14:00:00Z"
     ],
     "DAAS-FINANCE": [
-      "2026-12-24T17:00:00Z",
-      "2026-12-25T17:00:00Z"
+      "2026-12-25T17:00:00Z",
+      "2026-12-26T17:00:00Z"
     ],
     "DAAS-BUSINESS": [
       "2026-12-24T18:00:00Z",
@@ -1340,6 +1340,12 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "FAC-20261224-001",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "FIN-20261120-001",
       "channel_key": "DAAS-FINANCE",
       "stage": "PUBLISHED",
@@ -2293,14 +2299,15 @@
     {
       "content_id": "LUX-20261212-002",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "923bcab8f3b5723378d6f5bdd9320b870e138c3cde0ac839ab063eaa3d809a06",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:39:40.990590+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-002/923bcab8f3b5/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-25T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261212-003",
@@ -2317,14 +2324,15 @@
     {
       "content_id": "LUX-20261212-004",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "821964cfc98cd64f7e76b367110805f9637b38e83b068dd2099338f335704109",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:40:36.193612+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-004/821964cfc98c/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-26T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261212-005",
@@ -2365,14 +2373,15 @@
     {
       "content_id": "LUX-20261222-003",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51539974272",
       "media_sha256": "49b3293654a59b6f1ec32a44764270b965c53fb2e02293b9596c4e180fc99ad5",
       "produced_at": "2026-12-24T07:56:22+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-24T08:25:31.560764+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261222-003/49b3293654a5/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-27T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261222-004",
@@ -2401,6 +2410,12 @@
     },
     {
       "content_id": "LUX-20261223-002",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "LUX-20261224-001",
       "channel_key": "DAAS-LUXURY",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
@@ -2881,14 +2896,15 @@
     {
       "content_id": "TEC-20261222-002",
       "channel_key": "DAAS-TECH",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51450654835",
       "media_sha256": "058020e443961be1a7147fa4fb8348645842e1cbbdfbfc860988d1f6173d921c",
       "produced_at": "2026-12-23T22:31:48+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-24T01:31:15.887126+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261222-002/058020e44396/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-28T02:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "TEC-20261222-003",
