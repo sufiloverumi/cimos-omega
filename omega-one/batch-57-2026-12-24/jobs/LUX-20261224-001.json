@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261224-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Traditional Balsamic Costs $50: Why It Ages 12 Years",
+  "title_candidates": [
+    "Traditional Balsamic Costs $50: Why It Ages 12 Years",
+    "Traditional Balsamic of Modena: The 12-Year Rule",
+    "Real Balsamic Vinegar Costs $50 for 100 ml. Here's Why",
+    "Balsamic Vinegar DOP vs IGP: What the Label Means"
+  ],
+  "description": "Traditional balsamic vinegar costs about $50 for 100 ml because Traditional Balsamic Vinegar of Modena DOP must age at least 12 years (Extravecchio: 25). The rules allow only grape must cooked in open vats, no preserved must or additives, grapes grown in the province of Modena, ageing and bottling there, an analytical and sensory exam, the original Giugiaro bottle and a numbered seal. IGP balsamic is generally aged less and might contain wine vinegar. Sources: Consorzio Aceto Balsamico Tradizionale di Modena (specifications; the product); Atlas Obscura. Question for you: have you ever tasted balsamic aged 12 years or more?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Balsamic",
+    "#Modena",
+    "#Shorts"
+  ],
+  "tags": [
+    "traditional balsamic vinegar",
+    "Aceto Balsamico Tradizionale",
+    "balsamic vinegar of Modena DOP",
+    "DOP vs IGP balsamic",
+    "Extravecchio balsamic",
+    "why balsamic is expensive",
+    "Italian food labels"
+  ],
+  "script": "Real traditional balsamic costs about $50 for 100 milliliters. Traditional Balsamic Vinegar of Modena DOP must age no less than 12 years. After 25 years, it can be called Extravecchio. The rulebook allows only grape must, cooked in open vats. Preserved must, or must with any additives, is prohibited. The grapes, including Lambrusco and Trebbiano, are grown in the province of Modena, where it's aged and bottled. Families age it in batteries of wooden barrels. Before sale, it must pass an analytical and sensory examination. It ships only in the original bottle by designer Giorgetto Giugiaro, with a numbered seal. Cheaper bottles labeled IGP are generally aged for less time and might contain wine vinegar. So look for the word Tradizionale and that seal before you pay. Follow DAAS Luxury for the rules behind famous food labels.",
+  "scenes": [
+    {
+      "text": "$50 for 100 ml",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$50",
+        "label": "about, for 100 ml of traditional balsamic"
+      }
+    },
+    {
+      "text": "At least 12 years",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum ageing",
+        "items": [
+          [
+            "Affinato",
+            12
+          ],
+          [
+            "Extravecchio",
+            25
+          ]
+        ],
+        "unit": " years",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Only cooked grape must",
+      "visual_intent": "ingredients",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Allowed",
+          "points": [
+            "grape must cooked in open vats"
+          ]
+        },
+        "right": {
+          "title": "Prohibited",
+          "points": [
+            "preserved must or additives"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Made only in Modena",
+      "visual_intent": "the place",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Grapes grown in the province of Modena",
+          "Aged there",
+          "Bottled there"
+        ]
+      }
+    },
+    {
+      "text": "Batteries of wooden barrels",
+      "visual_intent": "the process",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cooked must",
+          "Battery of wooden barrels",
+          "12+ years",
+          "Sensory exam"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "One bottle, numbered seal",
+      "visual_intent": "the package",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Original Giugiaro bottle",
+          "Numbered seal",
+          "Passed the exam"
+        ]
+      }
+    },
+    {
+      "text": "DOP vs IGP",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Tradizionale DOP",
+          "points": [
+            "12+ years, must only"
+          ]
+        },
+        "right": {
+          "title": "Balsamic IGP",
+          "points": [
+            "less ageing, may contain wine vinegar"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.balsamicotradizionale.it/en/the-product-specifications",
+      "title": "Consorzio Aceto Balsamico Tradizionale di Modena: the product specifications",
+      "supports": "In any case no less than 12 years, respecting the traditional procedures. Extravecchio may be used for products that have been aged for no less than 25 years. Must is cooked at atmospheric pressure in open vats. The use of preserved must and/or must containing any additives or additional substances is prohibited. Lambrusco (all varieties and clones); Ancellotta, Trebbiano. The grapes must be grown within the traditional boundaries of the province of Modena. Processing, obligatory ageing and bottling operations must all take place in the province of Modena. Must pass the analytical and sensory examination before it can be marketed. Marked with a non-reusable seal with serial number.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.balsamicotradizionale.it/en/the-product/",
+      "title": "Consorzio Aceto Balsamico Tradizionale di Modena: the product",
+      "supports": "At least 12 years for Affinato and at least 25 years for Extravecchio. Every family ages their balsamic vinegar in batteries of wooden barrels. Arrives on your tables only in the original bottle created by designer Giorgetto Giugiaro. The one with numbered seal and certified hologram guaranteed and controlled by the Consorzio di Tutela. Passes an organoleptic exam performed by a panel of expert tasters.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.atlasobscura.com/foods/traditional-balsamic-vinegar",
+      "title": "Atlas Obscura: Traditional balsamic vinegar",
+      "supports": "About $50 for a 100-milliliter bottle for affinato. Less expensive bottles are designated as IGP (Protected Geographical Indication); they're generally aged for less time and might contain wine vinegar.",
+      "retrieved_on": "2026-12-24"
+    }
+  ],
+  "seo": {
+    "primary_query": "traditional balsamic"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch57-lux-20261224-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-24 (batch 57, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury pattern (one object, why it costs what it does; holiday food gifts this week): Luxury has covered Parmigiano, Stilton and Iberico rules but never balsamic; most balsamic videos are recipes or taste tests that skip the 12-year legal minimum, the must-only rule and the DOP vs IGP difference.",
+    "hook": "Real traditional balsamic costs about $50 for 100 milliliters.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$50 for 100 ml'",
+    "cta": "Follow DAAS Luxury for the rules behind famous food labels.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-24 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A price-stakes hook with a number title on a food-label rule extends the Luxury label-law series that already runs on Champagne, Stilton and Harris Tweed.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-24): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
