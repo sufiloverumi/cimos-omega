@@ -1,8 +1,12 @@
 # OMEGA ONE operations report
-Generated 2026-12-24T17:13:24Z (deterministic, from omega-ledger). Verified publications to date: **155**.
+Generated 2026-12-24T18:44:24Z (deterministic, from omega-ledger). Verified publications to date: **155**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED LUX-20261212-004 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED LUX-20261212-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED TEC-20261222-002 (DAAS-TECH): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED LUX-20261222-003 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
