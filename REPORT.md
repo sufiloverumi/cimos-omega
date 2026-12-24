@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-24T01:32:58Z (deterministic, from omega-ledger). Verified publications to date: **151**.
+Generated 2026-12-24T02:26:51Z (deterministic, from omega-ledger). Verified publications to date: **151**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -12,14 +12,13 @@ Generated 2026-12-24T01:32:58Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 23 | 1 | 7 | Thu Dec 24 15:00 PT | 3 | 4 | 1993 |
-| DAAS-TECH | 24 | 4 | 9 | Sat Dec 26 18:00 PT | 2 | 4 | 934 |
+| DAAS-TECH | 24 | 3 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 934 |
 | DAAS-FINANCE | 21 | 2 | 12 | Thu Dec 24 21:00 PT | 2 | 4 | 1511 |
 | DAAS-BUSINESS | 27 | 7 | 7 | Wed Dec 30 10:45 PT | 2 | 4 | 462 |
 | MONEY-SYSTEMS | 29 | 6 | 6 | Wed Dec 30 00:45 PT | 2 | 4 | 204 |
-| DAAS-FACTS | 27 | 6 | 7 | Wed Dec 30 01:45 PT | 2 | 4 | 2921 |
+| DAAS-FACTS | 27 | 6 | 8 | Wed Dec 30 01:45 PT | 2 | 3 | 2921 |
 
 ## Published in the last 24 h
-- Tue Dec 22 18:00 PT DAAS-TECH TEC-20261212-001: https://www.youtube.com/watch?v=N2QFK-fJlOY
 - Tue Dec 22 21:00 PT DAAS-FINANCE FIN-20261212-002: https://www.youtube.com/watch?v=SBY-lV0vRms
 - Tue Dec 22 22:15 PT DAAS-BUSINESS BIZ-20261212-001: https://www.youtube.com/watch?v=hbj3vZFEfrQ
 - Wed Dec 23 12:30 PT MONEY-SYSTEMS MON-20261212-003: https://www.youtube.com/watch?v=9w4Pq766PP8
@@ -35,17 +34,18 @@ Generated 2026-12-24T01:32:58Z (deterministic, from omega-ledger). Verified publ
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
+- awaiting confirmation (due within 2 h): TEC-20261209-001
 
 ## Next 24 h
-- Wed Dec 23 18:00 PT DAAS-TECH TEC-20261209-001
 - Wed Dec 23 21:00 PT DAAS-FINANCE FIN-20261208-003
 - Wed Dec 23 22:30 PT DAAS-BUSINESS BIZ-20261212-004
 - Thu Dec 24 12:45 PT MONEY-SYSTEMS MON-20261222-001
 - Thu Dec 24 13:45 PT DAAS-FACTS FAC-20261212-005
 - Thu Dec 24 15:00 PT DAAS-LUXURY LUX-20261222-101
+- Thu Dec 24 18:00 PT DAAS-TECH TEC-20261212-002
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
-- Cost ledger: Actions 2734 min in 2026-12 (measured 2026-12-23T22:31:48+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
+- Cost ledger: Actions 2770 min in 2026-12 (measured 2026-12-24T02:26:50+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
 - Public metrics updated: 2026-12-24T01:32:57Z
