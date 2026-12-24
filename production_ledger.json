@@ -4388,6 +4388,29 @@
         "status": "ANIMATED"
       }
     },
+    "LUX-20261222-003": {
+      "at": "2026-12-24T07:56:22+00:00",
+      "bytes": 9626134,
+      "channel_key": "DAAS-LUXURY",
+      "duration_s": 53.63,
+      "media_sha256": "49b3293654a59b6f1ec32a44764270b965c53fb2e02293b9596c4e180fc99ad5",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "91d8060da47116a4e1e5e6110d7b506acce0fc07f99dea9dae2936a50bd07af5",
+        "experiment": null,
+        "mood": "elegant-cinematic",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20261224-807",
+      "run_id": "51539974272",
+      "script_sha256": "eb20be1d496d13fa1196cbb470a3f799a8b4784137f31aafadf8d732504012fd",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
     "LUX-20261222-101": {
       "at": "2026-12-22T02:41:13+00:00",
       "bytes": 7212917,
@@ -11558,14 +11581,23 @@
       ],
       "run_id": "51491051639",
       "state": "HANDLED"
+    },
+    "R-20261224-807": {
+      "at": "2026-12-24T07:56:22+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "LUX-20261222-003"
+      ],
+      "run_id": "51539974272",
+      "state": "HANDLED"
     }
   },
   "schema": 1,
   "usage": {
-    "actions_minutes_used": 2770,
+    "actions_minutes_used": 2775,
     "budget_minutes": 3000,
-    "measured_at": "2026-12-24T02:26:50+00:00",
+    "measured_at": "2026-12-24T07:56:22+00:00",
     "month": "2026-12",
-    "run_id": "51491051639"
+    "run_id": "51539974272"
   }
 }
