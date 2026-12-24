@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261224-001",
+  "channel_key": "DAAS-TECH",
+  "title": "NIST Password Rules: Never Force a Scheduled Change",
+  "title_candidates": [
+    "Stop Forced Password Changes: NIST's Length Rule",
+    "NIST Password Rules: Never Force a Scheduled Change",
+    "Password Rules Changed: Length Beats Symbols, Says NIST",
+    "NIST Says Your Password Needs 15 Characters, Not Symbols"
+  ],
+  "description": "NIST password rules: sites should never force scheduled password changes. NIST SP 800-63B-4 says verifiers shall not require periodic changes, only a change on evidence of compromise. A password that is your only factor must be at least 15 characters (8 with multi-factor authentication); sites should accept at least 64. No forced mixes of symbols, numbers and capitals; instead, a blocklist of common or compromised passwords. No hints or security questions, and password managers and autofill must be allowed. Sources: NIST SP 800-63B-4; Kaspersky; Dark Reading. Question for you: does any site still make you change your password on a schedule?",
+  "hashtags": [
+    "#DAASTech",
+    "#Passwords",
+    "#CyberSecurity",
+    "#Shorts"
+  ],
+  "tags": [
+    "NIST password rules",
+    "NIST 800-63B passwords",
+    "password length 15 characters",
+    "should I change my password regularly",
+    "password complexity rules",
+    "password manager",
+    "password security"
+  ],
+  "script": "NIST says websites should never force you to change your password on a schedule. Its guidelines say sites shall not require periodic changes. Change is required only on evidence of compromise. If a password is your only login factor, it must be at least 15 characters. Used with multi-factor authentication, the minimum is eight. Sites should accept passwords of at least 64 characters. Rules demanding a mix of symbols, numbers and capitals? Not allowed. Instead, new passwords are checked against a blocklist of common or compromised ones. Password hints and security questions are out too. Sites must allow password managers and autofill, so a long password is easy to use. So if a site still forces password changes on a schedule, it's behind NIST's guidance. Follow DAAS Tech for security rules that make your logins safer.",
+  "scenes": [
+    {
+      "text": "Never force scheduled password changes",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old habit",
+          "points": [
+            "change every few months"
+          ]
+        },
+        "right": {
+          "title": "NIST",
+          "points": [
+            "change only on evidence of compromise"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Change only if compromised",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Evidence of compromise",
+          "Forced change",
+          "Otherwise, keep it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "15 characters minimum",
+      "visual_intent": "the length",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum password length",
+        "items": [
+          [
+            "Only factor",
+            15
+          ],
+          [
+            "With MFA",
+            8
+          ]
+        ],
+        "unit": " chars",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Accept 64 characters",
+      "visual_intent": "the ceiling",
+      "visual": {
+        "kind": "number",
+        "value": "64",
+        "label": "characters: the maximum length sites should accept, at least"
+      }
+    },
+    {
+      "text": "No forced symbol mixes",
+      "visual_intent": "composition",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Out",
+          "points": [
+            "required mix of symbols, numbers, capitals"
+          ]
+        },
+        "right": {
+          "title": "In",
+          "points": [
+            "length plus a blocklist check"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Hints and questions: out",
+      "visual_intent": "what's banned",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No password hints",
+          "No security questions",
+          "Blocklist of compromised passwords"
+        ]
+      }
+    },
+    {
+      "text": "Password managers allowed",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Password managers and autofill allowed",
+          "Long passwords, easy to use",
+          "No scheduled changes"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators",
+      "title": "NIST SP 800-63B-4: Authenticators (passwords, section 3.1.1)",
+      "supports": "Verifiers and CSPs SHALL require passwords used as a single-factor authentication mechanism to be a minimum of 15 characters in length; passwords used only as part of multi-factor authentication may be shorter but SHALL be a minimum of eight characters. Verifiers and CSPs SHOULD permit a maximum password length of at least 64 characters. SHALL NOT impose other composition rules (e.g., requiring mixtures of different character types). SHALL NOT require subscribers to change passwords periodically; verifiers SHALL force a change if there is evidence that the authenticator has been compromised. Verifiers SHALL compare the prospective secret against a blocklist that contains known commonly used, expected, or compromised passwords. SHALL NOT permit the subscriber to store a hint; SHALL NOT prompt subscribers to use knowledge-based authentication or security questions. Verifiers SHALL allow the use of password managers and autofill functionality.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.kaspersky.com/blog/2024-password-and-otp-requirements-nist-sp-800-63/52544/",
+      "title": "Kaspersky (Nov 6, 2024): NIST SP 800-63 password requirements",
+      "supports": "Passwords shorter than eight characters are prohibited, with a minimum of 15 characters recommended. Maximum password length, if enforced, must be at least 64 characters. It's prohibited to impose requirements on password composition. Scheduled, mandatory password rotation is considered an outdated practice and therefore prohibited. Commonly used passwords must be eliminated through a stop-list of popular or leaked passwords. Using and storing password hints or security questions is prohibited.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://darkreading.com/identity-access-management-security/nist-drops-password-complexity-mandatory-reset-rules",
+      "title": "Dark Reading (Sept 25, 2024): NIST drops password complexity, mandatory reset rules",
+      "supports": "NIST is no longer recommending using a mixture of character types in passwords or regularly changing passwords; password resets in the case of a credential breach only; CSPs were instructed to stop using knowledge-based authentication or security questions.",
+      "retrieved_on": "2026-12-24"
+    }
+  ],
+  "seo": {
+    "primary_query": "NIST password rules"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch58-tec-20261224-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-24 (batch 58, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Tech pattern (one mechanism; New Year security resets next week): Tech has covered passkeys and authenticator apps but never NIST's password rules; most password videos still recommend symbol mixes and regular changes, the opposite of the NIST text, and skip the 15-character single-factor minimum.",
+    "hook": "NIST says websites should never force you to change your password on a schedule.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Never force scheduled password changes'",
+    "cta": "Follow DAAS Tech for security rules that make your logins safer.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-24 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook that overturns a common habit (scheduled password changes) holds Tech viewers as well as the scam-warning hooks.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-24): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
