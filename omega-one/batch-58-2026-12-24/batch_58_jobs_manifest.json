@@ -1,0 +1,55 @@
+{
+  "batch": "daas_batch_58X",
+  "created": "2026-12-24",
+  "source_manifest": "original Claude scripts in omega-one/batch-58-2026-12-24/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "LUX-20261224-002",
+      "draft_id": "claude-batch58-lux-20261224-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Kona Coffee Blend Can Be 90% Other Beans",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "d1b166717a7ffb96b6caa763204eed60cd51365c28685044c18c474437aaa39c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261224-001",
+      "draft_id": "claude-batch58-tec-20261224-001",
+      "channel_key": "DAAS-TECH",
+      "title": "NIST Password Rules: Never Force a Scheduled Change",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "c56ce8f603c6e79227af1320f7f69cc4644a23b4bb7571c577a1785cdf9af0dc",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261224-003",
+      "draft_id": "claude-batch58-lux-20261224-003",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Is Your Manuka Honey Real? New Zealand's Five-Marker Test",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "020fe42dcbf747d3eaf2cb0f6110515c89482454d8393286b28d25b83f3c71a5",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261224-004",
+      "draft_id": "claude-batch58-lux-20261224-004",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Why Saffron Costs Up to Five Thousand Dollars a Pound",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "62b86d1c644ef1567c079cbfbdf70328b5dc64fea31b9a94cc815f91ec9f3f51",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

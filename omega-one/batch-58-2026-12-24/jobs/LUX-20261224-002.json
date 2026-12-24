@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261224-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Kona Coffee Blend Can Be 90% Other Beans",
+  "title_candidates": [
+    "Kona Coffee Blend Can Be 90% Other Beans",
+    "Kona Blend Coffee: Only Ten Percent Must Be Kona",
+    "Hawaii's Kona Blend Rule Jumps to 51% in 2027",
+    "Kona Coffee Blend Labels: What the Percent Means"
+  ],
+  "description": "A Kona coffee blend can be 90% beans from other regions. Hawaii's 1991 law required only 10% Kona beans by weight in a coffee sold under a regional name; since July 1, 2024 the label must show the percentage up front (for example, 10% Kona Coffee Blend, with a Contains: list). From July 1, 2027, blends using a Hawaii origin name need at least 51% coffee from that origin. Lawmakers found the Kona flavor often undetectable in a 10% blend. All of Hawaii grew 3.4 million pounds of green coffee in 2023-2024. Sources: Hawaii Department of Agriculture and Biosecurity; Hawaii Legislature HB 2298 CD1; Hawaii Tribune-Herald. Question for you: have you ever checked the percentage on a Kona blend?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#KonaCoffee",
+    "#Hawaii",
+    "#Shorts"
+  ],
+  "tags": [
+    "Kona coffee blend",
+    "Kona blend 10 percent",
+    "Hawaii coffee labeling law",
+    "100% Kona vs Kona blend",
+    "Kona coffee 51 percent 2027",
+    "why Kona coffee is expensive",
+    "coffee labels explained"
+  ],
+  "script": "A Kona coffee blend can be 90 percent beans from somewhere else. Hawaii's 1991 law set the floor: coffee sold under a regional name like Kona needed just 10 percent of those beans. Since July 1, 2024, the label must state that share up front, in the form ten percent Kona Coffee Blend, followed by a Contains list. The big change: July 1, 2027. A blend using a Hawaii origin name will need at least 51 percent coffee from that origin. Lawmakers wrote that in a ten percent Kona blend, the Kona flavor is often undetectable. Supply is limited: all of Hawaii grew 3.4 million pounds of green coffee in the 2023 to 2024 season. So check the percentage before you pay a Kona price. Follow DAAS Luxury for the label rules behind premium coffee, wine and food.",
+  "scenes": [
+    {
+      "text": "Kona blend: 90% other beans",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "bars",
+        "title": "A 10% Kona blend, by weight",
+        "items": [
+          [
+            "Kona",
+            10
+          ],
+          [
+            "Other beans",
+            90
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "1991: a 10% floor",
+      "visual_intent": "the old rule",
+      "visual": {
+        "kind": "number",
+        "value": "10%",
+        "label": "Kona beans by weight required in a Kona blend since Hawaii's 1991 law"
+      }
+    },
+    {
+      "text": "The percent goes up front",
+      "visual_intent": "the label",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Percent by weight",
+          "Origin: Kona",
+          "Coffee Blend",
+          "Contains: list"
+        ]
+      }
+    },
+    {
+      "text": "July 1, 2027: 51%",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1991: 10% floor",
+          "July 1, 2024: percent on the label",
+          "July 1, 2027: 51% floor"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "10% vs 51%",
+      "visual_intent": "before and after",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Until June 30, 2027",
+          "points": [
+            "10% from the named origin"
+          ]
+        },
+        "right": {
+          "title": "From July 1, 2027",
+          "points": [
+            "51% from the named origin"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Often undetectable at 10%",
+      "visual_intent": "why it changed",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "10% Kona blend",
+          "Kona flavor often undetectable",
+          "Lawmakers raise the floor"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check the percent first",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "number",
+        "value": "3.4M lb",
+        "label": "green coffee grown in all of Hawaii, 2023-2024 season"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://dab.hawaii.gov/add/files/2025/08/Hawaiis-Coffee-Production-Exports-and-Labeling-and-Blend-Requirements_07212025.pdf",
+      "title": "Hawaii Department of Agriculture and Biosecurity: Hawaii's coffee production, exports, and labeling and blend requirements (2025)",
+      "supports": "Hawaii enacted a law in 1991, requiring that coffee labeled with a regional name (e.g., Kona coffee) contain a minimum of 10% coffee beans, by weight. The 10% coffee contains 10% of Kona coffee beans by weight, with the remaining 90% made up of beans from other regions. Act 211 (2023) and Act 198 (2024) mandated that the percentage of Hawaii-grown beans in coffee blends be increased from 10% to 51% by weight, effective July 1, 2027. Green coffee production totaled 3.4 million pounds, valued at $67 million (2023-2024 season), on approximately 1,000 farms across 7,400 acres on five Hawaiian Islands.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://data.capitol.hawaii.gov/sessions/session2024/bills/HB2298_CD1_.PDF",
+      "title": "Hawaii Legislature: HB 2298 CD1 (2024), coffee labeling",
+      "supports": "Until June 30, 2027, ten per cent coffee by weight from that geographic origin; on or after July 1, 2027, fifty-one per cent coffee by weight from that geographic origin. Label: the per cent coffee by weight of one of the Hawaii-grown coffees used in the blend, followed by the geographic origin and the term Coffee Blend; a list consisting of the term Contains:. Finding: in a coffee blend that is ten per cent Kona coffee, the flavor of the Kona coffee is often undetectable. This Act shall take effect on July 1, 2024.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.hawaiitribune-herald.com/2024/07/01/hawaii-news/new-hawaii-coffee-labeling-law-takes-effect-today/",
+      "title": "Hawaii Tribune-Herald (July 1, 2024): New Hawaii coffee labeling law takes effect today",
+      "supports": "Only a minimum of 10% Hawaii coffee must be in packages of blended coffee. Act 211, enacted in July 2023, requires front-label disclosure of the origin and percentage, taking effect July 1, 2024. Under HB 2298, blends will have to contain at least 51% of coffee grown in a region of Hawaii from July 1, 2027. Enforcement is complaint-driven.",
+      "retrieved_on": "2026-12-24"
+    }
+  ],
+  "seo": {
+    "primary_query": "Kona coffee blend"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch58-lux-20261224-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-24 (batch 58, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury pattern (one object, why it costs what it does; coffee is a top holiday gift this week): Luxury has covered Champagne, balsamic and Parmigiano label rules but never coffee; most Kona videos are farm tours or taste tests that skip the 10% blend floor, the 2024 front-label percentage and the 51% rule coming July 1, 2027.",
+    "hook": "A Kona coffee blend can be 90 percent beans from somewhere else.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Kona blend: 90% other beans'",
+    "cta": "Follow DAAS Luxury for the label rules behind premium coffee, wine and food.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-24 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (90 percent) on a label-law surprise with a near-term change date keeps Luxury viewers past the first sentence.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-24): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
