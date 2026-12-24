@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-24T08:26:08Z (deterministic, from omega-ledger). Verified publications to date: **152**.
+Generated 2026-12-24T08:26:10Z (deterministic, from omega-ledger). Verified publications to date: **153**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE TEC-20261209-001 (DAAS-TECH) due Wed Dec 23 18:00 PT: no YouTube ID after 2 h
@@ -13,7 +13,7 @@ Generated 2026-12-24T08:26:08Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 23 | 1 | 8 | Thu Dec 24 15:00 PT | 3 | 3 | 1993 |
+| DAAS-LUXURY | 24 | 1 | 8 | Thu Dec 24 15:00 PT | 3 | 3 | 1993 |
 | DAAS-TECH | 24 | 3 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 934 |
 | DAAS-FINANCE | 21 | 1 | 11 | Thu Dec 24 21:00 PT | 3 | 4 | 1511 |
 | DAAS-BUSINESS | 28 | 6 | 6 | Wed Dec 30 10:45 PT | 2 | 4 | 462 |
@@ -23,12 +23,12 @@ Generated 2026-12-24T08:26:08Z (deterministic, from omega-ledger). Verified publ
 ## Published in the last 24 h
 - Wed Dec 23 12:30 PT MONEY-SYSTEMS MON-20261212-003: https://www.youtube.com/watch?v=9w4Pq766PP8
 - Wed Dec 23 13:30 PT DAAS-FACTS FAC-20261212-004: https://www.youtube.com/watch?v=FUJaowvRNuo
+- Wed Dec 23 15:00 PT DAAS-LUXURY LUX-20261212-001: https://www.youtube.com/watch?v=K63zvSk3P4M
 - Wed Dec 23 22:30 PT DAAS-BUSINESS BIZ-20261212-004: https://www.youtube.com/watch?v=6DJzwXVPgHs
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
 - LUX-20261207-001: https://www.youtube.com/watch?v=x_78f-d76Oo
-- LUX-20261212-001: https://www.youtube.com/watch?v=K63zvSk3P4M
 - TEC-20261208-101: https://www.youtube.com/watch?v=szmDALomGvY
 - LUX-20261207-002: https://www.youtube.com/watch?v=rvEmzzhgzLk
 - MON-20261203-101: https://www.youtube.com/watch?v=5Ucl1AduREk
