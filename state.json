@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T01:20:38Z",
+  "generated_at": "2026-12-25T01:21:07Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "672c67fceb536c0e744132f838aea596afb37109",
-    "production_ledger_sha256": "d6d5ecd612d35fdad1ad8865012100f152cd4cc55f21e0a6ce8b704a132e3763",
+    "ledger_parent_commit": "6f71ea7cce92ea88d5f5ff52f788aadca5662da4",
+    "production_ledger_sha256": "30a9bb5164953703564d06fed3f1eb54f98c1eb2a16f09fadfe874125d19bf85",
     "publish_ledger_sha256": "1ea3502be5bfda86957e7802c4cd6413faa7cf9460c73ea6e7e4780056b901f7"
   },
   "counts": {
     "BLOCKED": 9,
-    "DELIVERED": 16,
+    "DELIVERED": 17,
     "PLANNED": 24,
-    "PRODUCED": 2,
+    "PRODUCED": 1,
     "PUBLISHED": 155,
     "RETIRED": 8,
     "SCHEDULED": 33
@@ -2417,11 +2417,14 @@
     {
       "content_id": "LUX-20261223-001",
       "channel_key": "DAAS-LUXURY",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "51654649216",
       "media_sha256": "e5a1893b91485adf6cf7833e30e4c8eaebfe0fb602acf9f0db31e7ce3f28cb42",
       "produced_at": "2026-12-24T19:48:57+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2026-12-25T01:20:59.008568+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261223-001/e5a1893b9148/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "LUX-20261223-002",
