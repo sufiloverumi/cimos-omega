@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-25T08:26:16Z (deterministic, from omega-ledger). Verified publications to date: **157**.
+Generated 2026-12-25T08:26:19Z (deterministic, from omega-ledger). Verified publications to date: **158**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE TEC-20261212-002 (DAAS-TECH) due Thu Dec 24 18:00 PT: no YouTube ID after 2 h
@@ -20,13 +20,14 @@ Generated 2026-12-25T08:26:16Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 24 | 0 | 8 | NONE | 2 | 3 | 2022 |
 | DAAS-TECH | 25 | 2 | 8 | Sat Dec 26 18:00 PT | 2 | 3 | 941 |
 | DAAS-FINANCE | 22 | 5 | 10 | Tue Dec 29 21:00 PT | 2 | 4 | 1519 |
-| DAAS-BUSINESS | 28 | 5 | 5 | Wed Dec 30 10:45 PT | 3 | 4 | 470 |
+| DAAS-BUSINESS | 29 | 5 | 5 | Wed Dec 30 10:45 PT | 3 | 4 | 470 |
 | MONEY-SYSTEMS | 30 | 5 | 5 | Wed Dec 30 00:45 PT | 2 | 4 | 206 |
 | DAAS-FACTS | 28 | 6 | 8 | Thu Dec 31 02:00 PT | 3 | 3 | 2929 |
 
 ## Published in the last 24 h
 - Thu Dec 24 12:45 PT MONEY-SYSTEMS MON-20261222-001: https://www.youtube.com/watch?v=Qh0fzjz_N-4
 - Thu Dec 24 13:45 PT DAAS-FACTS FAC-20261212-005: https://www.youtube.com/watch?v=t8wXknAFULk
+- Thu Dec 24 22:45 PT DAAS-BUSINESS BIZ-20261212-006: https://www.youtube.com/watch?v=IcRzy16KTUw
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
@@ -38,7 +39,6 @@ Generated 2026-12-25T08:26:16Z (deterministic, from omega-ledger). Verified publ
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
-- awaiting confirmation (due within 2 h): BIZ-20261212-006
 
 ## Next 24 h
 - Fri Dec 25 13:00 PT MONEY-SYSTEMS MON-20261222-002
