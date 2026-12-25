@@ -1,0 +1,166 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "New Year Takes 25 Hours: Kiritimati Celebrates First",
+      "title_candidates": [
+        "New Year Takes 25 Hours: Kiritimati Celebrates First",
+        "New Year Starts in Kiritimati, a Day Before Hawaii",
+        "Why Kiribati Skipped a Whole Day to Ring In New Year",
+        "First Place to See New Year: The Island at UTC Plus 14"
+      ],
+      "script": "New Year doesn't arrive all at once: it takes 25 hours to reach every inhabited place on Earth. The first land to see it is Kiritimati, in Kiribati's Line Islands, on UTC plus 14. It sits almost directly south of Hawaii, yet celebrates New Year a full day earlier. It wasn't always first. The international date line once cut through Kiribati, so its western islands were about a day ahead of its eastern ones. At the turn of 1995, the eastern islands skipped a whole day to catch up. The bonus: Kiribati became the first country to enter the third millennium. The last inhabited places to celebrate are Niue and American Samoa. So New Year needs 25 hours to reach everyone, and it starts in Kiritimati. Follow DAAS Facts for the strange history of time zones and calendars.",
+      "scenes": [
+        {
+          "text": "New Year takes 25 hours",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "25 hours",
+            "label": "for New Year to reach every inhabited place on Earth"
+          }
+        },
+        {
+          "text": "First: Kiritimati, UTC+14",
+          "visual_intent": "where it starts",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Kiritimati",
+              "Line Islands, Kiribati",
+              "UTC+14: first land to see New Year"
+            ]
+          }
+        },
+        {
+          "text": "A full day before Hawaii",
+          "visual_intent": "the contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Kiritimati",
+              "points": [
+                "almost directly south of Hawaii"
+              ]
+            },
+            "right": {
+              "title": "Hawaii",
+              "points": [
+                "celebrates a full day later"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A date line through one country",
+          "visual_intent": "the problem",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Western islands",
+              "points": [
+                "about a day ahead"
+              ]
+            },
+            "right": {
+              "title": "Eastern islands",
+              "points": [
+                "a day behind"
+              ]
+            }
+          }
+        },
+        {
+          "text": "1995: a whole day skipped",
+          "visual_intent": "the fix",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Before: date line cuts through Kiribati",
+              "Turn of 1995: eastern islands skip a day",
+              "Today: whole country on one date"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "First into the third millennium",
+          "visual_intent": "the bonus",
+          "visual": {
+            "kind": "number",
+            "value": "No. 1",
+            "label": "Kiribati: first country to enter the third millennium"
+          }
+        },
+        {
+          "text": "Last: Niue and American Samoa",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Kiritimati first",
+              "25 hours",
+              "Niue and American Samoa last"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line",
+          "title": "National Geographic: Where New Year arrives first and last (international date line)",
+          "supports": "The first land masses to greet the new year are Kiritimati Island, located almost directly south of Hawaii, which celebrates New Year a full day earlier. The international date line once cut through Kiribati; in 1995, Kiribati moved the date line so that all of its islands would observe the same day at the same time. The last inhabited places to celebrate are the islands of Niue and American Samoa. It would take 25 hours for all the inhabited places on Earth to get through a day (Paul Eggert).",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "url": "https://timeanddate.com/time/zone/kiribati",
+          "title": "timeanddate.com: Time zones in Kiribati",
+          "supports": "Skipping January 1, 1995 in the country's two eastern island groups, resulting before that in a 23-hour difference between them and the western Gilbert Islands. Kiribati became the first country to enter the third millennium and has ever since been the first country to enter the New Year.",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.timeanddate.com/time/dateline.html",
+          "title": "timeanddate.com: The International Date Line",
+          "supports": "Example time: 00:30 on May 3 in Kiritimati (UTC+14) while it is 23:30 on May 1 in American Samoa (UTC-11). Kiribati moved the date line, skipping January 1, 1995 in the country's portion east of the date line.",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "url": "https://webspace.science.uu.nl/~gent0113/idl/idl_recent.htm",
+          "title": "R. H. van Gent (Utrecht University): Recent adjustments to the International Date Line",
+          "supports": "The western part of the republic was always 24 hours ahead of its eastern part. Friday, 30 December 1994 would be followed by Sunday, 1 January 1995.",
+          "retrieved_on": "2026-12-25"
+        }
+      ],
+      "primary_query": "New Year first country",
+      "hashtags": [
+        "#DAASFacts",
+        "#NewYear",
+        "#Kiribati",
+        "#Shorts"
+      ],
+      "tags": [
+        "New Year first country",
+        "first place to celebrate New Year",
+        "Kiritimati New Year",
+        "UTC+14",
+        "international date line",
+        "last place to celebrate New Year",
+        "time zones explained"
+      ],
+      "description": "New Year takes 25 hours to reach every inhabited place on Earth, and Kiritimati in Kiribati's Line Islands (UTC+14) sees it first, a full day before Hawaii to its north. The date line once cut through Kiribati, leaving its western islands about a day ahead of the eastern ones; at the turn of 1995 the eastern islands skipped a whole day (sources differ on whether 31 December 1994 or 1 January 1995). Kiribati then became the first country to enter the third millennium. Niue and American Samoa celebrate last among inhabited places. Sources: National Geographic; timeanddate.com; R. H. van Gent, Utrecht University. Question for you: what time zone will you ring in New Year from?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Facts pattern (an everyday question, a surprising mechanism; New Year's Eve is in 6 days): Facts covered why New Year is January 1 and the Times Square ball, never which place celebrates first. Gap: most first-New-Year videos list countries; few explain the date-line move that put Kiritimati first.",
+      "hypothesis": "A number hook (25 hours) on a seasonal question holds Facts viewers through the date-line twist."
+    }
+  ]
+}
