@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261225-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Prosecco vs Glera: The 2009 Grape Name Switch",
+  "title_candidates": [
+    "Prosecco vs Glera: The 2009 Grape Name Switch",
+    "Prosecco Isn't a Grape Since 2009: It's a Place Name",
+    "Prosecco DOC vs DOCG: What the Label Tells You",
+    "Prosecco Spumante Must Get Its Bubbles in a Tank"
+  ],
+  "description": "Prosecco grape? Since 2009 there isn't one: an Italian decree renamed the grape Glera, applied in the EU from 1 August 2009, and Prosecco became a protected place name for wine from the Prosecco area of the Trieste karst. Producers outside the zone had to label Glera instead. The DOC covers nine provinces in Veneto and Friuli-Venezia Giulia; the wine comes from Glera vineyards with other varieties capped at 15%, and sparkling Prosecco gets its bubbles in pressurized tanks (autoclaves). Conegliano Valdobbiadene is the DOCG tier. Sources: Commission Regulation (EC) No 1166/2009; Prosecco PDO product specification; Consorzio Prosecco DOC; Decanter. Question for you: DOC or DOCG in your glass this New Year's Eve?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Prosecco",
+    "#NewYearsEve",
+    "#Shorts"
+  ],
+  "tags": [
+    "Prosecco grape",
+    "what grape is Prosecco",
+    "Glera grape",
+    "Prosecco DOC vs DOCG",
+    "Prosecco wine rules",
+    "Prosecco autoclave method",
+    "wine labels explained"
+  ],
+  "script": "Since 2009, Prosecco is no longer the name of a grape. An Italian decree renamed the grape Glera, and from 1 August 2009, Europe applied the change. The name points to a place: the wine originated in the Prosecco area on the Trieste karst, with records from the late 1600s. That same year Prosecco became a DOC, and producers outside the zone had to put Glera on labels instead. Today the DOC covers nine provinces across Veneto and Friuli-Venezia Giulia. The wine must come from Glera vineyards, with other varieties capped at 15 percent. Sparkling Prosecco must get its bubbles in pressurized tanks, called autoclaves. The Conegliano Valdobbiadene hills earned the higher DOCG tier. So before you toast, look for DOC or DOCG on the label. Follow DAAS Luxury for the label rules behind premium wine and food.",
+  "scenes": [
+    {
+      "text": "Prosecco: a place, not grape",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before 2009",
+          "points": [
+            "Prosecco = grape"
+          ]
+        },
+        "right": {
+          "title": "Since 2009",
+          "points": [
+            "Prosecco = protected place name"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The grape is now Glera",
+      "visual_intent": "the rename",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "17 July 2009: Italian decree",
+          "1 August 2009: EU applies the rename"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Named for the Prosecco area",
+      "visual_intent": "the origin",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Prosecco area, Trieste karst",
+          "Records from the late 1600s"
+        ]
+      }
+    },
+    {
+      "text": "Outside the zone: say Glera",
+      "visual_intent": "why",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Grape name 'Prosecco'",
+          "Renamed Glera",
+          "Outside producers label Glera"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "DOC: nine provinces",
+      "visual_intent": "the map",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Prosecco DOC: 9 provinces",
+          "Veneto",
+          "Friuli-Venezia Giulia"
+        ]
+      }
+    },
+    {
+      "text": "Glera first, 15% max others",
+      "visual_intent": "the rules",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Glera",
+          "points": [
+            "the base of every Prosecco"
+          ]
+        },
+        "right": {
+          "title": "Other varieties",
+          "points": [
+            "up to 15% at most"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Check DOC or DOCG",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "DOC",
+          "points": [
+            "nine provinces, tank bubbles"
+          ]
+        },
+        "right": {
+          "title": "DOCG",
+          "points": [
+            "Conegliano Valdobbiadene hills"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://legislation.gov.uk/eur/2009/1166/pdfs/eur_20091166_adopted_en.pdf",
+      "title": "Commission Regulation (EC) No 1166/2009",
+      "supports": "In that Decree, the vine variety 'Prosecco' is now renamed 'Glera'. The Decree was published in the Gazzetta Ufficiale No 173 of 28 July 2009. It shall apply from 1 August 2009.",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "url": "https://www.decanter.com/wine-news/prosecco-to-become-prosecco-docg-68421",
+      "title": "Decanter (10 July 2009): Prosecco to become Prosecco DOCG",
+      "supports": "From 1st August 2009 all Prosecco will be protected both within and outside Europe; producers outside the DOC/DOCG will have to use the new grape name Glera instead of Prosecco. The current Prosecco di Conegliano e Valdobbiadene DOC zone will become Prosecco DOCG from 1 August.",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/665738110c8f88e868d33332/Product_specification_Prosecco_PDO.pdf",
+      "title": "Product specification, Prosecco PDO (English translation, UK GI register)",
+      "supports": "Must be obtained from grapes coming from vineyards made up of the Glera vine species; other varieties up to a maximum of 15%. The area includes the provinces of Belluno, Gorizia, Padua, Pordenone, Treviso, Trieste, Udine, Venice and Vicenza (Veneto and Friuli-Venezia Giulia). Spumante must be obtained exclusively through natural autoclave fermentation. First documents date back to the late 1600s; the wine originated on the Trieste karst and in particular in the Prosecco area. Prosecco Controlled Designation of Origin recognised by Italian Ministerial Decree of 17th July 2009.",
+      "retrieved_on": "2026-12-25"
+    },
+    {
+      "url": "https://www.prosecco.wine/en/?p=7058",
+      "title": "Consorzio di Tutela della DOC Prosecco: A young DOC for a historic wine",
+      "supports": "Denomination of Controlled Origin since 2009; the DOC area covers nine provinces in Veneto and Friuli Venezia Giulia.",
+      "retrieved_on": "2026-12-25"
+    }
+  ],
+  "seo": {
+    "primary_query": "Prosecco grape"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch59-lux-20261225-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-25 (batch 59, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury pattern (one object, the rule behind its label; New Year's Eve sparkling-wine week): Luxury covered Champagne several times but never Prosecco. Gap: most Prosecco videos are Prosecco-vs-Champagne taste tests that skip the 2009 Glera rename and the place behind the name.",
+    "hook": "Since 2009, Prosecco is no longer the name of a grape.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Prosecco: a place, not grape'",
+    "cta": "Follow DAAS Luxury for the label rules behind premium wine and food.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-25 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A flipped-belief hook (Prosecco isn't a grape) in New Year's Eve week holds Luxury viewers through the label rules.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-25): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
