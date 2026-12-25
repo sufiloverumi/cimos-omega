@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-25T18:43:11Z (deterministic, from omega-ledger). Verified publications to date: **161**.
+Generated 2026-12-25T19:29:17Z (deterministic, from omega-ledger). Verified publications to date: **161**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -46,6 +46,6 @@ Generated 2026-12-25T18:43:11Z (deterministic, from omega-ledger). Verified publ
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
-- Cost ledger: Actions 2866 min in 2026-12 (measured 2026-12-25T08:08:12+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
+- Cost ledger: Actions 2899 min in 2026-12 (measured 2026-12-25T19:29:16+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
 - Public metrics updated: 2026-12-25T18:43:09Z
