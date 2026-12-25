@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-25T14:24:43Z (deterministic, from omega-ledger). Verified publications to date: **161**.
+Generated 2026-12-25T14:24:47Z (deterministic, from omega-ledger). Verified publications to date: **161**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -17,8 +17,8 @@ Generated 2026-12-25T14:24:43Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 25 | 0 | 8 | NONE | 2 | 4 | 2037 |
 | DAAS-TECH | 26 | 2 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 950 |
-| DAAS-FINANCE | 23 | 5 | 10 | Tue Dec 29 21:00 PT | 2 | 4 | 1519 |
-| DAAS-BUSINESS | 29 | 5 | 5 | Wed Dec 30 10:45 PT | 3 | 4 | 471 |
+| DAAS-FINANCE | 23 | 5 | 10 | Tue Dec 29 21:00 PT | 2 | 4 | 1529 |
+| DAAS-BUSINESS | 29 | 5 | 5 | Wed Dec 30 10:45 PT | 3 | 4 | 480 |
 | MONEY-SYSTEMS | 30 | 5 | 5 | Wed Dec 30 00:45 PT | 2 | 4 | 206 |
 | DAAS-FACTS | 28 | 7 | 8 | Fri Jan 01 13:00 PT | 2 | 4 | 2930 |
 
@@ -51,4 +51,4 @@ Generated 2026-12-25T14:24:43Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 2866 min in 2026-12 (measured 2026-12-25T08:08:12+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-25T10:28:44Z
+- Public metrics updated: 2026-12-25T14:24:46Z
