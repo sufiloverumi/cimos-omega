@@ -1,12 +1,8 @@
 # OMEGA ONE operations report
-Generated 2026-12-25T14:24:47Z (deterministic, from omega-ledger). Verified publications to date: **161**.
+Generated 2026-12-25T17:14:15Z (deterministic, from omega-ledger). Verified publications to date: **161**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED LUX-20261212-004 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED LUX-20261212-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED TEC-20261222-002 (DAAS-TECH): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED LUX-20261222-003 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
@@ -15,8 +11,8 @@ Generated 2026-12-25T14:24:47Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 25 | 0 | 8 | NONE | 2 | 4 | 2037 |
-| DAAS-TECH | 26 | 2 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 950 |
+| DAAS-LUXURY | 25 | 3 | 11 | Sun Dec 27 15:00 PT | 2 | 4 | 2037 |
+| DAAS-TECH | 26 | 3 | 9 | Sun Dec 27 18:00 PT | 2 | 4 | 950 |
 | DAAS-FINANCE | 23 | 5 | 10 | Tue Dec 29 21:00 PT | 2 | 4 | 1529 |
 | DAAS-BUSINESS | 29 | 5 | 5 | Wed Dec 30 10:45 PT | 3 | 4 | 480 |
 | MONEY-SYSTEMS | 30 | 5 | 5 | Wed Dec 30 00:45 PT | 2 | 4 | 206 |
@@ -43,6 +39,7 @@ Generated 2026-12-25T14:24:47Z (deterministic, from omega-ledger). Verified publ
 ## Next 24 h
 - Fri Dec 25 13:00 PT MONEY-SYSTEMS MON-20261222-002
 - Fri Dec 25 14:00 PT DAAS-FACTS FAC-20261212-006
+- Fri Dec 25 15:00 PT DAAS-LUXURY LUX-20261212-002
 - Fri Dec 25 18:00 PT DAAS-TECH TEC-20261222-001
 - Fri Dec 25 21:00 PT DAAS-FINANCE FIN-20261222-001
 - Fri Dec 25 23:00 PT DAAS-BUSINESS BIZ-20261212-007
