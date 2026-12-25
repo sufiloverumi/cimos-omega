@@ -1,9 +1,7 @@
 # OMEGA ONE operations report
-Generated 2026-12-25T01:21:32Z (deterministic, from omega-ledger). Verified publications to date: **155**.
+Generated 2026-12-25T01:21:58Z (deterministic, from omega-ledger). Verified publications to date: **157**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE FAC-20261212-005 (DAAS-FACTS) due Thu Dec 24 13:45 PT: no YouTube ID after 2 h
-- OVERDUE MON-20261222-001 (MONEY-SYSTEMS) due Thu Dec 24 12:45 PT: no YouTube ID after 2 h
 - OVERDUE LUX-20261222-101 (DAAS-LUXURY) due Thu Dec 24 15:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED LUX-20261212-004 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
@@ -22,13 +20,15 @@ Generated 2026-12-25T01:21:32Z (deterministic, from omega-ledger). Verified publ
 | DAAS-TECH | 25 | 3 | 8 | Sat Dec 26 18:00 PT | 2 | 4 | 941 |
 | DAAS-FINANCE | 22 | 6 | 11 | Tue Dec 29 21:00 PT | 2 | 4 | 1518 |
 | DAAS-BUSINESS | 28 | 6 | 6 | Wed Dec 30 10:45 PT | 2 | 4 | 469 |
-| MONEY-SYSTEMS | 29 | 5 | 5 | Wed Dec 30 00:45 PT | 3 | 4 | 206 |
-| DAAS-FACTS | 27 | 6 | 7 | Thu Dec 31 02:00 PT | 3 | 4 | 2926 |
+| MONEY-SYSTEMS | 30 | 5 | 5 | Wed Dec 30 00:45 PT | 3 | 4 | 206 |
+| DAAS-FACTS | 28 | 6 | 7 | Thu Dec 31 02:00 PT | 3 | 4 | 2926 |
 
 ## Published in the last 24 h
 - Wed Dec 23 18:00 PT DAAS-TECH TEC-20261209-001: https://www.youtube.com/watch?v=cHUzDzFw8VU
 - Wed Dec 23 21:00 PT DAAS-FINANCE FIN-20261208-003: https://www.youtube.com/watch?v=yj8TIXKFU1w
 - Wed Dec 23 22:30 PT DAAS-BUSINESS BIZ-20261212-004: https://www.youtube.com/watch?v=6DJzwXVPgHs
+- Thu Dec 24 12:45 PT MONEY-SYSTEMS MON-20261222-001: https://www.youtube.com/watch?v=Qh0fzjz_N-4
+- Thu Dec 24 13:45 PT DAAS-FACTS FAC-20261212-005: https://www.youtube.com/watch?v=t8wXknAFULk
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
