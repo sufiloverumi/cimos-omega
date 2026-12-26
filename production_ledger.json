@@ -3332,6 +3332,29 @@
         "status": "ANIMATED"
       }
     },
+    "FAC-20261223-001": {
+      "at": "2026-12-26T00:41:57+00:00",
+      "bytes": 11360936,
+      "channel_key": "DAAS-FACTS",
+      "duration_s": 56.77,
+      "media_sha256": "f9c70c2a84beec0894001d6fbf43ceab7eb0fa36bf5473eba152eda20fcbb913",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "e5af664f743353f6c1dcf204d1217a8313d08a25931c72e73c8f294a99d50c0d",
+        "experiment": null,
+        "mood": "mysterious-curious",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20261226-001",
+      "run_id": "51872031517",
+      "script_sha256": "952d246e20ec0f127199f9f3fcf2ad786686b24e24ba58cd385734ebb3af2c91",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
     "FIN-20261120-001": {
       "at": "2026-12-01T19:54:40+00:00",
       "bytes": 4123745,
@@ -12087,14 +12110,23 @@
       "at": "2026-12-25T19:29:16+00:00",
       "run_id": "51836444844",
       "state": "HANDLED"
+    },
+    "R-20261226-001": {
+      "at": "2026-12-26T00:41:57+00:00",
+      "not_rendered": [],
+      "rendered": [
+        "FAC-20261223-001"
+      ],
+      "run_id": "51872031517",
+      "state": "HANDLED"
     }
   },
   "schema": 1,
   "usage": {
-    "actions_minutes_used": 2899,
+    "actions_minutes_used": 2906,
     "budget_minutes": 3000,
-    "measured_at": "2026-12-25T19:29:16+00:00",
+    "measured_at": "2026-12-26T00:41:57+00:00",
     "month": "2026-12",
-    "run_id": "51836444844"
+    "run_id": "51872031517"
   }
 }
