@@ -1,9 +1,10 @@
 # OMEGA ONE operations report
-Generated 2026-12-26T00:41:57Z (deterministic, from omega-ledger). Verified publications to date: **161**.
+Generated 2026-12-26T01:10:35Z (deterministic, from omega-ledger). Verified publications to date: **161**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FAC-20261212-006 (DAAS-FACTS) due Fri Dec 25 14:00 PT: no YouTube ID after 2 h
 - OVERDUE MON-20261222-002 (MONEY-SYSTEMS) due Fri Dec 25 13:00 PT: no YouTube ID after 2 h
+- OVERDUE LUX-20261212-002 (DAAS-LUXURY) due Fri Dec 25 15:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
@@ -34,7 +35,6 @@ Generated 2026-12-26T00:41:57Z (deterministic, from omega-ledger). Verified publ
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
-- awaiting confirmation (due within 2 h): LUX-20261212-002
 
 ## Next 24 h
 - Fri Dec 25 18:00 PT DAAS-TECH TEC-20261222-001
