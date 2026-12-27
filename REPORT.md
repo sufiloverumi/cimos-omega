@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-27T19:45:11Z (deterministic, from omega-ledger). Verified publications to date: **172**.
+Generated 2026-12-27T19:45:16Z (deterministic, from omega-ledger). Verified publications to date: **172**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261212-006 (DAAS-FINANCE) due Sat Dec 26 21:00 PT: no YouTube ID after 2 h
@@ -13,12 +13,12 @@ Generated 2026-12-27T19:45:11Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 27 | 3 | 8 | Tue Dec 29 15:00 PT | 2 | 4 | 2073 |
-| DAAS-TECH | 28 | 3 | 8 | Tue Dec 29 18:00 PT | 2 | 4 | 962 |
-| DAAS-FINANCE | 24 | 7 | 8 | Sat Jan 02 21:00 PT | 2 | 4 | 1572 |
+| DAAS-LUXURY | 27 | 3 | 8 | Tue Dec 29 15:00 PT | 2 | 4 | 2086 |
+| DAAS-TECH | 28 | 3 | 8 | Tue Dec 29 18:00 PT | 2 | 4 | 963 |
+| DAAS-FINANCE | 24 | 7 | 8 | Sat Jan 02 21:00 PT | 2 | 4 | 1574 |
 | DAAS-BUSINESS | 31 | 3 | 3 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
 | MONEY-SYSTEMS | 32 | 3 | 3 | Wed Dec 30 00:45 PT | 2 | 4 | 207 |
-| DAAS-FACTS | 30 | 7 | 7 | Sun Jan 03 13:30 PT | 2 | 4 | 2944 |
+| DAAS-FACTS | 30 | 7 | 7 | Sun Jan 03 13:30 PT | 2 | 4 | 2954 |
 
 ## Published in the last 24 h
 - Sat Dec 26 15:00 PT DAAS-LUXURY LUX-20261212-004: https://www.youtube.com/watch?v=Of7Ur6544E4
@@ -49,4 +49,4 @@ Generated 2026-12-27T19:45:11Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 3005 min in 2026-12 (measured 2026-12-27T18:37:10+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-27T13:14:13Z
+- Public metrics updated: 2026-12-27T19:45:14Z
