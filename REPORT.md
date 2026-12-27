@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-27T08:25:19Z (deterministic, from omega-ledger). Verified publications to date: **170**.
+Generated 2026-12-27T13:14:09Z (deterministic, from omega-ledger). Verified publications to date: **171**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261212-006 (DAAS-FINANCE) due Sat Dec 26 21:00 PT: no YouTube ID after 2 h
@@ -13,16 +13,17 @@ Generated 2026-12-27T08:25:19Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 27 | 3 | 9 | Tue Dec 29 15:00 PT | 2 | 4 | 2068 |
-| DAAS-TECH | 28 | 3 | 8 | Tue Dec 29 18:00 PT | 2 | 3 | 962 |
+| DAAS-TECH | 28 | 3 | 8 | Tue Dec 29 18:00 PT | 2 | 4 | 962 |
 | DAAS-FINANCE | 24 | 3 | 8 | Tue Dec 29 21:00 PT | 2 | 4 | 1569 |
 | DAAS-BUSINESS | 30 | 4 | 4 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
 | MONEY-SYSTEMS | 32 | 3 | 3 | Wed Dec 30 00:45 PT | 2 | 4 | 207 |
-| DAAS-FACTS | 29 | 8 | 8 | Sun Jan 03 13:30 PT | 2 | 4 | 2944 |
+| DAAS-FACTS | 30 | 7 | 7 | Sun Jan 03 13:30 PT | 2 | 4 | 2944 |
 
 ## Published in the last 24 h
 - Sat Dec 26 15:00 PT DAAS-LUXURY LUX-20261212-004: https://www.youtube.com/watch?v=Of7Ur6544E4
 - Sat Dec 26 18:00 PT DAAS-TECH TEC-20261222-003: https://www.youtube.com/watch?v=9k2AcyCwj1s
 - Sun Dec 27 00:00 PT MONEY-SYSTEMS MON-20261212-006: https://www.youtube.com/watch?v=4Ft0zsAU90o
+- Sun Dec 27 01:00 PT DAAS-FACTS FAC-20261213-001: https://www.youtube.com/watch?v=edeyxUsKsx0
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
@@ -35,12 +36,12 @@ Generated 2026-12-27T08:25:19Z (deterministic, from omega-ledger). Verified publ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
 
 ## Next 24 h
-- Sun Dec 27 01:00 PT DAAS-FACTS FAC-20261213-001
 - Sun Dec 27 10:00 PT DAAS-BUSINESS BIZ-20261214-001
 - Sun Dec 27 15:00 PT DAAS-LUXURY LUX-20261222-003
 - Sun Dec 27 18:00 PT DAAS-TECH TEC-20261222-002
 - Sun Dec 27 21:00 PT DAAS-FINANCE FIN-20261212-003
 - Mon Dec 28 00:15 PT MONEY-SYSTEMS MON-20261213-001
+- Mon Dec 28 01:15 PT DAAS-FACTS FAC-20261222-101
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.

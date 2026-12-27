@@ -1,19 +1,19 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-27T08:25:19Z",
+  "generated_at": "2026-12-27T13:14:09Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "f524c2e0fce9336786a33afa8684b90a965f1251",
+    "ledger_parent_commit": "d6abacb5bcf8ae623c40253c8645784baf996589",
     "production_ledger_sha256": "98e176f59121d12a268d9d61cc418a60f0127e092e0b176ec278f9ee627b2541",
-    "publish_ledger_sha256": "212ba61fced3bb38ddf8ee82972f509bf79ece987f0295c103fb3a7dacdc5892"
+    "publish_ledger_sha256": "4f76bdfc82791c59eed15f4e33d1628e5ae119718db32b040c10ce7921fbe1e5"
   },
   "counts": {
     "BLOCKED": 5,
     "DELIVERED": 16,
-    "PLANNED": 23,
-    "PUBLISHED": 170,
+    "PLANNED": 24,
+    "PUBLISHED": 171,
     "RETIRED": 8,
-    "SCHEDULED": 29
+    "SCHEDULED": 28
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -33,8 +33,8 @@
   },
   "free_slots_next_48h": {
     "DAAS-LUXURY": [
-      "2026-12-27T11:00:00Z",
-      "2026-12-28T11:00:00Z"
+      "2026-12-28T11:00:00Z",
+      "2026-12-29T11:00:00Z"
     ],
     "DAAS-TECH": [
       "2026-12-27T14:00:00Z",
@@ -1258,7 +1258,7 @@
     {
       "content_id": "FAC-20261213-001",
       "channel_key": "DAAS-FACTS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "50943443960",
       "media_sha256": "eac7876a5292bb0518e7404e2df22c5d3e522c3f844989a53a71bf911091b32a",
       "produced_at": "2026-12-22T01:57:48+00:00",
@@ -1267,7 +1267,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FACTS/FAC-20261213-001/eac7876a5292/video.mp4",
       "buffer_post_id": "6b29e072b3fbd43a63a8c473",
       "due_at": "2026-12-27T09:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/edeyxUsKsx0",
+      "youtube_video_id": "edeyxUsKsx0",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "FAC-20261214-001",
@@ -3095,6 +3097,12 @@
     },
     {
       "content_id": "TEC-20261225-001",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261227-001",
       "channel_key": "DAAS-TECH",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
