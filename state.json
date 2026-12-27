@@ -1,19 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-27T15:21:53Z",
+  "generated_at": "2026-12-27T17:12:59Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "e3a1a1086b3b27c6abf791af793f559721d6724f",
+    "ledger_parent_commit": "71ede873aaea349cc8460bdadbc9fcc3557fff1c",
     "production_ledger_sha256": "98e176f59121d12a268d9d61cc418a60f0127e092e0b176ec278f9ee627b2541",
-    "publish_ledger_sha256": "6d34a9efadc3bbf5d046965760e7526d14b310108d62768870f5b95f8534c374"
+    "publish_ledger_sha256": "01abd0eedfa4d8028330316dd4eb9abff0a2511c71ba1ad1761c3f029d4645df"
   },
   "counts": {
     "BLOCKED": 5,
-    "DELIVERED": 12,
-    "PLANNED": 14,
+    "DELIVERED": 11,
+    "PLANNED": 24,
     "PUBLISHED": 171,
     "RETIRED": 8,
-    "SCHEDULED": 32
+    "SCHEDULED": 32,
+    "SCHEDULING": 1
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -41,8 +42,8 @@
       "2026-12-29T14:00:00Z"
     ],
     "DAAS-FINANCE": [
-      "2026-12-27T17:00:00Z",
-      "2026-12-28T17:00:00Z"
+      "2026-12-28T17:00:00Z",
+      "2026-12-29T17:00:00Z"
     ],
     "DAAS-BUSINESS": [
       "2026-12-28T06:00:00Z",
@@ -1376,6 +1377,24 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "FAC-20261224-001",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "FAC-20261225-001",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "FAC-20261225-002",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "FIN-20261120-001",
       "channel_key": "DAAS-FINANCE",
       "stage": "PUBLISHED",
@@ -2404,14 +2423,15 @@
     {
       "content_id": "LUX-20261222-002",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51421849575",
       "media_sha256": "1cf3ecd478ef1736b149dcb16471e1e325688d70ca815124f147560b4802af8e",
       "produced_at": "2026-12-23T19:56:00+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T20:44:46.710067+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261222-002/1cf3ecd478ef/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2026-12-30T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261222-003",
@@ -2489,6 +2509,30 @@
       "approved_at": "2026-12-25T08:25:40.040192+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261224-001/e7d869390bff/video.mp4",
       "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+    },
+    {
+      "content_id": "LUX-20261224-002",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "LUX-20261224-003",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "LUX-20261224-004",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "LUX-20261225-001",
+      "channel_key": "DAAS-LUXURY",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
       "content_id": "TEC-20261120-001",
@@ -3047,6 +3091,24 @@
     },
     {
       "content_id": "TEC-20261223-004",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261224-001",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261225-001",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "TEC-20261227-001",
       "channel_key": "DAAS-TECH",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
