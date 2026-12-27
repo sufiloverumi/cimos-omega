@@ -1,20 +1,19 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-27T18:37:11Z",
+  "generated_at": "2026-12-27T19:45:11Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "0f4fe012d3ee4e919838802198544f06b72391b4",
+    "ledger_parent_commit": "326714987a6f0e7e8cb7f91d577bf6bc952ab174",
     "production_ledger_sha256": "cbefb519b336b73653f6c80bc7450f87a3fb57ce613f7472736ddc5233360702",
-    "publish_ledger_sha256": "01abd0eedfa4d8028330316dd4eb9abff0a2511c71ba1ad1761c3f029d4645df"
+    "publish_ledger_sha256": "b6758699e1228394fd70ede05e4da3ee00c7d12528aecc6b8e770a9e1651b284"
   },
   "counts": {
-    "BLOCKED": 5,
+    "BLOCKED": 6,
     "DELIVERED": 11,
     "PLANNED": 24,
-    "PUBLISHED": 171,
+    "PUBLISHED": 172,
     "RETIRED": 8,
-    "SCHEDULED": 32,
-    "SCHEDULING": 1
+    "SCHEDULED": 31
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -714,7 +713,7 @@
     {
       "content_id": "BIZ-20261214-001",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "51227672643",
       "media_sha256": "60207aad3fbd0524fa2493f12c0ffcb93ea25294b4e3d999a62a582a046fff6b",
       "produced_at": "2026-12-23T02:29:59+00:00",
@@ -723,7 +722,9 @@
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261214-001/60207aad3fbd/video.mp4",
       "buffer_post_id": "6b2b6332a7f3c17585c12b40",
       "due_at": "2026-12-27T18:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/p_WxA70VdOk",
+      "youtube_video_id": "p_WxA70VdOk",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "BIZ-20261222-001",
@@ -2424,7 +2425,7 @@
     {
       "content_id": "LUX-20261222-002",
       "channel_key": "DAAS-LUXURY",
-      "stage": "SCHEDULING",
+      "stage": "BLOCKED",
       "run_id": "51421849575",
       "media_sha256": "1cf3ecd478ef1736b149dcb16471e1e325688d70ca815124f147560b4802af8e",
       "produced_at": "2026-12-23T19:56:00+00:00",
@@ -2432,7 +2433,8 @@
       "approved_at": "2026-12-23T20:44:46.710067+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261222-002/1cf3ecd478ef/video.mp4",
       "due_at": "2026-12-30T23:00:00.000Z",
-      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
+      "reason": "INTENT_WITHOUT_POST_ID",
+      "next_action": "human: read the ledger reason; release only after checking Buffer/YouTube for a duplicate"
     },
     {
       "content_id": "LUX-20261222-003",
