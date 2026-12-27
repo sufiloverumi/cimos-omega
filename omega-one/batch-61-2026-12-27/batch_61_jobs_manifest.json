@@ -1,0 +1,22 @@
+{
+  "batch": "daas_batch_61X",
+  "created": "2026-12-27",
+  "source_manifest": "original Claude scripts in omega-one/batch-61-2026-12-27/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "TEC-20261227-001",
+      "draft_id": "claude-batch61-tec-20261227-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Why Does a 1TB Drive Show Only 931GB?",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 74.6,
+      "script_sha256": "61f2e805d61e3c6b7ba18c4215e0be0631cc1434f4c8d69676892fa492b950a2",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261227-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Why Does a 1TB Drive Show Only 931GB?",
+  "title_candidates": [
+    "Why Does a 1TB Drive Show Only 931GB?",
+    "1TB Drive Shows 931GB: Where the Missing Space Went",
+    "1TB Drive, 931GB on Screen: Gigabytes vs Gibibytes",
+    "Your 1TB Drive Isn't Short: Decimal vs Binary Gigabytes"
+  ],
+  "description": "1TB drive shows 931GB? Nothing is missing. Storage makers count in decimal (1 GB = 1 billion bytes, 1 TB = 1 trillion bytes), while some apps and operating systems count in binary, where one gigabyte is 1,073,741,824 bytes. 1 trillion bytes divided by that binary gigabyte is about 931. The IEC named the binary unit the gibibyte (GiB) in December 1998. Formatting and the operating system also use some space. Sources: Apple Support; NIST (prefixes for binary multiples); Kingston Technology support FAQ. Question for you: what number did your new drive or phone show?",
+  "hashtags": [
+    "#DAASTech",
+    "#Storage",
+    "#Gibibyte",
+    "#Shorts"
+  ],
+  "tags": [
+    "1TB drive shows 931GB",
+    "why does my hard drive show less space",
+    "GB vs GiB",
+    "gibibyte",
+    "decimal vs binary storage",
+    "SSD capacity",
+    "storage capacity explained"
+  ],
+  "script": "A new 1 terabyte drive shows only about 931 gigabytes, yet not a single byte is missing. The label counts in decimal. Apple notes that storage makers define one gigabyte as 1 billion bytes, and one terabyte as 1 trillion. Some apps and operating systems count in binary instead, where one gigabyte is 1,073,741,824 bytes. Divide 1 trillion bytes by that bigger gigabyte and you get about 931. Same bytes, smaller number. In December 1998, the IEC gave the binary unit its own name, the gibibyte, written GiB, yet many screens still label it GB. Formatting and the operating system also use some space, so free space drops further. So before you return that new drive, check whether the 931 gigabytes it shows are really gibibytes. Follow DAAS Tech for the device numbers printed on the box.",
+  "scenes": [
+    {
+      "text": "1TB drive shows 931GB",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "931 GB",
+        "label": "what a 1 TB drive shows when counted in binary"
+      }
+    },
+    {
+      "text": "The label counts in decimal",
+      "visual_intent": "the label",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "1 GB = 1 billion bytes",
+          "1 TB = 1 trillion bytes",
+          "Decimal, base 10"
+        ]
+      }
+    },
+    {
+      "text": "Binary GB: 1,073,741,824 bytes",
+      "visual_intent": "the other count",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Decimal gigabyte",
+          "points": [
+            "1,000,000,000 bytes"
+          ]
+        },
+        "right": {
+          "title": "Binary gigabyte",
+          "points": [
+            "1,073,741,824 bytes"
+          ]
+        }
+      }
+    },
+    {
+      "text": "1 trillion bytes ÷ binary GB = 931",
+      "visual_intent": "the worked example",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1,000,000,000,000 bytes",
+          "÷ 1,073,741,824 bytes per binary GB",
+          "about 931"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "GB vs GiB, named in 1998",
+      "visual_intent": "the name",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "GB (gigabyte)",
+          "points": [
+            "10^9 bytes"
+          ]
+        },
+        "right": {
+          "title": "GiB (gibibyte)",
+          "points": [
+            "2^30 bytes"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Formatting and the OS use space",
+      "visual_intent": "the second gap",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Formatting",
+          "Operating system",
+          "Free space drops further"
+        ]
+      }
+    },
+    {
+      "text": "Check: GB or GiB?",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "New 1 TB drive",
+          "Shows 931",
+          "Counting gibibytes, nothing missing"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://support.apple.com/102119",
+      "title": "Apple Support: How storage capacity is measured on Apple devices",
+      "supports": "Manufacturers of storage devices measure storage capacity using the decimal system (base 10). 1GB = 1 billion bytes, and 1TB = 1 trillion bytes; actual formatted capacity less. Actual formatted capacity means that the storage device's formatting uses some of this storage space. Additional storage space is used by factors such as the device's operating system. When storage capacity is measured using the binary system, 1GB = 1,073,741,824 bytes, and 1TB = 1,099,511,627,776 bytes. Some apps and operating systems, such as iOS 10 and earlier and OS X Leopard and earlier, report storage capacity using the binary system.",
+      "retrieved_on": "2026-12-27"
+    },
+    {
+      "url": "https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html",
+      "title": "NIST Reference on Constants, Units and Uncertainty: Prefixes for binary multiples",
+      "supports": "In December 1998 the International Electrotechnical Commission (IEC) approved as an IEC International Standard names and symbols for prefixes for binary multiples. One gibibyte: 1 GiB = 2^30 B = 1 073 741 824 B. One gigabyte: 1 GB = 10^9 B = 1 000 000 000 B. The names are formed by adding the letters bi, which recalls the word binary. The manufacturers of computer storage devices usually use the term megabyte to mean 1 000 000 bytes.",
+      "retrieved_on": "2026-12-27"
+    },
+    {
+      "url": "https://www.kingston.com/en/support/technical/products/kc-s44",
+      "title": "Kingston Technology: FURY 3D SSD support (FAQ KDT-010611-GEN-06, available capacity)",
+      "supports": "Hard drive manufacturers calculate a megabyte (or 1,000x1,000 bytes) as 1,000KBs, whereas the binary calculation for flash-based storage is 1,024KBs. For a 1TB flash-based storage device, Windows will calculate it as having a capacity of 931.32GB (1,000,000,000,000 / 1,024 / 1,024 / 1,024 = 931.32GB). Kingston reserves some of the listed capacity for formatting.",
+      "retrieved_on": "2026-12-27"
+    }
+  ],
+  "seo": {
+    "primary_query": "1TB drive shows 931GB"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch61-tec-20261227-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-27 (batch 61, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Tech direction (owner 2026-12-23): everyday device numbers people search for; the best Tech video so far was about storage sizes. Backlog item 'GB vs GiB storage gap', never covered by Tech. Seasonal: new drives, laptops and phones after the holidays. Gap: most clips blame 'formatting' or call it a scam; few show the one division (10^12 / 2^30 = 931) and the GiB name.",
+    "hook": "A new 1 terabyte drive shows only about 931 gigabytes, yet not a single byte is missing.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '1TB drive shows 931GB'",
+    "cta": "Follow DAAS Tech for the device numbers printed on the box.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-27 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A storage number the viewer sees on their own new device, with the 931 figure in title and hook, beats Tech's 18.5 median views.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-27): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
