@@ -23,6 +23,14 @@ per video: 12. The limit is audience, not publishing capacity.
    (Facts 2,687; Luxury 1,725; Finance 1,417; Tech 812). The owner confirms any stop.
 5. NIRVANA WITHIN product sales come before OMEGA growth when time or attention is limited.
 
+Weekly reviews (YouTube Analytics, last complete day 2026-12-24; correlations, not proof):
+- 2026-12-28: active-channel views Dec 18-24 = 534 vs 2,004 for Dec 11-17 (Facts 39 vs 1,050; Luxury 160 vs 545; Finance 232 vs 52;
+  Tech 103 vs 357); net subscribers 0 (total 6). Posting is back to 6-7 days of 7 per active channel since Dec 22. Title frame and
+  hook type: NO_CLEAR_DIFFERENCE at 24 h and 72 h (contrast leads only at 7 d, n=12); E4 short format 2 pairs, INSUFFICIENT_DATA;
+  E6 music 17 pairs, p=0.79, NO_CLEAR_DIFFERENCE. Tech scam-alert vs device topics at 72 h: median 19.5 (n=4) vs 21 (n=18), no
+  difference. **No change this week: evidence too thin; keep items 1-5.** The 12-23 topic direction is too young to judge (its Facts
+  sky-event videos publish Jan 1 and Jan 3); judge it on 2027-01-04 by 72 h views of winner-style vs other videos per channel.
+
 ## 1. Measured baseline (public feed, 2026-12-03 20:25 UTC)
 
 - OMEGA publications: 13 verified at 20:25 UTC; on the public feed they total 63 views and 2 likes (about 4.8 views
