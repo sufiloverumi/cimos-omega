@@ -1,6 +1,6 @@
 # OMEGA channel monetization dashboard
 
-Generated 2026-12-27T00:37:54Z by `cimos_control.channel_dashboard` from the ledger. UNKNOWN = not retrieved (never 0). Public-feed views are not qualified views. YouTube Studio > Earn is the authority on eligibility.
+Generated 2026-12-28T00:41:18Z by `cimos_control.channel_dashboard` from the ledger. UNKNOWN = not retrieved (never 0). Public-feed views are not qualified views. YouTube Studio > Earn is the authority on eligibility.
 
 Percentages, gaps, conversion rates and drop-off labels are OMEGA calculations, not YouTube metrics (YouTube API Developer Policies III.E.4.h). Raw values are YouTube Analytics data, refreshed daily.
 
@@ -8,23 +8,23 @@ Percentages, gaps, conversion rates and drop-off labels are OMEGA calculations, 
 
 | Channel | Verified uploads (90 d) | Subscribers | Engaged views 90 d | Expanded YPP | Gap to Expanded | Full YPP |
 |---|---|---|---|---|---|---|
-| DAAS-LUXURY | 26 (26) | 0 | 469 | 0.0% | subs 500; shorts_views 2,999,531 | 0.0% |
-| DAAS-TECH | 27 (27) | 0 | 298 | 0.0% | subs 500; shorts_views 2,999,702 | 0.0% |
-| DAAS-FINANCE | 24 (24) | 1 | 245 | 0.0% | subs 499; shorts_views 2,999,755 | 0.0% |
-| DAAS-BUSINESS | 30 (30) | 2 | 183 | 0.0% | subs 498; shorts_views 2,999,817 | 0.0% |
-| MONEY-SYSTEMS | 31 (31) | 2 | 53 | 0.0% | subs 498; shorts_views 2,999,947 | 0.0% |
-| DAAS-FACTS | 29 (29) | 1 | 909 | 0.0% | subs 499; shorts_views 2,999,091 | 0.0% |
+| DAAS-LUXURY | 27 (27) | 0 | 480 | 0.0% | subs 500; shorts_views 2,999,520 | 0.0% |
+| DAAS-TECH | 28 (28) | 0 | 303 | 0.0% | subs 500; shorts_views 2,999,697 | 0.0% |
+| DAAS-FINANCE | 24 (24) | 1 | 250 | 0.0% | subs 499; shorts_views 2,999,750 | 0.0% |
+| DAAS-BUSINESS | 31 (31) | 2 | 188 | 0.0% | subs 498; shorts_views 2,999,812 | 0.0% |
+| MONEY-SYSTEMS | 32 (32) | 2 | 54 | 0.0% | subs 498; shorts_views 2,999,946 | 0.0% |
+| DAAS-FACTS | 30 (30) | 1 | 911 | 0.0% | subs 499; shorts_views 2,999,089 | 0.0% |
 
 ## Audience (90 days, YouTube Analytics)
 
 | Channel | Analytics | Views (all) | Watch h (all formats) | Avg view s | Avg % viewed | Net subs | Sub conv. % | Likes | Comments | Shares | Public-feed views (latest 15) | Revenue |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | OK | 1,783 | 4.5 | 30 | 60.13 | 0 | 0.168 | 14 | 0 | 0 | 2,055 | UNKNOWN |
-| DAAS-TECH | OK | 842 | 1.9 | 20 | 42.54 | 0 | 0.238 | 9 | 1 | 1 | 959 | UNKNOWN |
-| DAAS-FINANCE | OK | 1,496 | 2.1 | 24 | 44.07 | 1 | 0.201 | 8 | 0 | 0 | 1,565 | UNKNOWN |
-| DAAS-BUSINESS | OK | 561 | 1.5 | 25 | 44.55 | 2 | 0.357 | 1 | 0 | 2 | 483 | UNKNOWN |
-| MONEY-SYSTEMS | OK | 244 | 0.4 | 26 | 48.72 | 1 | 1.23 | 8 | 0 | 0 | 207 | UNKNOWN |
-| DAAS-FACTS | OK | 3,009 | 7.8 | 27 | 51.32 | 1 | 0.1 | 58 | 1 | 5 | 2,943 | UNKNOWN |
+| DAAS-LUXURY | OK | 1,819 | 4.5 | 30 | 59.91 | 0 | 0.165 | 15 | 0 | 0 | 2,086 | UNKNOWN |
+| DAAS-TECH | OK | 855 | 1.9 | 20 | 42.73 | 0 | 0.234 | 9 | 1 | 1 | 963 | UNKNOWN |
+| DAAS-FINANCE | OK | 1,510 | 2.2 | 24 | 44.17 | 1 | 0.199 | 8 | 0 | 0 | 1,574 | UNKNOWN |
+| DAAS-BUSINESS | OK | 572 | 1.5 | 25 | 44.7 | 2 | 0.35 | 1 | 0 | 2 | 485 | UNKNOWN |
+| MONEY-SYSTEMS | OK | 247 | 0.5 | 26 | 49.58 | 1 | 1.215 | 8 | 0 | 0 | 207 | UNKNOWN |
+| DAAS-FACTS | OK | 3,010 | 7.9 | 27 | 51.4 | 1 | 0.1 | 58 | 1 | 5 | 2,954 | UNKNOWN |
 
 Viewed vs swiped away, impressions/CTR and returning viewers are YouTube Studio metrics with no Analytics API equivalent for Shorts; they stay UNKNOWN here (ChatGPT can export them from Studio).
 
@@ -47,7 +47,7 @@ Viewed vs swiped away, impressions/CTR and returning viewers are YouTube Studio 
 | DAAS-FINANCE | zWnQKbB3YyY | 1.081 | 0.46 | 0.264 | 0.092 | 9% (-0.161) | HOOK_CLIFF (rebuild the first sentence and scene 1) |
 | DAAS-LUXURY | 5aMK1rSN5WQ | 1.5 | 0.972 | 0.75 | 0.611 | 98% (-0.389) | STEADY_DECLINE (normal; optimize pacing) |
 | DAAS-LUXURY | JkULfma4yJg | 1.204 | 0.593 | 0.407 | 0.241 | 14% (-0.093) | STEADY_DECLINE (normal; optimize pacing) |
-| DAAS-LUXURY | OdWDRqhEFrU | 0.929 | 0.357 | 0.357 | 0.143 | 9% (-0.143) | HOOK_CLIFF (rebuild the first sentence and scene 1) |
+| DAAS-LUXURY | OdWDRqhEFrU | 0.933 | 0.333 | 0.333 | 0.133 | 9% (-0.133) | HOOK_CLIFF (rebuild the first sentence and scene 1) |
 | DAAS-LUXURY | Q1SWFdlYCa0 | 1.119 | 0.548 | 0.357 | 0.286 | 10% (-0.095) | STEADY_DECLINE (normal; optimize pacing) |
 | DAAS-LUXURY | blN-cucg8hA | 1.518 | 0.926 | 0.63 | 0.593 | 16% (-0.111) | STEADY_DECLINE (normal; optimize pacing) |
 | DAAS-LUXURY | pLtxbdRaQ6E | 1.32 | 0.484 | 0.369 | 0.328 | 11% (-0.164) | HOOK_CLIFF (rebuild the first sentence and scene 1) |
