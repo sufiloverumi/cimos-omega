@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-28T08:25:22Z (deterministic, from omega-ledger). Verified publications to date: **174**.
+Generated 2026-12-28T08:25:25Z (deterministic, from omega-ledger). Verified publications to date: **175**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OVERDUE FIN-20261212-003 (DAAS-FINANCE) due Sun Dec 27 21:00 PT: no YouTube ID after 2 h
@@ -14,7 +14,7 @@ Generated 2026-12-28T08:25:22Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 27 | 2 | 7 | Tue Dec 29 15:00 PT | 2 | 4 | 2091 |
+| DAAS-LUXURY | 28 | 2 | 7 | Tue Dec 29 15:00 PT | 2 | 4 | 2091 |
 | DAAS-TECH | 28 | 2 | 7 | Tue Dec 29 18:00 PT | 2 | 4 | 963 |
 | DAAS-FINANCE | 25 | 6 | 7 | Sat Jan 02 21:00 PT | 2 | 4 | 1584 |
 | DAAS-BUSINESS | 31 | 3 | 3 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
@@ -24,12 +24,12 @@ Generated 2026-12-28T08:25:22Z (deterministic, from omega-ledger). Verified publ
 ## Published in the last 24 h
 - Sun Dec 27 01:00 PT DAAS-FACTS FAC-20261213-001: https://www.youtube.com/watch?v=edeyxUsKsx0
 - Sun Dec 27 10:00 PT DAAS-BUSINESS BIZ-20261214-001: https://www.youtube.com/watch?v=p_WxA70VdOk
+- Sun Dec 27 15:00 PT DAAS-LUXURY LUX-20261222-003: https://www.youtube.com/watch?v=bUOjNyaH45E
 - Mon Dec 28 00:15 PT MONEY-SYSTEMS MON-20261213-001: https://www.youtube.com/watch?v=G-eE5SjFPak
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
 - LUX-20261207-001: https://www.youtube.com/watch?v=x_78f-d76Oo
-- LUX-20261222-003: https://www.youtube.com/watch?v=bUOjNyaH45E
 - TEC-20261208-101: https://www.youtube.com/watch?v=szmDALomGvY
 - LUX-20261207-002: https://www.youtube.com/watch?v=rvEmzzhgzLk
 - MON-20261203-101: https://www.youtube.com/watch?v=5Ucl1AduREk
