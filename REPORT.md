@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-28T11:26:22Z (deterministic, from omega-ledger). Verified publications to date: **176**.
+Generated 2026-12-28T11:26:23Z (deterministic, from omega-ledger). Verified publications to date: **178**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -13,8 +13,8 @@ Generated 2026-12-28T11:26:22Z (deterministic, from omega-ledger). Verified publ
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 28 | 2 | 7 | Tue Dec 29 15:00 PT | 2 | 4 | 2098 |
-| DAAS-TECH | 28 | 2 | 7 | Tue Dec 29 18:00 PT | 2 | 4 | 963 |
-| DAAS-FINANCE | 25 | 6 | 7 | Sat Jan 02 21:00 PT | 2 | 4 | 1598 |
+| DAAS-TECH | 29 | 2 | 7 | Tue Dec 29 18:00 PT | 2 | 4 | 963 |
+| DAAS-FINANCE | 26 | 6 | 7 | Sat Jan 02 21:00 PT | 2 | 4 | 1598 |
 | DAAS-BUSINESS | 31 | 3 | 3 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
 | MONEY-SYSTEMS | 33 | 2 | 2 | Wed Dec 30 00:45 PT | 2 | 4 | 207 |
 | DAAS-FACTS | 31 | 6 | 6 | Sun Jan 03 13:30 PT | 2 | 4 | 2954 |
@@ -22,14 +22,14 @@ Generated 2026-12-28T11:26:22Z (deterministic, from omega-ledger). Verified publ
 ## Published in the last 24 h
 - Sun Dec 27 10:00 PT DAAS-BUSINESS BIZ-20261214-001: https://www.youtube.com/watch?v=p_WxA70VdOk
 - Sun Dec 27 15:00 PT DAAS-LUXURY LUX-20261222-003: https://www.youtube.com/watch?v=bUOjNyaH45E
+- Sun Dec 27 18:00 PT DAAS-TECH TEC-20261222-002: https://www.youtube.com/watch?v=qwwHLGf7_uA
+- Sun Dec 27 21:00 PT DAAS-FINANCE FIN-20261212-003: https://www.youtube.com/watch?v=toyDYfepwDY
 - Mon Dec 28 00:15 PT MONEY-SYSTEMS MON-20261213-001: https://www.youtube.com/watch?v=G-eE5SjFPak
 - Mon Dec 28 01:15 PT DAAS-FACTS FAC-20261222-101: https://www.youtube.com/watch?v=u-qcEyHxPNA
 
 ## Already public (old Buffer failures later posted another way; never re-post)
 - FIN-20261208-002: https://www.youtube.com/watch?v=dW7kT0svUpQ
 - LUX-20261207-001: https://www.youtube.com/watch?v=x_78f-d76Oo
-- FIN-20261212-003: https://www.youtube.com/watch?v=toyDYfepwDY
-- TEC-20261222-002: https://www.youtube.com/watch?v=qwwHLGf7_uA
 - TEC-20261208-101: https://www.youtube.com/watch?v=szmDALomGvY
 - LUX-20261207-002: https://www.youtube.com/watch?v=rvEmzzhgzLk
 - MON-20261203-101: https://www.youtube.com/watch?v=5Ucl1AduREk
