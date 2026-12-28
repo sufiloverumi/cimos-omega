@@ -72,3 +72,18 @@ def test_missing_title_or_empty_analytics_is_a_no_op():
     led = _ledger(_item("TEC-1"))
     assert bp.confirm_from_public_feed(led, {}, {"TEC-1": "T"}, NOW) == {"confirmed": [], "ambiguous": []}
     assert bp.confirm_from_public_feed(led, _feed(a1aaaaaaaaa=("DAAS-TECH", "", "2026-12-13T14:01:00+00:00")), {}, NOW)["confirmed"] == []
+
+
+def test_recorded_scheduled_id_confirms_despite_reworded_title():
+    led = _ledger(_item("FIN-6", ch="DAAS-FINANCE", scheduled_youtube_id="xOhxFj_1omg"))
+    feed = _feed(xOhxFj_1omg=("DAAS-FINANCE", "Inherited IRA 10-Year Rule", "2026-12-13T14:00:28+00:00"))
+    out = bp.confirm_from_public_feed(led, feed, {"FIN-6": "Inherited IRA Ten Year Rule"}, NOW)
+    it = led["items"]["DAAS-FINANCE::FIN-6"]
+    assert out["confirmed"] == ["DAAS-FINANCE::FIN-6"] and it["youtube_video_id"] == "xOhxFj_1omg"
+
+
+def test_recorded_scheduled_id_on_other_channel_or_outside_window_changes_nothing():
+    for ch, pub in (("DAAS-TECH", "2026-12-13T14:00:28+00:00"), ("DAAS-FINANCE", "2026-12-13T21:00:00+00:00")):
+        led = _ledger(_item("FIN-6", ch="DAAS-FINANCE", scheduled_youtube_id="xOhxFj_1omg"))
+        out = bp.confirm_from_public_feed(led, _feed(xOhxFj_1omg=(ch, "X", pub)), {"FIN-6": "Y"}, NOW)
+        assert out["confirmed"] == [] and led["items"]["DAAS-FINANCE::FIN-6"]["state"] == pl.SUBMITTED

@@ -452,9 +452,24 @@ def confirm_from_public_feed(ledger: dict, analytics: dict, titles: dict[str, st
             due = parse_utc(it["due_at"])
         except (TypeError, ValueError):
             continue
-        if not title or due > now:
+        sid = it.get("scheduled_youtube_id")
+        if due > now or not (title or sid):
             continue
         hits = []
+        # 2026-12-27: backup-route uploads record the exact uploaded id but may carry a reworded public title
+        # (FIN-20261212-006 "10-Year" vs "Ten Year"), so the title match missed a live video. The recorded id on the
+        # same channel inside the same window is stronger evidence than a title; title matching is unchanged.
+        rec = videos.get(sid) if sid else None
+        if rec and sid not in held and rec.get("channel_key") == it.get("channel_key"):
+            try:
+                pub = parse_utc(rec.get("published") or "")
+            except (TypeError, ValueError):
+                pub = None
+            if pub and due - FEED_MATCH_EARLY <= pub <= due + FEED_MATCH_LATE:
+                candidates.setdefault(sid, []).append(k)
+                continue
+        if not title:
+            continue
         for vid, rec in videos.items():
             if vid in held or rec.get("channel_key") != it.get("channel_key") or ts.plain(rec.get("title")) != title:
                 continue
