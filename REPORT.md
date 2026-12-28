@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-28T11:26:29Z (deterministic, from omega-ledger). Verified publications to date: **178**.
+Generated 2026-12-28T14:25:13Z (deterministic, from omega-ledger). Verified publications to date: **178**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
