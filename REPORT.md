@@ -1,7 +1,8 @@
 # OMEGA ONE operations report
-Generated 2026-12-28T18:04:40Z (deterministic, from omega-ledger). Verified publications to date: **178**.
+Generated 2026-12-28T20:24:48Z (deterministic, from omega-ledger). Verified publications to date: **178**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
+- OVERDUE BIZ-20261212-005 (DAAS-BUSINESS) due Mon Dec 28 10:15 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED LUX-20261222-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
@@ -15,7 +16,7 @@ Generated 2026-12-28T18:04:40Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | 28 | 2 | 5 | Tue Dec 29 15:00 PT | 2 | 4 | 2099 |
 | DAAS-TECH | 29 | 2 | 5 | Tue Dec 29 18:00 PT | 2 | 4 | 963 |
 | DAAS-FINANCE | 26 | 6 | 7 | Sat Jan 02 21:00 PT | 2 | 4 | 1604 |
-| DAAS-BUSINESS | 31 | 3 | 3 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
+| DAAS-BUSINESS | 31 | 2 | 2 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
 | MONEY-SYSTEMS | 33 | 2 | 2 | Wed Dec 30 00:45 PT | 2 | 4 | 208 |
 | DAAS-FACTS | 31 | 6 | 6 | Sun Jan 03 13:30 PT | 2 | 4 | 2966 |
 
@@ -37,12 +38,12 @@ Generated 2026-12-28T18:04:40Z (deterministic, from omega-ledger). Verified publ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
 
 ## Next 24 h
-- Mon Dec 28 10:15 PT DAAS-BUSINESS BIZ-20261212-005
 - Mon Dec 28 15:00 PT DAAS-LUXURY LUX-20261223-002
 - Mon Dec 28 18:00 PT DAAS-TECH TEC-20261223-003
 - Mon Dec 28 21:00 PT DAAS-FINANCE FIN-20261212-004
 - Tue Dec 29 00:30 PT MONEY-SYSTEMS MON-20261213-002
 - Tue Dec 29 01:30 PT DAAS-FACTS FAC-20261214-001
+- Tue Dec 29 10:30 PT DAAS-BUSINESS BIZ-20261213-001
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
