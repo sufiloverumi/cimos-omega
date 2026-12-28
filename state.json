@@ -1,20 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T17:13:21Z",
+  "generated_at": "2026-12-28T18:04:40Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "4e03677a77453f25f15a33431dfd09aae8f89748",
+    "ledger_parent_commit": "37c01d3d968951ef4b859da31d0a043afde549e4",
     "production_ledger_sha256": "2c96b7f72c6eeb9a69a3c75abad49507652ee98cdaae07be52bcdbfc5e83baae",
-    "publish_ledger_sha256": "b0e35e4b58a58c08f1a8d9cef8d109d8232ea08f0280c6dbc4271852413fead5"
+    "publish_ledger_sha256": "2af9498f6d4a42a0541664333af8ff7248691c2f6fae1c885cfd383fa21703f6"
   },
   "counts": {
     "BLOCKED": 6,
-    "DELIVERED": 8,
+    "DELIVERED": 7,
     "PLANNED": 24,
     "PUBLISHED": 178,
     "RETIRED": 8,
     "SCHEDULED": 25,
-    "SCHEDULING": 3
+    "SCHEDULING": 4
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -2380,14 +2380,15 @@
     {
       "content_id": "LUX-20261212-003",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "cd4d51755c6afff8759b7bfbd98a51076746b649b3de5c79ae00a0c154d7d17a",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:40:07.871203+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-003/cd4d51755c6a/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-01T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261212-004",
