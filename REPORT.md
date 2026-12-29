@@ -1,8 +1,7 @@
 # OMEGA ONE operations report
-Generated 2026-12-29T17:15:25Z (deterministic, from omega-ledger). Verified publications to date: **187**.
+Generated 2026-12-29T17:15:27Z (deterministic, from omega-ledger). Verified publications to date: **188**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE FIN-20261212-004 (DAAS-FINANCE) due Mon Dec 28 21:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED LUX-20261222-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261212-003 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
@@ -19,7 +18,7 @@ Generated 2026-12-29T17:15:25Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 31 | 1 | 4 | Tue Dec 29 15:00 PT | 2 | 4 | 2129 |
 | DAAS-TECH | 31 | 1 | 4 | Tue Dec 29 18:00 PT | 2 | 4 | 973 |
-| DAAS-FINANCE | 27 | 5 | 6 | Sat Jan 02 21:00 PT | 2 | 4 | 1628 |
+| DAAS-FINANCE | 28 | 5 | 6 | Sat Jan 02 21:00 PT | 2 | 4 | 1628 |
 | DAAS-BUSINESS | 32 | 2 | 2 | Wed Dec 30 10:45 PT | 2 | 4 | 485 |
 | MONEY-SYSTEMS | 34 | 1 | 1 | Wed Dec 30 00:45 PT | 3 | 4 | 208 |
 | DAAS-FACTS | 32 | 5 | 5 | Sun Jan 03 13:30 PT | 2 | 4 | 2972 |
@@ -28,6 +27,7 @@ Generated 2026-12-29T17:15:25Z (deterministic, from omega-ledger). Verified publ
 - Mon Dec 28 10:15 PT DAAS-BUSINESS BIZ-20261212-005: https://www.youtube.com/watch?v=yYxZvhag6HE
 - Mon Dec 28 15:00 PT DAAS-LUXURY LUX-20261223-002: https://www.youtube.com/watch?v=-o1uIu434g8
 - Mon Dec 28 18:00 PT DAAS-TECH TEC-20261223-003: https://www.youtube.com/watch?v=SytQaspXUfk
+- Mon Dec 28 21:00 PT DAAS-FINANCE FIN-20261212-004: https://www.youtube.com/watch?v=d1Dx2O2DTu4
 - Tue Dec 29 00:30 PT MONEY-SYSTEMS MON-20261213-002: https://www.youtube.com/watch?v=7L38HYIkCFw
 - Tue Dec 29 01:30 PT DAAS-FACTS FAC-20261214-001: https://www.youtube.com/watch?v=beAwnzD4UdI
 
