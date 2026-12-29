@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-29T20:25:03Z (deterministic, from omega-ledger). Verified publications to date: **188**.
+Generated 2026-12-29T20:25:12Z (deterministic, from omega-ledger). Verified publications to date: **188**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -24,9 +24,9 @@ Generated 2026-12-29T20:25:03Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 31 | 1 | 1 | Tue Dec 29 15:00 PT | 2 | 4 | 2133 |
-| DAAS-TECH | 31 | 1 | 1 | Tue Dec 29 18:00 PT | 2 | 4 | 974 |
-| DAAS-FINANCE | 28 | 5 | 6 | Sat Jan 02 21:00 PT | 2 | 4 | 1628 |
+| DAAS-LUXURY | 31 | 1 | 1 | Tue Dec 29 15:00 PT | 2 | 4 | 2139 |
+| DAAS-TECH | 31 | 1 | 1 | Tue Dec 29 18:00 PT | 2 | 4 | 976 |
+| DAAS-FINANCE | 28 | 5 | 6 | Sat Jan 02 21:00 PT | 2 | 4 | 1627 |
 | DAAS-BUSINESS | 32 | 1 | 1 | Wed Dec 30 10:45 PT | 3 | 4 | 486 |
 | MONEY-SYSTEMS | 34 | 1 | 1 | Wed Dec 30 00:45 PT | 3 | 4 | 207 |
 | DAAS-FACTS | 32 | 5 | 5 | Sun Jan 03 13:30 PT | 2 | 4 | 2972 |
@@ -56,4 +56,4 @@ Generated 2026-12-29T20:25:03Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 3005 min in 2026-12 (measured 2026-12-27T18:37:10+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-29T17:15:33Z
+- Public metrics updated: 2026-12-29T20:25:07Z
