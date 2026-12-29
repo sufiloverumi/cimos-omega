@@ -180,6 +180,11 @@ factory into a new template.
 - Tech (2026-12-22 additions): FTC-Chairman impersonation scams (FTC alert 2026-12-17); what "buyer protection" on buy-now-pay-later
   does and does not cover (FTC v. Klarna allegations 2026-12-16; state as allegations).
 - Luxury (2026-12-22): no confirmed Jan 2027 Rolex price change; no 2027 price figure until a primary source publishes one.
+- Finance (2026-12-29, IRS IR-2026-136): 2027 limits: 401(k) $25,500, 50+ catch-up $8,500, ages 60-63 catch-up $11,750, IRA
+  $7,500 unchanged.
+- Tech (2026-12-29): CES 2027 Jan 6-9, one verified announced product or standard per Short, after Jan 6.
+- Facts (2026-12-29 correction): the Jan 22 Wolf Moon is the closest full Moon of 2027 and the first of two supermoons (Star Walk),
+  not the only one; verify on nasa.gov.
 
 ## Sources
 
