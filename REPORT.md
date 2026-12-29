@@ -1,13 +1,20 @@
 # OMEGA ONE operations report
-Generated 2026-12-29T20:24:59Z (deterministic, from omega-ledger). Verified publications to date: **188**.
+Generated 2026-12-29T20:25:03Z (deterministic, from omega-ledger). Verified publications to date: **188**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED LUX-20261222-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED TEC-20261222-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED LUX-20261224-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
+- OWNER DECISION: QUARANTINED LUX-20261212-005 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED TEC-20261212-003 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261212-003 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED TEC-20261212-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261212-005 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261222-004 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261223-002 (DAAS-TECH): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED LUX-20261223-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
@@ -36,7 +43,6 @@ Generated 2026-12-29T20:24:59Z (deterministic, from omega-ledger). Verified publ
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
-- awaiting confirmation (due within 2 h): BIZ-20261213-001
 
 ## Next 24 h
 - Tue Dec 29 15:00 PT DAAS-LUXURY LUX-20261222-001
