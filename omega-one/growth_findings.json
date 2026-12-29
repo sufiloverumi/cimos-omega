@@ -1,39 +1,39 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T00:41:18Z",
+ "generated_at": "2026-12-29T00:38:32Z",
  "findings": {
   "24": {
    "channel": {
     "arms": {
      "DAAS-BUSINESS": {
-      "n": 30,
-      "median": 8.0,
-      "mean": 7.9
+      "n": 31,
+      "median": 8,
+      "mean": 7.6
      },
      "MONEY-SYSTEMS": {
-      "n": 31,
-      "median": 0,
+      "n": 32,
+      "median": 0.0,
       "mean": 0.6
      },
      "DAAS-FACTS": {
-      "n": 29,
-      "median": 17,
-      "mean": 81.7
+      "n": 30,
+      "median": 16.5,
+      "mean": 79.3
      },
      "DAAS-LUXURY": {
-      "n": 27,
-      "median": 20,
-      "mean": 53.5
+      "n": 28,
+      "median": 20.5,
+      "mean": 52.4
      },
      "DAAS-TECH": {
-      "n": 25,
-      "median": 18,
-      "mean": 19.8
+      "n": 26,
+      "median": 17.5,
+      "mean": 19.1
      },
      "DAAS-FINANCE": {
-      "n": 25,
-      "median": 10,
-      "mean": 55.1
+      "n": 26,
+      "median": 11.0,
+      "mean": 53.5
      }
     },
     "verdict": {
@@ -53,19 +53,19 @@
       "mean": 21.4
      },
      "number": {
-      "n": 42,
-      "median": 14.0,
-      "mean": 39.7
+      "n": 43,
+      "median": 15,
+      "mean": 39.1
      },
      "question": {
-      "n": 31,
-      "median": 7,
-      "mean": 42.6
+      "n": 32,
+      "median": 7.0,
+      "mean": 41.3
      },
      "payoff": {
-      "n": 25,
+      "n": 29,
       "median": 10,
-      "mean": 49.7
+      "mean": 43.9
      }
     },
     "verdict": {
@@ -75,9 +75,9 @@
    "title_frame": {
     "arms": {
      "none": {
-      "n": 52,
-      "median": 9.0,
-      "mean": 24.4
+      "n": 53,
+      "median": 9,
+      "mean": 23.9
      },
      "curiosity": {
       "n": 58,
@@ -85,19 +85,19 @@
       "mean": 49.2
      },
      "number": {
-      "n": 25,
-      "median": 8,
-      "mean": 47.8
+      "n": 26,
+      "median": 10.5,
+      "mean": 46.6
      },
      "contrast": {
-      "n": 14,
-      "median": 8.0,
-      "mean": 20.6
+      "n": 16,
+      "median": 11.0,
+      "mean": 20.0
      },
      "stakes": {
-      "n": 18,
-      "median": 8.5,
-      "mean": 18.7
+      "n": 20,
+      "median": 6.5,
+      "mean": 16.9
      }
     },
     "verdict": {
@@ -112,9 +112,9 @@
       "mean": 28.3
      },
      "stakes": {
-      "n": 20,
-      "median": 2.5,
-      "mean": 8.8
+      "n": 22,
+      "median": 2.0,
+      "mean": 8.0
      },
      "statement": {
       "n": 17,
@@ -122,14 +122,14 @@
       "mean": 21.8
      },
      "number": {
-      "n": 40,
-      "median": 17.0,
-      "mean": 41.6
+      "n": 41,
+      "median": 16,
+      "mean": 40.6
      },
      "contrast": {
-      "n": 33,
-      "median": 8,
-      "mean": 61.5
+      "n": 36,
+      "median": 9.0,
+      "mean": 57.7
      }
     },
     "verdict": {
@@ -139,9 +139,9 @@
    "length": {
     "arms": {
      "130-138w": {
-      "n": 149,
+      "n": 155,
       "median": 9,
-      "mean": 35.9
+      "mean": 34.8
      },
      ">138w": {
       "n": 1,
@@ -164,9 +164,9 @@
    "format": {
     "arms": {
      "standard": {
-      "n": 150,
+      "n": 156,
       "median": 9.0,
-      "mean": 35.7
+      "mean": 34.6
      },
      "short_30_45": {
       "n": 9,
@@ -184,14 +184,14 @@
    "ending": {
     "arms": {
      "payoff": {
-      "n": 98,
+      "n": 100,
       "median": 9.0,
-      "mean": 30.3
+      "mean": 29.9
      },
      "loop": {
-      "n": 39,
+      "n": 43,
       "median": 9,
-      "mean": 39.4
+      "mean": 36.3
      },
      "question": {
       "n": 22,
@@ -211,15 +211,15 @@
       "mean": 44.9
      },
      "music": {
-      "n": 54,
-      "median": 11.5,
-      "mean": 34.1
+      "n": 60,
+      "median": 10.5,
+      "mean": 31.5
      }
     },
     "verdict": {
      "status": "WINNER",
      "arm": "music",
-     "median": 11.5,
+     "median": 10.5,
      "next_best_median": 7
     }
    }
@@ -228,34 +228,34 @@
    "channel": {
     "arms": {
      "DAAS-BUSINESS": {
-      "n": 28,
-      "median": 9.5,
-      "mean": 11.1
+      "n": 29,
+      "median": 10,
+      "mean": 11.0
      },
      "MONEY-SYSTEMS": {
-      "n": 29,
+      "n": 31,
       "median": 0,
       "mean": 1.2
      },
      "DAAS-FACTS": {
-      "n": 27,
-      "median": 25,
-      "mean": 62.1
+      "n": 29,
+      "median": 22,
+      "mean": 58.4
      },
      "DAAS-LUXURY": {
-      "n": 25,
-      "median": 28,
-      "mean": 68.3
+      "n": 26,
+      "median": 27.5,
+      "mean": 66.4
      },
      "DAAS-TECH": {
-      "n": 23,
-      "median": 22,
-      "mean": 31.9
+      "n": 24,
+      "median": 21.0,
+      "mean": 31.1
      },
      "DAAS-FINANCE": {
-      "n": 23,
-      "median": 10,
-      "mean": 64.0
+      "n": 24,
+      "median": 11.0,
+      "mean": 62.4
      }
     },
     "verdict": {
@@ -270,24 +270,24 @@
       "mean": 30.3
      },
      "descriptive": {
-      "n": 23,
+      "n": 25,
       "median": 20,
-      "mean": 28.9
+      "mean": 27.8
      },
      "number": {
-      "n": 41,
-      "median": 19,
-      "mean": 47.3
+      "n": 44,
+      "median": 16.5,
+      "mean": 44.8
      },
      "payoff": {
-      "n": 22,
-      "median": 13.5,
-      "mean": 20.2
+      "n": 23,
+      "median": 12,
+      "mean": 19.3
      },
      "question": {
-      "n": 29,
-      "median": 8,
-      "mean": 57.8
+      "n": 31,
+      "median": 9,
+      "mean": 54.8
      }
     },
     "verdict": {
@@ -297,24 +297,24 @@
    "title_frame": {
     "arms": {
      "none": {
-      "n": 48,
-      "median": 9.5,
-      "mean": 28.1
+      "n": 49,
+      "median": 10,
+      "mean": 28.0
      },
      "curiosity": {
-      "n": 50,
-      "median": 16.0,
-      "mean": 46.2
+      "n": 55,
+      "median": 13,
+      "mean": 42.7
      },
      "number": {
-      "n": 23,
-      "median": 11,
-      "mean": 55.7
+      "n": 24,
+      "median": 13.0,
+      "mean": 54.2
      },
      "contrast": {
-      "n": 15,
-      "median": 13,
-      "mean": 37.9
+      "n": 16,
+      "median": 9.0,
+      "mean": 35.5
      },
      "stakes": {
       "n": 19,
@@ -334,8 +334,8 @@
       "mean": 32.4
      },
      "stakes": {
-      "n": 19,
-      "median": 5,
+      "n": 20,
+      "median": 5.5,
       "mean": 11.5
      },
      "statement": {
@@ -344,14 +344,14 @@
       "mean": 24.7
      },
      "number": {
-      "n": 37,
-      "median": 21,
-      "mean": 51.6
+      "n": 42,
+      "median": 19.0,
+      "mean": 46.6
      },
      "contrast": {
-      "n": 28,
-      "median": 8.0,
-      "mean": 55.5
+      "n": 30,
+      "median": 8.5,
+      "mean": 52.5
      }
     },
     "verdict": {
@@ -361,9 +361,9 @@
    "length": {
     "arms": {
      "130-138w": {
-      "n": 137,
-      "median": 11,
-      "mean": 36.8
+      "n": 144,
+      "median": 11.0,
+      "mean": 35.4
      },
      ">138w": {
       "n": 1,
@@ -371,54 +371,54 @@
       "mean": 0.0
      },
      "<110w": {
-      "n": 9,
-      "median": 31,
-      "mean": 62.7
+      "n": 10,
+      "median": 24.5,
+      "mean": 58.2
      }
     },
     "verdict": {
      "status": "WINNER",
      "arm": "<110w",
-     "median": 31,
-     "next_best_median": 11
+     "median": 24.5,
+     "next_best_median": 11.0
     }
    },
    "format": {
     "arms": {
      "standard": {
-      "n": 138,
-      "median": 11.0,
-      "mean": 36.5
+      "n": 145,
+      "median": 11,
+      "mean": 35.2
      },
      "short_30_45": {
-      "n": 9,
-      "median": 31,
-      "mean": 62.7
+      "n": 10,
+      "median": 24.5,
+      "mean": 58.2
      }
     },
     "verdict": {
      "status": "WINNER",
      "arm": "short_30_45",
-     "median": 31,
-     "next_best_median": 11.0
+     "median": 24.5,
+     "next_best_median": 11
     }
    },
    "ending": {
     "arms": {
      "payoff": {
-      "n": 87,
-      "median": 12,
-      "mean": 28.9
+      "n": 90,
+      "median": 11.5,
+      "mean": 28.1
      },
      "loop": {
-      "n": 38,
+      "n": 42,
       "median": 10.0,
-      "mean": 47.8
+      "mean": 44.6
      },
      "question": {
-      "n": 22,
-      "median": 12.5,
-      "mean": 57.9
+      "n": 23,
+      "median": 12,
+      "mean": 55.8
      }
     },
     "verdict": {
@@ -428,21 +428,18 @@
    "music": {
     "arms": {
      "none": {
-      "n": 50,
-      "median": 10.0,
-      "mean": 52.7
+      "n": 53,
+      "median": 10,
+      "mean": 50.4
      },
      "music": {
-      "n": 45,
-      "median": 15,
-      "mean": 29.2
+      "n": 50,
+      "median": 12.5,
+      "mean": 27.2
      }
     },
     "verdict": {
-     "status": "WINNER",
-     "arm": "music",
-     "median": 15,
-     "next_best_median": 10.0
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    }
   },
@@ -455,14 +452,14 @@
       "mean": 12.0
      },
      "MONEY-SYSTEMS": {
-      "n": 26,
-      "median": 0.0,
+      "n": 27,
+      "median": 0,
       "mean": 1.3
      },
      "DAAS-FACTS": {
-      "n": 24,
-      "median": 31.5,
-      "mean": 109.1
+      "n": 25,
+      "median": 31,
+      "mean": 104.9
      },
      "DAAS-LUXURY": {
       "n": 22,
@@ -497,14 +494,14 @@
       "mean": 29.6
      },
      "number": {
-      "n": 37,
-      "median": 21,
-      "mean": 51.8
+      "n": 38,
+      "median": 20.5,
+      "mean": 50.5
      },
      "question": {
-      "n": 26,
-      "median": 9.5,
-      "mean": 64.6
+      "n": 27,
+      "median": 9,
+      "mean": 62.4
      },
      "payoff": {
       "n": 20,
@@ -524,14 +521,14 @@
       "mean": 14.1
      },
      "curiosity": {
-      "n": 45,
-      "median": 19,
-      "mean": 72.6
+      "n": 46,
+      "median": 18.5,
+      "mean": 71.1
      },
      "number": {
-      "n": 20,
-      "median": 16.0,
-      "mean": 61.5
+      "n": 21,
+      "median": 16,
+      "mean": 58.6
      },
      "contrast": {
       "n": 12,
@@ -548,7 +545,7 @@
      "status": "WINNER",
      "arm": "contrast",
      "median": 31.5,
-     "next_best_median": 19
+     "next_best_median": 18.5
     }
    },
    "hook_type": {
@@ -564,14 +561,14 @@
       "mean": 12.8
      },
      "number": {
-      "n": 31,
-      "median": 25,
-      "mean": 61.9
+      "n": 32,
+      "median": 24.5,
+      "mean": 60.0
      },
      "contrast": {
-      "n": 27,
-      "median": 9,
-      "mean": 94.2
+      "n": 28,
+      "median": 8.5,
+      "mean": 91.0
      },
      "statement": {
       "n": 16,
@@ -586,9 +583,9 @@
    "length": {
     "arms": {
      "130-138w": {
-      "n": 122,
-      "median": 12.5,
-      "mean": 43.2
+      "n": 124,
+      "median": 12.0,
+      "mean": 42.5
      },
      ">138w": {
       "n": 1,
@@ -605,15 +602,15 @@
      "status": "WINNER",
      "arm": "<110w",
      "median": 31,
-     "next_best_median": 12.5
+     "next_best_median": 12.0
     }
    },
    "format": {
     "arms": {
      "standard": {
-      "n": 123,
+      "n": 125,
       "median": 12,
-      "mean": 42.8
+      "mean": 42.2
      },
      "short_30_45": {
       "n": 9,
@@ -636,9 +633,9 @@
       "mean": 34.4
      },
      "loop": {
-      "n": 30,
-      "median": 10.5,
-      "mean": 59.5
+      "n": 32,
+      "median": 10.0,
+      "mean": 55.9
      },
      "question": {
       "n": 21,
@@ -653,21 +650,21 @@
    "music": {
     "arms": {
      "none": {
-      "n": 43,
-      "median": 12,
-      "mean": 60.5
+      "n": 44,
+      "median": 11.0,
+      "mean": 59.1
      },
      "music": {
-      "n": 42,
-      "median": 20.0,
-      "mean": 56.8
+      "n": 43,
+      "median": 19,
+      "mean": 55.6
      }
     },
     "verdict": {
      "status": "WINNER",
      "arm": "music",
-     "median": 20.0,
-     "next_best_median": 12
+     "median": 19,
+     "next_best_median": 11.0
     }
    }
   },
@@ -675,76 +672,76 @@
    "channel": {
     "arms": {
      "DAAS-TECH": {
-      "n": 28,
-      "median": 37.405
+      "n": 30,
+      "median": 35.084999999999994
      },
      "DAAS-FACTS": {
-      "n": 32,
-      "median": 42.44
+      "n": 33,
+      "median": 43.82
      },
      "DAAS-BUSINESS": {
-      "n": 35,
-      "median": 41.06
+      "n": 36,
+      "median": 39.879999999999995
      },
      "MONEY-SYSTEMS": {
-      "n": 19,
-      "median": 8.48
+      "n": 20,
+      "median": 12.020000000000001
      },
      "DAAS-LUXURY": {
-      "n": 27,
-      "median": 46.99
+      "n": 29,
+      "median": 48.22
      },
      "DAAS-FINANCE": {
-      "n": 25,
-      "median": 50.13000000000001
+      "n": 27,
+      "median": 46.57
      }
     }
    },
    "title_style": {
     "arms": {
      "descriptive": {
-      "n": 32,
-      "median": 35.29
+      "n": 34,
+      "median": 35.894999999999996
      },
      "question": {
-      "n": 32,
-      "median": 42.28
+      "n": 33,
+      "median": 39.65
      },
      "number": {
-      "n": 38,
-      "median": 50.525000000000006
+      "n": 41,
+      "median": 50.13000000000001
      },
      "bare_label": {
       "n": 42,
       "median": 38.32
      },
      "payoff": {
-      "n": 22,
-      "median": 43.51
+      "n": 25,
+      "median": 44.66
      }
     }
    },
    "title_frame": {
     "arms": {
      "stakes": {
-      "n": 19,
-      "median": 34.06
+      "n": 22,
+      "median": 32.83
      },
      "curiosity": {
-      "n": 58,
-      "median": 37.405
+      "n": 61,
+      "median": 40.4
      },
      "number": {
-      "n": 23,
-      "median": 51.739999999999995
+      "n": 24,
+      "median": 51.33
      },
      "none": {
-      "n": 52,
-      "median": 41.41
+      "n": 53,
+      "median": 41.06
      },
      "contrast": {
-      "n": 14,
-      "median": 39.325
+      "n": 15,
+      "median": 42.75
      }
     }
    },
@@ -755,28 +752,28 @@
       "median": 41.795
      },
      "stakes": {
-      "n": 15,
-      "median": 61.17
+      "n": 18,
+      "median": 52.684999999999995
      },
      "statement": {
       "n": 17,
       "median": 41.06
      },
      "number": {
-      "n": 38,
-      "median": 42.815
+      "n": 39,
+      "median": 43.82
      },
      "contrast": {
-      "n": 28,
-      "median": 37.035
+      "n": 33,
+      "median": 38.34
      }
     }
    },
    "length": {
     "arms": {
      "130-138w": {
-      "n": 137,
-      "median": 41.06
+      "n": 146,
+      "median": 41.05
      },
      "<110w": {
       "n": 9,
@@ -787,8 +784,8 @@
    "format": {
     "arms": {
      "standard": {
-      "n": 137,
-      "median": 41.06
+      "n": 146,
+      "median": 41.05
      },
      "short_30_45": {
       "n": 9,
@@ -799,16 +796,16 @@
    "ending": {
     "arms": {
      "payoff": {
-      "n": 90,
+      "n": 95,
       "median": 41.06
      },
      "loop": {
-      "n": 35,
+      "n": 39,
       "median": 40.11
      },
      "question": {
       "n": 21,
-      "median": 48.54
+      "median": 44.66
      }
     }
    },
@@ -816,11 +813,11 @@
     "arms": {
      "none": {
       "n": 48,
-      "median": 50.144999999999996
+      "median": 49.035
      },
      "music": {
-      "n": 46,
-      "median": 37.965
+      "n": 55,
+      "median": 38.34
      }
     }
    }
@@ -4615,7 +4612,7 @@
     "72": 121,
     "168": 123
    },
-   "latest_views": 123,
+   "latest_views": 124,
    "retention_pct": 84.54,
    "subscribers_gained": 0
   },
@@ -5057,8 +5054,8 @@
     "72": 87,
     "168": 90
    },
-   "latest_views": 100,
-   "retention_pct": 30.31,
+   "latest_views": 101,
+   "retention_pct": 29.28,
    "subscribers_gained": 0
   },
   {
@@ -5162,7 +5159,7 @@
     "168": 29
    },
    "latest_views": 30,
-   "retention_pct": 55.54,
+   "retention_pct": 55.17999999999999,
    "subscribers_gained": 0
   },
   {
@@ -5545,7 +5542,7 @@
    "views": {
     "24": 0,
     "72": 0,
-    "168": null
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -5571,7 +5568,7 @@
    "views": {
     "24": 3,
     "72": 3,
-    "168": null
+    "168": 4
    },
    "latest_views": 4,
    "retention_pct": 0,
@@ -5745,8 +5742,8 @@
     "72": 35,
     "168": null
    },
-   "latest_views": 49,
-   "retention_pct": 54.52,
+   "latest_views": 52,
+   "retention_pct": 53.949999999999996,
    "subscribers_gained": 0
   },
   {
@@ -5772,7 +5769,7 @@
     "168": null
    },
    "latest_views": 27,
-   "retention_pct": 29.609999999999996,
+   "retention_pct": 33.91,
    "subscribers_gained": 0
   },
   {
@@ -5797,7 +5794,7 @@
     "72": 10,
     "168": null
    },
-   "latest_views": 10,
+   "latest_views": 11,
    "retention_pct": 19.21,
    "subscribers_gained": 0
   },
@@ -5902,7 +5899,7 @@
     "168": null
    },
    "latest_views": 12,
-   "retention_pct": 14.69,
+   "retention_pct": 15.57,
    "subscribers_gained": 0
   },
   {
@@ -5954,7 +5951,7 @@
     "168": null
    },
    "latest_views": 8,
-   "retention_pct": 7.339999999999999,
+   "retention_pct": 12.08,
    "subscribers_gained": 0
   },
   {
@@ -6002,7 +5999,7 @@
    },
    "views": {
     "24": 0,
-    "72": null,
+    "72": 0,
     "168": null
    },
    "latest_views": 0,
@@ -6028,11 +6025,11 @@
    },
    "views": {
     "24": 5,
-    "72": null,
+    "72": 5,
     "168": null
    },
    "latest_views": 5,
-   "retention_pct": 51.7,
+   "retention_pct": 64.84,
    "subscribers_gained": 0
   },
   {
@@ -6054,11 +6051,11 @@
    },
    "views": {
     "24": 16,
-    "72": null,
+    "72": 18,
     "168": null
    },
    "latest_views": 18,
-   "retention_pct": 31.86,
+   "retention_pct": 32.04,
    "subscribers_gained": 0
   },
   {
@@ -6080,11 +6077,11 @@
    },
    "views": {
     "24": 9,
-    "72": null,
+    "72": 12,
     "168": null
    },
-   "latest_views": 12,
-   "retention_pct": 100.70000000000002,
+   "latest_views": 14,
+   "retention_pct": 70.64,
    "subscribers_gained": 0
   },
   {
@@ -6106,11 +6103,11 @@
    },
    "views": {
     "24": 23,
-    "72": null,
+    "72": 24,
     "168": null
    },
-   "latest_views": 24,
-   "retention_pct": 78.16,
+   "latest_views": 25,
+   "retention_pct": 69.09,
    "subscribers_gained": 0
   },
   {
@@ -6132,11 +6129,11 @@
    },
    "views": {
     "24": 10,
-    "72": null,
+    "72": 10,
     "168": null
    },
    "latest_views": 10,
-   "retention_pct": 56.28999999999999,
+   "retention_pct": 39.65,
    "subscribers_gained": 0
   },
   {
@@ -6158,12 +6155,12 @@
    },
    "views": {
     "24": 1,
-    "72": null,
+    "72": 1,
     "168": null
    },
    "latest_views": 1,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 55.96,
+   "subscribers_gained": 0
   },
   {
    "video_id": "Jj4YwBU_TSE",
@@ -6184,12 +6181,12 @@
    },
    "views": {
     "24": 11,
-    "72": null,
+    "72": 12,
     "168": null
    },
-   "latest_views": 11,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 12,
+   "retention_pct": 55.7,
+   "subscribers_gained": 0
   },
   {
    "video_id": "ZYohbbU48sc",
@@ -6214,8 +6211,8 @@
     "168": null
    },
    "latest_views": 10,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 53.98,
+   "subscribers_gained": 0
   },
   {
    "video_id": "XHG4n5dkBYE",
@@ -6240,8 +6237,8 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "i5HguWtHV3g",
@@ -6265,9 +6262,9 @@
     "72": null,
     "168": null
    },
-   "latest_views": 24,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 25,
+   "retention_pct": 38.34,
+   "subscribers_gained": 0
   },
   {
    "video_id": "pI3y2jdJ8ms",
@@ -6292,8 +6289,8 @@
     "168": null
    },
    "latest_views": 3,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 35.58,
+   "subscribers_gained": 0
   },
   {
    "video_id": "Of7Ur6544E4",
@@ -6313,13 +6310,13 @@
     "music": "music"
    },
    "views": {
-    "24": null,
+    "24": 21,
     "72": null,
     "168": null
    },
-   "latest_views": 19,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 28,
+   "retention_pct": 69.33,
+   "subscribers_gained": 0
   },
   {
    "video_id": "9k2AcyCwj1s",
@@ -6339,34 +6336,39 @@
     "music": "music"
    },
    "views": {
-    "24": null,
+    "24": 1,
     "72": null,
     "168": null
    },
    "latest_views": 1,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "xOhxFj_1omg",
-   "content_id": null,
+   "content_id": "FIN-20261212-006",
    "channel": "DAAS-FINANCE",
    "title": "Inherited IRA 10-Year Rule and Who Is Exempt From It \u23f3",
    "published": "2026-12-27T05:00:28+00:00",
-   "omega": false,
+   "omega": true,
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "number",
-    "title_frame": "number"
+    "title_frame": "number",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
    },
    "views": {
-    "24": null,
+    "24": 15,
     "72": null,
     "168": null
    },
-   "latest_views": 4,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 15,
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "4Ft0zsAU90o",
@@ -6386,7 +6388,7 @@
     "music": "music"
    },
    "views": {
-    "24": null,
+    "24": 0,
     "72": null,
     "168": null
    },
@@ -6412,7 +6414,7 @@
     "music": "music"
    },
    "views": {
-    "24": null,
+    "24": 10,
     "72": null,
     "168": null
    },
@@ -6431,6 +6433,162 @@
     "channel": "DAAS-BUSINESS",
     "title_style": "payoff",
     "title_frame": "none",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "bUOjNyaH45E",
+   "content_id": "LUX-20261222-003",
+   "channel": "DAAS-LUXURY",
+   "title": "This Champagne Bottle Holds 40 Bottles of Champagne \ud83c\udf7e",
+   "published": "2026-12-27T23:00:35+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 6,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "qwwHLGf7_uA",
+   "content_id": "TEC-20261222-002",
+   "channel": "DAAS-TECH",
+   "title": "A Voice Cloning Scam Can Sound Like Your Grandchild \u26a0\ufe0f",
+   "published": "2026-12-28T02:00:25+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "descriptive",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "toyDYfepwDY",
+   "content_id": "FIN-20261212-003",
+   "channel": "DAAS-FINANCE",
+   "title": "529 to Roth IRA Rollover: The $35,000 Lifetime Limit \ud83c\udf93",
+   "published": "2026-12-28T05:00:02+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 30,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "G-eE5SjFPak",
+   "content_id": "MON-20261213-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Balance Transfer Rules: The 6-Month Minimum and Its Catch",
+   "published": "2026-12-28T08:15:34+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 1,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "u-qcEyHxPNA",
+   "content_id": "FAC-20261222-101",
+   "channel": "DAAS-FACTS",
+   "title": "Why Blue Fireworks Are the Hardest Color to Make",
+   "published": "2026-12-28T09:15:44+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 13,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "yYxZvhag6HE",
+   "content_id": "BIZ-20261212-005",
+   "channel": "DAAS-BUSINESS",
+   "title": "Backup Withholding: Why Payers Keep 24% Without a W-9",
+   "published": "2026-12-28T18:16:09+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "number",
+    "title_frame": "stakes",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",

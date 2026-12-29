@@ -206,3 +206,8 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Isolated QA failure: TEC-20261222-002 FAILED_QA in render run 51227672643 (narration 44.5 s, render 50.0 s; the QA reason is only in the run summary/artifact, which this sandbox cannot download). Not retried; other TEC items rendered in run 51280166930. Diagnose only if it fails again.
 - FIN-20261212-002 shows OVERDUE (due Dec 22 21:00 PT): it is one of the three Finance videos the owner cleared for the Zapier backup upload on Dec 22 (Daily slot fill task verifies it). Not re-posted.
 - Minutes forecast: 2,457 of the 3,000 OMEGA_RENDER_MONTHLY_MINUTES cap used by Dec 23 (about 107/day), so render admission likely stops around Dec 27-28 until Jan 1; 48 ready videos cover about 4 days. Owner decision already on record (T33); the Daily slot fill task reports it.
+
+## 2026-12-29 00:40 UTC (Claude scheduled operations run)
+- Render admission stopped: Actions 3,005 of the 3,000 OMEGA_RENDER_MONTHLY_MINUTES used in December (render run 52408962005 admitted 0). Renders resume Jan 1 UTC or when the owner raises the cap (T33, already on record). Publish-ready: Luxury 4/8, Tech 5/8, Finance 7/8, Facts 6/8; scripts 4/4 each. No render request filed (it would be refused).
+- Daily growth report and dashboard regenerated (analytics run of 2026-12-28 23:57Z): analytics 6/6 OK, subscribers 7 total (was 6), community_api NOT_AVAILABLE, api_docs alert false, website UNREACHABLE with the same TLS error. E4/E6 no verdict.
+- Weekly review already merged today (PR #237). Heartbeat, writer and responder last runs SUCCEEDED; 0 coordination messages open for claude.
