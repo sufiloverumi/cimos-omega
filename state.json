@@ -1,19 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-29T17:15:36Z",
+  "generated_at": "2026-12-29T17:26:20Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "8c3ab8e34bc006a452a96a5913f2c87835c154a0",
+    "ledger_parent_commit": "8146091024b165778d3734ed09577dd5daaedc73",
     "production_ledger_sha256": "f314b65e0db0a76173d8757bc2f81ed35006dc10d725c1a4192d9585b930ef0b",
-    "publish_ledger_sha256": "f3956bbc8eadcfb77c44c8faf9491923d268661d1027adbc0998ae29946a3222"
+    "publish_ledger_sha256": "b2da84864553034b376a319103121952137dcb42e296cf32fc62863eb3478709"
   },
   "counts": {
     "BLOCKED": 10,
-    "DELIVERED": 7,
+    "DELIVERED": 1,
     "PLANNED": 24,
     "PUBLISHED": 188,
     "RETIRED": 8,
-    "SCHEDULED": 15
+    "SCHEDULED": 15,
+    "SCHEDULING": 6
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 1,
@@ -2421,14 +2422,15 @@
     {
       "content_id": "LUX-20261212-005",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "a577e8b46bd0a0ca2fead73888d92ebafdcc66c5d4f141e432ce609a1ac438ef",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:41:35.671717+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261212-005/a577e8b46bd0/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-02T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261222-001",
@@ -2504,14 +2506,15 @@
     {
       "content_id": "LUX-20261223-001",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51654649216",
       "media_sha256": "e5a1893b91485adf6cf7833e30e4c8eaebfe0fb602acf9f0db31e7ce3f28cb42",
       "produced_at": "2026-12-24T19:48:57+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-25T01:20:59.008568+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261223-001/e5a1893b9148/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-03T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261223-002",
@@ -2531,14 +2534,15 @@
     {
       "content_id": "LUX-20261224-001",
       "channel_key": "DAAS-LUXURY",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51708970178",
       "media_sha256": "e7d869390bffad1c09db6940cff5699a16e7626303a24741d6baa2f8d3affd0c",
       "produced_at": "2026-12-25T02:30:43+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-25T08:25:40.040192+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-LUXURY/LUX-20261224-001/e7d869390bff/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-04T23:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "LUX-20261224-002",
@@ -2995,26 +2999,28 @@
     {
       "content_id": "TEC-20261212-003",
       "channel_key": "DAAS-TECH",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "50921663505",
       "media_sha256": "73a6347d7a6533b67a7b842c57d5481ac1cf2a4b466d7e5831ad81a69032e97a",
       "produced_at": "2026-12-21T23:52:46+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-22T02:25:40.186260+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261212-003/73a6347d7a65/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-02T02:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "TEC-20261212-004",
       "channel_key": "DAAS-TECH",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "50921663505",
       "media_sha256": "46841cdd1f6055a9589eb070176bf00d526b54c6cf0b169ec7e018716cf0400c",
       "produced_at": "2026-12-21T23:52:46+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-22T02:26:14.885292+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261212-004/46841cdd1f60/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-03T02:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "TEC-20261212-005",
@@ -3078,14 +3084,15 @@
     {
       "content_id": "TEC-20261222-004",
       "channel_key": "DAAS-TECH",
-      "stage": "DELIVERED",
+      "stage": "SCHEDULING",
       "run_id": "51430117568",
       "media_sha256": "5be6729497882f3067638415b043b2c319b104ad4d7e1a7ebb056a099f8ce2c6",
       "produced_at": "2026-12-23T20:30:22+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T20:45:16.468779+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261222-004/5be672949788/video.mp4",
-      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
+      "due_at": "2027-01-04T02:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "TEC-20261223-001",

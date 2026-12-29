@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-29T17:15:36Z (deterministic, from omega-ledger). Verified publications to date: **188**.
+Generated 2026-12-29T17:26:20Z (deterministic, from omega-ledger). Verified publications to date: **188**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -12,12 +12,13 @@ Generated 2026-12-29T17:15:36Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
+- LOW INVENTORY: 13 publish-ready videos (< 16, half the target)
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 31 | 1 | 4 | Tue Dec 29 15:00 PT | 2 | 4 | 2133 |
-| DAAS-TECH | 31 | 1 | 4 | Tue Dec 29 18:00 PT | 2 | 4 | 974 |
+| DAAS-LUXURY | 31 | 1 | 1 | Tue Dec 29 15:00 PT | 2 | 4 | 2133 |
+| DAAS-TECH | 31 | 1 | 1 | Tue Dec 29 18:00 PT | 2 | 4 | 974 |
 | DAAS-FINANCE | 28 | 5 | 6 | Sat Jan 02 21:00 PT | 2 | 4 | 1628 |
 | DAAS-BUSINESS | 32 | 2 | 2 | Wed Dec 30 10:45 PT | 2 | 4 | 486 |
 | MONEY-SYSTEMS | 34 | 1 | 1 | Wed Dec 30 00:45 PT | 3 | 4 | 207 |
