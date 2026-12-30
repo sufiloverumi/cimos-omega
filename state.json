@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-30T18:55:53Z",
+  "generated_at": "2026-12-30T23:38:08Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "9185f4e8ee6509b985af154574f58e4f500b892f",
+    "ledger_parent_commit": "98aedca067104cf9c362076ead1a3b09fe156e66",
     "production_ledger_sha256": "023e749c4a895122185d42c67f60f4e411e2a17a6df1478b3e74896328011b51",
     "publish_ledger_sha256": "efd8af26ab9633fb188f288412abf605231d1807cec44247d71a4848867c26e9"
   },
   "counts": {
     "BLOCKED": 15,
     "DELIVERED": 1,
-    "PLANNED": 24,
+    "PLANNED": 29,
     "PUBLISHED": 191,
     "RETIRED": 8,
     "SCHEDULED": 13
@@ -29,7 +29,7 @@
     "DAAS-FINANCE": 2,
     "DAAS-BUSINESS": 3,
     "MONEY-SYSTEMS": 3,
-    "DAAS-FACTS": 3
+    "DAAS-FACTS": 2
   },
   "free_slots_next_48h": {
     "DAAS-LUXURY": [
@@ -50,12 +50,11 @@
       "2027-01-01T18:00:00Z"
     ],
     "MONEY-SYSTEMS": [
-      "2026-12-30T20:00:00Z",
       "2026-12-31T08:00:00Z",
-      "2027-01-01T08:00:00Z"
+      "2027-01-01T08:00:00Z",
+      "2027-01-01T20:00:00Z"
     ],
     "DAAS-FACTS": [
-      "2026-12-30T21:00:00Z",
       "2026-12-31T21:00:00Z",
       "2027-01-01T09:00:00Z"
     ]
@@ -766,6 +765,24 @@
     },
     {
       "content_id": "BIZ-20261223-002",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20261230-001",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20261230-002",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20261230-003",
       "channel_key": "DAAS-BUSINESS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
@@ -3792,6 +3809,18 @@
     },
     {
       "content_id": "MON-20261223-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20261230-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20261230-002",
       "channel_key": "MONEY-SYSTEMS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
