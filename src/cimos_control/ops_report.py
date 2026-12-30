@@ -21,6 +21,8 @@ from .title_style import plain
 
 PT = ZoneInfo("America/Los_Angeles")
 OVERDUE_H = 2
+ROUTE_FAILS = 2            # Buffer failures in a row before the route itself is reported
+CAPACITY_MARGIN = 0.20     # owner directive 2026-12-30: keep 20 % of the render minutes free
 
 
 def _t(ts: str | None) -> datetime | None:
@@ -51,6 +53,61 @@ def already_public(items: list[dict], released: dict, publish: dict, analytics: 
     return out
 
 
+def buffer_outcomes(items: list[dict]) -> list[tuple[datetime, str]]:
+    """Every settled Buffer post, oldest first: "ok" (a YouTube ID was confirmed) or "error" (Buffer said it did not publish).
+    An item moved to another route keeps its failed Buffer attempts in `buffer_history`, so moving it hides nothing."""
+    out = []
+    for i in items:
+        out += [(_t(h.get("due_at")), "error") for h in i.get("buffer_history", []) if h.get("reason") == "BUFFER_STATUS_ERROR"]
+        if i.get("route"):                                   # another route (for example the backup upload)
+            continue
+        if i.get("state") == "CONFIRMED":
+            out.append((_t(i.get("due_at")), "ok"))
+        elif i.get("state") == "QUARANTINED" and i.get("reason") == "BUFFER_STATUS_ERROR":
+            out.append((_t(i.get("due_at")), "error"))
+    return sorted((x for x in out if x[0]), key=lambda x: x[0])
+
+
+def buffer_route_failing(items: list[dict], now: datetime) -> int:
+    """Number of failures in a row at the end of the Buffer history when that is at least ROUTE_FAILS and recent, else 0.
+    2026-12-29/30: Buffer stopped automatic Shorts on the Free plan (status.buffer.com); three posts on three channels failed
+    and were reported one by one, while five more waited in the same queue. A pattern is reported once, with what is at risk."""
+    outcomes = [x for x in buffer_outcomes(items) if x[0] <= now]
+    n = 0
+    for _, result in reversed(outcomes):
+        if result != "error":
+            break
+        n += 1
+    return n if n >= ROUTE_FAILS and outcomes[-1][0] > now - timedelta(days=4) else 0
+
+
+def capacity(usage: dict | None, now: datetime) -> dict:
+    """Render minute guard: measured use, projected month-end use, and when renders are admitted again. The counter restarts
+    on the 1st at 00:00 UTC. UNKNOWN when nothing was measured this month (never 0)."""
+    u = usage if isinstance(usage, dict) else {}
+    used, budget, at = u.get("actions_minutes_used"), u.get("budget_minutes"), _t(u.get("measured_at"))
+    first = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    reset = (first + timedelta(days=32)).replace(day=1)
+    if u.get("month") != now.strftime("%Y-%m") or not at or not isinstance(used, int) or not isinstance(budget, int) or budget <= 0:
+        return {"status": "UNKNOWN", "reset": reset}
+    need = render_request.PRODUCE_TIMEOUT_MIN + render_request.RUN_OVERHEAD_MIN      # what the resolver asks for one video
+    days = max((at - first).total_seconds() / 86400, 1.0)
+    projected = round(used / days * (reset - first).days)
+    status = "EXHAUSTED" if budget - used < need else "SHORT" if projected > budget * (1 - CAPACITY_MARGIN) else "OK"
+    left = (budget - need - used) / (used / days) if used else None
+    return {"status": status, "used": used, "budget": budget, "measured": at, "projected": projected, "reset": reset,
+            "runs_out": None if status == "EXHAUSTED" or left is None or at + timedelta(days=left) >= reset else at + timedelta(days=left)}
+
+
+def health(c: str, p: dict, paused: bool) -> str:
+    """RED: overdue post, or nothing booked in the next 48 h on a working route. AMBER: less than the target, or a gap in the next 48 h."""
+    if p["overdue"] or (not paused and not p["scheduled_48h"]):
+        return "RED"
+    if paused:
+        return "PAUSED"
+    return "AMBER" if p["shortage"] or p["free_slots_48h"] or p["at_risk"] else "GREEN"
+
+
 def build(production: dict, publish: dict, registry: dict, now: datetime, analytics: dict | None = None,
           manifests: list[dict] | None = None) -> dict:
     items = [i for i in publish.get("items", {}).values() if i.get("channel_key")]
@@ -71,6 +128,9 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
                                       for i in items)) for c in chans}
     inventory = render_request.inventory_by_channel(production, publish, now)   # same count AUTO fills toward its target
     live = already_public(overdue + quarantined, released, publish, analytics)
+    fails = buffer_route_failing(items, now)
+    risky = [i for i in upcoming if not i.get("route")] if fails else []
+    held = {i.get("content_id") for i in items if i.get("state") != pl.RELEASED}
     per = {}
     for c in chans:
         up = [i for i in upcoming if i["channel_key"] == c]
@@ -78,21 +138,45 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
         per[c] = {"published": sum(1 for i in confirmed if i["channel_key"] == c), "scheduled_ahead": len(up),
                   "covered_until": _pt(last) if last else "NONE", "free_slots_48h": len(free.get(c, [])),
                   "unrendered_scripts": scripts_left[c], "released_unscheduled": unscheduled[c],
-                  "publish_ready": inventory.get(c, 0)}
+                  "publish_ready": inventory.get(c, 0),
+                  "spare": sum(1 for cid, r in released.items() if r.get("channel_key") == c and cid not in held),
+                  "blocked": sum(1 for i in quarantined if i["channel_key"] == c and i.get("content_id") not in live),
+                  "next": _pt(_t(up[0]["due_at"])) if up else "NONE", "overdue": sum(1 for i in overdue if i["channel_key"] == c and i.get("content_id") not in live),
+                  "scheduled_48h": sum(1 for i in up if _t(i["due_at"]) <= now + timedelta(hours=48) and i not in risky),
+                  "at_risk": sum(1 for i in risky if i["channel_key"] == c),
+                  "shortage": max(0, render_request.INVENTORY_TARGET_PER_CHANNEL - inventory.get(c, 0))}
+        per[c]["health"] = health(c, per[c], c in render_request.PRODUCTION_PAUSED)
     active = [c for c in chans if c not in render_request.PRODUCTION_PAUSED]      # a paused channel running dry is intended
     low_s, low_i = sum(scripts_left[c] for c in active), sum(per[c]["publish_ready"] for c in active)
     aud = pm.summary(analytics) if analytics else {}
-    exceptions = ([f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
+    cap = capacity(production.get("usage"), now)
+    waiting = [i for i in items if (i.get("state") == "INTENT" or (i.get("state") == "QUARANTINED" and i.get("reason") == "INTENT_WITHOUT_POST_ID"))
+               and i.get("claimed_by") and (_t(i.get("due_at")) or now) > now]
+    route = ([f"BUFFER ROUTE FAILING: the last {fails} Buffer posts did not publish. At risk, still queued there: "
+              f"{', '.join(str(i.get('content_id')) for i in risky) or 'none'}. Check status.buffer.com; never re-queue to Buffer until a post succeeds"] if fails else [])
+    capx = ([f"RENDER MINUTES EXHAUSTED: {cap['used']} of {cap['budget']} used; no renders until {_pt(cap['reset'])} unless the owner raises OMEGA_RENDER_MONTHLY_MINUTES"]
+            if cap["status"] == "EXHAUSTED" else
+            [f"RENDER MINUTES SHORT: about {cap['projected']} projected this month, cap {cap['budget']} (20 % margin)"
+             + (f"; runs out about {_pt(cap['runs_out'])}" if cap["runs_out"] else "")] if cap["status"] == "SHORT" else [])
+    exceptions = (route + capx + [f"OVERDUE {i['content_id']} ({i['channel_key']}) due {_pt(_t(i['due_at']))}: no YouTube ID after {OVERDUE_H} h"
                    for i in overdue if i.get("content_id") not in live]
                   + [f"OWNER DECISION: QUARANTINED {i.get('content_id')} ({i['channel_key']}): {i.get('reason', 'see ledger')}"
-                     + (f" (Buffer: {i['buffer_error']})" if i.get("buffer_error") else "") for i in quarantined if i.get("content_id") not in live]
+                     + (f" (Buffer: {i['buffer_error']})" if i.get("buffer_error") else "") for i in quarantined if i.get("content_id") not in live and i not in waiting]
+                  + [f"WAITING FOR UPLOAD {i.get('content_id')} ({i['channel_key']}) slot {_pt(_t(i['due_at']))}: claimed, no YouTube ID yet" for i in waiting]
                   + [f"EMPTY SLOTS {c}: {per[c]['free_slots_48h']} free in next 48 h" for c in active if per[c]["free_slots_48h"]]
                   + [f"LOW SCRIPTS: {low_s} unrendered scripts left (< {2 * len(active)})"] * (low_s < 2 * len(active))
                   + [f"LOW INVENTORY: {low_i} publish-ready videos (< {4 * len(active)}, half the target)"] * (low_i < 4 * len(active))
                   + [f"METRICS FEED {k}: {v['last_error']}" for k, v in (analytics or {}).get("channels", {}).items() if v.get("last_error")])
     recent = sorted((i for i in confirmed if _t(i.get("due_at")) and _t(i["due_at"]) > now - timedelta(hours=24)),
                     key=lambda i: i["due_at"])
-    return {"generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "per_channel": per, "published_total": len(confirmed),
+    week = [i for i in items if _t(i.get("due_at")) and now - timedelta(days=7) < _t(i["due_at"]) <= now - timedelta(hours=OVERDUE_H)]
+    ok = sum(1 for i in week if i.get("state") == "CONFIRMED")
+    missed = (sum(1 for i in week if i.get("state") in ("QUARANTINED", "SUBMITTED", "INTENT") and i.get("content_id") not in live)
+              + sum(1 for i in items for h in i.get("buffer_history", []) if _t(h.get("due_at")) and now - timedelta(days=7) < _t(h["due_at"]) <= now))
+    ends = [max((_t(i["due_at"]) for i in upcoming if i["channel_key"] == c), default=now) for c in active]
+    return {"capacity": cap, "buffer_failures": fails, "ok_7d": ok, "missed_7d": missed,
+            "stockout": _pt(min(ends)) if ends else "UNKNOWN", "spare_total": sum(p["spare"] for p in per.values()),
+            "usable_total": sum(p["publish_ready"] for p in per.values()), "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "per_channel": per, "published_total": len(confirmed),
             "published_24h": [{"content_id": i.get("content_id"), "channel_key": i["channel_key"], "at": _pt(_t(i["due_at"])),
                                "youtube_video_id": i.get("youtube_video_id")} for i in recent],
             "next_24h": [{"content_id": i.get("content_id"), "channel_key": i["channel_key"], "at": _pt(_t(i["due_at"]))}
@@ -112,10 +196,24 @@ def cost_line(u: dict | None) -> str:
     return f"- Cost ledger: Actions {mins}; R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo)."
 
 
+def capacity_line(c: dict) -> str:
+    if c["status"] == "UNKNOWN":
+        return f"- Render minutes: UNKNOWN (not measured this month yet); counter restarts {_pt(c['reset'])}"
+    return (f"- Render minutes: {c['status']}, {c['used']} of {c['budget']} used (measured {_pt(c['measured'])}), about {c['projected']} projected for the month; "
+            f"counter restarts {_pt(c['reset'])}")
+
+
 def render(r: dict) -> str:
     L = [f"# OMEGA ONE operations report", f"Generated {r['generated_at']} (deterministic, from omega-ledger). "
          f"Verified publications to date: **{r['published_total']}**.", "",
          "## Exceptions (handled automatically unless marked OWNER DECISION)", *([f"- {e}" for e in r["exceptions"]] or ["- none"]), "",
+         "## Health", "| Channel | Health | Safely scheduled 48 h | At risk | Spare (unscheduled) | Blocked | Next publication | Short of 8 |", "|---|---|---|---|---|---|---|---|",
+         *[f"| {c} | {p['health']} | {p['scheduled_48h']} | {p['at_risk']} | {p['spare']} | {p['blocked']} | {p['next']} | {p['shortage']} |" for c, p in r["per_channel"].items()], "",
+         "RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.",
+         f"- Usable unpublished: {r['usable_total']}; genuine spares: {r['spare_total']}; first active channel runs dry: {r['stockout']}",
+         f"- Last 7 days: {r['ok_7d']} published ({r['ok_7d'] / 7:.1f} a day), {r['missed_7d']} missed"
+         + (f", success {100 * r['ok_7d'] / (r['ok_7d'] + r['missed_7d']):.0f} %" if r["ok_7d"] + r["missed_7d"] else ""),
+         capacity_line(r["capacity"]), "",
          "## Channels", "| Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |",
          "|---|---|---|---|---|---|---|---|"]
     for c, p in r["per_channel"].items():
