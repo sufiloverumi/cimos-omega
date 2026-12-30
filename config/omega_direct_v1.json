@@ -1,0 +1,26 @@
+{
+  "_about": "Direct YouTube route for the six channels (owner approval 2026-12-30). A channel without its upload login is skipped. The first upload on a channel is its test: private with a publish time, read back, and nothing more is uploaded there until that video is confirmed public.",
+  "enabled": true,
+  "order": ["DAAS-FACTS", "MONEY-SYSTEMS", "DAAS-BUSINESS", "DAAS-TECH", "DAAS-LUXURY", "DAAS-FINANCE"],
+  "channels": {
+    "DAAS-FACTS": {"enabled": true, "daily_max": 1, "daily_slot": "13:00"},
+    "MONEY-SYSTEMS": {"enabled": true, "daily_max": 1, "daily_slot": "12:00"},
+    "DAAS-BUSINESS": {"enabled": true, "daily_max": 1, "daily_slot": "10:00"},
+    "DAAS-TECH": {"enabled": true, "daily_max": 1, "daily_slot": "18:00"},
+    "DAAS-LUXURY": {"enabled": true, "daily_max": 1, "daily_slot": "15:00"},
+    "DAAS-FINANCE": {"enabled": true, "daily_max": 1, "daily_slot": "21:00"}
+  },
+  "max_per_channel_per_run": 2,
+  "max_per_run": 8,
+  "max_per_day": 40,
+  "horizon_days": 7,
+  "take_over": ["MON-20261214-001", "BIZ-20261213-001"],
+  "hold": {
+    "FAC-20261222-001": "The December 23 supermoon has passed.",
+    "FAC-20261207-001": "Earliest sunset (December 8) has passed."
+  },
+  "expires": {
+    "FAC-20261222-003": "2027-01-03T23:00:00Z",
+    "FAC-20261222-004": "2027-01-01T08:00:00Z"
+  }
+}

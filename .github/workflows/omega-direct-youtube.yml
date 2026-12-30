@@ -1,0 +1,64 @@
+# Direct YouTube route for the six channels (owner approval 2026-12-30). Logic, safety rules and tests: src/cimos_control/omega_direct.py.
+# Inert until the owner adds the upload logins (omega-one/YOUTUBE_DIRECT_SETUP.md); a channel without one is skipped.
+# Off switch: "enabled": false in config/omega_direct_v1.json. $0: standard runner on a public repository, YouTube free quota.
+# Runs after every ops cycle and on its own clock. It starts no other workflow, so it cannot loop.
+name: OMEGA Direct YouTube
+on:
+  workflow_run:
+    workflows: ['OMEGA Ops Requests (release, schedule, verify)']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '43 */4 * * *'
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Upload and schedule (unticked: only check the logins and show what would happen)'
+        type: boolean
+        default: false
+      channel:
+        description: 'One channel only, for example DAAS-FACTS (empty = all)'
+        type: string
+        default: ''
+permissions:
+  contents: write            # ledger_sync.sh pushes only to branch omega-ledger
+concurrency:
+  group: omega-direct        # one uploader at a time; ledger writes are compare-and-swap against every other writer
+  cancel-in-progress: false
+jobs:
+  direct:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: src
+      EXECUTE: ${{ github.event_name != 'workflow_dispatch' || inputs.execute }}
+      CHANNEL: ${{ inputs.channel }}
+      YT_UPLOAD_CLIENT_ID: ${{ secrets.YT_ANALYTICS_CLIENT_ID }}
+      YT_UPLOAD_CLIENT_SECRET: ${{ secrets.YT_ANALYTICS_CLIENT_SECRET }}
+      YT_UPLOAD_REFRESH_DAAS_FACTS: ${{ secrets.YT_UPLOAD_REFRESH_DAAS_FACTS }}
+      YT_UPLOAD_REFRESH_MONEY_SYSTEMS: ${{ secrets.YT_UPLOAD_REFRESH_MONEY_SYSTEMS }}
+      YT_UPLOAD_REFRESH_DAAS_BUSINESS: ${{ secrets.YT_UPLOAD_REFRESH_DAAS_BUSINESS }}
+      YT_UPLOAD_REFRESH_DAAS_TECH: ${{ secrets.YT_UPLOAD_REFRESH_DAAS_TECH }}
+      YT_UPLOAD_REFRESH_DAAS_LUXURY: ${{ secrets.YT_UPLOAD_REFRESH_DAAS_LUXURY }}
+      YT_UPLOAD_REFRESH_DAAS_FINANCE: ${{ secrets.YT_UPLOAD_REFRESH_DAAS_FINANCE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install the package
+        run: python -m pip install -q -e .
+      - name: Check logins, reconcile, upload
+        shell: bash
+        run: |
+          set -o pipefail
+          args=()
+          [ "$EXECUTE" = true ] && args+=(--execute)
+          [ -n "$CHANNEL" ] && args+=(--channel "$CHANNEL")
+          python -m cimos_control.omega_direct run "${args[@]}" | tee direct.json
+          code=$?
+          { echo '### Direct YouTube'; echo '```json'; cat direct.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
