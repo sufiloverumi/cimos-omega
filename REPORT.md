@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-30T16:59:56Z (deterministic, from omega-ledger). Verified publications to date: **191**.
+Generated 2026-12-30T17:00:02Z (deterministic, from omega-ledger). Verified publications to date: **191**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
@@ -26,9 +26,9 @@ Generated 2026-12-30T16:59:56Z (deterministic, from omega-ledger). Verified publ
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 32 | 0 | 0 | NONE | 2 | 4 | 2152 |
-| DAAS-TECH | 32 | 0 | 0 | NONE | 2 | 4 | 979 |
-| DAAS-FINANCE | 29 | 4 | 5 | Sat Jan 02 21:00 PT | 2 | 4 | 1635 |
+| DAAS-LUXURY | 32 | 0 | 0 | NONE | 2 | 4 | 2153 |
+| DAAS-TECH | 32 | 0 | 0 | NONE | 2 | 4 | 981 |
+| DAAS-FINANCE | 29 | 4 | 5 | Sat Jan 02 21:00 PT | 2 | 4 | 1638 |
 | DAAS-BUSINESS | 32 | 1 | 1 | Wed Dec 30 10:45 PT | 3 | 4 | 489 |
 | MONEY-SYSTEMS | 34 | 0 | 0 | NONE | 4 | 4 | 207 |
 | DAAS-FACTS | 32 | 4 | 4 | Sun Jan 03 13:30 PT | 3 | 4 | 2978 |
@@ -53,4 +53,4 @@ Generated 2026-12-30T16:59:56Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 3005 min in 2026-12 (measured 2026-12-27T18:37:10+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-30T14:25:25Z
+- Public metrics updated: 2026-12-30T17:00:00Z
