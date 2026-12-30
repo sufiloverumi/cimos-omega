@@ -1,11 +1,11 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-30T18:15:01Z",
+  "generated_at": "2026-12-30T18:15:53Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "44b832476f11b7fceb71625840553246e36ec626",
+    "ledger_parent_commit": "c9f3be118ee68236cff6637950d1cb81f5d0a20d",
     "production_ledger_sha256": "3a7bbbc393a6fa0fc88b7ac8ce2906b826bb75c8d6b91f83ebe53a413243722c",
-    "publish_ledger_sha256": "0c91ecce5025f15aef1401cd229db33806480a23738205609b985c0478081b2f"
+    "publish_ledger_sha256": "fe9c5d6c3f7dd3acdbcf600ac374d62e299d0f8893524c4d670388a10f216d5b"
   },
   "counts": {
     "BLOCKED": 12,
@@ -46,13 +46,13 @@
       "2027-01-01T17:00:00Z"
     ],
     "DAAS-BUSINESS": [
+      "2026-12-31T06:00:00Z",
       "2026-12-31T18:00:00Z",
-      "2027-01-01T06:00:00Z",
       "2027-01-01T18:00:00Z"
     ],
     "MONEY-SYSTEMS": [
+      "2026-12-30T20:00:00Z",
       "2026-12-31T08:00:00Z",
-      "2026-12-31T20:00:00Z",
       "2027-01-01T08:00:00Z"
     ],
     "DAAS-FACTS": [
@@ -712,7 +712,7 @@
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:43:57.292332+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261213-001/50e96e590969/video.mp4",
-      "due_at": "2026-12-31T06:00:00.000Z",
+      "due_at": "2027-01-01T06:00:00.000Z",
       "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
@@ -3735,7 +3735,7 @@
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:45:22.715752+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261214-001/b522315e64e9/video.mp4",
-      "due_at": "2026-12-30T20:00:00.000Z",
+      "due_at": "2026-12-31T20:00:00.000Z",
       "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
