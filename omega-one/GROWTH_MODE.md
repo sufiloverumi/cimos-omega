@@ -9,8 +9,8 @@ no artificial engagement, no misleading clickbait (every hook's payoff is delive
 Why: the six channels had 6 subscribers and 7,767 views in 90 days (YouTube Analytics, collected 2026-12-22). Median views
 per video: 12. The limit is audience, not publishing capacity.
 
-1. **Paused:** no new scripts or renders for DAAS-BUSINESS and MONEY-SYSTEMS (`render_request.PRODUCTION_PAUSED`). Finished and
-   scheduled videos still publish. Do not fill their empty slots and do not write their scripts.
+1. **All six channels produce again (owner decision 2026-12-30).** It replaces the 2026-12-23 pause of DAAS-BUSINESS and MONEY-SYSTEMS,
+   and any scheduled-task text that still says they are paused. Both run the 30-day program in section 0a.
 2. **Topics:** at least half of each batch follows the four best videos (44 % of all views). This is a small sample, a direction
    and not proof:
    - Facts: something the viewer can see outside this week, or a dated sky event ("Autumn Leaves Were Yellow All Summer" 988;
@@ -19,9 +19,35 @@ per video: 12. The limit is audience, not publishing capacity.
    - Luxury: how a watch or gem measure works (watch power reserve 685).
    - Tech: no clear winner (best 214, storage sizes). Prefer everyday device numbers people search for.
 3. **Infrastructure freeze:** fix only what stops publishing or puts a channel at risk. No new tools, platforms or dashboards.
+   Owner-approved exception 2026-12-30: the direct YouTube route (`omega_direct`, YOUTUBE_DIRECT_SETUP.md).
 4. **Decision date 2027-01-31, per channel:** continue only if its 28-day views are at least double the 2026-12-22 value
    (Facts 2,687; Luxury 1,725; Finance 1,417; Tech 812). The owner confirms any stop.
 5. NIRVANA WITHIN product sales come before OMEGA growth when time or attention is limited.
+
+### 0a. 30-day program for Business and Money Systems, and the 70/20/10 mix (owner decision 2026-12-30)
+
+**Period:** 2027-01-01 to 2027-01-30, judged on 2027-01-31 with the other channels. **Pace:** one video a day per channel until direct
+publishing is proven there and stock is at target; two a day only after that (`config/omega_direct_v1.json`).
+
+**Starting point** (public feed and YouTube Analytics, 2026-12-30): Business 374 views in 28 days, median 9 a video, 187 from the Shorts
+feed. Money Systems 48 views in 28 days, median 1, **6 from the Shorts feed**. Money Systems has a distribution problem first
+(reviews/MONEY_SYSTEMS_P0_2026-12-09.md): better scripts may not be enough, and that is a finding to report, not to hide.
+**Success:** 28-day views at least double (Business 748, Money Systems 96), and for Money Systems at least 60 Shorts-feed views (from 6).
+
+**Do not write again for these two channels:** procedure and rule explainers ("X Rules", "X Explained", deadline and form walk-throughs),
+bare labels, or any topic already published there. Four queued scripts of that kind are held (`render_request.HELD_SCRIPTS`).
+
+**Mix per batch, all six channels.** Label every script in BATCH_NOTES.md as PROVEN, VARIATION or EXPERIMENT:
+- **70 % proven:** a format that already did at least three times its channel's median. Today, all from small samples: something the viewer
+  can see outside this week or a dated sky event (Facts); a new-year official limit with the figure in the title (Finance); how a watch or gem
+  measure works (Luxury); why a device number looks wrong (Tech).
+- **20 % variation:** one of those with exactly one thing changed (hook, length, visual or ending), and the change named.
+- **10 % experiment:** a new format, one idea per script.
+- A channel with no proven format of its own borrows one from another channel and labels it VARIATION, not PROVEN. Business: what a changed 2027
+  number costs or saves a small firm; why something normal in business works the opposite way (its best video: "Why Employers Pay FUTA Tax and
+  Workers Never Do", 63 views). Money Systems: two real prices side by side with one calculation (its best: "$4.80 vs. $6", 104 views).
+- Move a format to PROVEN, or out of it, only in the weekly review with n of at least 5 at equal video age. Otherwise write INSUFFICIENT_DATA.
+- First length to test, within E4's own rules (experiments/E4_SHORT_FORMAT.md): 30-45 s. It led at 24 h (median 16 vs 9, n=11), too few to settle it. Every existing gate still applies.
 
 Weekly reviews (YouTube Analytics, last complete day 2026-12-24; correlations, not proof):
 - 2026-12-28: active-channel views Dec 18-24 = 534 vs 2,004 for Dec 11-17 (Facts 39 vs 1,050; Luxury 160 vs 545; Finance 232 vs 52;
@@ -52,6 +78,8 @@ Weekly reviews (YouTube Analytics, last complete day 2026-12-24; correlations, n
    is about sameness, not the AI voice, so hook, title and CTA shape must vary across each batch.
 
 ## 3. Rules every new batch must meet (enforced by `cimos_control.growth.lint_batch`)
+
+- **First read section 0a:** the 70/20/10 mix and labels apply to every batch, and Business and Money Systems have formats not to repeat.
 
 - Narration length is checked, not only words: every script must be estimated at 46-66 s (`spoken.estimate_seconds`; lint
   `NARRATION_TOO_LONG` / `NARRATION_TOO_SHORT`). Long dollar figures are slow to say: speak the three or four that matter
