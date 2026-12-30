@@ -1,15 +1,13 @@
 # OMEGA ONE operations report
-Generated 2026-12-30T17:50:11Z (deterministic, from omega-ledger). Verified publications to date: **191**.
+Generated 2026-12-30T18:15:01Z (deterministic, from omega-ledger). Verified publications to date: **191**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED TEC-20261222-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261224-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED LUX-20261212-005 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261212-003 (DAAS-TECH): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED MON-20261214-001 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED TEC-20261212-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261223-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
@@ -25,7 +23,7 @@ Generated 2026-12-30T17:50:11Z (deterministic, from omega-ledger). Verified publ
 | DAAS-TECH | 32 | 2 | 2 | Thu Dec 31 18:00 PT | 2 | 4 | 981 |
 | DAAS-FINANCE | 29 | 4 | 5 | Sat Jan 02 21:00 PT | 2 | 4 | 1638 |
 | DAAS-BUSINESS | 32 | 1 | 1 | Wed Dec 30 10:45 PT | 3 | 4 | 489 |
-| MONEY-SYSTEMS | 34 | 0 | 0 | NONE | 4 | 4 | 207 |
+| MONEY-SYSTEMS | 34 | 0 | 0 | NONE | 3 | 4 | 207 |
 | DAAS-FACTS | 32 | 4 | 4 | Sun Jan 03 13:30 PT | 3 | 4 | 2978 |
 
 ## Published in the last 24 h

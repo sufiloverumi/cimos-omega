@@ -1,19 +1,20 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-30T17:50:11Z",
+  "generated_at": "2026-12-30T18:15:01Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "9c2ab9fe4bac6ad17ebbfd54c386568db3e251d1",
+    "ledger_parent_commit": "44b832476f11b7fceb71625840553246e36ec626",
     "production_ledger_sha256": "3a7bbbc393a6fa0fc88b7ac8ce2906b826bb75c8d6b91f83ebe53a413243722c",
-    "publish_ledger_sha256": "5cd9a718485c4c75df7dca2c80b4db1d6eea33743f6d2c6d9dc7f9c4227567c3"
+    "publish_ledger_sha256": "0c91ecce5025f15aef1401cd229db33806480a23738205609b985c0478081b2f"
   },
   "counts": {
-    "BLOCKED": 14,
+    "BLOCKED": 12,
     "DELIVERED": 1,
     "PLANNED": 24,
     "PUBLISHED": 191,
     "RETIRED": 8,
-    "SCHEDULED": 14
+    "SCHEDULED": 14,
+    "SCHEDULING": 2
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 2,
@@ -28,7 +29,7 @@
     "DAAS-TECH": 2,
     "DAAS-FINANCE": 2,
     "DAAS-BUSINESS": 3,
-    "MONEY-SYSTEMS": 4,
+    "MONEY-SYSTEMS": 3,
     "DAAS-FACTS": 3
   },
   "free_slots_next_48h": {
@@ -45,12 +46,11 @@
       "2027-01-01T17:00:00Z"
     ],
     "DAAS-BUSINESS": [
-      "2026-12-31T06:00:00Z",
       "2026-12-31T18:00:00Z",
-      "2027-01-01T06:00:00Z"
+      "2027-01-01T06:00:00Z",
+      "2027-01-01T18:00:00Z"
     ],
     "MONEY-SYSTEMS": [
-      "2026-12-30T20:00:00Z",
       "2026-12-31T08:00:00Z",
       "2026-12-31T20:00:00Z",
       "2027-01-01T08:00:00Z"
@@ -705,17 +705,15 @@
     {
       "content_id": "BIZ-20261213-001",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "BLOCKED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "50e96e59096927bccf7e74d5fe6c8a15e523600231d1d69925ce2be59b67586d",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:43:57.292332+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-BUSINESS/BIZ-20261213-001/50e96e590969/video.mp4",
-      "buffer_post_id": "6b2c170a921883d3dff4debf",
-      "due_at": "2026-12-29T18:30:00.000Z",
-      "reason": "BUFFER_STATUS_ERROR",
-      "next_action": "human: read the ledger reason; release only after checking Buffer/YouTube for a duplicate"
+      "due_at": "2026-12-31T06:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "BIZ-20261214-001",
@@ -3730,17 +3728,15 @@
     {
       "content_id": "MON-20261214-001",
       "channel_key": "MONEY-SYSTEMS",
-      "stage": "BLOCKED",
+      "stage": "SCHEDULING",
       "run_id": "51391558188",
       "media_sha256": "b522315e64e912e2c4bfd1d43ed3b391c0e074150859e1c345a3a1c71cb2f603",
       "produced_at": "2026-12-23T17:41:25+00:00",
       "approved_by": "policy:editorial-v3",
       "approved_at": "2026-12-23T18:45:22.715752+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20261214-001/b522315e64e9/video.mp4",
-      "buffer_post_id": "6b2c171c071dcb71b3710f20",
-      "due_at": "2026-12-30T08:45:00.000Z",
-      "reason": "BUFFER_STATUS_ERROR",
-      "next_action": "human: read the ledger reason; release only after checking Buffer/YouTube for a duplicate"
+      "due_at": "2026-12-30T20:00:00.000Z",
+      "next_action": "reconcile: intent recorded without a confirmed Buffer post; run omega-pilot reconcile before anything else"
     },
     {
       "content_id": "MON-20261222-001",
