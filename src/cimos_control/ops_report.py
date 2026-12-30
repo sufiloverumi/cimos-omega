@@ -174,7 +174,9 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
     missed = (sum(1 for i in week if i.get("state") in ("QUARANTINED", "SUBMITTED", "INTENT") and i.get("content_id") not in live)
               + sum(1 for i in items for h in i.get("buffer_history", []) if _t(h.get("due_at")) and now - timedelta(days=7) < _t(h["due_at"]) <= now))
     ends = [max((_t(i["due_at"]) for i in upcoming if i["channel_key"] == c), default=now) for c in active]
-    return {"capacity": cap, "buffer_failures": fails, "ok_7d": ok, "missed_7d": missed,
+    direct = {c: ("LIVE" if any(i.get("state") == "CONFIRMED" for i in mine) else "TESTING" if mine else "NOT STARTED")
+              for c in chans for mine in [[i for i in items if i["channel_key"] == c and i.get("route") == "youtube-direct"]]}
+    return {"direct": direct, "capacity": cap, "buffer_failures": fails, "ok_7d": ok, "missed_7d": missed,
             "stockout": _pt(min(ends)) if ends else "UNKNOWN", "spare_total": sum(p["spare"] for p in per.values()),
             "usable_total": sum(p["publish_ready"] for p in per.values()), "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "per_channel": per, "published_total": len(confirmed),
             "published_24h": [{"content_id": i.get("content_id"), "channel_key": i["channel_key"], "at": _pt(_t(i["due_at"])),
@@ -213,7 +215,7 @@ def render(r: dict) -> str:
          f"- Usable unpublished: {r['usable_total']}; genuine spares: {r['spare_total']}; first active channel runs dry: {r['stockout']}",
          f"- Last 7 days: {r['ok_7d']} published ({r['ok_7d'] / 7:.1f} a day), {r['missed_7d']} missed"
          + (f", success {100 * r['ok_7d'] / (r['ok_7d'] + r['missed_7d']):.0f} %" if r["ok_7d"] + r["missed_7d"] else ""),
-         capacity_line(r["capacity"]), "",
+         capacity_line(r["capacity"]), "- Direct YouTube route: " + ", ".join(f"{c} {v}" for c, v in r["direct"].items()), "",
          "## Channels", "| Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |",
          "|---|---|---|---|---|---|---|---|"]
     for c, p in r["per_channel"].items():

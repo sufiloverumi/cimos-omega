@@ -353,6 +353,7 @@ def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.D
                      channels: list[dict], *, execute: bool) -> list[dict]:
     """FIFO (delivered_at) over approved+delivered videos with no live publish item. One channel's problem never blocks
     another: per-item outcomes are returned; unknown capacity is never treated as free."""
+    from .omega_direct import certified                              # here, not at the top: omega_direct uses this route's helpers
     out, blocked = [], set()
     deps.channels = channels                                         # destination verification uses the same discovery
     live = {i["content_id"] for i in publish.get("items", {}).values() if i.get("state") != pl.RELEASED}
@@ -364,6 +365,8 @@ def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.D
         if key in bp.PUBLISHING_HOLDS:
             out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_ON_HOLD"})
             continue
+        if certified(publish, key):                                  # one route per channel: direct uploads are proven there
+            out.append({"content_id": cid, "status": "SKIPPED_DIRECT_ROUTE"}); continue
         if key in blocked:
             out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_BLOCKED_THIS_CYCLE"}); continue
         try:
