@@ -1,33 +1,28 @@
 # OMEGA ONE operations report
-Generated 2026-12-30T17:00:02Z (deterministic, from omega-ledger). Verified publications to date: **191**.
+Generated 2026-12-30T17:50:11Z (deterministic, from omega-ledger). Verified publications to date: **191**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
-- OWNER DECISION: QUARANTINED LUX-20261222-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261222-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261224-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED LUX-20261212-005 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261212-003 (DAAS-TECH): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED LUX-20261212-003 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED MON-20261214-001 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED TEC-20261212-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED TEC-20261212-005 (DAAS-TECH): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED LUX-20261222-004 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
-- OWNER DECISION: QUARANTINED TEC-20261223-002 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261223-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 3 free in next 48 h
-- LOW INVENTORY: 9 publish-ready videos (< 16, half the target)
+- LOW INVENTORY: 14 publish-ready videos (< 16, half the target)
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 32 | 0 | 0 | NONE | 2 | 4 | 2153 |
-| DAAS-TECH | 32 | 0 | 0 | NONE | 2 | 4 | 981 |
+| DAAS-LUXURY | 32 | 3 | 3 | Fri Jan 01 15:00 PT | 2 | 4 | 2153 |
+| DAAS-TECH | 32 | 2 | 2 | Thu Dec 31 18:00 PT | 2 | 4 | 981 |
 | DAAS-FINANCE | 29 | 4 | 5 | Sat Jan 02 21:00 PT | 2 | 4 | 1638 |
 | DAAS-BUSINESS | 32 | 1 | 1 | Wed Dec 30 10:45 PT | 3 | 4 | 489 |
 | MONEY-SYSTEMS | 34 | 0 | 0 | NONE | 4 | 4 | 207 |
@@ -46,6 +41,8 @@ Generated 2026-12-30T17:00:02Z (deterministic, from omega-ledger). Verified publ
 
 ## Next 24 h
 - Wed Dec 30 10:45 PT DAAS-BUSINESS BIZ-20261222-002
+- Wed Dec 30 15:00 PT DAAS-LUXURY LUX-20261222-002
+- Wed Dec 30 18:00 PT DAAS-TECH TEC-20261212-005
 - Wed Dec 30 21:00 PT DAAS-FINANCE FIN-20261212-005
 - Thu Dec 31 02:00 PT DAAS-FACTS FAC-20261222-002
 
