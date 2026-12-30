@@ -52,3 +52,49 @@ def test_a_paused_channel_running_dry_is_not_an_exception():
     reg = {**REG, "channels": REG["channels"] + [{"channel_key": "MONEY-SYSTEMS", "slots_local": ["00:00", "12:00"]}]}
     ex = "\n".join(rep.build(PROD, PUB, reg, NOW, None, MAN)["exceptions"])
     assert "EMPTY SLOTS MONEY-SYSTEMS" not in ex and "EMPTY SLOTS DAAS-TECH" in ex and "LOW INVENTORY" in ex
+
+
+def _buf(cid, state, due, **kw):
+    return {"channel_key": "DAAS-FACTS", "content_id": cid, "state": state, "due_at": due, **kw}
+
+
+def test_a_failing_buffer_route_is_reported_once_with_the_posts_at_risk():
+    err = {"reason": "BUFFER_STATUS_ERROR"}
+    moved = _buf("F2", "INTENT", "2026-12-03T21:00:00Z", route="backup", buffer_history=[{"due_at": "2026-12-02T09:00:00Z", **err}])
+    items = [_buf("OK", "CONFIRMED", "2026-12-01T09:00:00Z"), _buf("F1", "QUARANTINED", "2026-12-01T21:00:00Z", **err), moved,
+             _buf("N1", "SUBMITTED", "2026-12-03T09:00:00Z"), _buf("N2", "SUBMITTED", "2026-12-04T09:00:00Z", route="backup")]
+    r = rep.build({"produced": {}, "released": {}}, {"items": dict(enumerate(items))}, REG, NOW)
+    line = next(e for e in r["exceptions"] if e.startswith("BUFFER ROUTE FAILING"))
+    assert "last 2" in line and "N1" in line and "N2" not in line and r["per_channel"]["DAAS-FACTS"]["at_risk"] == 1
+    assert "WAITING FOR UPLOAD F2" not in "\n".join(r["exceptions"])                      # only claimed items are reported as waiting
+    moved["claimed_by"] = "operator"
+    assert "WAITING FOR UPLOAD F2" in "\n".join(rep.build({"produced": {}, "released": {}}, {"items": dict(enumerate(items))}, REG, NOW)["exceptions"])
+    only = [i for i in items if i["content_id"] != "N2"]
+    assert rep.build({"produced": {}, "released": {}}, {"items": dict(enumerate(only))}, REG, NOW)["per_channel"]["DAAS-FACTS"]["health"] == "RED"
+    items.append(_buf("OK2", "CONFIRMED", "2026-12-02T20:00:00Z"))                      # one later success clears it
+    assert rep.build({"produced": {}, "released": {}}, {"items": dict(enumerate(items))}, REG, NOW)["buffer_failures"] == 0
+    assert rep.buffer_route_failing(items[:2], NOW) == 0                                  # a single failure is not a pattern
+
+
+def test_render_capacity_is_exhausted_short_ok_or_unknown_never_zero():
+    u = {"month": "2026-12", "budget_minutes": 3000, "measured_at": "2026-12-27T18:37:10+00:00"}
+    now = datetime(2026, 12, 30, 18, tzinfo=UTC)
+    c = rep.capacity({**u, "actions_minutes_used": 3005}, now)
+    assert c["status"] == "EXHAUSTED" and c["reset"] == datetime(2027, 1, 1, tzinfo=UTC)
+    assert rep.capacity({**u, "actions_minutes_used": 2500}, now)["status"] == "SHORT"
+    assert rep.capacity({**u, "actions_minutes_used": 1000}, now)["status"] == "OK"
+    for bad in (None, {**u, "month": "2026-11", "actions_minutes_used": 5}, {**u, "actions_minutes_used": None}):
+        assert rep.capacity(bad, now)["status"] == "UNKNOWN"
+    assert "UNKNOWN" in rep.capacity_line(rep.capacity(None, now))
+
+
+def test_health_and_spares_do_not_count_blocked_or_claimed_videos():
+    items = [_buf("B1", "QUARANTINED", "2026-12-01T09:00:00Z", reason="BUFFER_STATUS_ERROR"),
+             _buf("W1", "QUARANTINED", "2026-12-04T09:00:00Z", reason="INTENT_WITHOUT_POST_ID", claimed_by="x", route="backup")]
+    prod = {"produced": {}, "released": {c: {"channel_key": "DAAS-FACTS", "title": c} for c in ("B1", "W1", "S1")}}
+    r = rep.build(prod, {"items": dict(enumerate(items))}, REG, NOW)
+    f = r["per_channel"]["DAAS-FACTS"]
+    assert (f["spare"], f["blocked"], f["health"]) == (1, 2, "RED")
+    ex = "\n".join(r["exceptions"])
+    assert "WAITING FOR UPLOAD W1" in ex and "OWNER DECISION: QUARANTINED B1" in ex and "QUARANTINED W1" not in ex
+    assert "## Health" in rep.render(r)
