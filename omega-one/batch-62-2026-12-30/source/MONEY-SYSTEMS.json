@@ -1,0 +1,328 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Medicare Part B 2027: Did Your Premium Jump to $209.40?",
+      "title_candidates": [
+        "Medicare Part B 2027: Did Your Premium Jump to $209.40?",
+        "Medicare Part B 2027: $202.90 Becomes $209.40 a Month",
+        "Medicare Part B Premium 2027: Up $6.50, Less Than the COLA",
+        "Medicare Part B Deductible 2027: $283 to $292"
+      ],
+      "script": "Medicare Part B's standard premium rises from $202.90 to $209.40 a month in 2027, up $6.50. That's 3.2 percent, set in a CMS notice in the Federal Register. The yearly Part B deductible rises too, from $283 to $292. Now set it beside Social Security. The 2027 cost-of-living raise is 3.6 percent. That makes this the first year since 2023 that the Part B increase is smaller than the raise. Still, if your premium comes out of your benefit check, the higher premium reduces that raise right away. So check your January statement for the new amount, and update your budget. This is education, not advice. Two prices, one gap: a Part B premium of $202.90 last year, $209.40 now. Follow The Money Systems for the yearly prices that reset your budget.",
+      "scenes": [
+        {
+          "text": "Part B: $202.90 → $209.40",
+          "visual_intent": "hook two prices",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$202.90 a month"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$209.40 a month"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Up $6.50, or 3.2%",
+          "visual_intent": "the increase",
+          "visual": {
+            "kind": "number",
+            "value": "$6.50",
+            "label": "monthly increase, 3.2%, CMS notice"
+          }
+        },
+        {
+          "text": "Deductible: $283 → $292",
+          "visual_intent": "the deductible",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026 deductible",
+              "points": [
+                "$283"
+              ]
+            },
+            "right": {
+              "title": "2027 deductible",
+              "points": [
+                "$292"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Part B 3.2% vs COLA 3.6%",
+          "visual_intent": "the comparison",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 increase",
+            "items": [
+              [
+                "COLA",
+                3.6
+              ],
+              [
+                "Part B",
+                3.2
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "First time since 2023",
+          "visual_intent": "the twist",
+          "visual": {
+            "kind": "number",
+            "value": "2023",
+            "label": "last year the Part B rise was smaller than the COLA"
+          }
+        },
+        {
+          "text": "Higher premium comes out of the raise",
+          "visual_intent": "the effect",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "COLA raise",
+              "Premium deducted from check",
+              "Smaller raise"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$202.90 then, $209.40 now",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Last year",
+              "points": [
+                "$202.90"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "$209.40"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://public-inspection.federalregister.gov/2026-23601.pdf",
+          "title": "Federal Register (CMS-8094-N): Medicare Part B monthly actuarial rates, premium rates and annual deductible for 2027",
+          "supports": "The standard monthly Part B premium rate for all enrollees for 2027 is $209.40. The 2027 premium is 3.2 percent or $6.50 higher than the 2026 standard premium rate of $202.90. The Part B annual deductible for 2027 is $292.00 for all beneficiaries. Scheduled to be published in the Federal Register on 2026-11-19.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://401kspecialistmag.com/2027-medicare-part-b-premium-increase-smaller-than-social-security-cola/",
+          "title": "401(k) Specialist: 2027 Medicare Part B Premium Increase Smaller Than Social Security COLA",
+          "supports": "Medicare Part B premiums will rise by 3.2% in 2027, increasing by $6.50 per month to $209.40, from $202.90 in 2026. The annual deductible will be $292 in 2027, an increase of $9 from $283 in 2026. CMS announced on Nov. 17. The Social Security Administration announced Oct. 14 the COLA would be 3.6% for 2027. It is the first time since 2023 that the percentage increase in the standard Part B premium (3.2%) is smaller than the COLA. The additional $6.50 in Part B premiums will immediately reduce that increase for beneficiaries whose premiums are deducted from their checks.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://www.kbtx.com/2026/11/18/heres-how-much-medicare-part-b-premiums-are-increasing-2027/",
+          "title": "KBTX: Here's how much Medicare Part B premiums are increasing in 2027",
+          "supports": "The standard monthly premium for Medicare Part B enrollees will be $209.40 for 2027. That is a $6.50 increase from $202.90 this year. The annual deductible will be $292 in 2027. The current deductible is $283.",
+          "retrieved_on": "2026-12-30"
+        }
+      ],
+      "primary_query": "Medicare Part B premium 2027",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Medicare",
+        "#Budget",
+        "#Shorts"
+      ],
+      "tags": [
+        "Medicare Part B premium 2027",
+        "Part B premium $209.40",
+        "Medicare Part B deductible 2027",
+        "Medicare 2027 costs",
+        "Social Security COLA 2027",
+        "Medicare premium increase",
+        "retirement budget"
+      ],
+      "description": "Medicare Part B premium 2027: the standard premium is $209.40 a month, up $6.50 (3.2%) from $202.90, and the annual deductible rises from $283 to $292 (CMS notice in the Federal Register). The 2027 Social Security COLA is 3.6%, the first year since 2023 that the Part B increase is smaller; for premiums deducted from benefit checks, the $6.50 reduces that raise right away. Education only, not financial or medical advice. Sources: Federal Register CMS-8094-N; 401(k) Specialist; KBTX. Question for you: did your January statement show the new amount?",
+      "factors": [
+        80,
+        74,
+        70,
+        76,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Section 0a Money Systems format borrowed (VARIATION): two real prices side by side with one comparison (its best: '$4.80 vs. $6'). Changed element: a yearly price reset instead of a shelf price, with the calculation stated by the sources ($6.50, 3.2%) so no computed evidence is needed. Seasonal: takes effect January 2027. Never covered on any channel as a Part B topic (the Finance COLA video is a different topic).",
+      "hypothesis": "Two official prices in the title, on a bill viewers see in January, lift Money Systems' Shorts-feed views above its 1-view median."
+    },
+    {
+      "n": 2,
+      "title": "Why Do Generic Drugs Cost 80-85% Less? Same Medicine",
+      "title_candidates": [
+        "Why Do Generic Drugs Cost 80-85% Less? Same Medicine",
+        "Generic Drugs: Why the Same Medicine Costs 80-85% Less",
+        "Generic vs Brand Name: Same Active Ingredient, 80-85% Less",
+        "Why Generic Drugs Cost 80-85% Less Than the Brand",
+        "The Hidden Reason Generics Cost 80-85% Less"
+      ],
+      "script": "Generic drugs typically cost 80 to 85 percent less than brand-name drugs, according to FDA estimates. Yet the medicine inside is the same. The FDA says a generic has the same active ingredients, strength, dosage form and route as the brand. It must meet the same quality standards, and the FDA reviews it before approval to make sure it works the same. So why the lower price? Generic makers don't need to repeat the costly clinical trials that established the drug's safety and effectiveness. They show it's equivalent instead. You're not paying less for a weaker pill. You're skipping the cost of trials already done. Ask your pharmacist or doctor whether a generic version exists. This is education, not advice. Follow The Money Systems for the price gaps hiding in everyday bills.",
+      "scenes": [
+        {
+          "text": "Generics: 80-85% less",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "80-85%",
+            "label": "how much less generics typically cost (FDA estimates, via FTC)"
+          }
+        },
+        {
+          "text": "Same medicine inside",
+          "visual_intent": "the claim",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Brand name",
+              "points": [
+                "Active ingredient"
+              ]
+            },
+            "right": {
+              "title": "Generic",
+              "points": [
+                "Same active ingredient"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Same strength, form and route",
+          "visual_intent": "the match",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Same active ingredients",
+              "Same strength",
+              "Same dosage form",
+              "Same route"
+            ]
+          }
+        },
+        {
+          "text": "Same quality standards, FDA review",
+          "visual_intent": "the safety",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Same quality standards",
+              "FDA review before approval",
+              "Works the same as the brand"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Why cheaper?",
+          "visual_intent": "the question",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Brand",
+              "points": [
+                "Ran the clinical trials"
+              ]
+            },
+            "right": {
+              "title": "Generic",
+              "points": [
+                "No repeat trials"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Show equivalence, skip repeat trials",
+          "visual_intent": "the reason",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Brand's trials done",
+              "Generic shows equivalence",
+              "Lower cost"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Ask: is there a generic?",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Ask your pharmacist",
+              "Ask your doctor",
+              "Compare the two prices"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://consumer.ftc.gov/articles/generic-drugs-low-cost-prescriptions",
+          "title": "FTC Consumer Advice: How To Get Generic Drugs and Low-Cost Prescriptions",
+          "supports": "Generic drugs typically cost 80-85% less, according to estimates from the Food and Drug Administration (FDA). Generics have the same active ingredients as the brand-name drugs they're based on.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://www.fda.gov/drugs/generic-drugs/generic-drugs-questions-answers",
+          "title": "FDA: Generic Drugs Questions and Answers",
+          "supports": "Generic drugs contain the same active ingredients as the brand drug, with the same strength, dosage form (tablet, liquid, etc.), and route of administration. Generic drugs must meet the same scientific standards for quality as the brand drugs. FDA conducts a rigorous review of generic drugs before approving them to ensure the generic drugs work the same as the brand drug. Generic drug companies do not need to repeat the costly clinical trials that establish a drug's safety and effectiveness; they show therapeutic equivalence instead. Content current as of 09/18/2026.",
+          "retrieved_on": "2026-12-30"
+        }
+      ],
+      "primary_query": "generic drugs cost less",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Prescriptions",
+        "#SaveMoney",
+        "#Shorts"
+      ],
+      "tags": [
+        "generic drugs cost less",
+        "generic vs brand name drugs",
+        "why are generic drugs cheaper",
+        "FDA generic drugs",
+        "prescription savings",
+        "same active ingredient",
+        "lower drug costs"
+      ],
+      "description": "Generic drugs cost less: generics typically cost 80-85% less than brand-name drugs, by FDA estimates cited by the FTC, yet the FDA says they contain the same active ingredients, strength, dosage form and route, meet the same quality standards and are reviewed before approval. They cost less because makers don't repeat the costly clinical trials; they show equivalence instead. Education only, not medical or financial advice. Sources: FTC Consumer Advice; FDA Generic Drugs Q&A. Question for you: have you compared a generic and brand price at the pharmacy?",
+      "factors": [
+        76,
+        74,
+        70,
+        74,
+        78,
+        72,
+        74
+      ],
+      "rationale": "EXPERIMENT (section 0a 10%): a 'same product, two prices, why' format on an everyday bill, with regulator sources (FDA, FTC). Never covered (checked all batch-*/jobs). Gap: most clips say 'generics are the same' without the one reason they cost less.",
+      "hypothesis": "A percent-off price gap on an everyday purchase reaches the Shorts feed better than Money Systems' rule explainers."
+    }
+  ]
+}

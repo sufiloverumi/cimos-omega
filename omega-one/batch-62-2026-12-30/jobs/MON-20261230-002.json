@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261230-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Why Do Generic Drugs Cost 80-85% Less? Same Medicine",
+  "title_candidates": [
+    "Why Do Generic Drugs Cost 80-85% Less? Same Medicine",
+    "Generic Drugs: Why the Same Medicine Costs 80-85% Less",
+    "Generic vs Brand Name: Same Active Ingredient, 80-85% Less",
+    "Why Generic Drugs Cost 80-85% Less Than the Brand",
+    "The Hidden Reason Generics Cost 80-85% Less"
+  ],
+  "description": "Generic drugs cost less: generics typically cost 80-85% less than brand-name drugs, by FDA estimates cited by the FTC, yet the FDA says they contain the same active ingredients, strength, dosage form and route, meet the same quality standards and are reviewed before approval. They cost less because makers don't repeat the costly clinical trials; they show equivalence instead. Education only, not medical or financial advice. Sources: FTC Consumer Advice; FDA Generic Drugs Q&A. Question for you: have you compared a generic and brand price at the pharmacy?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Prescriptions",
+    "#SaveMoney",
+    "#Shorts"
+  ],
+  "tags": [
+    "generic drugs cost less",
+    "generic vs brand name drugs",
+    "why are generic drugs cheaper",
+    "FDA generic drugs",
+    "prescription savings",
+    "same active ingredient",
+    "lower drug costs"
+  ],
+  "script": "Generic drugs typically cost 80 to 85 percent less than brand-name drugs, according to FDA estimates. Yet the medicine inside is the same. The FDA says a generic has the same active ingredients, strength, dosage form and route as the brand. It must meet the same quality standards, and the FDA reviews it before approval to make sure it works the same. So why the lower price? Generic makers don't need to repeat the costly clinical trials that established the drug's safety and effectiveness. They show it's equivalent instead. You're not paying less for a weaker pill. You're skipping the cost of trials already done. Ask your pharmacist or doctor whether a generic version exists. This is education, not advice. Follow The Money Systems for the price gaps hiding in everyday bills.",
+  "scenes": [
+    {
+      "text": "Generics: 80-85% less",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "80-85%",
+        "label": "how much less generics typically cost (FDA estimates, via FTC)"
+      }
+    },
+    {
+      "text": "Same medicine inside",
+      "visual_intent": "the claim",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Brand name",
+          "points": [
+            "Active ingredient"
+          ]
+        },
+        "right": {
+          "title": "Generic",
+          "points": [
+            "Same active ingredient"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Same strength, form and route",
+      "visual_intent": "the match",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Same active ingredients",
+          "Same strength",
+          "Same dosage form",
+          "Same route"
+        ]
+      }
+    },
+    {
+      "text": "Same quality standards, FDA review",
+      "visual_intent": "the safety",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Same quality standards",
+          "FDA review before approval",
+          "Works the same as the brand"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Why cheaper?",
+      "visual_intent": "the question",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Brand",
+          "points": [
+            "Ran the clinical trials"
+          ]
+        },
+        "right": {
+          "title": "Generic",
+          "points": [
+            "No repeat trials"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Show equivalence, skip repeat trials",
+      "visual_intent": "the reason",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Brand's trials done",
+          "Generic shows equivalence",
+          "Lower cost"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Ask: is there a generic?",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Ask your pharmacist",
+          "Ask your doctor",
+          "Compare the two prices"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/articles/generic-drugs-low-cost-prescriptions",
+      "title": "FTC Consumer Advice: How To Get Generic Drugs and Low-Cost Prescriptions",
+      "supports": "Generic drugs typically cost 80-85% less, according to estimates from the Food and Drug Administration (FDA). Generics have the same active ingredients as the brand-name drugs they're based on.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://www.fda.gov/drugs/generic-drugs/generic-drugs-questions-answers",
+      "title": "FDA: Generic Drugs Questions and Answers",
+      "supports": "Generic drugs contain the same active ingredients as the brand drug, with the same strength, dosage form (tablet, liquid, etc.), and route of administration. Generic drugs must meet the same scientific standards for quality as the brand drugs. FDA conducts a rigorous review of generic drugs before approving them to ensure the generic drugs work the same as the brand drug. Generic drug companies do not need to repeat the costly clinical trials that establish a drug's safety and effectiveness; they show therapeutic equivalence instead. Content current as of 09/18/2026.",
+      "retrieved_on": "2026-12-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "generic drugs cost less"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch62-mon-20261230-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-30 (batch 62, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "EXPERIMENT (section 0a 10%): a 'same product, two prices, why' format on an everyday bill, with regulator sources (FDA, FTC). Never covered (checked all batch-*/jobs). Gap: most clips say 'generics are the same' without the one reason they cost less.",
+    "hook": "Generic drugs typically cost 80 to 85 percent less than brand-name drugs, according to FDA estimates.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Generics: 80-85% less'",
+    "cta": "Follow The Money Systems for the price gaps hiding in everyday bills.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-30 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A percent-off price gap on an everyday purchase reaches the Shorts feed better than Money Systems' rule explainers.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 72,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-30): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

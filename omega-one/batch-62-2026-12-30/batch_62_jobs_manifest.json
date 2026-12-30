@@ -1,0 +1,66 @@
+{
+  "batch": "daas_batch_62X",
+  "created": "2026-12-30",
+  "source_manifest": "original Claude scripts in omega-one/batch-62-2026-12-30/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20261230-001",
+      "draft_id": "claude-batch62-biz-20261230-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Minimum Wage 2027: 16 States Rise, Washington Hits $17.73",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 75.3,
+      "script_sha256": "d570184df71d989d941680c0e79ea87821d1bf4430269a4b981e0e934dab7780",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261230-001",
+      "draft_id": "claude-batch62-mon-20261230-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Medicare Part B 2027: Did Your Premium Jump to $209.40?",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 75.3,
+      "script_sha256": "53389596700b80f3b34441e090dd94f2b5c68b59744f582b75bb81ee610b206c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261230-002",
+      "draft_id": "claude-batch62-biz-20261230-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Exempt Salary 2027: Can a Salaried Job Still Owe Overtime?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 75.0,
+      "script_sha256": "1d54a6c074535405428aa9ded27d41ad9cb40ef35bad7423159cf9ae8d1f1bd8",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261230-002",
+      "draft_id": "claude-batch62-mon-20261230-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Why Do Generic Drugs Cost 80-85% Less? Same Medicine",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "11cd92585339409206559d593e5938c1d50b607edde8616f082d174e353535e9",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20261230-003",
+      "draft_id": "claude-batch62-biz-20261230-003",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "SAM.gov Registration Is Free: Never Pay for It",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "300694d3906e2edd9888cceb793fbfe7eac78a4178c70816f314a8c985598c66",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

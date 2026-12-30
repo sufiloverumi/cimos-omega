@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261230-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Minimum Wage 2027: 16 States Rise, Washington Hits $17.73",
+  "title_candidates": [
+    "Minimum Wage 2027: 16 States Rise, Washington Hits $17.73",
+    "Minimum Wage Jan 1: $17.73 in Washington, $7.25 Federal",
+    "Minimum Wage Raises in 16 States: Update Payroll by Jan 1",
+    "New Minimum Wage on Jan 1: California $17.40, Arizona $15.65"
+  ],
+  "description": "Minimum wage 2027: 16 states raise their minimum wage on January 1, and Washington's statewide rate becomes $17.73 an hour (from $17.13). California goes to $17.40, Arizona to $15.65 and Colorado to $15.71; Arizona's tipped cash wage rises to $12.65 and Colorado's to $12.69. The federal minimum stays $7.25 ($2.13 tipped). New York does not change on January 1 ($17 downstate, $16 elsewhere). Sources: Polsinelli; Ogletree Deakins; Epstein Becker Green. Question for you: which state's new rate hits your payroll?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#MinimumWage",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "minimum wage 2027",
+    "minimum wage increase January 1 2027",
+    "Washington minimum wage 2027",
+    "California minimum wage 2027",
+    "tipped minimum wage",
+    "small business payroll",
+    "state minimum wage"
+  ],
+  "script": "On January 1, 16 states raise their minimum wage, and Washington's new statewide rate hits $17.73 an hour. The federal minimum stays $7.25, so your state's number is the one that changes payroll. California moves up to $17.40. Arizona and Colorado rise too. Tipped staff count as well, because some states set their own cash wage for them, far above the federal tipped minimum of $2.13. New York is the surprise. It does not change on January 1, so employers there keep their current rates for now. Cities can set their own, higher numbers, like Seattle at $22.14. So a small firm has two places to check, the state and the city, before the first payroll run of the year. Follow DAAS Business for the 2027 numbers that change a small firm's costs.",
+  "scenes": [
+    {
+      "text": "16 states: new minimum wage Jan 1",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$17.73",
+        "label": "Washington's statewide minimum wage from January 1, 2027"
+      }
+    },
+    {
+      "text": "Federal $7.25 vs your state",
+      "visual_intent": "the contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Federal minimum",
+          "points": [
+            "$7.25 an hour"
+          ]
+        },
+        "right": {
+          "title": "Washington 2027",
+          "points": [
+            "$17.73 an hour"
+          ]
+        }
+      }
+    },
+    {
+      "text": "New 2027 state rates",
+      "visual_intent": "the rates",
+      "visual": {
+        "kind": "bars",
+        "title": "Minimum wage from Jan 1, 2027",
+        "items": [
+          [
+            "WA",
+            17.73
+          ],
+          [
+            "CA",
+            17.4
+          ],
+          [
+            "CO",
+            15.71
+          ],
+          [
+            "AZ",
+            15.65
+          ]
+        ],
+        "unit": "$/hour",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Tipped cash wages rise too",
+      "visual_intent": "tipped staff",
+      "visual": {
+        "kind": "bars",
+        "title": "Tipped cash wage, 2027",
+        "items": [
+          [
+            "CO",
+            12.69
+          ],
+          [
+            "AZ",
+            12.65
+          ],
+          [
+            "Federal",
+            2.13
+          ]
+        ],
+        "unit": "$/hour",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "New York: no change Jan 1",
+      "visual_intent": "the exception",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "NYC, Long Island, Westchester",
+          "points": [
+            "$17"
+          ]
+        },
+        "right": {
+          "title": "Rest of New York",
+          "points": [
+            "$16"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Cities can go higher: Seattle $22.14",
+      "visual_intent": "local rates",
+      "visual": {
+        "kind": "number",
+        "value": "$22.14",
+        "label": "Seattle's 2027 minimum wage"
+      }
+    },
+    {
+      "text": "Update payroll before the first run",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Find your state's 2027 rate",
+          "Check your city",
+          "Update tipped cash wages",
+          "Run payroll at the new rate"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.polsinelli.com/polsinelli-at-work/jan-1-2027-minimum-wage-update-state-and-local-increases",
+      "title": "Polsinelli: Jan. 1, 2027 Minimum Wage Update: State and Local Increases",
+      "supports": "Sixteen states will increase their minimum wage on Jan. 1, 2027. Washington will have the highest statewide rate at $17.73 per hour. New York does not change on January 1: the minimum wage will remain $17.00 in New York City, Long Island and Westchester County and $16.00 elsewhere in the state. New York exempt salary threshold: $1,275.00 per week ($66,300 annually) downstate and $1,199.10 per week ($62,353.20 annually) elsewhere in the state. Los Angeles and Chicago adjust on July 1.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://ogletree.com/insights-resources/blog-posts/2027-state-and-major-locality-minimum-wage-updates/",
+      "title": "Ogletree Deakins: 2027 State and Major Locality Minimum Wage Updates",
+      "supports": "The federal minimum wage remains $7.25 per hour for nontipped employees, and $2.13 per hour for tipped employees. States raising on January 1, 2027 (16): Arizona, California, Colorado, Connecticut, Maine, Michigan, Minnesota, Montana, Nebraska, New Jersey, Ohio, Rhode Island, South Dakota, Vermont, Virginia, Washington. Washington $17.13 to $17.73 (no tip credit); California $16.90 to $17.40; Arizona $15.15 to $15.65, tipped cash wage $12.15 to $12.65; Colorado $15.16 to $15.71, tipped cash wage $12.14 to $12.69; Seattle $22.14.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://www.ebglaw.com/workforce-bulletin/state-minimum-wage-and-exemption-thresholds-to-increase-on-january-1-2027",
+      "title": "Epstein Becker Green Workforce Bulletin: State Minimum Wage and Exemption Thresholds to Increase on January 1, 2027",
+      "supports": "16 states and many local jurisdictions will raise their minimum wage requirements effective January 1, 2027. Washington $17.13 to $17.73; California $16.90 to $17.40; Arizona $15.15 to $15.65; Colorado $15.16 to $15.71. Exempt (executive, administrative, professional) salary thresholds for 2027: California $70,304.00 to $72,384.00; Colorado $57,783.96 to $59,863.96; Washington $80,168.40 to $82,976.40 for employers with 50 or fewer employees and $80,168.40 to $92,196.00 for 51 or more employees.",
+      "retrieved_on": "2026-12-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "minimum wage 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch62-biz-20261230-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-30 (batch 62, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format: what a changed 2027 number costs a small firm. Seasonal: takes effect January 1, 2027 (two days out). Never covered by Business (checked all batch-*/jobs). Gap: most clips list every state; this one gives the four biggest moves, the tipped cash wage most miss, and the New York non-change.",
+    "hook": "On January 1, 16 states raise their minimum wage, and Washington's new statewide rate hits $17.73 an hour.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '16 states: new minimum wage Jan 1'",
+    "cta": "Follow DAAS Business for the 2027 numbers that change a small firm's costs.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-30 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A changed 2027 number with the dollar figure in the title, two days before it takes effect, beats Business's 9-view median.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 75.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-30): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

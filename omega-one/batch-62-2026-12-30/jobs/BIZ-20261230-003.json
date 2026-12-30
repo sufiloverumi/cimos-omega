@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261230-003",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "SAM.gov Registration Is Free: Never Pay for It",
+  "title_candidates": [
+    "SAM.gov Registration Is Free: Never Pay for It",
+    "Never Pay for SAM.gov: Registration and Renewal Are Free",
+    "SAM.gov Renewal Costs $0: Don't Pay $597 for It",
+    "SAM.gov Warning: Paid Registration Sites Charge for a Free Form",
+    "Never Pay for SAM.gov Registration: The Free Routes"
+  ],
+  "description": "SAM.gov registration is free: registering, updating and the yearly renewal cost nothing, and GSA says the government will never ask you to pay. NBC News reported a site charging $597 and a charity that paid $599 for work it could have done free. SBA offices, business centers and procurement technical assistance centers help at no cost; if a link doesn't end in .gov, it's not the government. Sources: GSA bulletin; NBC News; SSA Ticket to Work bulletin. Question for you: has a paid SAM.gov offer reached your inbox?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#GovernmentContracting",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "SAM.gov registration free",
+    "SAM.gov renewal",
+    "SAM.gov scam",
+    "government contracting for small business",
+    "SAM registration fee",
+    "PTAC free help",
+    "federal contractor registration"
+  ],
+  "script": "Some websites have charged $597 to register a business on SAM.gov, a federal registration that is always free. The General Services Administration says the government will never ask you to pay to register, update your registration or renew. Renewal is required every year, and it's free too. NBC News reported one site charging $597, and a charity that paid $599 for something it could have done for free. Many targets are very small businesses, five or ten people. Free help exists. SBA offices and business centers, and procurement technical assistance centers, help with registrations and renewals at no cost. GSA's test is simple: if a link doesn't end in dot gov, it's not from the government. So bookmark SAM.gov itself, and renew there. Follow DAAS Business for the government contracting steps that cost nothing.",
+  "scenes": [
+    {
+      "text": "Paid $597 for a free registration",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$597",
+        "label": "what one site charged for a free SAM.gov registration"
+      }
+    },
+    {
+      "text": "SAM.gov: always free",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Register: free",
+          "Update: free",
+          "Renew: free"
+        ]
+      }
+    },
+    {
+      "text": "Renew every year, still free",
+      "visual_intent": "the renewal",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Register",
+          "Renew every year",
+          "Never pay"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$597 and $599 for free work",
+      "visual_intent": "the cost",
+      "visual": {
+        "kind": "bars",
+        "title": "Fees paid for a free registration",
+        "items": [
+          [
+            "Site fee",
+            597
+          ],
+          [
+            "Charity paid",
+            599
+          ],
+          [
+            "SAM.gov",
+            0
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Free help: SBA and PTACs",
+      "visual_intent": "the free route",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "SBA offices",
+          "Business centers",
+          "Procurement technical assistance centers"
+        ]
+      }
+    },
+    {
+      "text": "Not .gov? Not the government",
+      "visual_intent": "the test",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Ends in .gov",
+          "points": [
+            "Official"
+          ]
+        },
+        "right": {
+          "title": "Anything else",
+          "points": [
+            "Not the government"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Bookmark SAM.gov, renew there",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Open SAM.gov directly",
+          "Renew yearly",
+          "Pay nothing"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://content.govdelivery.com/accounts/USGSA/bulletins/358af1f",
+      "title": "GSA bulletin: Don't Take the Bait: Beware of Misleading Marketing, Imposters, and Phishing",
+      "supports": "Registration in SAM.gov is always free. There are some third-party companies that will offer to help register your entity in SAM.gov for a fee. The government will never ask you to pay to register, update your registration, or renew. You never need to pay to register, renew your registration, or fix registration errors. If they don't end with .gov, it's not from the government. Sent 05/04/2023.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://www.nbcnews.com/business/corporations/google-ads-entice-small-companies-to-pay-for-help-feds-provide-free-rcna65122",
+      "title": "NBC News: Google ads entice small companies to pay for help feds provide free",
+      "supports": "Not only are the SAM.gov registrations and annual renewals free, but also one-on-one assistance is available at no cost through government-funded nonprofit groups. The site charged $597 for registrations. A charity paid $599 for a service it later learned could have been completed for free. A lot of the businesses that fall prey are very small, mom-and-pop businesses, maybe five or 10 people. SBA offices and business centers offer no-cost assistance with SAM.gov registrations and renewals; procurement technical assistance centers (PTACs) provide free help with registrations and annual renewals.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://content.govdelivery.com/accounts/USSSATTW/bulletins/4054ec9",
+      "title": "Social Security Ticket to Work bulletin: SAM Registration and Renewal Are Free",
+      "supports": "An active System for Award Management (SAM) registration is required and must be renewed annually. There is no charge for creating or renewing a SAM account if you use the SAM website. Some third-party companies may offer to register or renew SAM accounts for a significant fee. Sent 01/30/2026.",
+      "retrieved_on": "2026-12-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "SAM.gov registration free"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch62-biz-20261230-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-30 (batch 62, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "EXPERIMENT (section 0a 10%): a scam-warning frame for government contracting, a channel focus with no video yet. Never covered (EIN-is-free is a different registration). Gap: few clips name the actual fee charged and the free help routes.",
+    "hook": "Some websites have charged $597 to register a business on SAM.gov, a federal registration that is always free.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Paid $597 for a free registration'",
+    "cta": "Follow DAAS Business for the government contracting steps that cost nothing.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-30 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dollar-loss warning on a free government step gets more Shorts-feed views than Business's rule explainers.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 72,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-30): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
