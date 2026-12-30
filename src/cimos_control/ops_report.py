@@ -121,7 +121,7 @@ def build(production: dict, publish: dict, registry: dict, now: datetime, analyt
     free = ops_state.free_slots(registry, publish, now, hours=48)
     produced = production.get("produced", {})
     planned = {x["content_id"]: x.get("channel_key") for m in (manifests or []) for x in m.get("items", [])}
-    scripts_left = {c: sum(1 for cid, ch in planned.items() if ch == c and cid not in produced) for c in chans}
+    scripts_left = {c: sum(1 for cid, ch in planned.items() if ch == c and cid not in produced and cid not in render_request.HELD_SCRIPTS) for c in chans}
     released = production.get("released", {})
     unscheduled = {c: sum(1 for cid, r in released.items() if r.get("channel_key", "") == c
                           and not any(i.get("content_id") == cid and i.get("state") in ("SUBMITTED", "CONFIRMED", "INTENT")

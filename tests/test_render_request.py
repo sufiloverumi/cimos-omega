@@ -11,7 +11,8 @@ JOB = "omega-one/batch-18-2026-11-30/jobs/FAC-20261120-001.json"
 JOB2 = "omega-one/batch-18-2026-11-30/jobs/TEC-20261120-002.json"
 
 
-OWNER_PAUSED = rr.PRODUCTION_PAUSED
+SHIPPED_PAUSED = rr.PRODUCTION_PAUSED
+OWNER_PAUSED = frozenset({"DAAS-BUSINESS", "MONEY-SYSTEMS"})
 
 
 @pytest.fixture(autouse=True)
@@ -502,7 +503,6 @@ def test_one_channel_without_scripts_asks_for_scripts_even_when_the_total_is_ful
 
 
 def test_paused_channels_get_no_new_renders_or_scripts_and_the_others_still_do(req, monkeypatch):
-    assert OWNER_PAUSED == {"DAAS-BUSINESS", "MONEY-SYSTEMS"}            # owner decision 2026-12-23
     monkeypatch.setattr(rr, "PRODUCTION_PAUSED", OWNER_PAUSED)
     r = rr.resolve([req("R-20261223-901-auto.json", base(request_id="R-20261223-901", jobs="AUTO", max_jobs=6))], _ledger(), **ON)
     got = {x["content_id"][:3] for x in r["include"]}
@@ -510,3 +510,13 @@ def test_paused_channels_get_no_new_renders_or_scripts_and_the_others_still_do(r
     p = rr.plan({}, {}, queue="omega-one/does-not-exist.json")
     assert p["inventory_target"] == 32 and p["script_target"] == 16 and p["write_scripts"] is True
     assert not OWNER_PAUSED & set(p["next_script_batch"]) and all(p["deficit"][c] == 0 for c in OWNER_PAUSED)
+
+
+def test_all_six_channels_produce_again_and_held_scripts_are_neither_rendered_nor_counted():
+    assert SHIPPED_PAUSED == frozenset()                                 # owner decision 2026-12-30
+    ids = [c["content_id"] for c in rr._auto_candidates("ALL")]
+    assert rr.HELD_SCRIPTS <= set(ids)                                   # real queued scripts, not typos
+    done = {"produced": {i: {"channel_key": "DAAS-FACTS"} for i in ids if i not in rr.HELD_SCRIPTS}}
+    p = rr.plan(done, {})
+    assert p["unrendered_total"] == 0 and p["file_render"] is False and p["inventory_target"] == 48
+    assert {"DAAS-BUSINESS", "MONEY-SYSTEMS"} <= set(p["scripts_needed_per_channel"]) and p["scripts_needed_per_channel"]["MONEY-SYSTEMS"] == 4

@@ -43,9 +43,13 @@ RESERVE_CAP_TOTAL = 24
 INVENTORY_TARGET_PER_CHANNEL = 8
 INVENTORY_TARGET_TOTAL = 48
 SCRIPT_TARGET_TOTAL = 24
-# No NEW renders (AUTO) or scripts for these channels. Finished and scheduled videos still publish. Owner decision
-# 2026-12-23: weakest reach of the six (90-day views 540 and 242; median views per video 10 and 1). To resume, empty the set.
-PRODUCTION_PAUSED = frozenset({"DAAS-BUSINESS", "MONEY-SYSTEMS"})
+# No NEW renders (AUTO) or scripts for channels listed here; finished and scheduled videos still publish. DAAS-BUSINESS and
+# MONEY-SYSTEMS were paused by the owner on 2026-12-23 and resumed by the owner on 2026-12-30 (30-day program, GROWTH_MODE 0).
+PRODUCTION_PAUSED: frozenset[str] = frozenset()
+# Owner 2026-12-30: "do not repeat previously unsuccessful content formats". These queued scripts are procedure or rule
+# explainers, the format with 0 to 9 median views on the two resumed channels. AUTO never renders them and they do not
+# count as scripts, so the writer replaces them. An explicit render request can still name one.
+HELD_SCRIPTS = frozenset({"MON-20261222-004", "MON-20261223-001", "BIZ-20261223-001", "BIZ-20261223-002"})
 MAX_JOBS_PER_REQUEST = MAX_JOBS   # a request stays within the validated per-request limit; file more requests for more
 RID = re.compile(r"^R-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
@@ -246,7 +250,7 @@ def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: in
         if req["jobs"] == "AUTO":
             cands = [c for c in _auto_candidates(req.get("queue", DEFAULT_QUEUE))
                      if c["content_id"] not in done and c["content_id"] not in failed_before
-                     and c["channel_key"] not in PRODUCTION_PAUSED
+                     and c["channel_key"] not in PRODUCTION_PAUSED and c["content_id"] not in HELD_SCRIPTS
                      and c["content_id"] not in seen_cids and not _job_problems(c["job"])[0]]
             picked = []
             while cands and len(picked) < limit:
@@ -420,7 +424,7 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
     inv = inventory_by_channel(ledger, publish_ledger)
     done = set(ledger.get("produced", {}))
     try:
-        cands = [c for c in _auto_candidates(queue) if c["content_id"] not in done]
+        cands = [c for c in _auto_candidates(queue) if c["content_id"] not in done and c["content_id"] not in HELD_SCRIPTS]
     except (OSError, ValueError):
         cands = []
     failed = {c for r in ledger.get("requests", {}).values() for c in (r.get("not_rendered") or [])} - done   # as AUTO
