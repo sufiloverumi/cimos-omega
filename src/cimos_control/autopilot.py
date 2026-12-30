@@ -54,7 +54,7 @@ def render_requests(plan: dict, pending: list[str], render_running: bool, day: s
         return []
     k = min(MAX_REQUESTS_PER_RUN, int(plan.get("requests_needed", 1)))
     return [{"request_id": rid, "phase": "produce", "jobs": "AUTO", "max_jobs": int(plan["max_jobs"]),
-             "requested_by": f"omega-autopilot (GitHub Actions, no AI): inventory {plan['inventory_total']}/48"}
+             "requested_by": f"omega-autopilot (GitHub Actions, no AI): inventory {plan['inventory_total']}/{plan.get('inventory_target', 48)}"}
             for rid in next_request_ids(existing_names, day, k)]
 
 
@@ -64,8 +64,10 @@ def ai_health(plan: dict, writer_activity: dt.datetime | None, coord_open_hours:
     scripts, inv = int(plan.get("unrendered_total", 0)), int(plan.get("inventory_total", 0))
     stale_h = None if writer_activity is None else (now - writer_activity).total_seconds() / 3600
     reasons = []
-    if scripts < 24 and (stale_h is None or stale_h > WRITER_STALE_H):
-        reasons.append(f"scripts {scripts}/24 and no script-writer activity for "
+    target = int(plan.get("script_target", 24))
+    short = int(plan.get("scripts_needed_total", max(0, target - scripts)))      # paused channels need none
+    if short and (stale_h is None or stale_h > WRITER_STALE_H):
+        reasons.append(f"{short} scripts short of the {target} target and no script-writer activity for "
                        f"{'UNKNOWN' if stale_h is None else f'{stale_h:.1f}'} h")
     if coord_open_hours > COORD_STALE_H:
         reasons.append(f"a coordination message to Claude has been open {coord_open_hours:.1f} h")

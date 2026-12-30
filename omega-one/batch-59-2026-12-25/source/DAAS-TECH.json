@@ -1,0 +1,160 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Robot Toy App Penalty: Kids' Location Shared, FTC Says",
+      "title_candidates": [
+        "Robot Toy App Penalty: Kids' Location Shared, FTC Says",
+        "Kids' Robot Toy App Shared Location, FTC Alleges",
+        "Robot Toy App Wanted Location: The COPPA Penalty",
+        "COPPA and Smart Toys: Parents Must Consent First"
+      ],
+      "script": "A robot toy's app sent children's precise locations to a third party, the FTC alleges. Apitor sells programmable robot toys for kids ages 6 to 14. The FTC says Android users had to turn on location sharing to connect the toy. The app included a third-party software kit called JPush, letting its developer use that location data for any purpose, including ads. Parents were not notified or asked for consent, the FTC alleges. COPPA requires both before collecting data from children under 13. The court order carries a $500,000 penalty, suspended because of the company's inability to pay. Apitor must delete the data unless parents consent. Apitor did not admit or deny the allegations. Before a robot toy's app gets your child's precise location, ask why. Follow DAAS Tech for the privacy rules behind kids' smart toys.",
+      "scenes": [
+        {
+          "text": "Alleged: toy app shared location",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Robot toy app",
+              "Precise location",
+              "Third-party SDK"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Robot toys, ages 6-14",
+          "visual_intent": "the product",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Programmable robot toys",
+              "Ages 6-14",
+              "Free companion app"
+            ]
+          }
+        },
+        {
+          "text": "Location on, or no toy",
+          "visual_intent": "the catch",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Android user",
+              "Must enable location sharing",
+              "Then the toy connects"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "JPush: any purpose",
+          "visual_intent": "the SDK",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Parents expected",
+              "points": [
+                "a toy app"
+              ]
+            },
+            "right": {
+              "title": "FTC alleges",
+              "points": [
+                "location data for any purpose, incl. ads"
+              ]
+            }
+          }
+        },
+        {
+          "text": "COPPA: parents first, under 13",
+          "visual_intent": "the law",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Notify parents",
+              "Verifiable parental consent",
+              "Children under 13"
+            ]
+          }
+        },
+        {
+          "text": "$500,000, suspended",
+          "visual_intent": "the order",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "$500,000 penalty, suspended (inability to pay)",
+              "Delete data unless parents consent",
+              "Allegations not admitted or denied"
+            ]
+          }
+        },
+        {
+          "text": "Ask why it needs location",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "New toy app",
+              "Location request",
+              "Ask why first"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-takes-action-against-robot-toy-maker-allowing-collection-childrens-data-without-parental-consent",
+          "title": "FTC (3 September 2025): FTC takes action against robot toy maker for allowing collection of children's data without parental consent",
+          "supports": "China-based Apitor sells robot toys targeted to children ages 6-14 and includes a free companion mobile app. Users with Android devices are required to enable location sharing to use the Apitor app and connect their toy. A third-party software development kit called JPush allowed JPush's developer to collect location data and use it for any purpose, including advertising. Apitor failed to notify parents and obtain parents' consent before collecting this data from children under the age of 13, as required by COPPA. A $500,000 penalty, which will be suspended because of the company's inability to pay. Delete data collected in violation of COPPA unless it notifies parents and obtains their consent.",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "url": "https://www.justice.gov/opa/pr/stipulated-court-order-resolves-allegations-chinese-toy-maker-apitor-technology-co-violated",
+          "title": "U.S. Department of Justice (30 September 2025): Stipulated court order resolves allegations that Apitor violated COPPA",
+          "supports": "COPPA prohibits knowingly collecting personal information from children under the age of 13 unless operators provide notice to and obtain consent from parents. Apitor collected geolocation data from children who used its app to control its robotic toys, without notifying parents or obtaining parental consent (allegation). The order requires Apitor to delete children's personal information previously collected without parental consent and imposes a $500,000 civil penalty, which is suspended due to Apitor's inability to pay.",
+          "retrieved_on": "2026-12-25"
+        },
+        {
+          "url": "https://cyberscoop.com/ftc-settlement-apitor-childrens-privacy-violation/",
+          "title": "CyberScoop: FTC settlement with Apitor over children's privacy",
+          "supports": "Programmable robot toys marketed to children between the ages of 6-14; a third-party software development kit called JPush; Apitor did not admit or deny the allegations.",
+          "retrieved_on": "2026-12-25"
+        }
+      ],
+      "primary_query": "robot toy app",
+      "hashtags": [
+        "#DAASTech",
+        "#KidsPrivacy",
+        "#SmartToys",
+        "#Shorts"
+      ],
+      "tags": [
+        "robot toy app",
+        "smart toy privacy",
+        "Apitor FTC",
+        "COPPA explained",
+        "kids app location tracking",
+        "JPush SDK",
+        "smart toys for kids safety"
+      ],
+      "description": "Robot toy app tracked kids' location, the FTC alleges: Apitor's app for its programmable robot toys (ages 6-14) required Android users to enable location sharing, and a third-party kit called JPush could collect that location data and use it for any purpose, including advertising, without notifying parents or getting consent as COPPA requires for children under 13. The court order carries a $500,000 penalty, suspended for inability to pay, and requires deleting the data unless parents consent. Apitor did not admit or deny the allegations. Sources: FTC (Sept. 3, 2025); U.S. Department of Justice (Sept. 30, 2025); CyberScoop. Question for you: do you check what a kid's toy app asks permission for?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Tech pattern (one mechanism, a warning; connected toys unwrapped this week): Tech covered scams, smart-TV tracking and AirTags but never kids' smart toys or COPPA. Gap: toy reviews cover features and price, rarely the companion app's permissions or the SDKs inside it.",
+      "hypothesis": "A stakes hook on a toy just unwrapped (kids' location) holds Tech viewers as well as the scam-warning hooks."
+    }
+  ]
+}

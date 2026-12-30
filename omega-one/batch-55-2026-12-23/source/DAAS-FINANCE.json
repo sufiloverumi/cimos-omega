@@ -1,0 +1,164 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 2,
+      "title": "Estimated Tax Penalty: The 90%, 100% and 110% Rules",
+      "title_candidates": [
+        "Estimated Tax Safe Harbor: Avoid the Underpayment Penalty",
+        "Estimated Tax Penalty: The 90%, 100% and 110% Rules",
+        "January 15 Estimated Tax: Pay It or File by January 31",
+        "Underpayment Penalty Safe Harbor: What the IRS Requires"
+      ],
+      "script": "You can still owe tax when you file and avoid the underpayment penalty, if you hit a safe harbor. It applies if you expect to owe at least $1,000 for 2026 after withholding and credits. Pay the smaller of two amounts. 90% of your 2026 tax. Or 100% of the tax on your 2025 return. If your 2025 adjusted gross income was over $150,000, or $75,000 married filing separately, that becomes 110%. The last 2026 payment is due January 15, 2027. Or file your 2026 return by January 31 and pay the rest instead. The penalty is figured for each payment period, even if you're due a refund. This is education, not advice. So check last year's return, and the safe harbor tells you what to pay. Follow DAAS Finance for IRS deadlines and tax rules with sources.",
+      "scenes": [
+        {
+          "text": "Owe at filing, no penalty?",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Safe harbor met",
+              "points": [
+                "No underpayment penalty"
+              ]
+            },
+            "right": {
+              "title": "Safe harbor missed",
+              "points": [
+                "Penalty possible"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Applies at $1,000 or more",
+          "visual_intent": "threshold",
+          "visual": {
+            "kind": "number",
+            "value": "$1,000",
+            "label": "expected tax owed after withholding and credits"
+          }
+        },
+        {
+          "text": "Pay the smaller of two",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Current year",
+              "points": [
+                "90% of 2026 tax"
+              ]
+            },
+            "right": {
+              "title": "Prior year",
+              "points": [
+                "100% of 2025 tax"
+              ]
+            }
+          }
+        },
+        {
+          "text": "High income: 110%",
+          "visual_intent": "higher earners",
+          "visual": {
+            "kind": "bars",
+            "title": "Prior-year safe harbor",
+            "items": [
+              [
+                "AGI $150,000 or less",
+                100
+              ],
+              [
+                "AGI over $150,000",
+                110
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "January 15, 2027",
+          "visual_intent": "deadline",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Jan 15, 2027: last 2026 payment due",
+              "Jan 31, 2027: file and pay instead"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Figured per payment period",
+          "visual_intent": "how it works",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Each period separately",
+              "Even if you get a refund",
+              "Form 2210"
+            ]
+          }
+        },
+        {
+          "text": "Check last year's return",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Last year's tax",
+              "Pay 100% or 110%",
+              "Safe harbor met"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/publications/p505",
+          "title": "IRS Publication 505 (2026), Tax Withholding and Estimated Tax",
+          "supports": "You expect to owe at least $1,000 in tax for 2026 after subtracting your withholding and tax credits. The total amount you must pay is the smaller of: 90% of your total expected tax for 2026, or 100% of the total tax shown on your 2025 return; your 2025 tax return must cover all 12 months. If your AGI for 2025 was more than $150,000 ($75,000 if your filing status for 2026 is Married filing separately), substitute 110% for 100%. Payment period Sept. 1 - Dec. 31: due Jan. 15, 2027. If you file your 2026 Form 1040 or 1040-SR by January 31, 2027, and pay the rest of the tax you owe, you don't need to make the payment due on January 15, 2027. The penalty is figured separately for each payment period; you may be charged a penalty even if you are due a refund. The penalty is discussed in the Instructions for Form 2210.",
+          "retrieved_on": "2026-12-23"
+        },
+        {
+          "url": "https://www.irs.gov/faqs/estimated-tax",
+          "title": "IRS: Estimated tax FAQs (last reviewed 16-Oct-2026)",
+          "supports": "You expect to owe at least $1,000 in tax for the current tax year after subtracting your withholding and refundable credits; 90% of the tax to be shown on your current year's tax return; 100% of the tax shown on your prior year's tax return or 110% of the tax shown on your prior year's tax return if the adjusted gross income for that year was greater than $150,000 ($75,000 if married filing separately); Sept. 1 - Dec. 31 payments are due Jan. 15 of the following year; you may be charged a penalty even if you're due a refund when you file your income tax return; Form 2210, Underpayment of Estimated Tax by Individuals, Estates and Trusts.",
+          "retrieved_on": "2026-12-23"
+        }
+      ],
+      "primary_query": "estimated tax penalty",
+      "hashtags": [
+        "#DAASFinance",
+        "#Taxes",
+        "#SelfEmployed",
+        "#Shorts"
+      ],
+      "tags": [
+        "estimated tax penalty",
+        "estimated tax safe harbor",
+        "underpayment penalty",
+        "110% safe harbor",
+        "estimated tax January 15 2027",
+        "Form 2210",
+        "quarterly estimated taxes"
+      ],
+      "description": "Estimated tax penalty safe harbor: if you expect to owe at least $1,000 for 2026 after withholding and credits, pay the smaller of 90% of your 2026 tax or 100% of your 2025 tax (110% if 2025 AGI was over $150,000, or $75,000 married filing separately) to avoid the underpayment penalty. The last 2026 payment is due January 15, 2027, or file by January 31, 2027 and pay the rest. The penalty is figured separately for each payment period. Education only, not advice. Sources: IRS Publication 505 (2026); IRS estimated tax FAQs. Question for you: do you pay estimated taxes, or rely on withholding?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        70,
+        78
+      ],
+      "rationale": "Finance tax-deadline track (seasonal: the January 15, 2027 fourth-quarter estimated payment, listed in research LATEST.md, inside the next 7-23 days): Finance covers IRA, 401(k), RMD and deduction limits but not estimated tax; most safe-harbor videos give 100% or 110% without the $1,000 threshold, the smaller-of rule, or the January 31 file-and-pay alternative.",
+      "hypothesis": "A stakes hook (penalty) with a keyword-first payoff title and a loop ending lifts stayed-to-watch on Finance."
+    }
+  ]
+}

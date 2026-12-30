@@ -1,0 +1,320 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Stop Payment on a Check and Why Timing Matters",
+      "title_candidates": [
+        "Stop Payment on a Check and Why Timing Matters",
+        "How to Stop Payment on a Check Before It Clears",
+        "Stop Payment Orders Explained for Checks and Autopay"
+      ],
+      "script": "A stop payment you phone in lapses after 14 days unless you confirm it in writing. A written order often lasts six months and can be renewed for another six. The CFPB says that in some cases it runs one year, and once it expires, the bank may pay the check if someone presents it. Act fast: payments can't be stopped once a check has cleared, and stop orders don't work on cashier's checks or money orders. Have the check number and payee details ready. Experian says fees typically run $20 to $30. For automatic debits, notify your bank at least three business days before the scheduled payment. So a phoned-in stop payment lasts 14 days unless you confirm it in writing. Follow The Money Systems for banking rules that protect your cash.",
+      "scenes": [
+        {
+          "text": "Phoned-in stop payment: 14 days",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "14 days",
+            "label": "life of an oral stop payment order"
+          }
+        },
+        {
+          "text": "Written order: six months",
+          "visual_intent": "written",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Oral order",
+              "points": [
+                "lapses after 14 days"
+              ]
+            },
+            "right": {
+              "title": "Written order",
+              "points": [
+                "often six months, renewable"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Some orders run one year",
+          "visual_intent": "expiry",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Order expires",
+              "Check presented",
+              "Bank may pay it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Too late once it clears",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not after the check clears",
+              "Not cashier's checks",
+              "Not money orders"
+            ]
+          }
+        },
+        {
+          "text": "Fees: $20 to $30",
+          "visual_intent": "fees",
+          "visual": {
+            "kind": "bars",
+            "title": "Typical stop payment fee",
+            "items": [
+              [
+                "Low",
+                20
+              ],
+              [
+                "High",
+                30
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Autopay: three business days' notice",
+          "visual_intent": "autopay",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Call the bank",
+              "At least three business days ahead",
+              "Payment stopped"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Confirm it in writing",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "14 days",
+            "label": "then the oral order lapses"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://helpwithmybank.gov/help-topics/bank-accounts/stop-payment-orders/stop-payment-check.html",
+          "title": "OCC HelpWithMyBank.gov (reviewed April 2021): Can the bank pay a check after I place a stop payment on it?",
+          "supports": "If you issue a stop payment order orally and do not confirm it in writing, it lapses after 14 calendar days; a written stop payment order often expires after six months, and it can be renewed for another six months; there are different stop payment requirements for cashier's checks.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-stop-payment-on-a-check-en-983/",
+          "title": "CFPB (reviewed Nov 20, 2026): How do I stop payment on a check?",
+          "supports": "Contact your bank or credit union right away if you want to stop payment on a check; your bank or credit union may charge you a fee; under most state laws a written request made before the check has been completely processed means the check can't be cashed for six months, and in some cases the stop payment expires after one year; after your stop payment request expires, the bank or credit union may pay out the check if someone presents it.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://helpwithmybank.gov/help-topics/bank-accounts/electronic-transactions/automatic-withdrawal-preauthorized-payments/automatic-withdrawal-stop.html",
+          "title": "OCC HelpWithMyBank.gov (reviewed April 2021): Stopping automatic withdrawals",
+          "supports": "You will need to notify your bank at least three business days before the next payment is scheduled to be made; if the notice is made orally, the bank may require you to follow up with written notice within 14 days; generally, a stop payment order is only good for six months.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.experian.com/blogs/ask-experian/what-is-stop-payment-on-checking-account/",
+          "title": "Experian (Oct 26, 2023): What Is a Stop Payment and How Does It Work?",
+          "supports": "Stop payment orders expire after 14 days if requested verbally and after six months if requested in writing; you'll need to provide details such as the check number and payee details; typically, fees range $20 to $30 each time; payments can't be stopped once a check is cleared; stop payment orders can't be used for money orders or cashier's checks.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "stop payment on a check",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Banking",
+        "#PersonalFinance",
+        "#Shorts"
+      ],
+      "tags": [
+        "stop payment on a check",
+        "stop payment order",
+        "how long does a stop payment last",
+        "stop automatic payment",
+        "check fraud"
+      ],
+      "description": "Stop payment on a check: an order you phone in lapses after 14 days unless you confirm it in writing; a written order often lasts six months (sometimes one year) and can be renewed. It can't stop a check that has cleared, cashier's checks or money orders; autopay needs three business days' notice. Sources: OCC HelpWithMyBank (two pages); CFPB; Experian. Question for you: have you ever had to stop a check? Education only.",
+      "factors": [
+        80,
+        72,
+        70,
+        76,
+        84,
+        72,
+        86
+      ],
+      "rationale": "Holiday checks and gift payments go missing in December; most stop-payment explainers skip the 14-day oral lapse. Ours gives the OCC and CFPB durations, the cleared-check limit and the autopay notice rule.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Money Systems."
+    },
+    {
+      "n": 4,
+      "title": "Authorized User on a Credit Card: Not Liable, Still at Risk",
+      "title_candidates": [
+        "Authorized User on a Credit Card: Not Liable, Still at Risk",
+        "Authorized Users and Credit Reports: What Shows Up",
+        "Are Authorized Users Responsible for Credit Card Debt?"
+      ],
+      "script": "An authorized user generally isn't liable for a card's debt, but still risks damage from its late payments. The CFPB says being an authorized user generally does not obligate you to pay. Co-signers and joint cardholders are different; NerdWallet notes both are completely liable for paying the card off. Card issuers usually report authorized users to the credit bureaus, so negative payment history from the primary cardholder can show up on your report. Capital One notes issuers aren't required to report it, and some set minimum ages such as 13, 15 or 18. If the primary account falls behind, call the issuer and ask to be removed; NerdWallet says it should take only a few days. Check your credit report either way. Follow The Money Systems for credit rules in plain English.",
+      "scenes": [
+        {
+          "text": "Not liable, but credit at risk",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Debt",
+              "points": [
+                "not yours to repay"
+              ]
+            },
+            "right": {
+              "title": "Late payments",
+              "points": [
+                "can hit your report"
+              ]
+            }
+          }
+        },
+        {
+          "text": "CFPB: no obligation to pay",
+          "visual_intent": "liability",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Authorized user: generally not liable",
+              "Primary cardholder pays"
+            ]
+          }
+        },
+        {
+          "text": "Co-signers and joint holders owe",
+          "visual_intent": "contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Authorized user",
+              "points": [
+                "not liable"
+              ]
+            },
+            "right": {
+              "title": "Co-signer or joint",
+              "points": [
+                "completely liable"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Issuers usually report you",
+          "visual_intent": "reporting",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Primary pays late",
+              "Issuer reports",
+              "Your report shows it"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Some issuers set minimum ages",
+          "visual_intent": "ages",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Some limits: 13",
+              "Some: 15",
+              "Some: 18"
+            ]
+          }
+        },
+        {
+          "text": "Behind on payments? Ask removal",
+          "visual_intent": "removal",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Call the issuer",
+              "Ask to be removed",
+              "Done in a few days"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check your credit report",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Not liable for the debt",
+              "Watch your report"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/i-was-an-authorized-user-on-my-deceased-relatives-credit-card-account-am-i-liable-to-repay-the-debt-en-1485/",
+          "title": "CFPB (reviewed Nov 20, 2026): I was an authorized user on my deceased relative's credit card account. Am I liable to repay the debt?",
+          "supports": "No, being an authorized user generally does not obligate you to pay the debt; credit card issuers usually report authorized users' status to the credit bureaus.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.nerdwallet.com/credit-cards/learn/authorized-user-and-primary-cardholder-is-making-late-payments",
+          "title": "NerdWallet (updated May 31, 2023): Authorized Users Aren't Responsible for Debt, but Late Payments Pose Issues",
+          "supports": "While you're not liable for the debt, the late payments can create problems for your credit scores; negative information about a primary user's payment history can show up on an authorized user's credit report; both co-signers and joint cardholders are completely liable for paying the card off; call the issuer and ask to have your name removed as an authorized user, which should take only a few days.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.capitalone.com/learn-grow/money-management/co-signer-authorized-users/",
+          "title": "Capital One (Mar 24, 2026): What Is an Authorized User on a Credit Card?",
+          "supports": "Unlike joint account owners and co-signers, authorized users aren't legally responsible for the charges made to a credit card account; credit card issuers aren't required to report an authorized user's activity to the three major credit bureaus; late payments can negatively impact the credit of both the cardholder and the authorized user; issuers don't always set an age requirement, but some existing limits are 13, 15 and 18.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "authorized user credit card",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CreditScore",
+        "#CreditCards",
+        "#Shorts"
+      ],
+      "tags": [
+        "authorized user credit card",
+        "authorized user liability",
+        "authorized user credit report",
+        "co-signer vs authorized user",
+        "credit score basics"
+      ],
+      "description": "Authorized user on a credit card: you generally aren't liable for the debt (co-signers and joint cardholders are), but issuers usually report the account, so the primary cardholder's late payments can show up on your credit report. You can ask to be removed. Sources: CFPB; NerdWallet; Capital One. Question for you: were you added to a parent's card as a teen? Education only.",
+      "factors": [
+        80,
+        74,
+        70,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Holiday season is when parents add teens and partners to cards; most Shorts only pitch the credit-building upside. Ours gives the CFPB liability answer and the late-payment downside with the removal fix.",
+      "hypothesis": "A stakes hook with a payoff title tests whether downside framing lifts stayed-to-watch on Money Systems."
+    }
+  ]
+}

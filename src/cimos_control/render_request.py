@@ -29,6 +29,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REQ_DIR = "ops/render-requests/"
@@ -42,6 +43,13 @@ RESERVE_CAP_TOTAL = 24
 INVENTORY_TARGET_PER_CHANNEL = 8
 INVENTORY_TARGET_TOTAL = 48
 SCRIPT_TARGET_TOTAL = 24
+# No NEW renders (AUTO) or scripts for channels listed here; finished and scheduled videos still publish. DAAS-BUSINESS and
+# MONEY-SYSTEMS were paused by the owner on 2026-12-23 and resumed by the owner on 2026-12-30 (30-day program, GROWTH_MODE 0).
+PRODUCTION_PAUSED: frozenset[str] = frozenset()
+# Owner 2026-12-30: "do not repeat previously unsuccessful content formats". These queued scripts are procedure or rule
+# explainers, the format with 0 to 9 median views on the two resumed channels. AUTO never renders them and they do not
+# count as scripts, so the writer replaces them. An explicit render request can still name one.
+HELD_SCRIPTS = frozenset({"MON-20261222-004", "MON-20261223-001", "BIZ-20261223-001", "BIZ-20261223-002"})
 MAX_JOBS_PER_REQUEST = MAX_JOBS   # a request stays within the validated per-request limit; file more requests for more
 RID = re.compile(r"^R-\d{8}-\d{3}$")
 CID = re.compile(r"^[A-Z]{3}-\d{8}-\d{3}$")
@@ -123,15 +131,45 @@ def validate(req: object, path: str) -> list[str]:
 
 
 # ---------------------------------------------------------------- reserve and AUTO
-def inventory_by_channel(ledger: dict, publish_ledger: dict) -> dict[str, int]:
-    """Publish-ready inventory: produced and not yet published (CONFIRMED). Scheduled-ahead videos count: they are rendered
-    stock that covers the coming slots. This is the quantity AUTO fills toward INVENTORY_TARGET_PER_CHANNEL."""
-    items = (publish_ledger or {}).get("items", {}).values()
-    published = {i.get("media_sha256") for i in items if i.get("state") == "CONFIRMED"} | \
-                {i.get("content_id") for i in items if i.get("state") == "CONFIRMED"}
+def held_by_editorial(ledger: dict, cid: str) -> bool:
+    """The editorial policy looked at THIS render and did not pass it. A decision older than the current render was about
+    earlier bytes: the new render is not held, it is waiting for its own review (ops_request.auto_candidates)."""
+    e = (ledger.get("editorial") or {}).get(cid)
+    if not e or e.get("decision") == "AUTO_PASS" or cid in (ledger.get("released") or {}):
+        return False
+    return not rendered_after(ledger, cid, e.get("at"))
+
+
+def rendered_after(ledger: dict, cid: str, decided_at: str | None) -> bool:
+    """True only when both timestamps are readable and the current render is newer than the decision."""
+    try:
+        made = dt.datetime.fromisoformat(str(ledger["produced"][cid]["at"]).replace("Z", "+00:00"))
+        return made > dt.datetime.fromisoformat(str(decided_at).replace("Z", "+00:00"))
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def inventory_by_channel(ledger: dict, publish_ledger: dict, now: dt.datetime | None = None) -> dict[str, int]:
+    """Publish-ready inventory: rendered videos that can still fill a slot. Scheduled-ahead videos count (they cover the
+    coming slots) and so do renders waiting for review. Not counted (2026-12-23: 47 were reported, about half were usable):
+    published, quarantined, retired or overdue items, and renders the editorial policy holds.
+    This is the quantity AUTO fills toward INVENTORY_TARGET_PER_CHANNEL."""
+    now = now or dt.datetime.now(dt.UTC)
+    taken: set[str | None] = set()
+    for i in (publish_ledger or {}).get("items", {}).values():
+        if i.get("state") == "RELEASED_ABSENT":           # proven absent at the provider: free to schedule again
+            continue
+        if i.get("state") == "SUBMITTED":
+            try:
+                if dt.datetime.fromisoformat(str(i.get("due_at")).replace("Z", "+00:00")) > now:
+                    continue
+            except (ValueError, TypeError):
+                pass
+        taken |= {i.get("media_sha256"), i.get("content_id")}
+    taken.discard(None)
     out: dict[str, int] = {}
     for cid, rec in ledger.get("produced", {}).items():
-        if rec.get("media_sha256") not in published and cid not in published:
+        if rec.get("media_sha256") not in taken and cid not in taken and not held_by_editorial(ledger, cid):
             out[rec.get("channel_key", "")] = out.get(rec.get("channel_key", ""), 0) + 1
     return out
 
@@ -212,6 +250,7 @@ def resolve(files: list[str], ledger: dict, *, enabled: bool, budget_minutes: in
         if req["jobs"] == "AUTO":
             cands = [c for c in _auto_candidates(req.get("queue", DEFAULT_QUEUE))
                      if c["content_id"] not in done and c["content_id"] not in failed_before
+                     and c["channel_key"] not in PRODUCTION_PAUSED and c["content_id"] not in HELD_SCRIPTS
                      and c["content_id"] not in seen_cids and not _job_problems(c["job"])[0]]
             picked = []
             while cands and len(picked) < limit:
@@ -256,31 +295,39 @@ def billed_minutes(jobs: list[dict], now: dt.datetime) -> int:
     return total
 
 
+USAGE_WORKERS = 8    # read-only calls, one per run; counted one by one they outgrew the 5-minute resolve job on 2026-12-22
+
+
 def fetch_usage(repo: str, month_start: dt.datetime, fetch: Callable[[str], dict], now: dt.datetime) -> int:
     """All jobs of ALL workflow runs in the repository created this month (failed, cancelled and retried included)."""
-    used, page = 0, 1
+    def of_run(r: dict) -> int:
+        used, jpage = 0, 1
+        while True:
+            jobs = fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{r.get('run_attempt', 1)}/jobs?per_page=100&page={jpage}").get("jobs", [])
+            used += billed_minutes(jobs, now)
+            if len(jobs) < 100:
+                break
+            jpage += 1
+        for a in range(1, int(r.get("run_attempt", 1))):    # earlier attempts (re-runs) are billed too
+            used += billed_minutes(fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100").get("jobs", []), now)
+        return used
+
+    runs, page = [], 1
     while True:
-        runs = fetch(f"repos/{repo}/actions/runs?per_page=100&page={page}&created=>={month_start:%Y-%m-%d}").get("workflow_runs", [])
-        for r in runs:
-            jpage = 1
-            while True:
-                jobs = fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{r.get('run_attempt', 1)}/jobs?per_page=100&page={jpage}").get("jobs", [])
-                used += billed_minutes(jobs, now)
-                if len(jobs) < 100:
-                    break
-                jpage += 1
-            for a in range(1, int(r.get("run_attempt", 1))):    # earlier attempts (re-runs) are billed too
-                used += billed_minutes(fetch(f"repos/{repo}/actions/runs/{r['id']}/attempts/{a}/jobs?per_page=100").get("jobs", []), now)
-        if len(runs) < 100:
-            return used
+        got = fetch(f"repos/{repo}/actions/runs?per_page=100&page={page}&created=>={month_start:%Y-%m-%d}").get("workflow_runs", [])
+        runs += got
+        if len(got) < 100:
+            break
         page += 1
+    with ThreadPoolExecutor(USAGE_WORKERS) as pool:         # any failed read raises here: the budget stays fail-closed
+        return sum(pool.map(of_run, runs))
 
 
 def _music_summary(m: dict) -> dict:
     """E6 evidence kept in the production ledger: the arm actually rendered and the licensing/ducking proof."""
     arm = "music" if m.get("status") == "MUSIC_MIXED" else "none"
     return {"arm": arm, "assigned": m.get("arm"), "status": m.get("status", "NARRATION_ONLY"), "experiment": m.get("experiment"),
-            "mood": (m.get("bed") or {}).get("mood"), "bed_sha256": m.get("bed_sha256"), "voice_over_bed_lu": m.get("voice_over_bed_lu")}
+            "mood": (m.get("bed") or {}).get("mood") or m.get("mood"), "bed_sha256": m.get("bed_sha256"), "voice_over_bed_lu": m.get("voice_over_bed_lu")}
 
 
 def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: str) -> dict:
@@ -301,9 +348,14 @@ def record(ledger: dict, results_dir: Path, resolved: dict, run_id: str, now: st
         ledger.setdefault("produced", {})[cid] = {"channel_key": r.get("channel_key"), "media_sha256": r.get("sha256"),
             "script_sha256": (r.get("spec") or {}).get("script_sha256"), "bytes": r.get("bytes"), "duration_s": r.get("duration_s"),
             "run_id": run_id, "request_id": req, "at": now,
-            **({"music": _music_summary(r["music"])} if r.get("music") else {})}
+            **({"music": _music_summary(r["music"])} if r.get("music") else {}),
+            **({"style": {k: r["style"][k] for k in ("status", "policy", "error") if k in r["style"]}} if r.get("style") else {})}
         by_media[r.get("sha256")] = cid
         summary["recorded"].append(cid)
+    b = resolved.get("budget") or {}
+    if isinstance(b.get("used_minutes"), int) and not isinstance(b.get("used_minutes"), bool):   # T23 cost ledger
+        ledger["usage"] = {"month": str(now)[:7], "actions_minutes_used": b["used_minutes"],
+                           "budget_minutes": b.get("budget_minutes"), "measured_at": now, "run_id": run_id}
     reqs = ledger.setdefault("requests", {})
     for rid in resolved.get("handled", []):
         reqs.setdefault(rid, {"state": "HANDLED", "at": now, "run_id": run_id}); summary["handled"].append(rid)
@@ -372,7 +424,7 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
     inv = inventory_by_channel(ledger, publish_ledger)
     done = set(ledger.get("produced", {}))
     try:
-        cands = [c for c in _auto_candidates(queue) if c["content_id"] not in done]
+        cands = [c for c in _auto_candidates(queue) if c["content_id"] not in done and c["content_id"] not in HELD_SCRIPTS]
     except (OSError, ValueError):
         cands = []
     failed = {c for r in ledger.get("requests", {}).values() for c in (r.get("not_rendered") or [])} - done   # as AUTO
@@ -381,16 +433,18 @@ def plan(ledger: dict, publish_ledger: dict, queue: str = DEFAULT_QUEUE) -> dict
         if c["content_id"] not in failed:
             scripts[c["channel_key"]] = scripts.get(c["channel_key"], 0) + 1
     chans = sorted(set(inv) | set(scripts) | {c for c in ("DAAS-LUXURY", "DAAS-TECH", "DAAS-FINANCE", "DAAS-BUSINESS", "MONEY-SYSTEMS", "DAAS-FACTS")})
-    deficit = {c: max(0, INVENTORY_TARGET_PER_CHANNEL - inv.get(c, 0)) for c in chans}
+    active = [c for c in chans if c not in PRODUCTION_PAUSED]
+    deficit = {c: max(0, INVENTORY_TARGET_PER_CHANNEL - inv.get(c, 0)) if c in active else 0 for c in chans}
     renderable = sum(min(deficit[c], scripts.get(c, 0)) for c in chans)
-    need = {c: max(0, SCRIPT_TARGET_TOTAL // len(chans) - scripts.get(c, 0)) for c in chans}
+    per_channel = SCRIPT_TARGET_TOTAL // len(chans)
+    need = {c: max(0, per_channel - scripts.get(c, 0)) if c in active else 0 for c in chans}
     order, batch = script_batch(need, scripts, inv)
     return {"inventory": {c: inv.get(c, 0) for c in chans}, "inventory_total": sum(inv.get(c, 0) for c in chans),
-            "inventory_target": INVENTORY_TARGET_TOTAL, "deficit": deficit, "unrendered_scripts": {c: scripts.get(c, 0) for c in chans},
-            "unrendered_total": sum(scripts.values()), "script_target": SCRIPT_TARGET_TOTAL,
+            "inventory_target": INVENTORY_TARGET_PER_CHANNEL * len(active), "paused_channels": sorted(PRODUCTION_PAUSED), "deficit": deficit, "unrendered_scripts": {c: scripts.get(c, 0) for c in chans},
+            "unrendered_total": sum(scripts.values()), "script_target": per_channel * len(active),
             "file_render": renderable > 0, "max_jobs": min(MAX_JOBS_PER_REQUEST, renderable), "renderable_now": renderable,
             "requests_needed": -(-renderable // MAX_JOBS_PER_REQUEST),
-            "write_scripts": sum(scripts.values()) < SCRIPT_TARGET_TOTAL,
+            "write_scripts": any(need.values()),   # one empty channel is a shortage even if others have a surplus
             "scripts_needed_per_channel": need, "script_priority": order, "next_script_batch": batch,
             "scripts_needed_total": sum(need.values())}
 

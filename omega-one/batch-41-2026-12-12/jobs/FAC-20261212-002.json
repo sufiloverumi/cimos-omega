@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261212-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Runny Nose in Winter? It's Not Always a Cold",
+  "title_candidates": [
+    "Runny Nose in Winter? It's Not Always a Cold",
+    "Runny Nose in Cold Weather Is Your Built-In Humidifier",
+    "Cold Air Runny Nose: The Science of the Winter Drip"
+  ],
+  "description": "Runny nose in cold weather: your nose warms and humidifies the air (inside it stays about 96 F), so below about 40 F it makes more fluid, and warm breath condenses on the cold tip. Sources: Smithsonian Magazine; NPR with Johns Hopkins Sinus Center; Mental Floss. Question for you: what's the coldest weather you've been out in?",
+  "hashtags": [
+    "#DAASFacts",
+    "#WinterScience",
+    "#ScienceFacts",
+    "#Shorts"
+  ],
+  "tags": [
+    "runny nose in cold weather",
+    "why does my nose run when it's cold",
+    "cold-induced rhinorrhea",
+    "skier's nose",
+    "winter science"
+  ],
+  "script": "A runny nose in freezing air isn't always a cold; often your nose is just doing its job. One of the nose's main jobs is to warm and humidify the air you breathe. The air inside your nose is kept at about 96 degrees Fahrenheit. Cold air also tends to be very dry. So when it drops below about 40 degrees, nerves signal glands to make more mucus and more liquid, keeping the nasal tissue moist. Doctors call this cold-induced rhinorrhea, and in people who exercise outdoors, it's nicknamed skier's nose. There's a second cause: condensation. Warm, moist air you breathe out meets the chilly tip of your nose, and the water gathers into heavy droplets, like breath fogging a window. That winter drip is your built-in humidifier working overtime. Follow DAAS Facts for winter science explained.",
+  "scenes": [
+    {
+      "text": "Runny nose isn't always a cold",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Assumption",
+          "points": [
+            "you're getting sick"
+          ]
+        },
+        "right": {
+          "title": "Often",
+          "points": [
+            "your nose doing its job"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Your nose warms and humidifies",
+      "visual_intent": "function",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cold, dry air in",
+          "Nose warms and humidifies",
+          "Lungs"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Inside your nose: about 96°F",
+      "visual_intent": "temp",
+      "visual": {
+        "kind": "number",
+        "value": "96°F",
+        "label": "air temperature kept inside the nose"
+      }
+    },
+    {
+      "text": "Below 40°F, glands speed up",
+      "visual_intent": "trigger",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Below about 40°F",
+          "Nerves signal glands",
+          "More mucus and liquid"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Cold-induced rhinorrhea",
+      "visual_intent": "name",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cold-induced rhinorrhea",
+          "Skier's nose in outdoor athletes"
+        ]
+      }
+    },
+    {
+      "text": "Cause two: condensation",
+      "visual_intent": "condensation",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Warm breath out",
+          "Cold nose tip",
+          "Droplets form"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Your built-in humidifier",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Cause 1",
+          "points": [
+            "extra fluid to humidify"
+          ]
+        },
+        "right": {
+          "title": "Cause 2",
+          "points": [
+            "condensation"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-why-does-my-nose-run-when-its-cold-180958383/",
+      "title": "Smithsonian Magazine (Alicia Ault, Mar 21, 2016): Ask Smithsonian: Why Does My Nose Run When It's Cold?",
+      "supports": "The nose adds humidity when the air is cold and dry and works overtime when it is below 40 degrees; the air inside the nose is kept at about 96 degrees F; the reaction, called rhinorrhea, is a nervous system response mediated by chemical neurotransmitters that control the glands, to produce more mucous and more liquid to keep the nasal tissue hydrated and moist; the second cause of a cold-air-induced runny nose is simple condensation.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.npr.org/2009/01/24/99844567/why-does-cold-weather-cause-runny-noses",
+      "title": "NPR (Jan 24, 2009): Why Does Cold Weather Cause Runny Noses? (Dr. Andrew Lane, Johns Hopkins Sinus Center)",
+      "supports": "One of the main functions of the nose is to warm and humidify the air that we breathe; reflexes allow the nose to increase its fluid production; the warm air that you're breathing is condensing in the cold air; the host calls it cold-induced rhinorrhea.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.mentalfloss.com/science/biology/why-does-your-nose-run-when-its-cold-outside",
+      "title": "Mental Floss (Michele Debczak, Jan 28, 2016): Why Does Your Nose Run When It's Cold Outside?",
+      "supports": "The condition is called cold-induced rhinorrhea, and skier's nose for people who exercise in the cold; air that's cold also tends to be very dry, so to humidify it, the nose ups its fluid production; when the warm air inside your nostrils confronts cold temperatures, the moisture comes together to form larger, heavy droplets.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "runny nose in cold weather"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-fac-20261212-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "First cold snaps of December; most clips just say 'it's normal'. Ours gives both mechanisms (reflex fluid and condensation) with the two temperatures.",
+    "hook": "A runny nose in freezing air isn't always a cold; often your nose is just doing its job.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Runny nose isn't always a cold'",
+    "cta": "Follow DAAS Facts for winter science explained.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a descriptive title tests whether myth-correction lifts stayed-to-watch on Facts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 77.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

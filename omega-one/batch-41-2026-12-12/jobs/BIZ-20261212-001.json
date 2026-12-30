@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261212-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Why Business Meals Are Usually Only Half Deductible",
+  "title_candidates": [
+    "Why Business Meals Are Usually Only Half Deductible",
+    "Business Meal Deduction Is Usually Half the Bill",
+    "Business Meal Deduction Rules for Small Business Owners"
+  ],
+  "description": "Business meal deduction: most business meals are only 50% deductible under the IRS limit; the 2021-2022 100% restaurant rule ended. Who must be present, event food, receipts, and the employee holiday party exception. Sources: IRS Tax Tip 2022-91; University of Illinois Tax School. Question for you: do you track meal receipts in an app or on paper?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusinessTaxes",
+    "#TaxDeductions",
+    "#Shorts"
+  ],
+  "tags": [
+    "business meal deduction",
+    "business meals 50 percent",
+    "irs meal deduction",
+    "small business taxes",
+    "meals and entertainment"
+  ],
+  "script": "Most business meals are only 50% deductible, even with an itemized receipt. That's the general IRS limit. For 2021 and 2022 only, restaurant meals were fully deductible, but that temporary rule has ended; for the 2023 tax year, it was no longer in effect. To claim the 50%, the business owner or an employee must be present, and the meal can't be lavish or extravagant. At a game or a show, the food counts only if it's billed separately from the entertainment. Keep itemized receipts to defend the deduction if the IRS asks. One exception: meals you provide your employees at a holiday party or a similar social gathering can be fully deductible. So most business meals stay 50% deductible, except that team holiday party. Follow DAAS Business for year-end tax rules in plain English.",
+  "scenes": [
+    {
+      "text": "Business meals: usually 50%",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "50%",
+        "label": "general IRS deduction limit for business meals"
+      }
+    },
+    {
+      "text": "2021-2022 full deduction ended",
+      "visual_intent": "history",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2021-2022: restaurant meals fully deductible",
+          "2023: temporary rule no longer in effect"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Owner or employee present",
+      "visual_intent": "conditions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Owner or employee present",
+          "Not lavish or extravagant",
+          "Business purpose"
+        ]
+      }
+    },
+    {
+      "text": "Event food billed separately",
+      "visual_intent": "entertainment",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Tickets",
+          "points": [
+            "entertainment, not a meal"
+          ]
+        },
+        "right": {
+          "title": "Food",
+          "points": [
+            "only if billed separately"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Keep itemized receipts",
+      "visual_intent": "records",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Itemized receipt",
+          "Business purpose noted",
+          "Defend if asked"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Employee holiday party exception",
+      "visual_intent": "exception",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Client dinner",
+          "points": [
+            "usually 50%"
+          ]
+        },
+        "right": {
+          "title": "Employee party",
+          "points": [
+            "can be fully deductible"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Most meals: half deductible",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "50%",
+        "label": "most business meals"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/heres-what-businesses-need-to-know-about-the-enhanced-business-meal-deduction",
+      "title": "IRS Tax Tip 2022-91 (June 14, 2022): Here's what businesses need to know about the enhanced business meal deduction",
+      "supports": "For 2021 and 2022 only, businesses can generally deduct the full cost of business-related food and beverages purchased from a restaurant; otherwise, the limit is usually 50% of the cost of the meal; the business owner or an employee of the business must be present when food or beverages are provided; the expense cannot be lavish or extravagant; food at an entertainment event counts when its purchase occurs separately from the entertainment.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://taxschool.illinois.edu/post/basic-principles-for-meals-deduction/",
+      "title": "University of Illinois Tax School (Apr 29, 2024; modified Jan 29, 2026): Basic Principles for Meals Deduction",
+      "supports": "Taxpayers are generally subject to a 50% deduction limit for business meals; a rule temporarily allowed taxpayers to deduct 100% of business meals purchased from a qualified restaurant for the 2021 and 2022 tax years; for the 2023 tax year, this provision is no longer in effect; the meal is only deductible if separately stated on the invoice or otherwise billed independently from the entertainment; taxpayers with copies of invoices or itemized receipts can better defend their positions if challenged by the IRS; meals a taxpayer provides for their employees during events such as holiday parties or other social gatherings are fully deductible.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "business meal deduction"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-biz-20261212-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Year-end client dinners and holiday parties; many owners still remember the 2021-2022 100% rule. Most Shorts only say 'meals are deductible'; ours gives the 50% limit, the ended exception and the receipt rule.",
+    "hook": "Most business meals are only 50% deductible, even with an itemized receipt.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Business meals: usually 50%'",
+    "cta": "Follow DAAS Business for year-end tax rules in plain English.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Business.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

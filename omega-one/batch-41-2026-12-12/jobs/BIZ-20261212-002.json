@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261212-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "W-2 Deadline: Is January 31 for Employees and SSA Too?",
+  "title_candidates": [
+    "W-2 Deadline: Is January 31 for Employees and SSA Too?",
+    "W-2 Deadline January 31: Two Copies, One Date",
+    "Form W-2 Due Date: Employees and SSA on January 31",
+    "W-2 Filing Deadline Explained for Small Employers"
+  ],
+  "description": "W-2 deadline: Forms W-2 are due to employees and to the SSA (with Form W-3) by January 31, or the next business day when it falls on a weekend or holiday. Why the date is early, what Form 8809's 30-day extension covers, and the 10-return e-file rule. Sources: SSA; IRS IR-2022-15; IRS IR-2024-26. Question for you: do you run payroll yourself or use a provider?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Payroll",
+    "#W2",
+    "#Shorts"
+  ],
+  "tags": [
+    "w-2 deadline",
+    "form w-2 due date",
+    "january 31 deadline",
+    "form 8809 extension",
+    "payroll compliance"
+  ],
+  "script": "Miss the January 31 deadline for Forms W-2, and late-filing penalties can follow. Employees must get their copies by January 31, and the Social Security Administration must receive its copies, with Form W-3, the same day. If January 31 falls on a Saturday, Sunday or legal holiday, the deadline moves to the next business day. Why so early? It lets the IRS verify the income people report and catch refund fraud. Need more time? Form 8809 can request a 30-day extension to file with the SSA, but certain criteria must be met, and it doesn't extend the employee copies. Filing 10 or more information returns in total? You generally must file electronically. One date covers both copies, so check payroll records now. Follow DAAS Business for payroll deadlines that keep you compliant.",
+  "scenes": [
+    {
+      "text": "W-2s due January 31",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "Jan 31",
+        "label": "Forms W-2 due to employees and the SSA"
+      }
+    },
+    {
+      "text": "Two sets of copies",
+      "visual_intent": "copies",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Employees",
+          "points": [
+            "copies B, C and 2"
+          ]
+        },
+        "right": {
+          "title": "SSA",
+          "points": [
+            "Copy A plus Form W-3"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Weekend? Next business day",
+      "visual_intent": "weekend",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "January 31",
+          "Saturday, Sunday or holiday",
+          "Next business day"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Early date fights refund fraud",
+      "visual_intent": "why",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Employer files W-2",
+          "IRS verifies income",
+          "Refund fraud spotted"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Form 8809: 30 days, SSA only",
+      "visual_intent": "extension",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Form 8809",
+          "points": [
+            "30-day extension to file with SSA"
+          ]
+        },
+        "right": {
+          "title": "Employee copies",
+          "points": [
+            "not extended"
+          ]
+        }
+      }
+    },
+    {
+      "text": "10 or more returns: e-file",
+      "visual_intent": "efile",
+      "visual": {
+        "kind": "number",
+        "value": "10",
+        "label": "information returns that trigger electronic filing"
+      }
+    },
+    {
+      "text": "One date, both copies",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Employee copies",
+          "SSA copies plus W-3",
+          "Records checked now"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ssa.gov/employer/filingDeadlines.htm",
+      "title": "Social Security Administration: Deadline Dates to File W-2s",
+      "supports": "January 31st is the deadline to file W-2s using Business Services Online or to submit paper Form W-2; if this date falls on a Saturday, Sunday, or legal holiday, the deadline will be the next business day; January 31st is the deadline to distribute Forms W-2 to employee(s).",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/january-31-wage-statement-deadline-reminder-for-employers",
+      "title": "IRS IR-2022-15 (Jan 19, 2022): January 31 wage statement deadline reminder for employers",
+      "supports": "Employers must file copies of Form W-2 and Form W-3 with the Social Security Administration by January 31; Forms W-2 are normally due to workers by January 31; the January filing date means the IRS can more easily detect refund fraud by verifying income that individuals report on their tax returns; employers may request a 30-day extension to file Forms W-2 by submitting Form 8809 by January 31, but one of the criteria in Section 7 of Form 8809 must be met; filing Form 8809 does not extend the due date for furnishing wage statements to employees; filing on time helps employers avoid penalties.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/filing-season-has-begun-employer-wage-statement-deadline-nears",
+      "title": "IRS IR-2024-26 (Jan 29, 2024): Filing season has begun, employer wage statement deadline nears",
+      "supports": "Employers must file copies of Form W-2 and Form W-3 with the SSA by Jan. 31, whether filing electronically or by paper forms, and provide copies B, C and 2 of Form W-2 to their employees by Jan. 31; filing timely prevents late-filing penalties for employers and prevents tax fraud; employers may request a 30-day extension to file Forms W-2 with SSA by submitting Form 8809; beginning Jan. 1, 2024, the electronic filing threshold for information returns reduced from 250 to 10, and filers combine all information return types to determine if they meet the 10-return threshold.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "w-2 deadline"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-biz-20261212-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "January 31 is seven weeks out and the 2027 date lands on a weekend; most W-2 Shorts cover only the employee copy. Ours shows both copies, the SSA-only extension and the 10-return e-file threshold.",
+    "hook": "Miss the January 31 deadline for Forms W-2, and late-filing penalties can follow.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'W-2s due January 31'",
+    "cta": "Follow DAAS Business for payroll deadlines that keep you compliant.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a question title tests whether deadline framing lifts stayed-to-watch on Business.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

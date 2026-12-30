@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261212-003",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Stop Payment on a Check and Why Timing Matters",
+  "title_candidates": [
+    "Stop Payment on a Check and Why Timing Matters",
+    "How to Stop Payment on a Check Before It Clears",
+    "Stop Payment Orders Explained for Checks and Autopay"
+  ],
+  "description": "Stop payment on a check: an order you phone in lapses after 14 days unless you confirm it in writing; a written order often lasts six months (sometimes one year) and can be renewed. It can't stop a check that has cleared, cashier's checks or money orders; autopay needs three business days' notice. Sources: OCC HelpWithMyBank (two pages); CFPB; Experian. Question for you: have you ever had to stop a check? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Banking",
+    "#PersonalFinance",
+    "#Shorts"
+  ],
+  "tags": [
+    "stop payment on a check",
+    "stop payment order",
+    "how long does a stop payment last",
+    "stop automatic payment",
+    "check fraud"
+  ],
+  "script": "A stop payment you phone in lapses after 14 days unless you confirm it in writing. A written order often lasts six months and can be renewed for another six. The CFPB says that in some cases it runs one year, and once it expires, the bank may pay the check if someone presents it. Act fast: payments can't be stopped once a check has cleared, and stop orders don't work on cashier's checks or money orders. Have the check number and payee details ready. Experian says fees typically run $20 to $30. For automatic debits, notify your bank at least three business days before the scheduled payment. So a phoned-in stop payment lasts 14 days unless you confirm it in writing. Follow The Money Systems for banking rules that protect your cash.",
+  "scenes": [
+    {
+      "text": "Phoned-in stop payment: 14 days",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "14 days",
+        "label": "life of an oral stop payment order"
+      }
+    },
+    {
+      "text": "Written order: six months",
+      "visual_intent": "written",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Oral order",
+          "points": [
+            "lapses after 14 days"
+          ]
+        },
+        "right": {
+          "title": "Written order",
+          "points": [
+            "often six months, renewable"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Some orders run one year",
+      "visual_intent": "expiry",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Order expires",
+          "Check presented",
+          "Bank may pay it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Too late once it clears",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not after the check clears",
+          "Not cashier's checks",
+          "Not money orders"
+        ]
+      }
+    },
+    {
+      "text": "Fees: $20 to $30",
+      "visual_intent": "fees",
+      "visual": {
+        "kind": "bars",
+        "title": "Typical stop payment fee",
+        "items": [
+          [
+            "Low",
+            20
+          ],
+          [
+            "High",
+            30
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Autopay: three business days' notice",
+      "visual_intent": "autopay",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Call the bank",
+          "At least three business days ahead",
+          "Payment stopped"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Confirm it in writing",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "14 days",
+        "label": "then the oral order lapses"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://helpwithmybank.gov/help-topics/bank-accounts/stop-payment-orders/stop-payment-check.html",
+      "title": "OCC HelpWithMyBank.gov (reviewed April 2021): Can the bank pay a check after I place a stop payment on it?",
+      "supports": "If you issue a stop payment order orally and do not confirm it in writing, it lapses after 14 calendar days; a written stop payment order often expires after six months, and it can be renewed for another six months; there are different stop payment requirements for cashier's checks.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-stop-payment-on-a-check-en-983/",
+      "title": "CFPB (reviewed Nov 20, 2026): How do I stop payment on a check?",
+      "supports": "Contact your bank or credit union right away if you want to stop payment on a check; your bank or credit union may charge you a fee; under most state laws a written request made before the check has been completely processed means the check can't be cashed for six months, and in some cases the stop payment expires after one year; after your stop payment request expires, the bank or credit union may pay out the check if someone presents it.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://helpwithmybank.gov/help-topics/bank-accounts/electronic-transactions/automatic-withdrawal-preauthorized-payments/automatic-withdrawal-stop.html",
+      "title": "OCC HelpWithMyBank.gov (reviewed April 2021): Stopping automatic withdrawals",
+      "supports": "You will need to notify your bank at least three business days before the next payment is scheduled to be made; if the notice is made orally, the bank may require you to follow up with written notice within 14 days; generally, a stop payment order is only good for six months.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.experian.com/blogs/ask-experian/what-is-stop-payment-on-checking-account/",
+      "title": "Experian (Oct 26, 2023): What Is a Stop Payment and How Does It Work?",
+      "supports": "Stop payment orders expire after 14 days if requested verbally and after six months if requested in writing; you'll need to provide details such as the check number and payee details; typically, fees range $20 to $30 each time; payments can't be stopped once a check is cleared; stop payment orders can't be used for money orders or cashier's checks.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "stop payment on a check"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-mon-20261212-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday checks and gift payments go missing in December; most stop-payment explainers skip the 14-day oral lapse. Ours gives the OCC and CFPB durations, the cleared-check limit and the autopay notice rule.",
+    "hook": "A stop payment you phone in lapses after 14 days unless you confirm it in writing.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Phoned-in stop payment: 14 days'",
+    "cta": "Follow The Money Systems for banking rules that protect your cash.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 75.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

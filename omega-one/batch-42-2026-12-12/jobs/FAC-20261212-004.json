@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261212-004",
+  "channel_key": "DAAS-FACTS",
+  "title": "Will Your Tongue Really Stick to a Frozen Pole?",
+  "title_candidates": [
+    "Will Your Tongue Really Stick to a Frozen Pole?",
+    "Why a Tongue Sticks to a Frozen Metal Pole",
+    "Tongue Stuck to a Frozen Pole: The Science and the Fix"
+  ],
+  "description": "Tongue stick to a frozen pole? Yes: metal pulls heat away up to 400 times faster than your tongue, saliva freezes into tiny pores, and pulling can tear tissue. Researchers found 113 cases since 1845 and a danger zone of 23 to 5 F. The fix: warm water, not pulling. Sources: Live Science; Gizmodo / TodayIFoundOut; Discover Magazine. Question for you: did anyone ever dare you to try it?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Winter",
+    "#Shorts"
+  ],
+  "tags": [
+    "tongue stick to frozen pole",
+    "a christmas story tongue",
+    "why tongue sticks to metal",
+    "winter science",
+    "heat conduction"
+  ],
+  "script": "Lick a frozen metal pole, and you risk tearing skin off your tongue. It's the famous triple dog dare from A Christmas Story, and it's real. Metal conducts heat up to 400 times better than your tongue, a Cornell chemist told Live Science. So the pole pulls heat away faster than your blood can replace it. Your saliva, about 99.5 percent water, freezes into tiny pores on both surfaces and glues them together. Norwegian researchers found 113 documented cases dating back to 1845. In tests on pig tongues, tissue tore away in more than half the trials, and the danger zone ran from 23 down to 5 degrees Fahrenheit. If it happens, don't pull: pour warm water over the spot, or breathe on it slowly. Follow DAAS Facts for the science behind winter dares.",
+  "scenes": [
+    {
+      "text": "Frozen pole? Your tongue can tear",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Frozen metal",
+          "Wet tongue",
+          "Skin can tear"
+        ]
+      }
+    },
+    {
+      "text": "The Christmas Story dare is real",
+      "visual_intent": "dare",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Movie",
+          "points": [
+            "triple dog dare"
+          ]
+        },
+        "right": {
+          "title": "Science",
+          "points": [
+            "it really happens"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Metal: up to 400x better conductor",
+      "visual_intent": "conduction",
+      "visual": {
+        "kind": "number",
+        "value": "400x",
+        "label": "metal vs tongue heat conduction"
+      }
+    },
+    {
+      "text": "Saliva freezes into tiny pores",
+      "visual_intent": "freeze",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Heat drains into metal",
+          "Saliva freezes",
+          "Tongue glued to pole"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Pig tongues tore in over half",
+      "visual_intent": "tests",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Pig tongues tested",
+          "Tissue tore in over half"
+        ]
+      }
+    },
+    {
+      "text": "113 cases since 1845",
+      "visual_intent": "research",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1845: earliest documented case",
+          "Today: 113 cases; 23 F to 5 F danger zone"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Don't pull: warm water",
+      "visual_intent": "fix",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Don't pull",
+          "Pour warm water",
+          "Tongue comes free"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.livescience.com/32237-will-your-tongue-really-stick-to-a-frozen-flagpole.html",
+      "title": "Live Science: Will Your Tongue Really Stick to a Frozen Flagpole?",
+      "supports": "The metal is a much better conductor than your tongue (up to 400 times more powerful), said Cornell chemist Frank J. DiSalvo; the metal takes heat faster than your body can replenish it; water freezes inside tiny pores and surface irregularities on your tongue and the pole; pulling will remove a piece of your tongue; pour warm water on the area where the tongue meets the pole, and the tongue should come free.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://gizmodo.com/how-your-tongue-actually-can-stick-to-cold-metal-1677719843",
+      "title": "Gizmodo / TodayIFoundOut (Jan 6, 2015): How Your Tongue Actually Can Stick to Cold Metal",
+      "supports": "In the famous scene in the movie A Christmas Story, a kid triple dog dares another kid; metal is a great conductor of heat, with wood being 150 times less conductive than stainless steel; materials that are less ideal conductors of heat won't provide this same rapid effect; saliva is about 99.5 percent water and freezes when below freezing; do not pull or tug; pour warm water over where the tongue meets the pole, or try breathing hot breaths onto the area.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.discovermagazine.com/experiments-reveal-the-real-danger-of-tundra-tongue-tongues-frozen-to-metal-48778",
+      "title": "Discover Magazine (Mar 5, 2026): Experiments Reveal the Real Danger of Tundra Tongue",
+      "supports": "Norwegian researchers documented 113 cases dating back as far as 1845; they obtained 84 tongues from a slaughterhouse and pieces of tissue tore away in more than half of the tests; the danger zone was between 23 F (-5 C) and 5 F (-15 C); don't pull your tongue off too fast; warm the metal slowly, either by breathing on it or pouring warm water over the area.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "tongue stick to frozen pole"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-fac-20261212-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "A Christmas Story airs all month; most clips just say 'don't do it'. Ours gives the conduction mechanism, the 2026 Norwegian case count and the warm-water fix.",
+    "hook": "Lick a frozen metal pole, and you risk tearing skin off your tongue.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Frozen pole? Your tongue can tear'",
+    "cta": "Follow DAAS Facts for the science behind winter dares.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a question title tests whether a risk opening lifts stayed-to-watch on Facts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 80,
+      "retention_potential": 72,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 76.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

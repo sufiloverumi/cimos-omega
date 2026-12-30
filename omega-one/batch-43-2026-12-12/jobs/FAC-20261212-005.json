@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261212-005",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Static Shocks Get Worse in Winter Homes",
+  "title_candidates": [
+    "Why Static Shocks Get Worse in Winter Homes",
+    "Static Shocks in Winter and the Humidity Behind Them",
+    "What Causes More Static Shocks in Cold Weather"
+  ],
+  "description": "Static shocks in winter: cold air at 57% relative humidity can fall to 7% once heated indoors, drier than the Mojave Desert's 28% average, so the thin water film that drains charge disappears. Two fixes that work. Sources: McGill Office for Science and Society; University of Kentucky; FOX Weather. Question for you: which doorknob zaps you most?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Science",
+    "#Winter",
+    "#Shorts"
+  ],
+  "tags": [
+    "static shock in winter",
+    "why static shocks",
+    "static electricity",
+    "dry winter air",
+    "humidity and static"
+  ],
+  "script": "Cold air at 57% humidity can drop to just 7% once it's heated to room temperature. That's why winter brings more static shocks. Colder air holds less moisture, and heating it adds none. In humid weather, surfaces carry a thin film of water that lets charge leak away. When indoor humidity falls, that conducting film disappears, so charge builds up on you as you move around. Touch a doorknob and it jumps across as a tiny spark, at surprisingly high voltages, thousands of volts. For comparison, the Mojave Desert averages 28% relative humidity, far more than that heated room. Two fixes help: run a humidifier, or carry a key or coin and touch it to metal first, so the spark leaves through the metal. Follow DAAS Facts for the science of everyday winter.",
+  "scenes": [
+    {
+      "text": "57% outside, 7% inside",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "bars",
+        "title": "Relative humidity",
+        "items": [
+          [
+            "Cold outdoor air",
+            57
+          ],
+          [
+            "Same air heated",
+            7
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Cold air holds less water",
+      "visual_intent": "cause",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Cold air",
+          "Little moisture",
+          "Heated indoors",
+          "Very dry"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A thin water film leaks charge",
+      "visual_intent": "humid",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Humid day",
+          "points": [
+            "water film drains charge"
+          ]
+        },
+        "right": {
+          "title": "Dry day",
+          "points": [
+            "charge builds up"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Charge builds as you move",
+      "visual_intent": "build",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Walk",
+          "Charge builds",
+          "No film to drain it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Thousands of volts, tiny spark",
+      "visual_intent": "spark",
+      "visual": {
+        "kind": "number",
+        "value": "1000s",
+        "label": "volts in a static spark"
+      }
+    },
+    {
+      "text": "Drier than the Mojave",
+      "visual_intent": "compare",
+      "visual": {
+        "kind": "bars",
+        "title": "Relative humidity",
+        "items": [
+          [
+            "Mojave average",
+            28
+          ],
+          [
+            "Heated winter room",
+            7
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Humidifier, or touch with a key",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Run a humidifier",
+          "Touch metal with a key or coin"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks",
+      "title": "McGill Office for Science and Society (Feb 20, 2020): How can I stop getting static shocks?",
+      "supports": "The number one factor influencing how many zaps you get is humidity; what was a relative humidity of 57% at -16 C becomes a relative humidity of only 7% at 20 C; the average relative humidity of the Mojave Desert is 28%; run a humidifier; carry a metal object like a coin, key or paper clip and touch it to something metal in your house.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.pa.uky.edu/sciworks/THE/heat/static.htm",
+      "title": "University of Kentucky Physics & Astronomy: Why do static shocks happen in the winter?",
+      "supports": "Solid surfaces attract water, and in high humidity actually have a thin film of water covering their surfaces; when the humidity inside is low, the conducting film does not occur, and we start getting static shocks; the amount of water the air can hold depends strongly on the temperature, so the air inside your house is likely to be very dry in the winter; the voltages can be surprisingly high, thousands of volts.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.foxweather.com/learn/when-sparks-fly-how-static-electricity-can-be-a-shock-to-your-system",
+      "title": "FOX Weather (Aug 23, 2021): When sparks fly: How static electricity can be a shock to your system",
+      "supports": "Water vapor acts as its own conductor, and moist air will help neutralize any static buildup; the zaps are more prevalent on dry, low humidity days; colder air holds less moisture than warmer air.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "static shock in winter"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-fac-20261212-005",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Peak heating season starts now; most static Shorts say 'dry air' and stop. Ours gives the measured 57% to 7% drop, the water-film mechanism and the Mojave comparison.",
+    "hook": "Cold air at 57% humidity can drop to just 7% once it's heated to room temperature.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '57% outside, 7% inside'",
+    "cta": "Follow DAAS Facts for the science of everyday winter.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title (the measured winner) lifts average percentage viewed on Facts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

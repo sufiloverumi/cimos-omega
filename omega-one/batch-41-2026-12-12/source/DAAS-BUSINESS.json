@@ -1,0 +1,303 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Why Business Meals Are Usually Only Half Deductible",
+      "title_candidates": [
+        "Why Business Meals Are Usually Only Half Deductible",
+        "Business Meal Deduction Is Usually Half the Bill",
+        "Business Meal Deduction Rules for Small Business Owners"
+      ],
+      "script": "Most business meals are only 50% deductible, even with an itemized receipt. That's the general IRS limit. For 2021 and 2022 only, restaurant meals were fully deductible, but that temporary rule has ended; for the 2023 tax year, it was no longer in effect. To claim the 50%, the business owner or an employee must be present, and the meal can't be lavish or extravagant. At a game or a show, the food counts only if it's billed separately from the entertainment. Keep itemized receipts to defend the deduction if the IRS asks. One exception: meals you provide your employees at a holiday party or a similar social gathering can be fully deductible. So most business meals stay 50% deductible, except that team holiday party. Follow DAAS Business for year-end tax rules in plain English.",
+      "scenes": [
+        {
+          "text": "Business meals: usually 50%",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "50%",
+            "label": "general IRS deduction limit for business meals"
+          }
+        },
+        {
+          "text": "2021-2022 full deduction ended",
+          "visual_intent": "history",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2021-2022: restaurant meals fully deductible",
+              "2023: temporary rule no longer in effect"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Owner or employee present",
+          "visual_intent": "conditions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Owner or employee present",
+              "Not lavish or extravagant",
+              "Business purpose"
+            ]
+          }
+        },
+        {
+          "text": "Event food billed separately",
+          "visual_intent": "entertainment",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Tickets",
+              "points": [
+                "entertainment, not a meal"
+              ]
+            },
+            "right": {
+              "title": "Food",
+              "points": [
+                "only if billed separately"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Keep itemized receipts",
+          "visual_intent": "records",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Itemized receipt",
+              "Business purpose noted",
+              "Defend if asked"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Employee holiday party exception",
+          "visual_intent": "exception",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Client dinner",
+              "points": [
+                "usually 50%"
+              ]
+            },
+            "right": {
+              "title": "Employee party",
+              "points": [
+                "can be fully deductible"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Most meals: half deductible",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "50%",
+            "label": "most business meals"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/heres-what-businesses-need-to-know-about-the-enhanced-business-meal-deduction",
+          "title": "IRS Tax Tip 2022-91 (June 14, 2022): Here's what businesses need to know about the enhanced business meal deduction",
+          "supports": "For 2021 and 2022 only, businesses can generally deduct the full cost of business-related food and beverages purchased from a restaurant; otherwise, the limit is usually 50% of the cost of the meal; the business owner or an employee of the business must be present when food or beverages are provided; the expense cannot be lavish or extravagant; food at an entertainment event counts when its purchase occurs separately from the entertainment.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://taxschool.illinois.edu/post/basic-principles-for-meals-deduction/",
+          "title": "University of Illinois Tax School (Apr 29, 2024; modified Jan 29, 2026): Basic Principles for Meals Deduction",
+          "supports": "Taxpayers are generally subject to a 50% deduction limit for business meals; a rule temporarily allowed taxpayers to deduct 100% of business meals purchased from a qualified restaurant for the 2021 and 2022 tax years; for the 2023 tax year, this provision is no longer in effect; the meal is only deductible if separately stated on the invoice or otherwise billed independently from the entertainment; taxpayers with copies of invoices or itemized receipts can better defend their positions if challenged by the IRS; meals a taxpayer provides for their employees during events such as holiday parties or other social gatherings are fully deductible.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "business meal deduction",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusinessTaxes",
+        "#TaxDeductions",
+        "#Shorts"
+      ],
+      "tags": [
+        "business meal deduction",
+        "business meals 50 percent",
+        "irs meal deduction",
+        "small business taxes",
+        "meals and entertainment"
+      ],
+      "description": "Business meal deduction: most business meals are only 50% deductible under the IRS limit; the 2021-2022 100% restaurant rule ended. Who must be present, event food, receipts, and the employee holiday party exception. Sources: IRS Tax Tip 2022-91; University of Illinois Tax School. Question for you: do you track meal receipts in an app or on paper?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        84,
+        70,
+        86
+      ],
+      "rationale": "Year-end client dinners and holiday parties; many owners still remember the 2021-2022 100% rule. Most Shorts only say 'meals are deductible'; ours gives the 50% limit, the ended exception and the receipt rule.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Business."
+    },
+    {
+      "n": 2,
+      "title": "W-2 Deadline: Is January 31 for Employees and SSA Too?",
+      "title_candidates": [
+        "W-2 Deadline: Is January 31 for Employees and SSA Too?",
+        "W-2 Deadline January 31: Two Copies, One Date",
+        "Form W-2 Due Date: Employees and SSA on January 31",
+        "W-2 Filing Deadline Explained for Small Employers"
+      ],
+      "script": "Miss the January 31 deadline for Forms W-2, and late-filing penalties can follow. Employees must get their copies by January 31, and the Social Security Administration must receive its copies, with Form W-3, the same day. If January 31 falls on a Saturday, Sunday or legal holiday, the deadline moves to the next business day. Why so early? It lets the IRS verify the income people report and catch refund fraud. Need more time? Form 8809 can request a 30-day extension to file with the SSA, but certain criteria must be met, and it doesn't extend the employee copies. Filing 10 or more information returns in total? You generally must file electronically. One date covers both copies, so check payroll records now. Follow DAAS Business for payroll deadlines that keep you compliant.",
+      "scenes": [
+        {
+          "text": "W-2s due January 31",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "Jan 31",
+            "label": "Forms W-2 due to employees and the SSA"
+          }
+        },
+        {
+          "text": "Two sets of copies",
+          "visual_intent": "copies",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employees",
+              "points": [
+                "copies B, C and 2"
+              ]
+            },
+            "right": {
+              "title": "SSA",
+              "points": [
+                "Copy A plus Form W-3"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Weekend? Next business day",
+          "visual_intent": "weekend",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "January 31",
+              "Saturday, Sunday or holiday",
+              "Next business day"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Early date fights refund fraud",
+          "visual_intent": "why",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Employer files W-2",
+              "IRS verifies income",
+              "Refund fraud spotted"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Form 8809: 30 days, SSA only",
+          "visual_intent": "extension",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Form 8809",
+              "points": [
+                "30-day extension to file with SSA"
+              ]
+            },
+            "right": {
+              "title": "Employee copies",
+              "points": [
+                "not extended"
+              ]
+            }
+          }
+        },
+        {
+          "text": "10 or more returns: e-file",
+          "visual_intent": "efile",
+          "visual": {
+            "kind": "number",
+            "value": "10",
+            "label": "information returns that trigger electronic filing"
+          }
+        },
+        {
+          "text": "One date, both copies",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Employee copies",
+              "SSA copies plus W-3",
+              "Records checked now"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ssa.gov/employer/filingDeadlines.htm",
+          "title": "Social Security Administration: Deadline Dates to File W-2s",
+          "supports": "January 31st is the deadline to file W-2s using Business Services Online or to submit paper Form W-2; if this date falls on a Saturday, Sunday, or legal holiday, the deadline will be the next business day; January 31st is the deadline to distribute Forms W-2 to employee(s).",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/january-31-wage-statement-deadline-reminder-for-employers",
+          "title": "IRS IR-2022-15 (Jan 19, 2022): January 31 wage statement deadline reminder for employers",
+          "supports": "Employers must file copies of Form W-2 and Form W-3 with the Social Security Administration by January 31; Forms W-2 are normally due to workers by January 31; the January filing date means the IRS can more easily detect refund fraud by verifying income that individuals report on their tax returns; employers may request a 30-day extension to file Forms W-2 by submitting Form 8809 by January 31, but one of the criteria in Section 7 of Form 8809 must be met; filing Form 8809 does not extend the due date for furnishing wage statements to employees; filing on time helps employers avoid penalties.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/filing-season-has-begun-employer-wage-statement-deadline-nears",
+          "title": "IRS IR-2024-26 (Jan 29, 2024): Filing season has begun, employer wage statement deadline nears",
+          "supports": "Employers must file copies of Form W-2 and Form W-3 with the SSA by Jan. 31, whether filing electronically or by paper forms, and provide copies B, C and 2 of Form W-2 to their employees by Jan. 31; filing timely prevents late-filing penalties for employers and prevents tax fraud; employers may request a 30-day extension to file Forms W-2 with SSA by submitting Form 8809; beginning Jan. 1, 2024, the electronic filing threshold for information returns reduced from 250 to 10, and filers combine all information return types to determine if they meet the 10-return threshold.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "w-2 deadline",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Payroll",
+        "#W2",
+        "#Shorts"
+      ],
+      "tags": [
+        "w-2 deadline",
+        "form w-2 due date",
+        "january 31 deadline",
+        "form 8809 extension",
+        "payroll compliance"
+      ],
+      "description": "W-2 deadline: Forms W-2 are due to employees and to the SSA (with Form W-3) by January 31, or the next business day when it falls on a weekend or holiday. Why the date is early, what Form 8809's 30-day extension covers, and the 10-return e-file rule. Sources: SSA; IRS IR-2022-15; IRS IR-2024-26. Question for you: do you run payroll yourself or use a provider?",
+      "factors": [
+        82,
+        72,
+        70,
+        76,
+        84,
+        72,
+        86
+      ],
+      "rationale": "January 31 is seven weeks out and the 2027 date lands on a weekend; most W-2 Shorts cover only the employee copy. Ours shows both copies, the SSA-only extension and the 10-return e-file threshold.",
+      "hypothesis": "A stakes hook with a question title tests whether deadline framing lifts stayed-to-watch on Business."
+    }
+  ]
+}

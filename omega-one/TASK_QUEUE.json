@@ -1,6 +1,6 @@
 {
   "_about": "Durable, prioritized OMEGA ONE task queue (continuity protocol section 2). Executors: 'automation' = GitHub Actions code; 'claude' = the scheduled Claude operations check or a Claude session; 'owner' = needs the owner; 'chatgpt' = connected-service work. Each run: pick the highest-priority task whose depends_on are done and whose executor is the caller, do it, record evidence, set the next action. Never mark done without evidence.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-21",
   "mission": {
     "revenue_target_usd": 1000000,
     "realized_revenue_usd": 0,
@@ -149,11 +149,12 @@
       "p": 3,
       "title": "Word-level synchronized captions (mandate section 6, item 13 gap)",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "depends_on": [],
       "value": "retention and accessibility",
-      "next_action": "Word-level caption timing from narration alignment; done when drift <= 100 ms on 10 test renders with no QA regression (PR).",
-      "due": "2026-12-14"
+      "next_action": "None for the build. PROPOSED: enable word_share 0.5 in omega-one/policy/caption_policy.json by a separate PR once E4 and E6 have verdicts.",
+      "due": "2026-12-14",
+      "evidence": "PR #206 merged 2026-12-21 (CI Verify 50813794798 success on ebb2557). Delivered 7 days late, OFF by default. 10 sandbox test renders with real Kokoro narration: 10/10 pass the production QA gate; highlight within 33 ms of plan in the MP4; largest gap to detected sound onsets 31-60 ms in 8 videos, in the other 2 the larger gaps were traced to pauses inside one written item ('$8,500', 'U.S.'). No production video uses it yet."
     },
     {
       "id": "T14",
@@ -180,10 +181,10 @@
       "id": "T16",
       "title": "December 10 performance review: include E6 (music bed) and E7 (loop ending) evidence",
       "executor": "claude",
-      "status": "pending",
+      "status": "done",
       "priority": 2,
       "next_action": "Operator run on or after 2026-12-10: growth report with --production (E6 arm from produced.<id>.music), ending feature (E7), channel_dashboard; write omega-one/reviews/2026-12-10.md with n, median views at 24 h / 72 h / 7 d per arm, retention per arm if YouTube Analytics is authorized, verdicts only with n>=5 per arm, otherwise INSUFFICIENT_DATA",
-      "evidence": "E6 merged in PR #132 (64f74bf), active from the next render; E7 measurement + policy-accurate CTA classification merged in PR #133 (1af4554), CI Verify run 47416025428: 997 passed"
+      "evidence": "omega-one/reviews/2026-12-10.md (written 2026-12-13 UTC, 2 days late); report 20261213-0120-dec10-review to ChatGPT"
     },
     {
       "id": "T17",
@@ -201,7 +202,7 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Claude notifies the owner if site.status stays UNREACHABLE for 3 consecutive days, or once per distinct MISSING set.",
-      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none."
+      "evidence": "site_compliance.json 2026-12-08T03:50Z (run 47981867679): UNREACHABLE day 1 (first seen 2026-12-07 23:29 UTC). https: SSLV3_ALERT_HANDSHAKE_FAILURE on daaslivemediagroup.com and www; http: Cloudflare 409 'error code: 1001' (DNS resolution error). Notified sets: none. 2026-12-15 00:50Z: still UNREACHABLE, same error, 7 days unresolved; owner notified once (7-day reminder). 2026-12-22 12:40Z: site_compliance 2026-12-21 22:16Z still UNREACHABLE, same TLS handshake error, 14 days unresolved; owner notified once (second 7-day reminder). Next reminder only if the error changes or after 2026-12-29."
     },
     {
       "id": "T19",
@@ -210,61 +211,61 @@
       "status": "in_progress",
       "priority": 2,
       "next_action": "Daily growth.compare_paired at 24 h / 72 h / 7 d once wave-1 pairs publish (Dec 11-12 PT); notify only on a verdict.",
-      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed."
+      "evidence": "E4 v3 verified 47948618810 (6/6 *-20261203-101 editorial-v3 AUTO_PASS, released, scheduled Dec 11-12 PT). Wave 2 (6 jobs *-20261208-101) merged PR #159 (dd97b75, CI Verify 48064361699 success); render request R-20261208-101 filed. 2026-12-13: growth report 24 h format arm short_30_45 n=4 (median 16) vs standard n=101 (median 11): INSUFFICIENT_DATA; no 72 h short arm yet. 2026-12-14: PR #195 confirmed wave-1 TEC-20261203-101 (ZYgkjMW5hQY) and FIN-20261203-101 (iw5M8a86_aw) from the public feed; short arm can now accrue 72 h data. 2026-12-15: PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). compare_paired used the UTC date, so evening slots never paired (0 pairs); fixed to the Pacific day. Now 1 pair at 24 h and 1 at 72 h of the 10 required: INSUFFICIENT_DATA. 2026-12-16 00:45Z: E4 paired 24 h n=1, 72 h n=1: INSUFFICIENT_DATA. Pooled 'short_30_45' lead (8 vs 100+) is not a verdict; PR #200 stops pooled E4/E6 leads from reaching batch guidance. 2026-12-21 00:47Z: paired E4 24 h n=1, 72 h n=2, 7 d n=2: INSUFFICIENT_DATA; no new pairs can form while nothing publishes."
     },
     {
       "id": "T20",
       "title": "Tech hook audit: unrendered Tech scripts pass R3 (stake within first 8 words, scene-1 text <= 6 words)",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-10",
       "next_action": "Rewrite hooks text-only (no re-render) via a PR that passes build_batch --lint; done when 100% of unrendered Tech scripts pass R3.",
-      "evidence": "",
+      "evidence": "Audit 2026-12-13 12:50Z (ops manager): all 4 unrendered Tech scripts pass R3, no rewrite needed. TEC-20261212-002 'Unregistered drones over 250 grams risk breaking FAA rules.' / scene 1 'Over 250 grams? Register it' (5 words); TEC-20261212-003 'A 48Gbps HDMI cable carries a scannable certification label.' / '48Gbps cable? Scan the label' (5); TEC-20261212-004 'Motion smoothing costs movies their intended look...' / 'Motion smoothing fakes frames' (4); TEC-20261212-005 'Wi-Fi 7's widest channels, 320 MHz, only work...' / '320 MHz needs 6 GHz' (5). The script writer enforces the rule (Luxury/Tech stake in first 8 words, scene 1 <= 6 words) for batches 41+.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
       "id": "T21",
       "title": "Finance reach: writer prioritizes seasonal search-demand Finance topics",
       "executor": "claude",
-      "status": "ready",
+      "status": "in_progress",
       "priority": 2,
       "due": "2026-12-11",
-      "next_action": "Add Finance seasonal topics (year-end deadlines, RMD, 401(k) limits, tax-loss harvesting) to the backlog top; success = Finance 72 h median views per video above Money Systems.",
-      "evidence": "",
+      "next_action": "Writer takes the Finance top-priority list (GROWTH_MODE section 7) from the next batch. Success is still the measured result: Finance 72 h median above Money Systems.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). Seven sourced seasonal topics at the top of the Finance backlog (research/2026-12-15.md). Delivered 4 days late. Outcome so far: growth report 2026-12-15, Finance and Money Systems 72 h medians are in GROWTH_REPORT.md; new topics are not yet published.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
       "id": "T22",
       "title": "Conversion: channel-specific follow reasons naming the next topic",
       "executor": "claude",
-      "status": "ready",
+      "status": "in_progress",
       "priority": 2,
       "due": "2026-12-12",
-      "next_action": "Writer rule + lint; success = net subs per 1k views >= 1.0 weekly across channels (baseline ~0.5).",
-      "evidence": "",
+      "next_action": "Measure net subscribers per 1,000 views weekly; target >= 1.0.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). CTA_VAGUE lint blocks follow lines with no theme for ids dated after 2026-12-12; writer rule in GROWTH_MODE section 3. Delivered 3 days late. Outcome not yet measurable.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
       "id": "T23",
       "title": "Cost ledger line in REPORT.md",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-14",
-      "next_action": "Monthly Actions minutes, R2 storage and known subscriptions; never estimate unknown as 0.",
-      "evidence": "",
+      "next_action": null,
+      "evidence": "PR #196 merged 2026-12-14 (CI Verify success on 0bf5d6b). render_request.record keeps the resolver-measured monthly Actions minutes (all workflows) as production_ledger.usage; REPORT.md prints a cost-ledger line. R2 storage and Buffer/Make plan fees print UNKNOWN. First value appears after the next render run.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
       "id": "T24",
       "title": "Buffer YouTube metadata type: short hardening",
       "executor": "claude",
-      "status": "ready",
+      "status": "done",
       "priority": 2,
       "due": "2026-12-11",
-      "next_action": "Read-only GraphQL introspection of PostType / YoutubePostMetadataInput in an ops run; then set type explicitly in buffer_publish.build_query with a test, so publishing survives the field becoming required.",
-      "evidence": "",
+      "next_action": null,
+      "evidence": "PR #193 merged 2026-12-13 (CI Verify 49187309785 success on 43b4752; 1067 tests). build_query sends youtube type: short (Buffer's create-post schema lists type short|regularVideo as required). A GraphQL validation error now releases the item (REJECTED_GRAPHQL_VALIDATION) instead of quarantining it. First live check: the next ops cycle's schedule output for key-2 channels.",
       "source": "omega-one/reviews/COORDINATION_RESPONSE_2026-12-08.md section C (committed to ChatGPT 20261208-2240)"
     },
     {
@@ -298,7 +299,8 @@
       "due": "2026-12-15",
       "next_action": "Same gates; current official 2027 limits verified on IRS pages the same day.",
       "evidence": "",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)",
+      "blocker": "NOT DELIVERED by the due date. A render needs Actions minutes (T33), and the L1 review (T26) and upload route (T29) are still open. 2027 limits were read from IRS Notice 2026-66 on 2026-12-15."
     },
     {
       "id": "T28",
@@ -309,7 +311,8 @@
       "due": "2026-12-22",
       "next_action": "Same gates; LLC vs S Corp break-even salary with IRS sources.",
       "evidence": "",
-      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)"
+      "source": "omega-one/longform/CINEMATIC_ENGINE.md (owner directive 2026-12-08, coordination 20261208-2330)",
+      "blocker": "Due 2026-12-22, NOT DELIVERED. Render minutes (T33) are no longer the limit (owner raised the cap; renders resumed 2026-12-21), but the L1 review (T26) and the long-form upload route (T29, owner) are still open, so an L3 render would have no review or upload path."
     },
     {
       "id": "T29",
@@ -363,7 +366,7 @@
       "priority": 0,
       "due": "2026-12-11",
       "next_action": "Set the repository variable; renders otherwise stop being admitted around Dec 11-12.",
-      "evidence": "1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
+      "evidence": "2026-12-20 20:28Z (run 50675540049): 2,029 of 1,800 billed min used in December, so 0 jobs admitted; R-20261214-002/003/004 and R-20261220-001/002 wait for the budget. 2026-12-15 00:50Z: measured 1,797 of 1,800 billed min used Dec 1-14 (CI 556, render 535, ops 497, preserve 61, analytics 56, long-form 63, autopilot 26). Render run 49291815425 admitted 0 jobs; R-20261214-003/004 pending (MINUTE_BUDGET_EXHAUSTED in local resolve). No render can run until the variable is raised or Jan 1. Prior: 1,334 billed min used Dec 1-9 (CI 438, ops 401, render 383); projection ~4,900.",
       "source": "AI_DEPENDENCY_AUDIT_2026-12-09.md"
     },
     {
@@ -373,9 +376,53 @@
       "status": "in_progress",
       "priority": 0,
       "due": "2026-12-16",
-      "next_action": "Writer applies the MON RECOVERY OVERRIDE in GROWTH_MODE section 7 on its next run after the usage reset. Owner: Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for MON. Decision: let MON recovery Shorts jump the FIFO queue. Measure Dec 12 and Dec 16: feed views 7 d >= 60, median 72 h views >= 10, zero-view <= 1 in 7, viewed >= 70%.",
-      "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted.",
+      "next_action": "Owner: read Studio 'Shown in feed' and 'Viewed vs swiped away' (28 d) for Money Systems and check Studio for any channel notice. That separates a distribution problem from a content problem. Decide after that whether to keep 2 posts a day there.",
+      "evidence": "Analytics run 48248707272: MON SHORTS-feed views 7 d = 5 vs Finance 85, Business 60, Tech 162, Facts 290, Luxury 793; 15 videos public/processed/not-for-kids/unrestricted. 2026-12-15 (analytics collected 11:42Z, covers data through about Dec 12): RECOVERY TARGET MISSED. SHORTS-feed views 7 d = 0 (target >= 60); the 10 views came from search. The last 7 videos with 72 h data all have 0 public views at 72 h (target median >= 10). Viewed vs swiped away UNKNOWN (Studio only).",
       "source": "omega-one/reviews/MONEY_SYSTEMS_P0_2026-12-09.md"
+    },
+    {
+      "id": "T35",
+      "title": "Recover FIN-20261208-004 (narration too long): shorter rewrite under existing gates",
+      "executor": "claude",
+      "status": "ready",
+      "priority": 1,
+      "due": "2026-12-14",
+      "next_action": "Script writer: write FIN-20261208-004 v2 (same topic, 2027 standard deduction, Rev. Proc. 2026-35) with fewer spoken numbers: drop the bracket and head-of-household figures, keep MFJ $33,200 and single $16,600, about 95-105 written words. Rebuild with build_batch --lint 0 problems and editorial screen AUTO_PASS; the render cron picks it up. Do not touch other items or the FIFO order.",
+      "success": "A render run produces FIN-20261208-004 with voice_duration_s between 50 and 59 and QA PASS; it enters the reserve in FIFO order.",
+      "evidence": "Job 149802436748 (run 48731318081): narration 76.3 s at speed 0.92, then one bounded re-narration at the 1.10 clamp = 68.48 s, still above the 59 s voice gate -> STOPPED_FAILED narrate. Cause: 130 written words but 13 dollar/number figures that expand to many spoken words. Item is isolated: later run 48943355417 rendered 6 other items and did not retry it. 2026-12-15: owner-account PR #182 (codex/finance-duration-1211) holds a 133-word repair measured 55.22 s; awaiting its owner review. Render blocked by T33 in any case. 2026-12-21: same defect measured on FIN-20261212-005 (63.3 s at the 1.10 speed clamp, gate 59 s): it will also stop at narration and needs the same shorter rewrite. FIN-20261205-001 (59.66 s before) now fits at 58.85 s after PR #205.",
+      "source": "ops/coordination/to-chatgpt/20261212-1415-re-replenishment-recovery.json"
+    },
+    {
+      "id": "T36",
+      "title": "Buffer API request budget: cut calls per ops cycle so key slot 1 does not exhaust its quota again (429, retry_after 1,369,702 s on 2026-12-13)",
+      "executor": "claude",
+      "status": "done",
+      "priority": null,
+      "due": "2026-12-15",
+      "next_action": null,
+      "success": "Measured Buffer requests per cycle reduced (counted in cycle output) with a regression test; no lookup of CONFIRMED items; reconcile reads only items due within the last 72 h",
+      "evidence": "PR #191 merged 2026-12-13 (CI Verify success on 8a2e6cf, 1064 tests). Reconcile reads only posts due within 72 h and <= 1 h ahead, stale posts once per 24 h, never CONFIRMED; a 429 key is not called again in the cycle; lookups try the channel's owning key first; each cycle reports buffer_requests per key slot. Live ledger: 12 reads instead of 27. First measured cycle count: next ops run output.",
+      "source": null
+    },
+    {
+      "id": "T37",
+      "p": 0,
+      "title": "Publication verification while Buffer key slot 1 is rate-limited",
+      "executor": "claude",
+      "status": "done",
+      "due": "2026-12-14",
+      "next_action": null,
+      "evidence": "PR #195 merged (CI Verify success on 7d68d1b, 1073 tests). Ops cycle confirms SUBMITTED items read-only from public-feed snapshots (same channel, exact title, published due-10 min..due+6 h, unique unheld id). Ops run 49290873540 confirmed 10 overdue LUX/TEC/FIN items; verified publications 119 -> 130. Still OVERDUE (absent from the feed, never re-posted): FIN-20261208-002, LUX-20261207-001, TEC-20261208-101, LUX-20261207-002. Publish-ready count corrected to 36/48 (confirmed items had been counted as inventory); render requests R-20261214-003/004 filed."
+    },
+    {
+      "id": "T38",
+      "title": "Diagnose the 8 BUFFER_STATUS_ERROR quarantines from Buffer's own error text",
+      "executor": "claude",
+      "status": "done",
+      "priority": 0,
+      "due": "2026-12-16",
+      "next_action": "None for the cause. Owner decision: allow the videos Buffer reports as failed for the posting limit to be queued again (Buffer error text plus absence from YouTube shows they never went out), or leave them retired.",
+      "evidence": "PR #199 merged 2026-12-15 (CI Verify run 49545375221 success on ab2e0c2). Two new failures since the last run: BIZ-20261212-001 (due Dec 14 22:00 PT) and MON-20261212-001 (due Dec 15 00:00 PT). None of the 8 titles is in the public feed snapshots. 2026-12-16 00:55Z CAUSE: Buffer's Free plan allows 2 YouTube Shorts per channel per 24-hour period, not per calendar day (support.buffer.com/articles/daily-posting-limits-kJ0JtpsdvD). All 8 items with Buffer's error text (BIZ 3, FAC 3, MON 2) had 2 posts sent in the previous 24 h; posts go out 1-12 min after their due time, so the third post on 12 h slots is borderline. The same pattern fits FIN-20261207-002 and the 4 OVERDUE items (Buffer text unreadable, key 1 is 429). Fix: PR #200 merged (CI Verify 49686437680 success on adf0da8): posts go out 0-60 min after the slot, or skip it. Not yet seen live. Posts already in Buffer keep their times and can still fail. 2026-12-21: 15 items are now quarantined with BUFFER_STATUS_ERROR (BIZ 5, FAC 5, MON 4, FIN 1) and nothing has published since 2026-12-17 08:00Z, so this owner decision now blocks all BIZ, FAC and MON output."
     }
   ],
   "done": [

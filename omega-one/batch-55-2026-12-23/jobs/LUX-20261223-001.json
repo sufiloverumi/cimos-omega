@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261223-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "What Makes Harris Tweed Real? The 3-Part Legal Test",
+  "title_candidates": [
+    "Harris Tweed Act 1993: Handwoven at Home, by Law",
+    "Harris Tweed Rules: Why It Must Be Woven at Home",
+    "What Makes Harris Tweed Real? The 3-Part Legal Test",
+    "Harris Tweed Orb Label: What the Law Requires"
+  ],
+  "description": "Harris Tweed is defined by law: the Harris Tweed Act 1993 says it must be handwoven by the islanders at their homes in the Outer Hebrides, finished there, and made from pure virgin wool dyed and spun there. The Act created the Harris Tweed Authority, successor to the association formed in 1909, which registered the orb trademark that year. Sources: Harris Tweed Act 1993 (legislation.gov.uk), section 7 and the Act's introduction and recitals. Question for you: do you own anything with the orb label?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#HarrisTweed",
+    "#Craftsmanship",
+    "#Shorts"
+  ],
+  "tags": [
+    "Harris Tweed",
+    "Harris Tweed Act 1993",
+    "Harris Tweed orb",
+    "what is Harris Tweed",
+    "handwoven tweed",
+    "Outer Hebrides tweed"
+  ],
+  "script": "By law, Harris Tweed must be handwoven by islanders in their own homes. Not in a factory. That's the Harris Tweed Act 1993, an Act of Parliament dated July 20, 1993. Its definition has three parts. Handwoven by the islanders at their homes in the Outer Hebrides. Finished in the Outer Hebrides. And made from pure virgin wool, dyed and spun in the Outer Hebrides. All three, on the islands. Cloth that misses one isn't Harris Tweed under the Act. The Act also created the Harris Tweed Authority, successor to an association formed in 1909. That same year, it registered the trademark: an orb topped by a Maltese cross. So every genuine length starts the same way: handwoven by islanders in their own homes. Follow DAAS Luxury for the laws behind luxury labels.",
+  "scenes": [
+    {
+      "text": "By law: woven at home",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Harris Tweed",
+          "points": [
+            "Handwoven at home"
+          ]
+        },
+        "right": {
+          "title": "Factory loom cloth",
+          "points": [
+            "Not Harris Tweed"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Harris Tweed Act 1993",
+      "visual_intent": "the law",
+      "visual": {
+        "kind": "number",
+        "value": "1993",
+        "label": "Act of Parliament defines Harris Tweed"
+      }
+    },
+    {
+      "text": "Three-part legal test",
+      "visual_intent": "definition",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Handwoven at islanders' homes",
+          "Finished in the Outer Hebrides",
+          "Virgin wool dyed and spun there"
+        ]
+      }
+    },
+    {
+      "text": "Miss one: not Harris Tweed",
+      "visual_intent": "consequence",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Fails one part",
+          "Outside the definition",
+          "Can't be Harris Tweed under the Act"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The orb, since 1909",
+      "visual_intent": "the trademark",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1909: association formed, orb trademark registered",
+          "1993: Harris Tweed Authority created"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Orb and Maltese cross",
+      "visual_intent": "the mark",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Orb",
+          "Topped by a Maltese cross",
+          "Registered in 1909"
+        ]
+      }
+    },
+    {
+      "text": "Handwoven at home",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Island wool",
+          "Woven at home",
+          "Finished on the islands"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://legislation.gov.uk/ukla/1993/11/section/7/enacted/data.html",
+      "title": "Harris Tweed Act 1993, section 7: Definition of Harris Tweed (legislation.gov.uk)",
+      "supports": "In this Act 'Harris Tweed' means a tweed which has been handwoven by the islanders at their homes in the Outer Hebrides, finished in the Outer Hebrides, and made from pure virgin wool dyed and spun in the Outer Hebrides.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukla/1993/11/introduction/enacted",
+      "title": "Harris Tweed Act 1993, introduction and recitals (legislation.gov.uk)",
+      "supports": "Harris Tweed Act 1993, 1993 chapter xi, 20th July 1993; provides for the establishment of a Harris Tweed Authority and for the Authority to become the successor to The Harris Tweed Association Limited; in 1909 The Harris Tweed Association Limited was formed; in the same year the Company registered the trade mark incorporating an orb surmounted by a Maltese cross.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "Harris Tweed"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch55-lux-20261223-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 55, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury legal-definition track (seasonal: winter tweed jackets and holiday gifting in the next 7 days): Luxury covers cashmere, couture, hallmarks and spirits labels but no fabric made by statute; most Harris Tweed videos show the looms but skip the Act's three-part definition and the 1909 orb trademark.",
+    "hook": "By law, Harris Tweed must be handwoven by islanders in their own homes.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'By law: woven at home'",
+    "cta": "Follow DAAS Luxury for the laws behind luxury labels.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A legal-stake statement hook with a keyword-first number title and a loop ending lifts stayed-to-watch on Luxury.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261212-004",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Authorized User on a Credit Card: Not Liable, Still at Risk",
+  "title_candidates": [
+    "Authorized User on a Credit Card: Not Liable, Still at Risk",
+    "Authorized Users and Credit Reports: What Shows Up",
+    "Are Authorized Users Responsible for Credit Card Debt?"
+  ],
+  "description": "Authorized user on a credit card: you generally aren't liable for the debt (co-signers and joint cardholders are), but issuers usually report the account, so the primary cardholder's late payments can show up on your credit report. You can ask to be removed. Sources: CFPB; NerdWallet; Capital One. Question for you: were you added to a parent's card as a teen? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#CreditScore",
+    "#CreditCards",
+    "#Shorts"
+  ],
+  "tags": [
+    "authorized user credit card",
+    "authorized user liability",
+    "authorized user credit report",
+    "co-signer vs authorized user",
+    "credit score basics"
+  ],
+  "script": "An authorized user generally isn't liable for a card's debt, but still risks damage from its late payments. The CFPB says being an authorized user generally does not obligate you to pay. Co-signers and joint cardholders are different; NerdWallet notes both are completely liable for paying the card off. Card issuers usually report authorized users to the credit bureaus, so negative payment history from the primary cardholder can show up on your report. Capital One notes issuers aren't required to report it, and some set minimum ages such as 13, 15 or 18. If the primary account falls behind, call the issuer and ask to be removed; NerdWallet says it should take only a few days. Check your credit report either way. Follow The Money Systems for credit rules in plain English.",
+  "scenes": [
+    {
+      "text": "Not liable, but credit at risk",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Debt",
+          "points": [
+            "not yours to repay"
+          ]
+        },
+        "right": {
+          "title": "Late payments",
+          "points": [
+            "can hit your report"
+          ]
+        }
+      }
+    },
+    {
+      "text": "CFPB: no obligation to pay",
+      "visual_intent": "liability",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Authorized user: generally not liable",
+          "Primary cardholder pays"
+        ]
+      }
+    },
+    {
+      "text": "Co-signers and joint holders owe",
+      "visual_intent": "contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Authorized user",
+          "points": [
+            "not liable"
+          ]
+        },
+        "right": {
+          "title": "Co-signer or joint",
+          "points": [
+            "completely liable"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Issuers usually report you",
+      "visual_intent": "reporting",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Primary pays late",
+          "Issuer reports",
+          "Your report shows it"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Some issuers set minimum ages",
+      "visual_intent": "ages",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Some limits: 13",
+          "Some: 15",
+          "Some: 18"
+        ]
+      }
+    },
+    {
+      "text": "Behind on payments? Ask removal",
+      "visual_intent": "removal",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Call the issuer",
+          "Ask to be removed",
+          "Done in a few days"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check your credit report",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not liable for the debt",
+          "Watch your report"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/i-was-an-authorized-user-on-my-deceased-relatives-credit-card-account-am-i-liable-to-repay-the-debt-en-1485/",
+      "title": "CFPB (reviewed Nov 20, 2026): I was an authorized user on my deceased relative's credit card account. Am I liable to repay the debt?",
+      "supports": "No, being an authorized user generally does not obligate you to pay the debt; credit card issuers usually report authorized users' status to the credit bureaus.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.nerdwallet.com/credit-cards/learn/authorized-user-and-primary-cardholder-is-making-late-payments",
+      "title": "NerdWallet (updated May 31, 2023): Authorized Users Aren't Responsible for Debt, but Late Payments Pose Issues",
+      "supports": "While you're not liable for the debt, the late payments can create problems for your credit scores; negative information about a primary user's payment history can show up on an authorized user's credit report; both co-signers and joint cardholders are completely liable for paying the card off; call the issuer and ask to have your name removed as an authorized user, which should take only a few days.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.capitalone.com/learn-grow/money-management/co-signer-authorized-users/",
+      "title": "Capital One (Mar 24, 2026): What Is an Authorized User on a Credit Card?",
+      "supports": "Unlike joint account owners and co-signers, authorized users aren't legally responsible for the charges made to a credit card account; credit card issuers aren't required to report an authorized user's activity to the three major credit bureaus; late payments can negatively impact the credit of both the cardholder and the authorized user; issuers don't always set an age requirement, but some existing limits are 13, 15 and 18.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "authorized user credit card"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-mon-20261212-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday season is when parents add teens and partners to cards; most Shorts only pitch the credit-building upside. Ours gives the CFPB liability answer and the late-payment downside with the removal fix.",
+    "hook": "An authorized user generally isn't liable for a card's debt, but still risks damage from its late payments.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Not liable, but credit at risk'",
+    "cta": "Follow The Money Systems for credit rules in plain English.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a payoff title tests whether downside framing lifts stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

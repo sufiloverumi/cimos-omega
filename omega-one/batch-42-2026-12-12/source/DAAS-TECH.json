@@ -1,0 +1,328 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 3,
+      "title": "Ultra High Speed HDMI Cable Labels and How to Check Them",
+      "title_candidates": [
+        "Ultra High Speed HDMI Cable Labels and How to Check Them",
+        "Ultra High Speed HDMI Cable: Scan the Label First",
+        "How to Spot a Certified HDMI Cable for Gaming"
+      ],
+      "script": "A 48Gbps HDMI cable carries a scannable certification label. That's the Ultra High Speed HDMI Cable, introduced with HDMI 2.1 for systems up to 48Gbps of bandwidth. HDMI 2.1 was first announced in November 2017. The cable supports uncompressed 8K at 60 hertz and 4K at 120 hertz, plus eARC, variable refresh rate and auto low latency mode. Certification is mandatory, every length is tested, and the cables are checked for low electromagnetic interference. The Certification Label on the box can be scanned with a standard QR code app or the HDMI Cable Certification app. Newer HDMI 2.2 gear goes up to 96Gbps with Ultra96 cables. Before you plug in a new console or TV, scan the box. Every 48Gbps HDMI cable carries that certification label. Follow DAAS Tech for gear explained.",
+      "scenes": [
+        {
+          "text": "48Gbps cable? Scan the label",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "48Gbps",
+            "label": "Ultra High Speed HDMI Cable bandwidth"
+          }
+        },
+        {
+          "text": "Introduced with HDMI 2.1",
+          "visual_intent": "history",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Nov 2017: HDMI 2.1 announced",
+              "2020: Ultra High Speed cables reach stores"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "8K at 60, 4K at 120",
+          "visual_intent": "features",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "8K at 60 Hz",
+              "4K at 120 Hz",
+              "eARC, VRR, ALLM"
+            ]
+          }
+        },
+        {
+          "text": "Mandatory certification",
+          "visual_intent": "testing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Every length tested",
+              "Low interference checked",
+              "Label issued"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Scan with a QR app",
+          "visual_intent": "scan",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Find the label",
+              "Scan the QR code",
+              "Confirm certification"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "HDMI 2.2: up to 96Gbps",
+          "visual_intent": "next",
+          "visual": {
+            "kind": "bars",
+            "title": "Max bandwidth (Gbps)",
+            "items": [
+              [
+                "HDMI 2.1",
+                48
+              ],
+              [
+                "HDMI 2.2",
+                96
+              ]
+            ],
+            "unit": "Gbps",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Scan the box first",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "48Gbps",
+            "label": "certified, label on the box"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.hdmi.org/spec2sub/ultrahdmicables",
+          "title": "HDMI Licensing Administrator: Ultra High Speed HDMI Cable - Bandwidth Up To 48Gbps",
+          "supports": "The Ultra High Speed HDMI Cable is applicable for system configurations supporting up to 48Gbps maximum bandwidth; it was introduced in HDMI 2.1 and entered the market in 2020; it is a mandatory certification program; the cable must carry a Certification Label, and the labels can be scanned by standard QR code apps; cables are tested to ensure low EMI.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.hdmi.org/spec/hdmi2",
+          "title": "HDMI Licensing Administrator: HDMI 2.2 Specification Overview",
+          "supports": "HDMI 2.2 supports up to 96Gbps bandwidth and higher video resolutions and refresh rates including 8K60 and 4K120; Ultra96 is a feature name indicating support for a maximum of 64Gbps, 80Gbps or 96Gbps; the HDMI 2.2 Specification is backward compatible with earlier versions.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.rtings.com/tv/learn/hdmi-2-1",
+          "title": "RTINGS.com (modified Jan 9, 2025): What Is HDMI 2.1?",
+          "supports": "HDMI 2.1 significantly increases the maximum bandwidth capability of HDMI up to 48Gbps; it was originally announced in November 2017.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.tomshardware.com/news/the-ultra-high-speed-hdmi-cable-might-be-the-best-hdmi-cable-for-you",
+          "title": "Tom's Hardware (Oct 14, 2020, sponsored feature): The Ultra High Speed HDMI Cable Might Be the Best HDMI Cable for You",
+          "supports": "The Ultra High Speed HDMI Cable offers uncompressed support for 8K@60Hz, 4K@120Hz and 48Gbps bandwidth, and supports dynamic HDR, eARC, VRR and ALLM; labels can be verified by scanning with the HDMI Cable Certification app; every length of each cable must be tested and certified; cables are required to be tested and certified to ensure low EMI.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "ultra high speed hdmi cable",
+      "hashtags": [
+        "#DAASTech",
+        "#HDMI",
+        "#Gaming",
+        "#Shorts"
+      ],
+      "tags": [
+        "ultra high speed hdmi cable",
+        "hdmi 2.1 cable",
+        "48gbps hdmi",
+        "hdmi certification label",
+        "4k 120hz cable"
+      ],
+      "description": "Ultra High Speed HDMI Cable: certified for up to 48Gbps (HDMI 2.1), with uncompressed 8K at 60 Hz and 4K at 120 Hz, eARC, VRR and ALLM. Certification is mandatory, and the label on the box scans with a QR code app or the HDMI Cable Certification app. HDMI 2.2 goes to 96Gbps. Sources: HDMI Licensing Administrator (two pages); RTINGS; Tom's Hardware (sponsored feature). Question for you: what's plugged into your TV's HDMI ports right now?",
+      "factors": [
+        82,
+        74,
+        74,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "New consoles and TVs are top holiday gifts and buyers grab any cable; most Shorts just say 'buy HDMI 2.1'. Ours shows the mandatory certification label and how to scan it, from HDMI LA's own pages.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Tech."
+    },
+    {
+      "n": 4,
+      "title": "Is Motion Smoothing Ruining Movies on Your New TV?",
+      "title_candidates": [
+        "Is Motion Smoothing Ruining Movies on Your New TV?",
+        "Motion Smoothing and the Soap Opera Effect Explained",
+        "Motion Smoothing: Turn It Off With Filmmaker Mode"
+      ],
+      "script": "Motion smoothing costs movies their intended look by faking extra frames. Films are recorded at 24 frames per second, while TVs moved from 60Hz to 120Hz panels. To fill the gap, motion smoothing inserts images between the real frames. The result has a name: the Soap Opera Effect. Every brand hides it under its own label. LG calls it TruMotion, Samsung Auto Motion Plus, Sony MotionFlow, and Vizio Smooth Motion Effect. The fix came from the UHD Alliance, a group of studios, filmmakers and TV makers: Filmmaker Mode. It turns off motion smoothing, noise reduction and sharpening, and shows the intended aspect ratio and frame rate. TVs must offer a remote button or an automatic switch. Open your picture settings and pick Filmmaker Mode tonight. Follow DAAS Tech for settings worth changing.",
+      "scenes": [
+        {
+          "text": "Motion smoothing fakes frames",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Real frames",
+              "points": [
+                "what was filmed"
+              ]
+            },
+            "right": {
+              "title": "Inserted frames",
+              "points": [
+                "invented by the TV"
+              ]
+            }
+          }
+        },
+        {
+          "text": "24 fps film, 120Hz TVs",
+          "visual_intent": "gap",
+          "visual": {
+            "kind": "bars",
+            "title": "Frames vs refresh",
+            "items": [
+              [
+                "Film (fps)",
+                24
+              ],
+              [
+                "Older TV (Hz)",
+                60
+              ],
+              [
+                "Modern TV (Hz)",
+                120
+              ]
+            ],
+            "unit": "",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Inserted images fill the gap",
+          "visual_intent": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Real frame",
+              "Inserted image",
+              "Real frame"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The Soap Opera Effect",
+          "visual_intent": "name",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Intended",
+              "points": [
+                "film look"
+              ]
+            },
+            "right": {
+              "title": "Smoothed",
+              "points": [
+                "soap opera look"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Same feature, many names",
+          "visual_intent": "brands",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "LG: TruMotion",
+              "Samsung: Auto Motion Plus",
+              "Sony: MotionFlow",
+              "Vizio: Smooth Motion Effect"
+            ]
+          }
+        },
+        {
+          "text": "Filmmaker Mode turns it off",
+          "visual_intent": "fix",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "No motion smoothing",
+              "No noise reduction or sharpening",
+              "Intended aspect ratio and frame rate"
+            ]
+          }
+        },
+        {
+          "text": "Pick Filmmaker Mode tonight",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Picture settings",
+              "Filmmaker Mode",
+              "Watch"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.digitaltrends.com/home-theater/what-is-the-soap-opera-effect-in-tvs-and-how-to-turn-it-off/",
+          "title": "Digital Trends (updated Jan 10, 2025): What is the Soap Opera Effect? How to stop motion smoothing on your TV",
+          "supports": "Motion smoothing fakes a higher frame rate by inserting images in between the actual frames; films are recorded at 24 frames per second; TVs moved from the native 60Hz refresh rate used in older TVs to more modern 120Hz panels; hence the name, the Soap Opera Effect; LG calls it TruMotion, Samsung calls it Auto Motion Plus, Sony calls it MotionFlow, Vizio calls it Smooth Motion Effect.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://techcrunch.com/2019/08/29/filmmaker-mode-will-automatically-turn-off-all-the-dumb-motion-smoothing-and-noise-reduction-on-new-tvs/",
+          "title": "TechCrunch (Aug 29, 2019): Filmmaker Mode will automatically turn off motion smoothing and noise reduction on new TVs",
+          "supports": "The UHD Alliance created Filmmaker Mode; it turns off all motion-smoothing effects, turns off noise reduction, sharpening and other after-the-fact processing, and displays the media in its intended aspect ratio and frame rate; it can be enabled manually via a button on the remote, or automatically when a video's metadata says so.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.popsci.com/story/technology/filmmaker-mode-tv-settings/",
+          "title": "Popular Science: Your next TV could have a new mode that eradicates the 'soap opera effect'",
+          "supports": "The UHD Alliance is an industry group that pulls members from movie studios, creative guilds and display manufacturers; companies are required to offer either a dedicated button on the TV's remote or an automated function; the mode sets the TV's color to an industry standard whitepoint.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "motion smoothing",
+      "hashtags": [
+        "#DAASTech",
+        "#TVSettings",
+        "#HomeTheater",
+        "#Shorts"
+      ],
+      "tags": [
+        "motion smoothing",
+        "soap opera effect",
+        "filmmaker mode",
+        "tv picture settings",
+        "turn off motion smoothing"
+      ],
+      "description": "Motion smoothing inserts invented frames between a film's 24 frames per second, causing the Soap Opera Effect. Each brand names it differently (TruMotion, Auto Motion Plus, MotionFlow, Smooth Motion Effect), and the UHD Alliance's Filmmaker Mode turns it off. Sources: Digital Trends; TechCrunch; Popular Science. Question for you: did your new TV come with motion smoothing switched on?",
+      "factors": [
+        82,
+        78,
+        74,
+        74,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Millions of new TVs get unboxed this month with smoothing on by default; most Shorts give one brand's menu path. Ours names the mechanism, every major brand's label and the one-button Filmmaker Mode fix.",
+      "hypothesis": "A stakes hook with a question title tests whether a cost-of-default opening lifts stayed-to-watch on Tech."
+    }
+  ]
+}

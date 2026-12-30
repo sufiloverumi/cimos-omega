@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261222-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Haute Couture Label: Only 13 Houses Hold It",
+  "title_candidates": [
+    "Haute Couture Label: Only 13 Houses Hold It",
+    "Haute Couture Is a Legal Label: Only 13 Houses",
+    "What Haute Couture Legally Means in France",
+    "Haute Couture Rules: 25 Looks, 20 Staff, Paris"
+  ],
+  "description": "Haute couture is a legal label in France: only 13 houses hold it. Protected since 1945, it is granted by ministerial decision for one year at a time; pieces must be original, made to measure and by hand in French workshops with at least 20 employees, shown in Paris in January and July with at least 25 looks. 106 houses in 1946, 19 by 1967. Sources: AFP via FashionUnited; Library of Congress; France.fr. Question for you: which couture house would you guess is still on the list?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#HauteCouture",
+    "#Fashion",
+    "#Shorts"
+  ],
+  "tags": [
+    "haute couture",
+    "haute couture meaning",
+    "haute couture rules",
+    "Paris couture week",
+    "Federation de la Haute Couture",
+    "luxury fashion law"
+  ],
+  "script": "Only 13 fashion houses currently hold France's official haute couture label. The term has been legally protected since 1945, when a ministerial order set enforceable criteria. Today the label is granted by ministerial decision, on the advice of a commission within the Fédération de la Haute Couture et de la Mode, and it lasts only one year before renewal. The pieces must be original, made to measure and by hand, in workshops in France, with a staff of at least 20 employees. Each house shows in Paris in January and July, with at least 25 looks. The circle keeps shrinking: there were 106 accredited houses in 1946 and just 19 by 1967. That's why so few designers may use the term. Follow DAAS Luxury for the legal labels behind true craftsmanship.",
+  "scenes": [
+    {
+      "text": "Only 13 haute couture houses",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "13",
+        "label": "houses with the official label"
+      }
+    },
+    {
+      "text": "Legally protected since 1945",
+      "visual_intent": "the law",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1945: ministerial order sets criteria",
+          "Each year: label renewed"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Granted by ministerial decision",
+      "visual_intent": "who decides",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "House applies",
+          "Fédération commission advises",
+          "Ministry decides"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Made to measure, by hand",
+      "visual_intent": "criteria",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Original designs",
+          "Made to measure, by hand",
+          "Workshops in France",
+          "At least 20 employees"
+        ]
+      }
+    },
+    {
+      "text": "Paris, January and July: 25 looks",
+      "visual_intent": "shows",
+      "visual": {
+        "kind": "number",
+        "value": "25",
+        "label": "looks per show, at least"
+      }
+    },
+    {
+      "text": "106 houses in 1946, 19 by 1967",
+      "visual_intent": "decline",
+      "visual": {
+        "kind": "bars",
+        "title": "Accredited houses",
+        "items": [
+          [
+            "1946",
+            106
+          ],
+          [
+            "1967",
+            19
+          ],
+          [
+            "Today",
+            13
+          ]
+        ],
+        "unit": "houses",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "13 houses, renewed every year",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "number",
+        "value": "13",
+        "label": "houses, renewed every year"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fashionunited.com/news/fashion/haute-couture-a-french-exception-under-high-protection/2026012670211",
+      "title": "FashionUnited (AFP): Haute couture, a French exception under high protection (Jan 26, 2026)",
+      "supports": "Only 13 houses hold the 'haute couture' accreditation; it has been legally protected and regulated since 1945 by the French Ministry of Industry; the label is granted by ministerial decision, following the advice of a control and classification commission created within the FHCM (Fédération de la Haute Couture et de la Mode); the label is granted for only one year and must be renewed; the designs must be original, made-to-measure and by hand, in workshops based in France; the commission requires a staff of at least twenty (20) employees; two annual shows in Paris, in January and July, featuring a minimum of 25 looks.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://blogs.loc.gov/law/2025/07/what-haute-couture-really-means-in-french-law/",
+      "title": "Library of Congress, In Custodia Legis: What \"Haute Couture\" Really Means in French Law (July 8, 2025)",
+      "supports": "In 1945 the government officially stepped in; a ministerial order of April 6, 1945 laid out the exact legally enforceable criteria; custom garments made to a client's exact measurements, two collections a year in Paris, each featuring at least 25 original looks; there were 106 accredited houses in 1946, by 1967 that number was down to 19; in 1943 about 20,000 people regularly bought haute couture, by 1990 it was 200.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.france.fr/en/news/article/everything-you-need-to-know-about-haute-couture",
+      "title": "France.fr: Everything You Need To Know About Haute-Couture",
+      "supports": "Haute couture has legal significance with strict criteria laid out in 1945; made-to-order designs for private clients; at least 25 original designs twice a year (January & July); the Fédération de la Haute Couture et de la Mode regulates the haute couture industry in Paris.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "haute couture"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-lux-20261222-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Paris couture week returns in January; Luxury has covered food, drink and jewellery labels but never fashion's own protected term, and most explainers treat haute couture as a style rather than a renewable legal label with numeric criteria.",
+    "hook": "Only 13 fashion houses currently hold France's official haute couture label.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Only 13 haute couture houses'",
+    "cta": "Follow DAAS Luxury for the legal labels behind true craftsmanship.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook about scarcity (13 houses) with a number title performs on Luxury outside food and drink.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 78,
+      "originality": 74,
+      "seo_discoverability": 76,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 76.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

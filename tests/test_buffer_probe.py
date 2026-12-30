@@ -102,3 +102,31 @@ def test_multi_key_routes_each_query_to_the_account_that_owns_the_org_or_channel
 def test_single_key_behaves_exactly_as_before():
     m = bp.MultiKeyBuffer(["only", ""], lambda q, k: {"k": k})
     assert m.call('query Anything { x(input: { channelIds: ["unseen"] }) { id } }') == {"k": "only"}
+
+
+def test_discovery_survives_one_failing_key_and_reports_it_without_secrets():
+    secret = "kB" + "x" * 40
+
+    def raw(q, k):
+        if k == secret:
+            raise RuntimeError("BUFFER_GRAPHQL_ERROR [{'message': 'Account is not allowed to perform this action'}] " + secret)
+        if "GetOrganizations" in q:
+            return {"account": {"organizations": [{"id": "orgA", "name": "A"}]}}
+        if "GetChannels" in q:
+            return {"channels": [{"id": "chA", "name": "a", "service": "youtube"}]}
+        return {}
+
+    m = bp.MultiKeyBuffer(["kA", secret], raw)
+    chans = bp.discover_channels_with_org(m.call)
+    assert [c["id"] for c in chans] == ["chA"]
+    assert len(m.key_errors) == 1 and m.key_errors[0]["key_slot"] == 2 and m.key_errors[0]["credential_suspect"] is True
+    assert secret not in json.dumps(m.key_errors) and "not allowed" in m.key_errors[0]["error"]
+
+
+def test_discovery_still_fails_closed_when_every_key_fails():
+    def raw(q, k):
+        raise RuntimeError("BUFFER_HTTP_ERROR status=403 retry_after=None body=no")
+
+    m = bp.MultiKeyBuffer(["k1", "k2"], raw)
+    with pytest.raises(RuntimeError, match="ALL_KEYS_FAILED"):
+        bp.discover_channels_with_org(m.call)

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20261212-006",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Inherited IRA Ten Year Rule and Who Is Exempt From It",
+  "title_candidates": [
+    "Inherited IRA Ten Year Rule and Who Is Exempt From It",
+    "Inherited IRA Rules for Adult Children and Spouses",
+    "What the Inherited IRA Ten Year Rule Requires"
+  ],
+  "description": "Inherited IRA 10-year rule: for deaths after 2019, most heirs must empty the account by the end of the 10th year, and if the owner had started RMDs, take annual withdrawals from 2025. Spouses, minor children, disabled or chronically ill heirs and those within 10 years of age are exempt. Sources: IRS Retirement topics - Beneficiary; Kiplinger. Question for you: did you know about the annual withdrawal twist? Education only, not investment advice.",
+  "hashtags": [
+    "#DAASFinance",
+    "#Retirement",
+    "#IRA",
+    "#Shorts"
+  ],
+  "tags": [
+    "inherited ira 10-year rule",
+    "inherited ira rules",
+    "eligible designated beneficiary",
+    "inherited ira rmd",
+    "secure act"
+  ],
+  "script": "An inherited IRA isn't yours to stretch for life unless you fit one of three groups. When the owner died after 2019, most designated beneficiaries must empty the entire account by the end of the 10th year following the year of death. The exceptions are eligible designated beneficiaries: a spouse or minor child of the owner, a disabled or chronically ill person, or someone not more than 10 years younger than the owner. Newer IRS rules add one twist. If the owner had already started required distributions, most beneficiaries must also take annual withdrawals during those 10 years, starting in 2025. They weren't required for 2021 through 2024. This is education, not advice. So check which of the three groups you fit before you stretch an inherited IRA. Follow DAAS Finance for retirement rules with sources.",
+  "scenes": [
+    {
+      "text": "Inherited IRA: three exempt groups",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Most heirs",
+          "points": [
+            "10-year rule"
+          ]
+        },
+        "right": {
+          "title": "Three groups",
+          "points": [
+            "exempt"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Owner died after 2019",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Year of death: clock starts",
+          "End of 10th year: account empty"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Exempt: spouse or minor child",
+      "visual_intent": "edb1",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Spouse",
+          "Minor child of the owner"
+        ]
+      }
+    },
+    {
+      "text": "Exempt: disabled or chronically ill",
+      "visual_intent": "edb2",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Disabled",
+          "Chronically ill"
+        ]
+      }
+    },
+    {
+      "text": "Exempt: within 10 years of age",
+      "visual_intent": "edb3",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Not more than 10 years younger",
+          "Than the account owner"
+        ]
+      }
+    },
+    {
+      "text": "Annual withdrawals from 2025",
+      "visual_intent": "twist",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2021-2024: not required",
+          "2025 on: annual withdrawals if owner had started RMDs"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Education, not advice",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Which group do you fit?",
+          "Check before you stretch it"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/node/4100",
+      "title": "IRS: Retirement topics - Beneficiary (reviewed Aug 1, 2026)",
+      "supports": "Factors include whether the account owner died after 2019; empty the entire account by the end of the 10th year following the year of the account owner's death; eligible designated beneficiaries: spouse or minor child of the deceased account holder; disabled or chronically ill individual; individual who is not more than 10 years younger than the IRA owner or plan participant.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.kiplinger.com/taxes/irs-ends-confusion-annual-rmds-required-for-many-inherited-iras",
+      "title": "Kiplinger: IRS Ends Inherited IRA Confusion: Annual RMDs Required for Many",
+      "supports": "The IRS clarified the 10-year rule for inherited IRAs: most beneficiaries must take annual RMDs throughout the 10 years, with the account fully depleted by the end of the tenth year; this applies where the original account holder had already started taking RMDs before they passed away; for 2021 through 2024, affected beneficiaries didn't have to take RMDs; the rules take effect in 2025.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "inherited ira 10-year rule"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-fin-20261212-006",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Year-end RMD deadlines make inherited-IRA questions spike in December; most Shorts state the 10-year rule but skip the three exempt groups and the annual-withdrawal twist.",
+    "hook": "An inherited IRA isn't yours to stretch for life unless you fit one of three groups.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Inherited IRA: three exempt groups'",
+    "cta": "Follow DAAS Finance for retirement rules with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a descriptive title (the measured winner) and a loop ending lifts stayed-to-watch on Finance.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

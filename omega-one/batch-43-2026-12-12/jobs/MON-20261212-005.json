@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261212-005",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Store Return Policies and What the Law Actually Requires",
+  "title_candidates": [
+    "Store Return Policies and What the Law Actually Requires",
+    "Store Return Policies After the Holidays",
+    "Store Return Rules Every Holiday Shopper Should Know"
+  ],
+  "description": "Store return policies: outside defects or misrepresentation, no law requires a store to take returns, so the posted policy decides; California gives 30 days if no policy is posted. Time limits, 15% to 25% restocking fees and the no-receipt rule. Sources: California, Washington and Michigan Attorneys General. Question for you: do you keep gift receipts? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ConsumerRights",
+    "#HolidayShopping",
+    "#Shorts"
+  ],
+  "tags": [
+    "store return policies",
+    "return policy law",
+    "restocking fee",
+    "gift receipt",
+    "holiday returns"
+  ],
+  "script": "California gives shoppers 30 days for a full refund when a store fails to post its refund policy. Elsewhere, Washington's attorney general says no law requires sellers to accept returns unless an item is defective or misrepresented. So the store's posted policy is the deal, and it can differ by item. Time limits vary: some stores allow 14 days, others up to a year. Michigan notes some electronics retailers charge a 15% restocking fee, and special orders can carry 25%. Without a receipt, you might only get the lowest markdown price. California's rule also skips perishables and final sale items. Before you buy a gift, ask for a gift receipt and read the return policy. Do you check the return policy before checkout? Follow The Money Systems for consumer rules with sources.",
+  "scenes": [
+    {
+      "text": "California: 30 days if unposted",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "30 days",
+        "label": "California refund window when no policy is posted"
+      }
+    },
+    {
+      "text": "No general right to return",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Defective or misrepresented",
+          "points": [
+            "return rights"
+          ]
+        },
+        "right": {
+          "title": "Changed your mind",
+          "points": [
+            "store policy decides"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The posted policy is the deal",
+      "visual_intent": "policy",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Read policy",
+          "Buy",
+          "Return on its terms"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "14 days to a year",
+      "visual_intent": "limits",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "14 days: some stores",
+          "1 year: others"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Restocking fees: 15% to 25%",
+      "visual_intent": "fees",
+      "visual": {
+        "kind": "bars",
+        "title": "Restocking fee examples",
+        "items": [
+          [
+            "Electronics",
+            15
+          ],
+          [
+            "Special orders",
+            25
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "No receipt? Lowest price",
+      "visual_intent": "receipt",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "With receipt",
+          "points": [
+            "price paid"
+          ]
+        },
+        "right": {
+          "title": "No receipt",
+          "points": [
+            "lowest markdown"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Ask for a gift receipt",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Gift receipt",
+          "Read the return policy first"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.oag.ca.gov/consumers/general/refund_policies",
+      "title": "California Attorney General: Refund Policies",
+      "supports": "Stores that do not give full refunds within seven days of purchase when goods are returned with a receipt must clearly display their policy; if the store does not post its policy, you can return the purchased item with proof of purchase for a full refund within 30 days (California Civil Code section 1723); this does not apply to perishable items or items marked as final sale.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://atg.wa.gov/store-refunds-exchanges",
+      "title": "Washington State Attorney General: Store Refunds & Exchanges",
+      "supports": "No law requires sellers to accept items for refund, exchange or credit unless merchandise is defective or misrepresented; merchants must clearly explain the terms of their return and refund policies; when giving a gift, ask for a gift receipt; many retailers will only refund the lowest markdown price unless you can prove you paid more.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.michigan.gov/en/consumerprotection/Protect-Yourself/consumer-alerts/shopping/Avoiding-Unhappy-Returns",
+      "title": "Michigan Attorney General: Avoiding Unhappy Returns",
+      "supports": "Some stores only allow returns up to 14 days after purchase; other stores allow returns as much as one year after purchase; certain electronics retailers charge a 15% restocking fee; a 25% restocking fee can be charged on returned special order products like appliances unless the item is defective; stores that accept returns without a receipt might only refund the item's lowest price.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "store return policies"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-mon-20261212-005",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Post-holiday returns peak in the next three weeks; most Shorts assume a legal right to return. Ours cites three attorneys general on what the law does and doesn't require.",
+    "hook": "California gives shoppers 30 days for a full refund when a store fails to post its refund policy.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'California: 30 days if unposted'",
+    "cta": "Follow The Money Systems for consumer rules with sources.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title (the measured winner) and a question ending tests average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

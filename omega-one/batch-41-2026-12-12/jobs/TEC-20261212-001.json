@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261212-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Why Your Power Bank Must Ride in Your Carry-On",
+  "title_candidates": [
+    "Why Your Power Bank Must Ride in Your Carry-On",
+    "Power Bank Watt Hours: How to Read the FAA Limit",
+    "Power Bank Rules for Flying This Holiday Season"
+  ],
+  "description": "Power bank on a plane: FAA rules put spare lithium batteries in carry-on only; up to 100 Wh is allowed, 101-160 Wh needs airline approval (two spares), above 160 Wh is forbidden; Wh = volts x amp hours. Sources: FAA Airline Passengers and Batteries; FAA PackSafe; TSA. Question for you: how many watt hours is the power bank in your bag?",
+  "hashtags": [
+    "#DAASTech",
+    "#TravelTech",
+    "#PowerBank",
+    "#Shorts"
+  ],
+  "tags": [
+    "power bank on plane",
+    "power bank airline rules",
+    "faa lithium battery rules",
+    "100 watt hours",
+    "carry on battery"
+  ],
+  "script": "Power banks above 100 watt hours need airline approval before you fly. Holiday trip coming up? Here's the FAA rule. Spare lithium batteries, including power banks and charging cases, ride in your carry-on only, never in checked bags. Batteries up to 100 watt hours are allowed with no quantity limit for personal use. From 101 to 160 watt hours, you need the airline's approval, and you're limited to two spares. Above 160 watt hours, they're forbidden. Not sure of the rating? Multiply volts by amp hours. The FAA's example: 12 volts times 8 amp hours is 96 watt hours. For milliamp hours, divide by 1,000 first. Protect the terminals with tape, a case or the retail packaging. Under 100 watt hours, power banks fly without airline approval. Follow DAAS Tech for gadget rules before you travel.",
+  "scenes": [
+    {
+      "text": "Over 100 Wh? Ask first",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "100 Wh",
+        "label": "above this, power banks need airline approval"
+      }
+    },
+    {
+      "text": "Carry-on only, never checked",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Carry-on",
+          "points": [
+            "yes"
+          ]
+        },
+        "right": {
+          "title": "Checked bag",
+          "points": [
+            "no"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Up to 100 Wh: allowed",
+      "visual_intent": "tier1",
+      "visual": {
+        "kind": "bars",
+        "title": "FAA tiers (watt hours)",
+        "items": [
+          [
+            "Allowed",
+            100
+          ],
+          [
+            "Airline approval",
+            160
+          ]
+        ],
+        "unit": " Wh",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "101-160 Wh: approval, two spares",
+      "visual_intent": "tier2",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Airline approval",
+          "Two spares per person"
+        ]
+      }
+    },
+    {
+      "text": "Over 160 Wh: forbidden",
+      "visual_intent": "tier3",
+      "visual": {
+        "kind": "number",
+        "value": "160 Wh",
+        "label": "batteries above this are forbidden"
+      }
+    },
+    {
+      "text": "Volts × amp hours",
+      "visual_intent": "math",
+      "visual": {
+        "kind": "formula",
+        "lines": [
+          "Wh = volts × amp hours",
+          "12 V × 8 Ah = 96 Wh (FAA example)"
+        ]
+      }
+    },
+    {
+      "text": "Tape the terminals",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Tape",
+          "Battery case",
+          "Retail packaging"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries",
+      "title": "FAA (updated Oct 2, 2026): Airline Passengers and Batteries",
+      "supports": "Spare lithium batteries (including power banks and portable chargers) must be carried on and cannot be checked; rechargeable batteries with a capacity of 0-100 Wh are allowed on passenger aircraft, with no limits for batteries under 100 Wh for personal use; those with a capacity of 101-160 Wh require approval from the air carrier, with a limit of two spare batteries per person, and batteries exceeding 160 Wh are forbidden; to determine Wh, multiply the volts (V) by the amp hours (Ah): a 12-volt battery rated to 8 Ah is rated at 96 Wh (12 x 8 = 96); for milliamp hours (mAh), divide mAh by 1000 (1,000) to get Ah and then multiply by the V.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.faa.gov/hazmat/packsafe/lithium-batteries",
+      "title": "FAA PackSafe (updated Aug 11, 2026): Lithium Batteries",
+      "supports": "Spare lithium ion batteries, including power banks and cell phone battery charging cases, must be carried in carry-on baggage only; lithium ion batteries are limited to 100 watt hours (Wh) per battery; with airline approval, passengers may carry up to two spare larger lithium ion batteries (101-160 Wh); battery terminals must be protected from short circuit, for example by leaving batteries in retail packaging, covering terminals with tape, or using a battery case.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/lithium-batteries-more-100-watt-hours",
+      "title": "TSA: Lithium batteries, more than 100 watt hours",
+      "supports": "Spare lithium ion batteries, including power banks, must be carried in carry-on baggage only; with airline approval, passengers may also carry up to two spare larger lithium ion batteries (101-160 Wh).",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "power bank on plane"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-tec-20261212-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Peak holiday air travel; most power-bank Shorts say 'carry it on'. Ours gives the three FAA tiers and how to compute watt hours from the label.",
+    "hook": "Power banks above 100 watt hours need airline approval before you fly.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Over 100 Wh? Ask first'",
+    "cta": "Follow DAAS Tech for gadget rules before you travel.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 88
+    },
+    "opportunity_score": 78.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

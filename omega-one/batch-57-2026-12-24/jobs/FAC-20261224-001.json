@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261224-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why New Year Is January 1: A Roman Law From 153 BC",
+  "title_candidates": [
+    "New Year on January 1: Rome Chose It in 153 BC",
+    "Why New Year Is January 1: A Roman Law From 153 BC",
+    "New Year's Day Used to Be in March. Here's Why",
+    "January 1 New Year: How Rome's Officials Moved It"
+  ],
+  "description": "Why is New Year on January 1? In 153 BC, Rome's consuls began their terms on January 1 instead of March, giving them two extra months to get organized. That's why September and December mean seventh and tenth month. Julius Caesar's 365-day calendar of 46 BC kept the date; January was named for Janus, god of beginnings. Medieval Europe moved New Year to December 25 or March 25; the Gregorian calendar of 1582 brought it back, and England and the American colonies switched from March 25 in 1752. Sources: History.com; Encyclopaedia Romana (UChicago); National Geographic; Live Science. Question for you: which date would you pick to start the year?",
+  "hashtags": [
+    "#DAASFacts",
+    "#History",
+    "#NewYear",
+    "#Shorts"
+  ],
+  "tags": [
+    "why is New Year on January 1",
+    "New Year history",
+    "Roman calendar",
+    "153 BC consuls",
+    "Julian calendar",
+    "Janus January",
+    "New Year in March"
+  ],
+  "script": "In 153 BC, Rome began its official year on January 1. Before that, Romans started the year in March. That's why September and December mean seventh month and tenth month. Rome's consuls, its top elected officials, had taken office in March. A new law made their terms begin on January 1. The idea: two extra months, January and February, to get organized. In 46 BC, Julius Caesar's new 365-day calendar kept that date. January was named for Janus, the god of beginnings, often shown with two faces. Medieval Europe later moved New Year to December 25 or March 25. The Gregorian calendar of 1582 eventually brought it back. England and the American colonies kept March 25 until 1752. So the midnight countdown celebrates when Roman officials started work. Follow DAAS Facts for the history hiding inside everyday dates.",
+  "scenes": [
+    {
+      "text": "153 BC: the year starts Jan 1",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Before 153 BC: year starts in March",
+          "153 BC: official year starts January 1"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "September = seventh month",
+      "visual_intent": "the clue",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "September",
+          "points": [
+            "seventh month"
+          ]
+        },
+        "right": {
+          "title": "December",
+          "points": [
+            "tenth month"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Consuls moved to January 1",
+      "visual_intent": "the reason",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Consuls took office in March",
+          "New law, 153 BC",
+          "Terms begin January 1"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "46 BC: Caesar's 365-day calendar",
+      "visual_intent": "the reform",
+      "visual": {
+        "kind": "number",
+        "value": "365",
+        "label": "days in Julius Caesar's calendar, 46 BC"
+      }
+    },
+    {
+      "text": "Janus: god of beginnings",
+      "visual_intent": "the name",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Janus",
+          "points": [
+            "god of beginnings"
+          ]
+        },
+        "right": {
+          "title": "Two faces",
+          "points": [
+            "one looks back, one ahead"
+          ]
+        }
+      }
+    },
+    {
+      "text": "New Year moved, then returned",
+      "visual_intent": "the detour",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Medieval Europe: December 25 or March 25",
+          "1582: Gregorian calendar",
+          "1752: England and the American colonies"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Midnight honors Rome's officials",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "153 BC: consuls start January 1",
+          "46 BC: Caesar keeps it",
+          "1752: England follows"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.history.com/articles/new-year-march-ancient-rome",
+      "title": "History.com: Why the New Year once started in March in ancient Rome",
+      "supports": "Ancient Romans celebrated the start of the year in March for centuries. Their terms began in March. In 153 B.C., a new law was put in place for the officials' tenures to begin on January 1. It is very much an administrative choice. The idea is to give them two extra months, January and February, to get organized. September and December meant seventh month and 10th month, respectively. In 46 B.C. Julius Caesar reformed the calendar; the new 365-day Julian calendar still decreed that their terms would begin on January 1. January was named after Janus, the god of beginnings and transitions. Some used December 25 as the new year, while others used March 25. The introduction of the Gregorian calendar in 1582 eventually led New Year's to return to January 1.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://penelope.uchicago.edu/encyclopaedia_Romana/calendar/consuls.html",
+      "title": "Encyclopaedia Romana (University of Chicago): the consular year",
+      "supports": "From 222 BC they assumed office on March 15 (the Ides of March). In 153 BC, however, consuls began to assume power on January 1 (the Kalends of January). Why the consular year began on January 1 was due to the Second Celtiberian War.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why",
+      "title": "National Geographic: The new year once started in March. Here's why",
+      "supports": "The calendar year began in March (Martius), named after the Roman god Mars. Named after Janus, the god of time, transitions, and beginnings, January was an invention of the ancient Romans. Janus is typically depicted as having two faces. Only with Gregory's 1582 reform did January 1 really stick as the beginning of the new year, for many.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.livescience.com/32913-why-does-the-new-year-start-on-january-1st.html",
+      "title": "Live Science: Why does the new year start on January 1st?",
+      "supports": "That was the day that the two consuls, the highest elected political officials in Rome, took office. Caesar created the Julian calendar in 46 B.C. The holiday was moved around, including Dec. 25 and March 25. This change wasn't officially implemented by England until 1752. Up until then, England and the American colonies had celebrated the new year on March 25.",
+      "retrieved_on": "2026-12-24"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is New Year on January 1"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch57-fac-20261224-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-24 (batch 57, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Facts seasonal (New Year's Eve in 7 days; Facts pattern: an everyday question, a counterintuitive mechanism): Facts has covered the ball drop and the 1582 skipped days but never why the year starts on January 1; most New Year origin videos credit Caesar alone and skip the 153 BC consular law and the March clue in September-December.",
+    "hook": "In 153 BC, Rome began its official year on January 1.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '153 BC: the year starts Jan 1'",
+    "cta": "Follow DAAS Facts for the history hiding inside everyday dates.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-24 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (153 BC) with a number title on a seasonal history question holds Facts viewers as well as science explainers.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-24): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

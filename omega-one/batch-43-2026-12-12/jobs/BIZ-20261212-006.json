@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261212-006",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Section 179 Deduction: Is Buying Equipment by Dec 31 Enough?",
+  "title_candidates": [
+    "Section 179 Deduction: Is Buying Equipment by Dec 31 Enough?",
+    "Section 179 and the Placed in Service Rule",
+    "Section 179 Deduction Rules for Year End Equipment"
+  ],
+  "description": "Section 179 deduction for 2026: up to $2,560,000, with the phase-out starting at $4,090,000, but only for equipment placed in service during the tax year, not just bought by December 31. Business income and over-50% business use limits too. Sources: Block Advisors; Warren Averett; CPA Practice Advisor. Question for you: is your year-end equipment already installed?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Section179",
+    "#SmallBusinessTaxes",
+    "#Shorts"
+  ],
+  "tags": [
+    "section 179 deduction",
+    "section 179 2026",
+    "placed in service",
+    "equipment tax deduction",
+    "bonus depreciation"
+  ],
+  "script": "Buying equipment before December 31 isn't enough for a Section 179 deduction. The property must be placed in service during the tax year, not simply purchased. For 2026, the maximum Section 179 deduction is $2,560,000, and the phase-out begins at $4,090,000 of equipment purchases. Those limits trace to the One Big Beautiful Bill, which doubled the cap to $2.5 million with a $4 million threshold, adjusted for inflation. Two more limits apply. The deduction can't exceed your taxable income from an active business. And business use must be more than 50%; at 50% or less, the write-off isn't allowed. Separately, 100% bonus depreciation returned for property acquired and placed in service after January 19, 2025. Is your new machine actually set up and running yet? Follow DAAS Business for year-end tax rules.",
+  "scenes": [
+    {
+      "text": "Buying isn't enough for Section 179",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Purchased",
+          "points": [
+            "not enough"
+          ]
+        },
+        "right": {
+          "title": "Placed in service",
+          "points": [
+            "qualifies"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Placed in service this tax year",
+      "visual_intent": "rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Buy",
+          "Install and use",
+          "Deduct"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "2026 limit: $2,560,000",
+      "visual_intent": "limit",
+      "visual": {
+        "kind": "bars",
+        "title": "Section 179, 2026",
+        "items": [
+          [
+            "Maximum deduction ($M)",
+            2.56
+          ],
+          [
+            "Phase-out starts ($M)",
+            4.09
+          ]
+        ],
+        "unit": "$M",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Doubled by the 2025 law",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "bars",
+        "title": "Section 179 cap ($M)",
+        "items": [
+          [
+            "After the law",
+            2.5
+          ],
+          [
+            "Phase-out threshold",
+            4.0
+          ]
+        ],
+        "unit": "$M",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Capped by business income",
+      "visual_intent": "income",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Can't exceed taxable business income",
+          "Income from an active business"
+        ]
+      }
+    },
+    {
+      "text": "Business use over 50%",
+      "visual_intent": "use",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Over 50% business use",
+          "points": [
+            "eligible"
+          ]
+        },
+        "right": {
+          "title": "50% or less",
+          "points": [
+            "not allowed"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Set up by December 31?",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "December 31: equipment in service",
+          "Tax return: Section 179 claimed"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.blockadvisors.com/resource-center/small-business-tax-prep/section-179-expensing/",
+      "title": "Block Advisors (Mar 6, 2026): Section 179 Deduction Guide 2026: Limits, Qualifications, and Examples",
+      "supports": "The maximum deduction for 2026 (taxes filed in 2027) is $2,560,000 of expenditures; the beginning phaseout starts at $4,090,000; these amounts adjust for inflation each year; businesses must place eligible property into service, not simply purchase the property, during the tax year in question; the write-off is not allowed if business use is 50% or less; the amount of taxable income from an active trade or business limits the Section 179 tax deduction.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://warrenaverett.com/insights/one-big-beautiful-bill-section-179-expensing/",
+      "title": "Warren Averett (Jul 31, 2025): The One Big Beautiful Bill Breakdown: Section 179",
+      "supports": "The One Big Beautiful Bill doubles the maximum deduction to $2.5 million with a phase-out threshold of $4 million in equipment purchases; the increased limits apply to property placed in service in taxable years beginning after December 31, 2024; these limits will continue to be adjusted for inflation.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.cpapracticeadvisor.com/2025/10/08/2025-tax-law-improves-incentives-for-business-property-obbba/170328/",
+      "title": "CPA Practice Advisor (Oct 8, 2025): New Tax Law Improves Incentives for Business Property",
+      "supports": "The OBBBA boosts the annual Section 179 deduction limit to $2.5 million and the phase-out threshold jumps to $4 million, indexed for inflation beginning in 2026; the Section 179 deduction can't exceed a taxpayer's net taxable income from business activities; it reinstates 100% first-year bonus depreciation for qualified property acquired and placed in service after January 19, 2025.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "section 179 deduction"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-biz-20261212-006",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "December is peak 'buy equipment for the write-off' season; most Shorts say 'buy before December 31' and skip the placed-in-service rule, the 2026 limits and the 50% business-use test.",
+    "hook": "Buying equipment before December 31 isn't enough for a Section 179 deduction.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Buying isn't enough for Section 179'",
+    "cta": "Follow DAAS Business for year-end tax rules.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a question title tests whether correcting a common year-end belief lifts stayed-to-watch on Business.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 76.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

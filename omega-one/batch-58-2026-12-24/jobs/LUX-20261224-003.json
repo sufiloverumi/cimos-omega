@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261224-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Is Your Manuka Honey Real? New Zealand's Five-Marker Test",
+  "title_candidates": [
+    "Is Your Manuka Honey Real? New Zealand's Five-Marker Test",
+    "Manuka Honey Isn't Manuka Until It Passes Five Markers",
+    "Manuka Honey Test: Four Nectar Chemicals and One DNA Marker",
+    "Monofloral vs Multifloral Manuka Honey: The Lab Line"
+  ],
+  "description": "Manuka honey from New Zealand isn't manuka for export until it passes five markers: four chemicals from nectar and one DNA marker from manuka pollen, tested by an MPI-recognised lab. New Zealand's Ministry for Primary Industries finalised the science definition in December 2017. Fail one marker and it's not manuka; monofloral needs at least 400 mg/kg of 3-phenyllactic acid, multifloral 20 to under 400. MPI raised one chemical's level to make blending harder, and built the definition from over 800 honey samples and over 700 plants. Sources: Ministry for Primary Industries (manuka honey page; science definition, July 2018; April 2017 release). Question for you: do you check for monofloral or multifloral on the jar?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#ManukaHoney",
+    "#NewZealand",
+    "#Shorts"
+  ],
+  "tags": [
+    "manuka honey",
+    "is manuka honey real",
+    "manuka honey test",
+    "monofloral vs multifloral manuka",
+    "MPI manuka definition",
+    "why manuka honey is expensive",
+    "food labels explained"
+  ],
+  "script": "In New Zealand, honey isn't manuka for export until it passes five lab markers. In December 2017, the Ministry for Primary Industries finalised a science definition: four chemicals from nectar and one DNA marker from manuka pollen. All honey labelled manuka for export must be tested by an MPI-recognised laboratory. Miss even one marker, and it is not manuka honey. The monofloral label needs at least 400 milligrams per kilogram of a chemical called 3-phenyllactic acid. Multifloral manuka sits between 20 and 400. MPI also raised one chemical's required level, which it says makes blending in other honey harder. Building the definition took over 800 honey samples and over 700 plants. MPI's stated reason: keeping the premium prices New Zealand's bee products earn overseas. Follow DAAS Luxury for the science behind premium food labels.",
+  "scenes": [
+    {
+      "text": "Five markers or not manuka",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "4 chemicals from nectar",
+          "1 DNA marker from manuka pollen"
+        ]
+      }
+    },
+    {
+      "text": "December 2017: the definition",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "April 2017: MPI consultation opens",
+          "December 2017: science definition finalised"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Tested before export",
+      "visual_intent": "the process",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Honey labelled manuka",
+          "MPI-recognised lab",
+          "Chemical test + DNA test",
+          "Export"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Miss one, not manuka",
+      "visual_intent": "the stakes",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Passes all 5",
+          "points": [
+            "manuka honey"
+          ]
+        },
+        "right": {
+          "title": "Fails 1 or more",
+          "points": [
+            "not manuka"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Monofloral: 400+ mg/kg",
+      "visual_intent": "the grades",
+      "visual": {
+        "kind": "bars",
+        "title": "3-phenyllactic acid, mg/kg",
+        "items": [
+          [
+            "Multifloral (from)",
+            20
+          ],
+          [
+            "Monofloral (at least)",
+            400
+          ]
+        ],
+        "unit": " mg/kg",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Harder to blend",
+      "visual_intent": "anti-blending",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Higher required level of one chemical",
+          "Blending other honey in fails"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "800+ samples, 700+ plants",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "800+ honey samples",
+          "700+ plants",
+          "Protects premium prices overseas"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mpi.govt.nz/growing-and-harvesting/honey-and-bees/manuka-honey",
+      "title": "Ministry for Primary Industries (NZ): Manuka honey",
+      "supports": "A combination of 5 attributes (4 chemicals from nectar and 1 DNA marker from manuka pollen). In December 2017, MPI finalised a robust and sophisticated scientific definition. All honey labelled as manuka for export must be tested by an MPI-recognised laboratory. Increased the required level of one of the chemicals (2'-methoxyacetophenone), making it harder to blend different types of honey with manuka honey to meet the definition. Collecting and testing over 800 honey samples and over 700 plants from 2 flowering seasons. Essential to maintain New Zealand's premium position in overseas markets; otherwise we may lose the premium prices our bee products command overseas.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.mpi.govt.nz/dmsdocument/17374/direct",
+      "title": "Ministry for Primary Industries (NZ): Manuka honey science definition (July 2018)",
+      "supports": "Monofloral manuka honey: 3-phenyllactic acid at a level greater than or equal to 400 mg/kg; 2'-methoxyacetophenone greater than or equal to 5 mg/kg. Multifloral manuka honey: 3-phenyllactic acid at a level greater than or equal to 20 mg/kg but less than 400 mg/kg. If the honey fails to meet 1 or more of the attributes, it is non-manuka. Two laboratory tests: chemical and DNA.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.mpi.govt.nz/news-and-resources/media-releases/mpi-begins-consultation-on-science-based-definition-for-manuka-honey-and-new-export-requirements/",
+      "title": "Ministry for Primary Industries (NZ), 11 April 2017: consultation on a science-based definition for manuka honey",
+      "supports": "Consultation starts on Tuesday 11 April 2017. Questions have been raised in overseas markets about the authenticity of some honey.",
+      "retrieved_on": "2026-12-24"
+    }
+  ],
+  "seo": {
+    "primary_query": "manuka honey"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch58-lux-20261224-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-24 (batch 58, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury pattern (one object, why it costs what it does; honey is a common holiday food gift): Luxury has never covered honey; most manuka videos repeat UMF or MGO marketing numbers and skip the government's five-marker export test and the monofloral 400 mg/kg line.",
+    "hook": "In New Zealand, honey isn't manuka for export until it passes five lab markers.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Five markers or not manuka'",
+    "cta": "Follow DAAS Luxury for the science behind premium food labels.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-24 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook (isn't manuka) with a question title tests whether Luxury viewers respond to authenticity framing as well as to price framing.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-24): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

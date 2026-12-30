@@ -261,12 +261,16 @@ def auto_candidates(production: dict, open_request_cids: set[str], active_policy
     """Rendered, not released, not already decided by the editorial policy, and not inside an open human request.
 
     Exception: a SAMPLE_PRE_RELEASE hold recorded under a different policy version than the active one is evaluated
-    again (a random sample hold is a policy artefact, not a finding). ESCALATE decisions are never re-evaluated."""
+    again (a random sample hold is a policy artefact, not a finding).
+    An ESCALATE decision is final for the render it was made about. A newer render of the same content id is different
+    bytes ("fix and re-render"), so it gets its own review, under the same policy and gates."""
+    from .render_request import rendered_after
     if active_policy is None:
         from . import editorial_policy as ep
         active_policy = ep.load_policy().get("version")
     ed = production.get("editorial") or {}
-    decided = {c for c, e in ed.items() if not (e.get("decision") == "SAMPLE_PRE_RELEASE" and e.get("policy") != active_policy)}
+    decided = {c for c, e in ed.items() if not (e.get("decision") == "SAMPLE_PRE_RELEASE" and e.get("policy") != active_policy)
+               and not (e.get("decision") == "ESCALATE" and rendered_after(production, c, e.get("at")))}
     done = set(production.get("released") or {}) | decided | open_request_cids
     return [{"content_id": c, "run_id": str(r["run_id"]), "artifact": artifact_name(c, r), "media_sha256": r["media_sha256"]}
             for c, r in sorted(production.get("produced", {}).items()) if c not in done and r.get("media_sha256") and r.get("run_id")]
@@ -331,10 +335,25 @@ def delivered_record(production: dict, cid: str) -> dict:
             "delivery": {"media_url": r["media_url"], "verified_sha256": r["verified_sha256"]}}
 
 
+def day_slots(registry: dict, channel_key: str, due) -> set[str]:
+    """Every registry slot (ISO UTC) on the same local calendar day as `due`."""
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo
+    c = next(c for c in registry["channels"] if c["channel_key"] == channel_key)
+    tz = ZoneInfo(registry["timezone"])
+    d = due.astimezone(tz).date()
+    out = set()
+    for s in c["slots_local"]:
+        h, m = map(int, s.split(":"))
+        out.add(bp.iso(_dt(d.year, d.month, d.day, h, m, tzinfo=tz).astimezone(bp.UTC)))
+    return out
+
+
 def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.Deps, save: Callable[[dict], None],
                      channels: list[dict], *, execute: bool) -> list[dict]:
     """FIFO (delivered_at) over approved+delivered videos with no live publish item. One channel's problem never blocks
     another: per-item outcomes are returned; unknown capacity is never treated as free."""
+    from .omega_direct import certified                              # here, not at the top: omega_direct uses this route's helpers
     out, blocked = [], set()
     deps.channels = channels                                         # destination verification uses the same discovery
     live = {i["content_id"] for i in publish.get("items", {}).values() if i.get("state") != pl.RELEASED}
@@ -343,16 +362,32 @@ def schedule_pending(production: dict, publish: dict, registry: dict, deps: bp.D
     occ: dict[str, set[str]] = {}
     for cid, r in todo:
         key = r["channel_key"]
+        if key in bp.PUBLISHING_HOLDS:
+            out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_ON_HOLD"})
+            continue
+        if certified(publish, key):                                  # one route per channel: direct uploads are proven there
+            out.append({"content_id": cid, "status": "SKIPPED_DIRECT_ROUTE"}); continue
         if key in blocked:
             out.append({"content_id": cid, "status": "SKIPPED_CHANNEL_BLOCKED_THIS_CYCLE"}); continue
         try:
             ch_id = bp.resolve_channel_id(registry, key, channels)
             org = next(c.get("organizationId") for c in channels if c.get("id") == ch_id)
-            if bp.at_posting_limit(deps.call, ch_id):
-                out.append({"content_id": cid, "status": "SKIPPED_AT_POSTING_LIMIT"}); blocked.add(key); continue
             if key not in occ:
                 occ[key] = bp.live_occupancy(deps.call, org, ch_id)
-            due = bp.pick_slot(registry, key, publish, occ[key], deps.now())
+            # Check the limit for the day of the slot being booked, not for today. A full day is skipped (its slots
+            # are excluded) and the next slot tried, at most 3 days ahead, so one full day never empties the queue.
+            # A slot that would put a second post in Buffer's rolling 24 h is moved by minutes or skipped (T38).
+            excluded, due, full_days = set(), None, 0
+            while full_days < 3:
+                slot = bp.pick_slot(registry, key, publish, occ[key] | excluded, deps.now())
+                cand = bp.fit_rolling_limit(slot, bp.channel_dues(publish, key, occ[key]))
+                if cand is None:
+                    excluded.add(bp.iso(slot)); continue
+                if not bp.at_posting_limit(deps.call, ch_id, cand):
+                    due = cand; break
+                excluded |= day_slots(registry, key, cand); full_days += 1
+            if due is None:
+                out.append({"content_id": cid, "status": "SKIPPED_AT_POSTING_LIMIT"}); blocked.add(key); continue
         except bp.CapacityUnknown as e:
             out.append({"content_id": cid, "status": "CAPACITY_UNKNOWN", "reason": str(e)}); blocked.add(key); continue
         except Exception as e:                                       # noqa: BLE001 (isolate the channel, keep going)
@@ -459,6 +494,14 @@ def main(argv=None) -> int:
         save(pub)
     deps = bp._live_deps()
     report = {"retired_duplicates": retired, "reconcile": bp.reconcile_scheduled(pub, deps, save)}
+    try:                                                             # read-only YouTube-side verification fallback
+        feed = _load(str(Path(a.publish).parent / "analytics.json"), {})
+        titles = {c: r.get("title", "") for c, r in (prod.get("released") or {}).items() if isinstance(r, dict)}
+        report["feed_verification"] = bp.confirm_from_public_feed(pub, feed, titles)
+        if report["feed_verification"]["confirmed"]:
+            save(pub)
+    except Exception as e:                                           # noqa: BLE001 - never blocks the cycle
+        report["feed_verification"] = {"error": bp.redact_error(e)}
     approved = set(prod.get("released") or {}) | {c for c, e in (prod.get("editorial") or {}).items() if e.get("decision") == "AUTO_PASS"}
     report["retired_legacy"] = pl.retire_legacy_drafts(pub, datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                                        set(report["reconcile"].get("still_pending", [])), approved)
@@ -467,11 +510,26 @@ def main(argv=None) -> int:
     try:
         channels = bp.discover_channels_with_org(deps.call)
     except Exception as e:                                           # noqa: BLE001
-        report["schedule"] = [{"status": "CAPACITY_UNKNOWN", "reason": f"CHANNEL_DISCOVERY_FAILED {type(e).__name__}"}]
+        report["schedule"] = [{"status": "CAPACITY_UNKNOWN", "reason": f"CHANNEL_DISCOVERY_FAILED {bp.redact_error(e)}"}]
+        report["buffer_requests"] = buffer_request_count(deps)
         print(json.dumps(report, indent=2)); return 0
+    key_errors = getattr(getattr(deps.call, "__self__", None), "key_errors", None)
+    if key_errors:
+        report["buffer_key_errors"] = key_errors                     # partial discovery: surfaced, never hidden
     report["schedule"] = schedule_pending(prod, pub, reg, deps, save, channels, execute=a.execute)
+    report["buffer_requests"] = buffer_request_count(deps)           # T36: measured requests per key slot this cycle
     print(json.dumps(report, indent=2))
     return 0
+
+
+def buffer_request_count(deps) -> dict:
+    """Requests sent per Buffer key slot this cycle (counts only, never key material)."""
+    m = getattr(deps.call, "__self__", None)
+    req = getattr(m, "requests", None)
+    if not isinstance(req, dict):
+        return {}
+    return {"total": sum(req.values()), "by_key_slot": {str(k): v for k, v in sorted(req.items())},
+            "rate_limited_key_slots": sorted(m.keys.index(k) + 1 for k in getattr(m, "rate_limited", set()) if k in m.keys)}
 
 
 if __name__ == "__main__":

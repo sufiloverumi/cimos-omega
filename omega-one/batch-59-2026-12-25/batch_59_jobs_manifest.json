@@ -1,0 +1,44 @@
+{
+  "batch": "daas_batch_59X",
+  "created": "2026-12-25",
+  "source_manifest": "original Claude scripts in omega-one/batch-59-2026-12-25/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "FAC-20261225-001",
+      "draft_id": "claude-batch59-fac-20261225-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "New Year Takes 25 Hours: Kiritimati Celebrates First",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "1110c4b1abf801091001ad4dfea52fc0a96766c7cfdb147ab942ec76c5dc01b0",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20261225-001",
+      "draft_id": "claude-batch59-lux-20261225-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Prosecco vs Glera: The 2009 Grape Name Switch",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "a891494d2a4a8d2358c0ef53acff554d15668265501404a3a2627318b08e69a0",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20261225-001",
+      "draft_id": "claude-batch59-tec-20261225-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Robot Toy App Penalty: Kids' Location Shared, FTC Says",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "328f173085ed1cfe8c140a340f321dc3ceab5dc61a8ca359d67fac8466da5e80",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

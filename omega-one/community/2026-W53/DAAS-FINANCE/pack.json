@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "channel_key": "DAAS-FINANCE",
+ "week": "2026-W53",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "FIN-P-2026W53-01",
+   "day": "2026-12-28",
+   "time_local": "10:00",
+   "type": "image",
+   "text": "Social Security checks rise 3.6% in 2027.\n\nSSA estimates the average retired worker's monthly benefit goes from $2,095 to $2,170 in January. That's the yearly cost-of-living adjustment, and it applies automatically.\n\nEducation only, not advice. Source: SSA.",
+   "image": {
+    "headline": "Average retirement benefit",
+    "visual": {
+     "kind": "bars",
+     "title": "Dollars a month, SSA estimate",
+     "items": [
+      [
+       "Before COLA",
+       2095
+      ],
+      [
+       "After 3.6% COLA",
+       2170
+      ]
+     ],
+     "highlight": 1
+    }
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#SocialSecurity"
+   ],
+   "computed": [
+    {
+     "expr": "2170-2095",
+     "states": 75
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+     "title": "SSA: 2027 Social Security changes (COLA fact sheet)",
+     "supports": "3.6 percent COLA for 2027; maximum taxable earnings $184,500 (2026), $192,300 (2027); quarter of coverage $1,890 (2026), $1,970 (2027); retirement earnings test under full retirement age $24,480/yr ($2,040/mo) in 2026, $25,560/yr ($2,130/mo) in 2027; maximum benefit at full retirement age $4,152/mo (2026), $4,188/mo (2027); average retired worker $2,095 before and $2,170 after the 3.6% COLA (estimated January 2027).",
+     "fetched": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W53-02",
+   "day": "2026-12-29",
+   "time_local": "10:00",
+   "type": "poll",
+   "text": "Which 2027 number should our next Short break down? Education only.",
+   "poll": {
+    "options": [
+     "The 3.6% Social Security raise",
+     "New HSA limits",
+     "The Social Security wage cap",
+     "The earnings test for early retirees"
+    ]
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#NewYear"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "FIN-P-2026W53-03",
+   "day": "2026-12-30",
+   "time_local": "10:00",
+   "type": "quiz",
+   "text": "With family HSA coverage in 2027, how much can go into the account?",
+   "quiz": {
+    "options": [
+     "$4,500",
+     "$8,550",
+     "$9,000",
+     "No limit"
+    ],
+    "correct": 2,
+    "explanation": "The 2027 limit is $9,000 for family coverage and $4,500 for self-only. The plan must be an HDHP with a deductible of at least $3,500 for a family. Education only (IRS Rev. Proc. 2026-24)."
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#HSA"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+     "title": "IRS: Revenue Procedure 2026-24 (2027 HSA amounts)",
+     "supports": "2027 HSA contribution limits: $4,500 self-only, $9,000 family; HDHP minimum annual deductible $1,750 self-only or $3,500 family; out-of-pocket maximum $8,700 self-only or $17,400 family.",
+     "fetched": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W53-04",
+   "day": "2026-12-31",
+   "time_local": "10:00",
+   "type": "promo",
+   "text": "At 70 and a half, you can give up to $111,000 from an IRA straight to charity.\n\nThe full answer in under a minute: QCD Limit 2026: Give Up to $111,000 From Your IRA",
+   "video_id": "yj8TIXKFU1w",
+   "hashtags": [
+    "#DAASfinance"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
+     "title": "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living",
+     "supports": "The aggregate qualified charitable distribution limit under section 408(d)(8)(A) is increased from $108,000 to $111,000; the one-time split-interest election amount under section 408(d)(8)(F) is increased from $54,000 to $55,000."
+    },
+    {
+     "url": "https://www.irs.gov/newsroom/seniors-can-reduce-their-tax-burden-by-donating-to-charity-through-their-ira",
+     "title": "IRS Tax Tip 2022-171 (historical content): Seniors can reduce their tax burden by donating to charity through their IRA",
+     "supports": "A QCD is a nontaxable distribution made directly by the trustee of an IRA to organizations that are eligible to receive tax-deductible contributions; taxpayers who make a QCD must be at least 70 1/2 (70 and a half) years old on the day of the distribution; a QCD will count toward a required minimum distribution; QCDs cannot come from SEP or SIMPLE IRAs; the taxpayer must have an acknowledgement of the contribution. (Its dollar limit is outdated; the 2026 limit is taken from Notice 2025-67.)"
+    },
+    {
+     "url": "https://www.everycrsreport.com/files/2026-01-15_IF11377_61619926ac55e159b5cbc639d4891481a4c4f0a1.html",
+     "title": "Congressional Research Service IF11377 (updated January 15, 2026): Qualified Charitable Distributions from IRAs",
+     "supports": "In 2026, the maximum QCD is $111,000 (increased from $108,000 in 2025); the individual must be 70 1/2 (70 and a half) or older; QCDs count toward an individual's RMD; one-time split-interest limit $55,000 for charitable gift annuities and charitable remainder trusts; QCDs cannot be made from ongoing SEP or SIMPLE IRAs."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yj8TIXKFU1w",
+     "title": "our own Short",
+     "supports": ""
+    }
+   ],
+   "computed": [],
+   "auto": true
+  },
+  {
+   "post_id": "FIN-P-2026W53-05",
+   "day": "2027-01-01",
+   "time_local": "10:00",
+   "type": "image",
+   "text": "Earn a high salary? Social Security tax stops after the first $192,300 of wages in 2027.\n\nThat cap was $184,500 in 2026. Earnings above it aren't taxed for Social Security, while Medicare tax has no limit.\n\nEducation only, not advice. Source: SSA.",
+   "image": {
+    "headline": "Social Security wage cap",
+    "visual": {
+     "kind": "bars",
+     "title": "Maximum taxable earnings, dollars",
+     "items": [
+      [
+       "2026",
+       184500
+      ],
+      [
+       "2027",
+       192300
+      ]
+     ],
+     "highlight": 1
+    }
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#Payroll"
+   ],
+   "computed": [
+    {
+     "expr": "192300-184500",
+     "states": 7800
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+     "title": "SSA: 2027 Social Security changes (COLA fact sheet)",
+     "supports": "3.6 percent COLA for 2027; maximum taxable earnings $184,500 (2026), $192,300 (2027); quarter of coverage $1,890 (2026), $1,970 (2027); retirement earnings test under full retirement age $24,480/yr ($2,040/mo) in 2026, $25,560/yr ($2,130/mo) in 2027; maximum benefit at full retirement age $4,152/mo (2026), $4,188/mo (2027); average retired worker $2,095 before and $2,170 after the 3.6% COLA (estimated January 2027).",
+     "fetched": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W53-06",
+   "day": "2027-01-02",
+   "time_local": "10:00",
+   "type": "text",
+   "text": "2026 is over, but your 2026 IRA contribution window isn't.\n\nYou can still contribute for tax year 2026 until April 15, 2027, and a tax filing extension doesn't move that date. When you contribute in early 2027, tell the provider which year it's for.\n\nEducation only, not advice. Source: Vanguard.\n\nWe cover one money deadline at a time; subscribe if you want the next one early.",
+   "hashtags": [
+    "#DAASFinance",
+    "#IRA"
+   ],
+   "sources": [
+    {
+     "url": "https://investor.vanguard.com/investor-resources-education/article/ira-contribution-deadlines",
+     "title": "Vanguard: IRA contribution deadlines",
+     "supports": "If you choose to wait to contribute, the deadline is April 15, 2027 (for 2026 contributions); a filing extension does not extend the IRA contribution deadline.",
+     "fetched": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "post_id": "FIN-P-2026W53-07",
+   "day": "2027-01-03",
+   "time_local": "10:00",
+   "type": "quiz",
+   "text": "Claiming Social Security before full retirement age and still working in 2027. When does the earnings test start withholding?",
+   "quiz": {
+    "options": [
+     "Above $19,000 a year",
+     "Above $25,560 a year",
+     "Above $67,920 a year",
+     "It never applies"
+    ],
+    "correct": 1,
+    "explanation": "In 2027 the limit is $25,560 a year ($2,130 a month) for people under full retirement age all year, up from $24,480. A higher limit applies in the year you reach full retirement age. Education only (SSA)."
+   },
+   "hashtags": [
+    "#DAASFinance",
+    "#Retirement"
+   ],
+   "sources": [
+    {
+     "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+     "title": "SSA: 2027 Social Security changes (COLA fact sheet)",
+     "supports": "3.6 percent COLA for 2027; maximum taxable earnings $184,500 (2026), $192,300 (2027); quarter of coverage $1,890 (2026), $1,970 (2027); retirement earnings test under full retirement age $24,480/yr ($2,040/mo) in 2026, $25,560/yr ($2,130/mo) in 2027; maximum benefit at full retirement age $4,152/mo (2026), $4,188/mo (2027); average retired worker $2,095 before and $2,170 after the 3.6% COLA (estimated January 2027). Year reaching full retirement age: $67,920/yr in 2027.",
+     "fetched": "2026-12-24"
+    }
+   ]
+  }
+ ]
+}

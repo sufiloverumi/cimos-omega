@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261223-004",
+  "channel_key": "DAAS-TECH",
+  "title": "eSIM Explained: Why the US iPhone 14 Has No SIM Tray",
+  "title_candidates": [
+    "eSIM Explained: Why the US iPhone 14 Has No SIM Tray",
+    "eSIM vs SIM Card: What Changed With the iPhone 14",
+    "What Is an eSIM? The SIM Chip Inside Your Phone",
+    "eSIM: How a Carrier Plan Downloads to Your Phone"
+  ],
+  "description": "eSIM explained: every iPhone 14 sold in the US has no SIM card tray (announced September 7, 2022). An eSIM is soldered into the device (eUICC), and your carrier's profile arrives over the air through GSMA remote SIM provisioning; you can add a plan by scanning your carrier's QR code. Unwrapping a new phone this week? Sources: MacRumors (2022); STMicroelectronics ST4SIM; GSMA. Question for you: have you switched to an eSIM yet, or do you still use a SIM card?",
+  "hashtags": [
+    "#DAASTech",
+    "#eSIM",
+    "#iPhone",
+    "#Shorts"
+  ],
+  "tags": [
+    "eSIM",
+    "eSIM explained",
+    "what is an eSIM",
+    "iPhone 14 no SIM tray",
+    "eUICC",
+    "remote SIM provisioning",
+    "eSIM QR code"
+  ],
+  "script": "Every iPhone 14 sold in the US has no SIM card tray. Apple announced it on September 7, 2022; outside the US, iPhone 14 models kept the tray, for now. Instead, they use an eSIM. A SIM is what authenticates your device on a carrier's network. Unlike a traditional SIM card, an eSIM, also called eUICC, is soldered directly into the device. Your carrier's profile arrives over the air, through remote SIM provisioning, defined by the GSMA. To add a plan, scan your carrier's QR code, and the profile downloads. The GSMA calls eSIM the only globally backed remote SIM specification for consumer devices. So with no tray on a US iPhone 14, the SIM card is now a chip inside the phone. Follow DAAS Tech for how everyday tech actually works, one mechanism at a time.",
+  "scenes": [
+    {
+      "text": "No SIM tray in US",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "US iPhone 14",
+          "points": [
+            "no SIM card tray"
+          ]
+        },
+        "right": {
+          "title": "Outside the US",
+          "points": [
+            "tray kept, for now"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Announced Sept 7, 2022",
+      "visual_intent": "the date",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sept 7, 2022: Apple announces",
+          "iPhone 14 (US): eSIM only"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A SIM authenticates you",
+      "visual_intent": "what a SIM does",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Your device",
+          "SIM identity",
+          "Carrier network"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Soldered in: the eUICC",
+      "visual_intent": "the hardware",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "SIM card",
+          "points": [
+            "removable"
+          ]
+        },
+        "right": {
+          "title": "eSIM (eUICC)",
+          "points": [
+            "soldered into the device"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Profile arrives over the air",
+      "visual_intent": "the mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Carrier",
+          "Remote SIM provisioning (GSMA)",
+          "eSIM profile"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Scan a QR code",
+      "visual_intent": "how to add",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Carrier QR code",
+          "Scan",
+          "Profile downloads"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "The SIM is now a chip",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No tray on a US iPhone 14",
+          "SIM is a chip inside",
+          "Your plan downloads"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.macrumors.com/2022/09/07/iphone-14-models-no-sim-card-tray-us/",
+      "title": "MacRumors (September 7, 2022): iPhone 14 models sold in the U.S. have no SIM card tray",
+      "supports": "Apple today announced that all iPhone 14 models sold in the U.S. do not have a built-in SIM card tray (iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max). An eSIM is a digital SIM that allows users to activate a cellular plan without having to use a physical nano-SIM card. iPhone 14 models will remain available with a SIM card tray outside of the U.S. for now.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.st.com/content/st_com/en/ecosystems/st4sim-cellular-connectivity/back-to-basics.html",
+      "title": "STMicroelectronics ST4SIM: What is an eSIM?",
+      "supports": "A SIM (subscriber identity module) is essential to authenticate a device within a telecom operator's network. Unlike traditional SIMs, eSIMs are soldered directly into the device. This led to the development of the embedded SIM (eSIM), also known as eUICC. Remote SIM provisioning (RSP) is an over-the-air protocol defined by GSMA. To download a new eSIM profile from their mobile network operator (MNO), users only need to scan the QR code.",
+      "retrieved_on": "2026-12-23"
+    },
+    {
+      "url": "https://www.gsma.com/esim/about/",
+      "title": "GSMA: About eSIM",
+      "supports": "eSIM is the only globally-backed remote SIM specification for consumer devices. Remote provisioning means much smaller devices can be supported.",
+      "retrieved_on": "2026-12-23"
+    }
+  ],
+  "seo": {
+    "primary_query": "eSIM"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch56-tec-20261223-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-23 (batch 56, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Tech backlog item eSIM (GROWTH_MODE section 7; seasonal: new phones unwrapped Dec 25): Tech has covered SIM-swap scams but never what an eSIM physically is; most eSIM videos are setup walk-throughs that skip the soldered eUICC chip and the over-the-air provisioning mechanism (Tech pattern: one mechanism).",
+    "hook": "Every iPhone 14 sold in the US has no SIM card tray.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'No SIM tray in US'",
+    "cta": "Follow DAAS Tech for how everyday tech actually works, one mechanism at a time.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-23 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A one-mechanism Tech explainer with a number-and-payoff title and a loop ending lifts stayed-to-watch versus scam alerts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-23): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

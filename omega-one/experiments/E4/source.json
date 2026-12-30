@@ -1703,6 +1703,284 @@
       ],
       "rationale": "Engagement-ring and jewelry gift peak in December; competitor shorts confuse carat with size and skip the magic-size price jump. E4 short-format pilot wave 2.",
       "hypothesis": "A precise number reveal plus a buying insight in under 45 s keeps more viewers to the payoff."
+    },
+    {
+      "content_id": "FAC-20261222-101",
+      "channel_key": "DAAS-FACTS",
+      "created": "2026-12-22",
+      "title": "Why Blue Fireworks Are the Hardest Color to Make",
+      "script": "Blue is the hardest firework color to make, and heat is the reason. Each color comes from a hot metal. Strontium burns red. Barium burns green. Sodium burns yellow. Mix strontium with copper and you get purple. Copper alone makes blue, and copper is fussy. The gas has to get very hot to glow. Overheat it, and the blue washes out to white. So this New Year's Eve, look for a deep blue burst, because that is the hardest one to make. Follow DAAS Facts for the science behind the show.",
+      "scenes": [
+        {
+          "text": "Blue is the hardest firework color",
+          "visual_intent": "hook",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Red",
+              "Green",
+              "Blue: the hard one"
+            ]
+          }
+        },
+        {
+          "text": "Each color comes from a metal",
+          "visual_intent": "mechanism",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Metal salt",
+              "Heat",
+              "Colored light"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Red, green and yellow",
+          "visual_intent": "metals",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Strontium: red",
+              "Barium: green",
+              "Sodium: yellow"
+            ]
+          }
+        },
+        {
+          "text": "Purple is a mix",
+          "visual_intent": "mixing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Strontium",
+              "+ copper",
+              "Purple"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Copper makes blue",
+          "visual_intent": "blue",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Right heat",
+              "points": [
+                "deep blue"
+              ]
+            },
+            "right": {
+              "title": "Too hot",
+              "points": [
+                "washes out to white"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Too much heat turns it white",
+          "visual_intent": "failure",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Copper gas",
+              "Overheated",
+              "Fades to white"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Look for the deep blue one",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Copper makes blue",
+              "Too hot turns white",
+              "Deep blue takes skill"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pbs.org/wgbh/nova/article/fireworks-chemistry-colors",
+          "title": "PBS NOVA: The science of fireworks",
+          "supports": "Strontium and lithium make deep reds; sodium yellow; barium green; blue comes from a copper gas that burns at very high temperature; overheating washes the color out, turning blue to white; a vivid blue firework is an aerial feat of chemistry."
+        },
+        {
+          "url": "https://www.usgs.gov/media/images/what-minerals-produce-colors-fireworks",
+          "title": "USGS: What minerals produce the colors in fireworks",
+          "supports": "Red: strontium; yellow: sodium; green: barium; blue: copper; purple: strontium and copper."
+        },
+        {
+          "url": "https://theworld.org/stories/2019/07/03/red-white-rarely-blue-science-fireworks-colors-explained",
+          "title": "The World: Red, white but rarely blue, by chemist Paul E. Smith (Purdue; Pyrotechnics Guild International)",
+          "supports": "Blue is the most difficult firework color to produce, says pyrotechnic chemist Paul E. Smith; copper gives the blue flame; the flame's temperature shifts the color seen."
+        }
+      ],
+      "primary_query": "blue fireworks",
+      "hashtags": [
+        "#DAASFacts",
+        "#Science",
+        "#Fireworks",
+        "#NewYearsEve"
+      ],
+      "tags": [
+        "blue fireworks",
+        "why are blue fireworks rare",
+        "firework colors",
+        "firework chemistry",
+        "new years eve"
+      ],
+      "description": "Blue fireworks are the hardest color to make: copper gives the blue, but too much heat washes it out to white. Strontium makes red, barium green, sodium yellow. Sources: PBS NOVA; USGS; The World. Question for you: which firework color is your favorite?",
+      "factors": [
+        18,
+        17,
+        16,
+        14,
+        18,
+        14,
+        17
+      ],
+      "rationale": "Seasonal: New Year's Eve fireworks; most explainers list the metals and skip why blue fails. E4 short-format wave 3, opening on the answer.",
+      "hypothesis": "A surprising claim answered in the first sentence, on a seasonal topic, holds viewers past the halfway point in the short format."
+    },
+    {
+      "content_id": "LUX-20261222-101",
+      "channel_key": "DAAS-LUXURY",
+      "created": "2026-12-22",
+      "title": "Champagne Cork Speed: Up to 50 MPH if It's Warm",
+      "script": "A champagne cork can leave the bottle at fifty miles per hour. That can shatter glass, eye doctors warn. The bottle can hold ninety pounds per square inch, more than a typical car tire. Warmth makes it worse, because pressure climbs with temperature. So chill it to forty five degrees Fahrenheit or colder, and never shake it. Point it away from people. Cover the top with a towel, hold the cork, and twist the bottle, not the cork. Do it right, and that fifty mile per hour cork never flies. Follow DAAS Luxury before your New Year's toast.",
+      "scenes": [
+        {
+          "text": "A cork can hit 50 mph",
+          "visual_intent": "hook",
+          "visual": {
+            "kind": "number",
+            "value": "50 mph",
+            "label": "top champagne cork speed"
+          }
+        },
+        {
+          "text": "Fast enough to shatter glass",
+          "visual_intent": "stake",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Warm bottle",
+              "Cork flies",
+              "Glass shatters"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "90 psi beats a car tire",
+          "visual_intent": "pressure",
+          "visual": {
+            "kind": "number",
+            "value": "90 psi",
+            "label": "pressure a bottle can hold"
+          }
+        },
+        {
+          "text": "Warmth raises the pressure",
+          "visual_intent": "cause",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Warmer wine",
+              "More pressure",
+              "Faster cork"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Chill to 45 F or colder",
+          "visual_intent": "fix",
+          "visual": {
+            "kind": "number",
+            "value": "45 F",
+            "label": "or colder before opening"
+          }
+        },
+        {
+          "text": "Open it like this",
+          "visual_intent": "steps",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Point it away",
+              "Towel over the top",
+              "Hold the cork",
+              "Twist the bottle"
+            ]
+          }
+        },
+        {
+          "text": "Cold bottle, quiet cork",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Warm and shaken",
+              "points": [
+                "cork can hit 50 mph"
+              ]
+            },
+            "right": {
+              "title": "Cold and still",
+              "points": [
+                "cork stays in hand"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aao.org/newsroom/news-releases/detail/ophthalmologists-warn-flying-champagne-corks-cause",
+          "title": "American Academy of Ophthalmology: Uncork with Care during Holiday Celebrations",
+          "supports": "Champagne bottles contain pressure as high as 90 (ninety) pounds per square inch, more than a typical car tire; a cork can launch at 50 mph (fifty miles per hour), fast enough to shatter glass; chill to 45 (forty five) degrees Fahrenheit or colder; do not shake; point the bottle away from yourself and bystanders; towel over the top; grasp the cork and twist the bottle."
+        },
+        {
+          "url": "https://www.nbcnews.com/science/cosmic-log/science-champagne-bubbles-again-new-years-eve-flna1c7782230",
+          "title": "NBC News: The science of champagne bubbles",
+          "supports": "CO2 pressure increases with temperature, so warmer wine makes a bigger pop; a popped cork can travel as fast as 50 mph (fifty miles per hour)."
+        }
+      ],
+      "primary_query": "champagne cork speed",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Champagne",
+        "#NewYearsEve",
+        "#Shorts"
+      ],
+      "tags": [
+        "champagne cork speed",
+        "how to open champagne",
+        "champagne safety",
+        "new years eve",
+        "champagne pressure"
+      ],
+      "description": "Champagne cork speed can reach 50 mph from a warm bottle holding up to 90 psi. Chill to 45 F, cover with a towel, hold the cork and twist the bottle. Sources: American Academy of Ophthalmology; NBC News. Question for you: do you pop it loud or open it quietly?",
+      "factors": [
+        18,
+        17,
+        16,
+        14,
+        18,
+        14,
+        17
+      ],
+      "rationale": "Seasonal: New Year's Eve; combines the surprising number with the exact safe opening steps. E4 short-format wave 3, opening on the number.",
+      "hypothesis": "A number viewers can picture in the first sentence plus a practical payoff holds viewers in the short format."
     }
   ]
 }

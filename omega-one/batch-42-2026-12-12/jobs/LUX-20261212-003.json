@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261212-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Iberico Ham Labels Explained From Black to White",
+  "title_candidates": [
+    "Iberico Ham Labels Explained From Black to White",
+    "Iberico Ham Label Colors and What Each One Means",
+    "How to Read the Label on Spanish Iberico Ham"
+  ],
+  "description": "Iberico ham label colors: under Spain's Royal Decree 4/2014, black means 100% Ibérico acorn-fed, red means acorn-fed but not pure breed, green means countryside-raised on grass and feed, and white means feedlot-raised. Pata negra is reserved for 100% Ibérico acorn-fed. Sources: Comunidad de Madrid; Spanish Ministry of Agriculture. Question for you: have you tried black-label jamón?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#JamonIberico",
+    "#LuxuryFood",
+    "#Shorts"
+  ],
+  "tags": [
+    "iberico ham label",
+    "jamon iberico black label",
+    "pata negra",
+    "iberico de bellota",
+    "spanish ham grades"
+  ],
+  "script": "A black label means 100% Ibérico, acorn-fed ham under Spain's 2014 quality rules. Royal Decree 4/2014 gives each sale name its own label color. Black: pigs of 100% Ibérico breed, fed on acorns. Red: acorn-fed too, but not pure Ibérico. Green: raised outdoors in the countryside on grass and feed. White: raised in a feedlot on feed only. For Ibérico grades below 100%, the label must state the breed percentage, 75% or 50%, printed close to the product name. Some words are reserved, too. Pata negra, black hoof, may only be used for acorn-fed 100% Ibérico. Dehesa and montanera belong to acorn-fed products only. So before you pay a premium price, read the label color first. A black label means 100% Ibérico, acorn-fed. Follow DAAS Luxury for the rules behind premium food.",
+  "scenes": [
+    {
+      "text": "Black label: 100% Ibérico",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "100%",
+        "label": "Ibérico breed, acorn-fed: black label"
+      }
+    },
+    {
+      "text": "Royal Decree 4/2014: four colors",
+      "visual_intent": "law",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Black",
+          "Red",
+          "Green",
+          "White"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Black and red: acorn-fed",
+      "visual_intent": "acorn",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Black",
+          "points": [
+            "100% Ibérico, acorns"
+          ]
+        },
+        "right": {
+          "title": "Red",
+          "points": [
+            "acorns, not pure Ibérico"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Green and white: feed",
+      "visual_intent": "feed",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Green",
+          "points": [
+            "countryside, grass and feed"
+          ]
+        },
+        "right": {
+          "title": "White",
+          "points": [
+            "feedlot, feed only"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Breed percentage on the label",
+      "visual_intent": "percent",
+      "visual": {
+        "kind": "bars",
+        "title": "Ibérico breed share",
+        "items": [
+          [
+            "100%",
+            100
+          ],
+          [
+            "75%",
+            75
+          ],
+          [
+            "50%",
+            50
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Pata negra: reserved words",
+      "visual_intent": "words",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Pata negra: 100% Ibérico acorn-fed only",
+          "Dehesa, montanera: acorn-fed only"
+        ]
+      }
+    },
+    {
+      "text": "Read the color first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "4",
+        "label": "label colors"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.comunidad.madrid/servicios/salud/productos-ibericos",
+      "title": "Comunidad de Madrid (updated Aug 19, 2026): Productos ibéricos",
+      "supports": "Under Real Decreto 4/2014 (2014 quality standard for Ibérico meat, ham, shoulder and loin): black label, pigs 100% Ibérico breed fed on acorns; red label, pigs raised on acorns but not pure Ibérico breed; green label, pigs raised in the dehesa or countryside and fed grass and feed; white label, pigs raised in a feedlot and fed only feed; Ibérico products must state their breed percentage (75% or 50%); the term pata negra may be used exclusively for products sold as de bellota 100% ibérico; dehesa and montanera are exclusive to de bellota.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.alimentosdespana.es/images/es/D%C3%ADptico%20jam%C3%B3n%20ingles_tcm69-567677.pdf",
+      "title": "Spanish Ministry of Agriculture: Quality Standard for meat, ham, shoulder and cured loin from ibérico pigs (Royal Decree 4/2014)",
+      "supports": "100% ibérico must be part of the sale denomination; ibérico of 50% or 75% genetic purity must show this percentage figure very close to the product denomination; acorn-fed (bellota) is for animals slaughtered immediately after exclusive feeding on acorn, grass and other natural resources of the dehesa; pata negra is exclusively reserved for the acorn-fed 100% ibérico designation; dehesa or montanera are exclusively reserved for the acorn-fed designation; the label will be of a different color for each sale denomination.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "iberico ham label"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-lux-20261212-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Holiday hosting and gifting season for Spanish ham; most luxury food Shorts say 'pata negra is the best' without the label system. Ours decodes all four colors and the reserved words from official Spanish sources.",
+    "hook": "A black label means 100% Ibérico, acorn-fed ham under Spain's 2014 quality rules.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Black label: 100% Ibérico'",
+    "cta": "Follow DAAS Luxury for the rules behind premium food.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 77.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

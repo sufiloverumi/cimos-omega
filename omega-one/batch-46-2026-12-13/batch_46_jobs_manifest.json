@@ -1,0 +1,22 @@
+{
+  "batch": "daas_batch_46X",
+  "created": "2026-12-13",
+  "source_manifest": "original Claude scripts in omega-one/batch-46-2026-12-13/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "MON-20261213-002",
+      "draft_id": "claude-batch46-mon-20261213-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Debt Collector Calls: The 7-in-7 Rule Explained",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 75.7,
+      "script_sha256": "00963ea2fe70df531f20503d61158d07d96a8f350582de1e13f924e15fd2b3b7",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

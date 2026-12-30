@@ -1,0 +1,318 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 3,
+      "title": "Unpaid Toll Text? The FBI Says It's a Smishing Scam",
+      "title_candidates": [
+        "Unpaid Toll Text? The FBI Says It's a Smishing Scam",
+        "Unpaid Toll Text Scam: What the FBI Says to Do",
+        "Toll Text Scam: What the FBI Says to Check",
+        "Unpaid Toll Text Scam: Don't Tap the Link"
+      ],
+      "script": "That text saying you owe a $12.51 toll is a scam the FBI has warned about. In April 2024, the FBI's Internet Crime Complaint Center reported over 2,000 complaints from at least three states about texts claiming an unpaid toll. The sample message demanded $12.51 to avoid a $50.00 late fee, with a link pretending to be the state's toll service. Palo Alto Networks later said one group registered over 10,000 scam domains. Some texts ask you to reply Y so the link opens. Don't tap it. Check your account on the toll service's legitimate website or call its customer service number. Delete the text. If you clicked or paid, secure your accounts and dispute unfamiliar charges. Report the phone number and website to IC3. Follow DAAS Tech for the text scams to block before you tap.",
+      "scenes": [
+        {
+          "text": "$12.51 toll text: a scam",
+          "visual_intent": "hook stakes",
+          "visual": {
+            "kind": "number",
+            "value": "$12.51",
+            "label": "the fake unpaid toll"
+          }
+        },
+        {
+          "text": "2,000+ complaints, 3+ states",
+          "visual_intent": "FBI warning",
+          "visual": {
+            "kind": "bars",
+            "title": "IC3 PSA, April 2024",
+            "items": [
+              [
+                "Complaints",
+                2000
+              ],
+              [
+                "States",
+                3
+              ]
+            ],
+            "unit": "",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "$12.51 now, or a $50.00 fee",
+          "visual_intent": "the pressure",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Fake toll",
+              "points": [
+                "$12.51"
+              ]
+            },
+            "right": {
+              "title": "Fake late fee",
+              "points": [
+                "$50.00"
+              ]
+            }
+          }
+        },
+        {
+          "text": "10,000+ scam domains",
+          "visual_intent": "scale",
+          "visual": {
+            "kind": "number",
+            "value": "10,000+",
+            "label": "domains registered for the scams"
+          }
+        },
+        {
+          "text": "Reply Y? Don't",
+          "visual_intent": "the trick",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Text asks you to reply Y",
+              "Link becomes clickable",
+              "Don't tap"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check the real toll website",
+          "visual_intent": "what to do",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Use the legitimate website",
+              "Call customer service",
+              "Delete the text"
+            ]
+          }
+        },
+        {
+          "text": "Report it to IC3",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Note the phone number",
+              "Note the website",
+              "File at ic3.gov"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ic3.gov/PSA/2024/PSA240412",
+          "title": "FBI IC3 PSA I-041224-PSA (April 12, 2024): Smishing Scam Regarding Debt for Road Toll Services",
+          "supports": "Over 2,000 complaints reported to IC3 since early-March 2024, from at least three states; sample text: We've noticed an outstanding toll amount of $12.51 on your record, to avoid a late fee of $50.00; the link impersonates the state's toll service; file a complaint with IC3 including the phone number from where the text originated and the website listed within the text; check your account using the toll service's legitimate website; contact the toll service's customer service phone number; delete any smishing texts received; if you clicked or provided information, secure your personal and financial accounts and dispute any unfamiliar charges.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://abcnews.go.com/amp/Technology/wireStory/click-road-toll-texts-fbi-issues-fresh-warning-119752721",
+          "title": "AP via ABC News: Don't click on those road toll texts. FBI issues fresh warning about the smishing scam",
+          "supports": "Palo Alto Networks said a threat actor has registered over 10,000 domains for the scams, impersonating toll and package-delivery services in at least 10 U.S. states; the texts ask recipients to reply Y to reopen the link; file a complaint with IC3 at www.ic3.gov and delete the texts.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.infosecurity-magazine.com/news/fbi-toll-services-smishing-scam/",
+          "title": "Infosecurity Magazine: FBI Warns of Massive Toll Services Smishing Scam",
+          "supports": "Campaign ongoing since March 2024 in at least three states; sample text cites $12.51 and a late fee of $50.00; check the account on the legitimate toll website or by calling customer service; delete the text; if you clicked, secure your personal information and financial accounts.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "unpaid toll text",
+      "hashtags": [
+        "#DAASTech",
+        "#ScamAlert",
+        "#Smishing",
+        "#Shorts"
+      ],
+      "tags": [
+        "unpaid toll text",
+        "toll text scam",
+        "smishing",
+        "FBI IC3 toll scam",
+        "fake toll text",
+        "text message scam"
+      ],
+      "description": "Unpaid toll text scam: the FBI's IC3 logged over 2,000 complaints about texts demanding a $12.51 toll to avoid a $50.00 late fee, and one group registered over 10,000 scam domains. Don't tap or reply Y: check your account on the toll service's real website, delete the text, and report the number and link to IC3. Sources: FBI IC3 PSA; AP via ABC News; Infosecurity Magazine. Question for you: have you received one of these texts?",
+      "factors": [
+        82,
+        76,
+        74,
+        80,
+        82,
+        74,
+        78
+      ],
+      "rationale": "Holiday travel week brings toll-road use; existing scam scripts cover packages, jobs and gift cards, not toll texts, and most posts miss the reply-Y trick and the exact FBI steps.",
+      "hypothesis": "A stakes hook with the exact scam amount and a question title lifts stayed-to-watch on Tech scam Shorts."
+    },
+    {
+      "n": 4,
+      "title": "Tech Support Pop-Up Scam: Never Call the Number",
+      "title_candidates": [
+        "Tech Support Pop-Ups Never Ask You to Call a Number",
+        "Tech Support Pop-Up Scam: Never Call the Number",
+        "Tech Support Pop-Up Scams: The FTC's One Rule",
+        "Fake Virus Pop-Up? What the FTC Says to Do"
+      ],
+      "script": "A pop-up telling you to call a phone number is never a real security warning. The FTC says real security pop-up warnings from tech companies will never ask you to call a phone number. Real tech companies also won't phone, email or text you about computer problems. If you call, the scammers say your device is infected, ask for remote access and pretend to scan it. Then they demand gift cards, wire transfers, cryptocurrency or a payment app, which are tough to reverse. In one FTC case, companies charged $27-$58 to repair fake threats, upsold service costing $199 to $499 more, and agreed to pay $26 million in refunds. So slow down instead of clicking or calling. A pop-up with a phone number is never a real warning. Follow DAAS Tech for the tricks behind tech scams.",
+      "scenes": [
+        {
+          "text": "Pop-up says call? Scam",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Real security warning",
+              "points": [
+                "never asks you to call"
+              ]
+            },
+            "right": {
+              "title": "Scam pop-up",
+              "points": [
+                "call this number"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Real pop-ups never ask you to call",
+          "visual_intent": "FTC rule",
+          "visual": {
+            "kind": "number",
+            "value": "0",
+            "label": "real pop-ups that ask you to call"
+          }
+        },
+        {
+          "text": "They won't call, email or text",
+          "visual_intent": "contact rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "No calls",
+              "No emails",
+              "No texts"
+            ]
+          }
+        },
+        {
+          "text": "Remote access, fake scan",
+          "visual_intent": "the script",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "You call",
+              "They ask for remote access",
+              "They fake a virus scan"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Gift cards, wires, crypto",
+          "visual_intent": "payment red flags",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Gift cards",
+              "Wire transfer",
+              "Cryptocurrency",
+              "Payment app"
+            ]
+          }
+        },
+        {
+          "text": "$27-$58, then $199-$499 more",
+          "visual_intent": "FTC case",
+          "visual": {
+            "kind": "bars",
+            "title": "FTC case",
+            "items": [
+              [
+                "Fake repair (max)",
+                58
+              ],
+              [
+                "Upsell (max)",
+                499
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Slow down: don't click or call",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Close the pop-up",
+              "Update security software",
+              "Run a scan"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumer.ftc.gov/articles/0346-tech-support-scams",
+          "title": "FTC: How To Spot, Avoid, and Report Tech Support Scams",
+          "supports": "Scams often start with a fake pop-up warning that looks like it's from a well-known company and urges you to call a phone number; real security pop-up warnings and messages will never ask you to call a phone number; legitimate tech companies won't contact you by phone, email, or text message to tell you there's a problem with your computer; scammers ask for remote access to your computer and pretend to scan it for viruses; they often insist that you pay with gift cards, a wire transfer, a bank transfer, cryptocurrency, or a payment app, which is like using cash: once you pay, it's hard to get your money back; report it at ReportFraud.ftc.gov.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams",
+          "title": "FTC Consumer Alert (Apr 14, 2025): Seemingly urgent security messages could lead to tech support scams",
+          "supports": "Security pop-up warnings from real tech companies will never ask you to call a phone number; if you click on the link or call a phone number in a pop-up warning, they might say your device is infected (which is a lie); if you're worried about missing a real security threat, slow down instead of clicking or calling; update your computer's security software and run a scan.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/what-know-you-click-free-computer-security-scan",
+          "title": "FTC Consumer Alert (Mar 14, 2024): What to know before you click on that free computer security scan",
+          "supports": "The FTC says the companies charged people $27-$58 to repair the fake computer threats and warnings; a technician service that cost $199 to $499 more; the company agreed to pay $26 million in refunds; legitimate tech companies won't contact you by phone, email, or text message to tell you there's a problem with your computer; never click a link or call a number in a pop-up warning.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "tech support pop-up",
+      "hashtags": [
+        "#DAASTech",
+        "#ScamAlert",
+        "#CyberSecurity",
+        "#Shorts"
+      ],
+      "tags": [
+        "tech support pop-up scam",
+        "fake virus warning",
+        "tech support scam",
+        "FTC pop-up warning",
+        "remote access scam"
+      ],
+      "description": "Tech support pop-up scams: the FTC says real security pop-ups never ask you to call a phone number, and real tech companies won't call, email or text about a problem with your computer. Callers fake a virus scan, ask for remote access and want gift cards, wires or crypto; in one FTC case people paid $27-$58 plus $199-$499 upsells, and $26 million went back in refunds. Sources: FTC tech support scams page; FTC consumer alerts (2025, 2024). Question for you: has a pop-up ever told you to call?",
+      "factors": [
+        80,
+        76,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "New holiday devices bring first-time users; no Tech script covers tech-support pop-ups, and most posts skip the FTC's simple rule (real pop-ups never ask you to call) and the refund case figures.",
+      "hypothesis": "A one-rule contrast hook with a descriptive title and a loop ending holds viewers on Tech scam Shorts."
+    }
+  ]
+}

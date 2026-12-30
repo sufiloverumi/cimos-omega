@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261222-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Remove PMI From Your Mortgage: 80% vs 78%",
+  "title_candidates": [
+    "PMI Removal: Ask at 80%, Automatic at 78%",
+    "PMI Removal Rules: The 80% and 78% Thresholds",
+    "Remove PMI From Your Mortgage: 80% vs 78%",
+    "PMI Cancellation: When Your Lender Must Drop It"
+  ],
+  "description": "Remove PMI from your mortgage: under the Homeowners Protection Act, for loans made after July 29, 1999, you can ask to cancel private mortgage insurance at 80% of your home's original value, and it must end automatically when the balance is first scheduled to reach 78%, or at the loan's midpoint (15 years on a 30-year mortgage). Extra payments don't move the 78% date. Sources: HelpWithMyBank.gov (OCC); CFPB Compliance Bulletin 2015-03. Question for you: how far is your balance from 80%? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Mortgage",
+    "#PMI",
+    "#Shorts"
+  ],
+  "tags": [
+    "PMI removal",
+    "remove PMI",
+    "Homeowners Protection Act",
+    "PMI 78 percent",
+    "PMI 80 percent",
+    "mortgage insurance cancellation"
+  ],
+  "script": "80% vs 78%: two numbers decide when private mortgage insurance leaves your loan. Under the Homeowners Protection Act, for loans made after July 29, 1999, you can ask to cancel PMI once your balance reaches 80% of your home's original value. Original value means the sales price or appraisal, whichever was lower. You need a good payment history, you must be current, and you may need to show the value hasn't declined. If you never ask, PMI must end automatically when the balance is first scheduled to reach 78%, if you're current. As a backstop, it ends at the midpoint of the loan, 15 years on a 30-year mortgage. Extra payments can't move up that 78% date, so request it at 80%. Follow The Money Systems for mortgage math that trims your payment.",
+  "scenes": [
+    {
+      "text": "80% vs 78%: when PMI ends",
+      "visual_intent": "hook two numbers",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Ask to cancel",
+          "points": [
+            "80% of original value"
+          ]
+        },
+        "right": {
+          "title": "Automatic end",
+          "points": [
+            "78% on schedule"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Loans made after July 29, 1999",
+      "visual_intent": "the law",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1998: Homeowners Protection Act",
+          "July 29, 1999: loans covered"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Original value: sales price or appraisal",
+      "visual_intent": "definition",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sales price",
+          "points": [
+            "at purchase"
+          ]
+        },
+        "right": {
+          "title": "Appraised value",
+          "points": [
+            "at closing"
+          ]
+        }
+      }
+    },
+    {
+      "text": "To ask at 80%",
+      "visual_intent": "conditions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Good payment history",
+          "Current on the loan",
+          "Value has not declined"
+        ]
+      }
+    },
+    {
+      "text": "78%: PMI ends automatically",
+      "visual_intent": "automatic rule",
+      "visual": {
+        "kind": "number",
+        "value": "78%",
+        "label": "of original value, on the original schedule"
+      }
+    },
+    {
+      "text": "Backstop: 15 years on a 30-year loan",
+      "visual_intent": "midpoint",
+      "visual": {
+        "kind": "bars",
+        "title": "PMI end points",
+        "items": [
+          [
+            "Request",
+            80
+          ],
+          [
+            "Automatic",
+            78
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Extra payments: ask at 80%",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Pay down to 80%",
+          "Request cancellation",
+          "PMI removed"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://helpwithmybank.gov/help-topics/mortgages-home-equity/private-mortgage-insurance/pmi-removal.html",
+      "title": "HelpWithMyBank.gov (OCC): At what point can I remove the Private Mortgage Insurance (PMI) from my loan?",
+      "supports": "The Homeowners Protection Act of 1998; for loans made after July 29, 1999, the borrower may request to have PMI cancelled when the loan-to-value (LTV) ratio reaches 80 percent based on actual payments or the initial amortization schedule; PMI must be cancelled automatically once the LTV reaches 78 percent based on the original amortization schedule, or when the midpoint of the amortization period is reached (i.e., 15 years on a 30-year mortgage); original value is the contract sales price or the appraised value of your home at the time it was purchased.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://files-prod.consumerfinance.gov/f/documents/201508_cfpb_compliance-bulletin_private-mortgage-insurance-cancellation-and-te_jpbfQUl.pdf",
+      "title": "CFPB Compliance Bulletin 2015-03: Private Mortgage Insurance Cancellation and Termination",
+      "supports": "The HPA became effective on July 29, 1999 and applies to residential mortgage loans consummated on or after July 29, 1999; borrower-requested cancellation when the principal balance reaches 80 percent of the original value; the borrower must have a good payment history, must be current, and may be required to show the value has not declined; original value generally means the lesser of the sales price or the appraised value at the time of loan consummation; automatic termination on the date the principal balance is first scheduled to reach 78 percent of the original value, if the borrower is current; a borrower cannot advance the termination date by making additional payments; final termination at the midpoint of the amortization period (after the 180th payment on a 30-year loan).",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "remove PMI"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-mon-20261222-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Real-estate cash-flow math is the Money Systems priority; no PMI script exists in any batch, and most PMI explainers blur the 80% request rule and the 78% automatic rule or miss that extra payments cannot advance the automatic date.",
+    "hook": "80% vs 78%: two numbers decide when private mortgage insurance leaves your loan.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '80% vs 78%: when PMI ends'",
+    "cta": "Follow The Money Systems for mortgage math that trims your payment.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "An E-MON1 two-number hook (80% vs 78%) with the payoff number in the first sentence lifts stayed-to-watch on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 82
+    },
+    "opportunity_score": 75.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

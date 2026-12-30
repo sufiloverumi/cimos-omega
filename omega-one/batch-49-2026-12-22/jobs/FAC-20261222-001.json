@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20261222-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Supermoon Explained: 14% Bigger, 30% Brighter",
+  "title_candidates": [
+    "December Supermoon: Closest Full Moon Since 2018",
+    "December Supermoon 2026 Is 221,667 Miles Away",
+    "Supermoon Explained: 14% Bigger, 30% Brighter",
+    "Why the December 2026 Full Moon Is a Supermoon"
+  ],
+  "description": "Supermoon explained: December 2026's supermoon: at 221,667 miles, the full Moon on December 23 (8:28 p.m. ET; 01:28 UTC Dec 24) is the closest since January 2018 and none comes closer until 2028. A supermoon is a full Moon within 90% of perigee and can look up to 14% larger and 30% brighter than the smallest full Moon. Sources: National Geographic; BBC Sky at Night Magazine; EarthSky. Question for you: did the supermoon look bigger to you, or just brighter?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Supermoon",
+    "#Space",
+    "#Shorts"
+  ],
+  "tags": [
+    "December supermoon",
+    "supermoon 2026",
+    "closest full moon",
+    "cold moon 2026",
+    "perigee",
+    "supermoon explained"
+  ],
+  "script": "At 221,667 miles away, December's full Moon is the closest full Moon since January 2018. It peaks on December 23 at 8:28 p.m. Eastern, which is 01:28 UTC on December 24. That makes it a supermoon: a full Moon within 90 percent of perigee, the Moon's closest point to Earth in its orbit. The Moon's distance varies by about 25,000 miles between perigee and apogee. National Geographic notes this one is just 84 miles farther than the January 2018 supermoon. Compared with the smallest full Moon of the year, a supermoon can look up to 14 percent larger and up to 30 percent brighter. And the giant Moon at moonrise is an optical illusion. EarthSky says no full supermoon will come closer until 2028. Follow DAAS Facts for the sky events worth stepping outside for.",
+  "scenes": [
+    {
+      "text": "Closest full Moon since 2018",
+      "visual_intent": "hook distance",
+      "visual": {
+        "kind": "number",
+        "value": "221,667 miles",
+        "label": "December 2026 full Moon"
+      }
+    },
+    {
+      "text": "Dec 23, 8:28 p.m. Eastern",
+      "visual_intent": "timing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dec 23, 8:28 p.m. ET: peak",
+          "Dec 24, 01:28 UTC: same moment"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Supermoon: within 90% of perigee",
+      "visual_intent": "definition",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Moon orbits Earth",
+          "Perigee: closest point",
+          "Full Moon near perigee"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Distance swings about 25,000 miles",
+      "visual_intent": "orbit",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Perigee",
+          "points": [
+            "closest"
+          ]
+        },
+        "right": {
+          "title": "Apogee",
+          "points": [
+            "farthest"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Just 84 miles farther than 2018",
+      "visual_intent": "comparison",
+      "visual": {
+        "kind": "number",
+        "value": "84 miles",
+        "label": "farther than the January 2018 supermoon"
+      }
+    },
+    {
+      "text": "Up to 14% larger, 30% brighter",
+      "visual_intent": "size and brightness",
+      "visual": {
+        "kind": "bars",
+        "title": "vs the smallest full Moon",
+        "items": [
+          [
+            "Larger",
+            14
+          ],
+          [
+            "Brighter",
+            30
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "None closer until 2028",
+      "visual_intent": "payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Moonrise size is an illusion",
+          "No closer full supermoon until 2028"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nationalgeographic.com/science/article/december-2026-supermoon",
+      "title": "National Geographic: The Biggest Supermoon of 2026 Is Coming Just Before Christmas (Dec 17, 2026)",
+      "supports": "On December 23, the moon will reach peak illumination at 8:28 p.m. ET; at 221,667 miles away, it will be just 84 miles farther from Earth than the January 2018 supermoon; closer to Earth than any full moon in nearly nine years; a supermoon can appear up to 14 percent larger and up to 30 percent brighter than the smallest full moon of the year; most people notice the increase in brightness more readily than the increase in apparent size; the distance varies by about 25,000 miles from perigee to apogee; a full moon within 90 percent of perigee counts as a supermoon; the moon seeming large near the horizon is an optical illusion.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://skyatnightmagazine.com/news/christmas-eve-supermoon-2026",
+      "title": "BBC Sky at Night Magazine: Christmas Eve Supermoon 2026 rises this week (Dec 21, 2026)",
+      "supports": "The full Moon reaches peak illumination on the morning of December 24 at 01:28 UTC (December 23 at 20:28 EST); it's the closest full Moon to Earth since January 2018; a full Moon within 90% of its closest approach to Earth is a perigee full Moon, popularly known as a supermoon; December's full Moon is known as the Cold Moon.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://earthsky.org/space/what-is-a-supermoon",
+      "title": "EarthSky: What's a supermoon? Here are the supermoons in 2026",
+      "supports": "Perigee is the moon's closest point to Earth in a month; the Dec 24, 2026 full supermoon is 221,667 miles (356,740 kilometers) away; the 2026 December full supermoon will be the closest supermoon since 2018 and closest until 2028; up to 14% larger and some 30% brighter than a micromoon.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "supermoon"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-fac-20261222-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "Seasonal research priority (research/LATEST.md): the closest full Moon since 2018 falls this week; most coverage stops at 'biggest supermoon' while this script adds the 84-mile comparison with 2018, the 90%-of-perigee definition and why brightness shows more than size.",
+    "hook": "At 221,667 miles away, December's full Moon is the closest full Moon since January 2018.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Closest full Moon since 2018'",
+    "cta": "Follow DAAS Facts for the sky events worth stepping outside for.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dated sky-event Short with a number hook gets search lift in the event week on Facts.",
+    "factors": {
+      "audience_demand": 84,
+      "hook_strength": 78,
+      "retention_potential": 74,
+      "originality": 80,
+      "seo_discoverability": 70,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

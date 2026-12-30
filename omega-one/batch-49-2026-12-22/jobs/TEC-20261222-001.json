@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261222-001",
+  "channel_key": "DAAS-TECH",
+  "title": "Holiday Job Scams: Never Pay to Get Paid",
+  "title_candidates": [
+    "Holiday Job Scams: Never Pay to Get Paid",
+    "Job Scam Losses Hit $501 Million: The Signs",
+    "Seasonal Job Scams: The Fake Check Trick",
+    "Remote Job Text? How the Scam Works"
+  ],
+  "description": "Holiday job scams: job scam losses reported to the FTC jumped from $90 million to $501 million between 2020 and 2024, and fake seasonal ads now borrow well-known company names. The text, the fake check, the task scam, and the FTC rule: never pay to get paid or to get a job. Sources: FTC Consumer Advice and Consumer Alerts; Denver7; Security Boulevard. Question for you: have you ever received a job offer text you never applied for?",
+  "hashtags": [
+    "#DAASTech",
+    "#ScamAlert",
+    "#JobScams",
+    "#Shorts"
+  ],
+  "tags": [
+    "holiday job scams",
+    "job scams",
+    "fake check scam",
+    "work from home scam",
+    "job offer text scam",
+    "FTC job scam warning"
+  ],
+  "script": "Job scam losses reported to the FTC jumped from $90 million to $501 million between 2020 and 2024. Reports tripled too, and the holiday hiring rush gives scammers cover. This month the FTC warned that fake seasonal job ads are borrowing the names of well-known companies. A text offers a remote job with daily pay but no details, and asks you to reply YES. Then comes a check to deposit, with part of the money sent on to someone else. The check can bounce later, and the loss is yours. Or a task job asks you to deposit your own money. The FTC's rule is blunt: never pay to get paid or to get a job. Confirm any offer through contact details you already know are real. Follow DAAS Tech for the scams spreading this season.",
+  "scenes": [
+    {
+      "text": "Job scam losses hit $501 million",
+      "visual_intent": "hook stakes",
+      "visual": {
+        "kind": "bars",
+        "title": "Reported job scam losses",
+        "items": [
+          [
+            "2020",
+            90
+          ],
+          [
+            "2024",
+            501
+          ]
+        ],
+        "unit": "$ million",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Reports tripled, 2020 to 2024",
+      "visual_intent": "trend",
+      "visual": {
+        "kind": "number",
+        "value": "3x",
+        "label": "job scam reports, 2020 to 2024"
+      }
+    },
+    {
+      "text": "Fake ads borrow big names",
+      "visual_intent": "the holiday twist",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Seasonal job ad",
+          "Well-known company name",
+          "Not the real employer"
+        ]
+      }
+    },
+    {
+      "text": "Text: remote job, reply YES",
+      "visual_intent": "step one",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Unexpected text",
+          "High pay, no details",
+          "Reply YES"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Deposit a check, send money back",
+      "visual_intent": "step two",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Fake check deposited",
+          "Money sent on",
+          "Check bounces later"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Never pay to get paid",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Real employer",
+          "points": [
+            "pays you"
+          ]
+        },
+        "right": {
+          "title": "Scammer",
+          "points": [
+            "asks you to pay"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Verify with contacts you know",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Ignore job texts",
+          "Never pay for a job",
+          "Verify independently"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/all-scams/job-scams",
+      "title": "FTC Consumer Advice: Job Scams",
+      "supports": "Reports to the FTC about job scams have tripled from 2020 to 2024, and reported losses jumped from $90 million to $501 million in that time; reshipping scams ask you to receive shipments, repackage them and send them on.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam",
+      "title": "FTC Consumer Alert: That job offer text is probably a scam (April 30, 2026)",
+      "supports": "Fake recruiters offer remote positions and mention pay (sometimes daily or weekly rates) without any details on the actual job; they ask you to reply with YES or INTERESTED; they might say they have a check you need to deposit and then ask you to send them money back; in task scams they'll eventually ask you to deposit your own money; never pay to get paid or get a job.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://www.denver7.com/news/investigations/ftc-warns-of-work-from-home-job-scams-targeting-holiday-job-seekers",
+      "title": "Denver7: FTC warns of work-from-home job scams targeting holiday job seekers (Dec 14, 2026)",
+      "supports": "You're instructed to deposit the check, send part of the money to a designated vendor and keep the rest; even if the money initially appears in your bank account, the check can later bounce; don't send money or provide sensitive personal information until you've verified the employer.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://securityboulevard.com/2026/12/ftc-warns-of-fake-holiday-job-ads-how-to-spot-a-seasonal-job-scam/",
+      "title": "Security Boulevard: FTC Warns of Fake Holiday Job Ads (Dec 14, 2026)",
+      "supports": "The FTC's December 10, 2026 alert warned that fake ads are borrowing the names of well-known companies; confirm the job with the employer using a phone number or email address you already know is real.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "holiday job scams"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch49-tec-20261222-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 49, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Seasonal research priority (FTC alerts Dec 10 and 14); Tech has covered delivery, gift-card and QR scams but not job scams, and most coverage repeats red flags without the FTC's $90 million to $501 million loss trend or how the fake-check step works.",
+    "hook": "Job scam losses reported to the FTC jumped from $90 million to $501 million between 2020 and 2024.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Job scam losses hit $501 million'",
+    "cta": "Follow DAAS Tech for the scams spreading this season.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A stakes hook with a hard dollar trend drives stayed-to-watch on Tech scam Shorts.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 78,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 74,
+      "monetization_potential": 74,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

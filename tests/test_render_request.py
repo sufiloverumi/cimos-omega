@@ -11,6 +11,16 @@ JOB = "omega-one/batch-18-2026-11-30/jobs/FAC-20261120-001.json"
 JOB2 = "omega-one/batch-18-2026-11-30/jobs/TEC-20261120-002.json"
 
 
+SHIPPED_PAUSED = rr.PRODUCTION_PAUSED
+OWNER_PAUSED = frozenset({"DAAS-BUSINESS", "MONEY-SYSTEMS"})
+
+
+@pytest.fixture(autouse=True)
+def _no_channel_paused(monkeypatch):
+    """The six-channel fairness and target rules are tested without a pause; the pause has its own tests below."""
+    monkeypatch.setattr(rr, "PRODUCTION_PAUSED", frozenset())
+
+
 @pytest.fixture()
 def req():
     d = Path("ops/render-requests"); d.mkdir(parents=True, exist_ok=True)
@@ -401,7 +411,7 @@ def test_api_gives_up_after_bounded_attempts(monkeypatch):
 
 # --- 2026-12-07 inventory model: 48 publish-ready (8 per channel) + 24 unrendered scripts -----------------
 def _scheduled(led, state="SUBMITTED"):
-    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state}
+    return {"items": {f"i-{cid}": {"content_id": cid, "media_sha256": r["media_sha256"], "state": state, "due_at": "2099-01-01T00:00:00.000Z"}
                       for cid, r in led["produced"].items()}}
 
 
@@ -447,3 +457,66 @@ def test_script_batch_round_robin_lowest_first():
     _, small = rr.script_batch({"DAAS-TECH": 1, "DAAS-FACTS": 3}, {"DAAS-TECH": 3, "DAAS-FACTS": 1}, {}, limit=3)
     assert small == {"DAAS-FACTS": 2, "DAAS-TECH": 1}
     assert rr.script_batch({c: 0 for c in need}, {}, {}) == ([], {})
+
+
+def test_usage_counts_every_run_attempt_and_page_and_fails_closed():
+    now = dt.datetime(2026, 12, 22, tzinfo=dt.UTC)
+    job = {"started_at": "2026-12-01T00:00:00Z", "completed_at": "2026-12-01T00:01:30Z", "conclusion": "success"}      # 2 minutes
+    runs = [{"id": i, "run_attempt": 2 if i == 5 else 1} for i in range(130)]
+
+    def fetch(url):
+        if "/jobs?" in url:
+            return {"jobs": [job]}
+        page = int(url.split("page=")[2].split("&")[0])
+        return {"workflow_runs": runs[(page - 1) * 100:page * 100]}
+    assert rr.fetch_usage("o/r", now.replace(day=1), fetch, now) == 131 * 2
+
+    def broken(url):
+        if "/runs/7/" in url:
+            raise OSError("api down")
+        return fetch(url)
+    with pytest.raises(OSError):
+        rr.fetch_usage("o/r", now.replace(day=1), broken, now)
+
+
+# --- 2026-12-23: 47 "publish-ready" were reported while about half could not be published -----------------
+def test_blocked_overdue_and_held_videos_are_not_inventory():
+    led = _ledger(**{f"F{i}": "DAAS-FACTS" for i in range(8)})
+    pub = _scheduled(led)
+    for row, state in zip(pub["items"].values(), ["QUARANTINED", "INTENT", "RETIRED_DUPLICATE", "CONFIRMED", "SUBMITTED",
+                                                  "SUBMITTED", "RELEASED_ABSENT"]):
+        row["state"] = state
+    pub["items"]["i-F5"]["due_at"] = "2020-01-01T00:00:00.000Z"          # overdue: does not cover a coming slot
+    del pub["items"]["i-F7"]
+    assert rr.inventory_by_channel(led, pub) == {"DAAS-FACTS": 3}        # F4 scheduled, F6 proven absent, F7 awaiting review
+    led["produced"]["F7"]["at"] = "2026-12-22T01:00:00+00:00"
+    led["editorial"] = {"F7": {"decision": "ESCALATE", "at": "2026-12-22T02:00:00Z"}}
+    assert rr.inventory_by_channel(led, pub) == {"DAAS-FACTS": 2}        # held by the editorial policy
+    led["produced"]["F7"]["at"] = "2026-12-23T17:00:00+00:00"
+    assert rr.inventory_by_channel(led, pub) == {"DAAS-FACTS": 3}        # re-rendered since: waiting for its own review
+
+
+def test_one_channel_without_scripts_asks_for_scripts_even_when_the_total_is_full(monkeypatch):
+    monkeypatch.setattr(rr, "_auto_candidates", lambda q: [{"content_id": str(i), "channel_key": "DAAS-FACTS"} for i in range(24)])
+    p = rr.plan({}, {})
+    assert p["unrendered_total"] == 24 and p["write_scripts"] is True and "DAAS-FACTS" not in p["next_script_batch"]
+
+
+def test_paused_channels_get_no_new_renders_or_scripts_and_the_others_still_do(req, monkeypatch):
+    monkeypatch.setattr(rr, "PRODUCTION_PAUSED", OWNER_PAUSED)
+    r = rr.resolve([req("R-20261223-901-auto.json", base(request_id="R-20261223-901", jobs="AUTO", max_jobs=6))], _ledger(), **ON)
+    got = {x["content_id"][:3] for x in r["include"]}
+    assert got == {"FAC", "FIN", "LUX", "TEC"} and len(r["include"]) == 6
+    p = rr.plan({}, {}, queue="omega-one/does-not-exist.json")
+    assert p["inventory_target"] == 32 and p["script_target"] == 16 and p["write_scripts"] is True
+    assert not OWNER_PAUSED & set(p["next_script_batch"]) and all(p["deficit"][c] == 0 for c in OWNER_PAUSED)
+
+
+def test_all_six_channels_produce_again_and_held_scripts_are_neither_rendered_nor_counted():
+    assert SHIPPED_PAUSED == frozenset()                                 # owner decision 2026-12-30
+    ids = [c["content_id"] for c in rr._auto_candidates("ALL")]
+    assert rr.HELD_SCRIPTS <= set(ids)                                   # real queued scripts, not typos
+    done = {"produced": {i: {"channel_key": "DAAS-FACTS"} for i in ids if i not in rr.HELD_SCRIPTS}}
+    p = rr.plan(done, {})
+    assert p["unrendered_total"] == 0 and p["file_render"] is False and p["inventory_target"] == 48
+    assert {"DAAS-BUSINESS", "MONEY-SYSTEMS"} <= set(p["scripts_needed_per_channel"]) and p["scripts_needed_per_channel"]["MONEY-SYSTEMS"] == 4

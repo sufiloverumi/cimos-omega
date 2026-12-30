@@ -1,0 +1,344 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 3,
+      "title": "Iberico Ham Labels Explained From Black to White",
+      "title_candidates": [
+        "Iberico Ham Labels Explained From Black to White",
+        "Iberico Ham Label Colors and What Each One Means",
+        "How to Read the Label on Spanish Iberico Ham"
+      ],
+      "script": "A black label means 100% Ibérico, acorn-fed ham under Spain's 2014 quality rules. Royal Decree 4/2014 gives each sale name its own label color. Black: pigs of 100% Ibérico breed, fed on acorns. Red: acorn-fed too, but not pure Ibérico. Green: raised outdoors in the countryside on grass and feed. White: raised in a feedlot on feed only. For Ibérico grades below 100%, the label must state the breed percentage, 75% or 50%, printed close to the product name. Some words are reserved, too. Pata negra, black hoof, may only be used for acorn-fed 100% Ibérico. Dehesa and montanera belong to acorn-fed products only. So before you pay a premium price, read the label color first. A black label means 100% Ibérico, acorn-fed. Follow DAAS Luxury for the rules behind premium food.",
+      "scenes": [
+        {
+          "text": "Black label: 100% Ibérico",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "100%",
+            "label": "Ibérico breed, acorn-fed: black label"
+          }
+        },
+        {
+          "text": "Royal Decree 4/2014: four colors",
+          "visual_intent": "law",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Black",
+              "Red",
+              "Green",
+              "White"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Black and red: acorn-fed",
+          "visual_intent": "acorn",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Black",
+              "points": [
+                "100% Ibérico, acorns"
+              ]
+            },
+            "right": {
+              "title": "Red",
+              "points": [
+                "acorns, not pure Ibérico"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Green and white: feed",
+          "visual_intent": "feed",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Green",
+              "points": [
+                "countryside, grass and feed"
+              ]
+            },
+            "right": {
+              "title": "White",
+              "points": [
+                "feedlot, feed only"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Breed percentage on the label",
+          "visual_intent": "percent",
+          "visual": {
+            "kind": "bars",
+            "title": "Ibérico breed share",
+            "items": [
+              [
+                "100%",
+                100
+              ],
+              [
+                "75%",
+                75
+              ],
+              [
+                "50%",
+                50
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Pata negra: reserved words",
+          "visual_intent": "words",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Pata negra: 100% Ibérico acorn-fed only",
+              "Dehesa, montanera: acorn-fed only"
+            ]
+          }
+        },
+        {
+          "text": "Read the color first",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "4",
+            "label": "label colors"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.comunidad.madrid/servicios/salud/productos-ibericos",
+          "title": "Comunidad de Madrid (updated Aug 19, 2026): Productos ibéricos",
+          "supports": "Under Real Decreto 4/2014 (2014 quality standard for Ibérico meat, ham, shoulder and loin): black label, pigs 100% Ibérico breed fed on acorns; red label, pigs raised on acorns but not pure Ibérico breed; green label, pigs raised in the dehesa or countryside and fed grass and feed; white label, pigs raised in a feedlot and fed only feed; Ibérico products must state their breed percentage (75% or 50%); the term pata negra may be used exclusively for products sold as de bellota 100% ibérico; dehesa and montanera are exclusive to de bellota.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.alimentosdespana.es/images/es/D%C3%ADptico%20jam%C3%B3n%20ingles_tcm69-567677.pdf",
+          "title": "Spanish Ministry of Agriculture: Quality Standard for meat, ham, shoulder and cured loin from ibérico pigs (Royal Decree 4/2014)",
+          "supports": "100% ibérico must be part of the sale denomination; ibérico of 50% or 75% genetic purity must show this percentage figure very close to the product denomination; acorn-fed (bellota) is for animals slaughtered immediately after exclusive feeding on acorn, grass and other natural resources of the dehesa; pata negra is exclusively reserved for the acorn-fed 100% ibérico designation; dehesa or montanera are exclusively reserved for the acorn-fed designation; the label will be of a different color for each sale denomination.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "iberico ham label",
+      "hashtags": [
+        "#DAASLuxury",
+        "#JamonIberico",
+        "#LuxuryFood",
+        "#Shorts"
+      ],
+      "tags": [
+        "iberico ham label",
+        "jamon iberico black label",
+        "pata negra",
+        "iberico de bellota",
+        "spanish ham grades"
+      ],
+      "description": "Iberico ham label colors: under Spain's Royal Decree 4/2014, black means 100% Ibérico acorn-fed, red means acorn-fed but not pure breed, green means countryside-raised on grass and feed, and white means feedlot-raised. Pata negra is reserved for 100% Ibérico acorn-fed. Sources: Comunidad de Madrid; Spanish Ministry of Agriculture. Question for you: have you tried black-label jamón?",
+      "factors": [
+        80,
+        78,
+        74,
+        76,
+        80,
+        70,
+        84
+      ],
+      "rationale": "Holiday hosting and gifting season for Spanish ham; most luxury food Shorts say 'pata negra is the best' without the label system. Ours decodes all four colors and the reserved words from official Spanish sources.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Luxury."
+    },
+    {
+      "n": 4,
+      "title": "Extra Dry vs Brut Champagne: Which One Is Sweeter",
+      "title_candidates": [
+        "Extra Dry vs Brut Champagne: Which One Is Sweeter",
+        "Extra Dry Champagne Is Sweeter Than Brut",
+        "Champagne Sweetness Labels From Brut Nature to Doux"
+      ],
+      "script": "Extra Dry Champagne is actually sweeter than Brut. The label tracks sugar added in a step called dosage, the liqueur d'expédition. Decanter lists the scale. Brut Nature: under 3 grams per liter. Extra Brut: 0 to 6. Brut: under 12, by far the most popular. Extra Dry: 12 to 17. Sec: 17 to 32. Demi-sec: 32 to 50. Doux: more than 50. So on a Champagne label, Dry means sweeter than Brut. Wine Folly puts it per glass: about half a gram of sugar in Brut Nature, 2 grams in Brut, and 8 in Demi-Sec. Difford's Guide warns the grades overlap, and its own ranges differ slightly, so treat the numbers as bands. For a dessert toast, look past Brut toward Demi-sec. Follow DAAS Luxury for labels decoded before you pour.",
+      "scenes": [
+        {
+          "text": "Extra Dry is sweeter",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Extra Dry",
+              "points": [
+                "12-17 g/L sugar"
+              ]
+            },
+            "right": {
+              "title": "Brut",
+              "points": [
+                "under 12 g/L"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Sweetness comes from dosage",
+          "visual_intent": "dosage",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Base wine",
+              "Dosage (liqueur d'expédition)",
+              "Label term"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Brut Nature to Brut",
+          "visual_intent": "dry end",
+          "visual": {
+            "kind": "bars",
+            "title": "Max sugar, g/L",
+            "items": [
+              [
+                "Brut Nature",
+                3
+              ],
+              [
+                "Extra Brut",
+                6
+              ],
+              [
+                "Brut",
+                12
+              ]
+            ],
+            "unit": "g/L",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Extra Dry to Doux",
+          "visual_intent": "sweet end",
+          "visual": {
+            "kind": "bars",
+            "title": "Max sugar, g/L",
+            "items": [
+              [
+                "Extra Dry",
+                17
+              ],
+              [
+                "Sec",
+                32
+              ],
+              [
+                "Demi-sec",
+                50
+              ]
+            ],
+            "unit": "g/L",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Per glass: 0.5 g to 8 g",
+          "visual_intent": "glass",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Brut",
+              "points": [
+                "about 2 g per glass"
+              ]
+            },
+            "right": {
+              "title": "Demi-Sec",
+              "points": [
+                "about 8 g per glass"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Ranges overlap by source",
+          "visual_intent": "caveat",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Decanter: Brut under 12",
+              "Difford's: Brut 0-15",
+              "Treat as bands"
+            ]
+          }
+        },
+        {
+          "text": "Dessert? Try Demi-sec",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Read the term",
+              "Match the food",
+              "Pour"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.decanter.com/learn/advice/what-is-brut-mean-on-a-champagne-51775/",
+          "title": "Decanter (updated Jul 15, 2021): What does 'Brut' mean on a Champagne label?",
+          "supports": "Doux: more than 50 g/L; Demi-sec: 32-50 g/L; Sec: 17-32 g/L; Extra dry: 12-17 g/L; Brut: less than 12 g/L; Extra brut: 0-6 g/L; Brut nature / zero dosage: less than 3 g/L; Brut is the second driest category of Champagne and is by far the most popular; the sugar comes from the dosage.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://winefolly.com/deep-dive/how-much-sugar-in-brut-champagne/",
+          "title": "Wine Folly (modified Dec 11, 2024): Champagne Sweetness Scale - From Brut to Doux",
+          "supports": "Brut Nature 0-3 g/L; Extra Brut 0-6 g/L; Brut 0-12 g/L; Extra Dry 12-17 g/L; Dry 17-32 g/L; Demi-Sec 32-50 g/L; Doux 50+ g/L; sweetness is added during the liqueur d'expedition step; sugar per 5 oz glass: Brut Nature 0.5 g, Brut 2 g, Demi-Sec 8 g.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.diffordsguide.com/encyclopedia/93/bws/champagne-levels-of-dryness",
+          "title": "Difford's Guide (updated Mar 24, 2014): Champagne levels of dryness",
+          "supports": "Confusingly the grades applied to champagne according to their sugar content overlap; Brut 0-15 grams of sugar per litre; Extra-sec 12-20 grams; Sec 17-35 grams; Demi-sec 33-50 grams; Doux over 50 grams per litre; the amount of liqueur d'expedition added during dosage affects how sweet a champagne tastes.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "extra dry vs brut",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Champagne",
+        "#Wine",
+        "#Shorts"
+      ],
+      "tags": [
+        "extra dry vs brut",
+        "champagne sweetness scale",
+        "brut vs extra dry champagne",
+        "demi sec champagne",
+        "champagne labels"
+      ],
+      "description": "Extra Dry vs Brut: Extra Dry Champagne (12-17 g/L sugar) is sweeter than Brut (under 12 g/L). The full scale from Brut Nature to Doux, sugar per glass, and why sources' ranges overlap. Sources: Decanter; Wine Folly; Difford's Guide. Question for you: which do you pour for New Year's, Brut or something sweeter?",
+      "factors": [
+        82,
+        80,
+        74,
+        74,
+        80,
+        70,
+        84
+      ],
+      "rationale": "New Year's Eve buying peaks this month and 'Extra Dry' misleads most shoppers; most Shorts show the scale without the per-glass sugar or the source disagreement. Ours gives both.",
+      "hypothesis": "A contrast hook with a payoff title tests whether a myth-reversal opening lifts stayed-to-watch on Luxury."
+    }
+  ]
+}

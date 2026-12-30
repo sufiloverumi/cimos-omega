@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261212-003",
+  "channel_key": "DAAS-TECH",
+  "title": "Ultra High Speed HDMI Cable Labels and How to Check Them",
+  "title_candidates": [
+    "Ultra High Speed HDMI Cable Labels and How to Check Them",
+    "Ultra High Speed HDMI Cable: Scan the Label First",
+    "How to Spot a Certified HDMI Cable for Gaming"
+  ],
+  "description": "Ultra High Speed HDMI Cable: certified for up to 48Gbps (HDMI 2.1), with uncompressed 8K at 60 Hz and 4K at 120 Hz, eARC, VRR and ALLM. Certification is mandatory, and the label on the box scans with a QR code app or the HDMI Cable Certification app. HDMI 2.2 goes to 96Gbps. Sources: HDMI Licensing Administrator (two pages); RTINGS; Tom's Hardware (sponsored feature). Question for you: what's plugged into your TV's HDMI ports right now?",
+  "hashtags": [
+    "#DAASTech",
+    "#HDMI",
+    "#Gaming",
+    "#Shorts"
+  ],
+  "tags": [
+    "ultra high speed hdmi cable",
+    "hdmi 2.1 cable",
+    "48gbps hdmi",
+    "hdmi certification label",
+    "4k 120hz cable"
+  ],
+  "script": "A 48Gbps HDMI cable carries a scannable certification label. That's the Ultra High Speed HDMI Cable, introduced with HDMI 2.1 for systems up to 48Gbps of bandwidth. HDMI 2.1 was first announced in November 2017. The cable supports uncompressed 8K at 60 hertz and 4K at 120 hertz, plus eARC, variable refresh rate and auto low latency mode. Certification is mandatory, every length is tested, and the cables are checked for low electromagnetic interference. The Certification Label on the box can be scanned with a standard QR code app or the HDMI Cable Certification app. Newer HDMI 2.2 gear goes up to 96Gbps with Ultra96 cables. Before you plug in a new console or TV, scan the box. Every 48Gbps HDMI cable carries that certification label. Follow DAAS Tech for gear explained.",
+  "scenes": [
+    {
+      "text": "48Gbps cable? Scan the label",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "48Gbps",
+        "label": "Ultra High Speed HDMI Cable bandwidth"
+      }
+    },
+    {
+      "text": "Introduced with HDMI 2.1",
+      "visual_intent": "history",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Nov 2017: HDMI 2.1 announced",
+          "2020: Ultra High Speed cables reach stores"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "8K at 60, 4K at 120",
+      "visual_intent": "features",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "8K at 60 Hz",
+          "4K at 120 Hz",
+          "eARC, VRR, ALLM"
+        ]
+      }
+    },
+    {
+      "text": "Mandatory certification",
+      "visual_intent": "testing",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Every length tested",
+          "Low interference checked",
+          "Label issued"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Scan with a QR app",
+      "visual_intent": "scan",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Find the label",
+          "Scan the QR code",
+          "Confirm certification"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "HDMI 2.2: up to 96Gbps",
+      "visual_intent": "next",
+      "visual": {
+        "kind": "bars",
+        "title": "Max bandwidth (Gbps)",
+        "items": [
+          [
+            "HDMI 2.1",
+            48
+          ],
+          [
+            "HDMI 2.2",
+            96
+          ]
+        ],
+        "unit": "Gbps",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Scan the box first",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "48Gbps",
+        "label": "certified, label on the box"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdmi.org/spec2sub/ultrahdmicables",
+      "title": "HDMI Licensing Administrator: Ultra High Speed HDMI Cable - Bandwidth Up To 48Gbps",
+      "supports": "The Ultra High Speed HDMI Cable is applicable for system configurations supporting up to 48Gbps maximum bandwidth; it was introduced in HDMI 2.1 and entered the market in 2020; it is a mandatory certification program; the cable must carry a Certification Label, and the labels can be scanned by standard QR code apps; cables are tested to ensure low EMI.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.hdmi.org/spec/hdmi2",
+      "title": "HDMI Licensing Administrator: HDMI 2.2 Specification Overview",
+      "supports": "HDMI 2.2 supports up to 96Gbps bandwidth and higher video resolutions and refresh rates including 8K60 and 4K120; Ultra96 is a feature name indicating support for a maximum of 64Gbps, 80Gbps or 96Gbps; the HDMI 2.2 Specification is backward compatible with earlier versions.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.rtings.com/tv/learn/hdmi-2-1",
+      "title": "RTINGS.com (modified Jan 9, 2025): What Is HDMI 2.1?",
+      "supports": "HDMI 2.1 significantly increases the maximum bandwidth capability of HDMI up to 48Gbps; it was originally announced in November 2017.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.tomshardware.com/news/the-ultra-high-speed-hdmi-cable-might-be-the-best-hdmi-cable-for-you",
+      "title": "Tom's Hardware (Oct 14, 2020, sponsored feature): The Ultra High Speed HDMI Cable Might Be the Best HDMI Cable for You",
+      "supports": "The Ultra High Speed HDMI Cable offers uncompressed support for 8K@60Hz, 4K@120Hz and 48Gbps bandwidth, and supports dynamic HDR, eARC, VRR and ALLM; labels can be verified by scanning with the HDMI Cable Certification app; every length of each cable must be tested and certified; cables are required to be tested and certified to ensure low EMI.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "ultra high speed hdmi cable"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-tec-20261212-003",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "New consoles and TVs are top holiday gifts and buyers grab any cable; most Shorts just say 'buy HDMI 2.1'. Ours shows the mandatory certification label and how to scan it, from HDMI LA's own pages.",
+    "hook": "A 48Gbps HDMI cable carries a scannable certification label.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '48Gbps cable? Scan the label'",
+    "cta": "Follow DAAS Tech for gear explained.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title and a loop ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 74,
+      "retention_potential": 74,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

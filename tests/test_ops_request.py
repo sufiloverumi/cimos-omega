@@ -1,3 +1,5 @@
+import re
+from zoneinfo import ZoneInfo
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -198,11 +200,27 @@ def _run(fake, prod, pub=None):
     return op.schedule_pending(prod, pub, REG, deps, lambda led: None, CHANNELS, execute=True), pub
 
 
+def test_finance_hold_keeps_existing_booking_and_allows_other_channels(monkeypatch):
+    monkeypatch.setattr(bp, "PUBLISHING_HOLDS", frozenset({"DAAS-FINANCE"}))
+    fake = FakeBuffer()
+    prod = _released("FIN-20261212-001", "FIN-20261212-006", "FAC-20261120-001")
+    for cid, row in prod["released"].items():
+        if cid.startswith("FIN-"):
+            row["channel_key"] = "DAAS-FINANCE"
+    existing = {"content_id": "FIN-20261212-001", "channel_key": "DAAS-FINANCE",
+                "state": "SUBMITTED", "media_sha256": "0" * 64, "due_at": "2026-12-25T05:00:00Z"}
+    out, pub = _run(fake, prod, {"items": {"booked": existing.copy()}})
+    assert [(x["content_id"], x["status"]) for x in out] == [
+        ("FIN-20261212-006", "SKIPPED_CHANNEL_ON_HOLD"), ("FAC-20261120-001", "SCHEDULED_VERIFIED")]
+    assert pub["items"]["booked"] == existing
+    assert [channel for channel, _ in fake.created] == ["ch-fac"]
+
+
 def test_schedules_fifo_into_slots_free_in_ledger_and_live_buffer_queue():
     fake = FakeBuffer(queue={"ch-fac": ["2026-12-01T21:00:00Z"]})     # 13:00 PT slot taken by a hand-made Buffer post
     out, pub = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"))
     assert [o["status"] for o in out] == ["SCHEDULED_VERIFIED", "SCHEDULED_VERIFIED"]
-    assert [d for _, d in fake.created] == [bp.iso(bp.parse_utc(x)) for x in ("2026-12-02T09:00:00Z", "2026-12-02T21:00:00Z")]  # 01:00 then 13:00 PT
+    assert [d for _, d in fake.created] == [bp.iso(bp.parse_utc(x)) for x in ("2026-12-02T21:15:00Z", "2026-12-03T21:30:00Z")]  # one post per 24 h 15 min: 13:15, then 13:30 PT
     assert all(i["state"] == pl.SUBMITTED for i in pub["items"].values())
     out2, _ = _run(fake, _released("FAC-20261120-001", "FAC-20261120-002"), pub)             # idempotent: nothing new
     assert out2 == [] and len(fake.created) == 2
@@ -386,3 +404,92 @@ def test_every_step_using_repo_code_runs_after_checkout():
             body = st.get("run", "")
             if ("cimos_control" in body or "ledger_sync.sh" in body) and not seen:
                 raise AssertionError(f"{name}: step '{st.get('name', body[:40])}' uses repo code before actions/checkout")
+
+
+def test_full_today_books_next_day_using_slot_date_in_limit_query():
+    """2026-12-13/14 regression: dailyPostingLimits without `date` checks NOW, so a full day blocked every future slot."""
+    asked = []
+
+    class DayLimited(FakeBuffer):
+        def call(self, q):
+            if "dailyPostingLimits" in q:
+                m = re.search(r'date: "([^"]+)"', q)
+                asked.append(m.group(1) if m else None)
+                day = bp.parse_utc(m.group(1)).astimezone(ZoneInfo(REG["timezone"])).date() if m else None
+                full = day is None or day == NOW.astimezone(ZoneInfo(REG["timezone"])).date()
+                ch = "ch-fac" if "ch-fac" in q else "6af24d2e62b70b94b0d7a9b4"
+                return {"dailyPostingLimits": [{"channelId": ch, "isAtLimit": full, "scheduled": 2}]}
+            return super().call(q)
+
+    fake = DayLimited()
+    out, _ = _run(fake, _released("FAC-20261120-001"))
+    assert out[0]["status"] == "SCHEDULED_VERIFIED"
+    assert all(a is not None for a in asked)                                   # date always sent
+    tz = ZoneInfo(REG["timezone"])
+    booked = bp.parse_utc(fake.created[0][1]).astimezone(tz).date()
+    assert booked > NOW.astimezone(tz).date()                                   # not today
+
+
+def test_limit_still_fails_closed_when_every_day_is_full():
+    out, _ = _run(FakeBuffer(limit=True), _released("FAC-20261120-001"))
+    assert out[0]["status"] == "SKIPPED_AT_POSTING_LIMIT"
+
+
+# --- Buffer's rolling 24 h limit (T38) ----------------------------------------------------------------
+def _utc(x):
+    return bp.parse_utc(x)
+
+
+def test_rolling_limit_reproduces_the_dec_failures_and_shifts_by_minutes():
+    """MON-20261212-003 (2026-12-16 20:00Z) failed 24 h after the 2026-12-15 20:04Z send: one post per rolling 24 h."""
+    fit = bp.fit_rolling_limit
+    assert bp.ROLLING_LIMIT == 1
+    assert fit(_utc("2026-12-16T20:00:00Z"), {_utc("2026-12-15T20:00:00Z")}) == _utc("2026-12-16T20:15:00Z")
+    assert fit(_utc("2026-12-13T09:00:00Z"), {_utc("2026-12-12T21:00:00Z")}) is None                  # 12 h later: skip the slot
+    assert fit(_utc("2026-12-13T09:00:00Z"), {_utc("2026-12-12T10:00:00Z")}) is None                  # would need +75 min
+    gap = {_utc("2026-12-12T08:00:00Z"), _utc("2026-12-13T21:00:00Z")}                                # filling a gap must not sink a later post
+    assert fit(_utc("2026-12-13T09:00:00Z"), gap) is None
+
+
+def test_a_week_of_scheduling_never_exceeds_one_post_per_rolling_24h():
+    cids = [f"FAC-20261120-{n:03d}" for n in range(1, 7)]
+    prod = json.loads(json.dumps(PROD)); prod["released"] = {}
+    for i, cid in enumerate(cids):
+        sha = f"{i:064x}"
+        prod["released"][cid] = {"stage": "DELIVERED", "channel_key": "DAAS-FACTS", "approved_by": "Pat Editor", "approved_at": "t",
+                                 "approved_media_sha256": sha, "verified_sha256": sha, "media_url": f"https://r2/{cid}.mp4",
+                                 "title": "Why does ice float?", "description": "d", "delivered_at": f"2026-12-01T10:{i:02d}:00Z"}
+    fake = FakeBuffer()
+    out, pub = _run(fake, prod)
+    assert [o["status"] for o in out] == ["SCHEDULED_VERIFIED"] * len(cids)
+    dues = sorted(_utc(d) for _, d in fake.created)
+    assert all(b - a >= bp.ROLLING_WINDOW for a, b in zip(dues, dues[1:]))
+    slots = [bp.registry_slot(REG, "DAAS-FACTS", d) for d in dues]
+    assert None not in slots and len(set(slots)) == len(cids)                             # one post per slot
+    assert (dues[-1] - dues[0]).total_seconds() / 3600 <= 24 * len(cids) + 12             # at most about one slot lost
+
+
+def test_failed_posts_do_not_count_toward_the_limit_but_ambiguous_ones_do():
+    it = lambda reason: {"items": {"a": {"channel_key": "DAAS-FACTS", "state": pl.QUARANTINED, "reason": reason, "due_at": "2026-12-12T09:00:00.000Z"}}}
+    assert bp.channel_dues(it("BUFFER_STATUS_ERROR"), "DAAS-FACTS") == set()
+    assert len(bp.channel_dues(it("AMBIGUOUS_CALL TimeoutError"), "DAAS-FACTS")) == 1
+
+
+def test_shifted_post_still_occupies_its_slot():
+    from cimos_control import ops_state
+    pub = {"items": {"a": {"channel_key": "DAAS-FACTS", "state": pl.SUBMITTED, "due_at": "2026-12-02T09:45:00.000Z"}}}
+    assert bp.pick_slot(REG, "DAAS-FACTS", pub, set(), _utc("2026-12-02T08:00:00Z")) == _utc("2026-12-02T21:00:00Z")
+    assert "2026-12-02T09:00:00Z" not in ops_state.free_slots(REG, pub, _utc("2026-12-02T08:00:00Z"))["DAAS-FACTS"]
+
+
+def test_a_newer_render_of_an_escalated_item_gets_its_own_review():
+    row = {"run_id": "1", "media_sha256": "a" * 64, "at": "2026-12-22T01:00:00+00:00"}
+    prod = {"produced": {"LUX-20261212-002": row},
+            "editorial": {"LUX-20261212-002": {"decision": "ESCALATE", "policy": "editorial-v3", "at": "2026-12-22T02:00:00Z"}}}
+    assert op.auto_candidates(prod, set(), "editorial-v3") == []                      # final for the bytes it judged
+    row.update(at="2026-12-23T17:41:25+00:00", run_id="2", media_sha256="b" * 64)     # fixed and re-rendered
+    c = op.auto_candidates(prod, set(), "editorial-v3")
+    assert [(x["run_id"], x["media_sha256"]) for x in c] == [("2", "b" * 64)]
+    assert op.auto_candidates(prod, {"LUX-20261212-002"}, "editorial-v3") == []       # an open human request still owns it
+    row["at"] = None
+    assert op.auto_candidates(prod, set(), "editorial-v3") == []                      # unreadable time: stays held

@@ -1,0 +1,236 @@
+{
+ "schema": 1,
+ "channel_key": "DAAS-BUSINESS",
+ "week": "2026-W52",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "BIZ-P-2026W52-01",
+   "day": "2026-12-21",
+   "time_local": "11:00",
+   "type": "image",
+   "text": "Before you shred old files: some business tax records need to last 7 years.\n\nThe IRS baseline is 3 years. Payroll tax records: at least 4. If you left out more than 25% of gross income: 6. For a bad debt or worthless securities claim: 7. Never filed a return? Keep those records indefinitely.\n\nSource: IRS.",
+   "image": {
+    "headline": "How long to keep tax records",
+    "visual": {
+     "kind": "bars",
+     "title": "Years to keep",
+     "items": [
+      [
+       "Most records",
+       3
+      ],
+      [
+       "Payroll taxes",
+       4
+      ],
+      [
+       "Income left out",
+       6
+      ],
+      [
+       "Bad debt claim",
+       7
+      ]
+     ],
+     "highlight": 3
+    }
+   },
+   "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+     "title": "IRS: How long should I keep records?",
+     "supports": "Keep records 3 years in the default case; 6 years if you don't report income you should and it is more than 25% of the gross income shown; 7 years for a claim for a loss from worthless securities or a bad debt deduction; indefinitely if you file no return or a fraudulent return; employment tax records at least 4 years after the tax is due or paid, whichever is later.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "BIZ-P-2026W52-02",
+   "day": "2026-12-22",
+   "time_local": "11:00",
+   "type": "poll",
+   "text": "January is close. What does your business need most in the first quarter?",
+   "poll": {
+    "options": [
+     "More clients",
+     "Cleaner bookkeeping",
+     "Better cash flow",
+     "Time back from admin"
+    ]
+   },
+   "hashtags": [
+    "#DAASBusiness",
+    "#Planning"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "BIZ-P-2026W52-03",
+   "day": "2026-12-23",
+   "time_local": "11:00",
+   "type": "quiz",
+   "text": "You paid a freelancer $1,500 in 2026. Does the IRS require a Form 1099-NEC?",
+   "quiz": {
+    "options": [
+     "Yes, the threshold is $600",
+     "No, the 2026 threshold is $2,000",
+     "Yes, every payment counts",
+     "Only if they ask for one"
+    ],
+    "correct": 1,
+    "explanation": "For payments made in 2026 the reporting threshold is $2,000. It was $600 for payments made before 2026. (IRS)."
+   },
+   "hashtags": [
+    "#DAASBusiness",
+    "#Freelance"
+   ],
+   "computed": [
+    {
+     "expr": "2000-1500",
+     "states": 500,
+     "note": "$1,500 is the example payment, $500 under the threshold"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return",
+     "title": "IRS: Am I required to file a Form 1099?",
+     "supports": "Form 1099-NEC: for payments made before 2026 the reporting threshold is $600; for payments made in 2026 it is $2,000; if you have 10 or more information returns, you must file them electronically.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "BIZ-P-2026W52-04",
+   "day": "2026-12-24",
+   "time_local": "11:00",
+   "type": "promo",
+   "text": "Employers pay a 6% federal unemployment tax on the first $7,000 of each worker's wages.\n\nThe full answer in under a minute: Why Employers Pay FUTA Tax and Workers Never Do",
+   "video_id": "r1wu2lk5isU",
+   "hashtags": [
+    "#DAASbusiness"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/taxtopics/tc759",
+     "title": "IRS Topic no. 759 (reviewed Nov 9, 2026): Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return - filing and deposit requirements",
+     "supports": "The FUTA tax rate is 6.0%; the tax applies to the first $7,000 you paid to each employee as wages during the year; you may receive a credit of up to 5.4% of FUTA taxable wages when you file your Form 940; if you're entitled to the maximum 5.4% credit, the FUTA tax rate after credit is 0.6%; you must file if you paid wages of $1,500 or more to employees in any calendar quarter, or had one or more employees for at least some part of a day in any 20 or more different weeks; the due date for filing the Form 940 is January 31, but if you deposited all FUTA tax when due, you have until February 10 to file; if your FUTA tax liability is more than $500 for the calendar year, you must deposit at least one quarterly payment."
+    },
+    {
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/futa-credit-reduction",
+     "title": "IRS (reviewed Sep 8, 2026): FUTA credit reduction",
+     "supports": "A state is a credit reduction state if it has taken loans from the federal government to meet its unemployment benefit liabilities and has not repaid them in the allowable time frame; the reduction schedule is 0.3% for the first year the state is a credit reduction state, with an additional 0.3% for each later year; a 0.3% reduction takes the credit from 5.4% to 5.1%, for an effective FUTA rate of 0.9%."
+    },
+    {
+     "url": "https://quickbooks.intuit.com/r/taxes/what-is-futa/",
+     "title": "QuickBooks: What is FUTA tax? Rates, who pays, and how to calculate",
+     "supports": "The FUTA tax rate is 6% on the first $7,000 of an employee's wages; the rate can be as low as 0.6% if you pay state unemployment taxes; only the employer pays FUTA taxes, and it is not withheld from employee wages."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=r1wu2lk5isU",
+     "title": "our own Short",
+     "supports": ""
+    }
+   ],
+   "computed": [],
+   "auto": true
+  },
+  {
+   "post_id": "BIZ-P-2026W52-05",
+   "day": "2026-12-25",
+   "time_local": "11:00",
+   "type": "image",
+   "text": "Drove for work in 2026? One mileage rate won't cover the whole year.\n\nThe IRS revised its optional standard mileage rates starting July 1, 2026. Split your log at that date: trips through June 30 use the earlier rate, and trips from July 1 use the revised one.\n\nSource: IRS Internal Revenue Bulletin 2026-29.",
+   "image": {
+    "headline": "Split your 2026 mileage log",
+    "visual": {
+     "kind": "compare",
+     "left": {
+      "title": "To June 30",
+      "points": [
+       "earlier 2026 rate"
+      ]
+     },
+     "right": {
+      "title": "From July 1",
+      "points": [
+       "revised rate"
+      ]
+     }
+    }
+   },
+   "hashtags": [
+    "#DAASBusiness",
+    "#Mileage",
+    "#Taxes"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/pub/irs-irbs/irb26-29.pdf",
+     "title": "IRS: Internal Revenue Bulletin 2026-29 (Announcement 2026-11)",
+     "supports": "Revises the optional standard mileage rates for business, medical or moving use of an automobile; the revised rates are effective beginning July 1, 2026 and modify Notice 2026-10, whose rates apply to expenses through June 30.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "BIZ-P-2026W52-06",
+   "day": "2026-12-26",
+   "time_local": "11:00",
+   "type": "text",
+   "text": "Paying contractors? Your 1099-NEC deadline for 2026 lands on Monday, February 1.\n\nThe usual date is January 31, for both the IRS and the contractor. In 2027 that's a Sunday, and the IRS moves weekend due dates to the next business day. If you have 10 or more information returns in total, you must file them electronically.\n\nSource: IRS.\n\nWe turn one small-business rule at a time into a Short; subscribe if you want the next deadline early.",
+   "hashtags": [
+    "#DAASBusiness",
+    "#1099NEC"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/a-guide-to-information-returns",
+     "title": "IRS: A guide to information returns",
+     "supports": "Form 1099-NEC: due to IRS January 31, due to recipient January 31; if the due date falls on a weekend or holiday, the due date is the next business day.",
+     "fetched": "2026-12-20"
+    },
+    {
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return",
+     "title": "IRS: Am I required to file a Form 1099?",
+     "supports": "Form 1099-NEC: for payments made before 2026 the reporting threshold is $600; for payments made in 2026 it is $2,000; if you have 10 or more information returns, you must file them electronically.",
+     "fetched": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "post_id": "BIZ-P-2026W52-07",
+   "day": "2026-12-27",
+   "time_local": "11:00",
+   "type": "quiz",
+   "text": "Closing a partnership or corporation this year. What do you mark on its last tax return?",
+   "quiz": {
+    "options": [
+     "Nothing, just stop filing",
+     "The \"final return\" box",
+     "The \"amended return\" box",
+     "A zero in every field"
+    ],
+    "correct": 1,
+    "explanation": "Check the \"final return\" box near the top of the front page. The IRS closing list also covers employees, contractor payments and taxes owed, and says to keep employment tax records at least 4 years (IRS)."
+   },
+   "hashtags": [
+    "#DAASBusiness",
+    "#Entrepreneur"
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/closing-a-business",
+     "title": "IRS: Closing a business",
+     "supports": "File a final return and related forms; partnerships and corporations check the final return box near the top of the front page of the return; take care of employees; pay the tax you owe; report payments to contract workers; keep all records of employment taxes for at least four years (4 years).",
+     "fetched": "2026-12-20"
+    }
+   ]
+  }
+ ]
+}

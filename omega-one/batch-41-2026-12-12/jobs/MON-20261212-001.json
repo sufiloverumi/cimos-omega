@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261212-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+  "title_candidates": [
+    "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+    "Bank Check Holds Explained: What Regulation CC Requires",
+    "Check Deposit Holds: The Next-Day Rule Banks Must Follow"
+  ],
+  "description": "Check deposit holds: under Regulation CC, banks must make the first $275 of most check deposits available the next business day (up from $225 on July 1, 2025); when longer holds are allowed. Sources: CFPB Regulation CC threshold adjustments; Federal Reserve Guide to Regulation CC. Question for you: has a bank ever held your check longer than you expected? Education only.",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Banking",
+    "#PersonalFinance",
+    "#Shorts"
+  ],
+  "tags": [
+    "check deposit hold",
+    "regulation cc",
+    "funds availability",
+    "how long can a bank hold a check",
+    "check clearing"
+  ],
+  "script": "Banks must make the first $275 of most check deposits available the next business day. That's Regulation CC, and the amount rose from $225 on July 1, 2025. Some deposits made in person are due the next business day in full: cash, electronic payments, U.S. Treasury checks, cashier's checks and checks drawn on your own bank. Other local checks generally must be available by the second business day. Banks may hold longer in some cases: deposits over $6,725, new accounts open less than 30 days, repeatedly overdrawn accounts, or reasonable doubt a check will clear. Depositing a large holiday check? Ask about the bank's hold policy first. So the first $275 of a check deposit should be ready the next business day. Follow The Money Systems for banking rules you can use.",
+  "scenes": [
+    {
+      "text": "First $275: next business day",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$275",
+        "label": "minimum check deposit amount available the next business day"
+      }
+    },
+    {
+      "text": "Up from $225 in July 2025",
+      "visual_intent": "change",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2020: $225",
+          "July 1, 2025: $275"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Next-day in full, in person",
+      "visual_intent": "next day",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Cash",
+          "Electronic payments",
+          "Treasury and cashier's checks",
+          "Checks on your own bank"
+        ]
+      }
+    },
+    {
+      "text": "Other local checks: day two",
+      "visual_intent": "local",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Deposit day",
+          "Next day: first $275",
+          "Second business day: rest"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "When banks can hold longer",
+      "visual_intent": "exceptions",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Deposits over $6,725",
+          "Accounts under 30 days old",
+          "Repeated overdrafts",
+          "Reasonable doubt"
+        ]
+      }
+    },
+    {
+      "text": "Big check? Ask first",
+      "visual_intent": "tip",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Small check",
+          "points": [
+            "mostly next day"
+          ]
+        },
+        "right": {
+          "title": "Large check",
+          "points": [
+            "may be held longer"
+          ]
+        }
+      }
+    },
+    {
+      "text": "$275 ready next day",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "$275",
+        "label": "Regulation CC minimum amount"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/final-rules/availability-funds-and-collection-checks-regulation-cc-threshold-adjustments/",
+      "title": "CFPB (May 13, 2024; effective Jul 1, 2025): Availability of Funds and Collection of Checks (Regulation CC) Threshold Adjustments",
+      "supports": "Thresholds effective from July 1, 2025 for five years: Minimum Amount, 12 CFR 229.10(c)(1)(vii), $275 (previously $225); New-Account Amount $6,725 (previously $5,525); Large-Deposit Threshold $6,725 (previously $5,525); Repeatedly Overdrawn Threshold $6,725.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.federalreserve.gov/supervisionreg/guide-regulation-cc-compliance.htm",
+      "title": "Federal Reserve (updated Dec 12, 2025): A Guide to Regulation CC Compliance",
+      "supports": "Cash, electronic payments, U.S. Treasury checks, cashier's, certified or teller's checks and on-us checks deposited in person must be made available on the first business day following the banking day of deposit; the EFA Act requires the first $275 of a deposit not already subject to next-day availability to be made available by the first business day; local checks must be made available by the second business day following the day of deposit; exception holds apply to large deposits greater than $6,725, redeposited checks, repeatedly overdrawn accounts, reasonable cause to doubt collectibility, emergency conditions, and new accounts open less than 30 days.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20240513a.htm",
+      "title": "Federal Reserve Board press release (May 13, 2024): Agencies announce inflation-adjusted dollar thresholds for Regulation CC funds availability",
+      "supports": "The adjustment covers the minimum amount of deposited funds that banks must make available for withdrawal by opening of business on the next day; the compliance date for the new amounts is July 1, 2025.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "check deposit hold"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-mon-20261212-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Holiday checks and year-end bonuses; most 'check hold' Shorts are anecdotes. Ours gives the regulator's exact $275 next-day rule (new since July 2025) and the exception list.",
+    "hook": "Banks must make the first $275 of most check deposits available the next business day.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'First $275: next business day'",
+    "cta": "Follow The Money Systems for banking rules you can use.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a payoff title and a loop ending lifts average percentage viewed on Money Systems.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 72,
+      "retention_potential": 72,
+      "originality": 76,
+      "seo_discoverability": 84,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 75.9,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

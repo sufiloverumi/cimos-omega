@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261212-004",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Extra Dry vs Brut Champagne: Which One Is Sweeter",
+  "title_candidates": [
+    "Extra Dry vs Brut Champagne: Which One Is Sweeter",
+    "Extra Dry Champagne Is Sweeter Than Brut",
+    "Champagne Sweetness Labels From Brut Nature to Doux"
+  ],
+  "description": "Extra Dry vs Brut: Extra Dry Champagne (12-17 g/L sugar) is sweeter than Brut (under 12 g/L). The full scale from Brut Nature to Doux, sugar per glass, and why sources' ranges overlap. Sources: Decanter; Wine Folly; Difford's Guide. Question for you: which do you pour for New Year's, Brut or something sweeter?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Champagne",
+    "#Wine",
+    "#Shorts"
+  ],
+  "tags": [
+    "extra dry vs brut",
+    "champagne sweetness scale",
+    "brut vs extra dry champagne",
+    "demi sec champagne",
+    "champagne labels"
+  ],
+  "script": "Extra Dry Champagne is actually sweeter than Brut. The label tracks sugar added in a step called dosage, the liqueur d'expédition. Decanter lists the scale. Brut Nature: under 3 grams per liter. Extra Brut: 0 to 6. Brut: under 12, by far the most popular. Extra Dry: 12 to 17. Sec: 17 to 32. Demi-sec: 32 to 50. Doux: more than 50. So on a Champagne label, Dry means sweeter than Brut. Wine Folly puts it per glass: about half a gram of sugar in Brut Nature, 2 grams in Brut, and 8 in Demi-Sec. Difford's Guide warns the grades overlap, and its own ranges differ slightly, so treat the numbers as bands. For a dessert toast, look past Brut toward Demi-sec. Follow DAAS Luxury for labels decoded before you pour.",
+  "scenes": [
+    {
+      "text": "Extra Dry is sweeter",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Extra Dry",
+          "points": [
+            "12-17 g/L sugar"
+          ]
+        },
+        "right": {
+          "title": "Brut",
+          "points": [
+            "under 12 g/L"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Sweetness comes from dosage",
+      "visual_intent": "dosage",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Base wine",
+          "Dosage (liqueur d'expédition)",
+          "Label term"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Brut Nature to Brut",
+      "visual_intent": "dry end",
+      "visual": {
+        "kind": "bars",
+        "title": "Max sugar, g/L",
+        "items": [
+          [
+            "Brut Nature",
+            3
+          ],
+          [
+            "Extra Brut",
+            6
+          ],
+          [
+            "Brut",
+            12
+          ]
+        ],
+        "unit": "g/L",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Extra Dry to Doux",
+      "visual_intent": "sweet end",
+      "visual": {
+        "kind": "bars",
+        "title": "Max sugar, g/L",
+        "items": [
+          [
+            "Extra Dry",
+            17
+          ],
+          [
+            "Sec",
+            32
+          ],
+          [
+            "Demi-sec",
+            50
+          ]
+        ],
+        "unit": "g/L",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Per glass: 0.5 g to 8 g",
+      "visual_intent": "glass",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Brut",
+          "points": [
+            "about 2 g per glass"
+          ]
+        },
+        "right": {
+          "title": "Demi-Sec",
+          "points": [
+            "about 8 g per glass"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Ranges overlap by source",
+      "visual_intent": "caveat",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Decanter: Brut under 12",
+          "Difford's: Brut 0-15",
+          "Treat as bands"
+        ]
+      }
+    },
+    {
+      "text": "Dessert? Try Demi-sec",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Read the term",
+          "Match the food",
+          "Pour"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.decanter.com/learn/advice/what-is-brut-mean-on-a-champagne-51775/",
+      "title": "Decanter (updated Jul 15, 2021): What does 'Brut' mean on a Champagne label?",
+      "supports": "Doux: more than 50 g/L; Demi-sec: 32-50 g/L; Sec: 17-32 g/L; Extra dry: 12-17 g/L; Brut: less than 12 g/L; Extra brut: 0-6 g/L; Brut nature / zero dosage: less than 3 g/L; Brut is the second driest category of Champagne and is by far the most popular; the sugar comes from the dosage.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://winefolly.com/deep-dive/how-much-sugar-in-brut-champagne/",
+      "title": "Wine Folly (modified Dec 11, 2024): Champagne Sweetness Scale - From Brut to Doux",
+      "supports": "Brut Nature 0-3 g/L; Extra Brut 0-6 g/L; Brut 0-12 g/L; Extra Dry 12-17 g/L; Dry 17-32 g/L; Demi-Sec 32-50 g/L; Doux 50+ g/L; sweetness is added during the liqueur d'expedition step; sugar per 5 oz glass: Brut Nature 0.5 g, Brut 2 g, Demi-Sec 8 g.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.diffordsguide.com/encyclopedia/93/bws/champagne-levels-of-dryness",
+      "title": "Difford's Guide (updated Mar 24, 2014): Champagne levels of dryness",
+      "supports": "Confusingly the grades applied to champagne according to their sugar content overlap; Brut 0-15 grams of sugar per litre; Extra-sec 12-20 grams; Sec 17-35 grams; Demi-sec 33-50 grams; Doux over 50 grams per litre; the amount of liqueur d'expedition added during dosage affects how sweet a champagne tastes.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "extra dry vs brut"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch42-lux-20261212-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 42, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "New Year's Eve buying peaks this month and 'Extra Dry' misleads most shoppers; most Shorts show the scale without the per-glass sugar or the source disagreement. Ours gives both.",
+    "hook": "Extra Dry Champagne is actually sweeter than Brut.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Extra Dry is sweeter'",
+    "cta": "Follow DAAS Luxury for labels decoded before you pour.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook with a payoff title tests whether a myth-reversal opening lifts stayed-to-watch on Luxury.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 80,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 77.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

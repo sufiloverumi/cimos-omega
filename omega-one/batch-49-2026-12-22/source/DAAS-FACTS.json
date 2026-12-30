@@ -1,0 +1,311 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Supermoon Explained: 14% Bigger, 30% Brighter",
+      "title_candidates": [
+        "December Supermoon: Closest Full Moon Since 2018",
+        "December Supermoon 2026 Is 221,667 Miles Away",
+        "Supermoon Explained: 14% Bigger, 30% Brighter",
+        "Why the December 2026 Full Moon Is a Supermoon"
+      ],
+      "script": "At 221,667 miles away, December's full Moon is the closest full Moon since January 2018. It peaks on December 23 at 8:28 p.m. Eastern, which is 01:28 UTC on December 24. That makes it a supermoon: a full Moon within 90 percent of perigee, the Moon's closest point to Earth in its orbit. The Moon's distance varies by about 25,000 miles between perigee and apogee. National Geographic notes this one is just 84 miles farther than the January 2018 supermoon. Compared with the smallest full Moon of the year, a supermoon can look up to 14 percent larger and up to 30 percent brighter. And the giant Moon at moonrise is an optical illusion. EarthSky says no full supermoon will come closer until 2028. Follow DAAS Facts for the sky events worth stepping outside for.",
+      "scenes": [
+        {
+          "text": "Closest full Moon since 2018",
+          "visual_intent": "hook distance",
+          "visual": {
+            "kind": "number",
+            "value": "221,667 miles",
+            "label": "December 2026 full Moon"
+          }
+        },
+        {
+          "text": "Dec 23, 8:28 p.m. Eastern",
+          "visual_intent": "timing",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Dec 23, 8:28 p.m. ET: peak",
+              "Dec 24, 01:28 UTC: same moment"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Supermoon: within 90% of perigee",
+          "visual_intent": "definition",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Moon orbits Earth",
+              "Perigee: closest point",
+              "Full Moon near perigee"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Distance swings about 25,000 miles",
+          "visual_intent": "orbit",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Perigee",
+              "points": [
+                "closest"
+              ]
+            },
+            "right": {
+              "title": "Apogee",
+              "points": [
+                "farthest"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Just 84 miles farther than 2018",
+          "visual_intent": "comparison",
+          "visual": {
+            "kind": "number",
+            "value": "84 miles",
+            "label": "farther than the January 2018 supermoon"
+          }
+        },
+        {
+          "text": "Up to 14% larger, 30% brighter",
+          "visual_intent": "size and brightness",
+          "visual": {
+            "kind": "bars",
+            "title": "vs the smallest full Moon",
+            "items": [
+              [
+                "Larger",
+                14
+              ],
+              [
+                "Brighter",
+                30
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "None closer until 2028",
+          "visual_intent": "payoff",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Moonrise size is an illusion",
+              "No closer full supermoon until 2028"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nationalgeographic.com/science/article/december-2026-supermoon",
+          "title": "National Geographic: The Biggest Supermoon of 2026 Is Coming Just Before Christmas (Dec 17, 2026)",
+          "supports": "On December 23, the moon will reach peak illumination at 8:28 p.m. ET; at 221,667 miles away, it will be just 84 miles farther from Earth than the January 2018 supermoon; closer to Earth than any full moon in nearly nine years; a supermoon can appear up to 14 percent larger and up to 30 percent brighter than the smallest full moon of the year; most people notice the increase in brightness more readily than the increase in apparent size; the distance varies by about 25,000 miles from perigee to apogee; a full moon within 90 percent of perigee counts as a supermoon; the moon seeming large near the horizon is an optical illusion.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://skyatnightmagazine.com/news/christmas-eve-supermoon-2026",
+          "title": "BBC Sky at Night Magazine: Christmas Eve Supermoon 2026 rises this week (Dec 21, 2026)",
+          "supports": "The full Moon reaches peak illumination on the morning of December 24 at 01:28 UTC (December 23 at 20:28 EST); it's the closest full Moon to Earth since January 2018; a full Moon within 90% of its closest approach to Earth is a perigee full Moon, popularly known as a supermoon; December's full Moon is known as the Cold Moon.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://earthsky.org/space/what-is-a-supermoon",
+          "title": "EarthSky: What's a supermoon? Here are the supermoons in 2026",
+          "supports": "Perigee is the moon's closest point to Earth in a month; the Dec 24, 2026 full supermoon is 221,667 miles (356,740 kilometers) away; the 2026 December full supermoon will be the closest supermoon since 2018 and closest until 2028; up to 14% larger and some 30% brighter than a micromoon.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "supermoon",
+      "hashtags": [
+        "#DAASFacts",
+        "#Supermoon",
+        "#Space",
+        "#Shorts"
+      ],
+      "tags": [
+        "December supermoon",
+        "supermoon 2026",
+        "closest full moon",
+        "cold moon 2026",
+        "perigee",
+        "supermoon explained"
+      ],
+      "description": "Supermoon explained: December 2026's supermoon: at 221,667 miles, the full Moon on December 23 (8:28 p.m. ET; 01:28 UTC Dec 24) is the closest since January 2018 and none comes closer until 2028. A supermoon is a full Moon within 90% of perigee and can look up to 14% larger and 30% brighter than the smallest full Moon. Sources: National Geographic; BBC Sky at Night Magazine; EarthSky. Question for you: did the supermoon look bigger to you, or just brighter?",
+      "factors": [
+        84,
+        78,
+        74,
+        80,
+        70,
+        72,
+        80
+      ],
+      "rationale": "Seasonal research priority (research/LATEST.md): the closest full Moon since 2018 falls this week; most coverage stops at 'biggest supermoon' while this script adds the 84-mile comparison with 2018, the 90%-of-perigee definition and why brightness shows more than size.",
+      "hypothesis": "A dated sky-event Short with a number hook gets search lift in the event week on Facts."
+    },
+    {
+      "n": 2,
+      "title": "Why Stars Twinkle but Planets Shine Steady",
+      "title_candidates": [
+        "Why Stars Twinkle but Planets Shine Steady",
+        "Why Stars Twinkle: The Air Bends Their Light",
+        "Stars Twinkle, Planets Don't: Here's the Reason",
+        "Why Do Planets Not Twinkle Like Stars Do?"
+      ],
+      "script": "Stars twinkle but planets usually don't, and the difference is how big they look. Stars are so far away that they appear only as pinpoints. Their light crosses layers of air at different temperatures, and each layer bends it slightly. Warm air bends light less and cool air bends it more, and air temperature typically drops 6.5 degrees Celsius for every kilometre you go up. As air pockets rise and fall, a star's narrow beam keeps shifting, so it flickers. Planets are much closer, so they show tiny disks. Light from different parts of a disk zigs and zags too, but the shifts average out. Near the horizon you look through more air, so even planets can twinkle there. Without an atmosphere, stars wouldn't twinkle at all. Follow DAAS Facts for the physics behind everyday sights.",
+      "scenes": [
+        {
+          "text": "Stars twinkle, planets usually don't",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Star",
+              "points": [
+                "pinpoint: twinkles"
+              ]
+            },
+            "right": {
+              "title": "Planet",
+              "points": [
+                "tiny disk: steady"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Stars look like pinpoints",
+          "visual_intent": "point source",
+          "visual": {
+            "kind": "number",
+            "value": "1",
+            "label": "pinpoint of light, even in large telescopes"
+          }
+        },
+        {
+          "text": "Air layers bend starlight",
+          "visual_intent": "refraction",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Starlight enters the air",
+              "Warm and cool layers",
+              "Path bends"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "6.5 degrees Celsius per kilometre",
+          "visual_intent": "temperature drop",
+          "visual": {
+            "kind": "number",
+            "value": "6.5 C",
+            "label": "cooler per kilometre up"
+          }
+        },
+        {
+          "text": "Shifting beam makes it flicker",
+          "visual_intent": "name it",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Air pockets rise and fall",
+              "Beam shifts",
+              "Star flickers"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Planet disks average out",
+          "visual_intent": "why planets are steady",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Closer to Earth",
+              "Tiny disk, not a point",
+              "Shifts cancel out"
+            ]
+          }
+        },
+        {
+          "text": "No atmosphere, no twinkling",
+          "visual_intent": "loop takeaway",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Low near the horizon",
+              "points": [
+                "planets can twinkle"
+              ]
+            },
+            "right": {
+              "title": "No atmosphere",
+              "points": [
+                "stars wouldn't twinkle"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://earthsky.org/space/why-dont-planets-twinkle-as-stars-do/",
+          "title": "EarthSky: Why do stars twinkle, but planets don't?",
+          "supports": "Stars twinkle because they're so far away from Earth that, even through large telescopes, they appear only as pinpoints; the atmosphere's temperature and density layers disturb the pinpoint light (scintillation); planets shine more steadily because they're closer to Earth and appear as tiny disks, and the zigs and zags of light from different parts of the disk cancel each other out; you might see planets twinkling low in the sky, because toward any horizon you're looking through more atmosphere.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://www.hko.gov.hk/en/education/earth-science/optical-phenomena/00356-why-do-stars-twinkle.html",
+          "title": "Hong Kong Observatory: Why do stars twinkle?",
+          "supports": "What distorts the light coming from a star is temperature variations in the air; warm air bends light less, while cool air bends more; air temperature typically decreases by 6.5 degrees Celsius for every kilometre you go up; any star except the sun is so far away that it sends practically a single ray of light toward us.",
+          "retrieved_on": "2026-12-22"
+        },
+        {
+          "url": "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
+          "title": "UW-Madison News: Curiosities: Why do stars appear to twinkle in the night sky?",
+          "supports": "Stars twinkle because we view them through our atmosphere; without air, stars do not twinkle at all; a ray bends slightly each time it enters warmer or cooler air, and with rising and falling air pockets the path of starlight constantly shifts; planets are so much closer that we can see their disks, so their points average out and they generally don't twinkle nearly as much.",
+          "retrieved_on": "2026-12-22"
+        }
+      ],
+      "primary_query": "why stars twinkle",
+      "hashtags": [
+        "#DAASFacts",
+        "#Astronomy",
+        "#Science",
+        "#Shorts"
+      ],
+      "tags": [
+        "why stars twinkle",
+        "why planets don't twinkle",
+        "scintillation",
+        "stars vs planets",
+        "night sky science"
+      ],
+      "description": "Why stars twinkle: stars look like pinpoints, so air layers at different temperatures (warm air bends light less, cool air more) make their narrow beam shift and flicker. Planets show tiny disks whose shifts average out, so they shine steadily, except low near the horizon. Sources: EarthSky; Hong Kong Observatory; UW-Madison News. Question for you: which bright 'star' near the Moon this week was really a planet?",
+      "factors": [
+        76,
+        72,
+        74,
+        72,
+        74,
+        70,
+        78
+      ],
+      "rationale": "Winter nights and this week's supermoon put people outside looking up; most twinkle explainers stop at 'turbulence' while the Hong Kong Observatory notes it is temperature variation that bends the light, and few explain why planets near the horizon can twinkle too.",
+      "hypothesis": "A contrast hook with a descriptive title tests whether evergreen sky physics holds retention on Facts beside a dated event Short."
+    }
+  ]
+}

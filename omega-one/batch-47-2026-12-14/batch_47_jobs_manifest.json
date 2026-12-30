@@ -1,0 +1,33 @@
+{
+  "batch": "daas_batch_47X",
+  "created": "2026-12-14",
+  "source_manifest": "original Claude scripts in omega-one/batch-47-2026-12-14/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "FAC-20261214-001",
+      "draft_id": "claude-batch47-fac-20261214-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Frost at 36 Degrees? Why Your Windshield Freezes First",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 78.7,
+      "script_sha256": "379ab7de8ec042044d08b44893e4be6ef3cb9705ea7c5feea20c74e278c90663",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20261214-001",
+      "draft_id": "claude-batch47-mon-20261214-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "International Money Transfer Sent? You Can Still Cancel",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 76.1,
+      "script_sha256": "6b8ee33cd6dbcbe0a8e7cb277dc0676e6efc5a144182c18f15f18aaeaaaeffb9",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

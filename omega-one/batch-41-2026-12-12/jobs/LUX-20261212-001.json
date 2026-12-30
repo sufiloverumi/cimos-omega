@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261212-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
+  "title_candidates": [
+    "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
+    "What A5 Means on Wagyu: Yield A, Quality 5",
+    "Wagyu Grades Explained: The Lowest Score Wins",
+    "A5 Wagyu Label: How Japan Grades Luxury Beef"
+  ],
+  "description": "A5 wagyu grading: A is the yield grade, 5 the quality grade, and grade 5 needs a Beef Marbling Standard score of 8 to 12; the final quality grade is the lowest of four scores. Sources: Crowd Cow; Mashed; The Wagyu Shop. Question for you: have you tried A5 wagyu, and was it worth the price?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Wagyu",
+    "#LuxuryFood",
+    "#Shorts"
+  ],
+  "tags": [
+    "a5 wagyu",
+    "wagyu grading",
+    "beef marbling standard",
+    "japanese wagyu",
+    "luxury beef"
+  ],
+  "script": "A5 wagyu demands a marbling score between 8 and 12, the top of the scale. In Japan, the Japan Meat Grading Association grades beef carcass by carcass. The letter is the yield grade: A is above standard, B is standard, C is below. The number, from 1 to 5, is the quality grade. It's set by four scores: marbling, meat color and brightness, firmness and texture, and fat color and quality. Here's the twist: the final grade is the lowest of the four, not an average, so one weak score pulls the whole grade down. Marbling is measured on the Beef Marbling Standard, and quality grade 5 starts at 8 and runs to 12. That's why A5 wagyu always carries a marbling score between 8 and 12. Follow DAAS Luxury for what premium labels really certify.",
+  "scenes": [
+    {
+      "text": "A5 means marbling 8 to 12",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "8-12",
+        "label": "Beef Marbling Standard range for quality grade 5"
+      }
+    },
+    {
+      "text": "Graded carcass by carcass",
+      "visual_intent": "grader",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Carcass",
+          "Japan Meat Grading Association",
+          "Grade stamped"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Letter = yield grade",
+      "visual_intent": "yield",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "A: above standard",
+          "B: standard",
+          "C: below standard"
+        ]
+      }
+    },
+    {
+      "text": "Number = quality, 1 to 5",
+      "visual_intent": "quality",
+      "visual": {
+        "kind": "bars",
+        "title": "Quality grade scale",
+        "items": [
+          [
+            "1",
+            1
+          ],
+          [
+            "2",
+            2
+          ],
+          [
+            "3",
+            3
+          ],
+          [
+            "4",
+            4
+          ],
+          [
+            "5",
+            5
+          ]
+        ],
+        "unit": "",
+        "highlight": 4
+      }
+    },
+    {
+      "text": "Four scores decide quality",
+      "visual_intent": "criteria",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Marbling",
+          "Color and brightness",
+          "Firmness and texture",
+          "Fat color and quality"
+        ]
+      }
+    },
+    {
+      "text": "Lowest score sets the grade",
+      "visual_intent": "twist",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Not",
+          "points": [
+            "an average"
+          ]
+        },
+        "right": {
+          "title": "Instead",
+          "points": [
+            "the lowest of four"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Grade 5 starts at BMS 8",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "BMS 8+",
+        "label": "marbling needed for quality grade 5"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.crowdcow.com/cooking/breeds/wagyu-grading-a5",
+      "title": "Crowd Cow: What Is A5 Wagyu? Japan's Top Beef Grade, Explained",
+      "supports": "The letter is a yield grade: A is above standard, B is standard, C is below; the number is a quality grade, it runs 1 to 5 and is set by four sub-scores: marbling, meat color and brightness, firmness and texture, and fat color and quality; the final grade is the lowest of the four, not an average; marbling is scored on the Beef Marbling Standard, BMS 1 to 12; quality grade 5 starts at BMS 8 and runs to 12; graded by the Japan Meat Grading Association (JMGA), carcass by carcass.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.mashed.com/1754269/what-a5-means-wagyu-beef",
+      "title": "Mashed (Ceara Milligan, Jan 11, 2025): What A5 Really Means On Your Wagyu Beef",
+      "supports": "Japanese beef receives a yield grade (A, B, or C) and a meat quality grade (1 to 5), with A representing the highest yield; quality reflects marbling, color and brightness, firmness and texture, and fat quality; A5 beef must have a BMS of 8 to 12, on a scale reaching 12 (highest quality); graded by the Japanese Meat Grading Association.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://wagyushop.com/pages/a5-japanese-wagyu-grading",
+      "title": "The Wagyu Shop: A5 Japanese Wagyu Beef Grading",
+      "supports": "Japanese Wagyu Beef is strictly graded by the Japanese Meat Grading Association on yield and grade; yield is the ratio of meat compared to the actual carcass weight; A5 must be graded as Grade A for yield and Grade 5 in BMS, BFS, BCS, firmness and texture.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "a5 wagyu"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch41-lux-20261212-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 41, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury holiday dinners and gift boxes; most A5 Shorts are tasting reactions. Ours explains the label: the letter, the number, BMS 8-12 and the lowest-score rule.",
+    "hook": "A5 wagyu demands a marbling score between 8 and 12, the top of the scale.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'A5 means marbling 8 to 12'",
+    "cta": "Follow DAAS Luxury for what premium labels really certify.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a number title and a loop ending lifts average percentage viewed on Luxury.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 78,
+      "retention_potential": 76,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

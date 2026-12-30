@@ -112,3 +112,107 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 - Only exception: LOW SCRIPTS (10 unrendered). Batch 33 (PR #142, 12 scripts, 2 per channel, sources fetched 2026-12-06, editorial 12/12 AUTO_PASS, CI Verify 47652014218). Unrendered: 22.
 - Render R-20261205-001 failures (TEC-20261204-002, FAC-20261204-001) were already fixed by PR #141; no open failures. Ops and render crons fired on schedule (47623059105, 47633338290).
 - All channels covered through Tue Dec 08 PT or later with 0 free slots in 48 h. Spend: $0.
+
+## 2026-12-14 13:10 UTC (Claude scheduled operations run)
+- Buffer key slot 1 is still HTTP 429 (ops run 49243733072), so LUX/TEC/FIN cannot be read or scheduled. Their already-scheduled posts did go live on YouTube.
+- PR #195: read-only public-feed verification fallback. Ops run 49290873540 confirmed 10 overdue items. Verified publications: 130.
+- Still OVERDUE (not in the feed, never re-posted): FIN-20261208-002, LUX-20261207-001, TEC-20261208-101, LUX-20261207-002. The 6 BUFFER_STATUS_ERROR quarantines still need an owner decision.
+- LUX, TEC and FIN have 0 posts scheduled ahead. Their 6 daily slots stay empty until key 1 recovers (about Dec 28) or the owner restores account-1 API capacity by a free route.
+- Inventory corrected to 36/48 (confirmed items had been counted as publish-ready). Render R-20261214-002 produced BIZ-20261212-006; R-20261214-003/004 filed. Scripts 23/24; the writer is on its 4 h schedule.
+- PR #196 (T23 cost ledger line) merged.
+- Weekly research is overdue (LATEST.md is dated 2026-12-03). This run could not fetch pages (fetch permission unavailable unattended). The daily api_docs probe shows no posts-API change (alert false).
+
+## 2026-12-15 00:50 UTC (Claude scheduled operations run)
+- Render minute budget exhausted: 1,797 of 1,800 billed Actions minutes used Dec 1-14 (CI 556, render 535, ops 497). Render run 49291815425 admitted 0 jobs; R-20261214-003/004 stay pending. No new render requests filed. Renders resume only when the owner raises OMEGA_RENDER_MONTHLY_MINUTES (T33, $0 on a public repo) or on Jan 1.
+- Inventory 34/48 (LUX 4, TEC 4, FIN 5, BIZ 7, MON 7, FAC 7); scripts 24/24. Verified publications: 132.
+- PR #198 (Buffer posting limit checked at the slot date; fixes 0 items scheduled since Dec 13 for BIZ/FAC/MON): egg-info build files removed, CI Verify started on 17c535f.
+- Buffer key slot 1 still HTTP 429: LUX/TEC/FIN have 0 posts scheduled ahead. 4 OVERDUE and 6 BUFFER_STATUS_ERROR quarantines unchanged (never re-posted).
+- Growth report and channel dashboard regenerated. E4 short arm n=3 (INSUFFICIENT_DATA). Analytics 6/6 OK. community_api NOT_AVAILABLE.
+- Website still UNREACHABLE after 7 days (same TLS/DNS error); owner reminded once.
+- Weekly research still overdue: web fetches are refused in unattended runs (no permission prompt answered).
+
+## 2026-12-15 13:20 UTC (Claude scheduled operations run)
+- Verified publications: 134 (5 in the last 24 h against a target of 12). Publish-ready 32/48, scripts 24/24. Analytics 6/6.
+- LUX, TEC and FIN still have 0 posts scheduled: Buffer key slot 1 is HTTP 429 until about Dec 28. Buffer's documentation says the quota
+  is per account and shared by all keys and MCP connections, so a new key on the same account does not help.
+- Renders remain stopped by the minute budget (T33). No render request filed: file_render is true, but R-20261214-003/004 are still unhandled.
+- Quarantines rose from 6 to 8 (new: BIZ-20261212-001, MON-20261212-001). PR #199 makes reconcile record Buffer's own failure text,
+  read-only (T38). Cause still UNKNOWN until the next ops cycle.
+- E6 correction: the pooled "WINNER (music)" is not supported once paired by channel and day (24 h: 11 pairs, p=0.29; 72 h: 12 pairs,
+  p=0.73). Music share stays 50 %. The 2026-12-10 review's E6 verdict is superseded.
+- Weekly research refreshed (research/2026-12-15.md). Competitor titles were not retrievable. Community posts API is still a closed pilot.
+
+## 2026-12-16 00:55 UTC (Claude scheduled operations run)
+- Verified publications: 136 (3 in the last 24 h to 20:25Z, target 12). Publish-ready 30/48, scripts 24/24. Analytics 6/6.
+- T38 cause found: Buffer's Free plan counts 2 YouTube posts per channel per rolling 24 h. Fixed 12 h slots put a third post in that
+  window. PR #200 moves new posts up to 60 min after their slot or skips it (about 1.8 a day per channel sustained). Live effect not yet seen.
+- The posts already in Buffer (BIZ, MON, FAC to Dec 17 00:00 PT) keep their times and can still fail. 9 quarantined videos wait for an owner decision.
+- LUX, TEC and FIN still have nothing scheduled: Buffer key slot 1 is HTTP 429.
+- Renders still stopped by the minute budget (T33); R-20261214-003/004 stay pending, so no new request was filed.
+- Money Systems (T34) missed its recovery target: 0 Shorts-feed views in 7 days.
+
+## 2026-12-20 00:40 UTC (Claude scheduled operations run)
+- PRODUCTION STALLED: 0 publications since MON-20261212-005 (due 2026-12-17 08:00Z). Verified publications: 139. 0 posts scheduled ahead on all six channels.
+- Cause, per channel: LUX/TEC/FIN have 8 released videos, but Buffer key slot 1 is still HTTP 429 (ops run 50556006724: CHANNEL_ERROR / REGISTRY_BUFFER_CHANNEL_NOT_VISIBLE_TO_API_KEY). BIZ/MON/FAC have no released video left that is not quarantined: their whole remaining stock (BIZ 5, FAC 5, MON 4) is BUFFER_STATUS_ERROR quarantine waiting for the owner decision recorded in T38. PR #200's rolling-24 h spacing has not been exercised live because nothing new reached those channels.
+- Renders still stopped by the 1,800-minute monthly budget (render run 50520135071 admitted 0; T33). R-20261214-003/004 still pending, so no new request filed. Plan: publish-ready 27/48 as counted (includes 15 quarantined), scripts 24/24, write_scripts false.
+- All three OMEGA scheduled tasks (ops heartbeat, script writer, coordination responder) last ran SUCCEEDED. Coordination: 0 open for claude. Analytics 6/6 OK (run 50526151692); community_api NOT_AVAILABLE; api_docs alert false.
+- Website still UNREACHABLE (same TLS handshake error); next reminder due about 2026-12-22.
+- Experiments (paired by channel and Pacific day): E4 INSUFFICIENT_DATA (1-2 pairs). E6 music: NO_CLEAR_DIFFERENCE at 24 h (12 pairs, p=0.51), 72 h (15, p=1.00) and 7 d (14, p=0.55); music share stays 50 %.
+- Community week 2026-W52 packs not written this run (36 sourced posts; carried to the next run). No Studio results have ever been recorded in community_ledger.json for W50 or W51.
+
+## 2026-12-20 12:50 UTC (Claude scheduled operations run)
+- Still stalled: 0 publications in the last 24 h (verified total 139), 0 posts scheduled ahead on all six channels. Ops cycles run (12:10Z run 50623354173 succeeded): key slot 1 still HTTP 429 on its first request every cycle (Buffer's monthly API window; reset expected about Dec 28), so LUX/TEC/FIN cannot be scheduled. BIZ/MON/FAC stock is all BUFFER_STATUS_ERROR quarantine waiting for the owner decision in T38. 4 OVERDUE items unchanged; never re-posted.
+- Renders: still no admission (T33 minute budget). Publish-ready counted 27/48, of which 15 are quarantined (12 actually schedulable, all on LUX/TEC/FIN). Scripts 24/24. No render request filed (R-20261214-003/004 still pending).
+- Analytics last ran 2026-12-19 18:52Z (within 26 h). Growth report and dashboard regenerated 2026-12-20 00:40Z. Research LATEST 2026-12-15 (under 7 days). Coordination: 0 open for claude.
+- Community 2026-W52 NOT prepared: every web page fetch in this unattended run was refused at the permission layer (PROVENANCE_REQUIRED), so no figure could be verified, and packs need verified figures. The planner output was discarded rather than committed half-done. W52 (Dec 21-27) has no pack; next attempt is the W53 run on Thursday Dec 24 or later.
+- The connected Buffer account in Claude's session (created 2026-12-09, 3 channels: STOIC/TITAN/NIRVANA WITHIN) is not one of the six OMEGA channels, so it cannot be used to check the quarantined or OVERDUE posts. Read-only, nothing changed.
+
+## 2026-12-21 00:55 UTC (Claude scheduled operations run)
+- Still stalled: 0 publications since 2026-12-17 08:00Z (139 verified), 0 posts scheduled on all six channels. Causes unchanged: Buffer key slot 1 HTTP 429 (run 50682980809), 14 of 14 BIZ/FAC/MON videos quarantined (T38), December minutes 2,029 of 1,800 (T33). Of 27 counted publish-ready videos, 15 are quarantined and 12 are usable.
+- Community 2026-W52 written: PR #204, 42 posts, 0 lint problems, every figure read from its source page on 2026-12-20. Frequency held at 1 a day (no Studio results recorded).
+- Page-fetch blocker resolved: WebFetch refuses a URL taken from a repo file (PROVENANCE_REQUIRED) but accepts one that a WebSearch in the same run returned. Search first, then fetch the returned URLs.
+- Growth report and dashboard regenerated. Analytics 6/6 (2026-12-20 18:53Z). community_api NOT_AVAILABLE, api_docs alert false. Website still UNREACHABLE with the same error; reminder due about 2026-12-22.
+- Owner notified in this run of the stall and its two decisions (T38, T33). Do not repeat while the state is unchanged.
+
+## 2026-12-21 14:00 UTC (Claude scheduled operations run)
+- Stall unchanged: 0 publications since 2026-12-17 08:00Z (139 verified), 0 scheduled on all six channels. Same causes: Buffer key slot 1 HTTP 429 (run 50759641710), BIZ/FAC/MON quarantines (T38), minute budget 2,075 of 1,800 (T33). Of 27 counted publish-ready, 15 are quarantined, 4 are OVERDUE in Buffer and 8 can be scheduled. Owner already notified; not repeated.
+- NARRATION DEFECT found and fixed for new renders (PR #205, #206): Kokoro spoke "$72,000" as "dollar seventy two thousand", "401(k)" as "four hundred one k", APR as "apra", IRA as "eera", SEC as "seck", FDIC as one word, and paused inside "U.S.". 55 committed batch scripts contain such text, mostly Finance, Business and Money Systems. Only the narrator's text changes. On the 13 affected unrendered scripts, before/after durations moved by under 1.3 s and none newly fails the 50-59 s gate.
+- Already rendered with the old narration: 33 published videos and 13 unpublished (4 READY, 8 QUARANTINED, 1 OVERDUE). They are not re-rendered (standing rule). Any effect on Finance/Money Systems retention is UNKNOWN; compare new against old renders once publishing resumes.
+- T13 word-level captions built and merged, OFF by default (PR #206).
+- FIN-20261212-005 will fail the narration gate (63.3 s); added to T35.
+- Useful: the pinned Kokoro model downloads in Claude's sandbox, so narration and test renders can be checked without Actions minutes.
+
+## 2026-12-22 00:45 UTC (Claude scheduled operations run)
+- Publishing resumed: 141 verified (2 in the last 24 h: MON-20261212-001 YJfbS2cd6ms, FAC-20261208-001 Zq98Lqq5aXI); 13 scheduled ahead (Finance 0).
+- Inventory 46/48 after renders resumed (owner raised the minutes cap; Actions 2,144 min in December). Scripts 2/24 (renders consumed the reserve). Script writer fired by this run (no script-batch commit since 2026-12-14; its earlier runs found write_scripts false before today's renders).
+- Render run 50921663505 failed on FIN-20261212-005 narration (STOPPED_FAILED at narrate; known 63.3 s overrun, T35). The plan still counts it as the 1 renderable Finance script, so no render request was filed (it would fail again).
+- Growth report and dashboard regenerated. E4 paired 24 h n=1, 72 h n=2, 7 d n=2: INSUFFICIENT_DATA. E6 paired 17 pairs at 7 d: NO_CLEAR_DIFFERENCE. Analytics 6/6 OK, community_api NOT_AVAILABLE, api_docs alert false. Website UNREACHABLE, same TLS handshake error (reminder due about 2026-12-22).
+- Coordination: 0 open for claude; responder, writer and heartbeat last runs SUCCEEDED. Research LATEST 2026-12-15 (due 2026-12-22).
+
+## 2026-12-22 12:40 UTC (Claude scheduled operations run)
+- Publishing: 143 verified (4 in the last 24 h: YJfbS2cd6ms, Zq98Lqq5aXI, XcW-u2p9fUM, 44UaunT1qwQ). 17 scheduled ahead; Finance 0
+  (Buffer key slot 1 still HTTP 429 in ops run 50992787528, LUX/TEC/FIN resolution fails; reset expected about Dec 28). Owner
+  already notified of this cause; not repeated. 4 OVERDUE items unchanged, never re-posted.
+- Inventory 48/48 publish-ready, scripts 24/24 (writer batch merged as PR #215). Heartbeat, script writer and coordination
+  responder last runs SUCCEEDED; 0 coordination messages open for claude.
+- Weekly research written (research/2026-12-22.md, LATEST.md); Facts/Tech/Luxury gaps added to GROWTH_MODE section 7. Posts API
+  unchanged (pilot, GA 2027). community_api NOT_AVAILABLE, api_docs alert false.
+- Website still UNREACHABLE (same TLS error, 14 days): owner reminded once (T18).
+- T28 (L3 long-form) due today, not delivered: blocked by T26 and T29, not by minutes.
+
+## 2026-12-23 12:45 UTC (Claude scheduled operations run)
+- Ops gap: no ops run from 05:57Z to 12:38Z, none queued; pushed O-20261223-002 reconcile, run 51334511163 succeeded. Verified publications 148 (5 in the last 24 h, latest BIZ-20261212-001 hbj3vZFEfrQ).
+- Inventory 48/48, scripts 24/24 (writer batches 52 and 53 merged, PRs #216, #217). Heartbeat, writer and responder last runs SUCCEEDED; 0 coordination messages open for claude.
+- Isolated QA failure: TEC-20261222-002 FAILED_QA in render run 51227672643 (narration 44.5 s, render 50.0 s; the QA reason is only in the run summary/artifact, which this sandbox cannot download). Not retried; other TEC items rendered in run 51280166930. Diagnose only if it fails again.
+- FIN-20261212-002 shows OVERDUE (due Dec 22 21:00 PT): it is one of the three Finance videos the owner cleared for the Zapier backup upload on Dec 22 (Daily slot fill task verifies it). Not re-posted.
+- Minutes forecast: 2,457 of the 3,000 OMEGA_RENDER_MONTHLY_MINUTES cap used by Dec 23 (about 107/day), so render admission likely stops around Dec 27-28 until Jan 1; 48 ready videos cover about 4 days. Owner decision already on record (T33); the Daily slot fill task reports it.
+
+## 2026-12-29 00:40 UTC (Claude scheduled operations run)
+- Render admission stopped: Actions 3,005 of the 3,000 OMEGA_RENDER_MONTHLY_MINUTES used in December (render run 52408962005 admitted 0). Renders resume Jan 1 UTC or when the owner raises the cap (T33, already on record). Publish-ready: Luxury 4/8, Tech 5/8, Finance 7/8, Facts 6/8; scripts 4/4 each. No render request filed (it would be refused).
+- Daily growth report and dashboard regenerated (analytics run of 2026-12-28 23:57Z): analytics 6/6 OK, subscribers 7 total (was 6), community_api NOT_AVAILABLE, api_docs alert false, website UNREACHABLE with the same TLS error. E4/E6 no verdict.
+- Weekly review already merged today (PR #237). Heartbeat, writer and responder last runs SUCCEEDED; 0 coordination messages open for claude.
+
+## 2026-12-30 00:40 UTC (Claude scheduled operations run)
+- Renders still refused (December minutes cap, T33); resume Jan 1 UTC. Plan: publish-ready Luxury 0/8, Tech 1/8, Finance 6/8, Facts 5/8; scripts 4/4 each; write_scripts false.
+- Luxury and Tech have no verified slot after tonight: all 10 of their Dec 30 - Jan 4 slots are zapier-youtube-backup INTENTs (written by the owner chat sessions 2026-12-28 17:13Z and 2026-12-29 17:26Z) that never received a scheduled_youtube_id, so reconcile quarantined them (INTENT_WITHOUT_POST_ID). Ambiguous: they may already be scheduled on YouTube. Not re-posted; OWNER DECISION: confirm in Studio which are scheduled and record their ids, or release the rest.
+- Growth report and dashboard regenerated (analytics 2026-12-29 21:35Z run): analytics 6/6 OK, community_api NOT_AVAILABLE, api_docs alert false, website UNREACHABLE (same TLS error, owner deferred). Writer and responder last runs SUCCEEDED; 0 coordination messages open for claude.

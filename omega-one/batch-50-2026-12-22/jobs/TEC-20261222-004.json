@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261222-004",
+  "channel_key": "DAAS-TECH",
+  "title": "Tech Support Pop-Up Scam: Never Call the Number",
+  "title_candidates": [
+    "Tech Support Pop-Ups Never Ask You to Call a Number",
+    "Tech Support Pop-Up Scam: Never Call the Number",
+    "Tech Support Pop-Up Scams: The FTC's One Rule",
+    "Fake Virus Pop-Up? What the FTC Says to Do"
+  ],
+  "description": "Tech support pop-up scams: the FTC says real security pop-ups never ask you to call a phone number, and real tech companies won't call, email or text about a problem with your computer. Callers fake a virus scan, ask for remote access and want gift cards, wires or crypto; in one FTC case people paid $27-$58 plus $199-$499 upsells, and $26 million went back in refunds. Sources: FTC tech support scams page; FTC consumer alerts (2025, 2024). Question for you: has a pop-up ever told you to call?",
+  "hashtags": [
+    "#DAASTech",
+    "#ScamAlert",
+    "#CyberSecurity",
+    "#Shorts"
+  ],
+  "tags": [
+    "tech support pop-up scam",
+    "fake virus warning",
+    "tech support scam",
+    "FTC pop-up warning",
+    "remote access scam"
+  ],
+  "script": "A pop-up telling you to call a phone number is never a real security warning. The FTC says real security pop-up warnings from tech companies will never ask you to call a phone number. Real tech companies also won't phone, email or text you about computer problems. If you call, the scammers say your device is infected, ask for remote access and pretend to scan it. Then they demand gift cards, wire transfers, cryptocurrency or a payment app, which are tough to reverse. In one FTC case, companies charged $27-$58 to repair fake threats, upsold service costing $199 to $499 more, and agreed to pay $26 million in refunds. So slow down instead of clicking or calling. A pop-up with a phone number is never a real warning. Follow DAAS Tech for the tricks behind tech scams.",
+  "scenes": [
+    {
+      "text": "Pop-up says call? Scam",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Real security warning",
+          "points": [
+            "never asks you to call"
+          ]
+        },
+        "right": {
+          "title": "Scam pop-up",
+          "points": [
+            "call this number"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Real pop-ups never ask you to call",
+      "visual_intent": "FTC rule",
+      "visual": {
+        "kind": "number",
+        "value": "0",
+        "label": "real pop-ups that ask you to call"
+      }
+    },
+    {
+      "text": "They won't call, email or text",
+      "visual_intent": "contact rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No calls",
+          "No emails",
+          "No texts"
+        ]
+      }
+    },
+    {
+      "text": "Remote access, fake scan",
+      "visual_intent": "the script",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "You call",
+          "They ask for remote access",
+          "They fake a virus scan"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Gift cards, wires, crypto",
+      "visual_intent": "payment red flags",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Gift cards",
+          "Wire transfer",
+          "Cryptocurrency",
+          "Payment app"
+        ]
+      }
+    },
+    {
+      "text": "$27-$58, then $199-$499 more",
+      "visual_intent": "FTC case",
+      "visual": {
+        "kind": "bars",
+        "title": "FTC case",
+        "items": [
+          [
+            "Fake repair (max)",
+            58
+          ],
+          [
+            "Upsell (max)",
+            499
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Slow down: don't click or call",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Close the pop-up",
+          "Update security software",
+          "Run a scan"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumer.ftc.gov/articles/0346-tech-support-scams",
+      "title": "FTC: How To Spot, Avoid, and Report Tech Support Scams",
+      "supports": "Scams often start with a fake pop-up warning that looks like it's from a well-known company and urges you to call a phone number; real security pop-up warnings and messages will never ask you to call a phone number; legitimate tech companies won't contact you by phone, email, or text message to tell you there's a problem with your computer; scammers ask for remote access to your computer and pretend to scan it for viruses; they often insist that you pay with gift cards, a wire transfer, a bank transfer, cryptocurrency, or a payment app, which is like using cash: once you pay, it's hard to get your money back; report it at ReportFraud.ftc.gov.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams",
+      "title": "FTC Consumer Alert (Apr 14, 2025): Seemingly urgent security messages could lead to tech support scams",
+      "supports": "Security pop-up warnings from real tech companies will never ask you to call a phone number; if you click on the link or call a phone number in a pop-up warning, they might say your device is infected (which is a lie); if you're worried about missing a real security threat, slow down instead of clicking or calling; update your computer's security software and run a scan.",
+      "retrieved_on": "2026-12-22"
+    },
+    {
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/what-know-you-click-free-computer-security-scan",
+      "title": "FTC Consumer Alert (Mar 14, 2024): What to know before you click on that free computer security scan",
+      "supports": "The FTC says the companies charged people $27-$58 to repair the fake computer threats and warnings; a technician service that cost $199 to $499 more; the company agreed to pay $26 million in refunds; legitimate tech companies won't contact you by phone, email, or text message to tell you there's a problem with your computer; never click a link or call a number in a pop-up warning.",
+      "retrieved_on": "2026-12-22"
+    }
+  ],
+  "seo": {
+    "primary_query": "tech support pop-up"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch50-tec-20261222-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-22 (batch 50, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "New holiday devices bring first-time users; no Tech script covers tech-support pop-ups, and most posts skip the FTC's simple rule (real pop-ups never ask you to call) and the refund case figures.",
+    "hook": "A pop-up telling you to call a phone number is never a real security warning.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Pop-up says call? Scam'",
+    "cta": "Follow DAAS Tech for the tricks behind tech scams.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-21 or 2026-12-22 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A one-rule contrast hook with a descriptive title and a loop ending holds viewers on Tech scam Shorts.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-22): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -20,6 +20,8 @@ import re
 import sys
 from pathlib import Path
 
+from .title_style import EMOJI
+
 POWER_WORDS = ("secret", "hidden", "explained", "mistake", "warning", "discover", "powerful", "surprising", "must-know",
                "truth", "never", "always")
 # each power word is supported if the script/description contains one of these stems
@@ -50,7 +52,6 @@ def classify_cta(text: str) -> str:
         return "generic"
     return "genuine"
 NUM = re.compile(r"(?<![A-Za-z0-9])\$?\d[\d,]*(?:\.\d+)?%?(?![A-Za-z0-9])")   # "Q4", "401k", "B2B" are names, not claims
-EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 STOP = set("a an the of to in on for and or is are your you it its this that with by at as be from how why what when do does can".split())
 VISIBLE_TITLE_CHARS = 40       # Shorts title truncation (AgriciDaniel/claude-youtube shorts playbook); advice, not a gate
 DESC_PREVIEW_CHARS = 125       # description preview length (same source); the keyword belongs inside it

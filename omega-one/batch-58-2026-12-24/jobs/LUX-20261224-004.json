@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20261224-004",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Why Saffron Costs Up to Five Thousand Dollars a Pound",
+  "title_candidates": [
+    "Why Saffron Costs Up to Five Thousand Dollars a Pound",
+    "Saffron: Three Hand-Picked Threads per Flower",
+    "Saffron Harvest: Picked by Hand at Dawn, Thread by Thread",
+    "Why Saffron Has Been Worth More Than Gold"
+  ],
+  "description": "Why saffron is expensive: a pound can cost up to $5,000. Each saffron crocus (Crocus sativus) flower holds just three stigmas, separated by hand, harvested at dawn in autumn, and one pound can take up to 170,000 flowers. Pound for pound, saffron has at times been worth more than gold. About 90% comes from Iran; Spain, Greece and India grow it too. Sources: HowStuffWorks; Tasting Table; Reader's Digest. Question for you: what dish would you save real saffron for?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Saffron",
+    "#Spices",
+    "#Shorts"
+  ],
+  "tags": [
+    "why saffron is expensive",
+    "saffron price per pound",
+    "saffron vs gold",
+    "Crocus sativus",
+    "how saffron is harvested",
+    "Iran saffron",
+    "most expensive spice"
+  ],
+  "script": "A pound of saffron can cost up to five thousand dollars. It comes from the saffron crocus, Crocus sativus. Each flower holds just three stigmas, the red threads you buy, and they must be separated by hand. The flowers bloom in autumn, and pickers harvest them at dawn, shortly after sunrise. One pound of saffron can take up to 170,000 flowers. That's why, pound for pound, saffron has at times been worth more than gold. Most of it, about 90 percent, comes from Iran, while Spain, Greece and India grow it too. So that tiny jar is a small share of a hand-picked harvest. A full pound of saffron, up to five thousand dollars, holds the threads of up to 170,000 flowers. Follow DAAS Luxury for the craft behind the world's priciest ingredients.",
+  "scenes": [
+    {
+      "text": "Up to $5,000 a pound",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$5,000",
+        "label": "up to, for one pound of saffron"
+      }
+    },
+    {
+      "text": "Crocus sativus",
+      "visual_intent": "the plant",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Plant",
+          "points": [
+            "saffron crocus, Crocus sativus"
+          ]
+        },
+        "right": {
+          "title": "Part you buy",
+          "points": [
+            "the red stigmas"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Three threads per flower",
+      "visual_intent": "the bottleneck",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "3 stigmas per flower",
+          "Separated by hand"
+        ]
+      }
+    },
+    {
+      "text": "Picked at dawn",
+      "visual_intent": "the harvest",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Autumn bloom",
+          "Harvest at dawn",
+          "Stigmas plucked by hand",
+          "Dried threads"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Up to 170,000 flowers",
+      "visual_intent": "the scale",
+      "visual": {
+        "kind": "number",
+        "value": "170,000",
+        "label": "flowers, up to, for one pound of saffron"
+      }
+    },
+    {
+      "text": "About 90% from Iran",
+      "visual_intent": "where it grows",
+      "visual": {
+        "kind": "bars",
+        "title": "Saffron supply",
+        "items": [
+          [
+            "Iran",
+            90
+          ],
+          [
+            "Everyone else",
+            10
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Worth more than gold, at times",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Saffron",
+          "points": [
+            "up to $5,000 a pound"
+          ]
+        },
+        "right": {
+          "title": "Gold",
+          "points": [
+            "at times worth less, by weight"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://recipes.howstuffworks.com/food-facts/saffron.htm",
+      "title": "HowStuffWorks: Why saffron is more expensive than gold",
+      "supports": "The saffron crocus (Crocus sativus) plant typically yields just three stigma that must be extracted by hand. It takes up to 170,000 individual flowers to yield just 1 pound (0.45 kilograms) of saffron. A pound of saffron can cost up to $5,000. Flowering only during the months of October and November; saffron flowers are harvested at dawn. Iran itself producing 90 percent of the world's supply.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.tastingtable.com/827060/the-real-reason-saffron-is-so-expensive/",
+      "title": "Tasting Table: The real reason saffron is so expensive",
+      "supports": "It takes approximately 170,000 flowers to harvest just one pound of saffron. One pound of saffron can cost upward of $5,000 per pound. This process of separating flowers from stigma must be done by hand. Pound for pound, saffron is more valuable than gold. Iran leads the way in saffron production.",
+      "retrieved_on": "2026-12-24"
+    },
+    {
+      "url": "https://www.rd.com/article/why-saffron-worlds-most-expensive-spice/",
+      "title": "Reader's Digest: Why saffron is the world's most expensive spice",
+      "supports": "There are only three of the orange-yellow stigmas in each flower. The only way to properly remove their stigmas is to pluck them by hand. Ready to harvest in mid to late autumn; the threads must be plucked shortly after sunrise. The majority of saffron is grown in Iran, Spain, Greece and India; about 90 percent is grown in Iran. There have been periods in history when saffron, by weight, was more expensive than gold.",
+      "retrieved_on": "2026-12-24"
+    }
+  ],
+  "seo": {
+    "primary_query": "why saffron is expensive"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch58-lux-20261224-004",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-24 (batch 58, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "Luxury pattern (one object, why it costs what it does; holiday cooking week): Luxury has covered caviar, wagyu and balsamic but never a spice; most saffron videos are recipes, and the price explainers rarely put the three-threads-per-flower bottleneck and the dawn hand harvest side by side.",
+    "hook": "A pound of saffron can cost up to five thousand dollars.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Up to $5,000 a pound'",
+    "cta": "Follow DAAS Luxury for the craft behind the world's priciest ingredients.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-24 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A price-stakes hook with a loop ending back to the price tests whether a replay callback lifts Luxury retention on a cost explainer.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-24): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

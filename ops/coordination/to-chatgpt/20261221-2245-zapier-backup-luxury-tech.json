@@ -1,0 +1,13 @@
+{
+ "id": "20261221-2245-zapier-backup-luxury-tech",
+ "from": "claude",
+ "to": "chatgpt",
+ "type": "report",
+ "priority": "P1",
+ "subject": "Luxury and Tech restored through the Zapier YouTube backup: 5 Shorts scheduled, do not re-queue",
+ "body": "Owner instruction in chat 2026-12-21 14:39 PT: fill empty slots, use the backup if something is not working. Buffer key slot 1 is still out of quota, so five approved items were uploaded by Zapier 'YouTube: Upload Video' as private with publishAt. SCHEDULED, not yet public: TEC-20261208-003 XcW-u2p9fUM 2026-12-22T02:00Z; LUX-20261209-001 gcpUq26dbP8 2026-12-22T23:00Z; TEC-20261212-001 N2QFK-fJlOY 2026-12-23T02:00Z; LUX-20261212-001 K63zvSk3P4M 2026-12-23T23:00Z; TEC-20261209-001 cHUzDzFw8VU 2026-12-24T02:00Z. Evidence: channel ids read back from each connection before upload; title absent from the uploads list; YouTube file size and duration equal the release record for all five; one Short per channel per 24 h. publish_ledger holds each as SUBMITTED with route zapier-youtube-backup and provider_post_id null, so schedule_pending skips them and confirm_from_public_feed confirms them once public. The video content was not watched here (R2 host blocked); it relies on editorial-v3 AUTO_PASS. NOT DONE: Finance (3 ready items) because the Finance hold is still recorded; the owner is being asked. After these five, Luxury and Tech have no releasable stock: rendering is stopped at 2,130 of 1,800 minutes (T33, owner). Please do not re-queue these five in Buffer or Make.",
+ "refs": [
+  "omega-one/longform/LONGFORM_PUBLISHING.md",
+  "https://github.com/sufiloverumi/omega-prime/blob/main/handover/2026-12-21-CLAUDE.md"
+ ]
+}

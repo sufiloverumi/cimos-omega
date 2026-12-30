@@ -1,0 +1,156 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 5,
+      "title": "Parmigiano Reggiano Fire Brand and What It Proves",
+      "title_candidates": [
+        "Parmigiano Reggiano Fire Brand and What It Proves",
+        "Parmigiano Reggiano Rind Marks and What They Mean",
+        "Reading the Rind of a Real Wheel of Parmesan"
+      ],
+      "script": "Real Parmigiano Reggiano must age at least 12 months before earning its fire brand. It's made from only milk, salt and rennet, with no additives or preservatives. Production is limited to the provinces of Parma, Reggio Emilia, Modena, Bologna left of the Reno River, and Mantua right of the Po. In its first hours, each wheel gets a casein plate and a band of dotted Parmigiano Reggiano lettering around the rind. At 12 months, each wheel faces a selection examination. Those that pass are hot-iron branded with an indelible mark. From 18 months, dairies can request an extra mark on first-grade cheese. Most wheels sold are 24 to 36 months old. So look for that fire brand: proof Parmigiano Reggiano aged at least 12 months. Follow DAAS Luxury for labels worth reading.",
+      "scenes": [
+        {
+          "text": "Aged 12 months, minimum",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "12 months",
+            "label": "minimum maturation"
+          }
+        },
+        {
+          "text": "Milk, salt, rennet only",
+          "visual_intent": "ingredients",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Milk",
+              "Salt",
+              "Rennet",
+              "No additives or preservatives"
+            ]
+          }
+        },
+        {
+          "text": "Five provinces only",
+          "visual_intent": "origin",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Parma",
+              "Reggio Emilia",
+              "Modena",
+              "Bologna (left of the Reno)",
+              "Mantua (right of the Po)"
+            ]
+          }
+        },
+        {
+          "text": "Casein plate and dotted rind lettering",
+          "visual_intent": "birth marks",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "First hours",
+              "Casein plate",
+              "Dotted lettering"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "12-month selection exam",
+          "visual_intent": "exam",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "12 months",
+              "Examination",
+              "Pass",
+              "Hot-iron brand"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Extra mark from 18 months",
+          "visual_intent": "premium",
+          "visual": {
+            "kind": "bars",
+            "title": "Typical ages (months)",
+            "items": [
+              [
+                "Minimum",
+                12
+              ],
+              [
+                "Extra mark possible",
+                18
+              ],
+              [
+                "Most sold",
+                36
+              ]
+            ],
+            "unit": "mo",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Look for the fire brand",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fire brand on the rind",
+              "Dotted lettering",
+              "Casein plate"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parmigianoreggiano.com/faq",
+          "title": "Consorzio del Formaggio Parmigiano Reggiano: FAQ",
+          "supports": "For Parmigiano Reggiano, the minimum maturation time is 12 months; made of milk, salt and rennet only, with no additives and no preservatives; made only in the provinces of Parma, Reggio Emilia, Modena, Bologna to the left of the Reno River and Mantua to the right of the Po River; most Parmigiano Reggiano on the market is between 24 and 36 months old, with longer ages from 40 months to over 100 months; the grade mark is applied to 12-months old wheels that pass the selection examination.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://parmigianoreggiano.com/product-guide-seals-and-marks",
+          "title": "Consorzio del Formaggio Parmigiano Reggiano: Seals and marks",
+          "supports": "The marks of origin, including the dotted wording Parmigiano Reggiano, are engraved during the first hours of life of the wheels using a stencilling band all around the rind; the casein plate is applied in the very first hours of life; the grade selection mark is engraved at the end of the 12 months of maturation and is hot-iron branded in an indelible way; starting from the 18th month of maturation, dairies may request an additional mark on first-grade Parmigiano Reggiano.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "parmigiano reggiano",
+      "hashtags": [
+        "#DAASLuxury",
+        "#ParmigianoReggiano",
+        "#ItalianFood",
+        "#Shorts"
+      ],
+      "tags": [
+        "parmigiano reggiano",
+        "parmigiano reggiano rind",
+        "real parmesan",
+        "fire brand cheese",
+        "aged cheese"
+      ],
+      "description": "Parmigiano Reggiano's fire brand proves a wheel passed its selection exam after at least 12 months of aging. Milk, salt and rennet only, five provinces, the casein plate and dotted rind lettering, and the extra mark from 18 months. Sources: Consorzio del Formaggio Parmigiano Reggiano (FAQ; seals and marks). Question for you: have you ever checked the rind before buying?",
+      "factors": [
+        82,
+        76,
+        74,
+        74,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Holiday cheese boards make this a top gifting week; most Shorts say 'real Parmesan is from Italy'. Ours reads the rind: the 12-month exam, the fire brand and the origin rules from the Consortium itself.",
+      "hypothesis": "A number hook (the measured winner) with a descriptive title (the measured winner) and a loop ending lifts average percentage viewed on Luxury."
+    }
+  ]
+}

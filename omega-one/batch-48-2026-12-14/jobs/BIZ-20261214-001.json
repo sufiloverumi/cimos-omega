@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261214-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Small Business Set-Asides: The Federal Rule of Two",
+  "title_candidates": [
+    "Small Business Set-Asides: The Federal Rule of Two",
+    "Small Business Set-Asides: Contracts Built for Small Firms",
+    "Federal Contracts Under $350,000 Go to Small Businesses",
+    "Rule of Two: Which Federal Contracts Small Firms Get"
+  ],
+  "description": "Small business set-asides explained: federal contracts above $15,000 and up to $350,000 generally go to a small business under the Rule of Two, when a contracting officer expects offers from two or more responsible small businesses at fair market prices, quality and delivery. On October 1, 2025, inflation adjustments raised the micro-purchase threshold from $10,000 to $15,000 and the simplified acquisition threshold from $250,000 to $350,000. Sources: Congressional Research Service IF13123; Federal Register (Aug. 27, 2025); Acquisition.gov. Question for you: have you bid on a federal contract yet?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#GovernmentContracting",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "small business set-asides",
+    "rule of two",
+    "simplified acquisition threshold",
+    "micro-purchase threshold",
+    "government contracting for small business"
+  ],
+  "script": "Federal contracts above $15,000 and up to $350,000 generally have to go to a small business. That's the Rule of Two, written into federal law. If a contracting officer expects offers from two or more responsible small businesses, competitive on fair market prices, quality and delivery, the agency must award the contract to a small business. Those limits are new. On October 1, 2025, an inflation adjustment raised the micro-purchase threshold from $10,000 to $15,000, and the simplified acquisition threshold from $250,000 to $350,000. Congress requires that adjustment every five years. Below $15,000, agencies can simply buy with a government purchase card. So if your firm qualifies as small, federal contracts from $15,000 to $350,000 are the band built for you. Follow DAAS Business for government contracting rules in plain English.",
+  "scenes": [
+    {
+      "text": "$15,000 to $350,000: small business",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "bars",
+        "title": "Federal contract band",
+        "items": [
+          [
+            "Micro-purchase limit",
+            15000
+          ],
+          [
+            "Simplified acquisition limit",
+            350000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "The Rule of Two",
+      "visual_intent": "name the rule",
+      "visual": {
+        "kind": "number",
+        "value": "2",
+        "label": "responsible small businesses expected to offer"
+      }
+    },
+    {
+      "text": "Two small offers expected? Small business wins",
+      "visual_intent": "how it works",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Officer expects 2+ small business offers",
+          "Fair prices, quality, delivery",
+          "Award goes to a small business"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "New limits since October 1, 2025",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Before",
+          "points": [
+            "$10,000 and $250,000"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "$15,000 and $350,000"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Adjusted for inflation every 5 years",
+      "visual_intent": "why it changed",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Every 5 years: inflation adjustment",
+          "October 1, 2025: latest increase"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Under $15,000: purchase card",
+      "visual_intent": "below the band",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Under $15,000: purchase card",
+          "$15,000 to $350,000: Rule of Two",
+          "Over $350,000: other rules"
+        ]
+      }
+    },
+    {
+      "text": "$15,000 to $350,000: built for you",
+      "visual_intent": "loop takeaway",
+      "visual": {
+        "kind": "number",
+        "value": "$350,000",
+        "label": "top of the small business band"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.everycrsreport.com/reports/IF13123.html",
+      "title": "Congressional Research Service In Focus IF13123: Acquisition Thresholds for Small Business Contractors (October 1, 2025)",
+      "supports": "For purchases beyond the limit for purchase cards but beneath the SAT, an agency must award the contract to a small business unless the contracting officer determines there is not a reasonable expectation of obtaining offers from two or more responsible small business concerns that are competitive in terms of fair market prices, quality, and delivery (the Rule of Two; 15 U.S.C. 644(j)(1); 48 C.F.R. 19.502-2(a)); the general SAT is currently set at $350,000, per the most recent inflationary adjustment on October 1, 2025; the SAT was $250,000 prior to that adjustment; purchases below the micro-purchase level (currently $15,000) can be made via a government purchase card; Congress required regular adjustments of statutory acquisition-related thresholds to account for inflation; an adjustment is required every five years (on October 1 of each year evenly divisible by five).",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-27/html/2025-16412.htm",
+      "title": "Federal Register, Aug. 27, 2025: Federal Acquisition Regulation: Inflation Adjustment of Acquisition-Related Thresholds",
+      "supports": "Effective October 1, 2025; the micro-purchase threshold (MPT) at FAR 2.101 is increased from $10,000 to $15,000; the simplified acquisition threshold (SAT) is increased from $250,000 to $350,000; section 1908 requires an adjustment every 5 years (on October 1 of each year evenly divisible by five); the objective is to maintain the status quo by adjusting acquisition-related thresholds for inflation.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.acquisition.gov/index.php/threshold-changes",
+      "title": "Acquisition.gov: Threshold Changes - October 1st, 2025",
+      "supports": "Effective date October 1, 2025; Micro-purchase Threshold (MPT): previous $10,000, new $15,000; Simplified Acquisition Threshold (SAT): previous $250,000, new $350,000.",
+      "retrieved_on": "2026-12-14"
+    },
+    {
+      "url": "https://www.acquisition.gov/tableofeffectivedatesforMPTandSAT",
+      "title": "Acquisition.gov: Table of effective dates for MPT and SAT",
+      "supports": "FAR case 2018-004: MPT $10,000 and SAT $250,000 effective 08/31/2020; FAR case 2024-001: MPT $15,000 and SAT $350,000 effective 10/01/2025.",
+      "retrieved_on": "2026-12-14"
+    }
+  ],
+  "seo": {
+    "primary_query": "small business set-asides"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch48-biz-20261214-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-14 (batch 48, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Government contracting is a core DAAS-Business focus with no script yet in the inventory; most set-aside explainers still quote the pre-October 2025 limits ($10,000 and $250,000) and skip the Rule of Two band, while the recent BIZ inventory is all tax deadlines.",
+    "hook": "Federal contracts above $15,000 and up to $350,000 generally have to go to a small business.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$15,000 to $350,000: small business'",
+    "cta": "Follow DAAS Business for government contracting rules in plain English.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-14); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook with a payoff title and a loop ending tests stayed-to-watch on Business outside tax topics.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 84
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-14): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

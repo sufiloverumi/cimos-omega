@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20261212-005",
+  "channel_key": "DAAS-TECH",
+  "title": "Wi-Fi Seven Explained for Anyone Buying a New Router",
+  "title_candidates": [
+    "Wi-Fi Seven Explained for Anyone Buying a New Router",
+    "Wi-Fi Seven and the Wide Channels Behind It",
+    "What Wi-Fi Seven Changes in a Home Router"
+  ],
+  "description": "Wi-Fi 7's 320 MHz channels need the 6 GHz band; multi-link operation and 4K QAM (20% higher rates than 1024 QAM) are the other headline features, per the Wi-Fi Alliance's January 8, 2024 launch. Two checks before you buy a new router. Sources: Wi-Fi Alliance; Tom's Hardware. Question for you: do your devices support Wi-Fi 7 yet?",
+  "hashtags": [
+    "#DAASTech",
+    "#WiFi7",
+    "#HomeNetwork",
+    "#Shorts"
+  ],
+  "tags": [
+    "wi-fi 7",
+    "wifi 7 router",
+    "320 mhz channels",
+    "6 ghz wifi",
+    "multi-link operation"
+  ],
+  "script": "Wi-Fi 7's widest channels, 320 MHz, only work where the 6 GHz band is open to Wi-Fi. That's from the Wi-Fi Alliance, which introduced Wi-Fi CERTIFIED 7 on January 8, 2024. Those channels double today's widest size, to reach multigigabit device speeds. Multi-link operation lets a device send and receive data over multiple links at once. And 4K QAM packs data tighter, for 20% higher transmission rates than 1024 QAM. The Alliance cited an IDC forecast of more than 233 million Wi-Fi 7 devices entering the market in 2024, growing to 2.1 billion by 2028. So two questions decide what you get: does your country open the 6 GHz band, and do your phone and laptop list Wi-Fi 7? Check both before paying for a new router. Follow DAAS Tech for upgrades worth the money.",
+  "scenes": [
+    {
+      "text": "320 MHz needs 6 GHz",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "320 MHz",
+        "label": "widest Wi-Fi 7 channel"
+      }
+    },
+    {
+      "text": "Certified January 8, 2024",
+      "visual_intent": "launch",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Jan 8, 2024: Wi-Fi CERTIFIED 7 introduced",
+          "Today: routers and devices certified"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Double the widest channel",
+      "visual_intent": "width",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Earlier widest channel",
+          "points": [
+            "1x width"
+          ]
+        },
+        "right": {
+          "title": "Wi-Fi 7 at 320 MHz",
+          "points": [
+            "2x width"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Multi-link operation",
+      "visual_intent": "mlo",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Device",
+          "Several links at once",
+          "Router"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "4K QAM: 20% higher rates",
+      "visual_intent": "qam",
+      "visual": {
+        "kind": "bars",
+        "title": "Relative transmission rate",
+        "items": [
+          [
+            "1024 QAM",
+            100
+          ],
+          [
+            "4K QAM",
+            120
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "233 million to 2.1 billion",
+      "visual_intent": "adoption",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2024: 233 million devices",
+          "2028: 2.1 billion devices"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check both before buying",
+      "visual_intent": "takeaway",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "6 GHz open in your country?",
+          "Phone and laptop list Wi-Fi 7?"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7",
+      "title": "Wi-Fi Alliance (Jan 8, 2024): Wi-Fi Alliance introduces Wi-Fi CERTIFIED 7",
+      "supports": "More than 233 million devices are expected to enter the market in 2024, growing to 2.1 billion devices by 2028 (IDC); 320 MHz channels, available in countries that make the 6 GHz band available to Wi-Fi, double today's widest channel size to facilitate multigigabit device speeds; multi-link operation allows devices to transmit and receive data simultaneously over multiple links; 4K QAM achieves 20% higher transmission rates than 1024 QAM.",
+      "retrieved_on": "2026-12-12"
+    },
+    {
+      "url": "https://www.tomshardware.com/networking/wi-fi-7-standard-is-finalized-wi-fi-alliance-starts-certifying-wi-fi-7-routers-and-other-devices",
+      "title": "Tom's Hardware (Jan 8, 2024): Wi-Fi 7 standard is finalized - Wi-Fi Alliance starts certifying Wi-Fi 7 routers and other devices",
+      "supports": "The Wi-Fi Alliance began certifying Wi-Fi 7 devices; 320 MHz channels are available in countries that make the 6 GHz band available to Wi-Fi; multi-link operation lets devices transmit and receive over multiple links simultaneously; 4K QAM achieves 20% higher transmission rates than 1024 QAM.",
+      "retrieved_on": "2026-12-12"
+    }
+  ],
+  "seo": {
+    "primary_query": "wi-fi 7"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch43-tec-20261212-005",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-12 (batch 43, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "Wi-Fi 7 routers are a top holiday gadget; most Shorts quote peak speeds. Ours explains what the 320 MHz channel needs and the two checks that decide whether the upgrade pays off.",
+    "hook": "Wi-Fi 7's widest channels, 320 MHz, only work where the 6 GHz band is open to Wi-Fi.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '320 MHz needs 6 GHz'",
+    "cta": "Follow DAAS Tech for upgrades worth the money.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-12); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number hook (the measured winner) with a descriptive title (the measured winner) and a payoff ending lifts average percentage viewed on Tech.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 74,
+      "originality": 74,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 86
+    },
+    "opportunity_score": 77.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-12): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+      "title_candidates": [
+        "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+        "Bank Check Holds Explained: What Regulation CC Requires",
+        "Check Deposit Holds: The Next-Day Rule Banks Must Follow"
+      ],
+      "script": "Banks must make the first $275 of most check deposits available the next business day. That's Regulation CC, and the amount rose from $225 on July 1, 2025. Some deposits made in person are due the next business day in full: cash, electronic payments, U.S. Treasury checks, cashier's checks and checks drawn on your own bank. Other local checks generally must be available by the second business day. Banks may hold longer in some cases: deposits over $6,725, new accounts open less than 30 days, repeatedly overdrawn accounts, or reasonable doubt a check will clear. Depositing a large holiday check? Ask about the bank's hold policy first. So the first $275 of a check deposit should be ready the next business day. Follow The Money Systems for banking rules you can use.",
+      "scenes": [
+        {
+          "text": "First $275: next business day",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$275",
+            "label": "minimum check deposit amount available the next business day"
+          }
+        },
+        {
+          "text": "Up from $225 in July 2025",
+          "visual_intent": "change",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2020: $225",
+              "July 1, 2025: $275"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Next-day in full, in person",
+          "visual_intent": "next day",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Cash",
+              "Electronic payments",
+              "Treasury and cashier's checks",
+              "Checks on your own bank"
+            ]
+          }
+        },
+        {
+          "text": "Other local checks: day two",
+          "visual_intent": "local",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Deposit day",
+              "Next day: first $275",
+              "Second business day: rest"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "When banks can hold longer",
+          "visual_intent": "exceptions",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Deposits over $6,725",
+              "Accounts under 30 days old",
+              "Repeated overdrafts",
+              "Reasonable doubt"
+            ]
+          }
+        },
+        {
+          "text": "Big check? Ask first",
+          "visual_intent": "tip",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Small check",
+              "points": [
+                "mostly next day"
+              ]
+            },
+            "right": {
+              "title": "Large check",
+              "points": [
+                "may be held longer"
+              ]
+            }
+          }
+        },
+        {
+          "text": "$275 ready next day",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "number",
+            "value": "$275",
+            "label": "Regulation CC minimum amount"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/rules-policy/final-rules/availability-funds-and-collection-checks-regulation-cc-threshold-adjustments/",
+          "title": "CFPB (May 13, 2024; effective Jul 1, 2025): Availability of Funds and Collection of Checks (Regulation CC) Threshold Adjustments",
+          "supports": "Thresholds effective from July 1, 2025 for five years: Minimum Amount, 12 CFR 229.10(c)(1)(vii), $275 (previously $225); New-Account Amount $6,725 (previously $5,525); Large-Deposit Threshold $6,725 (previously $5,525); Repeatedly Overdrawn Threshold $6,725.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.federalreserve.gov/supervisionreg/guide-regulation-cc-compliance.htm",
+          "title": "Federal Reserve (updated Dec 12, 2025): A Guide to Regulation CC Compliance",
+          "supports": "Cash, electronic payments, U.S. Treasury checks, cashier's, certified or teller's checks and on-us checks deposited in person must be made available on the first business day following the banking day of deposit; the EFA Act requires the first $275 of a deposit not already subject to next-day availability to be made available by the first business day; local checks must be made available by the second business day following the day of deposit; exception holds apply to large deposits greater than $6,725, redeposited checks, repeatedly overdrawn accounts, reasonable cause to doubt collectibility, emergency conditions, and new accounts open less than 30 days.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20240513a.htm",
+          "title": "Federal Reserve Board press release (May 13, 2024): Agencies announce inflation-adjusted dollar thresholds for Regulation CC funds availability",
+          "supports": "The adjustment covers the minimum amount of deposited funds that banks must make available for withdrawal by opening of business on the next day; the compliance date for the new amounts is July 1, 2025.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "check deposit hold",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Banking",
+        "#PersonalFinance",
+        "#Shorts"
+      ],
+      "tags": [
+        "check deposit hold",
+        "regulation cc",
+        "funds availability",
+        "how long can a bank hold a check",
+        "check clearing"
+      ],
+      "description": "Check deposit holds: under Regulation CC, banks must make the first $275 of most check deposits available the next business day (up from $225 on July 1, 2025); when longer holds are allowed. Sources: CFPB Regulation CC threshold adjustments; Federal Reserve Guide to Regulation CC. Question for you: has a bank ever held your check longer than you expected? Education only.",
+      "factors": [
+        80,
+        72,
+        72,
+        76,
+        84,
+        70,
+        86
+      ],
+      "rationale": "Holiday checks and year-end bonuses; most 'check hold' Shorts are anecdotes. Ours gives the regulator's exact $275 next-day rule (new since July 2025) and the exception list.",
+      "hypothesis": "A number hook (the measured winner) with a payoff title and a loop ending lifts average percentage viewed on Money Systems."
+    },
+    {
+      "n": 2,
+      "title": "Hard Inquiries and Your Credit Report Explained",
+      "title_candidates": [
+        "Hard Inquiries and Your Credit Report Explained",
+        "Hard Inquiries Stay on Your Credit Report for Two Years",
+        "Hard Inquiries Can Stay on Your Credit Report for Two Years"
+      ],
+      "script": "Every credit application can cost you a hard inquiry that stays on your report up to two years. An inquiry happens when a lender requests your credit report. Experian says FICO scores only consider hard inquiries from the prior 12 months, while VantageScore can consider the prior 24 months. Capital One says one hard inquiry typically lowers scores five to 10 points; Experian puts the FICO drop at less than five. Shopping for a mortgage or an auto loan? The CFPB says inquiries within 14 to 45 days for the same type of loan count as no more than one. Card applications aren't grouped that way. Checking your own credit doesn't affect scores. Loan shopping can count once; card applications add up. Follow The Money Systems for credit rules in plain English.",
+      "scenes": [
+        {
+          "text": "Hard inquiries last two years",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "2 years",
+            "label": "how long a hard inquiry can stay on a credit report"
+          }
+        },
+        {
+          "text": "Lender pulls your report",
+          "visual_intent": "what",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "You apply",
+              "Lender requests report",
+              "Inquiry recorded"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "FICO 12 months, Vantage 24",
+          "visual_intent": "scoring",
+          "visual": {
+            "kind": "bars",
+            "title": "Months of inquiries each score considers",
+            "items": [
+              [
+                "FICO",
+                12
+              ],
+              [
+                "VantageScore",
+                24
+              ]
+            ],
+            "unit": " mo",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Usually a small drop",
+          "visual_intent": "impact",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Capital One",
+              "points": [
+                "about 5 to 10 points"
+              ]
+            },
+            "right": {
+              "title": "Experian (FICO)",
+              "points": [
+                "less than 5 points"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Loan shopping: 14 to 45 days",
+          "visual_intent": "window",
+          "visual": {
+            "kind": "number",
+            "value": "14-45 days",
+            "label": "same-type loan inquiries count as one"
+          }
+        },
+        {
+          "text": "Cards aren't grouped",
+          "visual_intent": "cards",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Mortgage or auto shopping",
+              "points": [
+                "counts once in the window"
+              ]
+            },
+            "right": {
+              "title": "Card applications",
+              "points": [
+                "each adds an inquiry"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Own credit check: no effect",
+          "visual_intent": "takeaway",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Checking your own credit",
+              "No effect on scores"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-kind-of-credit-inquiry-has-no-effect-on-my-credit-score-en-321/",
+          "title": "CFPB (reviewed Dec 31, 2024): What kind of credit inquiry has no effect on my credit score?",
+          "supports": "When a lender requests a copy of your credit report, it's called a credit inquiry; a single credit inquiry from a lender will have little impact on your credit score; credit inquiries within 14 to 45 days of each other for the same type of loan are treated as no more than a single inquiry; shopping beyond 45 days generally counts as multiple inquiries.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.experian.com/blogs/ask-experian/how-long-do-hard-inquiries-stay-on-your-credit-report/",
+          "title": "Experian (Karen Axelton, Dec 12, 2025): How Long Do Hard Inquiries Stay on Your Credit Report?",
+          "supports": "A hard inquiry can stay on your credit report for up to two years; FICO Scores only consider hard inquiries from the prior 12 months, while VantageScore credit scores can consider hard inquiries from the prior 24 months; a hard inquiry typically causes your FICO Scores to drop by less than five points; multiple inquiries for credit cards and personal loans aren't treated the same way as rate shopping; soft inquiries don't affect scores.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.capitalone.com/learn-grow/money-management/how-long-do-hard-inquiries-stay-on-credit-report/",
+          "title": "Capital One (Sep 15, 2026): How Long Do Hard Inquiries Stay on Credit Reports?",
+          "supports": "Hard inquiries fall off your credit reports after two years; a single hard inquiry typically only causes your credit scores to drop about five to 10 points; the rate-shopping window is generally 14 to 45 days, depending on the credit-scoring model; soft inquiries don't affect your credit scores.",
+          "retrieved_on": "2026-12-12"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-exactly-happens-when-a-mortgage-lender-checks-my-credit-en-2005/",
+          "title": "CFPB (reviewed Aug 28, 2026): What happens when a mortgage lender checks my credit?",
+          "supports": "An inquiry typically has a small negative effect on your credit scores; checking your own credit does not affect your credit scores; applying for a credit card, car loan, or other type of loan results in an additional inquiry that can lower your scores.",
+          "retrieved_on": "2026-12-12"
+        }
+      ],
+      "primary_query": "hard inquiry credit report",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CreditScore",
+        "#CreditReport",
+        "#Shorts"
+      ],
+      "tags": [
+        "hard inquiry credit report",
+        "how long do hard inquiries stay",
+        "rate shopping window",
+        "soft vs hard inquiry",
+        "credit score"
+      ],
+      "description": "Hard inquiry credit report rules: a hard inquiry can stay up to two years; FICO counts the last 12 months, VantageScore 24; same-type loan shopping within 14 to 45 days counts once, while card applications don't group. Sources: CFPB; Experian; Capital One. Question for you: are you shopping for a loan or a card this season? Education only.",
+      "factors": [
+        80,
+        74,
+        70,
+        76,
+        82,
+        72,
+        86
+      ],
+      "rationale": "Holiday store-card offers and new-year loan shopping; most inquiry Shorts give one number. Ours contrasts the two-year report window with the 12-month FICO window and the regulator's 14-to-45-day shopping rule.",
+      "hypothesis": "A stakes hook with a descriptive title tests whether loss framing lifts stayed-to-watch on Money Systems."
+    }
+  ]
+}

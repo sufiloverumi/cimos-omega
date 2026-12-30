@@ -1,39 +1,39 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T12:38:06Z",
+ "generated_at": "2026-12-30T00:39:17Z",
  "findings": {
   "24": {
    "channel": {
     "arms": {
      "DAAS-BUSINESS": {
-      "n": 12,
-      "median": 8.0,
-      "mean": 7.1
+      "n": 32,
+      "median": 7.5,
+      "mean": 7.4
      },
      "MONEY-SYSTEMS": {
-      "n": 12,
-      "median": 0.0,
-      "mean": 0.7
+      "n": 33,
+      "median": 0,
+      "mean": 0.6
      },
      "DAAS-FACTS": {
-      "n": 12,
-      "median": 25.5,
-      "mean": 101.7
+      "n": 31,
+      "median": 16,
+      "mean": 77.2
      },
      "DAAS-LUXURY": {
-      "n": 12,
-      "median": 19.0,
-      "mean": 77.1
+      "n": 30,
+      "median": 20.0,
+      "mean": 49.3
      },
      "DAAS-TECH": {
-      "n": 11,
-      "median": 19,
-      "mean": 20.9
+      "n": 27,
+      "median": 17,
+      "mean": 18.4
      },
      "DAAS-FINANCE": {
-      "n": 11,
-      "median": 9,
-      "mean": 11.5
+      "n": 27,
+      "median": 12,
+      "mean": 52.7
      }
     },
     "verdict": {
@@ -48,132 +48,176 @@
       "mean": 27.2
      },
      "descriptive": {
-      "n": 14,
-      "median": 20.0,
-      "mean": 29.7
+      "n": 31,
+      "median": 14,
+      "mean": 20.5
      },
      "number": {
-      "n": 11,
-      "median": 12,
-      "mean": 17.5
+      "n": 47,
+      "median": 13,
+      "mean": 36.7
      },
      "question": {
-      "n": 1,
-      "median": 4,
-      "mean": 4.0
+      "n": 32,
+      "median": 7.0,
+      "mean": 41.3
      },
      "payoff": {
-      "n": 4,
-      "median": 21.5,
-      "mean": 223.0
+      "n": 30,
+      "median": 9.5,
+      "mean": 42.7
      }
     },
     "verdict": {
-     "status": "WINNER",
-     "arm": "descriptive",
-     "median": 20.0,
-     "next_best_median": 12
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "title_frame": {
+    "arms": {
+     "none": {
+      "n": 53,
+      "median": 9,
+      "mean": 23.9
+     },
+     "curiosity": {
+      "n": 59,
+      "median": 12,
+      "mean": 48.6
+     },
+     "number": {
+      "n": 29,
+      "median": 8,
+      "mean": 43.2
+     },
+     "contrast": {
+      "n": 16,
+      "median": 11.0,
+      "mean": 20.0
+     },
+     "stakes": {
+      "n": 23,
+      "median": 6,
+      "mean": 15.0
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    },
    "hook_type": {
     "arms": {
      "question": {
-      "n": 46,
-      "median": 9.0,
-      "mean": 29.4
+      "n": 49,
+      "median": 9,
+      "mean": 28.3
      },
      "stakes": {
-      "n": 4,
-      "median": 2.5,
-      "mean": 18.0
+      "n": 23,
+      "median": 2,
+      "mean": 7.7
      },
      "statement": {
-      "n": 3,
-      "median": 13,
-      "mean": 25.3
+      "n": 20,
+      "median": 14.0,
+      "mean": 22.4
      },
      "number": {
-      "n": 7,
-      "median": 18,
-      "mean": 19.7
+      "n": 47,
+      "median": 16,
+      "mean": 38.3
      },
      "contrast": {
-      "n": 10,
-      "median": 8.5,
-      "mean": 95.7
+      "n": 37,
+      "median": 9,
+      "mean": 56.3
      }
     },
     "verdict": {
-     "status": "WINNER",
-     "arm": "number",
-     "median": 18,
-     "next_best_median": 9.0
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    },
    "length": {
     "arms": {
      "130-138w": {
-      "n": 69,
-      "median": 10,
-      "mean": 37.6
+      "n": 164,
+      "median": 9.0,
+      "mean": 33.8
      },
      ">138w": {
       "n": 1,
       "median": 0,
       "mean": 0.0
+     },
+     "<110w": {
+      "n": 11,
+      "median": 16,
+      "mean": 31.8
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "WINNER",
+     "arm": "<110w",
+     "median": 16,
+     "next_best_median": 9.0
     }
    },
    "format": {
     "arms": {
      "standard": {
-      "n": 70,
-      "median": 10.0,
-      "mean": 37.1
+      "n": 165,
+      "median": 9,
+      "mean": 33.6
+     },
+     "short_30_45": {
+      "n": 11,
+      "median": 16,
+      "mean": 31.8
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "WINNER",
+     "arm": "short_30_45",
+     "median": 16,
+     "next_best_median": 9
     }
    },
    "ending": {
     "arms": {
      "payoff": {
-      "n": 68,
-      "median": 10.5,
-      "mean": 38.0
+      "n": 104,
+      "median": 9.0,
+      "mean": 29.4
      },
      "loop": {
-      "n": 2,
-      "median": 6.0,
-      "mean": 6.0
+      "n": 48,
+      "median": 9.5,
+      "mean": 35.0
+     },
+     "question": {
+      "n": 24,
+      "median": 9.5,
+      "mean": 48.2
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    },
    "music": {
     "arms": {
      "none": {
-      "n": 7,
-      "median": 4,
-      "mean": 7.4
+      "n": 52,
+      "median": 7.5,
+      "mean": 45.1
      },
      "music": {
-      "n": 9,
-      "median": 31,
-      "mean": 116.6
+      "n": 70,
+      "median": 10.0,
+      "mean": 29.3
      }
     },
     "verdict": {
-     "status": "WINNER",
-     "arm": "music",
-     "median": 31,
-     "next_best_median": 4
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    }
   },
@@ -181,34 +225,34 @@
    "channel": {
     "arms": {
      "DAAS-BUSINESS": {
-      "n": 8,
-      "median": 10.0,
-      "mean": 9.4
+      "n": 30,
+      "median": 9.5,
+      "mean": 10.8
      },
      "MONEY-SYSTEMS": {
-      "n": 8,
-      "median": 1.0,
-      "mean": 1.8
+      "n": 31,
+      "median": 0,
+      "mean": 1.2
      },
      "DAAS-FACTS": {
-      "n": 8,
-      "median": 15.0,
-      "mean": 34.2
+      "n": 29,
+      "median": 22,
+      "mean": 58.4
      },
      "DAAS-LUXURY": {
-      "n": 8,
-      "median": 20.5,
-      "mean": 104.4
+      "n": 28,
+      "median": 27.5,
+      "mean": 63.2
      },
      "DAAS-TECH": {
-      "n": 7,
-      "median": 22,
-      "mean": 26.1
+      "n": 25,
+      "median": 20,
+      "mean": 29.9
      },
      "DAAS-FINANCE": {
-      "n": 7,
-      "median": 9,
-      "mean": 12.0
+      "n": 25,
+      "median": 12,
+      "mean": 60.9
      }
     },
     "verdict": {
@@ -218,226 +262,563 @@
    "title_style": {
     "arms": {
      "bare_label": {
-      "n": 37,
-      "median": 9,
-      "mean": 30.6
+      "n": 40,
+      "median": 9.5,
+      "mean": 30.3
      },
      "descriptive": {
-      "n": 8,
-      "median": 29.0,
-      "mean": 40.8
+      "n": 27,
+      "median": 18,
+      "mean": 26.2
      },
      "number": {
-      "n": 1,
-      "median": 7,
-      "mean": 7.0
+      "n": 45,
+      "median": 18,
+      "mean": 44.4
+     },
+     "payoff": {
+      "n": 25,
+      "median": 12,
+      "mean": 19.2
+     },
+     "question": {
+      "n": 31,
+      "median": 9,
+      "mean": 54.8
      }
     },
     "verdict": {
-     "status": "WINNER",
-     "arm": "descriptive",
-     "median": 29.0,
-     "next_best_median": 9
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "title_frame": {
+    "arms": {
+     "none": {
+      "n": 50,
+      "median": 9.5,
+      "mean": 27.5
+     },
+     "curiosity": {
+      "n": 56,
+      "median": 12.5,
+      "mean": 42.1
+     },
+     "number": {
+      "n": 24,
+      "median": 13.0,
+      "mean": 54.2
+     },
+     "contrast": {
+      "n": 17,
+      "median": 13,
+      "mean": 35.4
+     },
+     "stakes": {
+      "n": 21,
+      "median": 10,
+      "mean": 21.8
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    },
    "hook_type": {
     "arms": {
      "question": {
-      "n": 38,
-      "median": 9.5,
-      "mean": 33.8
+      "n": 47,
+      "median": 11,
+      "mean": 32.4
      },
      "stakes": {
-      "n": 1,
-      "median": 6,
-      "mean": 6.0
+      "n": 22,
+      "median": 4.5,
+      "mean": 10.7
      },
      "statement": {
-      "n": 2,
-      "median": 32.5,
-      "mean": 32.5
+      "n": 18,
+      "median": 18.5,
+      "mean": 25.9
      },
      "number": {
-      "n": 3,
-      "median": 23,
-      "mean": 33.7
+      "n": 44,
+      "median": 20.5,
+      "mean": 46.9
      },
      "contrast": {
-      "n": 2,
-      "median": 4.0,
-      "mean": 4.0
+      "n": 33,
+      "median": 10,
+      "mean": 49.8
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    },
    "length": {
     "arms": {
      "130-138w": {
-      "n": 45,
-      "median": 11,
-      "mean": 32.6
+      "n": 152,
+      "median": 11.0,
+      "mean": 34.8
      },
      ">138w": {
       "n": 1,
       "median": 0,
       "mean": 0.0
+     },
+     "<110w": {
+      "n": 11,
+      "median": 31,
+      "mean": 58.1
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "WINNER",
+     "arm": "<110w",
+     "median": 31,
+     "next_best_median": 11.0
     }
    },
    "format": {
     "arms": {
      "standard": {
-      "n": 46,
-      "median": 10.5,
-      "mean": 31.8
+      "n": 153,
+      "median": 11,
+      "mean": 34.6
+     },
+     "short_30_45": {
+      "n": 11,
+      "median": 31,
+      "mean": 58.1
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "WINNER",
+     "arm": "short_30_45",
+     "median": 31,
+     "next_best_median": 11
     }
    },
    "ending": {
     "arms": {
      "payoff": {
-      "n": 44,
-      "median": 11.0,
-      "mean": 32.9
+      "n": 95,
+      "median": 11,
+      "mean": 27.7
      },
      "loop": {
-      "n": 2,
-      "median": 8.0,
-      "mean": 8.0
+      "n": 45,
+      "median": 11,
+      "mean": 44.0
+     },
+     "question": {
+      "n": 24,
+      "median": 12.5,
+      "mean": 55.1
      }
     },
     "verdict": {
-     "status": "INSUFFICIENT_DATA"
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "music": {
+    "arms": {
+     "none": {
+      "n": 54,
+      "median": 10.0,
+      "mean": 50.5
+     },
+     "music": {
+      "n": 58,
+      "median": 14.0,
+      "mean": 26.7
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
     }
    }
   },
-  "168": {},
+  "168": {
+   "channel": {
+    "arms": {
+     "DAAS-BUSINESS": {
+      "n": 26,
+      "median": 10.0,
+      "mean": 12.3
+     },
+     "MONEY-SYSTEMS": {
+      "n": 28,
+      "median": 0.0,
+      "mean": 1.4
+     },
+     "DAAS-FACTS": {
+      "n": 26,
+      "median": 30.0,
+      "mean": 100.9
+     },
+     "DAAS-LUXURY": {
+      "n": 24,
+      "median": 29.5,
+      "mean": 45.7
+     },
+     "DAAS-TECH": {
+      "n": 22,
+      "median": 23.0,
+      "mean": 33.8
+     },
+     "DAAS-FINANCE": {
+      "n": 21,
+      "median": 12,
+      "mean": 70.0
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "title_style": {
+    "arms": {
+     "bare_label": {
+      "n": 35,
+      "median": 9,
+      "mean": 13.9
+     },
+     "descriptive": {
+      "n": 20,
+      "median": 20.0,
+      "mean": 29.6
+     },
+     "number": {
+      "n": 40,
+      "median": 20.5,
+      "mean": 49.6
+     },
+     "question": {
+      "n": 29,
+      "median": 9,
+      "mean": 60.2
+     },
+     "payoff": {
+      "n": 23,
+      "median": 19,
+      "mean": 64.6
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "title_frame": {
+    "arms": {
+     "none": {
+      "n": 44,
+      "median": 9.0,
+      "mean": 14.1
+     },
+     "curiosity": {
+      "n": 48,
+      "median": 18.5,
+      "mean": 69.7
+     },
+     "number": {
+      "n": 23,
+      "median": 16,
+      "mean": 56.4
+     },
+     "contrast": {
+      "n": 14,
+      "median": 22.5,
+      "mean": 41.9
+     },
+     "stakes": {
+      "n": 18,
+      "median": 14.5,
+      "mean": 24.8
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "hook_type": {
+    "arms": {
+     "question": {
+      "n": 41,
+      "median": 11,
+      "mean": 19.6
+     },
+     "stakes": {
+      "n": 19,
+      "median": 6,
+      "mean": 12.4
+     },
+     "number": {
+      "n": 34,
+      "median": 25.5,
+      "mean": 59.5
+     },
+     "contrast": {
+      "n": 30,
+      "median": 8.5,
+      "mean": 85.6
+     },
+     "statement": {
+      "n": 19,
+      "median": 19,
+      "mean": 26.4
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "length": {
+    "arms": {
+     "130-138w": {
+      "n": 132,
+      "median": 12.5,
+      "mean": 41.5
+     },
+     ">138w": {
+      "n": 1,
+      "median": 0,
+      "mean": 0.0
+     },
+     "<110w": {
+      "n": 10,
+      "median": 34.5,
+      "mean": 65.4
+     }
+    },
+    "verdict": {
+     "status": "WINNER",
+     "arm": "<110w",
+     "median": 34.5,
+     "next_best_median": 12.5
+    }
+   },
+   "format": {
+    "arms": {
+     "standard": {
+      "n": 133,
+      "median": 12,
+      "mean": 41.2
+     },
+     "short_30_45": {
+      "n": 10,
+      "median": 34.5,
+      "mean": 65.4
+     }
+    },
+    "verdict": {
+     "status": "WINNER",
+     "arm": "short_30_45",
+     "median": 34.5,
+     "next_best_median": 12
+    }
+   },
+   "ending": {
+    "arms": {
+     "payoff": {
+      "n": 86,
+      "median": 12.0,
+      "mean": 33.4
+     },
+     "loop": {
+      "n": 35,
+      "median": 11,
+      "mean": 55.2
+     },
+     "question": {
+      "n": 22,
+      "median": 16.5,
+      "mean": 60.4
+     }
+    },
+    "verdict": {
+     "status": "NO_CLEAR_DIFFERENCE"
+    }
+   },
+   "music": {
+    "arms": {
+     "none": {
+      "n": 47,
+      "median": 12,
+      "mean": 57.1
+     },
+     "music": {
+      "n": 49,
+      "median": 19,
+      "mean": 52.6
+     }
+    },
+    "verdict": {
+     "status": "WINNER",
+     "arm": "music",
+     "median": 19,
+     "next_best_median": 12
+    }
+   }
+  },
   "retention_pct": {
    "channel": {
     "arms": {
-     "DAAS-LUXURY": {
-      "n": 13,
-      "median": 24.76
-     },
      "DAAS-TECH": {
-      "n": 10,
-      "median": 22.884999999999998
+      "n": 30,
+      "median": 35.084999999999994
      },
      "DAAS-FACTS": {
-      "n": 23,
-      "median": 25.069999999999997
-     },
-     "MONEY-SYSTEMS": {
-      "n": 17,
-      "median": 14.580000000000002
+      "n": 34,
+      "median": 44.655
      },
      "DAAS-BUSINESS": {
-      "n": 22,
-      "median": 23.115000000000002
+      "n": 35,
+      "median": 40.11
+     },
+     "MONEY-SYSTEMS": {
+      "n": 20,
+      "median": 12.020000000000001
+     },
+     "DAAS-LUXURY": {
+      "n": 30,
+      "median": 47.605000000000004
      },
      "DAAS-FINANCE": {
-      "n": 9,
-      "median": 42.53
+      "n": 28,
+      "median": 50.525000000000006
      }
     }
    },
    "title_style": {
     "arms": {
      "descriptive": {
-      "n": 31,
-      "median": 24.13
-     },
-     "number": {
-      "n": 10,
-      "median": 6.324999999999999
-     },
-     "payoff": {
-      "n": 5,
-      "median": 14.580000000000002
-     },
-     "bare_label": {
-      "n": 44,
-      "median": 34.835
+      "n": 33,
+      "median": 36.21
      },
      "question": {
-      "n": 4,
-      "median": 60.989999999999995
+      "n": 33,
+      "median": 39.65
+     },
+     "number": {
+      "n": 43,
+      "median": 50.92
+     },
+     "bare_label": {
+      "n": 42,
+      "median": 38.32
+     },
+     "payoff": {
+      "n": 26,
+      "median": 45.075
+     }
+    }
+   },
+   "title_frame": {
+    "arms": {
+     "stakes": {
+      "n": 22,
+      "median": 32.83
+     },
+     "curiosity": {
+      "n": 61,
+      "median": 40.4
+     },
+     "number": {
+      "n": 26,
+      "median": 53.010000000000005
+     },
+     "none": {
+      "n": 53,
+      "median": 41.06
+     },
+     "contrast": {
+      "n": 15,
+      "median": 44.66
      }
     }
    },
    "hook_type": {
     "arms": {
      "question": {
-      "n": 43,
-      "median": 40.4
+      "n": 48,
+      "median": 41.795
      },
      "stakes": {
-      "n": 1,
-      "median": 109.81
+      "n": 18,
+      "median": 52.684999999999995
      },
      "statement": {
-      "n": 2,
-      "median": 48.06
+      "n": 19,
+      "median": 41.06
      },
      "number": {
-      "n": 3,
-      "median": 25.77
+      "n": 43,
+      "median": 45.66
      },
      "contrast": {
-      "n": 2,
-      "median": 53.445
+      "n": 34,
+      "median": 41.43
      }
     }
    },
    "length": {
     "arms": {
      "130-138w": {
-      "n": 51,
-      "median": 41.06
+      "n": 152,
+      "median": 42.085
+     },
+     "<110w": {
+      "n": 10,
+      "median": 51.50999999999999
      }
     }
    },
    "format": {
     "arms": {
      "standard": {
-      "n": 51,
-      "median": 41.06
+      "n": 152,
+      "median": 42.085
+     },
+     "short_30_45": {
+      "n": 10,
+      "median": 51.50999999999999
      }
     }
    },
    "ending": {
     "arms": {
      "payoff": {
-      "n": 49,
-      "median": 42.53
+      "n": 97,
+      "median": 41.06
      },
      "loop": {
-      "n": 2,
-      "median": 9.63
+      "n": 43,
+      "median": 47.8
+     },
+     "question": {
+      "n": 22,
+      "median": 46.599999999999994
      }
     }
    },
    "music": {
     "arms": {
      "none": {
-      "n": 1,
-      "median": 46.1
+      "n": 49,
+      "median": 48.54
+     },
+     "music": {
+      "n": 61,
+      "median": 42.36
      }
     }
    }
   }
  },
  "guidance": [
-  "title_style=descriptive won at 72 h (median 29.0 vs 9): use it in 2 of 4 scripts per channel, keep 2 exploring other arms",
-  "Batch plan (growth.plan_batch, enforced by check_plan): hook_type winner=number slots=['number', 'number', 'stakes', 'contrast']; title_style winner=descriptive slots=['descriptive', 'descriptive', 'number', 'payoff']",
+  "Batch plan (growth.plan_batch, enforced by check_plan): hook_type winner=none slots=['number', 'stakes', 'contrast', 'statement']; title_style winner=none slots=['number', 'payoff', 'question', 'descriptive']",
   "Every batch: no hook type or title style in more than half the batch (lint_batch); no bare-label titles; first sentence is the surprising fact, stake or number, under 20 words; the payoff is delivered in the video"
  ],
  "videos": [
@@ -450,7 +831,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-LUXURY",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -458,8 +840,8 @@
     "168": null
    },
    "latest_views": 67,
-   "retention_pct": 22.89,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "G_j8M0QN2QI",
@@ -470,7 +852,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-LUXURY",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "number"
    },
    "views": {
     "24": null,
@@ -478,8 +861,8 @@
     "168": null
    },
    "latest_views": 42,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "KVLq9eqCXQM",
@@ -490,7 +873,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-TECH",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -498,7 +882,7 @@
     "168": null
    },
    "latest_views": 107,
-   "retention_pct": 9.83,
+   "retention_pct": 5.26,
    "subscribers_gained": 0
   },
   {
@@ -510,7 +894,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-LUXURY",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -518,8 +903,8 @@
     "168": null
    },
    "latest_views": 65,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "CsUMkGC2M0Q",
@@ -530,7 +915,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FINANCE",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -550,7 +936,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-LUXURY",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -558,8 +945,8 @@
     "168": null
    },
    "latest_views": 50,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "vsLE-zQ7pP8",
@@ -570,7 +957,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -578,8 +966,8 @@
     "168": null
    },
    "latest_views": 100,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "4tSsrq-5Tsc",
@@ -590,7 +978,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "payoff"
+    "title_style": "payoff",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -598,8 +987,8 @@
     "168": null
    },
    "latest_views": 4,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "45wBtXRXb7k",
@@ -610,7 +999,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -618,8 +1008,8 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "wxQmHKhUGY0",
@@ -630,7 +1020,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -638,8 +1029,8 @@
     "168": null
    },
    "latest_views": 4,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "GGvp_HCSQ7A",
@@ -650,7 +1041,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "number"
    },
    "views": {
     "24": null,
@@ -658,8 +1050,8 @@
     "168": null
    },
    "latest_views": 3,
-   "retention_pct": 1.53,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "zs-oTBTOIw8",
@@ -670,7 +1062,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "payoff"
+    "title_style": "payoff",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -678,8 +1071,8 @@
     "168": null
    },
    "latest_views": 58,
-   "retention_pct": 46.99,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "cS5PdqVVIkk",
@@ -690,7 +1083,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -698,8 +1092,8 @@
     "168": null
    },
    "latest_views": 12,
-   "retention_pct": 51.129999999999995,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "fa8z2cfxx9Y",
@@ -710,7 +1104,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -718,8 +1113,8 @@
     "168": null
    },
    "latest_views": 4,
-   "retention_pct": 76.65,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "gbbLxRNEOms",
@@ -730,7 +1125,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -738,8 +1134,8 @@
     "168": null
    },
    "latest_views": 18,
-   "retention_pct": 22.57,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "RsqCxW2l3PE",
@@ -750,7 +1146,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "payoff"
+    "title_style": "payoff",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -758,8 +1155,8 @@
     "168": null
    },
    "latest_views": 3,
-   "retention_pct": 10.65,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "uECxUjmIfuQ",
@@ -770,7 +1167,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -778,8 +1176,8 @@
     "168": null
    },
    "latest_views": 19,
-   "retention_pct": 27.63,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "EHM4-pWavXg",
@@ -790,7 +1188,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -798,7 +1197,7 @@
     "168": null
    },
    "latest_views": 17,
-   "retention_pct": 251.22,
+   "retention_pct": 0,
    "subscribers_gained": 0
   },
   {
@@ -810,7 +1209,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "payoff"
+    "title_style": "payoff",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -818,8 +1218,8 @@
     "168": null
    },
    "latest_views": 5,
-   "retention_pct": 17.97,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "1t_1vfvwh1I",
@@ -830,7 +1230,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -838,8 +1239,8 @@
     "168": null
    },
    "latest_views": 10,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "_Ndn0a_wf7w",
@@ -850,7 +1251,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "payoff"
+    "title_style": "payoff",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -858,8 +1260,8 @@
     "168": null
    },
    "latest_views": 8,
-   "retention_pct": 14.580000000000002,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "-DbVvoLnmpI",
@@ -870,7 +1272,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "question"
+    "title_style": "question",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -890,7 +1293,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -898,8 +1302,8 @@
     "168": null
    },
    "latest_views": 14,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "Egs755meJAI",
@@ -910,7 +1314,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -918,8 +1323,8 @@
     "168": null
    },
    "latest_views": 18,
-   "retention_pct": 11.12,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "8P-FiKUmSUI",
@@ -930,7 +1335,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -938,8 +1344,8 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 29.04,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "0Ai9fvB5_5c",
@@ -950,7 +1356,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -958,8 +1365,8 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 53.26,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "UcRgt4ebQIw",
@@ -970,7 +1377,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -978,8 +1386,8 @@
     "168": null
    },
    "latest_views": 6,
-   "retention_pct": 11.35,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "RYo9XM6z5mE",
@@ -990,7 +1398,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -998,8 +1407,8 @@
     "168": null
    },
    "latest_views": 10,
-   "retention_pct": 12.89,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "U9_3DkrIgg4",
@@ -1010,7 +1419,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -1030,7 +1440,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "question"
+    "title_style": "question",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -1038,7 +1449,7 @@
     "168": null
    },
    "latest_views": 8,
-   "retention_pct": 75.88,
+   "retention_pct": 48.74,
    "subscribers_gained": 0
   },
   {
@@ -1050,7 +1461,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "question"
+    "title_style": "question",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -1058,8 +1470,8 @@
     "168": null
    },
    "latest_views": 5,
-   "retention_pct": 16.45,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "TDjKpxv9iNo",
@@ -1070,7 +1482,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -1078,8 +1491,8 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "GX08VZWnx7w",
@@ -1090,7 +1503,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1098,8 +1512,8 @@
     "168": null
    },
    "latest_views": 7,
-   "retention_pct": 24.13,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "E9EXWYIw45g",
@@ -1110,7 +1524,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -1118,8 +1533,8 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "HKOcXM-YUb8",
@@ -1130,7 +1545,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "question"
+    "title_style": "question",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -1138,8 +1554,8 @@
     "168": null
    },
    "latest_views": 104,
-   "retention_pct": 123.44,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "hBEWNCtjJfU",
@@ -1150,7 +1566,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-FACTS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -1158,7 +1575,7 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 44.43,
+   "retention_pct": 0,
    "subscribers_gained": 0
   },
   {
@@ -1170,7 +1587,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,
@@ -1178,8 +1596,8 @@
     "168": null
    },
    "latest_views": 4,
-   "retention_pct": 0,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "srT88xJfXvU",
@@ -1190,7 +1608,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "stakes"
    },
    "views": {
     "24": null,
@@ -1210,7 +1629,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "number"
+    "title_style": "number",
+    "title_frame": "number"
    },
    "views": {
     "24": null,
@@ -1218,7 +1638,7 @@
     "168": null
    },
    "latest_views": 15,
-   "retention_pct": 89.32,
+   "retention_pct": 99.89,
    "subscribers_gained": 0
   },
   {
@@ -1230,7 +1650,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1238,7 +1659,7 @@
     "168": null
    },
    "latest_views": 12,
-   "retention_pct": 40.19,
+   "retention_pct": 8.48,
    "subscribers_gained": 0
   },
   {
@@ -1250,7 +1671,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1270,7 +1692,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1278,7 +1701,7 @@
     "168": null
    },
    "latest_views": 21,
-   "retention_pct": 9.47,
+   "retention_pct": 0,
    "subscribers_gained": 0
   },
   {
@@ -1290,7 +1713,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1298,7 +1722,7 @@
     "168": null
    },
    "latest_views": 21,
-   "retention_pct": 23.48,
+   "retention_pct": 36.21,
    "subscribers_gained": 0
   },
   {
@@ -1310,7 +1734,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1318,7 +1743,7 @@
     "168": null
    },
    "latest_views": 2,
-   "retention_pct": 4.74,
+   "retention_pct": 0,
    "subscribers_gained": 0
   },
   {
@@ -1330,7 +1755,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "bare_label"
+    "title_style": "bare_label",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1338,7 +1764,7 @@
     "168": null
    },
    "latest_views": 7,
-   "retention_pct": 19.48,
+   "retention_pct": 0,
    "subscribers_gained": 0
   },
   {
@@ -1350,7 +1776,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "none"
    },
    "views": {
     "24": null,
@@ -1358,7 +1785,7 @@
     "168": null
    },
    "latest_views": 0,
-   "retention_pct": 0,
+   "retention_pct": 1.15,
    "subscribers_gained": 0
   },
   {
@@ -1370,7 +1797,8 @@
    "omega": false,
    "features": {
     "channel": "DAAS-BUSINESS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -1378,8 +1806,8 @@
     "168": null
    },
    "latest_views": 11,
-   "retention_pct": 9.17,
-   "subscribers_gained": 0
+   "retention_pct": null,
+   "subscribers_gained": null
   },
   {
    "video_id": "oUaNDUCckDs",
@@ -1390,7 +1818,8 @@
    "omega": false,
    "features": {
     "channel": "MONEY-SYSTEMS",
-    "title_style": "descriptive"
+    "title_style": "descriptive",
+    "title_frame": "contrast"
    },
    "views": {
     "24": null,
@@ -1411,6 +1840,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1419,10 +1849,10 @@
    "views": {
     "24": 9,
     "72": 13,
-    "168": null
+    "168": 15
    },
    "latest_views": 15,
-   "retention_pct": 100.81,
+   "retention_pct": 109.42,
    "subscribers_gained": 0
   },
   {
@@ -1435,6 +1865,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1443,7 +1874,7 @@
    "views": {
     "24": 0,
     "72": 4,
-    "168": null
+    "168": 5
    },
    "latest_views": 5,
    "retention_pct": 323.42,
@@ -1459,6 +1890,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1467,7 +1899,7 @@
    "views": {
     "24": 1,
     "72": 3,
-    "168": null
+    "168": 3
    },
    "latest_views": 3,
    "retention_pct": 19.42,
@@ -1483,6 +1915,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1491,7 +1924,7 @@
    "views": {
     "24": 0,
     "72": 1,
-    "168": null
+    "168": 1
    },
    "latest_views": 1,
    "retention_pct": 59.62,
@@ -1507,6 +1940,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1515,7 +1949,7 @@
    "views": {
     "24": 6,
     "72": 6,
-    "168": null
+    "168": 6
    },
    "latest_views": 6,
    "retention_pct": 20,
@@ -1531,6 +1965,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1555,6 +1990,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1579,6 +2015,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "stakes",
     "length": "130-138w",
     "format": "standard",
@@ -1587,7 +2024,7 @@
    "views": {
     "24": 5,
     "72": 6,
-    "168": null
+    "168": 6
    },
    "latest_views": 6,
    "retention_pct": 109.81,
@@ -1603,6 +2040,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "descriptive",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1611,7 +2049,7 @@
    "views": {
     "24": 9,
     "72": 9,
-    "168": null
+    "168": 9
    },
    "latest_views": 9,
    "retention_pct": 40.4,
@@ -1627,6 +2065,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1635,7 +2074,7 @@
    "views": {
     "24": 20,
     "72": 23,
-    "168": null
+    "168": 23
    },
    "latest_views": 23,
    "retention_pct": 339.44,
@@ -1651,6 +2090,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1659,7 +2099,7 @@
    "views": {
     "24": 9,
     "72": 10,
-    "168": null
+    "168": 11
    },
    "latest_views": 11,
    "retention_pct": 19.26,
@@ -1675,6 +2115,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1683,7 +2124,7 @@
    "views": {
     "24": 10,
     "72": 9,
-    "168": null
+    "168": 9
    },
    "latest_views": 9,
    "retention_pct": 42.53,
@@ -1699,6 +2140,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1707,10 +2149,10 @@
    "views": {
     "24": 8,
     "72": 11,
-    "168": null
+    "168": 12
    },
-   "latest_views": 11,
-   "retention_pct": 107.13999999999999,
+   "latest_views": 12,
+   "retention_pct": 90.78,
    "subscribers_gained": 0
   },
   {
@@ -1723,6 +2165,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1747,6 +2190,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "descriptive",
+    "title_frame": "curiosity",
     "hook_type": "statement",
     "length": "130-138w",
     "format": "standard",
@@ -1771,6 +2215,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -1779,7 +2224,7 @@
    "views": {
     "24": 13,
     "72": 14,
-    "168": null
+    "168": 14
    },
    "latest_views": 14,
    "retention_pct": 53.05,
@@ -1795,6 +2240,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1803,9 +2249,9 @@
    "views": {
     "24": 15,
     "72": 22,
-    "168": null
+    "168": 26
    },
-   "latest_views": 24,
+   "latest_views": 26,
    "retention_pct": 12.57,
    "subscribers_gained": 0
   },
@@ -1819,6 +2265,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1827,7 +2274,7 @@
    "views": {
     "24": 10,
     "72": 9,
-    "168": null
+    "168": 9
    },
    "latest_views": 9,
    "retention_pct": 88.72,
@@ -1843,6 +2290,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1851,7 +2299,7 @@
    "views": {
     "24": 3,
     "72": 6,
-    "168": null
+    "168": 6
    },
    "latest_views": 6,
    "retention_pct": 0,
@@ -1867,6 +2315,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": ">138w",
     "format": "standard",
@@ -1875,7 +2324,7 @@
    "views": {
     "24": 0,
     "72": 0,
-    "168": null
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -1891,6 +2340,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1899,7 +2349,7 @@
    "views": {
     "24": 20,
     "72": 39,
-    "168": null
+    "168": 41
    },
    "latest_views": 41,
    "retention_pct": 62.13999999999999,
@@ -1915,6 +2365,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1939,6 +2390,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1950,7 +2402,7 @@
     "168": null
    },
    "latest_views": 40,
-   "retention_pct": 33.9,
+   "retention_pct": 52.56000000000001,
    "subscribers_gained": 0
   },
   {
@@ -1963,6 +2415,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1971,7 +2424,7 @@
    "views": {
     "24": 7,
     "72": 7,
-    "168": null
+    "168": 7
    },
    "latest_views": 7,
    "retention_pct": 62.43,
@@ -1987,6 +2440,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -1995,7 +2449,7 @@
    "views": {
     "24": 9,
     "72": 11,
-    "168": null
+    "168": 11
    },
    "latest_views": 11,
    "retention_pct": 41.06,
@@ -2011,6 +2465,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2019,7 +2474,7 @@
    "views": {
     "24": 0,
     "72": 0,
-    "168": null
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": 0,
@@ -2035,6 +2490,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2043,7 +2499,7 @@
    "views": {
     "24": 14,
     "72": 15,
-    "168": null
+    "168": 15
    },
    "latest_views": 15,
    "retention_pct": 27.37,
@@ -2059,6 +2515,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2067,7 +2524,7 @@
    "views": {
     "24": 13,
     "72": 14,
-    "168": null
+    "168": 15
    },
    "latest_views": 15,
    "retention_pct": 48.22,
@@ -2083,6 +2540,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2091,9 +2549,9 @@
    "views": {
     "24": 23,
     "72": 23,
-    "168": null
+    "168": 24
    },
-   "latest_views": 23,
+   "latest_views": 24,
    "retention_pct": 44.21,
    "subscribers_gained": 0
   },
@@ -2107,6 +2565,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2115,7 +2574,7 @@
    "views": {
     "24": 7,
     "72": 9,
-    "168": null
+    "168": 9
    },
    "latest_views": 9,
    "retention_pct": 14.099999999999998,
@@ -2131,6 +2590,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2139,7 +2599,7 @@
    "views": {
     "24": 2,
     "72": 5,
-    "168": null
+    "168": 5
    },
    "latest_views": 5,
    "retention_pct": 43.64,
@@ -2155,6 +2615,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2163,7 +2624,7 @@
    "views": {
     "24": 0,
     "72": 0,
-    "168": null
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -2179,6 +2640,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2187,7 +2649,7 @@
    "views": {
     "24": 12,
     "72": 11,
-    "168": null
+    "168": 11
    },
    "latest_views": 11,
    "retention_pct": 23.27,
@@ -2203,6 +2665,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -2211,10 +2674,10 @@
    "views": {
     "24": 18,
     "72": 23,
-    "168": null
+    "168": 24
    },
-   "latest_views": 23,
-   "retention_pct": 21.93,
+   "latest_views": 24,
+   "retention_pct": 26.02,
    "subscribers_gained": 0
   },
   {
@@ -2227,6 +2690,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "bare_label",
+    "title_frame": "curiosity",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -2235,10 +2699,10 @@
    "views": {
     "24": 38,
     "72": 64,
-    "168": null
+    "168": 64
    },
    "latest_views": 64,
-   "retention_pct": 25.77,
+   "retention_pct": 24.89,
    "subscribers_gained": 0
   },
   {
@@ -2251,6 +2715,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2259,7 +2724,7 @@
    "views": {
     "24": 4,
     "72": 5,
-    "168": null
+    "168": 5
    },
    "latest_views": 5,
    "retention_pct": 23.33,
@@ -2275,6 +2740,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2283,10 +2749,10 @@
    "views": {
     "24": 5,
     "72": 8,
-    "168": null
+    "168": 8
    },
    "latest_views": 8,
-   "retention_pct": 60.79,
+   "retention_pct": 43.91,
    "subscribers_gained": 0
   },
   {
@@ -2299,6 +2765,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2307,11 +2774,11 @@
    "views": {
     "24": 0,
     "72": 1,
-    "168": null
+    "168": 1
    },
    "latest_views": 1,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 0,
+   "subscribers_gained": 0
   },
   {
    "video_id": "I92YWggvuyw",
@@ -2323,6 +2790,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "statement",
     "length": "130-138w",
     "format": "standard",
@@ -2331,10 +2799,10 @@
    "views": {
     "24": 13,
     "72": 15,
-    "168": null
+    "168": 16
    },
-   "latest_views": 15,
-   "retention_pct": 55.08,
+   "latest_views": 16,
+   "retention_pct": 41.06,
    "subscribers_gained": 0
   },
   {
@@ -2347,6 +2815,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2355,7 +2824,7 @@
    "views": {
     "24": 18,
     "72": 18,
-    "168": null
+    "168": 18
    },
    "latest_views": 18,
    "retention_pct": 24.01,
@@ -2371,6 +2840,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2381,8 +2851,8 @@
     "72": 18,
     "168": null
    },
-   "latest_views": 18,
-   "retention_pct": 47.12,
+   "latest_views": 21,
+   "retention_pct": 52.18000000000001,
    "subscribers_gained": 0
   },
   {
@@ -2395,6 +2865,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2403,10 +2874,10 @@
    "views": {
     "24": 36,
     "72": 40,
-    "168": null
+    "168": 40
    },
    "latest_views": 40,
-   "retention_pct": 99.57,
+   "retention_pct": 93.97,
    "subscribers_gained": 1
   },
   {
@@ -2419,6 +2890,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2427,10 +2899,10 @@
    "views": {
     "24": 8,
     "72": 9,
-    "168": null
+    "168": 9
    },
    "latest_views": 9,
-   "retention_pct": 73.58,
+   "retention_pct": 68.38,
    "subscribers_gained": 0
   },
   {
@@ -2443,6 +2915,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2451,7 +2924,7 @@
    "views": {
     "24": 1,
     "72": 1,
-    "168": null
+    "168": 1
    },
    "latest_views": 1,
    "retention_pct": 0,
@@ -2467,6 +2940,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "descriptive",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2475,10 +2949,10 @@
    "views": {
     "24": 130,
     "72": 132,
-    "168": null
+    "168": 132
    },
    "latest_views": 132,
-   "retention_pct": 25.069999999999997,
+   "retention_pct": 26.32,
    "subscribers_gained": 0
   },
   {
@@ -2491,6 +2965,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2499,10 +2974,10 @@
    "views": {
     "24": 45,
     "72": 58,
-    "168": null
+    "168": 60
    },
-   "latest_views": 58,
-   "retention_pct": 59.08,
+   "latest_views": 61,
+   "retention_pct": 46.99,
    "subscribers_gained": 0
   },
   {
@@ -2515,6 +2990,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2523,7 +2999,7 @@
    "views": {
     "24": 4,
     "72": null,
-    "168": null
+    "168": 4
    },
    "latest_views": 4,
    "retention_pct": 0,
@@ -2539,6 +3015,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2546,11 +3023,11 @@
    },
    "views": {
     "24": 7,
-    "72": null,
-    "168": null
+    "72": 7,
+    "168": 8
    },
-   "latest_views": 5,
-   "retention_pct": 30.61,
+   "latest_views": 8,
+   "retention_pct": 46.57,
    "subscribers_gained": 0
   },
   {
@@ -2563,6 +3040,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2570,11 +3048,11 @@
    },
    "views": {
     "24": 11,
-    "72": null,
-    "168": null
+    "72": 13,
+    "168": 13
    },
    "latest_views": 13,
-   "retention_pct": 22.75,
+   "retention_pct": 35.48,
    "subscribers_gained": 0
   },
   {
@@ -2587,6 +3065,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2595,8 +3074,8 @@
    },
    "views": {
     "24": 0,
-    "72": null,
-    "168": null
+    "72": 0,
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -2612,6 +3091,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "bare_label",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2619,11 +3099,11 @@
    },
    "views": {
     "24": 54,
-    "72": null,
-    "168": null
+    "72": 60,
+    "168": 60
    },
    "latest_views": 60,
-   "retention_pct": 35.77,
+   "retention_pct": 35.58,
    "subscribers_gained": 0
   },
   {
@@ -2636,6 +3116,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "descriptive",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2643,11 +3124,11 @@
    },
    "views": {
     "24": 21,
-    "72": null,
-    "168": null
+    "72": 31,
+    "168": 31
    },
-   "latest_views": 31,
-   "retention_pct": 24.76,
+   "latest_views": 32,
+   "retention_pct": 26.96,
    "subscribers_gained": 0
   },
   {
@@ -2660,6 +3141,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "descriptive",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2667,11 +3149,11 @@
    },
    "views": {
     "24": 32,
-    "72": null,
-    "168": null
+    "72": 34,
+    "168": 34
    },
    "latest_views": 34,
-   "retention_pct": 54,
+   "retention_pct": 58.69,
    "subscribers_gained": 0
   },
   {
@@ -2684,6 +3166,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2692,7 +3175,7 @@
    "views": {
     "24": 9,
     "72": null,
-    "168": null
+    "168": 11
    },
    "latest_views": 11,
    "retention_pct": 53.849999999999994,
@@ -2708,6 +3191,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "question",
+    "title_frame": "curiosity",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2717,7 +3201,7 @@
    "views": {
     "24": 4,
     "72": null,
-    "168": null
+    "168": 4
    },
    "latest_views": 4,
    "retention_pct": 46.1,
@@ -2733,6 +3217,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "number",
+    "title_frame": "contrast",
     "hook_type": "stakes",
     "length": "130-138w",
     "format": "standard",
@@ -2741,8 +3226,8 @@
    },
    "views": {
     "24": 0,
-    "72": null,
-    "168": null
+    "72": 0,
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -2758,6 +3243,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2766,12 +3252,12 @@
    },
    "views": {
     "24": 37,
-    "72": null,
-    "168": null
+    "72": 38,
+    "168": 40
    },
-   "latest_views": 38,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 40,
+   "retention_pct": 58.09000000000001,
+   "subscribers_gained": 0
   },
   {
    "video_id": "Lw2tgdXrZr4",
@@ -2783,6 +3269,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "descriptive",
+    "title_frame": "curiosity",
     "hook_type": "question",
     "length": "130-138w",
     "format": "standard",
@@ -2790,12 +3277,12 @@
    },
    "views": {
     "24": 31,
-    "72": null,
-    "168": null
+    "72": 43,
+    "168": 45
    },
-   "latest_views": 42,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 46,
+   "retention_pct": 27.63,
+   "subscribers_gained": 0
   },
   {
    "video_id": "NV1nkgfakUQ",
@@ -2807,6 +3294,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "number",
+    "title_frame": "contrast",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -2815,12 +3303,12 @@
    },
    "views": {
     "24": 33,
-    "72": null,
-    "168": null
+    "72": 41,
+    "168": 43
    },
-   "latest_views": 38,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 43,
+   "retention_pct": 35.8,
+   "subscribers_gained": 0
   },
   {
    "video_id": "qoeAbnCYB58",
@@ -2832,6 +3320,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "payoff",
+    "title_frame": "curiosity",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2840,12 +3329,12 @@
    },
    "views": {
     "24": 12,
-    "72": null,
-    "168": null
+    "72": 12,
+    "168": 12
    },
    "latest_views": 12,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 135.94,
+   "subscribers_gained": 0
   },
   {
    "video_id": "eXRgsG3quJw",
@@ -2857,6 +3346,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "number",
+    "title_frame": "contrast",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -2865,12 +3355,12 @@
    },
    "views": {
     "24": 12,
-    "72": null,
-    "168": null
+    "72": 13,
+    "168": 14
    },
-   "latest_views": 13,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 14,
+   "retention_pct": 15.78,
+   "subscribers_gained": 0
   },
   {
    "video_id": "0_ZQb2B_X78",
@@ -2882,6 +3372,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2891,7 +3382,7 @@
    "views": {
     "24": 0,
     "72": null,
-    "168": null
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -2907,6 +3398,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "payoff",
+    "title_frame": "curiosity",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2916,11 +3408,11 @@
    "views": {
     "24": 849,
     "72": null,
-    "168": null
+    "168": 987
    },
-   "latest_views": 988,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 987,
+   "retention_pct": 22.24,
+   "subscribers_gained": 1
   },
   {
    "video_id": "blN-cucg8hA",
@@ -2932,6 +3424,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "stakes",
     "length": "130-138w",
     "format": "standard",
@@ -2940,12 +3433,12 @@
    },
    "views": {
     "24": 67,
-    "72": null,
-    "168": null
+    "72": 74,
+    "168": 75
    },
-   "latest_views": 73,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 77,
+   "retention_pct": 78.18,
+   "subscribers_gained": 0
   },
   {
    "video_id": "VcnQdwzjzY8",
@@ -2957,6 +3450,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "descriptive",
+    "title_frame": "stakes",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -2965,12 +3459,12 @@
    },
    "views": {
     "24": 19,
-    "72": null,
-    "168": null
+    "72": 20,
+    "168": 22
    },
-   "latest_views": 19,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 22,
+   "retention_pct": 158.98,
+   "subscribers_gained": 0
   },
   {
    "video_id": "IqCoy6lRPOY",
@@ -2982,6 +3476,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -2990,12 +3485,12 @@
    },
    "views": {
     "24": 20,
-    "72": null,
-    "168": null
+    "72": 20,
+    "168": 21
    },
-   "latest_views": 20,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 22,
+   "retention_pct": 51.739999999999995,
+   "subscribers_gained": 0
   },
   {
    "video_id": "pi21O2oupso",
@@ -3007,6 +3502,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -3015,12 +3511,12 @@
    },
    "views": {
     "24": 4,
-    "72": null,
-    "168": null
+    "72": 6,
+    "168": 6
    },
-   "latest_views": 4,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 6,
+   "retention_pct": 38.52,
+   "subscribers_gained": 0
   },
   {
    "video_id": "grQcsfVAp9s",
@@ -3032,6 +3528,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "payoff",
+    "title_frame": "none",
     "hook_type": "stakes",
     "length": "130-138w",
     "format": "standard",
@@ -3040,8 +3537,8 @@
    },
    "views": {
     "24": 0,
-    "72": null,
-    "168": null
+    "72": 0,
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -3057,6 +3554,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "payoff",
+    "title_frame": "contrast",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -3065,12 +3563,12 @@
    },
    "views": {
     "24": 31,
-    "72": null,
-    "168": null
+    "72": 32,
+    "168": 32
    },
-   "latest_views": 31,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 32,
+   "retention_pct": 35.9,
+   "subscribers_gained": 0
   },
   {
    "video_id": "6F-KU3mDbSg",
@@ -3082,6 +3580,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "number",
+    "title_frame": "number",
     "hook_type": "statement",
     "length": "130-138w",
     "format": "standard",
@@ -3091,11 +3590,11 @@
    "views": {
     "24": 13,
     "72": null,
-    "168": null
+    "168": 16
    },
-   "latest_views": 13,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 17,
+   "retention_pct": 25.08,
+   "subscribers_gained": 0
   },
   {
    "video_id": "27NkawWHZgk",
@@ -3107,6 +3606,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "question",
+    "title_frame": "stakes",
     "hook_type": "stakes",
     "length": "130-138w",
     "format": "standard",
@@ -3116,11 +3616,11 @@
    "views": {
     "24": null,
     "72": null,
-    "168": null
+    "168": 8
    },
    "latest_views": 8,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "retention_pct": 54.61,
+   "subscribers_gained": 0
   },
   {
    "video_id": "ierUiko45xw",
@@ -3132,6 +3632,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "number",
+    "title_frame": "stakes",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -3139,13 +3640,13 @@
     "music": "none"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 21,
+    "72": 21,
+    "168": 21
    },
-   "latest_views": 20,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 21,
+   "retention_pct": 21.2,
+   "subscribers_gained": 0
   },
   {
    "video_id": "HWCirYLE3lU",
@@ -3157,6 +3658,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "question",
+    "title_frame": "curiosity",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -3164,13 +3666,13 @@
     "music": "music"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 10,
+    "72": 11,
+    "168": 11
    },
-   "latest_views": 9,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 11,
+   "retention_pct": 45.66,
+   "subscribers_gained": 0
   },
   {
    "video_id": "Jxh-u7sj2PI",
@@ -3182,6 +3684,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "payoff",
+    "title_frame": "curiosity",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -3189,13 +3692,13 @@
     "music": "none"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 0,
+    "72": 8,
+    "168": 8
    },
-   "latest_views": 0,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 8,
+   "retention_pct": 15.560000000000002,
+   "subscribers_gained": 0
   },
   {
    "video_id": "YsRqWJE5Vjs",
@@ -3207,6 +3710,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -3214,13 +3718,13 @@
     "music": "music"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 9,
+    "72": 9,
+    "168": 9
    },
-   "latest_views": 8,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 9,
+   "retention_pct": 34.37,
+   "subscribers_gained": 0
   },
   {
    "video_id": "vowm376Ct-k",
@@ -3232,6 +3736,7 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "payoff",
+    "title_frame": "curiosity",
     "hook_type": "statement",
     "length": "130-138w",
     "format": "standard",
@@ -3239,13 +3744,13 @@
     "music": "none"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 25,
+    "72": 27,
+    "168": 28
    },
-   "latest_views": 17,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 29,
+   "retention_pct": 34.29,
+   "subscribers_gained": 0
   },
   {
    "video_id": "SzmpNx9BsyI",
@@ -3257,6 +3762,7 @@
    "features": {
     "channel": "DAAS-TECH",
     "title_style": "question",
+    "title_frame": "curiosity",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
@@ -3264,13 +3770,13 @@
     "music": "none"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 7,
+    "72": 7,
+    "168": 8
    },
-   "latest_views": 7,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 8,
+   "retention_pct": 13.88,
+   "subscribers_gained": 0
   },
   {
    "video_id": "2OkdDA1FYWw",
@@ -3282,6 +3788,7 @@
    "features": {
     "channel": "DAAS-FINANCE",
     "title_style": "number",
+    "title_frame": "stakes",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -3290,12 +3797,12 @@
    },
    "views": {
     "24": null,
-    "72": null,
-    "168": null
+    "72": 24,
+    "168": 25
    },
-   "latest_views": 15,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 29,
+   "retention_pct": 76.59,
+   "subscribers_gained": 0
   },
   {
    "video_id": "9lUZYETt5Lc",
@@ -3307,6 +3814,7 @@
    "features": {
     "channel": "DAAS-BUSINESS",
     "title_style": "number",
+    "title_frame": "stakes",
     "hook_type": "stakes",
     "length": "130-138w",
     "format": "standard",
@@ -3315,12 +3823,12 @@
    },
    "views": {
     "24": null,
-    "72": null,
-    "168": null
+    "72": 10,
+    "168": 10
    },
-   "latest_views": 5,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 10,
+   "retention_pct": 61.17,
+   "subscribers_gained": 0
   },
   {
    "video_id": "RdzZzYHMe-Q",
@@ -3332,6 +3840,7 @@
    "features": {
     "channel": "MONEY-SYSTEMS",
     "title_style": "payoff",
+    "title_frame": "none",
     "hook_type": "statement",
     "length": "130-138w",
     "format": "standard",
@@ -3339,9 +3848,9 @@
     "music": "none"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 0,
+    "72": 0,
+    "168": 0
    },
    "latest_views": 0,
    "retention_pct": null,
@@ -3357,6 +3866,7 @@
    "features": {
     "channel": "DAAS-FACTS",
     "title_style": "number",
+    "title_frame": "curiosity",
     "hook_type": "number",
     "length": "130-138w",
     "format": "standard",
@@ -3364,13 +3874,13 @@
     "music": "none"
    },
    "views": {
-    "24": null,
-    "72": null,
-    "168": null
+    "24": 48,
+    "72": 55,
+    "168": 57
    },
-   "latest_views": 11,
-   "retention_pct": null,
-   "subscribers_gained": null
+   "latest_views": 58,
+   "retention_pct": 67.06,
+   "subscribers_gained": 0
   },
   {
    "video_id": "zntg_oFuKyE",
@@ -3382,11 +3892,2873 @@
    "features": {
     "channel": "DAAS-LUXURY",
     "title_style": "descriptive",
+    "title_frame": "none",
     "hook_type": "contrast",
     "length": "130-138w",
     "format": "standard",
     "ending": "question",
     "music": "music"
+   },
+   "views": {
+    "24": 21,
+    "72": 27,
+    "168": 27
+   },
+   "latest_views": 27,
+   "retention_pct": 36.92,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "nvVeA_Nz8iU",
+   "content_id": "TEC-20261205-001",
+   "channel": "DAAS-TECH",
+   "title": "Asked to Pay by Gift Card? The FTC Says It's a Scam",
+   "published": "2026-12-09T14:04:38+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "question",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 2,
+    "72": 2,
+    "168": 2
+   },
+   "latest_views": 2,
+   "retention_pct": 28.249999999999996,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "zWnQKbB3YyY",
+   "content_id": "FIN-20261205-002",
+   "channel": "DAAS-FINANCE",
+   "title": "How Much Can You Gift in 2026? $19,000",
+   "published": "2026-12-09T17:07:14+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 892,
+    "72": 993,
+    "168": 991
+   },
+   "latest_views": 991,
+   "retention_pct": 33.94,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "pghQDgM-eYY",
+   "content_id": "BIZ-20261205-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "Do US Companies Still File BOI Reports?",
+   "published": "2026-12-09T18:07:24+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 8,
+    "72": 8,
+    "168": 9
+   },
+   "latest_views": 9,
+   "retention_pct": 22.22,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "3deIiGh2lZs",
+   "content_id": "MON-20261205-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Statement Date vs Due Date: The 21-Day Rule",
+   "published": "2026-12-09T20:03:41+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "contrast",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 1,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "kcNFAtGLdt8",
+   "content_id": "FAC-20261205-002",
+   "channel": "DAAS-FACTS",
+   "title": "Leap Seconds End by 2035: Earth's Spin Is Slowing",
+   "published": "2026-12-09T21:03:16+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": null,
+    "72": 71,
+    "168": 71
+   },
+   "latest_views": 71,
+   "retention_pct": 58.57,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "n-xfMkvpbzY",
+   "content_id": "LUX-20261205-002",
+   "channel": "DAAS-LUXURY",
+   "title": "Is Your Gold Hallmarked? The UK's 1 Gram Rule",
+   "published": "2026-12-09T23:02:57+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 20,
+    "72": 28,
+    "168": 31
+   },
+   "latest_views": 31,
+   "retention_pct": 34.41,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "CxHQ2z8HXt8",
+   "content_id": "TEC-20261205-002",
+   "channel": "DAAS-TECH",
+   "title": "Why Scammers Want Your Phone Number: SIM Swaps",
+   "published": "2026-12-10T02:02:10+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "payoff",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 46,
+    "72": null,
+    "168": 53
+   },
+   "latest_views": 53,
+   "retention_pct": 45.98,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "hhl0miWIDvU",
+   "content_id": "FIN-20261206-001",
+   "channel": "DAAS-FINANCE",
+   "title": "I Bond Rules: $10,000 a Year, 1-Year Lock, 3-Month Penalty",
+   "published": "2026-12-10T05:01:36+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "stakes",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 18,
+    "72": 25,
+    "168": 30
+   },
+   "latest_views": 33,
+   "retention_pct": 50.13000000000001,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "AHiidAbxblo",
+   "content_id": "BIZ-20261206-002",
+   "channel": "DAAS-BUSINESS",
+   "title": "Can You Deduct Client Gifts? Only $25 Each",
+   "published": "2026-12-10T06:01:44+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 8,
+    "72": 8,
+    "168": 8
+   },
+   "latest_views": 8,
+   "retention_pct": 13.34,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "lKx-_2SnThQ",
+   "content_id": "MON-20261206-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Do Gift Cards Expire? Not for at Least 5 Years",
+   "published": "2026-12-10T08:02:33+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "question",
+    "title_frame": "contrast",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "woSKOmbeZUw",
+   "content_id": "FAC-20261206-001",
+   "channel": "DAAS-FACTS",
+   "title": "Earth Is Closest to the Sun in January. So Why Is It Cold?",
+   "published": "2026-12-10T09:03:23+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 73,
+    "72": 88,
+    "168": 88
+   },
+   "latest_views": 88,
+   "retention_pct": 57.35,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Z4nP0vNyzL4",
+   "content_id": "LUX-20261206-001",
+   "channel": "DAAS-LUXURY",
+   "title": "What XO Means on Cognac: At Least 10 Years",
+   "published": "2026-12-10T11:03:50+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": null,
+    "72": 35,
+    "168": 39
+   },
+   "latest_views": 40,
+   "retention_pct": 69.76,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "mHFS8HP9eVY",
+   "content_id": "TEC-20261206-001",
+   "channel": "DAAS-TECH",
+   "title": "Fake QR Codes on Parking Meters: The FTC Warning",
+   "published": "2026-12-10T14:04:44+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": 10,
+    "168": 10
+   },
+   "latest_views": 10,
+   "retention_pct": 42.36,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "sMmxhJXyr6o",
+   "content_id": "FIN-20261206-002",
+   "channel": "DAAS-FINANCE",
+   "title": "Saver's Credit: Up to $1,000 for Retirement Savers",
+   "published": "2026-12-10T17:07:39+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 15,
+    "72": 15,
+    "168": 16
+   },
+   "latest_views": 16,
+   "retention_pct": 27.29,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "6NoYDOv1FYM",
+   "content_id": "BIZ-20261206-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "IRS Mileage Rate 2026: Standard Rate or Actual Costs?",
+   "published": "2026-12-10T18:06:20+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 16,
+    "72": 17,
+    "168": 19
+   },
+   "latest_views": 19,
+   "retention_pct": 41.81,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "xU_llQp1S1s",
+   "content_id": "MON-20261206-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Credit Card Dispute Deadline: 60 Days From the Bill",
+   "published": "2026-12-10T20:04:04+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "xEQR-SvzJNQ",
+   "content_id": "FAC-20261206-002",
+   "channel": "DAAS-FACTS",
+   "title": "Why Every Snowflake Has Six Sides: Blame the Water Molecule",
+   "published": "2026-12-10T21:03:18+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "payoff",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 16,
+    "72": 32,
+    "168": 32
+   },
+   "latest_views": 32,
+   "retention_pct": 736.73,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "sYIZm1e5l1c",
+   "content_id": "LUX-20261206-002",
+   "channel": "DAAS-LUXURY",
+   "title": "Lab-Grown Diamonds: Can Ads Call Them Diamonds?",
+   "published": "2026-12-10T23:03:14+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 14,
+    "72": 25,
+    "168": 25
+   },
+   "latest_views": 26,
+   "retention_pct": 63.71,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "KYyWQ4weXxA",
+   "content_id": "TEC-20261206-002",
+   "channel": "DAAS-TECH",
+   "title": "11 Million Smart TVs Tracked: What the FTC Found",
+   "published": "2026-12-11T02:01:52+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "number",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 26,
+    "72": 29,
+    "168": 30
+   },
+   "latest_views": 30,
+   "retention_pct": 27.810000000000002,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "s6PiojQMmc8",
+   "content_id": "FIN-20261207-001",
+   "channel": "DAAS-FINANCE",
+   "title": "401(k) Limit 2027: $25,500 Plus the Age 60-63 Catch-Up",
+   "published": "2026-12-11T05:01:50+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 26,
+    "72": 27,
+    "168": 27
+   },
+   "latest_views": 27,
+   "retention_pct": 54.28000000000001,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "qlOqiUKEd2E",
+   "content_id": "BIZ-20261207-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "Is Your Holiday Party 100% Deductible? The IRS Exception",
+   "published": "2026-12-11T06:01:54+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 2,
+    "72": 3,
+    "168": 8
+   },
+   "latest_views": 8,
+   "retention_pct": 168.41,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "II6aOYG8wuU",
+   "content_id": "MON-20261207-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Stolen Debit Card? Report in 2 Days or Owe Up to $500",
+   "published": "2026-12-11T08:03:43+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 3
+   },
+   "latest_views": 3,
+   "retention_pct": 34.12,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "DXc_Kz5GKew",
+   "content_id": "FAC-20261207-002",
+   "channel": "DAAS-FACTS",
+   "title": "Geminid Meteor Shower 2026: Peak Night December 13-14",
+   "published": "2026-12-11T09:03:10+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 841,
+    "72": 854,
+    "168": 854
+   },
+   "latest_views": 854,
+   "retention_pct": 43.82,
+   "subscribers_gained": 1
+  },
+  {
+   "video_id": "bM99X4j_YsU",
+   "content_id": "TEC-20261207-001",
+   "channel": "DAAS-TECH",
+   "title": "Old Wi-Fi Router? The FBI Warning About 2010 Models",
+   "published": "2026-12-11T14:05:02+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "question",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 36,
+    "72": 54,
+    "168": 60
+   },
+   "latest_views": 63,
+   "retention_pct": 62.49,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "29NDMVNI4E0",
+   "content_id": "BIZ-20261207-002",
+   "channel": "DAAS-BUSINESS",
+   "title": "How Long to Keep Business Tax Records: 3, 4, 6 or 7 Years",
+   "published": "2026-12-11T18:06:37+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 4,
+    "72": 6,
+    "168": 6
+   },
+   "latest_views": 6,
+   "retention_pct": 40.11,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "LDcfXdlLGPw",
+   "content_id": "MON-20261207-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Credit Freeze: Free Since 2018 at All Three Bureaus",
+   "published": "2026-12-11T20:05:06+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 2
+   },
+   "latest_views": 2,
+   "retention_pct": 101.18,
+   "subscribers_gained": 1
+  },
+  {
+   "video_id": "5aMK1rSN5WQ",
+   "content_id": "LUX-20261203-101",
+   "channel": "DAAS-LUXURY",
+   "title": "Only About 5% of Swiss Watches Are COSC Chronometers",
+   "published": "2026-12-11T23:03:38+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 83,
+    "72": 121,
+    "168": 123
+   },
+   "latest_views": 125,
+   "retention_pct": 84.54,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "ZYgkjMW5hQY",
+   "content_id": "TEC-20261203-101",
+   "channel": "DAAS-TECH",
+   "title": "128 GB Phone Shows 119? Gigabytes vs Gibibytes",
+   "published": "2026-12-12T02:02:15+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "question",
+    "title_frame": "contrast",
+    "hook_type": "contrast",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": 200,
+    "168": 213
+   },
+   "latest_views": 214,
+   "retention_pct": 42.75,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "iw5M8a86_aw",
+   "content_id": "FIN-20261203-101",
+   "channel": "DAAS-FINANCE",
+   "title": "FSA Deadline: Use It, Carry It Over, or Lose It",
+   "published": "2026-12-12T05:02:04+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "statement",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 5,
+    "72": 5,
+    "168": 5
+   },
+   "latest_views": 5,
+   "retention_pct": 25.290000000000003,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "6LBHRDgYGzU",
+   "content_id": "FAC-20261203-101",
+   "channel": "DAAS-FACTS",
+   "title": "The Shortest Day Isn't the Coldest. Here's Why",
+   "published": "2026-12-12T09:03:12+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "payoff",
+    "title_frame": "contrast",
+    "hook_type": "contrast",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 25,
+    "72": 31,
+    "168": 31
+   },
+   "latest_views": 32,
+   "retention_pct": 53.29999999999999,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "JkULfma4yJg",
+   "content_id": "LUX-20261208-101",
+   "channel": "DAAS-LUXURY",
+   "title": "Diamond Carat Weight: One Carat Is Only 0.2 Grams",
+   "published": "2026-12-12T11:02:55+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 102,
+    "72": 149,
+    "168": 167
+   },
+   "latest_views": 179,
+   "retention_pct": 49.72,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Z9XvTJ1DJfw",
+   "content_id": "FIN-20261208-101",
+   "channel": "DAAS-FINANCE",
+   "title": "BNPL Loans: Four Payments, Often With Late Fees",
+   "published": "2026-12-12T17:05:52+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "payoff",
+    "title_frame": "none",
+    "hook_type": "stakes",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 8,
+    "72": 10,
+    "168": 10
+   },
+   "latest_views": 10,
+   "retention_pct": 175.71,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "I4qY_grqu24",
+   "content_id": "BIZ-20261208-101",
+   "channel": "DAAS-BUSINESS",
+   "title": "Hobby or Business? The IRS Weighs 11 Factors",
+   "published": "2026-12-12T18:05:28+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 7,
+    "72": 10,
+    "168": 10
+   },
+   "latest_views": 10,
+   "retention_pct": 66.32,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "xnu7bwv2sWQ",
+   "content_id": "MON-20261208-101",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Mortgage Points: One Point Costs 1% of the Loan",
+   "published": "2026-12-12T20:03:21+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "stakes",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "UnzDHcJ0NFU",
+   "content_id": "FAC-20261208-101",
+   "channel": "DAAS-FACTS",
+   "title": "Why Onions Make You Cry: An Enzyme Makes a Gas",
+   "published": "2026-12-12T21:03:00+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "payoff",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 34,
+    "72": 38,
+    "168": 38
+   },
+   "latest_views": 38,
+   "retention_pct": 62.01,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "mX9tIte7jaM",
+   "content_id": "TEC-20261207-002",
+   "channel": "DAAS-TECH",
+   "title": "Default Passwords Banned: The UK Smart Device Law",
+   "published": "2026-12-13T02:01:46+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "payoff",
+    "title_frame": "none",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 24,
+    "72": 26,
+    "168": 26
+   },
+   "latest_views": 26,
+   "retention_pct": 34.37,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "yomDZWgA0kM",
+   "content_id": "BIZ-20261208-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "Bonus Tax Withholding: 22%, or 37% Above $1 Million",
+   "published": "2026-12-13T06:01:28+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 18,
+    "72": 19,
+    "168": 20
+   },
+   "latest_views": 20,
+   "retention_pct": 66.65,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "q0ND68rB0Ps",
+   "content_id": "MON-20261208-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Package You Didn't Order? By Law, You Can Keep It",
+   "published": "2026-12-13T08:02:26+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": 1,
+    "168": 1
+   },
+   "latest_views": 1,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Q1SWFdlYCa0",
+   "content_id": "LUX-20261208-001",
+   "channel": "DAAS-LUXURY",
+   "title": "Bourbon vs Whiskey: The Legal Recipe Explained",
+   "published": "2026-12-13T11:03:00+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "payoff",
+    "title_frame": "contrast",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 93,
+    "72": 114,
+    "168": 117
+   },
+   "latest_views": 119,
+   "retention_pct": 44.66,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "FcXTRj2TTHg",
+   "content_id": "TEC-20261208-002",
+   "channel": "DAAS-TECH",
+   "title": "Unknown Tracker Alert: Scan for AirTags in 10 Seconds",
+   "published": "2026-12-13T14:03:18+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 18,
+    "72": 19,
+    "168": 21
+   },
+   "latest_views": 22,
+   "retention_pct": 39.01,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "xZhLv_0BgTo",
+   "content_id": "FIN-20261208-001",
+   "channel": "DAAS-FINANCE",
+   "title": "Capital Loss Deduction: The $3,000 IRS Cap Explained",
+   "published": "2026-12-13T17:05:25+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 7,
+    "72": 9,
+    "168": 12
+   },
+   "latest_views": 13,
+   "retention_pct": 60.19,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "v7AT1mk9C0I",
+   "content_id": "MON-20261208-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Deferred Interest vs 0% APR: The Difference That Costs $65",
+   "published": "2026-12-13T20:03:42+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "contrast",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "QZTyq1AEmZo",
+   "content_id": "FAC-20261208-002",
+   "channel": "DAAS-FACTS",
+   "title": "Reindeer Eyes Turn Blue in Winter: The Science Why",
+   "published": "2026-12-13T21:02:29+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "payoff",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 21,
+    "72": 22,
+    "168": 22
+   },
+   "latest_views": 22,
+   "retention_pct": 108.67999999999999,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "OdWDRqhEFrU",
+   "content_id": "LUX-20261208-002",
+   "channel": "DAAS-LUXURY",
+   "title": "Gold Vermeil vs Gold Plated: The 2.5 Micron Rule",
+   "published": "2026-12-13T23:02:49+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "contrast",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 59,
+    "72": 87,
+    "168": 90
+   },
+   "latest_views": 106,
+   "retention_pct": 29.28,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "TXY9O_gGjso",
+   "content_id": "TEC-20261208-001",
+   "channel": "DAAS-TECH",
+   "title": "Cyber Trust Mark Explained: Check Before You Buy",
+   "published": "2026-12-14T02:02:11+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 17,
+    "72": 18,
+    "168": 19
+   },
+   "latest_views": 19,
+   "retention_pct": 29.549999999999997,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "U6PAFOi0Th8",
+   "content_id": "BIZ-20261208-004",
+   "channel": "DAAS-BUSINESS",
+   "title": "Employee Gift Cards Are Taxable Wages: The IRS Rule",
+   "published": "2026-12-14T06:01:26+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "payoff",
+    "title_frame": "none",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 9,
+    "72": 12,
+    "168": 14
+   },
+   "latest_views": 14,
+   "retention_pct": 48.54,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "3xtJT15j6Pc",
+   "content_id": "MON-20261208-003",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Late Online Order? The FTC 30-Day Shipping Rule",
+   "published": "2026-12-14T08:03:56+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": 1,
+    "168": 1
+   },
+   "latest_views": 1,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "jPG7go-CR2M",
+   "content_id": "FAC-20261208-003",
+   "channel": "DAAS-FACTS",
+   "title": "Dwarf Mistletoe Shoots Its Seeds at 60 MPH",
+   "published": "2026-12-14T09:02:54+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 21,
+    "72": 25,
+    "168": 29
+   },
+   "latest_views": 30,
+   "retention_pct": 55.17999999999999,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "4bUyADuPyn0",
+   "content_id": "LUX-20261208-003",
+   "channel": "DAAS-LUXURY",
+   "title": "What Counts as Caviar? The Sturgeon Rule",
+   "published": "2026-12-14T11:04:15+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 10,
+    "72": 12,
+    "168": 14
+   },
+   "latest_views": 14,
+   "retention_pct": 384.45,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "teR61-dJpBU",
+   "content_id": "BIZ-20261208-003",
+   "channel": "DAAS-BUSINESS",
+   "title": "Home Office Deduction: The $1,500 Simplified Method Cap",
+   "published": "2026-12-14T18:04:59+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 2,
+    "72": 5,
+    "168": 7
+   },
+   "latest_views": 7,
+   "retention_pct": 60.17,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "L38kdLDcANU",
+   "content_id": "MON-20261208-004",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Unclaimed Money Search Is Free: Never Pay a Caller",
+   "published": "2026-12-14T20:04:44+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 3,
+    "72": 3,
+    "168": 3
+   },
+   "latest_views": 3,
+   "retention_pct": 37.15,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "OIHkQVtVxkw",
+   "content_id": "FAC-20261208-004",
+   "channel": "DAAS-FACTS",
+   "title": "Why Is Snow White? Each Crystal Is Actually Clear",
+   "published": "2026-12-14T21:03:55+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 11,
+    "72": 13,
+    "168": 13
+   },
+   "latest_views": 13,
+   "retention_pct": 49.53,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "K_A6iV1AY4Q",
+   "content_id": "BIZ-20261212-002",
+   "channel": "DAAS-BUSINESS",
+   "title": "W-2 Deadline: Is January 31 for Employees and SSA Too?",
+   "published": "2026-12-15T18:06:33+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 6,
+    "72": 9,
+    "168": 10
+   },
+   "latest_views": 10,
+   "retention_pct": 50.75999999999999,
+   "subscribers_gained": 1
+  },
+  {
+   "video_id": "DBODMBIH2go",
+   "content_id": "MON-20261212-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Hard Inquiries and Your Credit Report Explained",
+   "published": "2026-12-15T20:04:32+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "descriptive",
+    "title_frame": "none",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "CPIJ0oqtK9A",
+   "content_id": "FAC-20261212-003",
+   "channel": "DAAS-FACTS",
+   "title": "Why Evergreen Trees Stay Green All Winter Long",
+   "published": "2026-12-16T09:03:19+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 8,
+    "72": 10,
+    "168": 10
+   },
+   "latest_views": 12,
+   "retention_pct": 57.65,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "r1wu2lk5isU",
+   "content_id": "BIZ-20261212-003",
+   "channel": "DAAS-BUSINESS",
+   "title": "Why Employers Pay FUTA Tax and Workers Never Do",
+   "published": "2026-12-16T18:08:17+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "descriptive",
+    "title_frame": "stakes",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 29,
+    "72": 57,
+    "168": 60
+   },
+   "latest_views": 63,
+   "retention_pct": 31.6,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Vk62NWaljA4",
+   "content_id": "MON-20261212-005",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Store Return Policies and What the Law Actually Requires",
+   "published": "2026-12-17T08:03:01+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 4,
+    "72": 4,
+    "168": 4
+   },
+   "latest_views": 4,
+   "retention_pct": 2.42,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "ynQqg3Ugap8",
+   "content_id": null,
+   "channel": "DAAS-BUSINESS",
+   "title": "Paid a Freelancer? The January 31 Form 1099-NEC Deadline",
+   "published": "2026-12-18T18:09:39+00:00",
+   "omega": false,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "stakes"
+   },
+   "views": {
+    "24": 6,
+    "72": 6,
+    "168": 6
+   },
+   "latest_views": 6,
+   "retention_pct": 9.82,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "5Ucl1AduREk",
+   "content_id": null,
+   "channel": "MONEY-SYSTEMS",
+   "title": "Escrow Shortage Letter? The 12-Month Repayment Rule",
+   "published": "2026-12-18T20:06:22+00:00",
+   "omega": false,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "question",
+    "title_frame": "curiosity"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "KshIBDIavYQ",
+   "content_id": null,
+   "channel": "DAAS-FACTS",
+   "title": "Why Cranberries Float in Flooded Bogs at Harvest",
+   "published": "2026-12-18T21:04:16+00:00",
+   "omega": false,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity"
+   },
+   "views": {
+    "24": 17,
+    "72": 18,
+    "168": 18
+   },
+   "latest_views": 18,
+   "retention_pct": 46.01,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "FUGF3tFWAM0",
+   "content_id": null,
+   "channel": "DAAS-FINANCE",
+   "title": "Late on Your 2026 IRA? The Deadline Is April 15, 2027",
+   "published": "2026-12-18T21:39:11+00:00",
+   "omega": false,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "question",
+    "title_frame": "stakes"
+   },
+   "views": {
+    "24": 135,
+    "72": 137,
+    "168": 137
+   },
+   "latest_views": 137,
+   "retention_pct": 18.6,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "szmDALomGvY",
+   "content_id": "TEC-20261208-101",
+   "channel": "DAAS-TECH",
+   "title": "USB-C Is Now the Law in the EU, Laptops Included",
+   "published": "2026-12-18T21:39:55+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "descriptive",
+    "title_frame": "none",
+    "hook_type": "statement",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 56,
+    "72": 57,
+    "168": 57
+   },
+   "latest_views": 57,
+   "retention_pct": 41.76,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "rvEmzzhgzLk",
+   "content_id": "LUX-20261207-002",
+   "channel": "DAAS-LUXURY",
+   "title": "Sterling vs Coin Silver: 925 vs 900 Explained",
+   "published": "2026-12-18T21:43:22+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "contrast",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 29,
+    "72": 39,
+    "168": 39
+   },
+   "latest_views": 39,
+   "retention_pct": 59.85,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "YJfbS2cd6ms",
+   "content_id": "MON-20261212-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Check Deposit Hold Rules: $275 Must Be Ready Next Day",
+   "published": "2026-12-21T20:00:54+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": 0
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "Zq98Lqq5aXI",
+   "content_id": "FAC-20261208-001",
+   "channel": "DAAS-FACTS",
+   "title": "Are Poinsettias Poisonous? What 22,793 Cases Show",
+   "published": "2026-12-21T21:01:15+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 3,
+    "72": 3,
+    "168": 4
+   },
+   "latest_views": 4,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "x_78f-d76Oo",
+   "content_id": "LUX-20261207-001",
+   "channel": "DAAS-LUXURY",
+   "title": "Scotch Labels: What the Age Really Tells You",
+   "published": "2026-12-21T23:56:10+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "payoff",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 7,
+    "72": 15,
+    "168": 15
+   },
+   "latest_views": 15,
+   "retention_pct": 26.87,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "dW7kT0svUpQ",
+   "content_id": "FIN-20261208-002",
+   "channel": "DAAS-FINANCE",
+   "title": "Social Security COLA 2027: 3.6% Raise, About $75 a Month",
+   "published": "2026-12-21T23:56:28+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 64,
+    "72": 66,
+    "168": 66
+   },
+   "latest_views": 66,
+   "retention_pct": 50.92,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "XcW-u2p9fUM",
+   "content_id": "TEC-20261208-003",
+   "channel": "DAAS-TECH",
+   "title": "iPhone Cold Weather Limits: 32 to 95 Degrees",
+   "published": "2026-12-22T02:00:30+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": 2,
+    "168": 2
+   },
+   "latest_views": 3,
+   "retention_pct": 22.45,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "44UaunT1qwQ",
+   "content_id": "BIZ-20261208-002",
+   "channel": "DAAS-BUSINESS",
+   "title": "EIN Is Free From the IRS: Never Pay a Website for One",
+   "published": "2026-12-22T06:01:24+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 10,
+    "72": 19,
+    "168": 19
+   },
+   "latest_views": 19,
+   "retention_pct": 34.06,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "WMW3WAqg7Rw",
+   "content_id": "MON-20261212-004",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Authorized User on a Credit Card: Not Liable, Still at Risk",
+   "published": "2026-12-22T20:15:55+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "payoff",
+    "title_frame": "contrast",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 2,
+    "72": 5,
+    "168": 5
+   },
+   "latest_views": 5,
+   "retention_pct": 88.11,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "u-MdtTL-pac",
+   "content_id": "FAC-20261212-002",
+   "channel": "DAAS-FACTS",
+   "title": "Runny Nose in Winter? It's Not Always a Cold",
+   "published": "2026-12-22T21:16:01+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "question",
+    "title_frame": "contrast",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": 1,
+    "168": 2
+   },
+   "latest_views": 2,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "gcpUq26dbP8",
+   "content_id": "LUX-20261209-001",
+   "channel": "DAAS-LUXURY",
+   "title": "Platinum Jewelry Marks: What Does 950 Pt Mean?",
+   "published": "2026-12-22T23:00:00+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 24,
+    "72": 35,
+    "168": 60
+   },
+   "latest_views": 60,
+   "retention_pct": 52.1,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "N2QFK-fJlOY",
+   "content_id": "TEC-20261212-001",
+   "channel": "DAAS-TECH",
+   "title": "Why Your Power Bank Must Ride in Your Carry-On",
+   "published": "2026-12-23T02:00:16+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 19,
+    "72": 27,
+    "168": null
+   },
+   "latest_views": 28,
+   "retention_pct": 33.91,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "SBY-lV0vRms",
+   "content_id": "FIN-20261212-002",
+   "channel": "DAAS-FINANCE",
+   "title": "Roth Conversion After 2017: Why You Can't Undo It",
+   "published": "2026-12-23T05:00:12+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "stakes",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 7,
+    "72": 10,
+    "168": null
+   },
+   "latest_views": 11,
+   "retention_pct": 19.21,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "hbj3vZFEfrQ",
+   "content_id": "BIZ-20261212-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "Why Business Meals Are Usually Only Half Deductible",
+   "published": "2026-12-23T06:15:34+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 2,
+    "72": 2,
+    "168": null
+   },
+   "latest_views": 2,
+   "retention_pct": 12.78,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "9w4Pq766PP8",
+   "content_id": "MON-20261212-003",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Stop Payment on a Check and Why Timing Matters",
+   "published": "2026-12-23T20:31:40+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "descriptive",
+    "title_frame": "stakes",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "FUJaowvRNuo",
+   "content_id": "FAC-20261212-004",
+   "channel": "DAAS-FACTS",
+   "title": "Will Your Tongue Really Stick to a Frozen Pole?",
+   "published": "2026-12-23T21:31:28+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 4,
+    "72": 4,
+    "168": null
+   },
+   "latest_views": 4,
+   "retention_pct": 22.76,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "K63zvSk3P4M",
+   "content_id": "LUX-20261212-001",
+   "channel": "DAAS-LUXURY",
+   "title": "A5 Wagyu Grading: Marbling Score 8 to 12 Explained",
+   "published": "2026-12-23T23:00:37+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 8,
+    "72": 11,
+    "168": null
+   },
+   "latest_views": 13,
+   "retention_pct": 15.010000000000002,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "cHUzDzFw8VU",
+   "content_id": "TEC-20261209-001",
+   "channel": "DAAS-TECH",
+   "title": "Noise Canceling Headphones: Why Hum Fades but Voices Don't",
+   "published": "2026-12-24T02:00:03+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "payoff",
+    "title_frame": "contrast",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 4,
+    "72": 5,
+    "168": null
+   },
+   "latest_views": 6,
+   "retention_pct": 52.07999999999999,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "yj8TIXKFU1w",
+   "content_id": "FIN-20261208-003",
+   "channel": "DAAS-FINANCE",
+   "title": "QCD Limit 2026: Give Up to $111,000 From Your IRA",
+   "published": "2026-12-24T05:00:18+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 7,
+    "72": 8,
+    "168": null
+   },
+   "latest_views": 8,
+   "retention_pct": 12.08,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "6DJzwXVPgHs",
+   "content_id": "BIZ-20261212-004",
+   "channel": "DAAS-BUSINESS",
+   "title": "Got a Form 1099-K? What the $20,000 Threshold Means",
+   "published": "2026-12-24T06:30:53+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 1,
+    "72": 1,
+    "168": null
+   },
+   "latest_views": 1,
+   "retention_pct": 27.07,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Qh0fzjz_N-4",
+   "content_id": "MON-20261222-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Remove PMI From Your Mortgage: 80% vs 78%",
+   "published": "2026-12-24T20:45:48+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "contrast",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": 0,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "t8wXknAFULk",
+   "content_id": "FAC-20261212-005",
+   "channel": "DAAS-FACTS",
+   "title": "Why Static Shocks Get Worse in Winter Homes",
+   "published": "2026-12-24T21:45:47+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "none"
+   },
+   "views": {
+    "24": 5,
+    "72": 5,
+    "168": null
+   },
+   "latest_views": 5,
+   "retention_pct": 64.84,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "FeSEXip1yMQ",
+   "content_id": "LUX-20261222-101",
+   "channel": "DAAS-LUXURY",
+   "title": "Champagne Cork Speed: Up to 50 MPH if It's Warm",
+   "published": "2026-12-24T23:00:06+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 16,
+    "72": 18,
+    "168": null
+   },
+   "latest_views": 19,
+   "retention_pct": 32.04,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "QQmLVbFIXns",
+   "content_id": "TEC-20261212-002",
+   "channel": "DAAS-TECH",
+   "title": "Drone Over 250 Grams? Register It With the FAA",
+   "published": "2026-12-25T02:00:07+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 9,
+    "72": 12,
+    "168": null
+   },
+   "latest_views": 14,
+   "retention_pct": 56.330000000000005,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Mpce_kPiUa8",
+   "content_id": "FIN-20261212-001",
+   "channel": "DAAS-FINANCE",
+   "title": "SEP IRA Contribution Limits for the Self-Employed Explained",
+   "published": "2026-12-25T05:00:09+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "descriptive",
+    "title_frame": "none",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "none"
+   },
+   "views": {
+    "24": 23,
+    "72": 24,
+    "168": null
+   },
+   "latest_views": 25,
+   "retention_pct": 69.09,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "IcRzy16KTUw",
+   "content_id": "BIZ-20261212-006",
+   "channel": "DAAS-BUSINESS",
+   "title": "Section 179 Deduction: Is Buying Equipment by Dec 31 Enough?",
+   "published": "2026-12-25T06:46:01+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "none"
+   },
+   "views": {
+    "24": 10,
+    "72": 10,
+    "168": null
+   },
+   "latest_views": 10,
+   "retention_pct": 39.65,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "dawEQnZE4Sk",
+   "content_id": "MON-20261222-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Canceled Debt Tax: Why Forgiven Debt Can Count as Income",
+   "published": "2026-12-25T21:02:48+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "payoff",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": 1,
+    "168": null
+   },
+   "latest_views": 1,
+   "retention_pct": 55.96,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Jj4YwBU_TSE",
+   "content_id": "FAC-20261212-006",
+   "channel": "DAAS-FACTS",
+   "title": "Road Salt Below 15 Degrees: Why It Barely Melts Ice",
+   "published": "2026-12-25T22:02:40+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "number",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 11,
+    "72": 12,
+    "168": null
+   },
+   "latest_views": 12,
+   "retention_pct": 55.7,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "ZYohbbU48sc",
+   "content_id": "LUX-20261212-002",
+   "channel": "DAAS-LUXURY",
+   "title": "Why Real Italian Panettone Must Use Butter \ud83c\udf70",
+   "published": "2026-12-25T23:00:34+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 9,
+    "72": 10,
+    "168": null
+   },
+   "latest_views": 10,
+   "retention_pct": 53.98,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "XHG4n5dkBYE",
+   "content_id": "TEC-20261222-001",
+   "channel": "DAAS-TECH",
+   "title": "Holiday Job Scams: Never Pay to Get Paid",
+   "published": "2026-12-26T02:00:32+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": 2,
+    "168": null
+   },
+   "latest_views": 2,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "i5HguWtHV3g",
+   "content_id": "FIN-20261222-001",
+   "channel": "DAAS-FINANCE",
+   "title": "Charitable Deduction Without Itemizing: Up to $2,000 \ud83d\udcb0",
+   "published": "2026-12-26T05:00:38+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "stakes",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 22,
+    "72": 25,
+    "168": null
+   },
+   "latest_views": 25,
+   "retention_pct": 47.8,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "pI3y2jdJ8ms",
+   "content_id": "BIZ-20261212-007",
+   "channel": "DAAS-BUSINESS",
+   "title": "Sales Tax Nexus Rules for Online Sellers After Wayfair",
+   "published": "2026-12-26T07:02:18+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "descriptive",
+    "title_frame": "none",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 3,
+    "72": 3,
+    "168": null
+   },
+   "latest_views": 3,
+   "retention_pct": 35.58,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "Of7Ur6544E4",
+   "content_id": "LUX-20261212-004",
+   "channel": "DAAS-LUXURY",
+   "title": "Extra Dry vs Brut Champagne: Which One Is Sweeter \ud83c\udf7e",
+   "published": "2026-12-26T23:00:36+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "payoff",
+    "title_frame": "contrast",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 21,
+    "72": 33,
+    "168": null
+   },
+   "latest_views": 33,
+   "retention_pct": 76.32,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "9k2AcyCwj1s",
+   "content_id": "TEC-20261222-003",
+   "channel": "DAAS-TECH",
+   "title": "Unpaid Toll Text? The FBI Says It's a Smishing Scam",
+   "published": "2026-12-27T02:00:19+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "question",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 1,
+   "retention_pct": 0,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "xOhxFj_1omg",
+   "content_id": "FIN-20261212-006",
+   "channel": "DAAS-FINANCE",
+   "title": "Inherited IRA 10-Year Rule and Who Is Exempt From It \u23f3",
+   "published": "2026-12-27T05:00:28+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 15,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 15,
+   "retention_pct": 59.599999999999994,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "4Ft0zsAU90o",
+   "content_id": "MON-20261212-006",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Payment App Scams: Why Your Money Is So Hard to Get Back",
+   "published": "2026-12-27T08:03:14+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "edeyxUsKsx0",
+   "content_id": "FAC-20261213-001",
+   "channel": "DAAS-FACTS",
+   "title": "Why Frozen Pipes Burst: Trapped Water, Not the Ice",
+   "published": "2026-12-27T09:04:08+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "payoff",
+    "title_frame": "contrast",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 10,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 10,
+   "retention_pct": 45.49,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "p_WxA70VdOk",
+   "content_id": "BIZ-20261214-001",
+   "channel": "DAAS-BUSINESS",
+   "title": "Small Business Set-Asides: The Federal Rule of Two",
+   "published": "2026-12-27T18:05:53+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "payoff",
+    "title_frame": "none",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "bUOjNyaH45E",
+   "content_id": "LUX-20261222-003",
+   "channel": "DAAS-LUXURY",
+   "title": "This Champagne Bottle Holds 40 Bottles of Champagne \ud83c\udf7e",
+   "published": "2026-12-27T23:00:35+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 8,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 15,
+   "retention_pct": 15.78,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "qwwHLGf7_uA",
+   "content_id": "TEC-20261222-002",
+   "channel": "DAAS-TECH",
+   "title": "A Voice Cloning Scam Can Sound Like Your Grandchild \u26a0\ufe0f",
+   "published": "2026-12-28T02:00:25+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "descriptive",
+    "title_frame": "stakes",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 0,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "toyDYfepwDY",
+   "content_id": "FIN-20261212-003",
+   "channel": "DAAS-FINANCE",
+   "title": "529 to Roth IRA Rollover: The $35,000 Lifetime Limit \ud83c\udf93",
+   "published": "2026-12-28T05:00:02+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 32,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 30,
+   "retention_pct": 81.5,
+   "subscribers_gained": 0
+  },
+  {
+   "video_id": "G-eE5SjFPak",
+   "content_id": "MON-20261213-001",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Balance Transfer Rules: The 6-Month Minimum and Its Catch",
+   "published": "2026-12-28T08:15:34+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "question",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "u-qcEyHxPNA",
+   "content_id": "FAC-20261222-101",
+   "channel": "DAAS-FACTS",
+   "title": "Why Blue Fireworks Are the Hardest Color to Make",
+   "published": "2026-12-28T09:15:44+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "descriptive",
+    "title_frame": "curiosity",
+    "hook_type": "statement",
+    "length": "<110w",
+    "format": "short_30_45",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 14,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 14,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "yYxZvhag6HE",
+   "content_id": "BIZ-20261212-005",
+   "channel": "DAAS-BUSINESS",
+   "title": "Backup Withholding: Why Payers Keep 24% Without a W-9",
+   "published": "2026-12-28T18:16:09+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-BUSINESS",
+    "title_style": "number",
+    "title_frame": "stakes",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": 1,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 1,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "-o1uIu434g8",
+   "content_id": "LUX-20261223-002",
+   "channel": "DAAS-LUXURY",
+   "title": "Stilton Cheese Rules: Three Counties, Never Pressed \u26a0\ufe0f",
+   "published": "2026-12-28T23:00:30+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "payoff",
+    "title_frame": "stakes",
+    "hook_type": "contrast",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": 6,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 6,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "SytQaspXUfk",
+   "content_id": "TEC-20261223-003",
+   "channel": "DAAS-TECH",
+   "title": "Never Delete Photos Before an iPhone Trade-In \u26a0\ufe0f",
+   "published": "2026-12-29T02:00:31+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-TECH",
+    "title_style": "descriptive",
+    "title_frame": "stakes",
+    "hook_type": "statement",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 9,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "d1Dx2O2DTu4",
+   "content_id": "FIN-20261212-004",
+   "channel": "DAAS-FINANCE",
+   "title": "Net Investment Income Tax: 3.8% Above $200,000 Explained \ud83d\udcb8",
+   "published": "2026-12-29T05:00:11+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FINANCE",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "question",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "payoff",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 8,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "7L38HYIkCFw",
+   "content_id": "MON-20261213-002",
+   "channel": "MONEY-SYSTEMS",
+   "title": "Debt Collector Calls: The 7-in-7 Rule Explained",
+   "published": "2026-12-29T08:31:34+00:00",
+   "omega": true,
+   "features": {
+    "channel": "MONEY-SYSTEMS",
+    "title_style": "number",
+    "title_frame": "number",
+    "hook_type": "stakes",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 0,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "beAwnzD4UdI",
+   "content_id": "FAC-20261214-001",
+   "channel": "DAAS-FACTS",
+   "title": "Frost at 36 Degrees? Why Your Windshield Freezes First",
+   "published": "2026-12-29T09:31:40+00:00",
+   "omega": true,
+   "features": {
+    "channel": "DAAS-FACTS",
+    "title_style": "question",
+    "title_frame": "curiosity",
+    "hook_type": "number",
+    "length": "130-138w",
+    "format": "standard",
+    "ending": "loop",
+    "music": "music"
+   },
+   "views": {
+    "24": null,
+    "72": null,
+    "168": null
+   },
+   "latest_views": 3,
+   "retention_pct": null,
+   "subscribers_gained": null
+  },
+  {
+   "video_id": "vc75M-aRFaA",
+   "content_id": null,
+   "channel": "DAAS-LUXURY",
+   "title": "Haute Couture Label: Only 13 Houses Hold It \ud83d\udc57",
+   "published": "2026-12-29T23:00:35+00:00",
+   "omega": false,
+   "features": {
+    "channel": "DAAS-LUXURY",
+    "title_style": "number",
+    "title_frame": "curiosity"
    },
    "views": {
     "24": null,

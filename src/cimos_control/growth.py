@@ -20,6 +20,10 @@ import re
 import statistics
 from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .spoken import FIRST_TAKE_S, estimate_seconds
+from .title_style import RULE_FROM, plain, rule_problems, title_frame
 
 MILESTONES = ("24", "72", "168")          # hours; 720 (30 d) is not observable from the public feed (15 newest videos)
 MIN_N, WIN_RATIO, WIN_ABS = 5, 1.5, 3
@@ -32,6 +36,25 @@ STAKES = re.compile(r"\b(?:cost|costs|penalt\w*|lose|loses|lost|uninsured|risk\w
 GREETING = re.compile(r"^(?:hey|hi|hello|welcome|what's up|whats up)\b|^(?:in this (?:video|short)|today (?:we|i)(?:'re| are|'ll| will)? ?(?:going to |gonna )?(?:talk|look|discuss))", re.I)
 STOPWORDS = set("a an the of to in on for and or is are was it its this that with by at as be you your we our".split())
 GENERIC_CTA = re.compile(r"^follow (?:daas|the money systems)[\w ]* for more\.?$", re.I)
+
+# T22: a follow reason must name a concrete theme of the channel. Words that fit any video of any channel do not count.
+CTA_FOLLOW = re.compile(r"^follow (?:daas (?:luxury|tech|finance|business|facts)|the money systems)\b(.*)$", re.I)
+CTA_FILLER = STOPWORDS | set("more clear plain simple english rules rule ways way tips facts money business finance tech luxury "
+                             "videos video sources every day daily worth knowing use useful guides stuff things content "
+                             "before from each per one new next explained decoded made learn see get follow".split())
+
+
+def _before_cta_rule(content_id: str) -> bool:
+    """Scripts with ids dated up to 2026-12-12 shipped before T22; approved scripts are never rewritten for growth rules."""
+    m = re.match(r"[A-Z]+-(\d{8})-", content_id)
+    return bool(m) and m.group(1) <= "20261212"
+
+
+def cta_is_vague(script: str) -> bool:
+    """True when the closing follow line names no theme ('Follow The Money Systems for clear money rules.')."""
+    last = [x for x in re.split(r"(?<=[.?!])\s+", (script or "").strip()) if x][-1:]
+    m = CTA_FOLLOW.match(last[0].rstrip(" .!?")) if last else None
+    return bool(m) and not [w for w in re.findall(r"[a-z0-9'-]+", m.group(1).lower()) if w not in CTA_FILLER]
 
 
 def first_sentence(script: str) -> str:
@@ -56,7 +79,7 @@ def hook_type(script: str) -> str:
 
 
 def title_style(title: str) -> str:
-    t = re.sub(r"#\w+", "", title or "").strip()
+    t = plain(re.sub(r"#\w+", "", title or ""))
     if not t:
         return "unknown"
     if "?" in t:
@@ -90,7 +113,7 @@ def length_bucket(script: str) -> str:
 
 
 def features(title: str, script: str | None, channel_key: str, fmt: str | None = None) -> dict:
-    f = {"channel": channel_key, "title_style": title_style(title)}
+    f = {"channel": channel_key, "title_style": title_style(title), "title_frame": title_frame(title)}
     if script:
         f.update(hook_type=hook_type(script), length=length_bucket(script), format=fmt or "standard", ending=ending_type(script))
     return f
@@ -106,6 +129,7 @@ def lint_job(job: dict) -> list[str]:
         out.append("TITLE_BARE_LABEL (state the payoff or the surprising number)")
     if len(title) > 60:
         out.append("TITLE_OVER_60_CHARS")
+    out += rule_problems(job)
     if hook.endswith("?") and QUESTION_OPENER.match(hook) and not NUMBER.search(hook):
         out.append("HOOK_GENERIC_QUESTION (open on the surprising fact, stake or number instead)")
     if len(hook.split()) > 20:
@@ -115,6 +139,15 @@ def lint_job(job: dict) -> list[str]:
     sentences = re.split(r"(?<=[.?!])\s+", script.strip())
     if sentences and GENERIC_CTA.match(sentences[-1]):
         out.append("CTA_GENERIC (end on the payoff or a reason to follow)")
+    elif cta_is_vague(script) and not _before_cta_rule(job.get("content_id", "")):
+        out.append("CTA_VAGUE (name the channel theme the viewer gets next, e.g. 'for payroll deadlines that keep you compliant')")
+    # narration length: a script outside this range fails its render twice, after the minutes are spent
+    if script and (job.get("format") or "standard") == "standard" and job.get("content_id", "")[4:12] >= RULE_FROM:
+        est, (lo, hi) = estimate_seconds(script), FIRST_TAKE_S
+        if est > hi:
+            out.append(f"NARRATION_TOO_LONG about {est:.0f} s, limit {hi:.0f} (say fewer long figures; put them on screen)")
+        elif est < lo:
+            out.append(f"NARRATION_TOO_SHORT about {est:.0f} s, minimum {lo:.0f} (use fuller words or add a sourced detail)")
     # packaging accuracy (directive section 2/5): only the blocking flags fail a batch; soft advice stays in lint_batch
     from .packaging_score import check_job
     pk = check_job(job)
@@ -130,7 +163,8 @@ def lint_batch(jobs: list[dict]) -> dict:
     mass-produced uploads, so one hook shape or one title shape across a batch is itself a risk)."""
     per = {j.get("content_id", f"#{i}"): lint_job(j) for i, j in enumerate(jobs)}
     batch = []
-    for name, fn in (("HOOK_TYPE", lambda j: hook_type(j.get("script", ""))), ("TITLE_STYLE", lambda j: title_style(j.get("title", "")))):
+    for name, fn in (("HOOK_TYPE", lambda j: hook_type(j.get("script", ""))), ("TITLE_STYLE", lambda j: title_style(j.get("title", ""))),
+                     ("TITLE_FRAME", lambda j: title_frame(j.get("title", "")))):
         counts: dict[str, int] = {}
         for j in jobs:
             counts[fn(j)] = counts.get(fn(j), 0) + 1
@@ -221,13 +255,17 @@ def learn(rs: list[dict]) -> dict:
     return out
 
 
+# Decided only by the paired comparison (E4, E6); length is E4's arm under another name. A pooled winner here is channel mix.
+PAIRED_ONLY = {"format", "length", "music"}
+
+
 def guidance(findings: dict) -> list[str]:
     """What the next batch must do. Winners (72 h first, then 24 h) are exploited in 2 of 4 scripts per channel;
     the other 2 keep exploring, so a small-sample winner can never lock the whole factory into one template."""
     g = []
     for h in ("72", "24"):
         for dim, d in findings.get(h, {}).items():
-            if dim != "channel" and d["verdict"]["status"] == "WINNER":
+            if dim != "channel" and dim not in PAIRED_ONLY and d["verdict"]["status"] == "WINNER":
                 g.append(f"{dim}={d['verdict']['arm']} won at {h} h (median {d['verdict']['median']} vs {d['verdict']['next_best_median']}): "
                          "use it in 2 of 4 scripts per channel, keep 2 exploring other arms")
         if g:
@@ -293,7 +331,10 @@ def compare_paired(rs: list[dict], hours: str, arm_key: str = "format", a: str =
     for r in rs:
         arm, v = r["features"].get(arm_key), r["views"].get(hours)
         if arm in (a, b) and v is not None and r.get("published"):
-            cells[(r["channel"], r["published"][:10])][arm].append(v)
+            day = datetime.fromisoformat(r["published"].replace("Z", "+00:00"))
+            if day.tzinfo is not None:                  # the 18:00-22:00 PT slots fall on the next UTC date
+                day = day.astimezone(ZoneInfo("America/Los_Angeles"))
+            cells[(r["channel"], day.date().isoformat())][arm].append(v)
     pairs = []
     for key, c in sorted(cells.items()):
         for x, y in zip(sorted(c[a]), sorted(c[b])):
@@ -329,6 +370,15 @@ def report_md(rs: list[dict], findings: dict, now: str) -> str:
         if not any_:
             L.append("- no video has reached this milestone inside the measurement window yet")
         L.append("")
+    L += ["## Randomized experiments paired by channel and Pacific day", "",
+          "Use these, not the pooled medians above, for E4 and E6: pooled arms mix channels with very different view levels.", ""]
+    for name, key, a, b in (("E4 length", "format", "short_30_45", "standard"), ("E6 music bed", "music", "music", "none")):
+        for h in MILESTONES:
+            p = compare_paired(rs, str(h), key, a, b)
+            pv = "n/a" if p["p_value"] is None else f"{p['p_value']:.2f}"
+            L.append(f"- **{name}**, {h} h: {p['pairs']} pairs, {a} ahead in {p[f'{a}_wins']}, {b} ahead in {p[f'{b}_wins']}, "
+                     f"p={pv}; {p['status']}")
+    L.append("")
     L += ["## Next-batch guidance", ""] + [f"- {x}" for x in guidance(findings)] + [""]
     L += ["## OMEGA videos (latest public views)", "", "| Published | Channel | Content | Title style | Hook | 24 h | 72 h | 7 d | Latest |",
           "|---|---|---|---|---|---|---|---|---|"]
@@ -351,7 +401,7 @@ def main(argv=None) -> int:
         jobs = [json.loads(Path(p).read_text()) for p in sorted(glob.glob(str(Path(a.jobs_dir) / "*.json")))]
         res = lint_batch(jobs)
         print(json.dumps(res, indent=2))
-        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
+        return 1 if res["batch"] or any(any(w.startswith(("TITLE_BARE", "TITLE_NO_VIRAL", "TITLE_FAKE", "DESC_NO_VIRAL", "HOOK_GENERIC", "HOOK_CHANNEL_GREETING", "PKG_", "AD_SUITABILITY_BLOCK")) for w in ws) for ws in res["jobs"].values()) else 0
     yt = json.loads(Path(a.youtube).read_text()) if a.youtube and Path(a.youtube).is_file() else None
     prod = json.loads(Path(a.production).read_text()).get("produced", {}) if a.production and Path(a.production).is_file() else None
     rs = rows(json.loads(Path(a.analytics).read_text()), json.loads(Path(a.publish).read_text()), job_index(a.jobs), yt, prod)
