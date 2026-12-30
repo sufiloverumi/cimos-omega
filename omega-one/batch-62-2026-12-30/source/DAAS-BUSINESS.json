@@ -1,0 +1,519 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Minimum Wage 2027: 16 States Rise, Washington Hits $17.73",
+      "title_candidates": [
+        "Minimum Wage 2027: 16 States Rise, Washington Hits $17.73",
+        "Minimum Wage Jan 1: $17.73 in Washington, $7.25 Federal",
+        "Minimum Wage Raises in 16 States: Update Payroll by Jan 1",
+        "New Minimum Wage on Jan 1: California $17.40, Arizona $15.65"
+      ],
+      "script": "On January 1, 16 states raise their minimum wage, and Washington's new statewide rate hits $17.73 an hour. The federal minimum stays $7.25, so your state's number is the one that changes payroll. California moves up to $17.40. Arizona and Colorado rise too. Tipped staff count as well, because some states set their own cash wage for them, far above the federal tipped minimum of $2.13. New York is the surprise. It does not change on January 1, so employers there keep their current rates for now. Cities can set their own, higher numbers, like Seattle at $22.14. So a small firm has two places to check, the state and the city, before the first payroll run of the year. Follow DAAS Business for the 2027 numbers that change a small firm's costs.",
+      "scenes": [
+        {
+          "text": "16 states: new minimum wage Jan 1",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$17.73",
+            "label": "Washington's statewide minimum wage from January 1, 2027"
+          }
+        },
+        {
+          "text": "Federal $7.25 vs your state",
+          "visual_intent": "the contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Federal minimum",
+              "points": [
+                "$7.25 an hour"
+              ]
+            },
+            "right": {
+              "title": "Washington 2027",
+              "points": [
+                "$17.73 an hour"
+              ]
+            }
+          }
+        },
+        {
+          "text": "New 2027 state rates",
+          "visual_intent": "the rates",
+          "visual": {
+            "kind": "bars",
+            "title": "Minimum wage from Jan 1, 2027",
+            "items": [
+              [
+                "WA",
+                17.73
+              ],
+              [
+                "CA",
+                17.4
+              ],
+              [
+                "CO",
+                15.71
+              ],
+              [
+                "AZ",
+                15.65
+              ]
+            ],
+            "unit": "$/hour",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Tipped cash wages rise too",
+          "visual_intent": "tipped staff",
+          "visual": {
+            "kind": "bars",
+            "title": "Tipped cash wage, 2027",
+            "items": [
+              [
+                "CO",
+                12.69
+              ],
+              [
+                "AZ",
+                12.65
+              ],
+              [
+                "Federal",
+                2.13
+              ]
+            ],
+            "unit": "$/hour",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "New York: no change Jan 1",
+          "visual_intent": "the exception",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "NYC, Long Island, Westchester",
+              "points": [
+                "$17"
+              ]
+            },
+            "right": {
+              "title": "Rest of New York",
+              "points": [
+                "$16"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Cities can go higher: Seattle $22.14",
+          "visual_intent": "local rates",
+          "visual": {
+            "kind": "number",
+            "value": "$22.14",
+            "label": "Seattle's 2027 minimum wage"
+          }
+        },
+        {
+          "text": "Update payroll before the first run",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Find your state's 2027 rate",
+              "Check your city",
+              "Update tipped cash wages",
+              "Run payroll at the new rate"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.polsinelli.com/polsinelli-at-work/jan-1-2027-minimum-wage-update-state-and-local-increases",
+          "title": "Polsinelli: Jan. 1, 2027 Minimum Wage Update: State and Local Increases",
+          "supports": "Sixteen states will increase their minimum wage on Jan. 1, 2027. Washington will have the highest statewide rate at $17.73 per hour. New York does not change on January 1: the minimum wage will remain $17.00 in New York City, Long Island and Westchester County and $16.00 elsewhere in the state. New York exempt salary threshold: $1,275.00 per week ($66,300 annually) downstate and $1,199.10 per week ($62,353.20 annually) elsewhere in the state. Los Angeles and Chicago adjust on July 1.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://ogletree.com/insights-resources/blog-posts/2027-state-and-major-locality-minimum-wage-updates/",
+          "title": "Ogletree Deakins: 2027 State and Major Locality Minimum Wage Updates",
+          "supports": "The federal minimum wage remains $7.25 per hour for nontipped employees, and $2.13 per hour for tipped employees. States raising on January 1, 2027 (16): Arizona, California, Colorado, Connecticut, Maine, Michigan, Minnesota, Montana, Nebraska, New Jersey, Ohio, Rhode Island, South Dakota, Vermont, Virginia, Washington. Washington $17.13 to $17.73 (no tip credit); California $16.90 to $17.40; Arizona $15.15 to $15.65, tipped cash wage $12.15 to $12.65; Colorado $15.16 to $15.71, tipped cash wage $12.14 to $12.69; Seattle $22.14.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://www.ebglaw.com/workforce-bulletin/state-minimum-wage-and-exemption-thresholds-to-increase-on-january-1-2027",
+          "title": "Epstein Becker Green Workforce Bulletin: State Minimum Wage and Exemption Thresholds to Increase on January 1, 2027",
+          "supports": "16 states and many local jurisdictions will raise their minimum wage requirements effective January 1, 2027. Washington $17.13 to $17.73; California $16.90 to $17.40; Arizona $15.15 to $15.65; Colorado $15.16 to $15.71. Exempt (executive, administrative, professional) salary thresholds for 2027: California $70,304.00 to $72,384.00; Colorado $57,783.96 to $59,863.96; Washington $80,168.40 to $82,976.40 for employers with 50 or fewer employees and $80,168.40 to $92,196.00 for 51 or more employees.",
+          "retrieved_on": "2026-12-30"
+        }
+      ],
+      "primary_query": "minimum wage 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#MinimumWage",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "minimum wage 2027",
+        "minimum wage increase January 1 2027",
+        "Washington minimum wage 2027",
+        "California minimum wage 2027",
+        "tipped minimum wage",
+        "small business payroll",
+        "state minimum wage"
+      ],
+      "description": "Minimum wage 2027: 16 states raise their minimum wage on January 1, and Washington's statewide rate becomes $17.73 an hour (from $17.13). California goes to $17.40, Arizona to $15.65 and Colorado to $15.71; Arizona's tipped cash wage rises to $12.65 and Colorado's to $12.69. The federal minimum stays $7.25 ($2.13 tipped). New York does not change on January 1 ($17 downstate, $16 elsewhere). Sources: Polsinelli; Ogletree Deakins; Epstein Becker Green. Question for you: which state's new rate hits your payroll?",
+      "factors": [
+        80,
+        74,
+        70,
+        78,
+        80,
+        70,
+        76
+      ],
+      "rationale": "Section 0a Business format: what a changed 2027 number costs a small firm. Seasonal: takes effect January 1, 2027 (two days out). Never covered by Business (checked all batch-*/jobs). Gap: most clips list every state; this one gives the four biggest moves, the tipped cash wage most miss, and the New York non-change.",
+      "hypothesis": "A changed 2027 number with the dollar figure in the title, two days before it takes effect, beats Business's 9-view median."
+    },
+    {
+      "n": 2,
+      "title": "Exempt Salary 2027: Can a Salaried Job Still Owe Overtime?",
+      "title_candidates": [
+        "Salaried but Owed Overtime? California's Line Is $72,384",
+        "Salaried but Owed Overtime? The $72,384 Line in California",
+        "Exempt Salary 2027: Can a Salaried Job Still Owe Overtime?"
+      ],
+      "script": "Paying someone a salary doesn't make them exempt from overtime, and California's 2027 salary line is $72,384. For executive, administrative and professional exemptions, several states set a minimum yearly salary, and it moves on January 1. That's up from $70,304. Washington splits by employer size, and its line for larger employers reaches $92,196. Pay an exempt manager below the line for their state, and the exemption can fail. That can turn a fixed salary back into overtime pay. It works the opposite way from what many owners assume: a job title and a salary don't decide it on their own. The pay line does. So before you call a role salaried and exempt, check it against California's $72,384, or your own state's line. Follow DAAS Business for the payroll lines that move every January.",
+      "scenes": [
+        {
+          "text": "Salary ≠ exempt: CA line $72,384",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$72,384",
+            "label": "California's 2027 exempt salary line"
+          }
+        },
+        {
+          "text": "Exemptions need a minimum salary",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Executive",
+              "Administrative",
+              "Professional",
+              "Minimum salary, set by state"
+            ]
+          }
+        },
+        {
+          "text": "California: $70,304 → $72,384",
+          "visual_intent": "California",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$70,304"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$72,384"
+              ]
+            }
+          }
+        },
+        {
+          "text": "2027 exempt salary lines",
+          "visual_intent": "the states",
+          "visual": {
+            "kind": "bars",
+            "title": "Exempt salary line, 2027",
+            "items": [
+              [
+                "WA 51+",
+                92196
+              ],
+              [
+                "WA ≤50",
+                82976
+              ],
+              [
+                "CA",
+                72384
+              ],
+              [
+                "CO",
+                59864
+              ]
+            ],
+            "unit": "$/year",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "New York: $1,275 a week downstate",
+          "visual_intent": "New York",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Downstate",
+              "points": [
+                "$1,275 a week"
+              ]
+            },
+            "right": {
+              "title": "Rest of state",
+              "points": [
+                "$1,199.10 a week"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Below the line? Exemption can fail",
+          "visual_intent": "the opposite",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Salaried role",
+              "Paid below the state line",
+              "Overtime can be owed"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check every role vs $72,384",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Salaried role",
+              "Compare with your state's line",
+              "Exempt only if it clears"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebglaw.com/workforce-bulletin/state-minimum-wage-and-exemption-thresholds-to-increase-on-january-1-2027",
+          "title": "Epstein Becker Green Workforce Bulletin: State Minimum Wage and Exemption Thresholds to Increase on January 1, 2027",
+          "supports": "16 states and many local jurisdictions will raise their minimum wage requirements effective January 1, 2027. Washington $17.13 to $17.73; California $16.90 to $17.40; Arizona $15.15 to $15.65; Colorado $15.16 to $15.71. Exempt (executive, administrative, professional) salary thresholds for 2027: California $70,304.00 to $72,384.00; Colorado $57,783.96 to $59,863.96; Washington $80,168.40 to $82,976.40 for employers with 50 or fewer employees and $80,168.40 to $92,196.00 for 51 or more employees.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://www.polsinelli.com/polsinelli-at-work/jan-1-2027-minimum-wage-update-state-and-local-increases",
+          "title": "Polsinelli: Jan. 1, 2027 Minimum Wage Update: State and Local Increases",
+          "supports": "Sixteen states will increase their minimum wage on Jan. 1, 2027. Washington will have the highest statewide rate at $17.73 per hour. New York does not change on January 1: the minimum wage will remain $17.00 in New York City, Long Island and Westchester County and $16.00 elsewhere in the state. New York exempt salary threshold: $1,275.00 per week ($66,300 annually) downstate and $1,199.10 per week ($62,353.20 annually) elsewhere in the state. Los Angeles and Chicago adjust on July 1.",
+          "retrieved_on": "2026-12-30"
+        }
+      ],
+      "primary_query": "exempt salary threshold 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Overtime",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "exempt salary threshold 2027",
+        "California exempt salary 2027",
+        "salaried overtime",
+        "Washington exempt salary 2027",
+        "Colorado exempt salary",
+        "exempt vs non-exempt",
+        "overtime rules for employers"
+      ],
+      "description": "Exempt salary threshold 2027: in California, an exempt employee needs at least $72,384 a year (from $70,304), so a salary alone doesn't decide it. Colorado's line rises to $59,863.96; Washington's is $82,976.40 for employers with 50 or fewer workers and $92,196 for larger ones. New York stays at $1,275 a week downstate and $1,199.10 elsewhere. Sources: Epstein Becker Green; Polsinelli. Question for you: do your salaried roles clear your state's 2027 line?",
+      "factors": [
+        78,
+        76,
+        70,
+        76,
+        80,
+        70,
+        76
+      ],
+      "rationale": "Section 0a Business format: why something normal in business works the opposite way (Business's best video, FUTA), here a salary that still owes overtime. Seasonal: the thresholds move on January 1, 2027. Never covered (checked all batch-*/jobs). Gap: most clips cover the federal threshold only; this one gives the state lines that actually changed.",
+      "hypothesis": "An opposite-belief hook with a 2027 dollar line beats the plain rate-list format."
+    },
+    {
+      "n": 3,
+      "title": "SAM.gov Registration Is Free: Never Pay for It",
+      "title_candidates": [
+        "SAM.gov Registration Is Free: Never Pay for It",
+        "Never Pay for SAM.gov: Registration and Renewal Are Free",
+        "SAM.gov Renewal Costs $0: Don't Pay $597 for It",
+        "SAM.gov Warning: Paid Registration Sites Charge for a Free Form",
+        "Never Pay for SAM.gov Registration: The Free Routes"
+      ],
+      "script": "Some websites have charged $597 to register a business on SAM.gov, a federal registration that is always free. The General Services Administration says the government will never ask you to pay to register, update your registration or renew. Renewal is required every year, and it's free too. NBC News reported one site charging $597, and a charity that paid $599 for something it could have done for free. Many targets are very small businesses, five or ten people. Free help exists. SBA offices and business centers, and procurement technical assistance centers, help with registrations and renewals at no cost. GSA's test is simple: if a link doesn't end in dot gov, it's not from the government. So bookmark SAM.gov itself, and renew there. Follow DAAS Business for the government contracting steps that cost nothing.",
+      "scenes": [
+        {
+          "text": "Paid $597 for a free registration",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$597",
+            "label": "what one site charged for a free SAM.gov registration"
+          }
+        },
+        {
+          "text": "SAM.gov: always free",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Register: free",
+              "Update: free",
+              "Renew: free"
+            ]
+          }
+        },
+        {
+          "text": "Renew every year, still free",
+          "visual_intent": "the renewal",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Register",
+              "Renew every year",
+              "Never pay"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$597 and $599 for free work",
+          "visual_intent": "the cost",
+          "visual": {
+            "kind": "bars",
+            "title": "Fees paid for a free registration",
+            "items": [
+              [
+                "Site fee",
+                597
+              ],
+              [
+                "Charity paid",
+                599
+              ],
+              [
+                "SAM.gov",
+                0
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Free help: SBA and PTACs",
+          "visual_intent": "the free route",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "SBA offices",
+              "Business centers",
+              "Procurement technical assistance centers"
+            ]
+          }
+        },
+        {
+          "text": "Not .gov? Not the government",
+          "visual_intent": "the test",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Ends in .gov",
+              "points": [
+                "Official"
+              ]
+            },
+            "right": {
+              "title": "Anything else",
+              "points": [
+                "Not the government"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Bookmark SAM.gov, renew there",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Open SAM.gov directly",
+              "Renew yearly",
+              "Pay nothing"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://content.govdelivery.com/accounts/USGSA/bulletins/358af1f",
+          "title": "GSA bulletin: Don't Take the Bait: Beware of Misleading Marketing, Imposters, and Phishing",
+          "supports": "Registration in SAM.gov is always free. There are some third-party companies that will offer to help register your entity in SAM.gov for a fee. The government will never ask you to pay to register, update your registration, or renew. You never need to pay to register, renew your registration, or fix registration errors. If they don't end with .gov, it's not from the government. Sent 05/04/2023.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://www.nbcnews.com/business/corporations/google-ads-entice-small-companies-to-pay-for-help-feds-provide-free-rcna65122",
+          "title": "NBC News: Google ads entice small companies to pay for help feds provide free",
+          "supports": "Not only are the SAM.gov registrations and annual renewals free, but also one-on-one assistance is available at no cost through government-funded nonprofit groups. The site charged $597 for registrations. A charity paid $599 for a service it later learned could have been completed for free. A lot of the businesses that fall prey are very small, mom-and-pop businesses, maybe five or 10 people. SBA offices and business centers offer no-cost assistance with SAM.gov registrations and renewals; procurement technical assistance centers (PTACs) provide free help with registrations and annual renewals.",
+          "retrieved_on": "2026-12-30"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/USSSATTW/bulletins/4054ec9",
+          "title": "Social Security Ticket to Work bulletin: SAM Registration and Renewal Are Free",
+          "supports": "An active System for Award Management (SAM) registration is required and must be renewed annually. There is no charge for creating or renewing a SAM account if you use the SAM website. Some third-party companies may offer to register or renew SAM accounts for a significant fee. Sent 01/30/2026.",
+          "retrieved_on": "2026-12-30"
+        }
+      ],
+      "primary_query": "SAM.gov registration free",
+      "hashtags": [
+        "#DAASBusiness",
+        "#GovernmentContracting",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "SAM.gov registration free",
+        "SAM.gov renewal",
+        "SAM.gov scam",
+        "government contracting for small business",
+        "SAM registration fee",
+        "PTAC free help",
+        "federal contractor registration"
+      ],
+      "description": "SAM.gov registration is free: registering, updating and the yearly renewal cost nothing, and GSA says the government will never ask you to pay. NBC News reported a site charging $597 and a charity that paid $599 for work it could have done free. SBA offices, business centers and procurement technical assistance centers help at no cost; if a link doesn't end in .gov, it's not the government. Sources: GSA bulletin; NBC News; SSA Ticket to Work bulletin. Question for you: has a paid SAM.gov offer reached your inbox?",
+      "factors": [
+        76,
+        74,
+        70,
+        74,
+        78,
+        72,
+        74
+      ],
+      "rationale": "EXPERIMENT (section 0a 10%): a scam-warning frame for government contracting, a channel focus with no video yet. Never covered (EIN-is-free is a different registration). Gap: few clips name the actual fee charged and the free help routes.",
+      "hypothesis": "A dollar-loss warning on a free government step gets more Shorts-feed views than Business's rule explainers."
+    }
+  ]
+}

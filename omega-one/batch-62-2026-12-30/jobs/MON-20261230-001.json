@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20261230-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Medicare Part B 2027: Did Your Premium Jump to $209.40?",
+  "title_candidates": [
+    "Medicare Part B 2027: Did Your Premium Jump to $209.40?",
+    "Medicare Part B 2027: $202.90 Becomes $209.40 a Month",
+    "Medicare Part B Premium 2027: Up $6.50, Less Than the COLA",
+    "Medicare Part B Deductible 2027: $283 to $292"
+  ],
+  "description": "Medicare Part B premium 2027: the standard premium is $209.40 a month, up $6.50 (3.2%) from $202.90, and the annual deductible rises from $283 to $292 (CMS notice in the Federal Register). The 2027 Social Security COLA is 3.6%, the first year since 2023 that the Part B increase is smaller; for premiums deducted from benefit checks, the $6.50 reduces that raise right away. Education only, not financial or medical advice. Sources: Federal Register CMS-8094-N; 401(k) Specialist; KBTX. Question for you: did your January statement show the new amount?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#Medicare",
+    "#Budget",
+    "#Shorts"
+  ],
+  "tags": [
+    "Medicare Part B premium 2027",
+    "Part B premium $209.40",
+    "Medicare Part B deductible 2027",
+    "Medicare 2027 costs",
+    "Social Security COLA 2027",
+    "Medicare premium increase",
+    "retirement budget"
+  ],
+  "script": "Medicare Part B's standard premium rises from $202.90 to $209.40 a month in 2027, up $6.50. That's 3.2 percent, set in a CMS notice in the Federal Register. The yearly Part B deductible rises too, from $283 to $292. Now set it beside Social Security. The 2027 cost-of-living raise is 3.6 percent. That makes this the first year since 2023 that the Part B increase is smaller than the raise. Still, if your premium comes out of your benefit check, the higher premium reduces that raise right away. So check your January statement for the new amount, and update your budget. This is education, not advice. Two prices, one gap: a Part B premium of $202.90 last year, $209.40 now. Follow The Money Systems for the yearly prices that reset your budget.",
+  "scenes": [
+    {
+      "text": "Part B: $202.90 → $209.40",
+      "visual_intent": "hook two prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$202.90 a month"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$209.40 a month"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Up $6.50, or 3.2%",
+      "visual_intent": "the increase",
+      "visual": {
+        "kind": "number",
+        "value": "$6.50",
+        "label": "monthly increase, 3.2%, CMS notice"
+      }
+    },
+    {
+      "text": "Deductible: $283 → $292",
+      "visual_intent": "the deductible",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026 deductible",
+          "points": [
+            "$283"
+          ]
+        },
+        "right": {
+          "title": "2027 deductible",
+          "points": [
+            "$292"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Part B 3.2% vs COLA 3.6%",
+      "visual_intent": "the comparison",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 increase",
+        "items": [
+          [
+            "COLA",
+            3.6
+          ],
+          [
+            "Part B",
+            3.2
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "First time since 2023",
+      "visual_intent": "the twist",
+      "visual": {
+        "kind": "number",
+        "value": "2023",
+        "label": "last year the Part B rise was smaller than the COLA"
+      }
+    },
+    {
+      "text": "Higher premium comes out of the raise",
+      "visual_intent": "the effect",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "COLA raise",
+          "Premium deducted from check",
+          "Smaller raise"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$202.90 then, $209.40 now",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Last year",
+          "points": [
+            "$202.90"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "$209.40"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://public-inspection.federalregister.gov/2026-23601.pdf",
+      "title": "Federal Register (CMS-8094-N): Medicare Part B monthly actuarial rates, premium rates and annual deductible for 2027",
+      "supports": "The standard monthly Part B premium rate for all enrollees for 2027 is $209.40. The 2027 premium is 3.2 percent or $6.50 higher than the 2026 standard premium rate of $202.90. The Part B annual deductible for 2027 is $292.00 for all beneficiaries. Scheduled to be published in the Federal Register on 2026-11-19.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://401kspecialistmag.com/2027-medicare-part-b-premium-increase-smaller-than-social-security-cola/",
+      "title": "401(k) Specialist: 2027 Medicare Part B Premium Increase Smaller Than Social Security COLA",
+      "supports": "Medicare Part B premiums will rise by 3.2% in 2027, increasing by $6.50 per month to $209.40, from $202.90 in 2026. The annual deductible will be $292 in 2027, an increase of $9 from $283 in 2026. CMS announced on Nov. 17. The Social Security Administration announced Oct. 14 the COLA would be 3.6% for 2027. It is the first time since 2023 that the percentage increase in the standard Part B premium (3.2%) is smaller than the COLA. The additional $6.50 in Part B premiums will immediately reduce that increase for beneficiaries whose premiums are deducted from their checks.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://www.kbtx.com/2026/11/18/heres-how-much-medicare-part-b-premiums-are-increasing-2027/",
+      "title": "KBTX: Here's how much Medicare Part B premiums are increasing in 2027",
+      "supports": "The standard monthly premium for Medicare Part B enrollees will be $209.40 for 2027. That is a $6.50 increase from $202.90 this year. The annual deductible will be $292 in 2027. The current deductible is $283.",
+      "retrieved_on": "2026-12-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "Medicare Part B premium 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch62-mon-20261230-001",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-30 (batch 62, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format borrowed (VARIATION): two real prices side by side with one comparison (its best: '$4.80 vs. $6'). Changed element: a yearly price reset instead of a shelf price, with the calculation stated by the sources ($6.50, 3.2%) so no computed evidence is needed. Seasonal: takes effect January 2027. Never covered on any channel as a Part B topic (the Finance COLA video is a different topic).",
+    "hook": "Medicare Part B's standard premium rises from $202.90 to $209.40 a month in 2027, up $6.50.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Part B: $202.90 → $209.40'",
+    "cta": "Follow The Money Systems for the yearly prices that reset your budget.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-30 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "Two official prices in the title, on a bill viewers see in January, lift Money Systems' Shorts-feed views above its 1-view median.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 82,
+      "monetization_potential": 70,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 75.3,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-30): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20261230-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Exempt Salary 2027: Can a Salaried Job Still Owe Overtime?",
+  "title_candidates": [
+    "Salaried but Owed Overtime? California's Line Is $72,384",
+    "Salaried but Owed Overtime? The $72,384 Line in California",
+    "Exempt Salary 2027: Can a Salaried Job Still Owe Overtime?"
+  ],
+  "description": "Exempt salary threshold 2027: in California, an exempt employee needs at least $72,384 a year (from $70,304), so a salary alone doesn't decide it. Colorado's line rises to $59,863.96; Washington's is $82,976.40 for employers with 50 or fewer workers and $92,196 for larger ones. New York stays at $1,275 a week downstate and $1,199.10 elsewhere. Sources: Epstein Becker Green; Polsinelli. Question for you: do your salaried roles clear your state's 2027 line?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Overtime",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "exempt salary threshold 2027",
+    "California exempt salary 2027",
+    "salaried overtime",
+    "Washington exempt salary 2027",
+    "Colorado exempt salary",
+    "exempt vs non-exempt",
+    "overtime rules for employers"
+  ],
+  "script": "Paying someone a salary doesn't make them exempt from overtime, and California's 2027 salary line is $72,384. For executive, administrative and professional exemptions, several states set a minimum yearly salary, and it moves on January 1. That's up from $70,304. Washington splits by employer size, and its line for larger employers reaches $92,196. Pay an exempt manager below the line for their state, and the exemption can fail. That can turn a fixed salary back into overtime pay. It works the opposite way from what many owners assume: a job title and a salary don't decide it on their own. The pay line does. So before you call a role salaried and exempt, check it against California's $72,384, or your own state's line. Follow DAAS Business for the payroll lines that move every January.",
+  "scenes": [
+    {
+      "text": "Salary ≠ exempt: CA line $72,384",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$72,384",
+        "label": "California's 2027 exempt salary line"
+      }
+    },
+    {
+      "text": "Exemptions need a minimum salary",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Executive",
+          "Administrative",
+          "Professional",
+          "Minimum salary, set by state"
+        ]
+      }
+    },
+    {
+      "text": "California: $70,304 → $72,384",
+      "visual_intent": "California",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$70,304"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$72,384"
+          ]
+        }
+      }
+    },
+    {
+      "text": "2027 exempt salary lines",
+      "visual_intent": "the states",
+      "visual": {
+        "kind": "bars",
+        "title": "Exempt salary line, 2027",
+        "items": [
+          [
+            "WA 51+",
+            92196
+          ],
+          [
+            "WA ≤50",
+            82976
+          ],
+          [
+            "CA",
+            72384
+          ],
+          [
+            "CO",
+            59864
+          ]
+        ],
+        "unit": "$/year",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "New York: $1,275 a week downstate",
+      "visual_intent": "New York",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Downstate",
+          "points": [
+            "$1,275 a week"
+          ]
+        },
+        "right": {
+          "title": "Rest of state",
+          "points": [
+            "$1,199.10 a week"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Below the line? Exemption can fail",
+      "visual_intent": "the opposite",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Salaried role",
+          "Paid below the state line",
+          "Overtime can be owed"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check every role vs $72,384",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Salaried role",
+          "Compare with your state's line",
+          "Exempt only if it clears"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ebglaw.com/workforce-bulletin/state-minimum-wage-and-exemption-thresholds-to-increase-on-january-1-2027",
+      "title": "Epstein Becker Green Workforce Bulletin: State Minimum Wage and Exemption Thresholds to Increase on January 1, 2027",
+      "supports": "16 states and many local jurisdictions will raise their minimum wage requirements effective January 1, 2027. Washington $17.13 to $17.73; California $16.90 to $17.40; Arizona $15.15 to $15.65; Colorado $15.16 to $15.71. Exempt (executive, administrative, professional) salary thresholds for 2027: California $70,304.00 to $72,384.00; Colorado $57,783.96 to $59,863.96; Washington $80,168.40 to $82,976.40 for employers with 50 or fewer employees and $80,168.40 to $92,196.00 for 51 or more employees.",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "url": "https://www.polsinelli.com/polsinelli-at-work/jan-1-2027-minimum-wage-update-state-and-local-increases",
+      "title": "Polsinelli: Jan. 1, 2027 Minimum Wage Update: State and Local Increases",
+      "supports": "Sixteen states will increase their minimum wage on Jan. 1, 2027. Washington will have the highest statewide rate at $17.73 per hour. New York does not change on January 1: the minimum wage will remain $17.00 in New York City, Long Island and Westchester County and $16.00 elsewhere in the state. New York exempt salary threshold: $1,275.00 per week ($66,300 annually) downstate and $1,199.10 per week ($62,353.20 annually) elsewhere in the state. Los Angeles and Chicago adjust on July 1.",
+      "retrieved_on": "2026-12-30"
+    }
+  ],
+  "seo": {
+    "primary_query": "exempt salary threshold 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch62-biz-20261230-002",
+  "generated_by": "Claude Opus 5.5 original script on 2026-12-30 (batch 62, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format: why something normal in business works the opposite way (Business's best video, FUTA), here a salary that still owes overtime. Seasonal: the thresholds move on January 1, 2027. Never covered (checked all batch-*/jobs). Gap: most clips cover the federal threshold only; this one gives the state lines that actually changed.",
+    "hook": "Paying someone a salary doesn't make them exempt from overtime, and California's 2027 salary line is $72,384.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Salary ≠ exempt: CA line $72,384'",
+    "cta": "Follow DAAS Business for the payroll lines that move every January.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2026-12-30 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "An opposite-belief hook with a 2027 dollar line beats the plain rate-list format.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 76,
+      "retention_potential": 70,
+      "originality": 76,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 75.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2026-12-30): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
