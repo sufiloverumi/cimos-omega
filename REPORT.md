@@ -1,10 +1,9 @@
 # OMEGA ONE operations report
-Generated 2026-12-30T14:25:18Z (deterministic, from omega-ledger). Verified publications to date: **190**.
+Generated 2026-12-30T14:25:22Z (deterministic, from omega-ledger). Verified publications to date: **190**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- OVERDUE FAC-20261222-001 (DAAS-FACTS) due Wed Dec 30 01:45 PT: no YouTube ID after 2 h
-- OVERDUE MON-20261214-001 (MONEY-SYSTEMS) due Wed Dec 30 00:45 PT: no YouTube ID after 2 h
 - OVERDUE FIN-20261208-004 (DAAS-FINANCE) due Tue Dec 29 21:00 PT: no YouTube ID after 2 h
+- OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED LUX-20261222-002 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261222-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
@@ -13,6 +12,7 @@ Generated 2026-12-30T14:25:18Z (deterministic, from omega-ledger). Verified publ
 - OWNER DECISION: QUARANTINED LUX-20261212-005 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261212-003 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261212-003 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED MON-20261214-001 (MONEY-SYSTEMS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED TEC-20261212-004 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED TEC-20261212-005 (DAAS-TECH): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED LUX-20261222-004 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
