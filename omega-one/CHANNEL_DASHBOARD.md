@@ -1,6 +1,6 @@
 # OMEGA channel monetization dashboard
 
-Generated 2026-12-29T00:38:32Z by `cimos_control.channel_dashboard` from the ledger. UNKNOWN = not retrieved (never 0). Public-feed views are not qualified views. YouTube Studio > Earn is the authority on eligibility.
+Generated 2026-12-30T00:39:17Z by `cimos_control.channel_dashboard` from the ledger. UNKNOWN = not retrieved (never 0). Public-feed views are not qualified views. YouTube Studio > Earn is the authority on eligibility.
 
 Percentages, gaps, conversion rates and drop-off labels are OMEGA calculations, not YouTube metrics (YouTube API Developer Policies III.E.4.h). Raw values are YouTube Analytics data, refreshed daily.
 
@@ -8,23 +8,23 @@ Percentages, gaps, conversion rates and drop-off labels are OMEGA calculations, 
 
 | Channel | Verified uploads (90 d) | Subscribers | Engaged views 90 d | Expanded YPP | Gap to Expanded | Full YPP |
 |---|---|---|---|---|---|---|
-| DAAS-LUXURY | 28 (28) | 1 | 495 | 0.0% | subs 499; shorts_views 2,999,505 | 0.0% |
-| DAAS-TECH | 29 (29) | 0 | 305 | 0.0% | subs 500; shorts_views 2,999,695 | 0.0% |
-| DAAS-FINANCE | 26 (26) | 1 | 263 | 0.0% | subs 499; shorts_views 2,999,737 | 0.0% |
+| DAAS-LUXURY | 31 (31) | 1 | 506 | 0.0% | subs 499; shorts_views 2,999,494 | 0.0% |
+| DAAS-TECH | 31 (31) | 0 | 306 | 0.0% | subs 500; shorts_views 2,999,694 | 0.0% |
+| DAAS-FINANCE | 28 (28) | 1 | 274 | 0.0% | subs 499; shorts_views 2,999,726 | 0.0% |
 | DAAS-BUSINESS | 32 (32) | 2 | 194 | 0.0% | subs 498; shorts_views 2,999,806 | 0.0% |
-| MONEY-SYSTEMS | 33 (33) | 2 | 55 | 0.0% | subs 498; shorts_views 2,999,945 | 0.0% |
-| DAAS-FACTS | 31 (31) | 1 | 917 | 0.0% | subs 499; shorts_views 2,999,083 | 0.0% |
+| MONEY-SYSTEMS | 34 (34) | 2 | 55 | 0.0% | subs 498; shorts_views 2,999,945 | 0.0% |
+| DAAS-FACTS | 32 (32) | 1 | 922 | 0.0% | subs 499; shorts_views 2,999,078 | 0.0% |
 
 ## Audience (90 days, YouTube Analytics)
 
 | Channel | Analytics | Views (all) | Watch h (all formats) | Avg view s | Avg % viewed | Net subs | Sub conv. % | Likes | Comments | Shares | Public-feed views (latest 15) | Revenue |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | OK | 1,854 | 4.7 | 30 | 59.53000000000001 | 0 | 0.162 | 15 | 0 | 0 | 2,106 | UNKNOWN |
-| DAAS-TECH | OK | 866 | 1.9 | 20 | 42.8 | 0 | 0.231 | 9 | 1 | 1 | 965 | UNKNOWN |
-| DAAS-FINANCE | OK | 1,550 | 2.3 | 24 | 44.2 | 1 | 0.194 | 8 | 0 | 0 | 1,618 | UNKNOWN |
-| DAAS-BUSINESS | OK | 581 | 1.5 | 25 | 44.17 | 2 | 0.344 | 1 | 0 | 3 | 485 | UNKNOWN |
-| MONEY-SYSTEMS | OK | 247 | 0.5 | 26 | 49.7 | 1 | 1.215 | 8 | 0 | 0 | 208 | UNKNOWN |
-| DAAS-FACTS | OK | 3,023 | 7.9 | 27 | 51.47999999999999 | 1 | 0.099 | 58 | 1 | 5 | 2,968 | UNKNOWN |
+| DAAS-LUXURY | OK | 1,881 | 4.8 | 30 | 59.4 | 0 | 0.159 | 15 | 0 | 0 | 2,142 | UNKNOWN |
+| DAAS-TECH | OK | 868 | 1.9 | 20 | 42.68 | 0 | 0.23 | 9 | 1 | 1 | 977 | UNKNOWN |
+| DAAS-FINANCE | OK | 1,579 | 2.4 | 25 | 45.25 | 1 | 0.19 | 8 | 0 | 0 | 1,627 | UNKNOWN |
+| DAAS-BUSINESS | OK | 583 | 1.5 | 25 | 44.17 | 2 | 0.343 | 1 | 0 | 3 | 486 | UNKNOWN |
+| MONEY-SYSTEMS | OK | 247 | 0.5 | 26 | 49.7 | 1 | 1.215 | 8 | 0 | 0 | 207 | UNKNOWN |
+| DAAS-FACTS | OK | 3,031 | 8.0 | 27 | 51.44 | 1 | 0.099 | 58 | 1 | 5 | 2,973 | UNKNOWN |
 
 Viewed vs swiped away, impressions/CTR and returning viewers are YouTube Studio metrics with no Analytics API equivalent for Shorts; they stay UNKNOWN here (ChatGPT can export them from Studio).
 
