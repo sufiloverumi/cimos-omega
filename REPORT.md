@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-30T06:21:33Z (deterministic, from omega-ledger). Verified publications to date: **190**.
+Generated 2026-12-30T06:21:38Z (deterministic, from omega-ledger). Verified publications to date: **190**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -20,6 +20,12 @@ Generated 2026-12-30T06:21:33Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
 - LOW INVENTORY: 10 publish-ready videos (< 16, half the target)
+- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FACTS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
@@ -54,4 +60,4 @@ Generated 2026-12-30T06:21:33Z (deterministic, from omega-ledger). Verified publ
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 3005 min in 2026-12 (measured 2026-12-27T18:37:10+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-30T02:25:20Z
+- Public metrics updated: 2026-12-30T06:21:37Z
