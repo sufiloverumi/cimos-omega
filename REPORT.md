@@ -1,11 +1,12 @@
 # OMEGA ONE operations report
-Generated 2026-12-30T18:55:46Z (deterministic, from omega-ledger). Verified publications to date: **191**.
+Generated 2026-12-30T18:55:49Z (deterministic, from omega-ledger). Verified publications to date: **191**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- BUFFER ROUTE FAILING: the last 3 Buffer posts did not publish. At risk, still queued there: FAC-20261222-002, FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
+- BUFFER ROUTE FAILING: the last 4 Buffer posts did not publish. At risk, still queued there: FAC-20261222-002, FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
 - RENDER MINUTES EXHAUSTED: 3005 of 3000 used; no renders until Thu Dec 31 16:00 PT unless the owner raises OMEGA_RENDER_MONTHLY_MINUTES
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED BIZ-20261222-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - WAITING FOR UPLOAD TEC-20261222-004 (DAAS-TECH) slot Sun Jan 03 18:00 PT: claimed, no YouTube ID yet
 - WAITING FOR UPLOAD LUX-20261224-001 (DAAS-LUXURY) slot Mon Jan 04 15:00 PT: claimed, no YouTube ID yet
 - WAITING FOR UPLOAD BIZ-20261213-001 (DAAS-BUSINESS) slot Thu Dec 31 22:00 PT: claimed, no YouTube ID yet
@@ -26,8 +27,8 @@ Generated 2026-12-30T18:55:46Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | AMBER | 2 | 0 | 0 | 3 | Wed Dec 30 15:00 PT | 5 |
 | DAAS-TECH | AMBER | 2 | 0 | 0 | 3 | Wed Dec 30 18:00 PT | 6 |
 | DAAS-FINANCE | AMBER | 2 | 0 | 1 | 0 | Wed Dec 30 21:00 PT | 3 |
-| DAAS-BUSINESS | PAUSED | 0 | 0 | 0 | 0 | NONE | 8 |
-| MONEY-SYSTEMS | PAUSED | 0 | 0 | 0 | 0 | NONE | 8 |
+| DAAS-BUSINESS | PAUSED | 0 | 0 | 0 | 2 | NONE | 8 |
+| MONEY-SYSTEMS | PAUSED | 0 | 0 | 0 | 1 | NONE | 8 |
 | DAAS-FACTS | RED | 0 | 4 | 0 | 2 | Thu Dec 31 02:00 PT | 4 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
@@ -55,7 +56,6 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
-- awaiting confirmation (due within 2 h): BIZ-20261222-002
 
 ## Next 24 h
 - Wed Dec 30 15:00 PT DAAS-LUXURY LUX-20261222-002
