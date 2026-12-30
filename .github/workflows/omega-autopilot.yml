@@ -115,7 +115,11 @@ jobs:
               || echo "ops last ran ${age} min ago; dispatch not available yet (owner PR adds workflow_dispatch)" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           n=$(python -c "import json; print(len(json.load(open('$RUNNER_TEMP/decision.json'))['new_render_requests']))")
-          if [ "$n" -gt 0 ] && [ "${{ steps.sig.outputs.render_running }}" != true ]; then
+          # at most one dispatched render cycle per 3 h: this job also runs after every ops cycle, and a cycle that can admit nothing
+          # (minute cap reached, scripts missing) would otherwise be started again each time
+          lastr=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-render-requests.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""')
+          rage=$(python -c "import sys,datetime as d; t=sys.argv[1]; print(9999 if not t else int((d.datetime.now(d.UTC)-d.datetime.fromisoformat(t.replace('Z','+00:00'))).total_seconds()/60))" "$lastr")
+          if [ "$n" -gt 0 ] && [ "$rage" -gt 180 ] && [ "${{ steps.sig.outputs.render_running }}" != true ]; then
             gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/omega-render-requests.yml/dispatches" -f ref=main >/dev/null 2>&1 \
               && echo "render dispatched" | tee -a "$GITHUB_STEP_SUMMARY" \
               || echo "render will pick the request up at its next schedule (dispatch not available yet)" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -39,3 +39,15 @@ def test_paused_channels_do_not_look_like_an_ai_outage():
     p = {"unrendered_total": 16, "inventory_total": 32, "script_target": 16, "scripts_needed_total": 0}
     assert ap.ai_health(p, None, 0, NOW)["status"] == "OK"
     assert ap.ai_health({**p, "scripts_needed_total": 2}, None, 0, NOW)["status"] == "AI_DEGRADED"
+
+
+def test_autopilot_dispatch_cannot_loop_or_flood():
+    import yaml
+    text = {n: open(f".github/workflows/omega-{n}.yml").read() for n in ("autopilot", "ops-requests", "render-requests")}
+    w = {n: yaml.safe_load(t) for n, t in text.items()}
+    assert w["autopilot"][True]["workflow_run"]["workflows"] == [w["ops-requests"]["name"]]       # a render never wakes the autopilot
+    assert "workflow_run" not in w["ops-requests"][True] and "workflow_run" not in w["render-requests"][True]
+    assert "/dispatches" not in text["ops-requests"] + text["render-requests"]                     # only the autopilot starts another workflow
+    assert text["autopilot"].count("/dispatches") == 2
+    assert '[ "$age" -gt 360 ]' in text["autopilot"] and '[ "$rage" -gt 180 ]' in text["autopilot"]   # ops: 6 h old; render: 3 h old
+    assert w["autopilot"]["permissions"] == {"contents": "read", "issues": "write", "actions": "write"}
