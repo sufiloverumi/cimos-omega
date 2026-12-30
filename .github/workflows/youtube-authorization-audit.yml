@@ -10,11 +10,14 @@ permissions:
 
 jobs:
   audit:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      REFRESH_DAAS_LUXURY: ${{ secrets.YT_REFRESH_DAAS_LUXURY }}
+      REFRESH_DAAS_TECH: ${{ secrets.YT_REFRESH_DAAS_TECH }}
       REFRESH_DAAS_FACTS: ${{ secrets.YT_REFRESH_DAAS_FACTS }}
       REFRESH_SIGNAL_FILES: ${{ secrets.YT_REFRESH_SIGNAL_FILES }}
       REFRESH_MONEY_SYSTEMS: ${{ secrets.YT_REFRESH_MONEY_SYSTEMS }}
@@ -37,12 +40,19 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
           results=[]
-          for config in sorted(Path('config/channels').glob('*.json')):
+          staged=Path('omega-one/recovery-2026-11-27/channels')
+          routes=sorted(Path('config/channels').glob('*.json'))
+          # Probe the staged identities without enrolling either in live publishing.
+          for path in (staged/'daas-luxury.json', staged/'daas-tech.json'):
+              if not (Path('config/channels')/path.name).exists():
+                  routes.append(path)
+          for config in routes:
               doc=json.loads(config.read_text(encoding='utf-8'))
               key=doc['channel_key']
               expected=str(doc.get('expected_channel_id','')).strip()
               refresh=os.environ.get('REFRESH_'+key.replace('-','_'),'')
-              result={'channel_key':key,'expected_channel_id':expected}
+              result={'channel_key':key,'expected_channel_id':expected,
+                      'audit_only':config.parent==staged,'upload_grant_verified':False}
               if not expected or not refresh or not os.environ.get('YT_CLIENT_ID') or not os.environ.get('YT_CLIENT_SECRET'):
                   result['state']='HUMAN_OAUTH_REQUIRED'
                   result['reason']='MISSING_CHANNEL_ID_OR_OAUTH_CREDENTIAL'
@@ -52,14 +62,23 @@ jobs:
                       body=urllib.parse.urlencode({'client_id':os.environ['YT_CLIENT_ID'],'client_secret':os.environ['YT_CLIENT_SECRET'],'refresh_token':refresh,'grant_type':'refresh_token'}).encode()
                       request=urllib.request.Request('https://oauth2.googleapis.com/token',data=body,method='POST')
                       with urllib.request.urlopen(request,timeout=20) as response:
-                          token=json.loads(response.read().decode())['access_token']
+                          grant=json.load(response)
+                          token=grant['access_token']
+                          scopes=set((grant.get('scope') or '').split())
+                          upload='https://www.googleapis.com/auth/youtube.upload' in scopes
                       phase='CHANNEL_READBACK'
                       request=urllib.request.Request('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true',headers={'Authorization':f'Bearer {token}'})
                       with urllib.request.urlopen(request,timeout=20) as response:
                           ids=[x['id'] for x in json.loads(response.read().decode()).get('items',[])]
                       result['actual_channel_ids']=ids
-                      result['state']='AUTHORIZED' if ids==[expected] else 'HUMAN_OAUTH_REQUIRED'
-                      if ids!=[expected]: result['reason']='CHANNEL_ID_MISMATCH'
+                      result['state']='HUMAN_OAUTH_REQUIRED'
+                      if ids!=[expected]:
+                          result['reason']='CHANNEL_ID_MISMATCH'
+                      elif not upload:
+                          result['reason']='UPLOAD_SCOPE_UNCONFIRMED'
+                      else:
+                          result['upload_grant_verified']=True
+                          result['state']='AUTHORIZED'
                   except urllib.error.HTTPError as exc:
                       result['state']='AUTH_PROBE_FAILED'
                       result['phase']=phase

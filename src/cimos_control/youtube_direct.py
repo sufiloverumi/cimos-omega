@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 import time
 import urllib.parse
 import urllib.request
@@ -59,7 +60,7 @@ def refresh_access_token(*, client_id: str, client_secret: str, refresh_token: s
     payload = _json_request(GOOGLE_TOKEN_URL, method="POST", data=encoded, content_type="application/x-www-form-urlencoded", opener=opener)
     token = payload.get("access_token")
     if not token:
-        raise RuntimeError(f"Google OAuth refresh failed: {payload}")
+        raise RuntimeError("Google OAuth refresh failed")
     return str(token)
 
 
@@ -88,11 +89,17 @@ def ensure_authorized_channel(response: dict[str, Any], expected_channel_id: str
     return channel
 
 
+def _matches(description: str, content_id: str) -> bool:
+    markers = [line.strip() for line in description.splitlines() if line.strip().startswith("CIMOS_CONTENT_ID=")]
+    if content_marker(content_id) in markers and len(markers) != 1:
+        raise RuntimeError("ambiguous provider markers")
+    return markers == [content_marker(content_id)]
+
+
 def find_existing_content(response: dict[str, Any], content_id: str) -> str | None:
-    marker = content_marker(content_id)
     for item in response.get("items") or []:
         snippet = item.get("snippet") or {}
-        if marker in str(snippet.get("description", "")):
+        if _matches(str(snippet.get("description", "")), content_id):
             video_id = (snippet.get("resourceId") or {}).get("videoId")
             if video_id:
                 return str(video_id)
@@ -147,7 +154,9 @@ def build_multipart_upload(*, title: str, description: str, content_id: str, vid
     if privacy_status not in {"private", "unlisted", "public"}:
         raise ValueError("privacy_status must be private, unlisted, or public")
     marker = content_marker(content_id)
-    if marker not in description:
+    if not _matches(description, content_id):
+        if "CIMOS_CONTENT_ID=" in description:
+            raise ValueError("unexpected existing content marker")
         description = f"{description.rstrip()}\n\n{marker}".strip()
     status: dict[str, Any] = {"privacyStatus": privacy_status}
     if publish_at:
@@ -218,12 +227,27 @@ def ensure_public_privacy(access_token: str, video_id: str, *, expected_channel_
         raise RuntimeError(f"YouTube privacy reconciliation failed: expected public, got {privacy or '<none>'}")
     return readback
 
+def _verify_receipt(token, video_id, channel_id, content_id, privacy, publish_at, opener):
+    """A provider lookup must never publish a draft or move a scheduled release."""
+    row = await_processed_readback(lambda: _video_readback(token, video_id, opener=opener),
+                                   expected_channel_id=channel_id)
+    if row.get("id") != video_id or not _matches((row.get("snippet") or {}).get("description", ""), content_id):
+        raise RuntimeError("provider recovery marker or video mismatch")
+    status = row.get("status") or {}
+    if status.get("uploadStatus") != "processed":
+        raise RuntimeError("provider upload is not processed")
+    if status.get("privacyStatus") != ("private" if publish_at else privacy):
+        raise RuntimeError("provider visibility differs from request; reconcile without mutation")
+    actual = status.get("publishAt")
+    if bool(actual) != bool(publish_at) or (actual and datetime.fromisoformat(actual) != datetime.fromisoformat(publish_at)):
+        raise RuntimeError("provider schedule differs from request")
+    return row
+
+
 def recover_provider_video(*, client_id: str, client_secret: str, refresh_token: str, expected_channel_id: str, content_id: str, video_id: str, opener=urllib.request.urlopen) -> dict[str, Any]:
     access_token = refresh_access_token(client_id=client_id, client_secret=client_secret, refresh_token=refresh_token, opener=opener)
     ensure_authorized_channel(_authorized_channel(access_token, opener=opener), expected_channel_id)
-    readback = ensure_public_privacy(access_token, video_id, expected_channel_id=expected_channel_id, opener=opener)
-    if content_marker(content_id) not in str((readback.get("snippet") or {}).get("description", "")):
-        raise RuntimeError("provider recovery marker mismatch")
+    readback = _verify_receipt(access_token, video_id, expected_channel_id, content_id, "public", None, opener)
     return {"state": "ALREADY_PROVIDER_VERIFIED", "video_id": video_id, "readback": readback}
 
 
@@ -235,7 +259,7 @@ def publish_from_r2(*, client_id: str, client_secret: str, refresh_token: str, e
         raise RuntimeError("authorized channel did not expose an uploads playlist")
     existing = find_existing_content_across_pages(lambda page_token: _playlist_items(access_token, str(uploads_playlist), page_token=page_token, opener=opener), content_id)
     if existing:
-        readback = ensure_public_privacy(access_token, existing, expected_channel_id=expected_channel_id, opener=opener) if privacy_status == "public" else await_processed_readback(lambda: _video_readback(access_token, existing, opener=opener), expected_channel_id=expected_channel_id)
+        readback = _verify_receipt(access_token, existing, expected_channel_id, content_id, privacy_status, publish_at, opener)
         return {"state": "ALREADY_PROVIDER_VERIFIED", "video_id": existing, "readback": readback}
     video_bytes = _download(r2_url, opener=opener)
     if not video_bytes:
@@ -244,5 +268,5 @@ def publish_from_r2(*, client_id: str, client_secret: str, refresh_token: str, e
     video_id = str(upload.get("id", ""))
     if not video_id:
         raise RuntimeError(f"YouTube upload returned no video id: {upload}")
-    readback = await_processed_readback(lambda: _video_readback(access_token, video_id, opener=opener), expected_channel_id=expected_channel_id)
+    readback = _verify_receipt(access_token, video_id, expected_channel_id, content_id, privacy_status, publish_at, opener)
     return {"state": "PROVIDER_VERIFIED", "video_id": video_id, "readback": readback}
