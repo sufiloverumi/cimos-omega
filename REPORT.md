@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2026-12-31T06:17:24Z (deterministic, from omega-ledger). Verified publications to date: **193**.
+Generated 2026-12-31T06:17:27Z (deterministic, from omega-ledger). Verified publications to date: **193**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 4 Buffer posts did not publish. At risk, still queued there: FAC-20261222-002, FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -22,6 +22,12 @@ Generated 2026-12-31T06:17:24Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS MONEY-SYSTEMS: 3 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
 - LOW INVENTORY: 11 publish-ready videos (< 24, half the target)
+- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FACTS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Health
 | Channel | Health | Safely scheduled 48 h | At risk | Spare (unscheduled) | Blocked | Next publication | Short of 8 |
@@ -70,4 +76,4 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 3005 min in 2026-12 (measured 2026-12-27T18:37:10+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2026-12-31T02:25:13Z
+- Public metrics updated: 2026-12-31T06:17:26Z
