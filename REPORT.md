@@ -1,52 +1,27 @@
 # OMEGA ONE operations report
-Generated 2026-12-31T14:40:43Z (deterministic, from omega-ledger). Verified publications to date: **194**.
+Generated 2026-12-31T18:12:15Z (deterministic, from omega-ledger). Verified publications to date: **194**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
-- RENDER MINUTES EXHAUSTED: 3005 of 3000 used; no renders until Thu Dec 31 16:00 PT unless the owner raises OMEGA_RENDER_MONTHLY_MINUTES
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED LUX-20261224-001 (DAAS-LUXURY): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): INTENT_WITHOUT_POST_ID
+- OWNER DECISION: QUARANTINED MON-20261214-001 (MONEY-SYSTEMS): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED FAC-20261222-002 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED BIZ-20261222-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
-- WAITING FOR UPLOAD TEC-20261222-004 (DAAS-TECH) slot Sun Jan 03 18:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD LUX-20261224-001 (DAAS-LUXURY) slot Mon Jan 04 15:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD BIZ-20261213-001 (DAAS-BUSINESS) slot Thu Dec 31 22:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD LUX-20261212-005 (DAAS-LUXURY) slot Sat Jan 02 15:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD TEC-20261212-003 (DAAS-TECH) slot Fri Jan 01 18:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD MON-20261214-001 (MONEY-SYSTEMS) slot Thu Dec 31 12:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD TEC-20261212-004 (DAAS-TECH) slot Sat Jan 02 18:00 PT: claimed, no YouTube ID yet
-- WAITING FOR UPLOAD LUX-20261223-001 (DAAS-LUXURY) slot Sun Jan 03 15:00 PT: claimed, no YouTube ID yet
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
-- EMPTY SLOTS DAAS-BUSINESS: 3 free in next 48 h
-- EMPTY SLOTS MONEY-SYSTEMS: 3 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 3 free in next 48 h
-- LOW INVENTORY: 10 publish-ready videos (< 24, half the target)
-
-## Health
-| Channel | Health | Safely scheduled 48 h | At risk | Spare (unscheduled) | Blocked | Next publication | Short of 8 |
-|---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | AMBER | 2 | 0 | 0 | 3 | Thu Dec 31 15:00 PT | 6 |
-| DAAS-TECH | AMBER | 1 | 0 | 0 | 3 | Thu Dec 31 18:00 PT | 7 |
-| DAAS-FINANCE | AMBER | 2 | 0 | 1 | 0 | Thu Dec 31 21:00 PT | 4 |
-| DAAS-BUSINESS | RED | 0 | 0 | 0 | 2 | NONE | 8 |
-| MONEY-SYSTEMS | RED | 0 | 0 | 0 | 1 | NONE | 8 |
-| DAAS-FACTS | RED | 0 | 3 | 0 | 3 | Fri Jan 01 13:00 PT | 5 |
-
-RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 10; genuine spares: 1; first active channel runs dry: Thu Dec 31 06:40 PT
-- Last 7 days: 35 published (5.0 a day), 5 missed, success 88 %
-- Render minutes: EXHAUSTED, 3005 of 3000 used (measured Sun Dec 27 10:37 PT), about 3479 projected for the month; counter restarts Thu Dec 31 16:00 PT
-- Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
+- LOW INVENTORY: 15 publish-ready videos (< 16, half the target)
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 33 | 2 | 2 | Fri Jan 01 15:00 PT | 2 | 4 | 2184 |
-| DAAS-TECH | 33 | 1 | 1 | Thu Dec 31 18:00 PT | 2 | 4 | 995 |
+| DAAS-LUXURY | 33 | 4 | 4 | Sun Jan 03 15:00 PT | 2 | 4 | 2184 |
+| DAAS-TECH | 33 | 4 | 4 | Sun Jan 03 18:00 PT | 2 | 4 | 995 |
 | DAAS-FINANCE | 30 | 3 | 4 | Sat Jan 02 21:00 PT | 2 | 4 | 1642 |
-| DAAS-BUSINESS | 32 | 0 | 0 | NONE | 3 | 5 | 491 |
+| DAAS-BUSINESS | 32 | 0 | 0 | NONE | 3 | 4 | 491 |
 | MONEY-SYSTEMS | 34 | 0 | 0 | NONE | 3 | 4 | 207 |
 | DAAS-FACTS | 32 | 3 | 3 | Sun Jan 03 13:30 PT | 3 | 4 | 2978 |
 
