@@ -1,0 +1,227 @@
+{
+ "schema": 1,
+ "channel_key": "DAAS-LUXURY",
+ "week": "2027-W01",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "LUX-P-2027W01-01",
+   "day": "2027-01-04",
+   "time_local": "12:00",
+   "type": "image",
+   "text": "Five one-carat diamonds together weigh exactly one gram.\n\nA metric carat is 200 milligrams, split into 100 points. So a \"50-point\" stone is half a carat. Carat is weight, not size: a well-cut stone can look larger or smaller than its weight suggests.\n\nSource: GIA.",
+   "image": {
+    "headline": "What one carat weighs",
+    "visual": {
+     "kind": "number",
+     "value": "200 mg",
+     "label": "1 metric carat = 100 points"
+    }
+   },
+   "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds"
+   ],
+   "computed": [
+    {
+     "expr": "5*200",
+     "states": 1000
+    },
+    {
+     "expr": "0.5*100",
+     "states": 50
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://4cs.gia.edu/en-us/diamond-carat-weight/",
+     "title": "GIA 4Cs: Diamond Carat Weight",
+     "supports": "A metric carat is defined as 200 milligrams. Each carat is subdivided into 100 points. Carat measures weight, not size. If two diamonds are equal in color, clarity and cut, the heavier one would be more rare and the price would likely increase accordingly.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "LUX-P-2027W01-02",
+   "day": "2027-01-05",
+   "time_local": "12:00",
+   "type": "poll",
+   "text": "Which luxury label should our next Short decode?",
+   "poll": {
+    "options": [
+     "Sterling silver stamps",
+     "Gold-filled vs gold-plated",
+     "Diamond carat points",
+     "Watch chronometer tests"
+    ]
+   },
+   "hashtags": [
+    "#DAASLuxury",
+    "#Craftsmanship"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "LUX-P-2027W01-03",
+   "day": "2027-01-06",
+   "time_local": "12:00",
+   "type": "quiz",
+   "text": "A piece is stamped \"Sterling.\" How much pure silver must it contain under US jewelry guides?",
+   "quiz": {
+    "options": [
+     "At least 50%",
+     "At least 75%",
+     "At least 92.5%",
+     "100%"
+    ],
+    "correct": 2,
+    "explanation": "The FTC Jewelry Guides say \"Sterling\" needs at least 925/1,000ths pure silver. \"Coin silver\" needs only 900/1,000ths (16 CFR 23.5)."
+   },
+   "hashtags": [
+    "#DAASLuxury",
+    "#Silver"
+   ],
+   "computed": [
+    {
+     "expr": "925/10",
+     "states": 92.5
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23",
+     "title": "eCFR: 16 CFR Part 23, Guides for the Jewelry, Precious Metals, and Pewter Industries",
+     "supports": "23.3: when gold plating constitutes at least 1/20th of the weight of the metal in the entire article, the term Gold Filled may be used; gold plate, overlay and rolled gold plate thresholds are 1/40th; plating of not less than 10 karat fineness. 23.5: solid silver, Sterling Silver, Sterling or Ster. require at least 925/1,000ths pure silver; coin silver requires at least 900/1,000ths pure silver.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "LUX-P-2027W01-04",
+   "day": "2027-01-07",
+   "time_local": "12:00",
+   "type": "promo",
+   "text": "Tequila isn't always pure agave: US rules require just 51 percent.\n\nThe full answer in under a minute: What Makes Tequila Tequila? The 51 Percent Rule",
+   "video_id": "A8OS469R1bs",
+   "hashtags": [
+    "#DAASluxury"
+   ],
+   "sources": [
+    {
+     "url": "https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.148",
+     "title": "eCFR: 27 CFR 5.148 Agave spirits",
+     "supports": "Agave spirits: at least 51 percent is derived from plant species in the genus Agave and up to 49 percent is derived from other sugars; distilled at less than 95 percent alcohol by volume (190 proof); bottled at or above 40 percent alcohol by volume (80 proof); Tequila is an agave spirit that is a distinctive product of Mexico; Tequila must be made in Mexico."
+    },
+    {
+     "url": "https://www.ttb.gov/itd/ttbgov-trade-in-tequila-agreement",
+     "title": "TTB: Trade in Tequila Agreement",
+     "supports": "On January 17, 2006, in Washington DC, the US Trade Representative and Mexico's Secretary of Economy signed an agreement on cross-border trade in tequila; while 'Tequila' can only be produced in Mexico, bulk shipments of finished tequila destined for bottling abroad had been allowed; bulk exports valued at $400 million per year."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=A8OS469R1bs",
+     "title": "our own Short",
+     "supports": ""
+    }
+   ],
+   "computed": [],
+   "auto": true
+  },
+  {
+   "post_id": "LUX-P-2027W01-05",
+   "day": "2027-01-08",
+   "time_local": "12:00",
+   "type": "image",
+   "text": "\"Gold filled\" and \"gold plated\" are not the same promise.\n\nUnder the FTC Jewelry Guides, \"Gold Filled\" means the gold layer is at least 1/20th of the metal's weight, and it must be at least 10 karat. Rolled gold plate can carry half that: 1/40th.\n\nSource: 16 CFR Part 23.",
+   "image": {
+    "headline": "Gold share by weight, minimum",
+    "visual": {
+     "kind": "compare",
+     "left": {
+      "title": "Gold Filled",
+      "points": [
+       "at least 1/20th",
+       "10 karat or finer"
+      ]
+     },
+     "right": {
+      "title": "Rolled gold plate",
+      "points": [
+       "at least 1/40th",
+       "10 karat or finer"
+      ]
+     }
+    }
+   },
+   "hashtags": [
+    "#DAASLuxury",
+    "#Gold"
+   ],
+   "sources": [
+    {
+     "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23",
+     "title": "eCFR: 16 CFR Part 23, Guides for the Jewelry, Precious Metals, and Pewter Industries",
+     "supports": "23.3: when gold plating constitutes at least 1/20th of the weight of the metal in the entire article, the term Gold Filled may be used; gold plate, overlay and rolled gold plate thresholds are 1/40th; plating of not less than 10 karat fineness. 23.5: solid silver, Sterling Silver, Sterling or Ster. require at least 925/1,000ths pure silver; coin silver requires at least 900/1,000ths pure silver.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "LUX-P-2027W01-06",
+   "day": "2027-01-09",
+   "time_local": "12:00",
+   "type": "text",
+   "text": "Two diamonds can match in color, clarity and cut and still differ sharply in price.\n\nGIA says the heavier one is rarer, so its price would likely be higher. That is why stones are weighed to the point, a hundredth of a carat, and why carat measures weight, not how big a stone looks.\n\nSource: GIA.\n\nWe decode one luxury measure per Short; subscribe if you want the next one.",
+   "hashtags": [
+    "#DAASLuxury",
+    "#Gemstones"
+   ],
+   "sources": [
+    {
+     "url": "https://4cs.gia.edu/en-us/diamond-carat-weight/",
+     "title": "GIA 4Cs: Diamond Carat Weight",
+     "supports": "A metric carat is defined as 200 milligrams. Each carat is subdivided into 100 points. Carat measures weight, not size. If two diamonds are equal in color, clarity and cut, the heavier one would be more rare and the price would likely increase accordingly.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "LUX-P-2027W01-07",
+   "day": "2027-01-10",
+   "time_local": "12:00",
+   "type": "quiz",
+   "text": "A jeweller calls a diamond a \"75-pointer.\" How heavy is it?",
+   "quiz": {
+    "options": [
+     "75 milligrams",
+     "Three-quarters of a carat",
+     "7.5 carats",
+     "75 grams"
+    ],
+    "correct": 1,
+    "explanation": "One carat is 100 points, so 75 points is 0.75 carat. A carat is 200 milligrams, so that stone weighs 150 milligrams (GIA)."
+   },
+   "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds"
+   ],
+   "computed": [
+    {
+     "expr": "0.75*200",
+     "states": 150
+    },
+    {
+     "expr": "0.75*100",
+     "states": 75
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://4cs.gia.edu/en-us/diamond-carat-weight/",
+     "title": "GIA 4Cs: Diamond Carat Weight",
+     "supports": "A metric carat is defined as 200 milligrams. Each carat is subdivided into 100 points. Carat measures weight, not size. If two diamonds are equal in color, clarity and cut, the heavier one would be more rare and the price would likely increase accordingly.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "channel_key": "DAAS-TECH",
+ "week": "2027-W01",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "TEC-P-2027W01-01",
+   "day": "2027-01-04",
+   "time_local": "07:00",
+   "type": "image",
+   "text": "The newest USB-C charging standard can carry up to 240 watts, not 100.\n\nFor years USB Power Delivery topped out at 100W, at 20 volts. New 28V, 36V and 48V levels allow 140W, 180W and 240W, over a full-featured USB-C cable.\n\nSource: USB-IF.",
+   "image": {
+    "headline": "USB-C power, by voltage",
+    "visual": {
+     "kind": "bars",
+     "title": "Maximum watts",
+     "items": [
+      [
+       "20V",
+       100
+      ],
+      [
+       "28V",
+       140
+      ],
+      [
+       "36V",
+       180
+      ],
+      [
+       "48V",
+       240
+      ]
+     ],
+     "highlight": 3
+    }
+   },
+   "hashtags": [
+    "#DAASTech",
+    "#USBC",
+    "#Charging"
+   ],
+   "sources": [
+    {
+     "url": "https://www.usb.org/usb-charger-pd",
+     "title": "USB-IF: USB Charger (USB Power Delivery)",
+     "supports": "delivering up to 240W of power over full featured USB Type-C cable and connector; USB PD was limited to 100W using a solution based on 20V using USB Type-C cables rated at 5A; new 28V, 36V, and 48V fixed voltages enable up to 140W, 180W and 240W power levels, respectively.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "TEC-P-2027W01-02",
+   "day": "2027-01-05",
+   "time_local": "07:00",
+   "type": "poll",
+   "text": "Which tech number confuses you most?",
+   "poll": {
+    "options": [
+     "Charger watts",
+     "Storage that never adds up",
+     "Wi-Fi speeds",
+     "Battery health percent"
+    ]
+   },
+   "hashtags": [
+    "#DAASTech",
+    "#Gadgets"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "TEC-P-2027W01-03",
+   "day": "2027-01-06",
+   "time_local": "07:00",
+   "type": "quiz",
+   "text": "Your new 1 TB drive shows about 931 GB in your computer. Where did the rest go?",
+   "quiz": {
+    "options": [
+     "It's hidden malware",
+     "Nowhere: 1,000 vs 1,024 counting",
+     "The factory kept a backup",
+     "It's reserved for updates"
+    ],
+    "correct": 1,
+    "explanation": "Drive makers count a terabyte as 10^12 bytes. Many systems count in powers of 2 (a gibibyte is 2^30 bytes), so 10^12 bytes shows as about 931 (NIST)."
+   },
+   "hashtags": [
+    "#DAASTech",
+    "#Storage"
+   ],
+   "computed": [
+    {
+     "expr": "10**12/2**30",
+     "states": 931.3
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://physics.nist.gov/cuu/Units/binary.html",
+     "title": "NIST: Prefixes for binary multiples",
+     "supports": "kibi Ki 2^10, mebi Mi 2^20, gibi Gi 2^30, tebi Ti 2^40; 1 Kibit = 2^10 bit = 1024 bit; 1 kbit = 10^3 bit = 1000 bit; approved by the International Electrotechnical Commission (IEC) in December 1998.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "TEC-P-2027W01-04",
+   "day": "2027-01-07",
+   "time_local": "07:00",
+   "type": "promo",
+   "text": "Wi-Fi 7's widest channels, 320 MHz, only work where the 6 GHz band is open to Wi-Fi.\n\nThe full answer in under a minute: Wi-Fi Seven Explained for Anyone Buying a New Router",
+   "video_id": "dDxTZk6pOFY",
+   "hashtags": [
+    "#DAAStech"
+   ],
+   "sources": [
+    {
+     "url": "https://wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7",
+     "title": "Wi-Fi Alliance (Jan 8, 2024): Wi-Fi Alliance introduces Wi-Fi CERTIFIED 7",
+     "supports": "More than 233 million devices are expected to enter the market in 2024, growing to 2.1 billion devices by 2028 (IDC); 320 MHz channels, available in countries that make the 6 GHz band available to Wi-Fi, double today's widest channel size to facilitate multigigabit device speeds; multi-link operation allows devices to transmit and receive data simultaneously over multiple links; 4K QAM achieves 20% higher transmission rates than 1024 QAM."
+    },
+    {
+     "url": "https://www.tomshardware.com/networking/wi-fi-7-standard-is-finalized-wi-fi-alliance-starts-certifying-wi-fi-7-routers-and-other-devices",
+     "title": "Tom's Hardware (Jan 8, 2024): Wi-Fi 7 standard is finalized - Wi-Fi Alliance starts certifying Wi-Fi 7 routers and other devices",
+     "supports": "The Wi-Fi Alliance began certifying Wi-Fi 7 devices; 320 MHz channels are available in countries that make the 6 GHz band available to Wi-Fi; multi-link operation lets devices transmit and receive over multiple links simultaneously; 4K QAM achieves 20% higher transmission rates than 1024 QAM."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=dDxTZk6pOFY",
+     "title": "our own Short",
+     "supports": ""
+    }
+   ],
+   "computed": [],
+   "auto": true
+  },
+  {
+   "post_id": "TEC-P-2027W01-05",
+   "day": "2027-01-08",
+   "time_local": "07:00",
+   "type": "image",
+   "text": "A call from a local number is not proof it's local.\n\nThe FTC says scammers can make any name or number appear on caller ID. That's spoofing. A \"local\" call could come from anywhere in the world.\n\nSource: FTC.",
+   "image": {
+    "headline": "Caller ID can be faked",
+    "visual": {
+     "kind": "compare",
+     "left": {
+      "title": "What you see",
+      "points": [
+       "a local number",
+       "a familiar name"
+      ]
+     },
+     "right": {
+      "title": "What it can be",
+      "points": [
+       "a spoofed ID",
+       "a caller anywhere"
+      ]
+     }
+    }
+   },
+   "hashtags": [
+    "#DAASTech",
+    "#Scams"
+   ],
+   "sources": [
+    {
+     "url": "https://consumer.ftc.gov/articles/phone-scams",
+     "title": "FTC: Phone Scams",
+     "supports": "Anyone who insists that you can only pay by wire transfer, gift card, cryptocurrency or payment app is a scammer; Scammers can make any name or number show up on your caller ID. That's called spoofing; if it looks like the call is from a local number, it could be a scammer calling from anywhere in the world; no government agency is going to call you out of the blue and ask for sensitive information; hang up.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "TEC-P-2027W01-06",
+   "day": "2027-01-09",
+   "time_local": "07:00",
+   "type": "text",
+   "text": "One payment request tells you it's a scam, whatever the caller says.\n\nThe FTC puts it plainly: anyone who insists you can only pay by wire transfer, gift card, cryptocurrency or a payment app is a scammer. And no government agency will call out of the blue asking for sensitive information. Hang up.\n\nSource: FTC.\n\nWe explain one scam signal at a time; subscribe if you want the next one before it reaches you.",
+   "hashtags": [
+    "#DAASTech",
+    "#ScamAlert"
+   ],
+   "sources": [
+    {
+     "url": "https://consumer.ftc.gov/articles/phone-scams",
+     "title": "FTC: Phone Scams",
+     "supports": "Anyone who insists that you can only pay by wire transfer, gift card, cryptocurrency or payment app is a scammer; Scammers can make any name or number show up on your caller ID. That's called spoofing; if it looks like the call is from a local number, it could be a scammer calling from anywhere in the world; no government agency is going to call you out of the blue and ask for sensitive information; hang up.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "TEC-P-2027W01-07",
+   "day": "2027-01-10",
+   "time_local": "07:00",
+   "type": "quiz",
+   "text": "A charger and cable both support USB PD at 240W. What voltage gets them there?",
+   "quiz": {
+    "options": [
+     "5V",
+     "20V",
+     "28V",
+     "48V"
+    ],
+    "correct": 3,
+    "explanation": "USB Power Delivery reaches 240W at its new 48V level. 28V allows 140W and 36V allows 180W; the older ceiling was 100W at 20V (USB-IF)."
+   },
+   "hashtags": [
+    "#DAASTech",
+    "#USBC"
+   ],
+   "sources": [
+    {
+     "url": "https://www.usb.org/usb-charger-pd",
+     "title": "USB-IF: USB Charger (USB Power Delivery)",
+     "supports": "delivering up to 240W of power over full featured USB Type-C cable and connector; USB PD was limited to 100W using a solution based on 20V using USB Type-C cables rated at 5A; new 28V, 36V, and 48V fixed voltages enable up to 140W, 180W and 240W power levels, respectively.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  }
+ ]
+}

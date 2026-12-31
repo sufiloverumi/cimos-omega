@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "channel_key": "MONEY-SYSTEMS",
+ "week": "2027-W01",
+ "status": "PREPARED_NOT_SCHEDULED",
+ "posts": [
+  {
+   "post_id": "MON-P-2027W01-01",
+   "day": "2027-01-04",
+   "time_local": "09:00",
+   "type": "image",
+   "text": "$994 a month last year, $1,029 now: the federal SSI payment just rose $35.\n\nOver 12 months that's $420 more for an individual at the full federal rate. Education only.\n\nSource: SSA.",
+   "image": {
+    "headline": "Federal SSI payment, individual",
+    "visual": {
+     "kind": "bars",
+     "title": "Dollars a month",
+     "items": [
+      [
+       "2026",
+       994
+      ],
+      [
+       "2027",
+       1029
+      ]
+     ],
+     "highlight": 1
+    }
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#SSI"
+   ],
+   "computed": [
+    {
+     "expr": "1029-994",
+     "states": 35
+    },
+    {
+     "expr": "(1029-994)*12",
+     "states": 420
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+     "title": "SSA: 2027 Cost-of-Living Adjustment (COLA) Fact Sheet",
+     "supports": "3.6 percent COLA for 2027; average retired worker benefit before the COLA $2,095, after $2,170; taxable maximum $184,500 in 2026, $192,300 in 2027; SSI federal payment standard individual $994/mo in 2026, $1,029/mo in 2027; employee tax rate 7.65 percent: OASDI 6.2 percent, HI 1.45 percent.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2027W01-02",
+   "day": "2027-01-05",
+   "time_local": "09:00",
+   "type": "poll",
+   "text": "Which side-by-side money comparison should we run next? Education only.",
+   "poll": {
+    "options": [
+     "Savings account vs CD",
+     "Bank vs crypto exchange",
+     "Two pay raises",
+     "Two loan rates"
+    ]
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#MoneyMath"
+   ],
+   "sources": []
+  },
+  {
+   "post_id": "MON-P-2027W01-03",
+   "day": "2027-01-06",
+   "time_local": "09:00",
+   "type": "quiz",
+   "text": "Your bank fails. Which of these is covered by FDIC insurance?",
+   "quiz": {
+    "options": [
+     "Crypto bought through the bank",
+     "A certificate of deposit",
+     "Mutual funds sold at the branch",
+     "Treasury bills"
+    ],
+    "correct": 1,
+    "explanation": "CDs are deposits, so FDIC insurance covers them. Crypto, mutual funds and Treasury bills are not FDIC-insured, even when sold by an insured bank. Education only (FDIC)."
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#Banking"
+   ],
+   "sources": [
+    {
+     "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+     "title": "FDIC: Understanding Deposit Insurance",
+     "supports": "FDIC deposit insurance covers $250,000 per depositor, per FDIC-insured bank, for each account ownership category; covered: checking, NOW, savings, money market deposit accounts, CDs, cashier's checks; not insured: stock investments, bond investments, mutual funds, annuities, life insurance policies, safe deposit boxes, U.S. Treasury bills, bonds or notes, municipal securities, crypto assets.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2027W01-04",
+   "day": "2027-01-07",
+   "time_local": "09:00",
+   "type": "promo",
+   "text": "A collector who calls about one debt more than seven times in seven days risks a presumed violation of law.\n\nThe full answer in under a minute: Debt Collector Calls: The 7-in-7 Rule Explained",
+   "video_id": "7L38HYIkCFw",
+   "hashtags": [
+    "#Moneysystems"
+   ],
+   "sources": [
+    {
+     "url": "https://www.consumerfinance.gov/ask-cfpb/when-and-how-often-can-a-debt-collector-call-me-on-the-phone-en-2110/",
+     "title": "CFPB: When and how often can a debt collector call me on the phone?",
+     "supports": "A debt collector is presumed to violate the law if they call you about a particular debt more than seven times within a seven-day period, or within seven days after engaging in a telephone conversation with you about the particular debt; placing a telephone call includes calls that go into voicemail; the presumptions only apply to telephone calls and don't apply to other forms of communication, including text messages and emails; they are generally prohibited from contacting you before 8 a.m. or after 9 p.m.; if they are aware you are not allowed to receive personal calls at work, they're not allowed to contact you there; you have a right to ask a debt collector to stop contacting you; the limits generally apply per debt."
+    },
+    {
+     "url": "https://www.consumerfinance.gov/archive/blog/understand-how-cfpb-debt-collection-rule-impacts-you/",
+     "title": "CFPB blog (archived): Understand how the CFPB's Debt Collection Rule impacts you",
+     "supports": "On November 30, 2021, the CFPB's new Debt Collection Rule became effective; a collector is presumed to violate the rule by calling more than seven times within a seven-day period, or within seven days after engaging in a phone conversation with you about a particular debt; the presumptions do not apply to texts or emails."
+    },
+    {
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/14/",
+     "title": "12 CFR 1006.14 (Regulation F): Harassing, oppressive, or abusive conduct",
+     "supports": "A debt collector is presumed to violate the rule by placing a telephone call to a person in connection with the collection of a particular debt more than seven times within seven consecutive days, or within seven consecutive days after having had a telephone conversation with the person about that debt; placing a telephone call includes conveying a ringless voicemail but does not include sending an electronic message such as a text message or an email."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=7L38HYIkCFw",
+     "title": "our own Short",
+     "supports": ""
+    }
+   ],
+   "computed": [],
+   "auto": true
+  },
+  {
+   "post_id": "MON-P-2027W01-05",
+   "day": "2027-01-08",
+   "time_local": "09:00",
+   "type": "image",
+   "text": "A $192,300 salary pays $483.60 more Social Security tax in 2027 than in 2026.\n\nThe taxable maximum rose from $184,500 to $192,300. The extra $7,800 is taxed at the 6.2% employee rate. Education only.\n\nSource: SSA.",
+   "image": {
+    "headline": "Same pay, new wage cap",
+    "visual": {
+     "kind": "compare",
+     "left": {
+      "title": "2026 cap",
+      "points": [
+       "$184,500",
+       "6.2% employee tax"
+      ]
+     },
+     "right": {
+      "title": "2027 cap",
+      "points": [
+       "$192,300",
+       "+$483.60 tax"
+      ]
+     }
+    }
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#Payroll"
+   ],
+   "computed": [
+    {
+     "expr": "192300-184500",
+     "states": 7800
+    },
+    {
+     "expr": "(192300-184500)*0.062",
+     "states": 483.6
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+     "title": "SSA: 2027 Cost-of-Living Adjustment (COLA) Fact Sheet",
+     "supports": "3.6 percent COLA for 2027; average retired worker benefit before the COLA $2,095, after $2,170; taxable maximum $184,500 in 2026, $192,300 in 2027; SSI federal payment standard individual $994/mo in 2026, $1,029/mo in 2027; employee tax rate 7.65 percent: OASDI 6.2 percent, HI 1.45 percent.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2027W01-06",
+   "day": "2027-01-09",
+   "time_local": "09:00",
+   "type": "text",
+   "text": "$250,000 is not a limit per person. It's per person, per bank, per ownership category.\n\nThat's the FDIC rule. A single account and a joint account at the same bank are different categories, so each can be insured separately. Education only.\n\nSource: FDIC.\n\nWe run one money rule through real numbers each week; subscribe if you like the math.",
+   "hashtags": [
+    "#TheMoneySystems",
+    "#FDIC"
+   ],
+   "sources": [
+    {
+     "url": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance",
+     "title": "FDIC: Understanding Deposit Insurance",
+     "supports": "FDIC deposit insurance covers $250,000 per depositor, per FDIC-insured bank, for each account ownership category; covered: checking, NOW, savings, money market deposit accounts, CDs, cashier's checks; not insured: stock investments, bond investments, mutual funds, annuities, life insurance policies, safe deposit boxes, U.S. Treasury bills, bonds or notes, municipal securities, crypto assets.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "post_id": "MON-P-2027W01-07",
+   "day": "2027-01-10",
+   "time_local": "09:00",
+   "type": "quiz",
+   "text": "Age 50 or over in 2027. What's the most you can defer into a 401(k) with catch-up?",
+   "quiz": {
+    "options": [
+     "$25,500",
+     "$32,500",
+     "$34,000",
+     "$37,250"
+    ],
+    "correct": 2,
+    "explanation": "$25,500 regular limit plus the $8,500 age-50 catch-up is $34,000. Ages 60 to 63 get a larger $11,750 catch-up instead. Education only (IRS)."
+   },
+   "hashtags": [
+    "#TheMoneySystems",
+    "#401k"
+   ],
+   "computed": [
+    {
+     "expr": "25500+8500",
+     "states": 34000
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+     "title": "IRS: 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+     "supports": "2027 elective deferral limit for 401(k), 403(b), governmental 457 plans and the Thrift Savings Plan increased to $25,500, up from $24,500 for 2026; catch-up for age 50 and over increased to $8,500, up from $8,000 for 2026; for 2027, the higher catch-up limit for ages 60, 61, 62 and 63 is $11,750; the limit on annual contributions to an Individual Retirement Account remains $7,500; IRA catch-up remains $1,100; SIMPLE limit $17,500, up from $17,000 for 2026.",
+     "fetched": "2026-12-31"
+    }
+   ]
+  }
+ ]
+}
