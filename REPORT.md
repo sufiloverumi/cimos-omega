@@ -1,13 +1,13 @@
 # OMEGA ONE operations report
-Generated 2026-12-31T14:25:07Z (deterministic, from omega-ledger). Verified publications to date: **193**.
+Generated 2026-12-31T14:25:11Z (deterministic, from omega-ledger). Verified publications to date: **193**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- BUFFER ROUTE FAILING: the last 4 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
+- BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
 - RENDER MINUTES EXHAUSTED: 3005 of 3000 used; no renders until Thu Dec 31 16:00 PT unless the owner raises OMEGA_RENDER_MONTHLY_MINUTES
 - OVERDUE FIN-20261212-005 (DAAS-FINANCE) due Wed Dec 30 21:00 PT: no YouTube ID after 2 h
-- OVERDUE FAC-20261222-002 (DAAS-FACTS) due Thu Dec 31 02:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
+- OWNER DECISION: QUARANTINED FAC-20261222-002 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED BIZ-20261222-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - WAITING FOR UPLOAD TEC-20261222-004 (DAAS-TECH) slot Sun Jan 03 18:00 PT: claimed, no YouTube ID yet
 - WAITING FOR UPLOAD LUX-20261224-001 (DAAS-LUXURY) slot Mon Jan 04 15:00 PT: claimed, no YouTube ID yet
@@ -39,7 +39,7 @@ Generated 2026-12-31T14:25:07Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | RED | 2 | 0 | 1 | 0 | Thu Dec 31 21:00 PT | 4 |
 | DAAS-BUSINESS | RED | 0 | 0 | 0 | 2 | NONE | 8 |
 | MONEY-SYSTEMS | RED | 0 | 0 | 0 | 1 | NONE | 8 |
-| DAAS-FACTS | RED | 0 | 3 | 0 | 2 | Fri Jan 01 13:00 PT | 5 |
+| DAAS-FACTS | RED | 0 | 3 | 0 | 3 | Fri Jan 01 13:00 PT | 5 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
 - Usable unpublished: 10; genuine spares: 1; first active channel runs dry: Thu Dec 31 06:25 PT
