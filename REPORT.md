@@ -1,9 +1,9 @@
 # OMEGA ONE operations report
-Generated 2027-01-01T20:33:34Z (deterministic, from omega-ledger). Verified publications to date: **197**.
+Generated 2027-01-01T21:03:18Z (deterministic, from omega-ledger). Verified publications to date: **197**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
-- RENDER MINUTES SHORT: about 5022 projected this month, cap 3000 (20 % margin); runs out about Mon Jan 18 20:15 PT
+- BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
+- RENDER MINUTES SHORT: about 5704 projected this month, cap 3000 (20 % margin); runs out about Sat Jan 16 16:11 PT
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): INTENT_WITHOUT_POST_ID
@@ -25,12 +25,12 @@ Generated 2027-01-01T20:33:34Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | AMBER | 2 | 0 | 6 | 0 | Fri Jan 01 21:00 PT | 0 |
 | DAAS-BUSINESS | RED | 0 | 0 | 4 | 2 | NONE | 3 |
 | MONEY-SYSTEMS | RED | 0 | 0 | 5 | 1 | NONE | 1 |
-| DAAS-FACTS | RED | 0 | 3 | 5 | 3 | Fri Jan 01 13:00 PT | 0 |
+| DAAS-FACTS | RED | 0 | 2 | 5 | 3 | Sat Jan 02 13:15 PT | 0 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 45; genuine spares: 30; first active channel runs dry: Fri Jan 01 12:33 PT
-- Last 7 days: 32 published (4.6 a day), 7 missed, success 82 %
-- Render minutes: SHORT, 162 of 3000 used (measured Fri Jan 01 12:33 PT), about 5022 projected for the month; counter restarts Sun Jan 31 16:00 PT
+- Usable unpublished: 45; genuine spares: 30; first active channel runs dry: Fri Jan 01 13:03 PT
+- Last 7 days: 31 published (4.4 a day), 7 missed, success 82 %
+- Render minutes: SHORT, 184 of 3000 used (measured Fri Jan 01 13:03 PT), about 5704 projected for the month; counter restarts Sun Jan 31 16:00 PT
 - Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
 
 ## Channels
@@ -41,7 +41,7 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 | DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 3 | 1679 |
 | DAAS-BUSINESS | 32 | 0 | 5 | NONE | 4 | 3 | 498 |
 | MONEY-SYSTEMS | 34 | 0 | 7 | NONE | 4 | 1 | 208 |
-| DAAS-FACTS | 32 | 3 | 8 | Sun Jan 03 13:30 PT | 2 | 3 | 2982 |
+| DAAS-FACTS | 32 | 2 | 8 | Sun Jan 03 13:30 PT | 2 | 2 | 2982 |
 
 ## Published in the last 24 h
 - Thu Dec 31 15:00 PT DAAS-LUXURY LUX-20261222-004: https://www.youtube.com/watch?v=sa8N9P8sOY4
@@ -53,15 +53,15 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ
 - BIZ-20261203-101: https://www.youtube.com/watch?v=ynQqg3Ugap8
+- awaiting confirmation (due within 2 h): FAC-20261222-003
 
 ## Next 24 h
-- Fri Jan 01 13:00 PT DAAS-FACTS FAC-20261222-003
 - Fri Jan 01 15:00 PT DAAS-LUXURY LUX-20261212-003
 - Fri Jan 01 18:00 PT DAAS-TECH TEC-20261212-003
 - Fri Jan 01 21:00 PT DAAS-FINANCE FIN-20261222-003
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
-- Cost ledger: Actions 162 min in 2027-01 (measured 2027-01-01T20:33:34+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
+- Cost ledger: Actions 184 min in 2027-01 (measured 2027-01-01T21:03:18+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
 - Public metrics updated: 2027-01-01T20:25:06Z

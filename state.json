@@ -1,24 +1,24 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-01T20:33:34Z",
+  "generated_at": "2027-01-01T21:03:18Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "cc00cd13b3ffd75909f110c4dce59a6d62070364",
-    "production_ledger_sha256": "cdb077e3a82ff4bda59d15ce41364e2f0c940641fd9bb2363a4ac467bc508128",
+    "ledger_parent_commit": "f201bea59bd7a36ec9de46cfdb454644d0097b2a",
+    "production_ledger_sha256": "42aa4500912dd3f3be41c5cd8e87b18eec8f3c1d0e093982fb1ab4bed778bc4f",
     "publish_ledger_sha256": "89f6f9c930f07605763c67983d14e4a3956016c9bd0485a32b17d1f888cbb2f2"
   },
   "counts": {
     "BLOCKED": 10,
     "DELIVERED": 30,
-    "PLANNED": 20,
-    "PRODUCED": 3,
+    "PLANNED": 19,
+    "PRODUCED": 4,
     "PUBLISHED": 197,
     "RETIRED": 8,
     "SCHEDULED": 12
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 8,
-    "DAAS-FACTS": 9,
+    "DAAS-FACTS": 10,
     "DAAS-FINANCE": 7,
     "DAAS-LUXURY": 5,
     "MONEY-SYSTEMS": 9,
@@ -169,7 +169,8 @@
     "R-20270101-002",
     "R-20270101-003",
     "R-20270101-004",
-    "R-20270101-808"
+    "R-20270101-808",
+    "R-20270101-821"
   ],
   "items": [
     {
@@ -1520,8 +1521,11 @@
     {
       "content_id": "FAC-20270101-002",
       "channel_key": "DAAS-FACTS",
-      "stage": "PLANNED",
-      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+      "stage": "PRODUCED",
+      "run_id": "53199020868",
+      "media_sha256": "32ace12a2ddbbda6078d174edee0f8b89b1cea000548dc2ea0915e772bdacf5a",
+      "produced_at": "2027-01-01T21:03:18+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
     },
     {
       "content_id": "FAC-20270101-003",
