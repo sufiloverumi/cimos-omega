@@ -1,7 +1,9 @@
 # OMEGA ONE operations report
-Generated 2027-01-01T18:21:08Z (deterministic, from omega-ledger). Verified publications to date: **197**.
+Generated 2027-01-01T20:24:59Z (deterministic, from omega-ledger). Verified publications to date: **197**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
+- BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
+- RENDER MINUTES SHORT: about 2790 projected this month, cap 3000 (20 % margin)
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): INTENT_WITHOUT_POST_ID
@@ -11,18 +13,35 @@ Generated 2027-01-01T18:21:08Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
 - EMPTY SLOTS DAAS-FINANCE: 2 free in next 48 h
+- EMPTY SLOTS DAAS-BUSINESS: 4 free in next 48 h
+- EMPTY SLOTS MONEY-SYSTEMS: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
-- LOW SCRIPTS: 0 unrendered scripts left (< 8)
+
+## Health
+| Channel | Health | Safely scheduled 48 h | At risk | Spare (unscheduled) | Blocked | Next publication | Short of 8 |
+|---|---|---|---|---|---|---|---|
+| DAAS-LUXURY | AMBER | 2 | 0 | 5 | 0 | Fri Jan 01 15:00 PT | 0 |
+| DAAS-TECH | AMBER | 2 | 0 | 5 | 0 | Fri Jan 01 18:00 PT | 0 |
+| DAAS-FINANCE | AMBER | 2 | 0 | 6 | 0 | Fri Jan 01 21:00 PT | 0 |
+| DAAS-BUSINESS | RED | 0 | 0 | 4 | 2 | NONE | 4 |
+| MONEY-SYSTEMS | RED | 0 | 0 | 5 | 1 | NONE | 3 |
+| DAAS-FACTS | RED | 0 | 3 | 5 | 3 | Fri Jan 01 13:00 PT | 0 |
+
+RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
+- Usable unpublished: 42; genuine spares: 30; first active channel runs dry: Fri Jan 01 12:24 PT
+- Last 7 days: 32 published (4.6 a day), 7 missed, success 82 %
+- Render minutes: SHORT, 90 of 3000 used (measured Fri Jan 01 06:40 PT), about 2790 projected for the month; counter restarts Sun Jan 31 16:00 PT
+- Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
 
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 34 | 4 | 9 | Mon Jan 04 15:00 PT | 2 | 0 | 2221 |
-| DAAS-TECH | 34 | 3 | 8 | Sun Jan 03 18:00 PT | 2 | 0 | 1023 |
-| DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 0 | 1679 |
+| DAAS-LUXURY | 34 | 4 | 9 | Mon Jan 04 15:00 PT | 2 | 3 | 2221 |
+| DAAS-TECH | 34 | 3 | 8 | Sun Jan 03 18:00 PT | 2 | 3 | 1023 |
+| DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 3 | 1679 |
 | DAAS-BUSINESS | 32 | 0 | 4 | NONE | 4 | 4 | 498 |
-| MONEY-SYSTEMS | 34 | 0 | 5 | NONE | 4 | 2 | 208 |
-| DAAS-FACTS | 32 | 3 | 8 | Sun Jan 03 13:30 PT | 2 | 0 | 2982 |
+| MONEY-SYSTEMS | 34 | 0 | 5 | NONE | 4 | 3 | 208 |
+| DAAS-FACTS | 32 | 3 | 8 | Sun Jan 03 13:30 PT | 2 | 3 | 2982 |
 
 ## Published in the last 24 h
 - Thu Dec 31 15:00 PT DAAS-LUXURY LUX-20261222-004: https://www.youtube.com/watch?v=sa8N9P8sOY4
