@@ -1475,6 +1475,13 @@
       "released": true,
       "run_id": "53172564001"
     },
+    "MON-20270101-003": {
+      "at": "2027-01-01T23:37:28Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "53217122063"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -12081,6 +12088,30 @@
       "stage": "DELIVERED",
       "title": "Eggs $2.86 to $2.30: Why Your Grocery Bill Still Rose",
       "verified_sha256": "bc3e31231a9a1ae9146634323e280d76c3faafc994c345ff3027abeb651a97d6"
+    },
+    "MON-20270101-003": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 8dd8ba1782b784a48a46928312bdc4447d78bfec16ba4a62558e9a8f82e380b8",
+      "approved_at": "2027-01-01T23:37:22.126748+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "5dfd9b22d4b8b906e032cb4460aadfb8a5a9c026c0d7654d5a3616d209edbbdb",
+      "bytes": 11113377,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "53217122063",
+      "delivered_at": "2027-01-01T23:37:28Z",
+      "description": "Coffee prices: BLS average ground coffee was $6.32 a pound in 2024 and $9.33 in November 2026, about $3 more; the 2025 average was $8.18 (+29.4%), and November 2026 was only 0.8% above a year earlier, so the price has held. Education only, not financial advice. Sources: US Inflation Calculator (BLS series); FRED; BLS Average Retail Food and Energy Prices. Question for you: has your coffee habit changed since prices rose?\n\n#TheMoneySystems #CoffeePrices #Budget #Shorts",
+      "duration_s": 58.6,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20270101-003/5dfd9b22d4b8/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20270101-003/5dfd9b22d4b8/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-53217122063",
+      "stage": "DELIVERED",
+      "title": "Coffee Prices: $6.32 in 2024, $9.33 Now",
+      "verified_sha256": "5dfd9b22d4b8b906e032cb4460aadfb8a5a9c026c0d7654d5a3616d209edbbdb"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
