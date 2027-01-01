@@ -1,0 +1,169 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 5,
+      "title": "Watch Seconds Hand: It Ticks 8 Times a Second",
+      "title_candidates": [
+        "Watch Seconds Hand: It Ticks 8 Times a Second",
+        "Watch Seconds Hand: Quartz Ticks Once, This Ticks 8",
+        "Mechanical Watch Sweep Is a Trick: 8 Ticks a Second"
+      ],
+      "script": "Your watch's sweeping seconds hand ticks 8 times a second; it only looks smooth. Most modern watch movements beat at 28,800 vibrations an hour. Bob's Watches does the math: 28,800 divided by 3,600 seconds is 8 beats a second, or 4 hertz. Fratello calls the sweep a visual trick: your eye blends those tiny jumps. A typical quartz watch pulses once a second, so its hand visibly jumps. High-beat movements, like the Zenith El Primero, run at 36,000 an hour, which Fratello puts at 10 ticks a second. The 1916 Company says faster beats are harder to disturb by shocks or position, but tend to bring more wear and a lower power reserve. So faster isn't automatically better. Look closely at your own watch's seconds hand. Follow DAAS Luxury for the numbers ticking inside fine watches.",
+      "scenes": [
+        {
+          "text": "Ticks 8 times a second",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "8",
+            "label": "ticks per second, mechanical watch"
+          }
+        },
+        {
+          "text": "28,800 per hour",
+          "visual_intent": "the rate",
+          "visual": {
+            "kind": "number",
+            "value": "28,800",
+            "label": "vibrations per hour, most modern movements"
+          }
+        },
+        {
+          "text": "28,800 ÷ 3,600 = 8",
+          "visual_intent": "the math",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "28,800 per hour",
+              "÷ 3,600 seconds",
+              "8 per second = 4 Hz"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "The sweep is a trick",
+          "visual_intent": "the illusion",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "What you see",
+              "points": [
+                "One smooth glide"
+              ]
+            },
+            "right": {
+              "title": "What happens",
+              "points": [
+                "8 tiny jumps"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Quartz: once a second",
+          "visual_intent": "the contrast",
+          "visual": {
+            "kind": "bars",
+            "title": "Ticks per second",
+            "items": [
+              [
+                "Quartz",
+                1
+              ],
+              [
+                "28,800",
+                8
+              ],
+              [
+                "36,000",
+                10
+              ]
+            ],
+            "unit": "",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "High beat: 36,000",
+          "visual_intent": "high beat",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Zenith El Primero",
+              "10 ticks a second"
+            ]
+          }
+        },
+        {
+          "text": "Faster isn't always better",
+          "visual_intent": "the trade-off",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Higher beat",
+              "points": [
+                "Harder to disturb"
+              ]
+            },
+            "right": {
+              "title": "The cost",
+              "points": [
+                "More wear, less reserve"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bobswatches.com/rolex-blog/editorial/do-rolex-watches-tick.html",
+          "title": "Bob's Watches: Do Rolex watches tick?",
+          "supports": "Modified 2026-01-05. Rolex mechanical movements tick at 8 times per second, creating the illusion of a smooth sweeping motion: 28,800 BPH divided by 3,600 seconds per hour = 8 beats per second = 4 Hz. A quartz watch sends pulses to the motor once per second, so the seconds hand jumps forward. Rolex calibers 3135 and 3235 operate at 28,800 BPH.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://fratellowatches.com/you-asked-us-which-watches-sweep",
+          "title": "Fratello: You asked us which watches sweep",
+          "supports": "May 8, 2020. A sweep is a visual trick: the eye perceives the seconds hand to be continuously moving, but it is not. 36,000vph equates to 10 ticks per second (28,800vph works out as eight ticks per second). Generally speaking, mechanical watches sweep and quartz timepieces tick.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.the1916company.com/blog/what-high-beat-means-in-watchmaking-and-some-modern-favorites.html",
+          "title": "The 1916 Company: What high beat means in watchmaking",
+          "supports": "June 1, 2026. Almost all modern watches have a rate of 28,800 vph, 8 ticks per second, 4Hz; some manufacturers make watches at 36,000 vph (5Hz), such as the Zenith El Primero (1969) and Grand Seiko Hi-Beat. A higher frequency means the rate is not as easily disturbed by position, temperature or shocks; high-beat movements tend to produce more wear and a lower power reserve.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "watch seconds hand sweep",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Watches",
+        "#Horology",
+        "#Shorts"
+      ],
+      "tags": [
+        "watch beat rate",
+        "28800 vph",
+        "why watch hands sweep",
+        "mechanical vs quartz watch",
+        "watch frequency",
+        "high beat watch",
+        "Zenith El Primero"
+      ],
+      "description": "Watch seconds hand sweep: most modern mechanical watches beat at 28,800 vibrations an hour, 8 ticks a second (4 Hz), so the hand only looks smooth; quartz watches jump once a second, and high-beat movements like the Zenith El Primero tick 10 times a second at 36,000. Faster beats resist shocks better but bring more wear and less power reserve. Sources: Bob's Watches; Fratello; The 1916 Company. Question for you: can you count the ticks on your own watch?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Luxury format: how a watch measure works (watch power reserve, 685 views). Never covered (checked all batch-*/jobs; jewels, power reserve, COSC and water resistance are different measures). Gap: most clips say 'mechanical watches sweep' without the 8-ticks arithmetic and the wear trade-off.",
+      "hypothesis": "A surprising watch number the viewer can check on their wrist repeats Luxury's best format."
+    }
+  ]
+}

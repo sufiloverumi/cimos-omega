@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270101-005",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "IRS Mileage Rate 2027: 76.5 Cents, Up From 72.5",
+  "title_candidates": [
+    "IRS Mileage Rate 2027: 76.5 Cents, Up From 72.5",
+    "Mileage Rate 2027: Each Business Mile Is Worth 76.5 Cents",
+    "IRS Mileage Rate 2027: 36 Cents of It Is Depreciation"
+  ],
+  "description": "IRS mileage rate 2027: business miles are deductible at 76.5 cents from January 1 (Notice 2027-2), up from 72.5 cents in early 2026 and 76 cents from July 2026; 36 cents of it is depreciation. You can deduct real car expenses instead, but for a car you own the standard rate must be used in its first business year to keep the choice later. Sources: IRS IR-2026-155; KPMG; IRS IR-2025-128. Question for you: do you track business miles with an app or a paper log?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#TaxTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "IRS mileage rate 2027",
+    "standard mileage rate 2027",
+    "76.5 cents per mile",
+    "business mileage deduction",
+    "Notice 2027-2",
+    "mileage vs actual expenses",
+    "small business taxes 2027"
+  ],
+  "script": "Every business mile you drive in 2027 can be deducted at 76.5 cents. That's the IRS standard mileage rate from January 1, set in Notice 2027-2. It rose in steps: 72.5 cents at the start of 2026, 76 cents from July, and now 76.5. KPMG notes that 36 cents of each mile counts as depreciation. The IRS bases the rate on a yearly study of the fixed and variable costs of running a car, and it applies to electric, hybrid, gas and diesel vehicles. You can deduct your real car expenses instead. But if you own the car, the IRS says you must use the standard rate in its first business year to keep that choice in later years. Log each trip's date, miles and purpose. Follow DAAS Business for the small-firm numbers the IRS resets every January.",
+  "scenes": [
+    {
+      "text": "76.5¢ per business mile",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "76.5¢",
+        "label": "IRS business mileage rate, 2027"
+      }
+    },
+    {
+      "text": "72.5¢ → 76¢ → 76.5¢",
+      "visual_intent": "the steps",
+      "visual": {
+        "kind": "bars",
+        "title": "Business rate, cents per mile",
+        "items": [
+          [
+            "Jan 2026",
+            72.5
+          ],
+          [
+            "Jul 2026",
+            76
+          ],
+          [
+            "2027",
+            76.5
+          ]
+        ],
+        "unit": "¢",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "36¢ is depreciation",
+      "visual_intent": "the depreciation part",
+      "visual": {
+        "kind": "number",
+        "value": "36¢",
+        "label": "of each 76.5¢ mile is depreciation (KPMG)"
+      }
+    },
+    {
+      "text": "Fixed + variable costs",
+      "visual_intent": "how it is set",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Annual IRS study",
+          "Fixed and variable car costs",
+          "One rate per mile"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Electric, hybrid, gas, diesel",
+      "visual_intent": "which cars",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Electric",
+          "Hybrid",
+          "Gas",
+          "Diesel"
+        ]
+      }
+    },
+    {
+      "text": "First year decides",
+      "visual_intent": "the catch",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Year one: standard rate",
+          "points": [
+            "Keeps both options later"
+          ]
+        },
+        "right": {
+          "title": "Year one: actual costs",
+          "points": [
+            "Standard rate lost for an owned car"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Log date, miles, purpose",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Date",
+          "Miles",
+          "Business purpose"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027",
+      "title": "IRS IR-2026-155: IRS sets an increase in the business standard mileage rate to 76.5 cents per mile for 2027",
+      "supports": "Dec. 28, 2026. Beginning Jan. 1, 2027, the standard mileage rate for business use is 76.5 cents per mile, up .5 cents from July 2026 (the rate was 72.5 cents for January to June 2026 and 76 cents from July 1, 2026). Medical and moving 22.5 cents; charitable 14 cents. Notice 2027-2. The business rate is based on an annual study of the fixed and variable costs of operating an automobile. The rates apply to electric, hybrid, gasoline and diesel vehicles. Taxpayers may instead choose to calculate the actual costs of using their vehicle. Taxpayers using the standard mileage rate for a vehicle they own must use the rate in the first year the automobile is available for business use; they can choose the standard mileage rate or actual expenses in later years.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://kpmg.com/us/en/taxnewsflash/news/2026/12/tnf-notice-2027-2-standard-mileage-rates-for-2027.html",
+      "title": "KPMG: Notice 2027-2: Standard mileage rates for 2027",
+      "supports": "December 28, 2026. Business rate 76.5 cents per mile, up four cents from 2026 (72.5 cents). 36 cents of the 76.5 cents per mile rate in 2027 is attributable to depreciation (up from 35 cents per mile for 2026). Medical and moving 22.5 cents; charitable 14 cents, unchanged.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents",
+      "title": "IRS IR-2025-128: IRS sets 2026 business standard mileage rate at 72.5 cents per mile",
+      "supports": "Dec. 29, 2025 (historical content). Beginning Jan. 1, 2026, the business standard mileage rate is 72.5 cents per mile, up 2.5 cents from 2025. Taxpayers may instead choose to calculate the actual costs of using their vehicle.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "IRS mileage rate 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch65-biz-20270101-005",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 65, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: a per-mile deduction instead of a benefit limit. Seasonal: effective January 1, 2027, announced December 28. Earlier 'IRS Mileage Rate 2026' covered the choice of method; this covers the new 2027 number, its mid-2026 step and the depreciation share. Gap: most clips give the rate alone, without the July 2026 step or the first-year rule.",
+    "hook": "Every business mile you drive in 2027 can be deducted at 76.5 cents.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '76.5¢ per business mile'",
+    "cta": "Follow DAAS Business for the small-firm numbers the IRS resets every January.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A brand-new January number with a deduction stake draws searchers checking the rate this week.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

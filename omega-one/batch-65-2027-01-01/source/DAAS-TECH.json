@@ -1,0 +1,159 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 5,
+      "title": "iPhone 24MP vs 48MP: Turn On Resolution Control",
+      "title_candidates": [
+        "iPhone 15 Camera Is 48MP, Photos Are 24MP",
+        "48MP iPhone Photos: The Hidden Setting to Turn On",
+        "iPhone 24MP vs 48MP: Turn On Resolution Control"
+      ],
+      "script": "Your iPhone 15 saves 24-megapixel photos from a 48-megapixel camera, by default. DPReview and Popular Science confirm that default. The reason is pixel binning: the sensor groups nearby pixels to act like one larger pixel, which captures more light. It also keeps files small: Apple estimates about 10 megabytes per 48MP JPEG. To get full resolution, open Settings, Camera, Formats, and turn on Resolution Control, or ProRAW and Resolution Control on Pro models. Then tap Max in the Camera app. DPReview adds that 48MP works only on the 1x main camera, and Night mode, macro and flash lower the resolution. In TechRadar's sunny test, 48MP gave no real benefit over 12MP. So the 24MP default is a choice, not a smaller camera. Follow DAAS Tech for the phone specs that look wrong on paper.",
+      "scenes": [
+        {
+          "text": "48MP camera, 24MP photos",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Camera sensor",
+              "points": [
+                "48MP"
+              ]
+            },
+            "right": {
+              "title": "Default photo",
+              "points": [
+                "24MP"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Pixel binning",
+          "visual_intent": "the reason",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Nearby pixels",
+              "Grouped as one",
+              "More light"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "48MP JPEG ≈ 10MB",
+          "visual_intent": "file size",
+          "visual": {
+            "kind": "number",
+            "value": "≈10MB",
+            "label": "one 48MP JPEG (Apple menu estimate)"
+          }
+        },
+        {
+          "text": "Settings › Camera › Formats",
+          "visual_intent": "how to switch",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Settings",
+              "Camera",
+              "Formats",
+              "Resolution Control"
+            ]
+          }
+        },
+        {
+          "text": "Tap Max",
+          "visual_intent": "in the app",
+          "visual": {
+            "kind": "number",
+            "value": "Max",
+            "label": "tap it in the Camera app"
+          }
+        },
+        {
+          "text": "Only at 1x",
+          "visual_intent": "the limits",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "1x main camera only",
+              "Not Night mode",
+              "Not macro or flash"
+            ]
+          }
+        },
+        {
+          "text": "24MP: a choice",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Default",
+              "points": [
+                "24MP by design"
+              ]
+            },
+            "right": {
+              "title": "Max",
+              "points": [
+                "48MP when you need it"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dpreview.com/articles/1933877365/iphone-15-camera-tricks-and-tips/",
+          "title": "DPReview: The best camera settings for iPhone 15 and iPhone 15 Pro",
+          "supports": "January 29, 2024. The iPhone 15 and 15 Pro have a 48MP main sensor, and the default resolution is set to 24MP. Pixel binning groups sets of nearby pixels to act like a single, larger pixel. iPhone 15: Settings > Camera > Formats > Resolution Control; Pro: ProRAW & Resolution Control; then tap the HEIF Max control in the Camera app. 48MP is available only at the 1x main camera; resolution is reduced whenever Night mode, Macro mode or the flash is enabled.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.popsci.com/diy/iphone-15-camera-48mp",
+          "title": "Popular Science: How to unlock the hidden, more powerful camera on the iPhone 15",
+          "supports": "October 20, 2023. Default settings only allow the iPhone 15 to take 24MP snaps. Pixel binning combines multiple pixels to capture more light, and it keeps file size down; Apple's menu estimates about 10MB for a 48MP JPEG and 75MB for a 48MP ProRAW.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.techradar.com/phones/i-tested-the-best-iphone-and-galaxy-cameras-and-more-heres-why-200mp-is-overkill-and-which-setting-id-recommend-instead",
+          "title": "TechRadar: I tested the best iPhone and Galaxy cameras: why 200MP is overkill",
+          "supports": "Updated 20 June 2025. In a bright, sunny-day test, the iPhone 16 Pro Max 48MP photo offered no real benefit over the 12MP shots; one 48MP ProRAW file was 65MB, the same shot at 12MP only 5MB.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "iPhone 24MP vs 48MP",
+      "hashtags": [
+        "#DAASTech",
+        "#iPhone",
+        "#TechTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "iPhone 48MP camera",
+        "iPhone 24MP default",
+        "iPhone resolution control",
+        "48MP iPhone photos",
+        "pixel binning",
+        "iPhone 15 camera settings",
+        "ProRAW"
+      ],
+      "description": "iPhone 24MP vs 48MP: the iPhone 15 line saves 24MP photos by default because pixel binning groups pixels to gather more light and keeps files smaller (about 10MB for a 48MP JPEG). Turn on Resolution Control in Settings > Camera > Formats, then tap Max; 48MP works only on the 1x camera. Sources: DPReview; Popular Science; TechRadar. Question for you: what resolution are your iPhone photos saved at right now?",
+      "factors": [
+        80,
+        76,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Tech format: why a device number looks wrong (best: storage sizes, 214 views). Never covered (checked all batch-*/jobs). Seasonal: new phones from the holidays. Gap: most clips give the toggle but not why 24MP is the default or the 1x-only limit.",
+      "hypothesis": "A 'spec says 48, photo says 24' contrast repeats the storage-size winner's pattern."
+    }
+  ]
+}

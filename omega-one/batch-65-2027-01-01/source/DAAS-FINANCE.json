@@ -1,0 +1,175 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 5,
+      "title": "EITC 2027: Up to $8,496 for Families With 3 Kids",
+      "title_candidates": [
+        "EITC 2027: Up to $8,496 for Families With 3 Kids",
+        "Earned Income Credit 2027: $8,496, Up From $8,231",
+        "EITC 2027 Amounts: $685, $4,573, $7,552 or $8,496",
+        "Earned Income Tax Credit 2027: What Each Family Size Gets"
+      ],
+      "script": "Working families with three or more children can get an earned income tax credit of up to $8,496 for 2027. That's up from $8,231 for 2026, according to the IRS inflation release. Kiplinger's 2027 table lists $685 with no children, and higher amounts for one or two. The credit is for people who work and have earned income, and it phases out as income rises, at levels set by filing status and number of children. These 2027 amounts apply to tax returns filed in 2028, not this spring. This is education, not advice. Before you plan, check the IRS table for your family size and filing status. So the top credit is $8,496, for a family with three or more kids. Follow DAAS Finance for the family credits that reset every year.",
+      "scenes": [
+        {
+          "text": "EITC 2027: up to $8,496",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$8,496",
+            "label": "maximum EITC, 3+ children, tax year 2027"
+          }
+        },
+        {
+          "text": "$8,231 → $8,496",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$8,231"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$8,496"
+              ]
+            }
+          }
+        },
+        {
+          "text": "By family size",
+          "visual_intent": "the table",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 maximum EITC, $",
+            "items": [
+              [
+                "No children",
+                685
+              ],
+              [
+                "1 child",
+                4573
+              ],
+              [
+                "2 children",
+                7552
+              ],
+              [
+                "3+ children",
+                8496
+              ]
+            ],
+            "unit": "$",
+            "highlight": 3
+          }
+        },
+        {
+          "text": "Must have earned income",
+          "visual_intent": "who qualifies",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Work",
+              "Earned income",
+              "Income under the limit"
+            ]
+          }
+        },
+        {
+          "text": "Phases out as income rises",
+          "visual_intent": "the phase-out",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Income rises",
+              "Credit shrinks",
+              "Limit by filing status and children"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Returns filed in 2028",
+          "visual_intent": "the timing",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "This spring",
+              "points": [
+                "2026 amounts"
+              ]
+            },
+            "right": {
+              "title": "2028 returns",
+              "points": [
+                "2027 amounts"
+              ]
+            }
+          }
+        },
+        {
+          "text": "$8,496 for 3+ kids",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "$8,496",
+            "label": "top 2027 EITC, three or more children"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+          "title": "IRS IR-2026-133: IRS releases tax inflation adjustments for tax year 2027",
+          "supports": "Nov. 5, 2026 (Rev. Proc. 2026-35). The maximum Earned Income Tax Credit amount is $8,496 for qualifying taxpayers who have three or more qualifying children, up from $8,231 for tax year 2026. Rev. Proc. 2026-35 contains a table with the maximum EITC amount for other categories, income thresholds and phase-outs. The 2027 adjustments generally apply to tax returns filed in 2028.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/inflation-adjusted-tax-items-by-tax-year",
+          "title": "IRS: Inflation-adjusted tax items by tax year",
+          "supports": "The 2027 entry links IR-2026-133, the tax year 2027 inflation adjustments release. Last reviewed 03-Dec-2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/earned-income-tax-credit",
+          "title": "Kiplinger: Earned Income Tax Credit (EITC) 2026-2027: How Much Will You Get?",
+          "supports": "Updated 13 November 2026. Tax year 2027 maximum credit: no children $685, one child $4,573, two children $7,552, three or more children $8,496 (all other filers). 2026: $664, $4,427, $7,316, $8,231. You must work and have earned income; the credit phases out as income rises, with phase-out amounts that depend on filing status and number of children.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "EITC 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#EITC",
+        "#TaxTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "EITC 2027",
+        "earned income tax credit 2027",
+        "$8,496 EITC",
+        "EITC maximum 2027",
+        "earned income credit table",
+        "family tax credits 2027",
+        "Rev. Proc. 2026-35"
+      ],
+      "description": "EITC 2027: the maximum earned income tax credit is $8,496 for families with three or more qualifying children, up from $8,231 for 2026 (IRS IR-2026-133). Kiplinger lists $685 with no children, $4,573 with one and $7,552 with two. The credit phases out as income rises and applies to returns filed in 2028. Education only, not investment or tax advice. Sources: IRS; Kiplinger. Question for you: did you know the EITC can be claimed with no children?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Finance format: a new-year official limit with the number in the title ('How Much Can You Gift in 2026? $19,000', 993 views). Never covered (checked all batch-*/jobs). Seasonal: 2027 figures set for the new year; EITC Awareness season. Gap: most clips give one figure; this gives all four family sizes with the IRS top figure.",
+      "hypothesis": "A family credit with the dollar figure in the title repeats Finance's best format."
+    }
+  ]
+}
