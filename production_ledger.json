@@ -1600,6 +1600,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "51754755373"
+    },
+    "TEC-20261223-004": {
+      "at": "2027-01-01T14:28:52Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "53151379902"
     }
   },
   "ops_requests": {
@@ -12080,6 +12087,30 @@
       "stage": "DELIVERED",
       "title": "Never Delete Photos Before an iPhone Trade-In",
       "verified_sha256": "99a05ec9f1d109cda2714fda4c03bac144670adda2010a223e167ec13271a2f1"
+    },
+    "TEC-20261223-004": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 47c2d4fcb496a66f9b0b9c6d42d403a3c8aff00d11ea12de4ad26d8aa55c02c7",
+      "approved_at": "2027-01-01T14:28:45.248187+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "5352705c68be29c6154a4d2778699b41208d90a33b53709e11456d527cd83df6",
+      "bytes": 10781101,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "53151379902",
+      "delivered_at": "2027-01-01T14:28:52Z",
+      "description": "eSIM explained: every iPhone 14 sold in the US has no SIM card tray (announced September 7, 2022). An eSIM is soldered into the device (eUICC), and your carrier's profile arrives over the air through GSMA remote SIM provisioning; you can add a plan by scanning your carrier's QR code. Unwrapping a new phone this week? Sources: MacRumors (2022); STMicroelectronics ST4SIM; GSMA. Question for you: have you switched to an eSIM yet, or do you still use a SIM card?\n\n#DAASTech #eSIM #iPhone #Shorts",
+      "duration_s": 56.73,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261223-004/5352705c68be/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261223-004/5352705c68be/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-53151379902",
+      "stage": "DELIVERED",
+      "title": "eSIM Explained: Why the US iPhone 14 Has No SIM Tray",
+      "verified_sha256": "5352705c68be29c6154a4d2778699b41208d90a33b53709e11456d527cd83df6"
     }
   },
   "requests": {
