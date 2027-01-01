@@ -1656,6 +1656,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "53151379902"
+    },
+    "TEC-20261225-001": {
+      "at": "2027-01-01T14:32:49Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "53151379902"
     }
   },
   "ops_requests": {
@@ -12328,6 +12335,30 @@
       "stage": "DELIVERED",
       "title": "NIST Password Rules: Never Force a Scheduled Change",
       "verified_sha256": "853e163a838c07bebbd5e4d89a9f4f1536d2027d18a5d6c466402a448fe3e074"
+    },
+    "TEC-20261225-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 47c2d4fcb496a66f9b0b9c6d42d403a3c8aff00d11ea12de4ad26d8aa55c02c7",
+      "approved_at": "2027-01-01T14:32:42.349755+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "3052a25f3fcb2146fe9d19f68c872ddef0617c32ecaf1dc7f5e78943f32d2e7f",
+      "bytes": 10616214,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "53151379902",
+      "delivered_at": "2027-01-01T14:32:49Z",
+      "description": "Robot toy app tracked kids' location, the FTC alleges: Apitor's app for its programmable robot toys (ages 6-14) required Android users to enable location sharing, and a third-party kit called JPush could collect that location data and use it for any purpose, including advertising, without notifying parents or getting consent as COPPA requires for children under 13. The court order carries a $500,000 penalty, suspended for inability to pay, and requires deleting the data unless parents consent. Apitor did not admit or deny the allegations. Sources: FTC (Sept. 3, 2025); U.S. Department of Justice (Sept. 30, 2025); CyberScoop. Question for you: do you check what a kid's toy app asks permission for?\n\n#DAASTech #KidsPrivacy #SmartToys #Shorts",
+      "duration_s": 55.71,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261225-001/3052a25f3fcb/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261225-001/3052a25f3fcb/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-53151379902",
+      "stage": "DELIVERED",
+      "title": "Robot Toy App Penalty: Kids' Location Shared, FTC Says",
+      "verified_sha256": "3052a25f3fcb2146fe9d19f68c872ddef0617c32ecaf1dc7f5e78943f32d2e7f"
     }
   },
   "requests": {
