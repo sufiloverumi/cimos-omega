@@ -1670,6 +1670,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "53151379902"
+    },
+    "TEC-20261227-001": {
+      "at": "2027-01-01T14:33:42Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "53151379902"
     }
   },
   "ops_requests": {
@@ -12390,6 +12397,30 @@
       "stage": "DELIVERED",
       "title": "Robot Toy App Penalty: Kids' Location Shared, FTC Says",
       "verified_sha256": "3052a25f3fcb2146fe9d19f68c872ddef0617c32ecaf1dc7f5e78943f32d2e7f"
+    },
+    "TEC-20261227-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 47c2d4fcb496a66f9b0b9c6d42d403a3c8aff00d11ea12de4ad26d8aa55c02c7",
+      "approved_at": "2027-01-01T14:33:34.699727+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "010d5d7eb2f680ea14bc053f2e27e7e6ae222d2cdc18b340312dd8795dc695a4",
+      "bytes": 11344927,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "53151379902",
+      "delivered_at": "2027-01-01T14:33:42Z",
+      "description": "1TB drive shows 931GB? Nothing is missing. Storage makers count in decimal (1 GB = 1 billion bytes, 1 TB = 1 trillion bytes), while some apps and operating systems count in binary, where one gigabyte is 1,073,741,824 bytes. 1 trillion bytes divided by that binary gigabyte is about 931. The IEC named the binary unit the gibibyte (GiB) in December 1998. Formatting and the operating system also use some space. Sources: Apple Support; NIST (prefixes for binary multiples); Kingston Technology support FAQ. Question for you: what number did your new drive or phone show?\n\n#DAASTech #Storage #Gibibyte #Shorts",
+      "duration_s": 57.12,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261227-001/010d5d7eb2f6/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261227-001/010d5d7eb2f6/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-53151379902",
+      "stage": "DELIVERED",
+      "title": "Why Does a 1TB Drive Show Only 931GB?",
+      "verified_sha256": "010d5d7eb2f680ea14bc053f2e27e7e6ae222d2cdc18b340312dd8795dc695a4"
     }
   },
   "requests": {
