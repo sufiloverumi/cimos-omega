@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20270101-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Wolf Moon 2027: The Year's Closest Full Moon Is January 22",
+  "title_candidates": [
+    "Wolf Moon 2027: The Year's Closest Full Moon Is January 22",
+    "January 22 Wolf Supermoon: Closest Full Moon of 2027",
+    "Wolf Moon 2027: 357,644 km Away, 15% Brighter",
+    "The Closest Full Moon of 2027 Arrives January 22"
+  ],
+  "description": "Wolf Moon 2027: the January 22 full Moon is the closest of the year, about 357,644 km (222,229 miles) from Earth's center, and the first of two full supermoons (the second is February 20). Full at 12:17 UTC (4:17 a.m. PT, 7:17 a.m. ET), in Cancer, about 7% larger and 15% brighter than an average full Moon (Star Walk). Sources: Star Walk; EarthSky. Question for you: will you see it before sunrise or after moonrise?",
+  "hashtags": [
+    "#DAASFacts",
+    "#WolfMoon",
+    "#Supermoon",
+    "#Shorts"
+  ],
+  "tags": [
+    "wolf moon 2027",
+    "January full moon 2027",
+    "supermoon January 22",
+    "closest full moon 2027",
+    "supermoon 2027",
+    "full moon tonight",
+    "night sky January"
+  ],
+  "script": "On January 22, the Wolf Moon becomes the closest full Moon of 2027, about 357,644 kilometers from Earth's center. That makes it a supermoon. Star Walk says it looks about 7 percent larger and 15 percent brighter than an average full Moon. The exact full phase comes at 12:17 UTC. That's 4:17 in the morning Pacific time, or 7:17 Eastern. It sits in the constellation Cancer. The name Wolf Moon comes from the wolf calls heard on northern winter nights. February 20 brings the second and last full supermoon of the year, a little farther away at 363,306 kilometers. So if you only step out for one full Moon this winter, pick this one. January 22 is the closest full Moon of 2027. Follow DAAS Facts for the sky dates worth setting an alarm for.",
+  "scenes": [
+    {
+      "text": "Jan 22: closest full Moon of 2027",
+      "visual_intent": "hook date",
+      "visual": {
+        "kind": "number",
+        "value": "357,644 km",
+        "label": "Earth's center to the Moon, Jan 22, 2027"
+      }
+    },
+    {
+      "text": "7% larger, 15% brighter",
+      "visual_intent": "the size",
+      "visual": {
+        "kind": "bars",
+        "title": "vs an average full Moon",
+        "items": [
+          [
+            "Larger",
+            7
+          ],
+          [
+            "Brighter",
+            15
+          ]
+        ],
+        "unit": "%",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "12:17 UTC = 4:17 PT, 7:17 ET",
+      "visual_intent": "the time",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "12:17 UTC",
+          "4:17 a.m. Pacific",
+          "7:17 a.m. Eastern"
+        ]
+      }
+    },
+    {
+      "text": "In the constellation Cancer",
+      "visual_intent": "where",
+      "visual": {
+        "kind": "number",
+        "value": "Cancer",
+        "label": "the constellation behind the Moon"
+      }
+    },
+    {
+      "text": "Named for winter wolf calls",
+      "visual_intent": "the name",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Northern winter nights",
+          "Wolf calls",
+          "Wolf Moon"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Supermoons of 2027: Jan 22, Feb 20",
+      "visual_intent": "the pair",
+      "visual": {
+        "kind": "bars",
+        "title": "Full supermoon distance",
+        "items": [
+          [
+            "Jan 22",
+            357644
+          ],
+          [
+            "Feb 20",
+            363306
+          ]
+        ],
+        "unit": "km",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Closest of 2027: January 22",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "Jan 22",
+        "label": "the closest full Moon of 2027"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://starwalk.space/en/news/full-moon-january",
+      "title": "Star Walk: Full Moon in January 2027: Wolf Supermoon",
+      "supports": "The full Moon occurs January 22, at 12:17 UTC (Los Angeles, PST: January 22, 04:17; New York, EST: January 22, 07:17), approximately 357,644 km from Earth's center. It will be the year's closest Full Moon and the first of two full supermoons; January 22 and February 20 are the year's two full supermoons. About 7% larger in diameter and 15% brighter than an average Full Moon. The Moon will be in the constellation Cancer. Traditionally called the Wolf Moon.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://starwalk.space/ay/en/fullmoons2027",
+      "title": "Star Walk: When Is the Next Full Moon? Full Moon Calendar 2027",
+      "supports": "January 22, 2027, 12:17 UTC, Wolf Moon, constellation Cancer, 357,644 km; in 2027 this Full Moon has the year's biggest apparent lunar disk. The Wolf Moon takes its name from the wolf calls heard during northern winter nights. Supermoons in 2027: Jan 22 (357,644 km) and Feb 20 (363,306 km).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://earthsky.org/space/what-is-a-supermoon",
+      "title": "EarthSky: What's a supermoon?",
+      "supports": "Full supermoons starting 2027: Jan 22: 222,229 miles (357,644 kilometers); Feb 20: 225,747 miles (363,306 kilometers). The average Moon distance is 238,900 miles (384,472 km).",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "wolf moon 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-fac-20270101-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "PROVEN Facts format: a dated sky event (Geminid peak night 854 views). Queued in GROWTH_MODE section 7 (2026-12-29) and research/LATEST.md. Differs from FAC-20261222-001 (what a supermoon is, the Dec 23 Moon): this is the January 22 event with its date, times and the February pair. Gap: most clips call it 'the only supermoon'; the sources show two.",
+    "hook": "On January 22, the Wolf Moon becomes the closest full Moon of 2027, about 357,644 kilometers from Earth's center.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Jan 22: closest full Moon of 2027'",
+    "cta": "Follow DAAS Facts for the sky dates worth setting an alarm for.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dated sky event three weeks out gets search traffic through January 22.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

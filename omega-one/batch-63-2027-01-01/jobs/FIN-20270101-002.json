@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20270101-002",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Social Security Earnings Limit 2027: $25,560 Before Cuts",
+  "title_candidates": [
+    "Social Security Earnings Limit 2027: $25,560 Before Cuts",
+    "Social Security Earnings Test 2027: $1 Withheld per $2",
+    "Earnings Limit 2027: $25,560, or $67,920 the Year You Hit FRA"
+  ],
+  "description": "Social Security earnings limit 2027: if you claim before full retirement age and work, $1 of benefits is withheld for every $2 earned over $25,560 (up from $24,480). In the year you reach full retirement age the limit is $67,920, with $1 withheld per $3 over it; the test stops in the month you reach that age. Wages and net self-employment income count; withheld benefits raise your monthly benefit later. Education only, not investment advice. Sources: SSA Office of the Chief Actuary (rtea, rtdet); Moneywise; SuperMoney. Question for you: are you planning to work while claiming early?",
+  "hashtags": [
+    "#DAASFinance",
+    "#SocialSecurity",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "Social Security earnings limit 2027",
+    "earnings test 2027",
+    "$25,560 earnings limit",
+    "working while collecting Social Security",
+    "retirement earnings test",
+    "full retirement age",
+    "Social Security 2027"
+  ],
+  "script": "Claim Social Security early and keep working, and earnings over $25,560 can cost you benefits in 2027. That's the Social Security Administration's 2027 limit. Above it, $1 of benefits is withheld for every $2 you earn. Earn $32,000 and about $3,220 is held back. In the year you reach full retirement age, the limit jumps to $67,920, and only $1 is withheld for every $3 over it. From the month you reach that age, the test stops. Wages and net self-employment income count. Pensions, investment income and IRA withdrawals don't. And withheld benefits aren't lost: your monthly benefit is raised later to account for them. This is education, not advice. Check your expected 2027 pay against the limit before you claim. Follow DAAS Finance for the Social Security numbers that change every year.",
+  "scenes": [
+    {
+      "text": "Earn over $25,560? Benefits withheld",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$25,560",
+        "label": "2027 earnings limit before full retirement age"
+      }
+    },
+    {
+      "text": "$24,480 → $25,560",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$24,480"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$25,560"
+          ]
+        }
+      }
+    },
+    {
+      "text": "$1 withheld per $2 over",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Earn over $25,560",
+          "$1 withheld per $2",
+          "Benefit reduced"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Earn $32,000: $3,220 withheld",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "number",
+        "value": "$3,220",
+        "label": "withheld on $32,000 of 2027 earnings"
+      }
+    },
+    {
+      "text": "FRA year: $67,920, $1 per $3",
+      "visual_intent": "the higher limit",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 earnings limits",
+        "items": [
+          [
+            "Before FRA",
+            25560
+          ],
+          [
+            "FRA year",
+            67920
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "What counts, what doesn't",
+      "visual_intent": "earnings",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Counts",
+          "points": [
+            "Wages, net self-employment"
+          ]
+        },
+        "right": {
+          "title": "Doesn't count",
+          "points": [
+            "Pensions, investments, IRA withdrawals"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Withheld, not lost",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Benefits withheld",
+          "Reach full retirement age",
+          "Monthly benefit raised"
+        ],
+        "loop": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ssa.gov/oact/cola/rtea.html",
+      "title": "SSA Office of the Chief Actuary: Exempt Amounts Under the Earnings Test",
+      "supports": "For people attaining normal retirement age after 2027, the annual exempt amount in 2027 is $25,560; for people attaining it in 2027, $67,920. 2026: $24,480 and $65,160. $1 in benefits is withheld for every $2 of earnings above the lower exempt amount, and $1 for every $3 above the higher exempt amount, which applies only to earnings in months before the month of attaining normal retirement age. Earnings in or after the month you reach normal retirement age do not count. Benefits withheld while you work are not lost: your monthly benefit is increased permanently to account for the months withheld.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.ssa.gov/oact/COLA/rtdet.html",
+      "title": "SSA Office of the Chief Actuary: Determination of Exempt Amounts",
+      "supports": "The annual exempt amount for 2027 is 12 times the monthly amount $2,130, or $25,560. The higher annual exempt amount for 2027 is 12 times the monthly amount $5,660, or $67,920. 2026 monthly exempt amounts: $2,040 and $5,430.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://moneywise.com/retirement/social-security-earnings-test-exempt-amounts-2027",
+      "title": "Moneywise: Social Security will let working retirees under 67 earn $25,560 in 2027",
+      "supports": "For anyone who won't reach full retirement age in 2027 the limit is $25,560; for those reaching it in 2027, $67,920. $1 withheld for every $2 above the limit, and $1 for every $3 above the higher limit. For someone earning $32,000 in 2027, that would mean $3,220 in benefits withheld. Withheld benefits aren't lost; the SSA recalculates the monthly benefit. Published Nov 8, 2026.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.supermoney.com/social-security-earnings-limit-2027",
+      "title": "SuperMoney: Social Security Earnings Limit 2027: $25,560 Explained",
+      "supports": "Under full retirement age all year: $24,480 in 2026, $25,560 in 2027, $1 for every $2 over. Year you reach full retirement age: $65,160 in 2026, $67,920 in 2027, $1 for every $3 over. Wages, bonuses, commissions and net self-employment income count; pensions, 401(k) or IRA withdrawals, interest, dividends, rental income and capital gains do not. The test goes away at full retirement age.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "Social Security earnings limit 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-fin-20270101-002",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "PROVEN Finance format: a new-year official limit with the figure in the title. Never covered (checked all batch-*/jobs; the COLA video FIN-20261208-002 is a different topic). Seasonal: 2027 limits apply from January. Gap: most clips state the limit and skip that withheld benefits are credited back later.",
+    "hook": "Claim Social Security early and keep working, and earnings over $25,560 can cost you benefits in 2027.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Earn over $25,560? Benefits withheld'",
+    "cta": "Follow DAAS Finance for the Social Security numbers that change every year.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 2027 Social Security figure with the stake ('before cuts') performs like Finance's new-year limit winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

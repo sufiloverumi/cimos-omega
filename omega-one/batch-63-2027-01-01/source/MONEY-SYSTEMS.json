@@ -1,0 +1,344 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Medicare Part D Cap 2027: $2,400, Up From $2,100",
+      "title_candidates": [
+        "Medicare Part D Cap 2027: $2,400, Up From $2,100",
+        "Part D Drug Cap 2027 Rises $300 to $2,400",
+        "Medicare Drug Cap: $2,100 Last Year, $2,400 in 2027",
+        "Part D Deductible 2027: $615 Becomes $700"
+      ],
+      "script": "Medicare's Part D drug cap rises from $2,100 to $2,400 in 2027, a $300 jump. Once your out-of-pocket costs for covered drugs reach $2,400, you pay nothing more for covered Part D drugs for the rest of the year. The deductible rises too, from $615 to $700, and $700 is the most a plan's deductible can be. CMS updates both each year by a set annual percentage increase. Drugs not on your plan's list generally don't count toward the cap. If big costs hit in January, the Medicare Prescription Payment Plan can spread them into monthly bills, and joining is voluntary. This is education, not advice. So Medicare's drug cap rises by $300 this year, and the deductible rises with it. Follow The Money Systems for the yearly price changes that hit retirement budgets.",
+      "scenes": [
+        {
+          "text": "Part D cap: $2,100 → $2,400",
+          "visual_intent": "hook two prices",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026 cap",
+              "points": [
+                "$2,100"
+              ]
+            },
+            "right": {
+              "title": "2027 cap",
+              "points": [
+                "$2,400"
+              ]
+            }
+          }
+        },
+        {
+          "text": "After $2,400: $0 for covered drugs",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Covered drug costs add up",
+              "Reach $2,400",
+              "$0 for the rest of the year"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Deductible: $615 → $700",
+          "visual_intent": "the deductible",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026 deductible",
+              "points": [
+                "$615"
+              ]
+            },
+            "right": {
+              "title": "2027 deductible",
+              "points": [
+                "$700"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Set by a yearly increase",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2026 amounts",
+              "Annual percentage increase",
+              "2027 amounts"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Off-list drugs don't count",
+          "visual_intent": "the catch",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Covered drugs count",
+              "Drugs not on the plan list generally don't"
+            ]
+          }
+        },
+        {
+          "text": "Spread costs monthly: optional",
+          "visual_intent": "the tool",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Big January bill",
+              "Payment plan",
+              "Monthly bills"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Drug cap: +$300 in 2027",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Drug cap 2026",
+              "points": [
+                "$2,100"
+              ]
+            },
+            "right": {
+              "title": "Drug cap 2027",
+              "points": [
+                "$2,400"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kiplinger.com/retirement/medicare/changes-coming-to-medicare-in-2027",
+          "title": "Kiplinger: 8 Changes Coming to Medicare in 2027",
+          "supports": "In 2027, the cap on out-of-pocket prescription drug costs is $2,400, a $300 increase over the 2026 limit of $2,100. The maximum Part D deductible for 2027 is $700; the 2026 amount was $615.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.medicaldaily.com/medicare-part-d-2027-cap-deductible-january-costs-481360",
+          "title": "Medical Daily: Medicare Part D Cap Rises to $2,400 in 2027, and Costly Prescriptions Could Hit It in January",
+          "supports": "Beneficiaries will pay up to $2,400 out of pocket for covered prescriptions in 2027, up from $2,100 this year, and then pay nothing more for covered Part D drugs for the rest of the calendar year. The maximum standard deductible rises to $700 from $615. Costs for drugs not on a plan's list generally do not count toward the cap. The Medicare Prescription Payment Plan sends monthly bills that spread out-of-pocket costs across the calendar year; participation is voluntary. Released with the CMS rate announcement.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://business.optum.com/en/support/hcp-resources/medicare-part-d-changes-2027.html",
+          "title": "Optum: Understanding 2027 Medicare Part D Changes",
+          "supports": "The out-of-pocket maximum has increased from $2,100 to $2,400. The deductible has increased from $615 to $700. The Medicare Prescription Payment Plan lets Part D patients spread out-of-pocket medication costs into monthly payments. In the catastrophic stage, patients pay $0 for covered prescriptions for the rest of the year.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.cms.gov/files/document/2027-announcement.pdf",
+          "title": "CMS: Announcement of Calendar Year 2027 Medicare Advantage Capitation Rates and Part C and Part D Payment Policies (April 6, 2026)",
+          "supports": "CMS will update the defined standard benefit deductible amount and the annual out-of-pocket threshold by multiplying the CY 2026 amounts by the CY 2027 Annual Percentage Increase and rounding as specified by the statute.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "Medicare Part D cap 2027",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#Medicare",
+        "#Budget",
+        "#Shorts"
+      ],
+      "tags": [
+        "Medicare Part D cap 2027",
+        "Part D out-of-pocket maximum 2027",
+        "$2,400 drug cap",
+        "Part D deductible 2027",
+        "Medicare Prescription Payment Plan",
+        "Medicare 2027 costs",
+        "retirement budget"
+      ],
+      "description": "Medicare Part D cap 2027: the out-of-pocket cap on covered prescription drugs rises to $2,400, a $300 increase from $2,100 in 2026, after which you pay nothing more for covered Part D drugs for the year. The maximum deductible rises from $615 to $700. Drugs not on your plan's list generally don't count; the Medicare Prescription Payment Plan can spread costs into monthly bills. Education only, not medical or financial advice. Sources: Kiplinger; Medical Daily; Optum; CMS CY 2027 Rate Announcement. Question for you: do you hit your drug cap early in the year?",
+      "factors": [
+        78,
+        74,
+        70,
+        76,
+        80,
+        70,
+        76
+      ],
+      "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side with one calculation; changed element: a yearly cap instead of a shelf price. Seasonal: resets January 1, 2027. Different topic from MON-20261230-001 (Part B premium). Never covered as a Part D topic. Gap: most clips give the cap only, not the $0 after it, the off-list exception or the payment plan.",
+      "hypothesis": "A January price reset with both numbers in the title lifts Money Systems' Shorts-feed views."
+    },
+    {
+      "n": 2,
+      "title": "Eggs $2.86 to $2.30: Why Your Grocery Bill Still Rose",
+      "title_candidates": [
+        "Egg Prices Fell 19.5% in a Year, but Milk Rose 4.8%",
+        "Eggs $2.86 to $2.30: Why Your Grocery Bill Still Rose",
+        "Cheaper Eggs, Pricier Milk: BLS Grocery Prices for 2026"
+      ],
+      "script": "Eggs got cheaper over the past year, but milk and bread did not. BLS average prices show a dozen grade A large eggs at $2.86 in November 2025 and $2.30 in November 2026. That's a 19.5 percent drop in a single year. A gallon of whole milk went the other way, from about $4.00 to $4.19, up 4.8 percent. White bread rose 4.7 percent, to about $1.88 a pound, and ground beef rose 3.4 percent. Overall, BLS says food at home rose 3.1 percent in the year to November. So one cheaper item can hide a rising grocery bill. This is education, not advice. When you compare receipts, check the price of each item, not only the total at the bottom. Follow The Money Systems for the grocery prices that moved this year.",
+      "scenes": [
+        {
+          "text": "Eggs down, milk up",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Eggs",
+              "points": [
+                "-19.5%"
+              ]
+            },
+            "right": {
+              "title": "Milk",
+              "points": [
+                "+4.8%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Eggs: $2.86 → $2.30",
+          "visual_intent": "the two prices",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Nov 2025",
+              "points": [
+                "$2.86 a dozen"
+              ]
+            },
+            "right": {
+              "title": "Nov 2026",
+              "points": [
+                "$2.30 a dozen"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Eggs: -19.5% in a year",
+          "visual_intent": "the calculation",
+          "visual": {
+            "kind": "number",
+            "value": "-19.5%",
+            "label": "grade A large eggs per dozen, Nov 2025 to Nov 2026"
+          }
+        },
+        {
+          "text": "Milk and bread went up",
+          "visual_intent": "the other direction",
+          "visual": {
+            "kind": "bars",
+            "title": "Price change, Nov 2025 to Nov 2026",
+            "items": [
+              [
+                "Eggs",
+                -19.5
+              ],
+              [
+                "Bread",
+                4.7
+              ],
+              [
+                "Milk",
+                4.8
+              ]
+            ],
+            "unit": "%",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Food at home: +3.1%",
+          "visual_intent": "the total",
+          "visual": {
+            "kind": "number",
+            "value": "+3.1%",
+            "label": "food at home, 12 months to November 2026 (BLS)"
+          }
+        },
+        {
+          "text": "One cheap item hides the total",
+          "visual_intent": "the lesson",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Eggs fall",
+              "Milk and bread rise",
+              "Bill still up"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check each item, not the total",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Compare item prices",
+              "Note what fell",
+              "Note what rose"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bls.gov/regions/mid-atlantic/data/averageretailfoodandenergyprices_usandwest_table.htm",
+          "title": "BLS: Average Retail Food and Energy Prices, U.S. City Average and West Region",
+          "supports": "U.S. city average, Nov. 2025 / Nov. 2026 (percent change): eggs, grade A, large, per doz. $2.860 / $2.301 (-19.5); milk, fresh, whole, fortified, per gal. $3.997 / $4.187 (4.8); bread, white, pan, per lb. $1.790 / $1.875 (4.7); ground beef, 100% beef, per lb. $6.540 / $6.761 (3.4).",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm",
+          "title": "BLS The Economics Daily: Consumer prices up 3.7 percent over the year ended November 2026",
+          "supports": "Over the year ending November 2026, consumer prices increased 3.7 percent. The food index increased 3.4 percent. Food at home increased 3.1 percent; food away from home increased 3.9 percent. December 17, 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://ag.purdue.edu/commercialag/home/paer-article/the-november-2026-cpi-and-ppi-reports-what-moved-food-prices-in-november",
+          "title": "Purdue PAER: The November 2026 CPI and PPI Reports: What Moved Food Prices in November",
+          "supports": "In the November 2026 CPI, eggs were 11.8 percent below a year ago; bread rose 1.9 percent in the month; beef and veal are 3.3 percent above a year ago. December 20, 2026.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "egg prices",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#GroceryPrices",
+        "#Budget",
+        "#Shorts"
+      ],
+      "tags": [
+        "egg prices",
+        "egg prices 2026",
+        "grocery prices",
+        "milk prices",
+        "BLS average prices",
+        "food at home inflation",
+        "grocery budget"
+      ],
+      "description": "Egg prices fell 19.5% in a year: BLS average prices show grade A large eggs at $2.86 a dozen in November 2025 and $2.30 in November 2026 (-19.5%), while whole milk rose 4.8% to $4.19 a gallon and white bread 4.7% to $1.88 a pound. Food at home rose 3.1% over the year. Education only, not financial advice. Sources: BLS Average Retail Food and Energy Prices; BLS The Economics Daily; Purdue PAER. Question for you: which grocery item changed most on your receipt?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        72,
+        76
+      ],
+      "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side with one calculation (its best: '$4.80 vs. $6'); changed element: the same item a year apart, against items moving the other way. Official BLS data. Never covered (checked all batch-*/jobs). Gap: most egg-price clips cover the 2025 spike, not the fall with milk and bread rising.",
+      "hypothesis": "A familiar grocery price with two real numbers beats Money Systems' 1-view median in the Shorts feed."
+    }
+  ]
+}

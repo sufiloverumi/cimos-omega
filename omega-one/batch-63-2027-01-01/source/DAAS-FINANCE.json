@@ -1,0 +1,332 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 1,
+      "title": "Estate Tax Exemption 2027: $15.48 Million per Person",
+      "title_candidates": [
+        "Estate Tax Exemption 2027: $15.48 Million per Person",
+        "Estate Tax 2027: $15.48 Million Each, $30.96 Million a Couple",
+        "Gift and Estate Exemption 2027 Rises to $15.48 Million",
+        "Estate Tax Limit 2027: Up $480,000 to $15.48 Million"
+      ],
+      "script": "The federal estate and gift tax exemption rises to $15.48 million per person in 2027. That's up from $15 million in 2026, set by the IRS in Revenue Procedure 2026-35. It's the amount a person can pass on, during life or at death, before federal estate or gift tax applies. For a married couple, it's double that. The yearly gift exclusion also rises, to $20,000 per recipient, up from $19,000. Gifts above that generally must be reported on Form 709, and they use up part of the lifetime exemption. Gifts to a spouse who isn't a U.S. citizen have their own annual limit: $201,000 in 2027. This is education, not advice. So in 2027 the federal estate and gift tax exemption is $15.48 million per person. Follow DAAS Finance for the official limits that reset each January.",
+      "scenes": [
+        {
+          "text": "Exemption 2027: $15.48 million",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$15.48M",
+            "label": "federal estate and gift tax exemption per person, 2027"
+          }
+        },
+        {
+          "text": "$15M → $15.48M",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$15 million"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$15.48 million"
+              ]
+            }
+          }
+        },
+        {
+          "text": "During life or at death",
+          "visual_intent": "what it covers",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Lifetime gifts",
+              "Estate at death",
+              "Shared $15.48M exemption"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Married couple: $30.96 million",
+          "visual_intent": "couples",
+          "visual": {
+            "kind": "number",
+            "value": "$30,960,000",
+            "label": "combined for a married couple (Rev. Proc. 2026-35)"
+          }
+        },
+        {
+          "text": "Annual gift exclusion: $20,000",
+          "visual_intent": "the yearly limit",
+          "visual": {
+            "kind": "bars",
+            "title": "Annual exclusion per recipient",
+            "items": [
+              [
+                "2026",
+                19000
+              ],
+              [
+                "2027",
+                20000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Above it: Form 709",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Gift over $20,000",
+              "Report on Form 709",
+              "Uses lifetime exemption"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Non-citizen spouse: $201,000",
+          "visual_intent": "the exception",
+          "visual": {
+            "kind": "number",
+            "value": "$201,000",
+            "label": "annual exclusion, gifts to a non-citizen spouse, 2027"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+          "title": "IRS IR-2026-133: IRS releases tax inflation adjustments for tax year 2027",
+          "supports": "IR-2026-133, Nov. 5, 2026, Revenue Procedure 2026-35. Estates of decedents who die during 2027 have a basic exclusion amount of $15,480,000, up from a total of $15,000,000 for 2026. For calendar year 2027, the annual exclusion for gifts increases to $20,000, up from $19,000 for 2026. The annual exclusion for gifts to a spouse who is not a U.S. citizen increases to $201,000 for 2027, up from $194,000 for 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.morganlewis.com/pubs/2026/11/irs-announces-gift-and-estate-tax-exemption-amounts-2027",
+          "title": "Morgan Lewis: IRS Announces Increased Gift and Estate Tax Exemption Amounts for 2027",
+          "supports": "The estate and gift tax exemption will be $15.48 million per individual for 2027, up from $15 million in 2026. The annual exclusion will be $20,000 per recipient for 2027; married couples can give $40,000 per year per recipient. The first $201,000 of gifts to a non-US-citizen spouse is not a taxable gift. A gift tax return is due on or before April 15 of the following year to report the gift.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.bipc.com/irs-publishes-increases-to-exemptions-and-exclusions-for-2027",
+          "title": "Buchanan Ingersoll & Rooney: IRS Publishes Increases to Exemptions and Exclusions for 2027",
+          "supports": "Rev. Proc. 2026-35. 2027 estate, gift and GST exemption: $15,480,000 per individual / $30,960,000 per married couple. Gift tax annual exclusion per donee: $20,000 ($40,000 with gift-splitting). Annual exclusion for gifts to a non-U.S.-citizen spouse: $201,000.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/irs-increases-2027-gift-tax-exclusion",
+          "title": "Kiplinger: IRS Gift Tax Limit Gets an Update for 2027",
+          "supports": "For gifts made in 2027, taxpayers can generally give up to $20,000 per recipient, up from $19,000 in 2026. The lifetime exemption rises to $15.48 million per person in 2027. Amounts above the annual limit generally must be reported on IRS Form 709, typically due on Tax Day of the following year, and they use part of the lifetime exemption.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "estate tax exemption 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#EstateTax",
+        "#TaxPlanning",
+        "#Shorts"
+      ],
+      "tags": [
+        "estate tax exemption 2027",
+        "gift tax exemption 2027",
+        "$15.48 million exemption",
+        "annual gift exclusion 2027",
+        "Rev. Proc. 2026-35",
+        "Form 709",
+        "estate planning 2027"
+      ],
+      "description": "Estate tax exemption 2027: the federal estate and gift tax basic exclusion is $15.48 million per person ($30.96 million for a married couple), up from $15 million in 2026 (IRS Rev. Proc. 2026-35). The annual gift exclusion rises to $20,000 per recipient (from $19,000); gifts above it are generally reported on Form 709. Gifts to a non-citizen spouse: $201,000 a year. Education only, not investment, tax or legal advice. Sources: IRS IR-2026-133; Morgan Lewis; Buchanan Ingersoll & Rooney; Kiplinger. Question for you: did you know lifetime gifts and your estate share one exemption?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Finance format: a new-year official limit with the number in the title ('How Much Can You Gift in 2026? $19,000', 993 views). New topic: the lifetime exemption (FIN-20261205-002 covered only the 2026 annual exclusion). Seasonal: takes effect January 1, 2027. Gap: most clips give the number without the shared lifetime/estate link or the non-citizen spouse limit.",
+      "hypothesis": "A new-year official limit with a large dollar figure repeats Finance's best format."
+    },
+    {
+      "n": 2,
+      "title": "Social Security Earnings Limit 2027: $25,560 Before Cuts",
+      "title_candidates": [
+        "Social Security Earnings Limit 2027: $25,560 Before Cuts",
+        "Social Security Earnings Test 2027: $1 Withheld per $2",
+        "Earnings Limit 2027: $25,560, or $67,920 the Year You Hit FRA"
+      ],
+      "script": "Claim Social Security early and keep working, and earnings over $25,560 can cost you benefits in 2027. That's the Social Security Administration's 2027 limit. Above it, $1 of benefits is withheld for every $2 you earn. Earn $32,000 and about $3,220 is held back. In the year you reach full retirement age, the limit jumps to $67,920, and only $1 is withheld for every $3 over it. From the month you reach that age, the test stops. Wages and net self-employment income count. Pensions, investment income and IRA withdrawals don't. And withheld benefits aren't lost: your monthly benefit is raised later to account for them. This is education, not advice. Check your expected 2027 pay against the limit before you claim. Follow DAAS Finance for the Social Security numbers that change every year.",
+      "scenes": [
+        {
+          "text": "Earn over $25,560? Benefits withheld",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$25,560",
+            "label": "2027 earnings limit before full retirement age"
+          }
+        },
+        {
+          "text": "$24,480 → $25,560",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$24,480"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$25,560"
+              ]
+            }
+          }
+        },
+        {
+          "text": "$1 withheld per $2 over",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Earn over $25,560",
+              "$1 withheld per $2",
+              "Benefit reduced"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Earn $32,000: $3,220 withheld",
+          "visual_intent": "worked example",
+          "visual": {
+            "kind": "number",
+            "value": "$3,220",
+            "label": "withheld on $32,000 of 2027 earnings"
+          }
+        },
+        {
+          "text": "FRA year: $67,920, $1 per $3",
+          "visual_intent": "the higher limit",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 earnings limits",
+            "items": [
+              [
+                "Before FRA",
+                25560
+              ],
+              [
+                "FRA year",
+                67920
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "What counts, what doesn't",
+          "visual_intent": "earnings",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Counts",
+              "points": [
+                "Wages, net self-employment"
+              ]
+            },
+            "right": {
+              "title": "Doesn't count",
+              "points": [
+                "Pensions, investments, IRA withdrawals"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Withheld, not lost",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Benefits withheld",
+              "Reach full retirement age",
+              "Monthly benefit raised"
+            ],
+            "loop": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ssa.gov/oact/cola/rtea.html",
+          "title": "SSA Office of the Chief Actuary: Exempt Amounts Under the Earnings Test",
+          "supports": "For people attaining normal retirement age after 2027, the annual exempt amount in 2027 is $25,560; for people attaining it in 2027, $67,920. 2026: $24,480 and $65,160. $1 in benefits is withheld for every $2 of earnings above the lower exempt amount, and $1 for every $3 above the higher exempt amount, which applies only to earnings in months before the month of attaining normal retirement age. Earnings in or after the month you reach normal retirement age do not count. Benefits withheld while you work are not lost: your monthly benefit is increased permanently to account for the months withheld.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.ssa.gov/oact/COLA/rtdet.html",
+          "title": "SSA Office of the Chief Actuary: Determination of Exempt Amounts",
+          "supports": "The annual exempt amount for 2027 is 12 times the monthly amount $2,130, or $25,560. The higher annual exempt amount for 2027 is 12 times the monthly amount $5,660, or $67,920. 2026 monthly exempt amounts: $2,040 and $5,430.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://moneywise.com/retirement/social-security-earnings-test-exempt-amounts-2027",
+          "title": "Moneywise: Social Security will let working retirees under 67 earn $25,560 in 2027",
+          "supports": "For anyone who won't reach full retirement age in 2027 the limit is $25,560; for those reaching it in 2027, $67,920. $1 withheld for every $2 above the limit, and $1 for every $3 above the higher limit. For someone earning $32,000 in 2027, that would mean $3,220 in benefits withheld. Withheld benefits aren't lost; the SSA recalculates the monthly benefit. Published Nov 8, 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.supermoney.com/social-security-earnings-limit-2027",
+          "title": "SuperMoney: Social Security Earnings Limit 2027: $25,560 Explained",
+          "supports": "Under full retirement age all year: $24,480 in 2026, $25,560 in 2027, $1 for every $2 over. Year you reach full retirement age: $65,160 in 2026, $67,920 in 2027, $1 for every $3 over. Wages, bonuses, commissions and net self-employment income count; pensions, 401(k) or IRA withdrawals, interest, dividends, rental income and capital gains do not. The test goes away at full retirement age.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "Social Security earnings limit 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#SocialSecurity",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "Social Security earnings limit 2027",
+        "earnings test 2027",
+        "$25,560 earnings limit",
+        "working while collecting Social Security",
+        "retirement earnings test",
+        "full retirement age",
+        "Social Security 2027"
+      ],
+      "description": "Social Security earnings limit 2027: if you claim before full retirement age and work, $1 of benefits is withheld for every $2 earned over $25,560 (up from $24,480). In the year you reach full retirement age the limit is $67,920, with $1 withheld per $3 over it; the test stops in the month you reach that age. Wages and net self-employment income count; withheld benefits raise your monthly benefit later. Education only, not investment advice. Sources: SSA Office of the Chief Actuary (rtea, rtdet); Moneywise; SuperMoney. Question for you: are you planning to work while claiming early?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Finance format: a new-year official limit with the figure in the title. Never covered (checked all batch-*/jobs; the COLA video FIN-20261208-002 is a different topic). Seasonal: 2027 limits apply from January. Gap: most clips state the limit and skip that withheld benefits are credited back later.",
+      "hypothesis": "A 2027 Social Security figure with the stake ('before cuts') performs like Finance's new-year limit winners."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Connecticut Paid Sick Leave: Never Too Small to Comply",
+      "title_candidates": [
+        "Connecticut Paid Sick Leave: Never Too Small to Comply",
+        "Connecticut Paid Sick Leave: Now Even One-Worker Firms",
+        "Connecticut Paid Sick Leave: Small Firms Can't Skip It Now"
+      ],
+      "script": "Since January 1, no Connecticut employer is too small for paid sick leave, not even one with a single worker. The law phased in: 25 or more workers in 2025, 11 or more in 2026, and now one or more. Workers earn one hour of paid sick leave for every 30 hours worked, up to 40 hours a year. Temporary workers count too, but seasonal workers with 120 days or fewer a year are excluded. New hires can use their leave from day 120. And an employer can never demand documentation of the reason. For a small shop, that means written notice at hiring, tracking accrual, and keeping records for three years. Put your policy in writing before your next hire. Follow DAAS Business for the state laws that reach the smallest employers.",
+      "scenes": [
+        {
+          "text": "Connecticut: paid sick leave for every employer",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "1+",
+            "label": "employees: Connecticut's paid sick leave threshold from Jan 1, 2027"
+          }
+        },
+        {
+          "text": "25, then 11, now 1",
+          "visual_intent": "the phase-in",
+          "visual": {
+            "kind": "bars",
+            "title": "Employer size covered",
+            "items": [
+              [
+                "2025",
+                25
+              ],
+              [
+                "2026",
+                11
+              ],
+              [
+                "2027",
+                1
+              ]
+            ],
+            "unit": "employees or more",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "1 hour per 30 worked, up to 40",
+          "visual_intent": "the accrual",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "30 hours worked",
+              "1 hour earned",
+              "Cap: 40 hours a year"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Who counts",
+          "visual_intent": "coverage",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Covered",
+              "points": [
+                "Nearly all private-sector workers, temps too"
+              ]
+            },
+            "right": {
+              "title": "Excluded",
+              "points": [
+                "Seasonal, 120 days or fewer"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Use from day 120",
+          "visual_intent": "the waiting period",
+          "visual": {
+            "kind": "number",
+            "value": "Day 120",
+            "label": "when new hires can start using leave"
+          }
+        },
+        {
+          "text": "No proof of reason required",
+          "visual_intent": "the documentation rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "No documentation demand",
+              "Written notice at hire",
+              "Track accrual",
+              "Keep records 3 years"
+            ]
+          }
+        },
+        {
+          "text": "Put the policy in writing",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Written notice at hire",
+              "Accrual tracking",
+              "Records for 3 years"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.hrmorning.com/news/connecticut-paid-sick-leave-law/",
+          "title": "HRMorning: Connecticut Paid Sick Leave Expands to Nearly All Employers Jan. 1",
+          "supports": "Under Public Act 24-8, starting Jan. 1, 2027, employers with one or more employees in Connecticut must provide paid sick leave; the current threshold is 11 or more employees. Employees accrue one hour for every 30 hours worked, up to 40 hours a year. Seasonal employees who work 120 days or fewer a year are excluded, as are union members in certain construction-related multiemployer health plans. Employers must keep sick leave records for at least three years. Published 2026-11-20, updated December 6, 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.littler.com/publication-press/publication/connecticut-make-all-private-employers-provide-paid-sick-leave-2027",
+          "title": "Littler: Connecticut to Make All Private Employers Provide Paid Sick Leave by 2027",
+          "supports": "Signed May 21, 2024. Beginning January 1, 2025, the law applies to employers with 25 or more employees; beginning January 1, 2026, to employers with 11 or more employees; beginning January 1, 2027, to employers with at least one employee. Eligible employees accrue 1 hour of paid sick leave for every 30 hours worked. All private-sector employees are eligible, including per diem or temporary workers, except seasonal and certain unionized construction workers. Employees may begin using paid sick leave on the 120th calendar day of employment. Employers may not require documentation that the leave was taken for a qualifying reason. Employers must give written notice at the time of hire.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.shrm.org/topics-tools/employment-law-compliance/connecticut-to-make-all-private-employers-provide-paid-sick-leav",
+          "title": "SHRM (reprint of Littler): Connecticut to Make All Private Employers Provide Paid Sick Leave by 2027",
+          "supports": "Beginning Jan. 1, 2025, 25 or more employees; Jan. 1, 2026, 11 or more employees; Jan. 1, 2027, at least one employee. One hour of paid sick leave for every 30 hours worked; use may begin on the 120th calendar day of employment.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "Connecticut paid sick leave",
+      "hashtags": [
+        "#DAASBusiness",
+        "#PaidSickLeave",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "Connecticut paid sick leave",
+        "Connecticut paid sick leave 2027",
+        "paid sick leave small business",
+        "Public Act 24-8",
+        "sick leave accrual",
+        "employer compliance 2027",
+        "Connecticut employers"
+      ],
+      "description": "Connecticut paid sick leave 2027: from January 1, employers with even 1 employee must provide paid sick leave under Public Act 24-8 (25+ employees in 2025, 11+ in 2026). Workers accrue 1 hour per 30 hours worked, up to 40 hours a year, and can use it from their 120th day; seasonal workers with 120 days or fewer are excluded; employers may not require documentation of the reason and must keep records for 3 years. Sources: HRMorning; Littler; SHRM. Question for you: does your business have a written sick leave policy yet?",
+      "factors": [
+        76,
+        72,
+        70,
+        74,
+        78,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): a changed 2027 rule that costs a small firm; changed element: a state law instead of a federal figure. Seasonal: effective January 1, 2027. Never covered by Business (checked all batch-*/jobs). Gap: most coverage is law-firm text; few Shorts show the one-employee threshold with the 30:1 accrual and 40-hour cap.",
+      "hypothesis": "A state-specific 'now even one employee' stake reaches a narrower but higher-intent audience than Business's generic tax topics."
+    }
+  ]
+}

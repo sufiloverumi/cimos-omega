@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20270101-002",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Eggs $2.86 to $2.30: Why Your Grocery Bill Still Rose",
+  "title_candidates": [
+    "Egg Prices Fell 19.5% in a Year, but Milk Rose 4.8%",
+    "Eggs $2.86 to $2.30: Why Your Grocery Bill Still Rose",
+    "Cheaper Eggs, Pricier Milk: BLS Grocery Prices for 2026"
+  ],
+  "description": "Egg prices fell 19.5% in a year: BLS average prices show grade A large eggs at $2.86 a dozen in November 2025 and $2.30 in November 2026 (-19.5%), while whole milk rose 4.8% to $4.19 a gallon and white bread 4.7% to $1.88 a pound. Food at home rose 3.1% over the year. Education only, not financial advice. Sources: BLS Average Retail Food and Energy Prices; BLS The Economics Daily; Purdue PAER. Question for you: which grocery item changed most on your receipt?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#GroceryPrices",
+    "#Budget",
+    "#Shorts"
+  ],
+  "tags": [
+    "egg prices",
+    "egg prices 2026",
+    "grocery prices",
+    "milk prices",
+    "BLS average prices",
+    "food at home inflation",
+    "grocery budget"
+  ],
+  "script": "Eggs got cheaper over the past year, but milk and bread did not. BLS average prices show a dozen grade A large eggs at $2.86 in November 2025 and $2.30 in November 2026. That's a 19.5 percent drop in a single year. A gallon of whole milk went the other way, from about $4.00 to $4.19, up 4.8 percent. White bread rose 4.7 percent, to about $1.88 a pound, and ground beef rose 3.4 percent. Overall, BLS says food at home rose 3.1 percent in the year to November. So one cheaper item can hide a rising grocery bill. This is education, not advice. When you compare receipts, check the price of each item, not only the total at the bottom. Follow The Money Systems for the grocery prices that moved this year.",
+  "scenes": [
+    {
+      "text": "Eggs down, milk up",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Eggs",
+          "points": [
+            "-19.5%"
+          ]
+        },
+        "right": {
+          "title": "Milk",
+          "points": [
+            "+4.8%"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Eggs: $2.86 → $2.30",
+      "visual_intent": "the two prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Nov 2025",
+          "points": [
+            "$2.86 a dozen"
+          ]
+        },
+        "right": {
+          "title": "Nov 2026",
+          "points": [
+            "$2.30 a dozen"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Eggs: -19.5% in a year",
+      "visual_intent": "the calculation",
+      "visual": {
+        "kind": "number",
+        "value": "-19.5%",
+        "label": "grade A large eggs per dozen, Nov 2025 to Nov 2026"
+      }
+    },
+    {
+      "text": "Milk and bread went up",
+      "visual_intent": "the other direction",
+      "visual": {
+        "kind": "bars",
+        "title": "Price change, Nov 2025 to Nov 2026",
+        "items": [
+          [
+            "Eggs",
+            -19.5
+          ],
+          [
+            "Bread",
+            4.7
+          ],
+          [
+            "Milk",
+            4.8
+          ]
+        ],
+        "unit": "%",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Food at home: +3.1%",
+      "visual_intent": "the total",
+      "visual": {
+        "kind": "number",
+        "value": "+3.1%",
+        "label": "food at home, 12 months to November 2026 (BLS)"
+      }
+    },
+    {
+      "text": "One cheap item hides the total",
+      "visual_intent": "the lesson",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Eggs fall",
+          "Milk and bread rise",
+          "Bill still up"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check each item, not the total",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Compare item prices",
+          "Note what fell",
+          "Note what rose"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.bls.gov/regions/mid-atlantic/data/averageretailfoodandenergyprices_usandwest_table.htm",
+      "title": "BLS: Average Retail Food and Energy Prices, U.S. City Average and West Region",
+      "supports": "U.S. city average, Nov. 2025 / Nov. 2026 (percent change): eggs, grade A, large, per doz. $2.860 / $2.301 (-19.5); milk, fresh, whole, fortified, per gal. $3.997 / $4.187 (4.8); bread, white, pan, per lb. $1.790 / $1.875 (4.7); ground beef, 100% beef, per lb. $6.540 / $6.761 (3.4).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.bls.gov/opub/ted/2026/consumer-prices-up-3-7-percent-over-the-year-ended-november-2026.htm",
+      "title": "BLS The Economics Daily: Consumer prices up 3.7 percent over the year ended November 2026",
+      "supports": "Over the year ending November 2026, consumer prices increased 3.7 percent. The food index increased 3.4 percent. Food at home increased 3.1 percent; food away from home increased 3.9 percent. December 17, 2026.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://ag.purdue.edu/commercialag/home/paer-article/the-november-2026-cpi-and-ppi-reports-what-moved-food-prices-in-november",
+      "title": "Purdue PAER: The November 2026 CPI and PPI Reports: What Moved Food Prices in November",
+      "supports": "In the November 2026 CPI, eggs were 11.8 percent below a year ago; bread rose 1.9 percent in the month; beef and veal are 3.3 percent above a year ago. December 20, 2026.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "egg prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-mon-20270101-002",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side with one calculation (its best: '$4.80 vs. $6'); changed element: the same item a year apart, against items moving the other way. Official BLS data. Never covered (checked all batch-*/jobs). Gap: most egg-price clips cover the 2025 spike, not the fall with milk and bread rising.",
+    "hook": "Eggs got cheaper over the past year, but milk and bread did not.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Eggs down, milk up'",
+    "cta": "Follow The Money Systems for the grocery prices that moved this year.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A familiar grocery price with two real numbers beats Money Systems' 1-view median in the Shorts feed.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
