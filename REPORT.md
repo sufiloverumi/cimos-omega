@@ -1,15 +1,15 @@
 # OMEGA ONE operations report
-Generated 2027-01-01T23:37:58Z (deterministic, from omega-ledger). Verified publications to date: **197**.
+Generated 2027-01-01T23:38:20Z (deterministic, from omega-ledger). Verified publications to date: **197**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
-- BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
+- BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
 - RENDER MINUTES SHORT: about 5704 projected this month, cap 3000 (20 % margin); runs out about Sat Jan 16 16:11 PT
-- OVERDUE FAC-20261222-003 (DAAS-FACTS) due Fri Jan 01 13:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
 - OWNER DECISION: QUARANTINED BIZ-20261213-001 (DAAS-BUSINESS): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED MON-20261214-001 (MONEY-SYSTEMS): INTENT_WITHOUT_POST_ID
 - OWNER DECISION: QUARANTINED FAC-20261222-002 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
+- OWNER DECISION: QUARANTINED FAC-20261222-003 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED BIZ-20261222-002 (DAAS-BUSINESS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - EMPTY SLOTS DAAS-LUXURY: 2 free in next 48 h
 - EMPTY SLOTS DAAS-TECH: 2 free in next 48 h
@@ -26,10 +26,10 @@ Generated 2027-01-01T23:37:58Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FINANCE | AMBER | 2 | 0 | 6 | 0 | Fri Jan 01 21:00 PT | 0 |
 | DAAS-BUSINESS | RED | 0 | 0 | 5 | 2 | NONE | 3 |
 | MONEY-SYSTEMS | RED | 0 | 0 | 7 | 1 | NONE | 1 |
-| DAAS-FACTS | RED | 0 | 2 | 6 | 3 | Sat Jan 02 13:15 PT | 0 |
+| DAAS-FACTS | RED | 0 | 2 | 6 | 4 | Sat Jan 02 13:15 PT | 0 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 44; genuine spares: 34; first active channel runs dry: Fri Jan 01 15:37 PT
+- Usable unpublished: 44; genuine spares: 34; first active channel runs dry: Fri Jan 01 15:38 PT
 - Last 7 days: 29 published (4.1 a day), 8 missed, success 78 %
 - Render minutes: SHORT, 184 of 3000 used (measured Fri Jan 01 13:03 PT), about 5704 projected for the month; counter restarts Sun Jan 31 16:00 PT
 - Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
