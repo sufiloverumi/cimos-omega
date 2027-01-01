@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20270101-005",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Ground Beef Prices: Why $6.76 a Pound Now?",
+  "title_candidates": [
+    "Ground Beef Prices: Why $6.76 a Pound Now?",
+    "Ground Beef $5.63 to $6.76 a Pound in Two Years",
+    "Ground Beef Prices Hit $6.92 in August, Then Held",
+    "Beef Prices: U.S. Cattle Herd Shrank 7 Years in a Row"
+  ],
+  "description": "Ground beef prices: the BLS average for 100% ground beef was $5.63 a pound in November 2024, $6.54 in November 2025 and $6.76 in November 2026 (FRED), after an August 2026 high of $6.92. USDA says the cattle herd shrank for a seventh straight year in 2025, to 86.2 million head. Education only, not financial advice. Sources: FRED (BLS series APU0000703112); USDA; USDA ERS; Scripps News. Question for you: have you switched cuts or stores because of beef prices?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#BeefPrices",
+    "#GroceryBudget",
+    "#Shorts"
+  ],
+  "tags": [
+    "ground beef prices",
+    "beef prices 2026",
+    "price of ground beef per pound",
+    "BLS average price beef",
+    "grocery prices",
+    "cattle herd",
+    "food budget"
+  ],
+  "script": "Ground beef averaged $6.76 a pound in November 2026, up from $5.63 two Novembers earlier. Those are BLS average prices, published on the St. Louis Fed's FRED database. In November 2025, it was $6.54. So most of the jump came during 2025, and this year the price mostly held, after a high of $6.92 in August. Why? USDA says the cattle herd shrank for a seventh straight year in 2025, to 86.2 million head, and beef production fell 4 percent. Scripps News also reported drought and record feed costs. One caution: BLS says average prices show the level in a month, not exact change over time. This is education, not advice. Compare the price per pound across stores and package sizes. Follow The Money Systems for the grocery prices that climbed and stayed high.",
+  "scenes": [
+    {
+      "text": "Ground beef: $5.63 → $6.76",
+      "visual_intent": "hook two prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Nov 2024",
+          "points": [
+            "$5.63 a pound"
+          ]
+        },
+        "right": {
+          "title": "Nov 2026",
+          "points": [
+            "$6.76 a pound"
+          ]
+        }
+      }
+    },
+    {
+      "text": "BLS average price, via FRED",
+      "visual_intent": "the source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "BLS collects prices",
+          "FRED publishes",
+          "U.S. city average"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Nov 2025: $6.54",
+      "visual_intent": "the middle year",
+      "visual": {
+        "kind": "bars",
+        "title": "Ground beef, $ per pound",
+        "items": [
+          [
+            "Nov 2024",
+            5.63
+          ],
+          [
+            "Nov 2025",
+            6.54
+          ],
+          [
+            "Nov 2026",
+            6.76
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "August high: $6.92",
+      "visual_intent": "the peak",
+      "visual": {
+        "kind": "number",
+        "value": "$6.92",
+        "label": "August 2026, highest month"
+      }
+    },
+    {
+      "text": "7 years of herd decline",
+      "visual_intent": "the cause",
+      "visual": {
+        "kind": "number",
+        "value": "86.2 million",
+        "label": "U.S. cattle, January 1, 2026 (USDA)"
+      }
+    },
+    {
+      "text": "Level, not exact change",
+      "visual_intent": "the caution",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Average price",
+          "points": [
+            "The level in a month"
+          ]
+        },
+        "right": {
+          "title": "CPI",
+          "points": [
+            "Change over time"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Compare per pound",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Price per pound",
+          "Across stores",
+          "Across package sizes"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fred.stlouisfed.org/data/APU0000703112",
+      "title": "FRED: Average Price: Ground Beef, 100% Beef (Cost per Pound/453.6 Grams) in U.S. City Average (APU0000703112), data table",
+      "supports": "BLS average price, U.S. dollars per pound, last updated 2026-12-10. Nov 2024 5.628 ($5.63); Nov 2025 6.540 ($6.54); Aug 2026 6.923 ($6.92), the highest month in the table; Nov 2026 6.761 ($6.76), the latest month. BLS note: average prices are best used to measure the price level in a particular month, not to measure price change over time.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.usda.gov/sites/default/files/documents/2026AOF-livestock-poultry-outlook.pdf",
+      "title": "USDA Agricultural Outlook Forum 2026: Livestock and Poultry Outlook",
+      "supports": "February 19, 2026. The cattle inventory contracted for the seventh consecutive year during 2025, to 86.2 million head on January 1, 2026 (86.5 million a year earlier). Commercial beef production fell 4 percent in 2025.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.ers.usda.gov/amber-waves/2025/march/livestock-production-cycles-affect-long-term-price-outlook-for-cattle-hogs-and-chickens",
+      "title": "USDA ERS Amber Waves: Livestock production cycles affect long-term price outlook for cattle, hogs, and chickens",
+      "supports": "March 17, 2025. Cattle cycles last about 10 years. U.S. cattle inventories are expected to reach a low point in 2025, about 86 million head, the lowest cattle inventory since 1951. High retail beef prices could continue for several years.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/?g=JQdF",
+      "title": "FRED graph: Average Price: Ground Beef, 100% Beef, U.S. City Average (APU0000703112)",
+      "supports": "Source: U.S. Bureau of Labor Statistics, retrieved from FRED, Federal Reserve Bank of St. Louis; series of the average price of 100% ground beef per pound.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.scrippsnews.com/life/food-and-drink/beef-prices-stuck-at-record-highs-headed-into-christmas",
+      "title": "Scripps News: Beef prices stuck at record highs headed into Christmas",
+      "supports": "December 22, 2025. Causes: the smallest U.S. cattle herd in 75 years, a prolonged drought across key cattle states, record-high feed costs, and tariffs and restrictions on beef imports.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "ground beef prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch65-mon-20270101-005",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 65, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side; changed element: the hook is a question title with the reason (the herd) as the payoff. Official BLS series via FRED. Never covered (checked all batch-*/jobs; earlier MON price videos are eggs, coffee, gas). Gap: beef-price clips cite the record headline but rarely the two-year shelf price with the 2026 plateau.",
+    "hook": "Ground beef averaged $6.76 a pound in November 2026, up from $5.63 two Novembers earlier.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Ground beef: $5.63 → $6.76'",
+    "cta": "Follow The Money Systems for the grocery prices that climbed and stayed high.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A staple price with a 'why' title earns more Shorts-feed views than a bare two-price title.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

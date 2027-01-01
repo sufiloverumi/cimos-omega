@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20270101-006",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Electricity Prices: 17.6 Cents Then, 19.4 Cents Now",
+  "title_candidates": [
+    "Electricity Prices: 17.6 Cents Then, 19.4 Cents Now",
+    "Electricity Cost per kWh: 19.4 Cents, Up From 17.6",
+    "Electricity Prices Peaked at 19.8 Cents in June"
+  ],
+  "description": "Electricity prices: the BLS U.S. city average was 17.6 cents per kWh in November 2024, 18.9 cents in November 2025 and 19.4 cents in November 2026 (FRED), with a June 2026 peak of 19.8 cents. EIA puts October 2026 residential power at 18.64 cents, up 3.8% in a year, and Utility Dive tied the 2025 rise to natural gas. Education only, not financial advice. Sources: FRED (BLS series APU000072610); EIA; Utility Dive. Question for you: what cents-per-kWh rate does your own bill show?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ElectricityPrices",
+    "#Budget",
+    "#Shorts"
+  ],
+  "tags": [
+    "electricity prices",
+    "electricity price per kWh",
+    "electricity prices 2026",
+    "BLS electricity price",
+    "utility bills",
+    "natural gas prices",
+    "household budget"
+  ],
+  "script": "Electricity now averages 19.4 cents a kilowatt-hour, up from 17.6 cents in November 2024. That's the BLS city average, via FRED. In November 2025, it was 18.9 cents. So the faster climb came during 2025, and this year added a smaller step. The peak so far was June 2026, at 19.8 cents. Utility Dive, citing EIA data, tied the 2025 rise to natural gas, whose Henry Hub price was up 88.5 percent that November. EIA's own data shows home electricity at 18.64 cents in October, up 3.8 percent in a year. This is education, not advice. Check the cents per kilowatt-hour on your own bill, not only the total. So from 17.6 to 19.4 cents, each kilowatt-hour now costs more. Follow The Money Systems for the utility prices hiding inside monthly bills.",
+  "scenes": [
+    {
+      "text": "17.6¢ → 19.4¢ per kWh",
+      "visual_intent": "hook two prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Nov 2024",
+          "points": [
+            "17.6¢ per kWh"
+          ]
+        },
+        "right": {
+          "title": "Nov 2026",
+          "points": [
+            "19.4¢ per kWh"
+          ]
+        }
+      }
+    },
+    {
+      "text": "BLS average, via FRED",
+      "visual_intent": "the source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "BLS collects prices",
+          "FRED publishes",
+          "U.S. city average"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Nov 2025: 18.9¢",
+      "visual_intent": "the middle year",
+      "visual": {
+        "kind": "bars",
+        "title": "Electricity, cents per kWh",
+        "items": [
+          [
+            "Nov 2024",
+            17.6
+          ],
+          [
+            "Nov 2025",
+            18.9
+          ],
+          [
+            "Nov 2026",
+            19.4
+          ]
+        ],
+        "unit": "¢",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "June peak: 19.8¢",
+      "visual_intent": "the peak",
+      "visual": {
+        "kind": "number",
+        "value": "19.8¢",
+        "label": "June 2026, highest month"
+      }
+    },
+    {
+      "text": "Natural gas +88.5%",
+      "visual_intent": "the cause",
+      "visual": {
+        "kind": "number",
+        "value": "+88.5%",
+        "label": "Henry Hub gas, November 2025 (Utility Dive, EIA)"
+      }
+    },
+    {
+      "text": "Read cents per kWh",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Find the kWh rate",
+          "Not only the total",
+          "Compare with last year"
+        ]
+      }
+    },
+    {
+      "text": "17.6¢ → 19.4¢",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Then",
+          "points": [
+            "17.6¢"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "19.4¢"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fred.stlouisfed.org/data/APU000072610",
+      "title": "FRED: Average Price: Electricity per Kilowatt-Hour in U.S. City Average (APU000072610), data table",
+      "supports": "BLS average price, U.S. dollars per kWh, last updated 2026-12-10. Nov 2024 0.176 (17.6 cents); Nov 2025 0.189 (18.9 cents); Jun 2026 0.198 (19.8 cents), the highest month in the table; Nov 2026 0.194 (19.4 cents), the latest month.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.eia.gov/electricity/monthly/update/end-use.php",
+      "title": "EIA Electricity Monthly Update: End Use",
+      "supports": "Released December 22, 2026 (October 2026 data). The residential average revenue per kWh was 18.64 cents in October 2026, up 3.8 percent from October 2025. All four sectors saw increases in average revenues per kWh compared to last October.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.utilitydive.com/news/gas-electricity-prices-rising-energy-information/811103/",
+      "title": "Utility Dive: Gas and electricity prices rising (EIA data)",
+      "supports": "February 2, 2026. Demand for natural gas in the U.S. rose in 2025, taking prices with it. The Henry Hub natural gas price rose 88.5% in November 2025. The average residential price of electricity rose 5.5% in November.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/?g=1OkEo",
+      "title": "FRED graph: Average Price: Electricity per Kilowatt-Hour in U.S. City Average, percent change from year ago",
+      "supports": "BLS series APU000072610 shown as percent change from a year ago: September 2026 +4.3%, May 2026 +7.7%.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "electricity prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch65-mon-20270101-006",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 65, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side; changed element: a utility rate instead of a grocery or fuel price. Official BLS series via FRED. Never covered (checked all batch-*/jobs). Seasonal: winter heating bills arrive in January. Gap: most clips quote one state's rate or the EIA residential figure, not the two-year BLS price.",
+    "hook": "Electricity now averages 19.4 cents a kilowatt-hour, up from 17.6 cents in November 2024.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '17.6¢ → 19.4¢ per kWh'",
+    "cta": "Follow The Money Systems for the utility prices hiding inside monthly bills.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A bill everyone gets, with two real rates, reaches more of the Shorts feed than procedure topics did.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

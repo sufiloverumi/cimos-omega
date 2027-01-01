@@ -1,0 +1,99 @@
+{
+  "batch": "daas_batch_65X",
+  "created": "2027-01-01",
+  "source_manifest": "original Claude scripts in omega-one/batch-65-2027-01-01/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20270101-005",
+      "draft_id": "claude-batch65-biz-20270101-005",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "IRS Mileage Rate 2027: 76.5 Cents, Up From 72.5",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "9eaef0fdae090eafc87ac1ecb7f273de4d4c7335059e45dfc62d7f54e4d247a1",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270101-005",
+      "draft_id": "claude-batch65-mon-20270101-005",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Ground Beef Prices: Why $6.76 a Pound Now?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "9840e9d20cecaebced1a449f71b7735414a0681c934bd54b92c049e7e90d4c6a",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20270101-005",
+      "draft_id": "claude-batch65-fac-20270101-005",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Is It So Quiet After Snow? Even 1 Inch Absorbs Sound",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "9420cc25fb57d79dc87ecd1553583ebcad3e4f9456c4644dcede6ed4524fed16",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20270101-005",
+      "draft_id": "claude-batch65-fin-20270101-005",
+      "channel_key": "DAAS-FINANCE",
+      "title": "EITC 2027: Up to $8,496 for Families With 3 Kids",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "bfdce036aadd48c2846345db542713ff425eef6f17e0b7239ca2c3c0673a615c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20270101-005",
+      "draft_id": "claude-batch65-tec-20270101-005",
+      "channel_key": "DAAS-TECH",
+      "title": "iPhone 24MP vs 48MP: Turn On Resolution Control",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "a30fbd474807d6ff550d4a50b05bf994bdffd8c26f1fcbd5337228545090ac9d",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20270101-005",
+      "draft_id": "claude-batch65-lux-20270101-005",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Watch Seconds Hand: It Ticks 8 Times a Second",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "b9dfcb8e3ba76b00f7baaae5a2b254321431feda6d7987b62976754fb577675c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20270101-006",
+      "draft_id": "claude-batch65-biz-20270101-006",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "California FUTA 2026: $147 per Worker, Not $42",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "f20da37aa1666ec4b539904168c76f9ab7234ec29e96ea779491809f7d63bd13",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270101-006",
+      "draft_id": "claude-batch65-mon-20270101-006",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Electricity Prices: 17.6 Cents Then, 19.4 Cents Now",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "211fb7b878a1d80fada16e9ccc73bb9863e2c58efe4948dbf02f3cb550879028",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

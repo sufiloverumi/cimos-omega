@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270101-006",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "California FUTA 2026: $147 per Worker, Not $42",
+  "title_candidates": [
+    "California FUTA 2026: $147 per Worker, Not $42",
+    "California Employers Owe $105 More FUTA per Worker",
+    "FUTA Credit Reduction 2026: Why California Pays 2.1%",
+    "California FUTA Tax 2026: The $105 Surprise"
+  ],
+  "description": "California FUTA 2026: because the state did not repay its federal unemployment loans by November 10, its FUTA credit drops from 5.4% to 3.9%, so employers pay a net 2.1% on the first $7,000 of wages, $147 per worker instead of $42, an extra $105. California is the only state with a reduction for 2026; the extra tax is due February 1, 2027. Sources: EY; PayrollOrg; California EDD; Paylocity. Question for you: did your payroll software already add the $105?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#Payroll",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "California FUTA 2026",
+    "FUTA credit reduction 2026",
+    "FUTA tax rate California",
+    "$105 per employee FUTA",
+    "Form 940 2026",
+    "federal unemployment tax",
+    "small business payroll taxes"
+  ],
+  "script": "California employers owe $147 of federal unemployment tax per worker for 2026, not the usual $42. Normally FUTA is 6 percent of the first $7,000 of wages, with a 5.4 percent credit for state unemployment tax, so the net is 0.6 percent, or $42. But California has borrowed from the federal government for unemployment benefits since June 3, 2020, and didn't repay by the November 10 deadline. So its credit drops by 1.5 percent, to 3.9 percent. The net rate becomes 2.1 percent, an extra $105 per worker. Paylocity and EY say California is the only state with a reduction for 2026. The extra tax is due February 1, 2027. So for every California employee, budget $147, not $42. Follow DAAS Business for the payroll taxes that quietly grow for small firms.",
+  "scenes": [
+    {
+      "text": "$147 per worker, not $42",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Usual FUTA",
+          "points": [
+            "$42 per worker"
+          ]
+        },
+        "right": {
+          "title": "California 2026",
+          "points": [
+            "$147 per worker"
+          ]
+        }
+      }
+    },
+    {
+      "text": "6% − 5.4% = 0.6%",
+      "visual_intent": "the normal math",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "6% FUTA on $7,000",
+          "5.4% state credit",
+          "0.6% net = $42"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Borrowing since June 3, 2020",
+      "visual_intent": "the cause",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Federal unemployment loans",
+          "Not repaid by November 10"
+        ]
+      }
+    },
+    {
+      "text": "Credit: 5.4% → 3.9%",
+      "visual_intent": "the reduction",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Normal credit",
+          "points": [
+            "5.4%"
+          ]
+        },
+        "right": {
+          "title": "California 2026",
+          "points": [
+            "3.9%"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Net 2.1%: +$105",
+      "visual_intent": "the cost",
+      "visual": {
+        "kind": "bars",
+        "title": "FUTA per worker, $",
+        "items": [
+          [
+            "Usual",
+            42
+          ],
+          [
+            "California 2026",
+            147
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Only California",
+      "visual_intent": "who",
+      "visual": {
+        "kind": "number",
+        "value": "1",
+        "label": "state with a 2026 FUTA credit reduction"
+      }
+    },
+    {
+      "text": "$147, not $42",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "$147",
+        "label": "FUTA per California worker, due February 1, 2027"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://taxnews.ey.com/news/2026-2476",
+      "title": "EY Tax News 2026-2476: FUTA credit reduction applies only in California for 2026",
+      "supports": "18 November 2026. A FUTA credit reduction applies only in California. California employers are subject to a net FUTA rate of 2.1% for 2026 (credit reduction 1.5%); on $7,000 of wages the FUTA tax is $147, an additional $105 per employee ($147 - $42). The regular FUTA rate is 0.6% ($42). The increase in FUTA tax is due on February 1, 2027. A reduction applies if the loan balance is not repaid in full by November 10. The Virgin Islands repaid its loan in 2026.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://payroll.org/news-resources/news/news-detail/2026/11/13/california-faces-futa-credit-reduction-for-2026",
+      "title": "PayrollOrg: California faces FUTA credit reduction for 2026",
+      "supports": "11/13/26. California is subject to a FUTA credit reduction of 1.5% for 2026 because it could not pay back federal loans by the November 10, 2026, deadline. The additional tax is due February 1, 2027 (because January 31, 2027, is a Sunday).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://edd.ca.gov/en/Payroll_Taxes/federal-unemployment-tax-act",
+      "title": "California EDD: Federal Unemployment Tax Act",
+      "supports": "For wages employers paid in 2026: federal law provides employers with a 5.4 percent tax credit toward the 6.0 percent FUTA tax; California's credit is reduced by 1.5 percent to a 3.9 percent credit for the 2026 tax year, so California employers will pay an extra $105 per employee. California began borrowing money from the federal government on June 3, 2020.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.paylocity.com/resources/tax-compliance/alerts/2026-futa-credit-reduction-states-announced/",
+      "title": "Paylocity: 2026 FUTA credit reduction states announced",
+      "supports": "November 25, 2026. California is the only state subject to a FUTA credit reduction for 2026, increasing annual federal unemployment taxes by $105 per employee. The standard FUTA tax rate is 6.0% on the first $7,000 of wages, with a credit of 5.4%.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "California FUTA credit reduction"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch65-biz-20270101-006",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 65, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed number costs a small firm; changed element: a state-specific cost instead of a benefit or deduction. Builds on Business's best video (FUTA, 63 views) without repeating it: that video explained why employers pay FUTA; this one gives the 2026 California surcharge. Seasonal: due February 1, 2027. Gap: payroll-vendor alerts, few Shorts with the $42 vs $147 contrast.",
+    "hook": "California employers owe $147 of federal unemployment tax per worker for 2026, not the usual $42.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$147 per worker, not $42'",
+    "cta": "Follow DAAS Business for the payroll taxes that quietly grow for small firms.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A concrete per-worker dollar surprise tied to the channel's best-performing topic lifts Business views.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

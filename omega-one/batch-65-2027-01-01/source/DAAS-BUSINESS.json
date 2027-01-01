@@ -1,0 +1,331 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 5,
+      "title": "IRS Mileage Rate 2027: 76.5 Cents, Up From 72.5",
+      "title_candidates": [
+        "IRS Mileage Rate 2027: 76.5 Cents, Up From 72.5",
+        "Mileage Rate 2027: Each Business Mile Is Worth 76.5 Cents",
+        "IRS Mileage Rate 2027: 36 Cents of It Is Depreciation"
+      ],
+      "script": "Every business mile you drive in 2027 can be deducted at 76.5 cents. That's the IRS standard mileage rate from January 1, set in Notice 2027-2. It rose in steps: 72.5 cents at the start of 2026, 76 cents from July, and now 76.5. KPMG notes that 36 cents of each mile counts as depreciation. The IRS bases the rate on a yearly study of the fixed and variable costs of running a car, and it applies to electric, hybrid, gas and diesel vehicles. You can deduct your real car expenses instead. But if you own the car, the IRS says you must use the standard rate in its first business year to keep that choice in later years. Log each trip's date, miles and purpose. Follow DAAS Business for the small-firm numbers the IRS resets every January.",
+      "scenes": [
+        {
+          "text": "76.5¢ per business mile",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "76.5¢",
+            "label": "IRS business mileage rate, 2027"
+          }
+        },
+        {
+          "text": "72.5¢ → 76¢ → 76.5¢",
+          "visual_intent": "the steps",
+          "visual": {
+            "kind": "bars",
+            "title": "Business rate, cents per mile",
+            "items": [
+              [
+                "Jan 2026",
+                72.5
+              ],
+              [
+                "Jul 2026",
+                76
+              ],
+              [
+                "2027",
+                76.5
+              ]
+            ],
+            "unit": "¢",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "36¢ is depreciation",
+          "visual_intent": "the depreciation part",
+          "visual": {
+            "kind": "number",
+            "value": "36¢",
+            "label": "of each 76.5¢ mile is depreciation (KPMG)"
+          }
+        },
+        {
+          "text": "Fixed + variable costs",
+          "visual_intent": "how it is set",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Annual IRS study",
+              "Fixed and variable car costs",
+              "One rate per mile"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Electric, hybrid, gas, diesel",
+          "visual_intent": "which cars",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Electric",
+              "Hybrid",
+              "Gas",
+              "Diesel"
+            ]
+          }
+        },
+        {
+          "text": "First year decides",
+          "visual_intent": "the catch",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Year one: standard rate",
+              "points": [
+                "Keeps both options later"
+              ]
+            },
+            "right": {
+              "title": "Year one: actual costs",
+              "points": [
+                "Standard rate lost for an owned car"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Log date, miles, purpose",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Date",
+              "Miles",
+              "Business purpose"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027",
+          "title": "IRS IR-2026-155: IRS sets an increase in the business standard mileage rate to 76.5 cents per mile for 2027",
+          "supports": "Dec. 28, 2026. Beginning Jan. 1, 2027, the standard mileage rate for business use is 76.5 cents per mile, up .5 cents from July 2026 (the rate was 72.5 cents for January to June 2026 and 76 cents from July 1, 2026). Medical and moving 22.5 cents; charitable 14 cents. Notice 2027-2. The business rate is based on an annual study of the fixed and variable costs of operating an automobile. The rates apply to electric, hybrid, gasoline and diesel vehicles. Taxpayers may instead choose to calculate the actual costs of using their vehicle. Taxpayers using the standard mileage rate for a vehicle they own must use the rate in the first year the automobile is available for business use; they can choose the standard mileage rate or actual expenses in later years.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://kpmg.com/us/en/taxnewsflash/news/2026/12/tnf-notice-2027-2-standard-mileage-rates-for-2027.html",
+          "title": "KPMG: Notice 2027-2: Standard mileage rates for 2027",
+          "supports": "December 28, 2026. Business rate 76.5 cents per mile, up four cents from 2026 (72.5 cents). 36 cents of the 76.5 cents per mile rate in 2027 is attributable to depreciation (up from 35 cents per mile for 2026). Medical and moving 22.5 cents; charitable 14 cents, unchanged.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents",
+          "title": "IRS IR-2025-128: IRS sets 2026 business standard mileage rate at 72.5 cents per mile",
+          "supports": "Dec. 29, 2025 (historical content). Beginning Jan. 1, 2026, the business standard mileage rate is 72.5 cents per mile, up 2.5 cents from 2025. Taxpayers may instead choose to calculate the actual costs of using their vehicle.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "IRS mileage rate 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#TaxTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "IRS mileage rate 2027",
+        "standard mileage rate 2027",
+        "76.5 cents per mile",
+        "business mileage deduction",
+        "Notice 2027-2",
+        "mileage vs actual expenses",
+        "small business taxes 2027"
+      ],
+      "description": "IRS mileage rate 2027: business miles are deductible at 76.5 cents from January 1 (Notice 2027-2), up from 72.5 cents in early 2026 and 76 cents from July 2026; 36 cents of it is depreciation. You can deduct real car expenses instead, but for a car you own the standard rate must be used in its first business year to keep the choice later. Sources: IRS IR-2026-155; KPMG; IRS IR-2025-128. Question for you: do you track business miles with an app or a paper log?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: a per-mile deduction instead of a benefit limit. Seasonal: effective January 1, 2027, announced December 28. Earlier 'IRS Mileage Rate 2026' covered the choice of method; this covers the new 2027 number, its mid-2026 step and the depreciation share. Gap: most clips give the rate alone, without the July 2026 step or the first-year rule.",
+      "hypothesis": "A brand-new January number with a deduction stake draws searchers checking the rate this week."
+    },
+    {
+      "n": 6,
+      "title": "California FUTA 2026: $147 per Worker, Not $42",
+      "title_candidates": [
+        "California FUTA 2026: $147 per Worker, Not $42",
+        "California Employers Owe $105 More FUTA per Worker",
+        "FUTA Credit Reduction 2026: Why California Pays 2.1%",
+        "California FUTA Tax 2026: The $105 Surprise"
+      ],
+      "script": "California employers owe $147 of federal unemployment tax per worker for 2026, not the usual $42. Normally FUTA is 6 percent of the first $7,000 of wages, with a 5.4 percent credit for state unemployment tax, so the net is 0.6 percent, or $42. But California has borrowed from the federal government for unemployment benefits since June 3, 2020, and didn't repay by the November 10 deadline. So its credit drops by 1.5 percent, to 3.9 percent. The net rate becomes 2.1 percent, an extra $105 per worker. Paylocity and EY say California is the only state with a reduction for 2026. The extra tax is due February 1, 2027. So for every California employee, budget $147, not $42. Follow DAAS Business for the payroll taxes that quietly grow for small firms.",
+      "scenes": [
+        {
+          "text": "$147 per worker, not $42",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Usual FUTA",
+              "points": [
+                "$42 per worker"
+              ]
+            },
+            "right": {
+              "title": "California 2026",
+              "points": [
+                "$147 per worker"
+              ]
+            }
+          }
+        },
+        {
+          "text": "6% − 5.4% = 0.6%",
+          "visual_intent": "the normal math",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "6% FUTA on $7,000",
+              "5.4% state credit",
+              "0.6% net = $42"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Borrowing since June 3, 2020",
+          "visual_intent": "the cause",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Federal unemployment loans",
+              "Not repaid by November 10"
+            ]
+          }
+        },
+        {
+          "text": "Credit: 5.4% → 3.9%",
+          "visual_intent": "the reduction",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Normal credit",
+              "points": [
+                "5.4%"
+              ]
+            },
+            "right": {
+              "title": "California 2026",
+              "points": [
+                "3.9%"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Net 2.1%: +$105",
+          "visual_intent": "the cost",
+          "visual": {
+            "kind": "bars",
+            "title": "FUTA per worker, $",
+            "items": [
+              [
+                "Usual",
+                42
+              ],
+              [
+                "California 2026",
+                147
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Only California",
+          "visual_intent": "who",
+          "visual": {
+            "kind": "number",
+            "value": "1",
+            "label": "state with a 2026 FUTA credit reduction"
+          }
+        },
+        {
+          "text": "$147, not $42",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "$147",
+            "label": "FUTA per California worker, due February 1, 2027"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://taxnews.ey.com/news/2026-2476",
+          "title": "EY Tax News 2026-2476: FUTA credit reduction applies only in California for 2026",
+          "supports": "18 November 2026. A FUTA credit reduction applies only in California. California employers are subject to a net FUTA rate of 2.1% for 2026 (credit reduction 1.5%); on $7,000 of wages the FUTA tax is $147, an additional $105 per employee ($147 - $42). The regular FUTA rate is 0.6% ($42). The increase in FUTA tax is due on February 1, 2027. A reduction applies if the loan balance is not repaid in full by November 10. The Virgin Islands repaid its loan in 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://payroll.org/news-resources/news/news-detail/2026/11/13/california-faces-futa-credit-reduction-for-2026",
+          "title": "PayrollOrg: California faces FUTA credit reduction for 2026",
+          "supports": "11/13/26. California is subject to a FUTA credit reduction of 1.5% for 2026 because it could not pay back federal loans by the November 10, 2026, deadline. The additional tax is due February 1, 2027 (because January 31, 2027, is a Sunday).",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://edd.ca.gov/en/Payroll_Taxes/federal-unemployment-tax-act",
+          "title": "California EDD: Federal Unemployment Tax Act",
+          "supports": "For wages employers paid in 2026: federal law provides employers with a 5.4 percent tax credit toward the 6.0 percent FUTA tax; California's credit is reduced by 1.5 percent to a 3.9 percent credit for the 2026 tax year, so California employers will pay an extra $105 per employee. California began borrowing money from the federal government on June 3, 2020.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.paylocity.com/resources/tax-compliance/alerts/2026-futa-credit-reduction-states-announced/",
+          "title": "Paylocity: 2026 FUTA credit reduction states announced",
+          "supports": "November 25, 2026. California is the only state subject to a FUTA credit reduction for 2026, increasing annual federal unemployment taxes by $105 per employee. The standard FUTA tax rate is 6.0% on the first $7,000 of wages, with a credit of 5.4%.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "California FUTA credit reduction",
+      "hashtags": [
+        "#DAASBusiness",
+        "#Payroll",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "California FUTA 2026",
+        "FUTA credit reduction 2026",
+        "FUTA tax rate California",
+        "$105 per employee FUTA",
+        "Form 940 2026",
+        "federal unemployment tax",
+        "small business payroll taxes"
+      ],
+      "description": "California FUTA 2026: because the state did not repay its federal unemployment loans by November 10, its FUTA credit drops from 5.4% to 3.9%, so employers pay a net 2.1% on the first $7,000 of wages, $147 per worker instead of $42, an extra $105. California is the only state with a reduction for 2026; the extra tax is due February 1, 2027. Sources: EY; PayrollOrg; California EDD; Paylocity. Question for you: did your payroll software already add the $105?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed number costs a small firm; changed element: a state-specific cost instead of a benefit or deduction. Builds on Business's best video (FUTA, 63 views) without repeating it: that video explained why employers pay FUTA; this one gives the 2026 California surcharge. Seasonal: due February 1, 2027. Gap: payroll-vendor alerts, few Shorts with the $42 vs $147 contrast.",
+      "hypothesis": "A concrete per-worker dollar surprise tied to the channel's best-performing topic lifts Business views."
+    }
+  ]
+}

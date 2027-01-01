@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20270101-005",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Is It So Quiet After Snow? Even 1 Inch Absorbs Sound",
+  "title_candidates": [
+    "Why Is It So Quiet After Snow? Even 1 Inch Absorbs Sound",
+    "Quiet After Snow: Fresh Snow Absorbs Sound Like Foam",
+    "Fresh Snow Absorbs Sound: Why Icy Snow Makes It Loud",
+    "Snow Silence: Sound Absorption Up to 0.9"
+  ],
+  "description": "Why is it so quiet after snow? Fresh snow is porous and absorbs sound: acoustics engineers rate it about 0.5 to 0.9 on a 0-to-1 absorption scale, like the foams in cars and buildings, and even an inch helps. Once it melts and refreezes, the icy surface reflects sound, so noises carry farther. Sources: AccuWeather (David Herrin, University of Kentucky); CBC Quirks and Quarks; Louisville Public Media; Fox Weather. Question for you: have you noticed sounds carry farther once snow turns icy?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Snow",
+    "#WinterScience",
+    "#Shorts"
+  ],
+  "tags": [
+    "why is it quiet after snow",
+    "snow absorbs sound",
+    "snow acoustics",
+    "winter science",
+    "why snow is quiet",
+    "sound absorption",
+    "fresh snow"
+  ],
+  "script": "Fresh snow can make a busy road almost inaudible, and even one inch of it starts soaking up sound. Snow is porous. Sound waves enter the tiny spaces between the flakes and get absorbed instead of bouncing back. Engineer Corjan Buma told CBC the sound energy becomes heat. Engineers rate absorption from zero to one. David Herrin, at the University of Kentucky, puts snow between 0.5 and 0.9, comparable to the foams used inside cars and buildings. He says a couple of inches usually does it, but even an inch helps, especially with higher sounds. Then the snow melts and refreezes. The hard, icy surface reflects sound instead, so noises seem clearer and travel farther. So the quiet lasts while snow stays fresh. Follow DAAS Facts for the winter sounds science can explain.",
+  "scenes": [
+    {
+      "text": "Even 1 inch absorbs sound",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "1 inch",
+        "label": "of fresh snow starts absorbing sound"
+      }
+    },
+    {
+      "text": "Snow is porous",
+      "visual_intent": "the mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sound enters the gaps",
+          "Absorbed, not reflected",
+          "Quieter street"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Sound becomes heat",
+      "visual_intent": "the physics",
+      "visual": {
+        "kind": "number",
+        "value": "→ heat",
+        "label": "acoustic energy converted to heat (CBC)"
+      }
+    },
+    {
+      "text": "Absorption: 0.5 to 0.9",
+      "visual_intent": "the scale",
+      "visual": {
+        "kind": "bars",
+        "title": "Sound absorption (0 to 1)",
+        "items": [
+          [
+            "Snow, low",
+            0.5
+          ],
+          [
+            "Snow, high",
+            0.9
+          ],
+          [
+            "Perfect absorber",
+            1
+          ]
+        ],
+        "unit": "",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Like car and building foam",
+      "visual_intent": "the comparison",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Fresh snow",
+          "points": [
+            "Absorbs sound"
+          ]
+        },
+        "right": {
+          "title": "Acoustic foam",
+          "points": [
+            "Absorbs sound"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Melt, refreeze, reflect",
+      "visual_intent": "the twist",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Fresh, soft snow",
+          "points": [
+            "Absorbs: quiet"
+          ]
+        },
+        "right": {
+          "title": "Icy crust",
+          "points": [
+            "Reflects: sounds carry"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Quiet while it's fresh",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fresh snow: quiet",
+          "Packed or icy: louder"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.accuweather.com/en/weather-news/why-does-it-become-so-quiet-after-a-fresh-snowfall/70000676",
+      "title": "AccuWeather: Why does it become so quiet after a fresh snowfall?",
+      "supports": "Light, fluffy snow on the ground acts as a sound absorber, dampening sound waves much like commercial sound-absorbing products. David Herrin (University of Kentucky): snow is porous, and porous materials absorb sound well; sound absorption for snow is between 0.5 and 0.9; usually it takes a couple of inches of snow, but even an inch can be reasonably absorbing, especially at higher frequencies. When the snow surface melts and refreezes it can become hard and reflect sound waves, causing sounds to travel farther and become clearer (NSIDC).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://amp.cbc.ca/radio/quirks/jan-18-ancient-gum-preserves-genome-a-living-robot-wolf-puppies-play-fetch-and-more-1.5429990/why-does-a-snowfall-damp-sound-so-well-1.5429998",
+      "title": "CBC Quirks and Quarks: Why does a snowfall damp sound so well?",
+      "supports": "Corjan Buma (Acoustical Consultants Inc., University of Alberta): snow has excellent acoustic damping properties because it is so porous; acoustic energy is converted to heat energy. Absorption is rated from zero to one; a thick blanket of fresh snow registers about 0.9. The sound of a nearby busy road can be almost completely inaudible. As snow settles and the crust hardens, its sound absorbing ability decreases dramatically.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://lpm.org/news/2016-01-21/why-is-it-so-quiet-after-it-snows",
+      "title": "Louisville Public Media: Why is it so quiet after it snows?",
+      "supports": "January 21, 2016. David Herrin, University of Kentucky: snow is a pretty good sound absorber, comparable to many of the foams and fibers used inside cars and buildings. If snow becomes smooth and hard, the surface reflects sound waves, which may make sounds seem clearer and travel farther (NSIDC).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.foxweather.com/learn/learn-world-sound-different-after-snowstorm",
+      "title": "Fox Weather: Why the world sounds so different after a snowstorm",
+      "supports": "December 5, 2026. Fresh snow is absorptive; the deeper and more powdery the snow, the more absorptive it becomes. When snow melts and refreezes it turns from absorptive to reflective, and sounds that were muffled become amplified. Fewer people are out and about.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "why is it quiet after snow"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch65-fac-20270101-005",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 65, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "PROVEN Facts format: something the viewer can notice outside this week (like 'Autumn Leaves Were Yellow All Summer', 988 views). Never covered (checked all batch-*/jobs; earlier snow videos are squeak, whiteness, six sides). Gap: most clips stop at 'snow absorbs sound' without the 0.5-0.9 rating and the icy-snow reversal.",
+    "hook": "Fresh snow can make a busy road almost inaudible, and even one inch of it starts soaking up sound.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Even 1 inch absorbs sound'",
+    "cta": "Follow DAAS Facts for the winter sounds science can explain.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A sensory winter moment with one number repeats Facts' seasonal winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
