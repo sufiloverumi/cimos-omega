@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-01T14:35:33Z (deterministic, from omega-ledger). Verified publications to date: **196**.
+Generated 2027-01-01T14:35:49Z (deterministic, from omega-ledger). Verified publications to date: **196**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
