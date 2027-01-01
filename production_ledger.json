@@ -1635,6 +1635,13 @@
       "policy": "editorial-v3",
       "released": true,
       "run_id": "53151379902"
+    },
+    "TEC-20261224-001": {
+      "at": "2027-01-01T14:31:11Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "53151379902"
     }
   },
   "ops_requests": {
@@ -12235,6 +12242,30 @@
       "stage": "DELIVERED",
       "title": "eSIM Explained: Why the US iPhone 14 Has No SIM Tray",
       "verified_sha256": "5352705c68be29c6154a4d2778699b41208d90a33b53709e11456d527cd83df6"
+    },
+    "TEC-20261224-001": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 47c2d4fcb496a66f9b0b9c6d42d403a3c8aff00d11ea12de4ad26d8aa55c02c7",
+      "approved_at": "2027-01-01T14:31:04.009463+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "853e163a838c07bebbd5e4d89a9f4f1536d2027d18a5d6c466402a448fe3e074",
+      "bytes": 10608640,
+      "channel_key": "DAAS-TECH",
+      "deliver_run_id": "53151379902",
+      "delivered_at": "2027-01-01T14:31:11Z",
+      "description": "NIST password rules: sites should never force scheduled password changes. NIST SP 800-63B-4 says verifiers shall not require periodic changes, only a change on evidence of compromise. A password that is your only factor must be at least 15 characters (8 with multi-factor authentication); sites should accept at least 64. No forced mixes of symbols, numbers and capitals; instead, a blocklist of common or compromised passwords. No hints or security questions, and password managers and autofill must be allowed. Sources: NIST SP 800-63B-4; Kaspersky; Dark Reading. Question for you: does any site still make you change your password on a schedule?\n\n#DAASTech #Passwords #CyberSecurity #Shorts",
+      "duration_s": 52.39,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261224-001/853e163a838c/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-TECH/TEC-20261224-001/853e163a838c/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-53151379902",
+      "stage": "DELIVERED",
+      "title": "NIST Password Rules: Never Force a Scheduled Change",
+      "verified_sha256": "853e163a838c07bebbd5e4d89a9f4f1536d2027d18a5d6c466402a448fe3e074"
     }
   },
   "requests": {
