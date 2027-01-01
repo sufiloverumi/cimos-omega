@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20270101-003",
+  "channel_key": "DAAS-TECH",
+  "title": "4K TV Resolution: It's 3,840 Pixels Wide, Not 4,000",
+  "title_candidates": [
+    "4K TV Resolution: It's 3,840 Pixels Wide, Not 4,000",
+    "4K vs UHD: Why Your 4K TV Is 3,840 Pixels",
+    "4K TV Is 3,840 x 2,160: Where the K Comes From"
+  ],
+  "description": "4K TV resolution: consumer 4K (Ultra HD) is 3,840 x 2,160 pixels, not 4,000 wide; the name comes from the nearly 4,000 horizontal pixels, while cinema DCI 4K is 4,096 x 2,160 and rare in consumer products. UHD has four times the pixels of 1080p Full HD, about 8 million. Sources: TechRadar; Tom's Hardware; Samsung. Question for you: what resolution does your TV's settings menu show?",
+  "hashtags": [
+    "#DAASTech",
+    "#4KTV",
+    "#TechTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "4K TV resolution",
+    "4K vs UHD",
+    "3840 x 2160",
+    "what is 4K",
+    "DCI 4K 4096",
+    "4K vs 1080p",
+    "Ultra HD TV"
+  ],
+  "script": "Your 4K TV isn't actually 4,000 pixels wide. It's 3,840. Consumer 4K, also called Ultra HD, is 3,840 by 2,160 pixels. The name comes from that width being close to 4,000, and Samsung says the K simply stands for thousand. Digital cinema uses a different standard: DCI 4K is 4,096 by 2,160, and Tom's Hardware says that's rare in consumer products. So the TV version is a little narrower than the cinema one. What you do get is four times the pixels of a 1080p Full HD set, about 8 million against about 2 million. TechRadar puts it at around four times what a 1080p set can display. So a 4K TV at 3,840 pixels wide is doing what its label promises. Follow DAAS Tech for the screen numbers decoded in seconds.",
+  "scenes": [
+    {
+      "text": "4K ≠ 4,000 pixels",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Name",
+          "points": [
+            "4K"
+          ]
+        },
+        "right": {
+          "title": "Actual width",
+          "points": [
+            "3,840 pixels"
+          ]
+        }
+      }
+    },
+    {
+      "text": "UHD: 3,840 × 2,160",
+      "visual_intent": "the spec",
+      "visual": {
+        "kind": "number",
+        "value": "3,840 × 2,160",
+        "label": "consumer 4K, Ultra HD"
+      }
+    },
+    {
+      "text": "K = thousand",
+      "visual_intent": "the name",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "About 4,000 wide",
+          "K for thousand",
+          "4K"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Cinema 4K: 4,096 wide",
+      "visual_intent": "the other 4K",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "DCI cinema",
+          "points": [
+            "4,096 × 2,160"
+          ]
+        },
+        "right": {
+          "title": "TV (UHD)",
+          "points": [
+            "3,840 × 2,160"
+          ]
+        }
+      }
+    },
+    {
+      "text": "4× the pixels of 1080p",
+      "visual_intent": "the gain",
+      "visual": {
+        "kind": "bars",
+        "title": "Pixels, millions (approx.)",
+        "items": [
+          [
+            "1080p",
+            2
+          ],
+          [
+            "4K UHD",
+            8
+          ]
+        ],
+        "unit": "million",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "4× the detail",
+      "visual_intent": "the math",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "1080p: ~2 million",
+          "× 4",
+          "4K: ~8 million"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "3,840: working as labeled",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "3,840",
+        "label": "pixels wide: a true consumer 4K TV"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.techradar.com/news/what-is-4k-resolution-ultra-hd",
+      "title": "TechRadar: What is 4K resolution?",
+      "supports": "4K resolution, the way most TV companies define it, is 3840 x 2160 pixels, or 2160p. 4K screens have about 8 million pixels, around four times what a 1080p set can display. It's called 4K because the images are around 4,000 pixels wide. The digital cinema standard is 4096 x 2160.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.tomshardware.com/news/4k-definition,37642.html",
+      "title": "Tom's Hardware: What Is 4K / UHD Resolution?",
+      "supports": "DCI defines 4K resolution as 4096 x 2160, but this resolution is rare in consumer products. TVs labeled 4K have a 3840 x 2160 resolution, officially considered Ultra HD (UHD).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.samsung.com/ae/tvs/tv-buying-guide/what-is-4k-tv/",
+      "title": "Samsung: What is 4K TV?",
+      "supports": "A 4K TV has a resolution of 3,840 x 2,160 pixels and can deliver four times the detail of Full HD. 1080p: approx. 2 million pixels; 4K: approx. 8 million pixels, four times as many as FHD. The K simply stands for thousand, pointing to the nearly 4,000 horizontal pixels.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "4K TV resolution"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-tec-20270101-003",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "PROVEN Tech format: why a device number looks wrong (best: storage sizes, 214 views). Never covered (checked all batch-*/jobs). Gap: most clips explain 4K vs 1080p without the 3,840-vs-4,096 naming gap.",
+    "hook": "Your 4K TV isn't actually 4,000 pixels wide.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '4K ≠ 4,000 pixels'",
+    "cta": "Follow DAAS Tech for the screen numbers decoded in seconds.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 'label doesn't match the number' TV topic beats Tech's device-topic median.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

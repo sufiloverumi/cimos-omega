@@ -1,0 +1,333 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Coffee Prices: $6.32 in 2024, $9.33 Now",
+      "title_candidates": [
+        "Coffee Prices: $6.32 in 2024, $9.33 Now",
+        "Coffee $6.32 to $9.33 a Pound: It Stayed High",
+        "Coffee Costs $3 More a Pound Than in 2024"
+      ],
+      "script": "Ground coffee averaged $6.32 a pound in 2024. In November 2026, the BLS average was $9.33. That's about $3 more for the very same pound of coffee. Most of the jump came fast: the 2025 average was $8.18, up 29.4 percent over 2024. And the price hasn't come back down. November's price was only 0.8 percent above a year earlier, so the high price has quietly become the normal price. For a household that buys coffee every week, that extra $3 a pound shows up on every receipt. This is education, not advice. Compare the price per pound, not the price of the bag, because bag sizes differ. So coffee went from $6.32 to $9.33 a pound, and it is holding there. Follow The Money Systems for the grocery prices that rose and stayed.",
+      "scenes": [
+        {
+          "text": "Coffee: $6.32 → $9.33",
+          "visual_intent": "hook two prices",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2024 average",
+              "points": [
+                "$6.32 a pound"
+              ]
+            },
+            "right": {
+              "title": "Nov 2026",
+              "points": [
+                "$9.33 a pound"
+              ]
+            }
+          }
+        },
+        {
+          "text": "+$3 a pound",
+          "visual_intent": "the calculation",
+          "visual": {
+            "kind": "number",
+            "value": "+$3",
+            "label": "per pound, 2024 average to Nov 2026"
+          }
+        },
+        {
+          "text": "2025: $8.18, +29.4%",
+          "visual_intent": "the jump",
+          "visual": {
+            "kind": "bars",
+            "title": "Coffee, $ per pound",
+            "items": [
+              [
+                "2024",
+                6.32
+              ],
+              [
+                "2025",
+                8.18
+              ],
+              [
+                "Nov 2026",
+                9.33
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Only +0.8% this year",
+          "visual_intent": "the plateau",
+          "visual": {
+            "kind": "number",
+            "value": "+0.8%",
+            "label": "Nov 2026 vs Nov 2025"
+          }
+        },
+        {
+          "text": "On every weekly receipt",
+          "visual_intent": "household view",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Weekly coffee",
+              "$3 more a pound",
+              "Every receipt"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Price per pound, not per bag",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Check the unit price",
+              "Compare per pound",
+              "Ignore bag size"
+            ]
+          }
+        },
+        {
+          "text": "$6.32 → $9.33, holding",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2024",
+              "points": [
+                "$6.32"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "$9.33"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.usinflationcalculator.com/inflation/coffee-prices-by-year-and-adjust-for-inflation",
+          "title": "US Inflation Calculator: Coffee Prices by Year (BLS average price, 100% ground roast)",
+          "supports": "In November 2026, the U.S. average price of a pound of ground coffee was $9.329, 0.9% higher than the previous month and 0.8% higher than a year earlier. Annual averages per pound: 2025 $8.180 (+29.4% over 2024), 2024 $6.322, 2023 $6.156, 2022 $5.891. Source: BLS average price for 100% ground roast coffee, all sizes.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://fred.stlouisfed.org/series/APU0000717311",
+          "title": "FRED: Average Price: Coffee, 100%, Ground Roast, All Sizes (Cost per Pound/453.6 Grams) in U.S. City Average (APU0000717311)",
+          "supports": "Latest observation Nov 2026: 9.329 U.S. dollars per pound (not seasonally adjusted, monthly; updated Dec 10, 2026). Oct 2026 9.249; Sep 2026 9.332.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.bls.gov/regions/mid-atlantic/data/AverageRetailFoodAndEnergyPrices_USandWest_Table.htm",
+          "title": "BLS: Average Retail Food and Energy Prices, U.S. City Average and West Region",
+          "supports": "U.S. city average, Nov. 2025 / Oct. 2026 / Nov. 2026: coffee, 100% ground roast, per lb $9.258 / $9.249 / $9.329 (0.8% from Nov. 2025); gasoline, unleaded regular, per gallon $3.228 / $4.454 / $3.948 (22.3% from Nov. 2025).",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "coffee prices",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#CoffeePrices",
+        "#Budget",
+        "#Shorts"
+      ],
+      "tags": [
+        "coffee prices",
+        "coffee prices 2026",
+        "price of coffee per pound",
+        "BLS coffee price",
+        "grocery prices",
+        "food inflation",
+        "grocery budget"
+      ],
+      "description": "Coffee prices: BLS average ground coffee was $6.32 a pound in 2024 and $9.33 in November 2026, about $3 more; the 2025 average was $8.18 (+29.4%), and November 2026 was only 0.8% above a year earlier, so the price has held. Education only, not financial advice. Sources: US Inflation Calculator (BLS series); FRED; BLS Average Retail Food and Energy Prices. Question for you: has your coffee habit changed since prices rose?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        72,
+        76
+      ],
+      "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side with one calculation; changed element: a two-year span that shows a price rising and holding. Official BLS series. Never covered (checked all batch-*/jobs; MON-20270101-002 is eggs and milk). Gap: most coffee-price clips cover futures markets, not the shelf price a household pays.",
+      "hypothesis": "A daily-habit price with two real numbers in the title lifts Money Systems' Shorts-feed views."
+    },
+    {
+      "n": 4,
+      "title": "Gas Prices: $3.23 Last November, $3.95 This November",
+      "title_candidates": [
+        "Gas Prices: $3.23 Last November, $3.95 This November",
+        "Gas Prices Up 22.3% in a Year: $3.95 a Gallon",
+        "Gas Prices Hit a November Record: $3.82"
+      ],
+      "script": "Regular gas cost 22.3 percent more this November than it did a year earlier. The BLS average price was $3.23 a gallon in November 2025 and $3.95 in November 2026. AAA's own tally put November at $3.82 a gallon, the highest November on record. On November 5, AAA's national average reached $4.10, and before 2026 it had never topped $4 in any November. Prices have eased since then. The EIA's weekly average for December 28 was $3.32 a gallon, still above a year ago. So the pump price has come down from the peak, but not back to last year. This is education, not advice. To see your own added spending, compare a year of fuel receipts, not a single fill-up. Follow The Money Systems for the pump prices that reshape a monthly budget.",
+      "scenes": [
+        {
+          "text": "Gas: +22.3% in a year",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Nov 2025",
+              "points": [
+                "$3.23 a gallon"
+              ]
+            },
+            "right": {
+              "title": "Nov 2026",
+              "points": [
+                "$3.95 a gallon"
+              ]
+            }
+          }
+        },
+        {
+          "text": "BLS: $3.23 → $3.95",
+          "visual_intent": "the two prices",
+          "visual": {
+            "kind": "number",
+            "value": "+22.3%",
+            "label": "regular gasoline, Nov 2025 to Nov 2026 (BLS)"
+          }
+        },
+        {
+          "text": "AAA: $3.82, a November record",
+          "visual_intent": "the record",
+          "visual": {
+            "kind": "number",
+            "value": "$3.82",
+            "label": "AAA November 2026 average, highest November on record"
+          }
+        },
+        {
+          "text": "Nov 5: $4.10",
+          "visual_intent": "the peak",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Nov 5, 2026: $4.10",
+              "First November above $4"
+            ]
+          }
+        },
+        {
+          "text": "Dec 28: $3.32",
+          "visual_intent": "the latest",
+          "visual": {
+            "kind": "bars",
+            "title": "Regular gas, $ per gallon",
+            "items": [
+              [
+                "Nov 5",
+                4.1
+              ],
+              [
+                "Nov avg (AAA)",
+                3.82
+              ],
+              [
+                "Dec 28 (EIA)",
+                3.32
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Down from peak, above last year",
+          "visual_intent": "the takeaway",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "November peak",
+              "Prices ease",
+              "Still above a year ago"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Compare a year of receipts",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Collect fuel receipts",
+              "Compare year over year",
+              "Not one fill-up"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bls.gov/regions/mid-atlantic/data/AverageRetailFoodAndEnergyPrices_USandWest_Table.htm",
+          "title": "BLS: Average Retail Food and Energy Prices, U.S. City Average and West Region",
+          "supports": "U.S. city average, Nov. 2025 / Oct. 2026 / Nov. 2026: coffee, 100% ground roast, per lb $9.258 / $9.249 / $9.329 (0.8% from Nov. 2025); gasoline, unleaded regular, per gallon $3.228 / $4.454 / $3.948 (22.3% from Nov. 2025).",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://gasprices.aaa.com/national-average-falls-12-cents-in-one-week/",
+          "title": "AAA: National average falls 12 cents in one week",
+          "supports": "November 5, 2026: the national average for a gallon of regular gasoline is $4.10 ($4.1003), down 12 cents from last week; one year ago $3.0790. Before 2026, the national average had never gone above $4 per gallon during the month of November.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://stockanalysis.com/news/us-gas-prices-record-november-2026/",
+          "title": "StockAnalysis: Gas prices set November record at $3.82",
+          "supports": "Dec 4, 2026: US drivers paid an average of $3.82 per gallon for regular gasoline in November, the highest November on record (AAA). A year ago the national average was below $3 a gallon.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.eia.gov/PETROLEUM/GASDIESEL/index.php",
+          "title": "EIA: Gasoline and Diesel Fuel Update",
+          "supports": "Release December 29, 2026. U.S. regular gasoline, week of 12/28/26: $3.318 per gallon (12/21/26 $3.324; 12/14/26 $3.393). Change from year ago: +$0.507 per gallon.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "gas prices",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#GasPrices",
+        "#Budget",
+        "#Shorts"
+      ],
+      "tags": [
+        "gas prices",
+        "gas prices 2026",
+        "average gas price",
+        "EIA gasoline price",
+        "gas price vs last year",
+        "fuel budget",
+        "cost of a fill-up"
+      ],
+      "description": "Gas prices rose 22.3% in a year: the BLS average for regular gasoline was $3.23 a gallon in November 2025 and $3.95 in November 2026. AAA says November averaged $3.82, the highest November on record, and the EIA weekly average was $3.32 on December 28, still above a year ago. Education only, not financial advice. Sources: BLS; AAA; StockAnalysis; EIA. Question for you: how many gallons do you buy in a typical month?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        72,
+        76
+      ],
+      "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side with one calculation; changed element: fuel instead of groceries, with a record month. Official BLS and EIA data. Never covered (checked all batch-*/jobs). Gap: most gas-price clips give today's average without the year-ago price beside it.",
+      "hypothesis": "A fill-up cost everyone recognises beats Money Systems' 1-view median in the Shorts feed."
+    }
+  ]
+}

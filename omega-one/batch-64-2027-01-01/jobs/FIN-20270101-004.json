@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20270101-004",
+  "channel_key": "DAAS-FINANCE",
+  "title": "0% Capital Gains 2027: Up to $102,100 for Couples",
+  "title_candidates": [
+    "0% Capital Gains 2027: Up to $102,100 for Couples",
+    "0% Capital Gains Tax 2027: $51,050 Single, $102,100 Joint",
+    "Capital Gains Tax 2027: Pay 0% Under $102,100"
+  ],
+  "description": "0% capital gains 2027: married couples pay 0% on long-term capital gains with taxable income up to $102,100 (from $98,900 in 2026), single filers up to $51,050 and heads of household up to $68,350 (IRS Rev. Proc. 2026-35). Education only, not investment or tax advice. Sources: IRS; Kiplinger; SuperMoney; TS CPA. Question for you: did you know the 0% bracket goes this high?",
+  "hashtags": [
+    "#DAASFinance",
+    "#CapitalGains",
+    "#TaxPlanning",
+    "#Shorts"
+  ],
+  "tags": [
+    "0% capital gains 2027",
+    "capital gains tax 2027",
+    "capital gains brackets 2027",
+    "long-term capital gains rate",
+    "0% capital gains bracket",
+    "Rev. Proc. 2026-35",
+    "tax planning 2027"
+  ],
+  "script": "Married couples can have up to $102,100 of taxable income in 2027 and still pay 0% on long-term gains. That's the IRS limit in Revenue Procedure 2026-35, up from $98,900 for 2026. For single filers, the 0% bracket runs to $51,050. The rates themselves don't change. Long-term gains are still taxed at zero, 15 or 20 percent, depending on taxable income. Only the income lines moved, adjusted for inflation. Above the 0% line, the next dollars of gain are taxed at 15 percent. This is education, not advice. Before you sell an investment this year, estimate your 2027 taxable income first. So a married couple at or under $102,100 of taxable income in 2027 pays a 0% federal rate on long-term gains. Follow DAAS Finance for the tax thresholds that move every January.",
+  "scenes": [
+    {
+      "text": "Couples: 0% up to $102,100",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$102,100",
+        "label": "2027 0% capital gains limit, married filing jointly"
+      }
+    },
+    {
+      "text": "$98,900 → $102,100",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$98,900"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$102,100"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Single $51,050, HoH $68,350",
+      "visual_intent": "other filers",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 0% limit",
+        "items": [
+          [
+            "Single",
+            51050
+          ],
+          [
+            "Head of household",
+            68350
+          ],
+          [
+            "Joint",
+            102100
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Rates: 0, 15, 20%",
+      "visual_intent": "the rates",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "0%",
+          "15%",
+          "20%"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Adjusted for inflation",
+      "visual_intent": "why it moved",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "2026 limits",
+          "Inflation adjustment",
+          "2027 limits"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Estimate 2027 income first",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Estimate taxable income",
+          "Compare with $102,100",
+          "Then decide when to sell"
+        ]
+      }
+    },
+    {
+      "text": "$102,100: 0% on long-term gains",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "0%",
+        "label": "up to $102,100 taxable income, couples, 2027"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "title": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+      "supports": "Section 3.03: maximum zero rate amounts for 2027: married filing jointly $102,100; married filing separately $51,050; head of household $68,350; all other individuals $51,050. Maximum 15 percent rate amounts: $633,600 joint; $316,800 separate; $598,400 head of household; $563,200 all other individuals. Section 3.05(1): for 2027, the maximum child tax credit under section 24(a) is $2,300. Section 3.05(2): the refundable amount under section 24(d)(1)(A) is $1,800. Released November 5, 2026.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.kiplinger.com/taxes/irs-updates-capital-gains-tax-thresholds-for-2027",
+      "title": "Kiplinger: IRS Updates Capital Gains Tax Thresholds for 2027",
+      "supports": "November 19, 2026. Long-term capital gains tax rates remain at 0%, 15%, and 20%, but the income thresholds have shifted. Married filing jointly 0% threshold rises from $98,900 in 2026 to $102,100 in 2027; the 20% threshold from $613,700 to $633,600. The thresholds are adjusted for inflation each year.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.supermoney.com/zero-percent-capital-gains-2027",
+      "title": "SuperMoney: 0% Capital Gains Tax in 2027",
+      "supports": "0% long-term capital gains limits: married filing jointly $98,900 in 2026, rising to $102,100 in 2027; head of household $66,200 to $68,350; single $49,450 to $51,050.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://tscpatax.com/articles/capital-gains-tax-rates-2027",
+      "title": "TS CPA: Capital Gains Tax Rates 2027",
+      "supports": "Rev. Proc. 2026-35 section 3.03: 2027 0% rate up to $51,050 single, $102,100 married filing jointly, $68,350 head of household; 20% starts above $563,200 single and $633,600 joint. 2026: $49,450 single, $98,900 joint, $66,200 head of household.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "0% capital gains 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-fin-20270101-004",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "PROVEN Finance format: a new-year official limit with the figure in the title. Never covered (FIN-20261208-001 is the $3,000 loss cap, a different rule). Seasonal: 2027 thresholds apply from January. Gap: most clips list brackets without stating that the rates are unchanged and only thresholds moved.",
+    "hook": "Married couples can have up to $102,100 of taxable income in 2027 and still pay 0% on long-term gains.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Couples: 0% up to $102,100'",
+    "cta": "Follow DAAS Finance for the tax thresholds that move every January.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 0% figure with a six-figure threshold in the title performs like Finance's new-year limit winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

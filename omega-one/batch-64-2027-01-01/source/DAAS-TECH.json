@@ -1,0 +1,336 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 3,
+      "title": "4K TV Resolution: It's 3,840 Pixels Wide, Not 4,000",
+      "title_candidates": [
+        "4K TV Resolution: It's 3,840 Pixels Wide, Not 4,000",
+        "4K vs UHD: Why Your 4K TV Is 3,840 Pixels",
+        "4K TV Is 3,840 x 2,160: Where the K Comes From"
+      ],
+      "script": "Your 4K TV isn't actually 4,000 pixels wide. It's 3,840. Consumer 4K, also called Ultra HD, is 3,840 by 2,160 pixels. The name comes from that width being close to 4,000, and Samsung says the K simply stands for thousand. Digital cinema uses a different standard: DCI 4K is 4,096 by 2,160, and Tom's Hardware says that's rare in consumer products. So the TV version is a little narrower than the cinema one. What you do get is four times the pixels of a 1080p Full HD set, about 8 million against about 2 million. TechRadar puts it at around four times what a 1080p set can display. So a 4K TV at 3,840 pixels wide is doing what its label promises. Follow DAAS Tech for the screen numbers decoded in seconds.",
+      "scenes": [
+        {
+          "text": "4K ≠ 4,000 pixels",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Name",
+              "points": [
+                "4K"
+              ]
+            },
+            "right": {
+              "title": "Actual width",
+              "points": [
+                "3,840 pixels"
+              ]
+            }
+          }
+        },
+        {
+          "text": "UHD: 3,840 × 2,160",
+          "visual_intent": "the spec",
+          "visual": {
+            "kind": "number",
+            "value": "3,840 × 2,160",
+            "label": "consumer 4K, Ultra HD"
+          }
+        },
+        {
+          "text": "K = thousand",
+          "visual_intent": "the name",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "About 4,000 wide",
+              "K for thousand",
+              "4K"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Cinema 4K: 4,096 wide",
+          "visual_intent": "the other 4K",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "DCI cinema",
+              "points": [
+                "4,096 × 2,160"
+              ]
+            },
+            "right": {
+              "title": "TV (UHD)",
+              "points": [
+                "3,840 × 2,160"
+              ]
+            }
+          }
+        },
+        {
+          "text": "4× the pixels of 1080p",
+          "visual_intent": "the gain",
+          "visual": {
+            "kind": "bars",
+            "title": "Pixels, millions (approx.)",
+            "items": [
+              [
+                "1080p",
+                2
+              ],
+              [
+                "4K UHD",
+                8
+              ]
+            ],
+            "unit": "million",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "4× the detail",
+          "visual_intent": "the math",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "1080p: ~2 million",
+              "× 4",
+              "4K: ~8 million"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "3,840: working as labeled",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "3,840",
+            "label": "pixels wide: a true consumer 4K TV"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.techradar.com/news/what-is-4k-resolution-ultra-hd",
+          "title": "TechRadar: What is 4K resolution?",
+          "supports": "4K resolution, the way most TV companies define it, is 3840 x 2160 pixels, or 2160p. 4K screens have about 8 million pixels, around four times what a 1080p set can display. It's called 4K because the images are around 4,000 pixels wide. The digital cinema standard is 4096 x 2160.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.tomshardware.com/news/4k-definition,37642.html",
+          "title": "Tom's Hardware: What Is 4K / UHD Resolution?",
+          "supports": "DCI defines 4K resolution as 4096 x 2160, but this resolution is rare in consumer products. TVs labeled 4K have a 3840 x 2160 resolution, officially considered Ultra HD (UHD).",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.samsung.com/ae/tvs/tv-buying-guide/what-is-4k-tv/",
+          "title": "Samsung: What is 4K TV?",
+          "supports": "A 4K TV has a resolution of 3,840 x 2,160 pixels and can deliver four times the detail of Full HD. 1080p: approx. 2 million pixels; 4K: approx. 8 million pixels, four times as many as FHD. The K simply stands for thousand, pointing to the nearly 4,000 horizontal pixels.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "4K TV resolution",
+      "hashtags": [
+        "#DAASTech",
+        "#4KTV",
+        "#TechTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "4K TV resolution",
+        "4K vs UHD",
+        "3840 x 2160",
+        "what is 4K",
+        "DCI 4K 4096",
+        "4K vs 1080p",
+        "Ultra HD TV"
+      ],
+      "description": "4K TV resolution: consumer 4K (Ultra HD) is 3,840 x 2,160 pixels, not 4,000 wide; the name comes from the nearly 4,000 horizontal pixels, while cinema DCI 4K is 4,096 x 2,160 and rare in consumer products. UHD has four times the pixels of 1080p Full HD, about 8 million. Sources: TechRadar; Tom's Hardware; Samsung. Question for you: what resolution does your TV's settings menu show?",
+      "factors": [
+        80,
+        76,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Tech format: why a device number looks wrong (best: storage sizes, 214 views). Never covered (checked all batch-*/jobs). Gap: most clips explain 4K vs 1080p without the 3,840-vs-4,096 naming gap.",
+      "hypothesis": "A 'label doesn't match the number' TV topic beats Tech's device-topic median."
+    },
+    {
+      "n": 4,
+      "title": "How Wide Is a 65 Inch TV? Only About 56.7 Inches",
+      "title_candidates": [
+        "How Wide Is a 65 Inch TV? Only About 56.7 Inches",
+        "65 Inch TV Is Only 56.7 Inches Wide: Measure First",
+        "65-Inch TV Dimensions: 56.7 Wide, 32 Tall",
+        "TV Size Warning: 65 Inches Is the Diagonal"
+      ],
+      "script": "A 65-inch TV is only about 56.7 inches wide, so don't measure your wall for 65. TV sizes are measured diagonally, corner to corner across the visible screen. The bezel, frame and stand aren't included. On a standard 16 by 9 screen, Best Buy lists a 65-inch at about 56.7 inches wide and 32 inches tall. A 55-inch is about 48 by 27. A 75-inch is about 65.4 by 36.8, so even it is narrower than its size. Best Buy says diagonal sizing gives one consistent standard, whatever a TV's proportions. Hisense adds that the frame isn't part of the number, and widths vary slightly between models. So before you buy, check the width and height on the spec sheet, not the size in the name. Follow DAAS Tech for the screen specs that hide in plain sight.",
+      "scenes": [
+        {
+          "text": "65-inch TV: 56.7 wide",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Size name",
+              "points": [
+                "65 inches"
+              ]
+            },
+            "right": {
+              "title": "Actual width",
+              "points": [
+                "56.7 inches"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Measured corner to corner",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Top corner",
+              "Diagonal",
+              "Opposite corner"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "No bezel, frame or stand",
+          "visual_intent": "what's excluded",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Bezel: not included",
+              "Frame: not included",
+              "Stand: not included"
+            ]
+          }
+        },
+        {
+          "text": "65-inch: 56.7 × 32",
+          "visual_intent": "the dimensions",
+          "visual": {
+            "kind": "number",
+            "value": "56.7 × 32",
+            "label": "inches, 65-inch 16:9 screen"
+          }
+        },
+        {
+          "text": "55, 65, 75: widths",
+          "visual_intent": "the table",
+          "visual": {
+            "kind": "bars",
+            "title": "Screen width, inches",
+            "items": [
+              [
+                "55-inch",
+                47.9
+              ],
+              [
+                "65-inch",
+                56.7
+              ],
+              [
+                "75-inch",
+                65.4
+              ]
+            ],
+            "unit": "in",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "One standard, any shape",
+          "visual_intent": "why diagonal",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Any proportions",
+              "Diagonal size",
+              "Consistent comparison"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check width and height",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Spec-sheet width",
+              "Spec-sheet height",
+              "Not the size in the name"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://blog.bestbuy.ca/tv-audio-home-theatre/how-wide-is-a-65-inch-tv",
+          "title": "Best Buy Canada: How wide is a 65-inch TV?",
+          "supports": "TVs are measured diagonally from corner to corner, not across width or height. 65-inch TV: width 56.7 inches (144 cm), height 32.0 inches (81.3 cm), depth 2-3 inches without stand.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://inchcalculator.com/169-tv-dimensions/",
+          "title": "Inch Calculator: 16:9 TV Dimensions",
+          "supports": "16:9 screens: screen width = 16 x diagonal / sqrt(16^2 + 9^2). 55-inch: 47.9 x 27 inches; 65-inch: 56.7 x 31.9 inches; 75-inch: 65.4 x 36.8 inches.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://uk.hisense.com/news-and-blogs/measure-tv-size",
+          "title": "Hisense: How to measure TV size",
+          "supports": "TV screen sizes are measured diagonally across the visible display area from corner to corner, not across the screen. Do not include the bezel, the frame or the stand. Approximate widths: 55-inch about 48 inches, 65-inch about 57 inches, 75-inch about 66 inches; figures can vary slightly between models. The method is used by TV manufacturers worldwide and provides a consistent way to compare screen sizes.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://blog.bestbuy.ca/tv-audio-home-theatre/how-tvs-are-measured-a-comprehensive-guide-on-tv-dimensions",
+          "title": "Best Buy Canada: How TVs are measured",
+          "supports": "TV size refers to the diagonal length of the screen, from one corner to its opposite; it provides a consistent standard regardless of the actual proportions of the TV.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "how wide is a 65 inch TV",
+      "hashtags": [
+        "#DAASTech",
+        "#TVBuying",
+        "#TechTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "65 inch TV dimensions",
+        "how wide is a 65 inch TV",
+        "TV size measured diagonally",
+        "TV dimensions by size",
+        "75 inch TV width",
+        "55 inch TV dimensions",
+        "TV buying guide"
+      ],
+      "description": "65 inch TV dimensions: TV sizes are measured diagonally across the visible screen, without the bezel, frame or stand, so a 65-inch 16:9 TV is only about 56.7 inches wide and 32 tall. A 55-inch is about 48 x 27 and a 75-inch about 65.4 x 36.8. Check the spec-sheet width before you buy. Sources: Best Buy Canada; Inch Calculator; Hisense. Question for you: did your last TV fit the space you measured?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Tech format: why a device number looks wrong. Never covered (checked all batch-*/jobs). Seasonal: post-holiday TV purchases. Gap: most clips give one size; this gives three and the excluded bezel.",
+      "hypothesis": "A size-name vs real-width contrast repeats the storage-size winner's pattern."
+    }
+  ]
+}
