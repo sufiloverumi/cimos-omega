@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-01T17:26:25Z (deterministic, from omega-ledger). Verified publications to date: **197**.
+Generated 2027-01-01T17:26:33Z (deterministic, from omega-ledger). Verified publications to date: **197**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 5 Buffer posts did not publish. At risk, still queued there: FAC-20261222-003, FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -37,12 +37,12 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 34 | 3 | 8 | Sun Jan 03 15:00 PT | 2 | 3 | 2217 |
-| DAAS-TECH | 34 | 3 | 8 | Sun Jan 03 18:00 PT | 2 | 3 | 1018 |
-| DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 3 | 1677 |
+| DAAS-LUXURY | 34 | 3 | 8 | Sun Jan 03 15:00 PT | 2 | 3 | 2221 |
+| DAAS-TECH | 34 | 3 | 8 | Sun Jan 03 18:00 PT | 2 | 3 | 1023 |
+| DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 3 | 1679 |
 | DAAS-BUSINESS | 32 | 0 | 4 | NONE | 4 | 4 | 498 |
 | MONEY-SYSTEMS | 34 | 0 | 5 | NONE | 4 | 3 | 208 |
-| DAAS-FACTS | 32 | 3 | 8 | Sun Jan 03 13:30 PT | 2 | 3 | 2980 |
+| DAAS-FACTS | 32 | 3 | 8 | Sun Jan 03 13:30 PT | 2 | 3 | 2982 |
 
 ## Published in the last 24 h
 - Thu Dec 31 15:00 PT DAAS-LUXURY LUX-20261222-004: https://www.youtube.com/watch?v=sa8N9P8sOY4
@@ -65,4 +65,4 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 90 min in 2027-01 (measured 2027-01-01T14:40:32+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2027-01-01T14:35:56Z
+- Public metrics updated: 2027-01-01T17:26:31Z
