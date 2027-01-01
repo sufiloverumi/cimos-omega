@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20270101-002",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Does Snow Squeak Below 14 Degrees? Crushed Crystals",
+  "title_candidates": [
+    "Why Does Snow Squeak Below 14 Degrees? Crushed Crystals",
+    "Snow Squeaks Only Below 14°F: Here's the Physics",
+    "Squeaky Snow Means It's Below 14 Degrees",
+    "Why Snow Squeaks in Deep Cold but Stays Quiet Near Freezing"
+  ],
+  "description": "Why does snow squeak? Below about 14°F (-10°C), boot pressure no longer melts the snow, so the ice crystals are crushed and squeak (CIMSS, University of Wisconsin); in milder snow they melt slightly and slide quietly. MIT's Craig Carter suggests tiny bonds between flakes snap at once, but calls it an idea, not proven. Sources: CIMSS; MPR News; Scientific American; Live Science. Question for you: how cold was it the last time your snow squeaked?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Snow",
+    "#WinterScience",
+    "#Shorts"
+  ],
+  "tags": [
+    "why does snow squeak",
+    "squeaky snow",
+    "snow squeak temperature",
+    "winter science",
+    "snow crystals",
+    "cold weather facts",
+    "snow sounds"
+  ],
+  "script": "Fresh snow isn't noisy until the air drops below about 14 degrees Fahrenheit, or minus 10 Celsius. Then every step squeaks. In milder snow, the pressure of your boot partly melts the crystals, so the snow flows and slides quietly under your foot. Below that temperature, there's no melting. The ice crystals under your boot are crushed instead, and that crushing is the squeak. MIT materials scientist Craig Carter suggests tiny bonds between the flakes snap all at once as the snow packs down. He calls it an idea, not a proven answer. Near freezing, a slippery film coats the crystals, nothing breaks, and you hear nothing at all. So that squeak under your boot is a cold-weather thermometer you can hear. Follow DAAS Facts for the winter science you can hear outside.",
+  "scenes": [
+    {
+      "text": "Snow squeaks below 14°F",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "14°F",
+        "label": "about -10°C: below this, snow squeaks"
+      }
+    },
+    {
+      "text": "Milder snow: it melts and flows",
+      "visual_intent": "warm case",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Boot pressure",
+          "Crystals partly melt",
+          "Snow flows quietly"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Colder snow: crystals crush",
+      "visual_intent": "cold case",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Boot pressure",
+          "No melting",
+          "Crystals crushed",
+          "Squeak"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Warm vs cold snow",
+      "visual_intent": "the contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Above 14°F",
+          "points": [
+            "Quiet"
+          ]
+        },
+        "right": {
+          "title": "Below 14°F",
+          "points": [
+            "Squeaks"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Tiny bonds snapping?",
+      "visual_intent": "the hypothesis",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "MIT's Craig Carter: bonds between flakes break",
+          "Still an idea, not proven"
+        ]
+      }
+    },
+    {
+      "text": "Near freezing: slippery, silent",
+      "visual_intent": "the opposite",
+      "visual": {
+        "kind": "number",
+        "value": "32°F",
+        "label": "near freezing, a liquid-like film: nothing breaks"
+      }
+    },
+    {
+      "text": "Squeak = colder than 14°F",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "number",
+        "value": "Squeak",
+        "label": "means the air is below about 14°F"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://cimss.ssec.wisc.edu/wxwise/squeak.html",
+      "title": "CIMSS, University of Wisconsin-Madison: Squeaking Snow",
+      "supports": "When snow is warmer than approximately 14F (-10C), the pressure of your boot partly melts the snow so it flows beneath the boot and no sound is made. When the snow is colder than -10C, the ice crystals beneath your boot are crushed, making a squeaking, or creaking, sound.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.mprnews.org/story/2010/01/05/why-does-snow-squeak-underfoot",
+      "title": "MPR News: Why does snow squeak underfoot?",
+      "supports": "Two answers: pressure and temperature. Below about 14 degrees Fahrenheit the snow crystals break and crash into each other as you step on them; in warmer snow the crystals slide quietly by each other as they are compacted.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.scientificamerican.com/article/why-does-snow-squeak-when-stepped-on/",
+      "title": "Scientific American: Why Does Snow Squeak When Stepped On?",
+      "supports": "W. Craig Carter, a materials scientist at the Massachusetts Institute of Technology, thinks tiny bonds between snowflakes crack as the snow is compressed. He calls it still just an idea; the squeak is little studied and less understood.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.livescience.com/physics-mathematics/why-does-snow-squeak-when-you-walk-on-it",
+      "title": "Live Science: Why does snow squeak when you walk on it?",
+      "supports": "MIT's W. Craig Carter: many tiny bonds between crystals break on a very small scale all at once. Near freezing, crystals are coated with a liquid-like film and are so slippery that nothing breaks, so you won't hear anything at all.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "why does snow squeak"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-fac-20270101-002",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "PROVEN Facts format: something the viewer can hear outside this week (like 'Autumn Leaves Were Yellow All Summer', 988 views). Never covered (checked all batch-*/jobs). Gap: most clips state one theory as fact; this gives the temperature line and says plainly the squeak is little studied.",
+    "hook": "Fresh snow isn't noisy until the air drops below about 14 degrees Fahrenheit, or minus 10 Celsius.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Snow squeaks below 14°F'",
+    "cta": "Follow DAAS Facts for the winter science you can hear outside.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "An everyday winter sense (sound) with a specific temperature performs like Facts' winter-science winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "batch": "daas_batch_63X",
+  "created": "2027-01-01",
+  "source_manifest": "original Claude scripts in omega-one/batch-63-2027-01-01/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20270101-001",
+      "draft_id": "claude-batch63-biz-20270101-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Connecticut Paid Sick Leave: Never Too Small to Comply",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 73.2,
+      "script_sha256": "93cb5703de7b4c8ca6556c3f9ef32f375ad7900ab21d8e18e0a3dc819b1b2b04",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270101-001",
+      "draft_id": "claude-batch63-mon-20270101-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Medicare Part D Cap 2027: $2,400, Up From $2,100",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 74.6,
+      "script_sha256": "19030b27b57e53a24ccfc644e1dfc5bbfbccb584a5ee63b8678eb46adefa737c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20270101-001",
+      "draft_id": "claude-batch63-fac-20270101-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Wolf Moon 2027: The Year's Closest Full Moon Is January 22",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 77.6,
+      "script_sha256": "6fd052e49566c0bae3780d6b6ee0a42cd5ecfc5815cd7fdc98e2151ad971d37b",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20270101-001",
+      "draft_id": "claude-batch63-fin-20270101-001",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Estate Tax Exemption 2027: $15.48 Million per Person",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "46744d23ca86125cc96e70bec7a3922818dc5a5c2500ba8b7359d0dbaccf7f38",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20270101-001",
+      "draft_id": "claude-batch63-lux-20270101-001",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Water Resistant Watch Warning: The Rating Isn't a Dive Depth",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 77.4,
+      "script_sha256": "0270de29e161703eed353161714f6d075f79172461b76c7176dc5c630f37d380",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20270101-001",
+      "draft_id": "claude-batch63-tec-20270101-001",
+      "channel_key": "DAAS-TECH",
+      "title": "100 Mbps Internet but 12.5 MB/s Downloads? Here's Why",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "ee25b35e36b3ea9bfd02a170f3b054c31a0dda388d68cc9a3f381631de9ace40",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270101-002",
+      "draft_id": "claude-batch63-mon-20270101-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Eggs $2.86 to $2.30: Why Your Grocery Bill Still Rose",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "2a55bf865dc5accd290ae5b6c06266b5bfffa789a321926bb44601b411913520",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20270101-002",
+      "draft_id": "claude-batch63-fac-20270101-002",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Does Snow Squeak Below 14 Degrees? Crushed Crystals",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "b2bd769a640943edfad8a26761f8dc7e546a355c77d63b1e45474164a1cadf34",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20270101-002",
+      "draft_id": "claude-batch63-fin-20270101-002",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Social Security Earnings Limit 2027: $25,560 Before Cuts",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "8b91ea927bc44f3ef3f891ce588af5b168e50d461707ceaf345ba62d2cbf38ec",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20270101-002",
+      "draft_id": "claude-batch63-lux-20270101-002",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Diamond Color Scale: The Hidden Reason the Top Grade Is D",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "113324e43308ce72a74d9e0463c7f3bf4a27fd6d28b2038a2a14ae2c714f543e",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20270101-002",
+      "draft_id": "claude-batch63-tec-20270101-002",
+      "channel_key": "DAAS-TECH",
+      "title": "Power Bank Capacity: Why Your Phone Never Gets It All",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "ad89bbbcc2fe5b797e6069533c2f46c1d6d04a4aecfb300868fc0eb8f7868cbd",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

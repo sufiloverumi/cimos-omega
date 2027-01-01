@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20270101-002",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Diamond Color Scale: The Hidden Reason the Top Grade Is D",
+  "title_candidates": [
+    "Diamond Color Scale: The Hidden Reason the Top Grade Is D",
+    "Diamond Color Scale: Why the Best Grade Is D, Not A",
+    "Diamond Color Grades: Why GIA Skipped A, B and C"
+  ],
+  "description": "Diamond color scale: GIA's D-to-Z scale, introduced in 1953, starts at D to avoid confusion with older systems that used A, B and C (with extra A's), plus Arabic and Roman numerals. D is colorless and Z is light yellow, brown or gray; diamonds are graded against master stones under controlled lighting, and small differences invisible to the untrained eye make a big difference in price. Sources: GIA 4Cs; GIA; Gems & Gemology. Question for you: would you pay more for a D than a G you can't tell apart?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds",
+    "#GIA",
+    "#Shorts"
+  ],
+  "tags": [
+    "diamond color scale",
+    "diamond color grades",
+    "GIA D to Z",
+    "why diamond color starts at D",
+    "D color diamond",
+    "diamond buying guide",
+    "4Cs of diamonds"
+  ],
+  "script": "The diamond color scale skips A, B and C and starts at the letter D. GIA introduced its D-to-Z scale in 1953. Before that, sellers used letters like A, B and C, with extra A's for the best stones, or numbers. GIA began at D to avoid confusion or association with those older systems. The scale runs from D, colorless, to Z, light yellow, brown or gray. Graders compare each diamond with master stones of known color, under controlled lighting. Many steps are so subtle they're invisible to the untrained eye. Yet GIA says these slight differences make a very big difference in quality and price, because diamonds are valued by how close they come to colorless. So D is the top color grade, not the fourth. Follow DAAS Luxury for the gem grades behind the price tag.",
+  "scenes": [
+    {
+      "text": "Diamond color grades start at D",
+      "visual_intent": "hook statement",
+      "visual": {
+        "kind": "number",
+        "value": "D",
+        "label": "the top grade on GIA's color scale"
+      }
+    },
+    {
+      "text": "GIA's D-to-Z scale: 1953",
+      "visual_intent": "the origin",
+      "visual": {
+        "kind": "number",
+        "value": "1953",
+        "label": "GIA introduced the D-to-Z color scale"
+      }
+    },
+    {
+      "text": "Old systems: AAA, 0-3, I-III",
+      "visual_intent": "the old mess",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "A, B, C (AAA for the best)",
+          "Arabic numerals 0, 1, 2, 3",
+          "Roman numerals I, II, III"
+        ]
+      }
+    },
+    {
+      "text": "Start fresh at D",
+      "visual_intent": "the reason",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Many old systems",
+          "Confusion",
+          "GIA starts at D"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "D colorless → Z light yellow",
+      "visual_intent": "the range",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "D",
+          "points": [
+            "Colorless"
+          ]
+        },
+        "right": {
+          "title": "Z",
+          "points": [
+            "Light yellow, brown or gray"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Graded against master stones",
+      "visual_intent": "the method",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Diamond",
+          "Master stones of known color",
+          "Controlled lighting",
+          "Grade"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Subtle to the eye, big in price",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "To the untrained eye",
+          "points": [
+            "Often invisible"
+          ]
+        },
+        "right": {
+          "title": "In price",
+          "points": [
+            "A very big difference"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4cs.gia.edu/en-us/diamond-color/",
+      "title": "GIA 4Cs: What is Diamond Color",
+      "supports": "The normal color range goes from D for colorless to Z for light yellow, light brown, or light gray. In 1953, GIA introduced the GIA D-to-Z Color Scale. To avoid confusion, comparison, or association with previous systems, GIA begins with the letter D. Stones are compared to masterstones with established color grades under controlled lighting.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.gia.edu/gia-about/4cs-color",
+      "title": "GIA: 4Cs Color D-to-Z",
+      "supports": "Earlier systems used letters (A, B and C, with multiple A's for the best stones) and Arabic (0, 1, 2, 3) and Roman (I, II, III) numerals; GIA wanted to start fresh. Diamonds are color-graded by comparing them to stones of known color under controlled lighting. Many of these color distinctions are so subtle as to be invisible to the untrained eye, but these slight differences make a very big difference in diamond quality and price. Diamonds are valued by how closely they approach colorlessness.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.gia.edu/cn/articles/winter-2008-color-grading-d-to-z-diamonds-king",
+      "title": "GIA Gems & Gemology: Color Grading D-to-Z Diamonds at the GIA Laboratory",
+      "supports": "Since its introduction in the early 1950s, GIA's D-to-Z scale has been used to color grade diamonds, using color reference diamonds (master stones) for visual comparison.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "diamond color scale"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-lux-20270101-002",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "PROVEN Luxury format: how a gem measure works. Never covered (carat and cut grades covered; color not). Gap: few clips answer why the scale starts at D, with GIA's own reason.",
+    "hook": "The diamond color scale skips A, B and C and starts at the letter D.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Diamond color grades start at D'",
+    "cta": "Follow DAAS Luxury for the gem grades behind the price tag.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A curiosity question about a familiar luxury grade performs like Luxury's measurement winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

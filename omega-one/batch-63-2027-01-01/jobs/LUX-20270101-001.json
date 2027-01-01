@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20270101-001",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Water Resistant Watch Warning: The Rating Isn't a Dive Depth",
+  "title_candidates": [
+    "Water Resistant Watch Warning: The Rating Isn't a Dive Depth",
+    "Water Resistant Watch: Never Treat the Rating as a Depth",
+    "Water Resistance Warning: Lab Tests Aren't Your Pool"
+  ],
+  "description": "Water resistant watch warning: a 30 m rating is a resistance class from dry, static lab tests, not a depth you can dive to. Timex lists 30 m for washing hands, 50 m for light swimming, 100 m for snorkeling and 200 m for recreational scuba; ISO 6425 dive watches must survive 125% of their rating, and gaskets age, so test yearly. Sources: Time+Tide; Timex; Gulf News; SJX Watches. Question for you: what rating is on the back of your watch?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Watches",
+    "#WatchCollector",
+    "#Shorts"
+  ],
+  "tags": [
+    "water resistant watch",
+    "30m water resistance",
+    "watch water resistance ratings",
+    "can I swim with my watch",
+    "ISO 6425 dive watch",
+    "ISO 22810",
+    "watch gaskets"
+  ],
+  "script": "A 30-meter watch is a risk in the pool, even though 30 meters sounds deep. That number isn't a diving depth. Most makers test water resistance with dry, static pressure tests in a lab. So the meter figure is a resistance class, not a target depth. Timex lists 30 meters for washing hands, 50 meters for light swimming, 100 meters for snorkeling, and 200 meters for recreational scuba diving. Time and Tide says a watch rated 200 meters is likely a real dive watch, and under the ISO 6425 divers' standard, a watch must survive 125 percent of its rating. Rubber gaskets can flatten or crack, so SJX suggests a yearly water-resistance test. So a 30-meter watch belongs near the sink, not in the pool. Follow DAAS Luxury for the watch specs that mean less than they say.",
+  "scenes": [
+    {
+      "text": "30m watch: a pool risk",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "30 m",
+        "label": "a resistance class, not a safe depth"
+      }
+    },
+    {
+      "text": "Dry, static lab tests",
+      "visual_intent": "how it's tested",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Dry pressure test",
+          "Lab conditions",
+          "Not real water movement"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Class, not depth",
+      "visual_intent": "the meaning",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "What buyers think",
+          "points": [
+            "Safe to 30 meters"
+          ]
+        },
+        "right": {
+          "title": "What it means",
+          "points": [
+            "Resistance class"
+          ]
+        }
+      }
+    },
+    {
+      "text": "30, 50, 100, 200 meters",
+      "visual_intent": "the ladder",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "30m: washing hands",
+          "50m: light swimming",
+          "100m: snorkeling",
+          "200m: recreational scuba"
+        ]
+      }
+    },
+    {
+      "text": "Dive watches: tested to 125%",
+      "visual_intent": "the diver standard",
+      "visual": {
+        "kind": "number",
+        "value": "125%",
+        "label": "of rating, ISO 6425 divers' watches"
+      }
+    },
+    {
+      "text": "Gaskets age: test yearly",
+      "visual_intent": "maintenance",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Rubber gaskets",
+          "Flatten or crack",
+          "Yearly pressure test"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "30m: sink yes, pool no",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "30 meters",
+          "points": [
+            "Sink and rain"
+          ]
+        },
+        "right": {
+          "title": "Pool",
+          "points": [
+            "Choose 100m or more"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://timeandtidewatches.com/watch-waterproof-guide/",
+      "title": "Time+Tide: How waterproof is your watch?",
+      "supports": "Most water resistance testing by watchmakers is dry or static tests, which don't use water at all; laboratory conditions are never the same as the real world. 30 metres does not mean water resistant to 30 metres below sea level. Once a watch gets to 200 metres, chances are it's a fit-for-purpose dive watch. ISO 6425 dive watches must withstand being statically submerged in 125% of their water-resistant rating. Rubber gaskets harden and lose their integrity.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://timex.com/Water-Resistance-Ratings.html",
+      "title": "Timex: Water Resistance Ratings",
+      "supports": "Most Timex watches come with a water-resistant rating of 30m, 50m, 100m or 200m. 30m: washing hands. 50m: washing hands, light swimming. 100m: light swimming, snorkelling, poolside diving, surfing. 200m: also recreational scuba diving.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://gulfnews.com/best-buys/why-a-30m-water-resistant-watch-is-not-a-swimming-watch-1.500639358",
+      "title": "Gulf News: Why a 30m water-resistant watch is not a swimming watch",
+      "supports": "ISO 22810 sets requirements and test methods for water resistant watches. The metre figure on a watch is best treated as a resistance classification, not a target depth. For regular swimming, 100m or 10 bar gives a useful margin.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://watchesbysjx.com/2018/05/the-beginners-guide-to-water-resistance-and-wristwatches.html",
+      "title": "SJX Watches: The Beginner's Guide to Water-Resistance and Wristwatches",
+      "supports": "Over time rubber gaskets can flatten, or become brittle and crack. Regular water-resistance testing on a yearly basis can prevent such problems.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "water resistant watch"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-lux-20270101-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "PROVEN Luxury format: how a watch measure works (watch power reserve, 685 views). Never covered (checked all batch-*/jobs). Gap: most clips list the ratings without saying they come from dry, static lab tests.",
+    "hook": "A 30-meter watch is a risk in the pool, even though 30 meters sounds deep.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '30m watch: a pool risk'",
+    "cta": "Follow DAAS Luxury for the watch specs that mean less than they say.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A watch number that means something different than it says repeats Luxury's best format.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 77.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

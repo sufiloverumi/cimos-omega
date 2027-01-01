@@ -1,0 +1,309 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Wolf Moon 2027: The Year's Closest Full Moon Is January 22",
+      "title_candidates": [
+        "Wolf Moon 2027: The Year's Closest Full Moon Is January 22",
+        "January 22 Wolf Supermoon: Closest Full Moon of 2027",
+        "Wolf Moon 2027: 357,644 km Away, 15% Brighter",
+        "The Closest Full Moon of 2027 Arrives January 22"
+      ],
+      "script": "On January 22, the Wolf Moon becomes the closest full Moon of 2027, about 357,644 kilometers from Earth's center. That makes it a supermoon. Star Walk says it looks about 7 percent larger and 15 percent brighter than an average full Moon. The exact full phase comes at 12:17 UTC. That's 4:17 in the morning Pacific time, or 7:17 Eastern. It sits in the constellation Cancer. The name Wolf Moon comes from the wolf calls heard on northern winter nights. February 20 brings the second and last full supermoon of the year, a little farther away at 363,306 kilometers. So if you only step out for one full Moon this winter, pick this one. January 22 is the closest full Moon of 2027. Follow DAAS Facts for the sky dates worth setting an alarm for.",
+      "scenes": [
+        {
+          "text": "Jan 22: closest full Moon of 2027",
+          "visual_intent": "hook date",
+          "visual": {
+            "kind": "number",
+            "value": "357,644 km",
+            "label": "Earth's center to the Moon, Jan 22, 2027"
+          }
+        },
+        {
+          "text": "7% larger, 15% brighter",
+          "visual_intent": "the size",
+          "visual": {
+            "kind": "bars",
+            "title": "vs an average full Moon",
+            "items": [
+              [
+                "Larger",
+                7
+              ],
+              [
+                "Brighter",
+                15
+              ]
+            ],
+            "unit": "%",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "12:17 UTC = 4:17 PT, 7:17 ET",
+          "visual_intent": "the time",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "12:17 UTC",
+              "4:17 a.m. Pacific",
+              "7:17 a.m. Eastern"
+            ]
+          }
+        },
+        {
+          "text": "In the constellation Cancer",
+          "visual_intent": "where",
+          "visual": {
+            "kind": "number",
+            "value": "Cancer",
+            "label": "the constellation behind the Moon"
+          }
+        },
+        {
+          "text": "Named for winter wolf calls",
+          "visual_intent": "the name",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Northern winter nights",
+              "Wolf calls",
+              "Wolf Moon"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Supermoons of 2027: Jan 22, Feb 20",
+          "visual_intent": "the pair",
+          "visual": {
+            "kind": "bars",
+            "title": "Full supermoon distance",
+            "items": [
+              [
+                "Jan 22",
+                357644
+              ],
+              [
+                "Feb 20",
+                363306
+              ]
+            ],
+            "unit": "km",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Closest of 2027: January 22",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "Jan 22",
+            "label": "the closest full Moon of 2027"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://starwalk.space/en/news/full-moon-january",
+          "title": "Star Walk: Full Moon in January 2027: Wolf Supermoon",
+          "supports": "The full Moon occurs January 22, at 12:17 UTC (Los Angeles, PST: January 22, 04:17; New York, EST: January 22, 07:17), approximately 357,644 km from Earth's center. It will be the year's closest Full Moon and the first of two full supermoons; January 22 and February 20 are the year's two full supermoons. About 7% larger in diameter and 15% brighter than an average Full Moon. The Moon will be in the constellation Cancer. Traditionally called the Wolf Moon.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://starwalk.space/ay/en/fullmoons2027",
+          "title": "Star Walk: When Is the Next Full Moon? Full Moon Calendar 2027",
+          "supports": "January 22, 2027, 12:17 UTC, Wolf Moon, constellation Cancer, 357,644 km; in 2027 this Full Moon has the year's biggest apparent lunar disk. The Wolf Moon takes its name from the wolf calls heard during northern winter nights. Supermoons in 2027: Jan 22 (357,644 km) and Feb 20 (363,306 km).",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://earthsky.org/space/what-is-a-supermoon",
+          "title": "EarthSky: What's a supermoon?",
+          "supports": "Full supermoons starting 2027: Jan 22: 222,229 miles (357,644 kilometers); Feb 20: 225,747 miles (363,306 kilometers). The average Moon distance is 238,900 miles (384,472 km).",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "wolf moon 2027",
+      "hashtags": [
+        "#DAASFacts",
+        "#WolfMoon",
+        "#Supermoon",
+        "#Shorts"
+      ],
+      "tags": [
+        "wolf moon 2027",
+        "January full moon 2027",
+        "supermoon January 22",
+        "closest full moon 2027",
+        "supermoon 2027",
+        "full moon tonight",
+        "night sky January"
+      ],
+      "description": "Wolf Moon 2027: the January 22 full Moon is the closest of the year, about 357,644 km (222,229 miles) from Earth's center, and the first of two full supermoons (the second is February 20). Full at 12:17 UTC (4:17 a.m. PT, 7:17 a.m. ET), in Cancer, about 7% larger and 15% brighter than an average full Moon (Star Walk). Sources: Star Walk; EarthSky. Question for you: will you see it before sunrise or after moonrise?",
+      "factors": [
+        82,
+        76,
+        72,
+        80,
+        84,
+        72,
+        80
+      ],
+      "rationale": "PROVEN Facts format: a dated sky event (Geminid peak night 854 views). Queued in GROWTH_MODE section 7 (2026-12-29) and research/LATEST.md. Differs from FAC-20261222-001 (what a supermoon is, the Dec 23 Moon): this is the January 22 event with its date, times and the February pair. Gap: most clips call it 'the only supermoon'; the sources show two.",
+      "hypothesis": "A dated sky event three weeks out gets search traffic through January 22."
+    },
+    {
+      "n": 2,
+      "title": "Why Does Snow Squeak Below 14 Degrees? Crushed Crystals",
+      "title_candidates": [
+        "Why Does Snow Squeak Below 14 Degrees? Crushed Crystals",
+        "Snow Squeaks Only Below 14°F: Here's the Physics",
+        "Squeaky Snow Means It's Below 14 Degrees",
+        "Why Snow Squeaks in Deep Cold but Stays Quiet Near Freezing"
+      ],
+      "script": "Fresh snow isn't noisy until the air drops below about 14 degrees Fahrenheit, or minus 10 Celsius. Then every step squeaks. In milder snow, the pressure of your boot partly melts the crystals, so the snow flows and slides quietly under your foot. Below that temperature, there's no melting. The ice crystals under your boot are crushed instead, and that crushing is the squeak. MIT materials scientist Craig Carter suggests tiny bonds between the flakes snap all at once as the snow packs down. He calls it an idea, not a proven answer. Near freezing, a slippery film coats the crystals, nothing breaks, and you hear nothing at all. So that squeak under your boot is a cold-weather thermometer you can hear. Follow DAAS Facts for the winter science you can hear outside.",
+      "scenes": [
+        {
+          "text": "Snow squeaks below 14°F",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "14°F",
+            "label": "about -10°C: below this, snow squeaks"
+          }
+        },
+        {
+          "text": "Milder snow: it melts and flows",
+          "visual_intent": "warm case",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Boot pressure",
+              "Crystals partly melt",
+              "Snow flows quietly"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Colder snow: crystals crush",
+          "visual_intent": "cold case",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Boot pressure",
+              "No melting",
+              "Crystals crushed",
+              "Squeak"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Warm vs cold snow",
+          "visual_intent": "the contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Above 14°F",
+              "points": [
+                "Quiet"
+              ]
+            },
+            "right": {
+              "title": "Below 14°F",
+              "points": [
+                "Squeaks"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Tiny bonds snapping?",
+          "visual_intent": "the hypothesis",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "MIT's Craig Carter: bonds between flakes break",
+              "Still an idea, not proven"
+            ]
+          }
+        },
+        {
+          "text": "Near freezing: slippery, silent",
+          "visual_intent": "the opposite",
+          "visual": {
+            "kind": "number",
+            "value": "32°F",
+            "label": "near freezing, a liquid-like film: nothing breaks"
+          }
+        },
+        {
+          "text": "Squeak = colder than 14°F",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "number",
+            "value": "Squeak",
+            "label": "means the air is below about 14°F"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cimss.ssec.wisc.edu/wxwise/squeak.html",
+          "title": "CIMSS, University of Wisconsin-Madison: Squeaking Snow",
+          "supports": "When snow is warmer than approximately 14F (-10C), the pressure of your boot partly melts the snow so it flows beneath the boot and no sound is made. When the snow is colder than -10C, the ice crystals beneath your boot are crushed, making a squeaking, or creaking, sound.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.mprnews.org/story/2010/01/05/why-does-snow-squeak-underfoot",
+          "title": "MPR News: Why does snow squeak underfoot?",
+          "supports": "Two answers: pressure and temperature. Below about 14 degrees Fahrenheit the snow crystals break and crash into each other as you step on them; in warmer snow the crystals slide quietly by each other as they are compacted.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.scientificamerican.com/article/why-does-snow-squeak-when-stepped-on/",
+          "title": "Scientific American: Why Does Snow Squeak When Stepped On?",
+          "supports": "W. Craig Carter, a materials scientist at the Massachusetts Institute of Technology, thinks tiny bonds between snowflakes crack as the snow is compressed. He calls it still just an idea; the squeak is little studied and less understood.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.livescience.com/physics-mathematics/why-does-snow-squeak-when-you-walk-on-it",
+          "title": "Live Science: Why does snow squeak when you walk on it?",
+          "supports": "MIT's W. Craig Carter: many tiny bonds between crystals break on a very small scale all at once. Near freezing, crystals are coated with a liquid-like film and are so slippery that nothing breaks, so you won't hear anything at all.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "why does snow squeak",
+      "hashtags": [
+        "#DAASFacts",
+        "#Snow",
+        "#WinterScience",
+        "#Shorts"
+      ],
+      "tags": [
+        "why does snow squeak",
+        "squeaky snow",
+        "snow squeak temperature",
+        "winter science",
+        "snow crystals",
+        "cold weather facts",
+        "snow sounds"
+      ],
+      "description": "Why does snow squeak? Below about 14°F (-10°C), boot pressure no longer melts the snow, so the ice crystals are crushed and squeak (CIMSS, University of Wisconsin); in milder snow they melt slightly and slide quietly. MIT's Craig Carter suggests tiny bonds between flakes snap at once, but calls it an idea, not proven. Sources: CIMSS; MPR News; Scientific American; Live Science. Question for you: how cold was it the last time your snow squeaked?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Facts format: something the viewer can hear outside this week (like 'Autumn Leaves Were Yellow All Summer', 988 views). Never covered (checked all batch-*/jobs). Gap: most clips state one theory as fact; this gives the temperature line and says plainly the squeak is little studied.",
+      "hypothesis": "An everyday winter sense (sound) with a specific temperature performs like Facts' winter-science winners."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20270101-002",
+  "channel_key": "DAAS-TECH",
+  "title": "Power Bank Capacity: Why Your Phone Never Gets It All",
+  "title_candidates": [
+    "Power Bank Capacity: Why Your Phone Never Gets It All",
+    "Power Bank Capacity Warning: The Label Never Reaches Your Phone",
+    "Power Bank Capacity: The Voltage Math Behind the Label"
+  ],
+  "description": "Power bank capacity: a 10,000 mAh rating is measured at the cell's 3.7 V, but USB delivers at 5 V, so 37 Wh becomes at most 7,400 mAh, and the boost converter loses another 10-15% (Anker). Real output is about 6,000-6,500 mAh, roughly a charge and a half for many phones. Compare watt-hours, not just mAh. Sources: Anker; Android Authority. Question for you: how many charges does your power bank really give?",
+  "hashtags": [
+    "#DAASTech",
+    "#PowerBank",
+    "#TechTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "10000 mAh power bank",
+    "power bank capacity",
+    "why power bank doesn't fully charge phone",
+    "mAh vs Wh",
+    "power bank real capacity",
+    "3.7V vs 5V",
+    "portable charger"
+  ],
+  "script": "A 10,000 milliamp-hour power bank can lose over a third of that number before it reaches your phone. Here's the math. The rating is measured at the battery cell's 3.7 volts. But USB delivers power at 5 volts. The energy stays the same, so the milliamp-hours shrink. 10,000 at 3.7 volts is 37 watt-hours. Divide by 5 volts, and it can never deliver more than 7,400 milliamp-hours. Then the boost converter loses another 10 to 15 percent, partly as heat, according to Anker. That's why Anker puts the real output of a 10,000 milliamp-hour bank at about 6,000 to 6,500 milliamp-hours. Android Authority says a charge and a half is more realistic than two full charges for many phones. When you shop, compare watt-hours. Follow DAAS Tech for the battery numbers printed on your gadgets.",
+  "scenes": [
+    {
+      "text": "10,000 mAh in, ~6,000 out",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Label",
+          "points": [
+            "10,000 mAh"
+          ]
+        },
+        "right": {
+          "title": "Reaches phone",
+          "points": [
+            "About 6,000-6,500 mAh"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rated at 3.7V, delivered at 5V",
+      "visual_intent": "the voltage",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Cell",
+          "points": [
+            "3.7 V"
+          ]
+        },
+        "right": {
+          "title": "USB",
+          "points": [
+            "5 V"
+          ]
+        }
+      }
+    },
+    {
+      "text": "10,000 × 3.7V = 37 Wh",
+      "visual_intent": "the energy",
+      "visual": {
+        "kind": "number",
+        "value": "37 Wh",
+        "label": "energy in a 10,000 mAh, 3.7 V cell"
+      }
+    },
+    {
+      "text": "37 Wh ÷ 5V = 7,400 mAh",
+      "visual_intent": "the conversion",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "37 Wh",
+          "÷ 5 V",
+          "7,400 mAh maximum"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Converter loses 10-15%",
+      "visual_intent": "the loss",
+      "visual": {
+        "kind": "number",
+        "value": "10-15%",
+        "label": "lost in the boost converter, partly as heat"
+      }
+    },
+    {
+      "text": "Real output: 6,000-6,500 mAh",
+      "visual_intent": "the result",
+      "visual": {
+        "kind": "bars",
+        "title": "mAh",
+        "items": [
+          [
+            "Label",
+            10000
+          ],
+          [
+            "At 5 V",
+            7400
+          ],
+          [
+            "Real",
+            6000
+          ]
+        ],
+        "unit": "mAh",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Compare watt-hours",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Check Wh on the label",
+          "Expect about 1.5 phone charges",
+          "Compare Wh, not just mAh"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.anker.com/blogs/power-banks/why-10000mah-power-bank-not-actually-10000mah",
+      "title": "Anker: Why Your 10,000mAh Power Bank Isn't Actually 10,000mAh",
+      "supports": "Cell storage is calculated at 3.7V, whereas rated output is calculated at the USB standard of 5.0V. That's 37 Watt-hours in a normal 10,000mAh cell at 3.7V; 37 Wh / 5V = 7.4Ah = 7,400mAh, so a 10,000mAh charger can never provide more than 7,400mAh at 5V. Boost converters operate at roughly 85% to 90% efficiency, meaning 10% to 15% of the power is lost, partly as heat. A 10,000mAh power bank will have an actual capacity of 6,000mAh to 6,500mAh.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.androidauthority.com/why-your-power-bank-feels-small-3675437/",
+      "title": "Android Authority: Why your 10,000mAh power bank isn't actually 10,000mAh",
+      "supports": "Nominal voltage is typically 3.7-3.85V for a Li-Ion pack; multiply the mAh rating by the nominal voltage for watt-hours. A good setup rarely beats 85-90% end-to-end efficiency; cheaper models can be in the 70s or below. A charge and a half, or thereabouts, ends up being much more realistic.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "power bank capacity"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-tec-20270101-002",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "PROVEN Tech format: why a device number looks wrong. Never covered (TEC-20261212-001 was about carry-on rules, not capacity). Gap: most clips say 'conversion loss' without the 3.7 V to 5 V math.",
+    "hook": "A 10,000 milliamp-hour power bank can lose over a third of that number before it reaches your phone.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '10,000 mAh in, ~6,000 out'",
+    "cta": "Follow DAAS Tech for the battery numbers printed on your gadgets.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A label-vs-reality battery number repeats the storage-size winner's pattern.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

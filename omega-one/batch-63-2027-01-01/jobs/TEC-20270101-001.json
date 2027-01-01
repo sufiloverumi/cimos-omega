@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_id": "TEC-20270101-001",
+  "channel_key": "DAAS-TECH",
+  "title": "100 Mbps Internet but 12.5 MB/s Downloads? Here's Why",
+  "title_candidates": [
+    "100 Mbps Internet but 12.5 MB/s Downloads? Here's Why",
+    "Mbps vs MB/s: Why 100 Mbps Downloads at 12.5 MB/s",
+    "Internet Speed Math: Divide Mbps by 8",
+    "Your 1 Gig Plan Downloads at 125 MB/s, Not 1,000"
+  ],
+  "description": "Mbps vs MB/s: internet plans are sold in megabits per second (small b) and files are measured in megabytes (capital B); 1 byte = 8 bits, so a 100 Mbps plan downloads at up to 12.5 MB/s and a 1,000 Mbps plan at about 125 MB/s. Wi-Fi interference, older hardware and congestion lower it slightly. Sources: BroadbandNow; TechTarget; HighSpeedInternet.com. Question for you: what speed does your last big download show?",
+  "hashtags": [
+    "#DAASTech",
+    "#InternetSpeed",
+    "#TechTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "Mbps vs MB/s",
+    "megabits vs megabytes",
+    "internet speed vs download speed",
+    "why is my download slow",
+    "100 Mbps download speed",
+    "gigabit internet speed",
+    "bits and bytes"
+  ],
+  "script": "A 100 megabit internet plan doesn't download at 100 megabytes a second, and that's not a fault. Internet speed is sold in megabits per second, with a small b. Files are measured in megabytes, with a capital B. One byte is eight bits, so divide the advertised number by eight. 100 megabits per second is 12.5 megabytes per second at most. A gigabit plan, 1,000 megabits, tops out near 125 megabytes per second. BroadbandNow says providers advertise in megabits partly because the number is higher. Real downloads land a little lower still, because Wi-Fi interference, older hardware and network congestion take a share. So a 100 megabit plan that downloads at about 12 megabytes a second is doing its job. Follow DAAS Tech for the device numbers that look wrong but aren't.",
+  "scenes": [
+    {
+      "text": "100 Mbps ≠ 100 MB/s",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Plan",
+          "points": [
+            "100 Mbps"
+          ]
+        },
+        "right": {
+          "title": "Download",
+          "points": [
+            "12.5 MB/s"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Small b vs capital B",
+      "visual_intent": "the notation",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Mb",
+          "points": [
+            "megabits: speed"
+          ]
+        },
+        "right": {
+          "title": "MB",
+          "points": [
+            "megabytes: files"
+          ]
+        }
+      }
+    },
+    {
+      "text": "1 byte = 8 bits",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "number",
+        "value": "÷ 8",
+        "label": "megabits to megabytes"
+      }
+    },
+    {
+      "text": "Plan speed → download speed",
+      "visual_intent": "the table",
+      "visual": {
+        "kind": "bars",
+        "title": "Max download, MB/s",
+        "items": [
+          [
+            "100 Mbps",
+            12.5
+          ],
+          [
+            "1,000 Mbps",
+            125
+          ]
+        ],
+        "unit": "MB/s",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Why ISPs quote megabits",
+      "visual_intent": "the reason",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Bigger number",
+          "Standard unit for transmission"
+        ]
+      }
+    },
+    {
+      "text": "Wi-Fi, hardware, congestion",
+      "visual_intent": "real-world losses",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Advertised speed",
+          "Wi-Fi and hardware",
+          "Congestion",
+          "A bit lower"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "100 Mbps ≈ 12 MB/s: working",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "12 MB/s",
+        "label": "a normal download on a 100 Mbps plan"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://broadbandnow.com/guides/mbps-vs-mbps",
+      "title": "BroadbandNow: Megabits (Mbps) vs Megabytes (MBps): What's The Difference?",
+      "supports": "One byte equals eight bits, so divide the advertised internet plan's speed by eight. Bits (lowercase b) measure connection speed; bytes (uppercase B) measure data storage. 100 Mbps = 12.5 MB/s; 1 Gbps (1,000 Mbps) = 125 MB/s. Most ISPs advertise in Mbps because it features a higher numerical value, and it's the standard unit for telecommunications transmission. Wi-Fi interference, older hardware or network congestion often lowers this number slightly. Updated Nov 20, 2026.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.techtarget.com/searchnetworking/definition/Mbps",
+      "title": "TechTarget: megabits per second (Mbps)",
+      "supports": "A byte is 8 bits. Megabit is expressed with a lowercase b and megabyte with an uppercase B. 100 Mbps divided by 8 bits in a byte is 12.5 MBps. The fastest file download speed is usually about 12 MBps. Due to overhead, a network will never fully reach its maximum potential.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.highspeedinternet.com/resources/megabits-vs-megabytes-and-why-it-matters",
+      "title": "HighSpeedInternet.com: Megabits vs. Megabytes",
+      "supports": "A byte is a group of eight bits. 1,000 megabits per second divided by 8 = 125 megabytes per second. Internet providers list plans in megabits and gigabits.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "Mbps vs MB/s"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch63-tec-20270101-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 63, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Everyday tech users and early-career professionals who want plain explanations of the devices and security they use",
+    "rationale": "PROVEN Tech format: why a device number looks wrong (best: storage sizes, 214 views). Never covered (GB vs GiB and 1TB vs 931GB are storage; this is network speed). Gap: most clips give the ÷8 rule without the gigabit case and the letter-case check.",
+    "hook": "A 100 megabit internet plan doesn't download at 100 megabytes a second, and that's not a fault.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '100 Mbps ≠ 100 MB/s'",
+    "cta": "Follow DAAS Tech for the device numbers that look wrong but aren't.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly tech education; future fit for disclosed affiliate links to cables, security keys or displays (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 'number looks wrong' Tech topic with both figures in the title beats Tech's device-topic median.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.4,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

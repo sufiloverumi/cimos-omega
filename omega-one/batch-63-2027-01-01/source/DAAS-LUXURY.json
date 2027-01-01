@@ -1,0 +1,321 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 1,
+      "title": "Water Resistant Watch Warning: The Rating Isn't a Dive Depth",
+      "title_candidates": [
+        "Water Resistant Watch Warning: The Rating Isn't a Dive Depth",
+        "Water Resistant Watch: Never Treat the Rating as a Depth",
+        "Water Resistance Warning: Lab Tests Aren't Your Pool"
+      ],
+      "script": "A 30-meter watch is a risk in the pool, even though 30 meters sounds deep. That number isn't a diving depth. Most makers test water resistance with dry, static pressure tests in a lab. So the meter figure is a resistance class, not a target depth. Timex lists 30 meters for washing hands, 50 meters for light swimming, 100 meters for snorkeling, and 200 meters for recreational scuba diving. Time and Tide says a watch rated 200 meters is likely a real dive watch, and under the ISO 6425 divers' standard, a watch must survive 125 percent of its rating. Rubber gaskets can flatten or crack, so SJX suggests a yearly water-resistance test. So a 30-meter watch belongs near the sink, not in the pool. Follow DAAS Luxury for the watch specs that mean less than they say.",
+      "scenes": [
+        {
+          "text": "30m watch: a pool risk",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "30 m",
+            "label": "a resistance class, not a safe depth"
+          }
+        },
+        {
+          "text": "Dry, static lab tests",
+          "visual_intent": "how it's tested",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Dry pressure test",
+              "Lab conditions",
+              "Not real water movement"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Class, not depth",
+          "visual_intent": "the meaning",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "What buyers think",
+              "points": [
+                "Safe to 30 meters"
+              ]
+            },
+            "right": {
+              "title": "What it means",
+              "points": [
+                "Resistance class"
+              ]
+            }
+          }
+        },
+        {
+          "text": "30, 50, 100, 200 meters",
+          "visual_intent": "the ladder",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "30m: washing hands",
+              "50m: light swimming",
+              "100m: snorkeling",
+              "200m: recreational scuba"
+            ]
+          }
+        },
+        {
+          "text": "Dive watches: tested to 125%",
+          "visual_intent": "the diver standard",
+          "visual": {
+            "kind": "number",
+            "value": "125%",
+            "label": "of rating, ISO 6425 divers' watches"
+          }
+        },
+        {
+          "text": "Gaskets age: test yearly",
+          "visual_intent": "maintenance",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Rubber gaskets",
+              "Flatten or crack",
+              "Yearly pressure test"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "30m: sink yes, pool no",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "30 meters",
+              "points": [
+                "Sink and rain"
+              ]
+            },
+            "right": {
+              "title": "Pool",
+              "points": [
+                "Choose 100m or more"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://timeandtidewatches.com/watch-waterproof-guide/",
+          "title": "Time+Tide: How waterproof is your watch?",
+          "supports": "Most water resistance testing by watchmakers is dry or static tests, which don't use water at all; laboratory conditions are never the same as the real world. 30 metres does not mean water resistant to 30 metres below sea level. Once a watch gets to 200 metres, chances are it's a fit-for-purpose dive watch. ISO 6425 dive watches must withstand being statically submerged in 125% of their water-resistant rating. Rubber gaskets harden and lose their integrity.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://timex.com/Water-Resistance-Ratings.html",
+          "title": "Timex: Water Resistance Ratings",
+          "supports": "Most Timex watches come with a water-resistant rating of 30m, 50m, 100m or 200m. 30m: washing hands. 50m: washing hands, light swimming. 100m: light swimming, snorkelling, poolside diving, surfing. 200m: also recreational scuba diving.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://gulfnews.com/best-buys/why-a-30m-water-resistant-watch-is-not-a-swimming-watch-1.500639358",
+          "title": "Gulf News: Why a 30m water-resistant watch is not a swimming watch",
+          "supports": "ISO 22810 sets requirements and test methods for water resistant watches. The metre figure on a watch is best treated as a resistance classification, not a target depth. For regular swimming, 100m or 10 bar gives a useful margin.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://watchesbysjx.com/2018/05/the-beginners-guide-to-water-resistance-and-wristwatches.html",
+          "title": "SJX Watches: The Beginner's Guide to Water-Resistance and Wristwatches",
+          "supports": "Over time rubber gaskets can flatten, or become brittle and crack. Regular water-resistance testing on a yearly basis can prevent such problems.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "water resistant watch",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Watches",
+        "#WatchCollector",
+        "#Shorts"
+      ],
+      "tags": [
+        "water resistant watch",
+        "30m water resistance",
+        "watch water resistance ratings",
+        "can I swim with my watch",
+        "ISO 6425 dive watch",
+        "ISO 22810",
+        "watch gaskets"
+      ],
+      "description": "Water resistant watch warning: a 30 m rating is a resistance class from dry, static lab tests, not a depth you can dive to. Timex lists 30 m for washing hands, 50 m for light swimming, 100 m for snorkeling and 200 m for recreational scuba; ISO 6425 dive watches must survive 125% of their rating, and gaskets age, so test yearly. Sources: Time+Tide; Timex; Gulf News; SJX Watches. Question for you: what rating is on the back of your watch?",
+      "factors": [
+        82,
+        76,
+        72,
+        80,
+        82,
+        72,
+        80
+      ],
+      "rationale": "PROVEN Luxury format: how a watch measure works (watch power reserve, 685 views). Never covered (checked all batch-*/jobs). Gap: most clips list the ratings without saying they come from dry, static lab tests.",
+      "hypothesis": "A watch number that means something different than it says repeats Luxury's best format."
+    },
+    {
+      "n": 2,
+      "title": "Diamond Color Scale: The Hidden Reason the Top Grade Is D",
+      "title_candidates": [
+        "Diamond Color Scale: The Hidden Reason the Top Grade Is D",
+        "Diamond Color Scale: Why the Best Grade Is D, Not A",
+        "Diamond Color Grades: Why GIA Skipped A, B and C"
+      ],
+      "script": "The diamond color scale skips A, B and C and starts at the letter D. GIA introduced its D-to-Z scale in 1953. Before that, sellers used letters like A, B and C, with extra A's for the best stones, or numbers. GIA began at D to avoid confusion or association with those older systems. The scale runs from D, colorless, to Z, light yellow, brown or gray. Graders compare each diamond with master stones of known color, under controlled lighting. Many steps are so subtle they're invisible to the untrained eye. Yet GIA says these slight differences make a very big difference in quality and price, because diamonds are valued by how close they come to colorless. So D is the top color grade, not the fourth. Follow DAAS Luxury for the gem grades behind the price tag.",
+      "scenes": [
+        {
+          "text": "Diamond color grades start at D",
+          "visual_intent": "hook statement",
+          "visual": {
+            "kind": "number",
+            "value": "D",
+            "label": "the top grade on GIA's color scale"
+          }
+        },
+        {
+          "text": "GIA's D-to-Z scale: 1953",
+          "visual_intent": "the origin",
+          "visual": {
+            "kind": "number",
+            "value": "1953",
+            "label": "GIA introduced the D-to-Z color scale"
+          }
+        },
+        {
+          "text": "Old systems: AAA, 0-3, I-III",
+          "visual_intent": "the old mess",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "A, B, C (AAA for the best)",
+              "Arabic numerals 0, 1, 2, 3",
+              "Roman numerals I, II, III"
+            ]
+          }
+        },
+        {
+          "text": "Start fresh at D",
+          "visual_intent": "the reason",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Many old systems",
+              "Confusion",
+              "GIA starts at D"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "D colorless → Z light yellow",
+          "visual_intent": "the range",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "D",
+              "points": [
+                "Colorless"
+              ]
+            },
+            "right": {
+              "title": "Z",
+              "points": [
+                "Light yellow, brown or gray"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Graded against master stones",
+          "visual_intent": "the method",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Diamond",
+              "Master stones of known color",
+              "Controlled lighting",
+              "Grade"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Subtle to the eye, big in price",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "To the untrained eye",
+              "points": [
+                "Often invisible"
+              ]
+            },
+            "right": {
+              "title": "In price",
+              "points": [
+                "A very big difference"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://4cs.gia.edu/en-us/diamond-color/",
+          "title": "GIA 4Cs: What is Diamond Color",
+          "supports": "The normal color range goes from D for colorless to Z for light yellow, light brown, or light gray. In 1953, GIA introduced the GIA D-to-Z Color Scale. To avoid confusion, comparison, or association with previous systems, GIA begins with the letter D. Stones are compared to masterstones with established color grades under controlled lighting.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.gia.edu/gia-about/4cs-color",
+          "title": "GIA: 4Cs Color D-to-Z",
+          "supports": "Earlier systems used letters (A, B and C, with multiple A's for the best stones) and Arabic (0, 1, 2, 3) and Roman (I, II, III) numerals; GIA wanted to start fresh. Diamonds are color-graded by comparing them to stones of known color under controlled lighting. Many of these color distinctions are so subtle as to be invisible to the untrained eye, but these slight differences make a very big difference in diamond quality and price. Diamonds are valued by how closely they approach colorlessness.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.gia.edu/cn/articles/winter-2008-color-grading-d-to-z-diamonds-king",
+          "title": "GIA Gems & Gemology: Color Grading D-to-Z Diamonds at the GIA Laboratory",
+          "supports": "Since its introduction in the early 1950s, GIA's D-to-Z scale has been used to color grade diamonds, using color reference diamonds (master stones) for visual comparison.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "diamond color scale",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Diamonds",
+        "#GIA",
+        "#Shorts"
+      ],
+      "tags": [
+        "diamond color scale",
+        "diamond color grades",
+        "GIA D to Z",
+        "why diamond color starts at D",
+        "D color diamond",
+        "diamond buying guide",
+        "4Cs of diamonds"
+      ],
+      "description": "Diamond color scale: GIA's D-to-Z scale, introduced in 1953, starts at D to avoid confusion with older systems that used A, B and C (with extra A's), plus Arabic and Roman numerals. D is colorless and Z is light yellow, brown or gray; diamonds are graded against master stones under controlled lighting, and small differences invisible to the untrained eye make a big difference in price. Sources: GIA 4Cs; GIA; Gems & Gemology. Question for you: would you pay more for a D than a G you can't tell apart?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Luxury format: how a gem measure works. Never covered (carat and cut grades covered; color not). Gap: few clips answer why the scale starts at D, with GIA's own reason.",
+      "hypothesis": "A curiosity question about a familiar luxury grade performs like Luxury's measurement winners."
+    }
+  ]
+}
