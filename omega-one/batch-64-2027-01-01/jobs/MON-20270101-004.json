@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20270101-004",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Gas Prices: $3.23 Last November, $3.95 This November",
+  "title_candidates": [
+    "Gas Prices: $3.23 Last November, $3.95 This November",
+    "Gas Prices Up 22.3% in a Year: $3.95 a Gallon",
+    "Gas Prices Hit a November Record: $3.82"
+  ],
+  "description": "Gas prices rose 22.3% in a year: the BLS average for regular gasoline was $3.23 a gallon in November 2025 and $3.95 in November 2026. AAA says November averaged $3.82, the highest November on record, and the EIA weekly average was $3.32 on December 28, still above a year ago. Education only, not financial advice. Sources: BLS; AAA; StockAnalysis; EIA. Question for you: how many gallons do you buy in a typical month?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#GasPrices",
+    "#Budget",
+    "#Shorts"
+  ],
+  "tags": [
+    "gas prices",
+    "gas prices 2026",
+    "average gas price",
+    "EIA gasoline price",
+    "gas price vs last year",
+    "fuel budget",
+    "cost of a fill-up"
+  ],
+  "script": "Regular gas cost 22.3 percent more this November than it did a year earlier. The BLS average price was $3.23 a gallon in November 2025 and $3.95 in November 2026. AAA's own tally put November at $3.82 a gallon, the highest November on record. On November 5, AAA's national average reached $4.10, and before 2026 it had never topped $4 in any November. Prices have eased since then. The EIA's weekly average for December 28 was $3.32 a gallon, still above a year ago. So the pump price has come down from the peak, but not back to last year. This is education, not advice. To see your own added spending, compare a year of fuel receipts, not a single fill-up. Follow The Money Systems for the pump prices that reshape a monthly budget.",
+  "scenes": [
+    {
+      "text": "Gas: +22.3% in a year",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Nov 2025",
+          "points": [
+            "$3.23 a gallon"
+          ]
+        },
+        "right": {
+          "title": "Nov 2026",
+          "points": [
+            "$3.95 a gallon"
+          ]
+        }
+      }
+    },
+    {
+      "text": "BLS: $3.23 → $3.95",
+      "visual_intent": "the two prices",
+      "visual": {
+        "kind": "number",
+        "value": "+22.3%",
+        "label": "regular gasoline, Nov 2025 to Nov 2026 (BLS)"
+      }
+    },
+    {
+      "text": "AAA: $3.82, a November record",
+      "visual_intent": "the record",
+      "visual": {
+        "kind": "number",
+        "value": "$3.82",
+        "label": "AAA November 2026 average, highest November on record"
+      }
+    },
+    {
+      "text": "Nov 5: $4.10",
+      "visual_intent": "the peak",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Nov 5, 2026: $4.10",
+          "First November above $4"
+        ]
+      }
+    },
+    {
+      "text": "Dec 28: $3.32",
+      "visual_intent": "the latest",
+      "visual": {
+        "kind": "bars",
+        "title": "Regular gas, $ per gallon",
+        "items": [
+          [
+            "Nov 5",
+            4.1
+          ],
+          [
+            "Nov avg (AAA)",
+            3.82
+          ],
+          [
+            "Dec 28 (EIA)",
+            3.32
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "Down from peak, above last year",
+      "visual_intent": "the takeaway",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "November peak",
+          "Prices ease",
+          "Still above a year ago"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Compare a year of receipts",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Collect fuel receipts",
+          "Compare year over year",
+          "Not one fill-up"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.bls.gov/regions/mid-atlantic/data/AverageRetailFoodAndEnergyPrices_USandWest_Table.htm",
+      "title": "BLS: Average Retail Food and Energy Prices, U.S. City Average and West Region",
+      "supports": "U.S. city average, Nov. 2025 / Oct. 2026 / Nov. 2026: coffee, 100% ground roast, per lb $9.258 / $9.249 / $9.329 (0.8% from Nov. 2025); gasoline, unleaded regular, per gallon $3.228 / $4.454 / $3.948 (22.3% from Nov. 2025).",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://gasprices.aaa.com/national-average-falls-12-cents-in-one-week/",
+      "title": "AAA: National average falls 12 cents in one week",
+      "supports": "November 5, 2026: the national average for a gallon of regular gasoline is $4.10 ($4.1003), down 12 cents from last week; one year ago $3.0790. Before 2026, the national average had never gone above $4 per gallon during the month of November.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://stockanalysis.com/news/us-gas-prices-record-november-2026/",
+      "title": "StockAnalysis: Gas prices set November record at $3.82",
+      "supports": "Dec 4, 2026: US drivers paid an average of $3.82 per gallon for regular gasoline in November, the highest November on record (AAA). A year ago the national average was below $3 a gallon.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.eia.gov/PETROLEUM/GASDIESEL/index.php",
+      "title": "EIA: Gasoline and Diesel Fuel Update",
+      "supports": "Release December 29, 2026. U.S. regular gasoline, week of 12/28/26: $3.318 per gallon (12/21/26 $3.324; 12/14/26 $3.393). Change from year ago: +$0.507 per gallon.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "gas prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-mon-20270101-004",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side with one calculation; changed element: fuel instead of groceries, with a record month. Official BLS and EIA data. Never covered (checked all batch-*/jobs). Gap: most gas-price clips give today's average without the year-ago price beside it.",
+    "hook": "Regular gas cost 22.3 percent more this November than it did a year earlier.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Gas: +22.3% in a year'",
+    "cta": "Follow The Money Systems for the pump prices that reshape a monthly budget.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A fill-up cost everyone recognises beats Money Systems' 1-view median in the Shorts feed.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

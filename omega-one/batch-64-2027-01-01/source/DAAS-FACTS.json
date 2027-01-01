@@ -1,0 +1,319 @@
+{
+  "channel_key": "DAAS-FACTS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Mars Opposition 2027: Why Will Mars Look So Small?",
+      "title_candidates": [
+        "Mars Opposition 2027: Why Will Mars Look So Small?",
+        "Mars Opposition 2027: February 19, but Mars Looks Small",
+        "Mars at Opposition February 19: Only 54% of Its Best Size",
+        "Mars Opposition 2027 Is 101 Million Kilometers Away"
+      ],
+      "script": "On February 19, Mars reaches opposition, its best showing since January 2025, yet it will look unusually small. Opposition means Earth lies directly between the Sun and the planet Mars. This one happens near the far point of Mars's orbit, so Mars comes only to about 101 million kilometers, or 63 million miles. Its disk will be 13.8 arcseconds wide, only 54 percent of its largest possible size. It will shine at magnitude minus 1.2, in the constellation Leo. At its closest oppositions, Mars comes within about 56 million kilometers and gets much brighter, as it did in 2003. Oppositions return roughly every 26 months. So on any clear night in mid-February, find a bright orange point in Leo. Follow DAAS Facts for the planet dates worth stepping outside for.",
+      "scenes": [
+        {
+          "text": "Feb 19: Mars at opposition",
+          "visual_intent": "hook date",
+          "visual": {
+            "kind": "number",
+            "value": "Feb 19",
+            "label": "Mars opposition, 2027"
+          }
+        },
+        {
+          "text": "Earth between Sun and Mars",
+          "visual_intent": "the definition",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Sun",
+              "Earth",
+              "Mars"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "101 million km away",
+          "visual_intent": "the distance",
+          "visual": {
+            "kind": "bars",
+            "title": "Mars at opposition, million km",
+            "items": [
+              [
+                "Closest",
+                55.7
+              ],
+              [
+                "2027",
+                101.4
+              ]
+            ],
+            "unit": "million km",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "13.8 arcseconds: 54%",
+          "visual_intent": "the size",
+          "visual": {
+            "kind": "number",
+            "value": "54%",
+            "label": "of Mars's largest possible size"
+          }
+        },
+        {
+          "text": "Magnitude -1.2, in Leo",
+          "visual_intent": "where",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Magnitude -1.2",
+              "Constellation Leo"
+            ]
+          }
+        },
+        {
+          "text": "Every ~26 months",
+          "visual_intent": "the cycle",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Jan 2025",
+              "Feb 2027",
+              "Mar 2029"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Look for orange in Leo",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "number",
+            "value": "Leo",
+            "label": "find the bright orange point, mid-February"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skyatnightmagazine.com/advice/skills/mars-opposition",
+          "title": "Sky at Night: Mars reaches opposition in February 2027",
+          "supports": "Mars reaches opposition on 19 February 2027, marking the best time to observe the Red Planet. Mars opposition occurs roughly every 26 months. Previous: 16 January 2025; next: 25 March 2029. The weeks around opposition are a special time to catch the planet.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://nakedeyeplanets.com/mars-oppositions.htm",
+          "title": "Naked Eye Planets: Oppositions of Mars",
+          "supports": "2027: February 19, in Leo, declination +15.2, magnitude -1.2, apparent diameter 13.8 arcseconds, 54% of maximum size, 0.6780 AU from Earth. Distance at opposition ranges from 0.3728 AU (34.6 million miles or 55.7 million km) at perihelion to 0.6780 AU (63 million miles or 101.4 million km) at aphelion; magnitude -2.9 at perihelion to -1.2 at aphelion. The opposition of 2027 is equally poor as 2012. In 2003 Mars came closer than for almost 60,000 years, apparent diameter 25.1 arcseconds.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://alpo-astronomy.org/jbeish/2027_MARS.htm",
+          "title": "ALPO: The 2026-2027 Aphelic Apparition of Mars",
+          "supports": "Opposition at 1545 UT on February 19, 2027, apparent disk diameter 13.8 arcsec; closest approach 0014 UT on February 20 at 0.6779190 AU, 63,016,511 miles (101,415,244 km). Considered aphelic because the orbital longitude at opposition is only 4.5 degrees from aphelion.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.rmg.co.uk/discover/explore/space-stargazing/planet-opposition-dates-definition",
+          "title": "Royal Museums Greenwich: What is planet opposition?",
+          "supports": "Opposition: the Earth finds itself directly between the Sun and another planet. An opposition of Mars happens roughly every 27 months. Mars: 19 February 2027.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://earthsky.org/astronomy-essentials/what-is-opposition-astronomy",
+          "title": "EarthSky: What is opposition in astronomy?",
+          "supports": "Opposition means a planet is opposite the sun as viewed from Earth. Mars will be in opposition on February 19, 2027. Martian oppositions happen about every 27 months.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "Mars opposition 2027",
+      "hashtags": [
+        "#DAASFacts",
+        "#Mars",
+        "#NightSky",
+        "#Shorts"
+      ],
+      "tags": [
+        "Mars opposition 2027",
+        "Mars February 2027",
+        "Mars closest to Earth 2027",
+        "planet viewing February",
+        "Mars in Leo",
+        "night sky 2027",
+        "aphelic opposition"
+      ],
+      "description": "Mars opposition 2027: on February 19 Earth passes directly between the Sun and Mars, the best time to see the planet, but this opposition is near aphelion: about 101 million km (63 million miles) away, 13.8 arcseconds wide (54% of its maximum size) and magnitude -1.2 in Leo. Oppositions come roughly every 26 months. Sources: Sky at Night; Naked Eye Planets; ALPO; Royal Museums Greenwich; EarthSky. Question for you: have you ever seen Mars through a telescope?",
+      "factors": [
+        82,
+        76,
+        72,
+        80,
+        84,
+        72,
+        80
+      ],
+      "rationale": "PROVEN Facts format: a dated sky event (Geminid peak night 854 views). Never covered (checked all batch-*/jobs; earlier sky videos are the Moon, Venus, meteors). Gap: most Mars-opposition clips say 'closest to Earth' without saying 2027 is a far, small opposition.",
+      "hypothesis": "A dated planet event seven weeks out gets search traffic through February 19."
+    },
+    {
+      "n": 4,
+      "title": "Why Do Icicles Have Ripples? One Centimeter Apart",
+      "title_candidates": [
+        "Why Do Icicles Have Ripples? One Centimeter Apart",
+        "Icicle Ripples: Why Every Icicle Grows Them",
+        "Icicle Ripples: Salt and a Thin Water Film"
+      ],
+      "script": "Look at an icicle and you'll see ripples spaced about one centimeter apart, on thick icicles and thin ones. Physics Today reports the spacing stays similar whatever the air temperature, humidity, thickness or growth rate. So what sets it? A thin film of water flows down the icicle and freezes as it goes. In 2002, Hokkaido University researchers Naohisa Ogawa and Yoshinori Furukawa modeled it. Bulges lose heat to the cold air faster and grow, while the flowing film evens the temperature out. The balance lands near one centimeter. In 2023, a University of Amsterdam team found salt matters too. With pure water, the salty film was missing, and the icicle grew more like a dripping candle. So every rippled icicle carries a one-centimeter ruler. Follow DAAS Facts for the winter science hanging outside your window.",
+      "scenes": [
+        {
+          "text": "Icicle ripples: ~1 cm apart",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "1 cm",
+            "label": "spacing of icicle ripples"
+          }
+        },
+        {
+          "text": "Same spacing, any icicle",
+          "visual_intent": "the surprise",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Any air temperature",
+              "Any humidity",
+              "Any thickness",
+              "Any growth rate"
+            ]
+          }
+        },
+        {
+          "text": "A thin film of water",
+          "visual_intent": "the mechanism",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Water film flows down",
+              "Freezes as it goes",
+              "Ripples form"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Bulges vs the film",
+          "visual_intent": "the balance",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Bulges",
+              "points": [
+                "Lose heat faster, grow"
+              ]
+            },
+            "right": {
+              "title": "Flowing film",
+              "points": [
+                "Evens temperature out"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Hokkaido, 2002",
+          "visual_intent": "the model",
+          "visual": {
+            "kind": "number",
+            "value": "2002",
+            "label": "Ogawa and Furukawa's icicle model"
+          }
+        },
+        {
+          "text": "Amsterdam, 2023: salt matters",
+          "visual_intent": "the salt",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Salty water",
+              "points": [
+                "Regular ripples"
+              ]
+            },
+            "right": {
+              "title": "Pure water",
+              "points": [
+                "Like a dripping candle"
+              ]
+            }
+          }
+        },
+        {
+          "text": "A built-in 1 cm ruler",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "1 cm",
+            "label": "the ruler on every rippled icicle"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://physicstoday.aip.org/news/icicle-ripples",
+          "title": "Physics Today: Icicle ripples (January 2003)",
+          "supports": "Ridges on icicles always measure about 1 cm from peak to peak, similar regardless of variations in air temperature, humidity, icicle thickness, or growth rate. Researchers at Hokkaido University (N. Ogawa, Y. Furukawa, Phys. Rev. E 66, 041202, 2002): heat diffuses from the thin water sheath into colder air (Laplace instability) while flow in the thin water layer evens out temperature.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.sciencenews.org/article/icicle-waves-go-flow",
+          "title": "Science News: Icicle waves go with the flow (Dec 10, 2002)",
+          "supports": "The distance between surface bulges always averages around 1 centimeter, no matter how thick the icicle is. Naohisa Ogawa and Yoshinori Furukawa of Hokkaido University, Sapporo, report in the October 2002 Physical Review E. A thin film of meltwater flows down the icicle and refreezes; bulges lose heat faster and collect more ice, while churned water over the bulges counteracts this.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://iop.uva.nl/content/news/2023/02/why-icicles-are-rippled.html",
+          "title": "University of Amsterdam: Why icicles are rippled (6 Feb 2023)",
+          "supports": "Ripples are always around one centimetre wide. The crucial factor in the formation of icicle ripples turned out to be the concentration of salt; the icicle was surrounded by a thin film of liquid, salty water whose flow created the regular ripples. Using pure water, the layer of salty liquid water was absent, and the formation process looked more like a dripping candle. Published 2023 in Physical Review Applied.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://arxiv.org/abs/cond-mat/9907381",
+          "title": "arXiv: Waves on Icicles (Ogawa and Furukawa)",
+          "supports": "Most of these wave patterns are at intervals of about 1 cm; the wavelength can be determined by Laplace instability of the heat field in the atmosphere and by thermal diffusion in thin-layer streams.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "icicle ripples",
+      "hashtags": [
+        "#DAASFacts",
+        "#Icicles",
+        "#WinterScience",
+        "#Shorts"
+      ],
+      "tags": [
+        "icicle ripples",
+        "why icicles have ripples",
+        "icicle science",
+        "winter science",
+        "how icicles form",
+        "physics of ice",
+        "icicles"
+      ],
+      "description": "Icicle ripples are spaced about 1 centimeter apart whatever the icicle's thickness or the air temperature (Physics Today). A thin water film flows down and freezes; Hokkaido University researchers modeled the balance in 2002, and a University of Amsterdam team found in 2023 that salt in the film matters, with pure-water icicles growing more like a dripping candle. Sources: Physics Today; Science News; University of Amsterdam; arXiv. Question for you: have you ever noticed the ripples on an icicle?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Facts format: something the viewer can see outside this week (like 'Autumn Leaves Were Yellow All Summer', 988 views). Never covered (checked all batch-*/jobs). Gap: few Shorts give the 1 cm constant together with the 2023 salt finding.",
+      "hypothesis": "A winter object everyone can check outside, with one surprising number, performs like Facts' seasonal winners."
+    }
+  ]
+}

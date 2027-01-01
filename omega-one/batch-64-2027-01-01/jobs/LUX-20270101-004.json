@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20270101-004",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Watch Jewels: Are the 17 Rubies in Your Watch for Show?",
+  "title_candidates": [
+    "Watch Jewels: Are the 17 Rubies in Your Watch for Show?",
+    "Watch Jewels: Why a Watch Has 17 Synthetic Rubies",
+    "17 Jewels in a Watch: They're Bearings, Not Decoration",
+    "Watch Jewels Explained: 17 Rubies That Fight Friction"
+  ],
+  "description": "Watch jewels: a typical mechanical watch has 17 jewels, synthetic ruby bearings for its gears; the Swiss watch federation says a standard watch should have at least fifteen. Ruby is second only to diamond in hardness, but more jewels don't necessarily mean a better watch, and some brands once added non-functional jewels to raise the count. Sources: FH Swiss watch federation; Fratello; Bob's Watches. Question for you: how many jewels does your watch list on the dial?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Watches",
+    "#WatchCollector",
+    "#Shorts"
+  ],
+  "tags": [
+    "watch jewels",
+    "17 jewels watch",
+    "why watches have jewels",
+    "jewel bearings",
+    "synthetic ruby watch",
+    "mechanical watch movement",
+    "watch jewel count"
+  ],
+  "script": "A typical mechanical watch has 17 jewels inside, and not one of them is there for decoration. They're bearings. The Swiss watch federation says jewels serve as bearings for the different gears of a watch. The first were real rubies, long since replaced by synthetic stones. Fratello says they're almost always synthetic ruby, a crystal called corundum, and Bob's Watches says ruby is second only to diamond in hardness. The federation also says a standard watch showing hours, minutes and seconds should contain at least fifteen jewels. So is a higher count always better? No. Fratello says more jewels don't necessarily mean a better watch, and some brands once added non-functional jewels just to raise the count. Ask what each stone actually does, not the count. Follow DAAS Luxury for the watch parts you never see.",
+  "scenes": [
+    {
+      "text": "17 jewels, zero decoration",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "17",
+        "label": "jewels in a typical fully jeweled watch"
+      }
+    },
+    {
+      "text": "Jewels are bearings",
+      "visual_intent": "the job",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Gear",
+          "Jewel bearing",
+          "Smooth turning"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Real rubies → synthetic",
+      "visual_intent": "the material",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Originally",
+          "points": [
+            "Real rubies"
+          ]
+        },
+        "right": {
+          "title": "Today",
+          "points": [
+            "Synthetic ruby or sapphire"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Second only to diamond",
+      "visual_intent": "the hardness",
+      "visual": {
+        "kind": "number",
+        "value": "#2",
+        "label": "ruby hardness, after diamond"
+      }
+    },
+    {
+      "text": "At least 15 jewels",
+      "visual_intent": "the minimum",
+      "visual": {
+        "kind": "bars",
+        "title": "Jewels",
+        "items": [
+          [
+            "Minimum (FH)",
+            15
+          ],
+          [
+            "Typical",
+            17
+          ]
+        ],
+        "unit": "jewels",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "More jewels ≠ better",
+      "visual_intent": "the catch",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Functional jewels",
+          "points": [
+            "Reduce friction"
+          ]
+        },
+        "right": {
+          "title": "Added jewels",
+          "points": [
+            "Just raise the count"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Ask what they do",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Functional?",
+          "Where in the movement?",
+          "Not just the count"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.fhs.swiss/eng/jewels.html",
+      "title": "Federation of the Swiss Watch Industry FH: What are the jewels of a watch?",
+      "supports": "Jewels serve as bearings for the different gears of a watch. The rubies originally used have long since been replaced by synthetic sapphires. A standard mechanical watch displaying hours, minutes and seconds should in principle contain at least fifteen jewels.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.fratellowatches.com/you-asked-us-why-do-watches-have-jewels/",
+      "title": "Fratello: You asked us: why do watches have jewels?",
+      "supports": "Jewels are almost always made from synthetic ruby (corundum). The presence of more jewels does not necessarily mean a better-quality watch; during the up-jeweling period some brands added non-functional jewels to movements to increase the jewel count.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.bobswatches.com/rolex-blog/resources/jewels-purpose-watch-movements.html",
+      "title": "Bob's Watches: The Purpose of Jewels in Watch Movements",
+      "supports": "The average mechanical watch will utilize 17 jewels. Ruby is second only to diamonds in hardness. Jewels make your watch run better but don't necessarily make it worth more.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "watch jewels"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-lux-20270101-004",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "PROVEN Luxury format: how a watch measure works (watch power reserve 685 views). Never covered (checked all batch-*/jobs). Gap: most clips say 'rubies reduce friction' without the fifteen-jewel minimum or the non-functional-jewel caveat.",
+    "hook": "A typical mechanical watch has 17 jewels inside, and not one of them is there for decoration.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '17 jewels, zero decoration'",
+    "cta": "Follow DAAS Luxury for the watch parts you never see.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A number printed on many dials, explained, repeats Luxury's best format.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

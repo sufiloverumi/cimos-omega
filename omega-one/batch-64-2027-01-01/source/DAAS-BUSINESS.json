@@ -1,0 +1,327 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Commuter Benefits 2027: Can You Give $350 a Month Tax-Free?",
+      "title_candidates": [
+        "Commuter Benefits 2027: Can You Give $350 a Month Tax-Free?",
+        "Transit Benefit 2027: $350 a Month, Up From $340",
+        "Parking and Transit Benefits 2027: $350 Each, Tax-Free"
+      ],
+      "script": "From January 1, a business can give each worker up to $350 a month for transit, tax-free. That's up from $340 in 2026, set by the IRS in Revenue Procedure 2026-35. Parking has its own separate $350 monthly limit, apart from transit and vanpools. Those amounts are excluded from the worker's gross income. For a small firm, it's a benefit that doesn't add to anyone's taxable pay. The same IRS update lifts the health FSA limit to $3,500, up from $3,400, and the most a plan can carry over to $700. So three numbers set your 2027 benefits: $350 for transit, $350 for parking, and $3,500 for a health FSA. Update your benefits notice before the next payroll. Follow DAAS Business for the 2027 numbers that change what a small payroll costs.",
+      "scenes": [
+        {
+          "text": "$350 a month, tax-free",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$350",
+            "label": "monthly tax-free transit benefit per worker, 2027"
+          }
+        },
+        {
+          "text": "$340 → $350",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$340 a month"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$350 a month"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Parking: its own $350",
+          "visual_intent": "the second limit",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Transit and vanpool",
+              "points": [
+                "$350 a month"
+              ]
+            },
+            "right": {
+              "title": "Parking",
+              "points": [
+                "$350 a month, separate"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Not in gross income",
+          "visual_intent": "the tax effect",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Employer pays transit",
+              "Up to $350 a month",
+              "Excluded from gross income"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Health FSA: $3,500",
+          "visual_intent": "the FSA",
+          "visual": {
+            "kind": "bars",
+            "title": "Health FSA limit",
+            "items": [
+              [
+                "2026",
+                3400
+              ],
+              [
+                "2027",
+                3500
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Carryover: $700",
+          "visual_intent": "the carryover",
+          "visual": {
+            "kind": "number",
+            "value": "$700",
+            "label": "maximum health FSA carryover, 2027"
+          }
+        },
+        {
+          "text": "Update your benefits notice",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "$350 transit",
+              "$350 parking",
+              "$3,500 health FSA"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mercer.com/insights/law-and-policy/2027-health-fsa-other-health-and-fringe-benefit-limits-now-set/",
+          "title": "Mercer: 2027 health FSA, other health, and fringe benefit limits now set",
+          "supports": "November 6, 2026. Monthly qualified parking, transit passes, or commuter highway vehicles: $350 (2027), $340 (2026), $325 (2025). QSEHRA maximum reimbursement: self-only $6,700 (2027) / $6,450 (2026); family $13,550 (2027) / $13,100 (2026). Health FSA maximum salary reduction contribution $3,500 (2027) / $3,400 (2026); maximum health FSA carryover $700 / $680.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://payroll.org/news-resources/news/news-detail/2026/11/06/irs-announces-2027-colas-for-transportation-fringes-fsa-deferrals",
+          "title": "PayrollOrg: IRS announces 2027 COLAs for transportation fringes, FSA deferrals",
+          "supports": "11/06/26. The monthly amounts excludable from gross income for qualified parking and transit increase to $350 per month ($340 in 2026). Health FSA salary reduction limit increases to $3,500 ($3,400 in 2026); carryover increases to $700 ($680 in 2026).",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://global.lockton.com/us/en/news-insights/irs-announces-health-and-welfare-benefit-plan-limits-for-2027",
+          "title": "Lockton: IRS announces health and welfare benefit plan limits for 2027",
+          "supports": "November 5, 2026. $350 for qualified parking and $350 for transit passes and vanpooling; the limit applies separately to parking and to the combined transit and commuter highway vehicle benefit. Health FSA: employees may contribute up to $3,500, an increase from $3,400 for 2026; carryover increases from $680 to $700.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.transportation.gov/sites/dot.gov/files/2026-11/TSB_2027-02_DOT_Transit_Benefit_Increase-to-%24350.pdf",
+          "title": "DOT TSB 2027-02: Transit Benefit Increase to $350",
+          "supports": "November 10, 2026. Effective January 1, 2027, the maximum mass transit exclusion from income has been set by the IRS at $350 (Rev. Proc. 2026-35, section 3.18, IRC 132(f)).",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "commuter benefits 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#EmployeeBenefits",
+        "#Shorts"
+      ],
+      "tags": [
+        "commuter benefits 2027",
+        "transit benefit limit 2027",
+        "qualified parking limit 2027",
+        "$350 transit benefit",
+        "health FSA limit 2027",
+        "Rev. Proc. 2026-35",
+        "small business benefits"
+      ],
+      "description": "Commuter benefits 2027: employers can give each worker up to $350 a month for transit and a separate $350 for parking, excluded from gross income (up from $340 in 2026, IRS Rev. Proc. 2026-35). The health FSA limit rises to $3,500 (from $3,400) and the maximum carryover to $700. Sources: Mercer; PayrollOrg; Lockton; U.S. DOT. Question for you: does your business offer a transit or parking benefit yet?",
+      "factors": [
+        76,
+        72,
+        70,
+        74,
+        78,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: a fringe-benefit limit instead of a tax rate. Seasonal: effective January 1, 2027. Never covered (checked all batch-*/jobs). Gap: most coverage is HR-vendor tables; few Shorts put transit, parking and FSA 2027 figures in one small-firm checklist.",
+      "hypothesis": "A new-year dollar limit framed as a tax-free benefit repeats Finance's new-year-limit winner for a business audience."
+    },
+    {
+      "n": 4,
+      "title": "Under 50 Employees? QSEHRA Pays Up to $13,550 Tax-Free",
+      "title_candidates": [
+        "Under 50 Employees? QSEHRA Pays Up to $13,550 Tax-Free",
+        "QSEHRA 2027: Small Firms Can Reimburse $6,700 Tax-Free",
+        "QSEHRA Limits 2027: $6,700 Self-Only, $13,550 Family"
+      ],
+      "script": "A business with fewer than 50 employees can reimburse up to $6,700 of a worker's health costs tax-free in 2027. It's called a QSEHRA, short for qualified small employer health reimbursement arrangement. This year's limits are $6,700 for a worker with self-only coverage and $13,550 for a worker with a family. Both went up from last year. PeopleKeep says the reimbursements are tax-free for both the employer and the employee. There are conditions. The firm must stay under 50 full-time equivalent employees, and it has to offer the benefit to all of its full-time W-2 workers. Each employee also needs qualifying health coverage of their own to take part. So a small team can cover up to $6,700 of health costs per worker this year, tax-free. Follow DAAS Business for the small-firm benefits that grew in 2027.",
+      "scenes": [
+        {
+          "text": "Under 50 staff: $6,700 tax-free",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$6,700",
+            "label": "2027 QSEHRA limit, self-only"
+          }
+        },
+        {
+          "text": "QSEHRA",
+          "visual_intent": "the name",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Small employer",
+              "Health reimbursement arrangement",
+              "Tax-free reimbursements"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "$6,700 self-only, $13,550 family",
+          "visual_intent": "the limits",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 QSEHRA limits",
+            "items": [
+              [
+                "Self-only",
+                6700
+              ],
+              [
+                "Family",
+                13550
+              ]
+            ],
+            "unit": "$",
+            "highlight": 0
+          }
+        },
+        {
+          "text": "Up from $6,450 and $13,100",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$6,450 / $13,100"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$6,700 / $13,550"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Tax-free both ways",
+          "visual_intent": "the tax effect",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employer",
+              "points": [
+                "Tax-free"
+              ]
+            },
+            "right": {
+              "title": "Employee",
+              "points": [
+                "Tax-free"
+              ]
+            }
+          }
+        },
+        {
+          "text": "The conditions",
+          "visual_intent": "eligibility",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Fewer than 50 full-time equivalents",
+              "Offer to all full-time W-2 workers",
+              "Employee has qualifying coverage"
+            ]
+          }
+        },
+        {
+          "text": "$6,700 per worker, tax-free",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "$6,700",
+            "label": "per worker, tax-free, 2027"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.peoplekeep.com/blog/qsehra-contribution-limits",
+          "title": "PeopleKeep: 2027 QSEHRA contribution limits",
+          "supports": "Published November 9, 2026. 2027 limits: $6,700 for self-only employees ($558.33 per month) and $13,550 for employees with a family ($1,129.16 per month). 2026: $6,450 ($537.50 per month) and $13,100 ($1,091.66 per month). Any organization with fewer than 50 full-time equivalent employees (FTEs) can offer a QSEHRA to their W-2 employees; it must be offered to all W-2 full-time employees. Employees must have qualifying minimum essential coverage (MEC) to participate. Reimbursements are tax-free for the employer and employee.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.mercer.com/insights/law-and-policy/2027-health-fsa-other-health-and-fringe-benefit-limits-now-set/",
+          "title": "Mercer: 2027 health FSA, other health, and fringe benefit limits now set",
+          "supports": "November 6, 2026. Monthly qualified parking, transit passes, or commuter highway vehicles: $350 (2027), $340 (2026), $325 (2025). QSEHRA maximum reimbursement: self-only $6,700 (2027) / $6,450 (2026); family $13,550 (2027) / $13,100 (2026). Health FSA maximum salary reduction contribution $3,500 (2027) / $3,400 (2026); maximum health FSA carryover $700 / $680.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "QSEHRA",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#HealthBenefits",
+        "#Shorts"
+      ],
+      "tags": [
+        "QSEHRA 2027",
+        "QSEHRA limits 2027",
+        "small business health reimbursement",
+        "QSEHRA contribution limits",
+        "health benefits small business",
+        "$6,700 QSEHRA",
+        "HRA for small employers"
+      ],
+      "description": "QSEHRA 2027: businesses with fewer than 50 full-time equivalent employees can reimburse up to $6,700 (self-only) or $13,550 (family) of health costs, up from $6,450 and $13,100 in 2026; reimbursements are tax-free for employer and employee. It must be offered to all full-time W-2 employees, who need qualifying coverage. Sources: PeopleKeep; Mercer. Question for you: how does your small business help with health costs today?",
+      "factors": [
+        76,
+        72,
+        70,
+        74,
+        78,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: a health benefit instead of a payroll tax. Never covered (checked all batch-*/jobs). Seasonal: 2027 limits apply from January 1. Gap: most QSEHRA content is vendor sales copy; few Shorts state the 2027 figures with the monthly equivalent and the fewer-than-50 rule.",
+      "hypothesis": "A 'fewer than 50 employees' stake with a dollar figure reaches small-business owners better than generic tax topics."
+    }
+  ]
+}

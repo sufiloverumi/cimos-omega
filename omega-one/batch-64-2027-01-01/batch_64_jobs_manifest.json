@@ -1,0 +1,143 @@
+{
+  "batch": "daas_batch_64X",
+  "created": "2027-01-01",
+  "source_manifest": "original Claude scripts in omega-one/batch-64-2027-01-01/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20270101-003",
+      "draft_id": "claude-batch64-biz-20270101-003",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Commuter Benefits 2027: Can You Give $350 a Month Tax-Free?",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 73.2,
+      "script_sha256": "e2ae287c3aec32878c949eb399f6a86e16193a7265dd1c228186889d3a494b94",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270101-003",
+      "draft_id": "claude-batch64-mon-20270101-003",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Coffee Prices: $6.32 in 2024, $9.33 Now",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "cb0f69f5b692d83c533947080b5118c89d247af56e7973c07bfb7863f5154471",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20270101-003",
+      "draft_id": "claude-batch64-fac-20270101-003",
+      "channel_key": "DAAS-FACTS",
+      "title": "Mars Opposition 2027: Why Will Mars Look So Small?",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 77.6,
+      "script_sha256": "0200b6370301047fd6c6b0653ec68c83ed0a72a4f38a524ad2b0bb40757ee3c3",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20270101-003",
+      "draft_id": "claude-batch64-fin-20270101-003",
+      "channel_key": "DAAS-FINANCE",
+      "title": "Child Tax Credit 2027: $2,300 per Child, Up $100",
+      "words": 135,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "85d7ece02aac8d68f24c590dffcd36af310763574c38a878def7af71e682ca65",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20270101-003",
+      "draft_id": "claude-batch64-lux-20270101-003",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Diamond Clarity: Why Most Jewelers Never See Flawless",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "74d1bfc6ae95f68f7fdff565e18dc7d98a500a9d9d1744934255adca3bec1f03",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20270101-003",
+      "draft_id": "claude-batch64-tec-20270101-003",
+      "channel_key": "DAAS-TECH",
+      "title": "4K TV Resolution: It's 3,840 Pixels Wide, Not 4,000",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 76.4,
+      "script_sha256": "9d5261194c9ffd455bb09df5ce769a08fdf22e09dfe4d60afe0ac82cdffbf1ef",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20270101-004",
+      "draft_id": "claude-batch64-biz-20270101-004",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Under 50 Employees? QSEHRA Pays Up to $13,550 Tax-Free",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 73.2,
+      "script_sha256": "7c0a00e100141e7239cfc0e306b9beaebe4d9947852c4673f62886d7cb6cd1c0",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270101-004",
+      "draft_id": "claude-batch64-mon-20270101-004",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Gas Prices: $3.23 Last November, $3.95 This November",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "df6284cecc676b505d0414b8f9097ad1a9a3baf255432aeabeb332fecaf5cb96",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20270101-004",
+      "draft_id": "claude-batch64-fac-20270101-004",
+      "channel_key": "DAAS-FACTS",
+      "title": "Why Do Icicles Have Ripples? One Centimeter Apart",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "7e3a9a43ad6d143f454d49e7aa8073d7210d66a822e269b5e718b103e2b49c50",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FIN-20270101-004",
+      "draft_id": "claude-batch64-fin-20270101-004",
+      "channel_key": "DAAS-FINANCE",
+      "title": "0% Capital Gains 2027: Up to $102,100 for Couples",
+      "words": 133,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "2dca94af12b246eae91f742eb33b92df5c508d59a1f866c273f8a46b5326595c",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "LUX-20270101-004",
+      "draft_id": "claude-batch64-lux-20270101-004",
+      "channel_key": "DAAS-LUXURY",
+      "title": "Watch Jewels: Are the 17 Rubies in Your Watch for Show?",
+      "words": 136,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "2a050faad96795e84441526107068305957cfa1f3b87ce3a9aa7282b0a154177",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20270101-004",
+      "draft_id": "claude-batch64-tec-20270101-004",
+      "channel_key": "DAAS-TECH",
+      "title": "How Wide Is a 65 Inch TV? Only About 56.7 Inches",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 76.0,
+      "script_sha256": "5f4c6fb30d6b158584613a12a318d70a2c13c3c3aced43761c0922359e72c757",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

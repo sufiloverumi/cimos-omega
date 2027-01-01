@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270101-004",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Under 50 Employees? QSEHRA Pays Up to $13,550 Tax-Free",
+  "title_candidates": [
+    "Under 50 Employees? QSEHRA Pays Up to $13,550 Tax-Free",
+    "QSEHRA 2027: Small Firms Can Reimburse $6,700 Tax-Free",
+    "QSEHRA Limits 2027: $6,700 Self-Only, $13,550 Family"
+  ],
+  "description": "QSEHRA 2027: businesses with fewer than 50 full-time equivalent employees can reimburse up to $6,700 (self-only) or $13,550 (family) of health costs, up from $6,450 and $13,100 in 2026; reimbursements are tax-free for employer and employee. It must be offered to all full-time W-2 employees, who need qualifying coverage. Sources: PeopleKeep; Mercer. Question for you: how does your small business help with health costs today?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#HealthBenefits",
+    "#Shorts"
+  ],
+  "tags": [
+    "QSEHRA 2027",
+    "QSEHRA limits 2027",
+    "small business health reimbursement",
+    "QSEHRA contribution limits",
+    "health benefits small business",
+    "$6,700 QSEHRA",
+    "HRA for small employers"
+  ],
+  "script": "A business with fewer than 50 employees can reimburse up to $6,700 of a worker's health costs tax-free in 2027. It's called a QSEHRA, short for qualified small employer health reimbursement arrangement. This year's limits are $6,700 for a worker with self-only coverage and $13,550 for a worker with a family. Both went up from last year. PeopleKeep says the reimbursements are tax-free for both the employer and the employee. There are conditions. The firm must stay under 50 full-time equivalent employees, and it has to offer the benefit to all of its full-time W-2 workers. Each employee also needs qualifying health coverage of their own to take part. So a small team can cover up to $6,700 of health costs per worker this year, tax-free. Follow DAAS Business for the small-firm benefits that grew in 2027.",
+  "scenes": [
+    {
+      "text": "Under 50 staff: $6,700 tax-free",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "$6,700",
+        "label": "2027 QSEHRA limit, self-only"
+      }
+    },
+    {
+      "text": "QSEHRA",
+      "visual_intent": "the name",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Small employer",
+          "Health reimbursement arrangement",
+          "Tax-free reimbursements"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "$6,700 self-only, $13,550 family",
+      "visual_intent": "the limits",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 QSEHRA limits",
+        "items": [
+          [
+            "Self-only",
+            6700
+          ],
+          [
+            "Family",
+            13550
+          ]
+        ],
+        "unit": "$",
+        "highlight": 0
+      }
+    },
+    {
+      "text": "Up from $6,450 and $13,100",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$6,450 / $13,100"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$6,700 / $13,550"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Tax-free both ways",
+      "visual_intent": "the tax effect",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Employer",
+          "points": [
+            "Tax-free"
+          ]
+        },
+        "right": {
+          "title": "Employee",
+          "points": [
+            "Tax-free"
+          ]
+        }
+      }
+    },
+    {
+      "text": "The conditions",
+      "visual_intent": "eligibility",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fewer than 50 full-time equivalents",
+          "Offer to all full-time W-2 workers",
+          "Employee has qualifying coverage"
+        ]
+      }
+    },
+    {
+      "text": "$6,700 per worker, tax-free",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "$6,700",
+        "label": "per worker, tax-free, 2027"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.peoplekeep.com/blog/qsehra-contribution-limits",
+      "title": "PeopleKeep: 2027 QSEHRA contribution limits",
+      "supports": "Published November 9, 2026. 2027 limits: $6,700 for self-only employees ($558.33 per month) and $13,550 for employees with a family ($1,129.16 per month). 2026: $6,450 ($537.50 per month) and $13,100 ($1,091.66 per month). Any organization with fewer than 50 full-time equivalent employees (FTEs) can offer a QSEHRA to their W-2 employees; it must be offered to all W-2 full-time employees. Employees must have qualifying minimum essential coverage (MEC) to participate. Reimbursements are tax-free for the employer and employee.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.mercer.com/insights/law-and-policy/2027-health-fsa-other-health-and-fringe-benefit-limits-now-set/",
+      "title": "Mercer: 2027 health FSA, other health, and fringe benefit limits now set",
+      "supports": "November 6, 2026. Monthly qualified parking, transit passes, or commuter highway vehicles: $350 (2027), $340 (2026), $325 (2025). QSEHRA maximum reimbursement: self-only $6,700 (2027) / $6,450 (2026); family $13,550 (2027) / $13,100 (2026). Health FSA maximum salary reduction contribution $3,500 (2027) / $3,400 (2026); maximum health FSA carryover $700 / $680.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "QSEHRA"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-biz-20270101-004",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: a health benefit instead of a payroll tax. Never covered (checked all batch-*/jobs). Seasonal: 2027 limits apply from January 1. Gap: most QSEHRA content is vendor sales copy; few Shorts state the 2027 figures with the monthly equivalent and the fewer-than-50 rule.",
+    "hook": "A business with fewer than 50 employees can reimburse up to $6,700 of a worker's health costs tax-free in 2027.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Under 50 staff: $6,700 tax-free'",
+    "cta": "Follow DAAS Business for the small-firm benefits that grew in 2027.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 'fewer than 50 employees' stake with a dollar figure reaches small-business owners better than generic tax topics.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 78,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

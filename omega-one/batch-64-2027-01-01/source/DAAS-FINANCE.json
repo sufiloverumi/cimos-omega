@@ -1,0 +1,340 @@
+{
+  "channel_key": "DAAS-FINANCE",
+  "items": [
+    {
+      "n": 3,
+      "title": "Child Tax Credit 2027: $2,300 per Child, Up $100",
+      "title_candidates": [
+        "Child Tax Credit 2027: $2,300 per Child, Up $100",
+        "Child Tax Credit 2027: $2,300, With $1,800 Refundable",
+        "2027 Child Tax Credit Rises to $2,300 per Child"
+      ],
+      "script": "The child tax credit rises to $2,300 per child for 2027, $100 more than for 2026. The IRS set it in Revenue Procedure 2026-35, released in November. The refundable portion rises to $1,800, from $1,700. Both the child and the taxpayer claiming the credit must have valid Social Security numbers, and an ITIN isn't enough for the child. Kiplinger says the credit starts shrinking above $200,000 of income for single filers and $400,000 for married couples filing jointly, by $50 for every $1,000 over. These new amounts will show up on the tax returns people file next year, not this spring. This is education, not advice. Before you plan, confirm each child's Social Security number and compare your expected income with those limits. Follow DAAS Finance for the family tax numbers that reset each year.",
+      "scenes": [
+        {
+          "text": "Child tax credit 2027: $2,300",
+          "visual_intent": "hook number",
+          "visual": {
+            "kind": "number",
+            "value": "$2,300",
+            "label": "per qualifying child, tax year 2027"
+          }
+        },
+        {
+          "text": "$2,200 → $2,300",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$2,200"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$2,300"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Refundable: $1,800",
+          "visual_intent": "the refundable part",
+          "visual": {
+            "kind": "bars",
+            "title": "Refundable portion per child",
+            "items": [
+              [
+                "2026",
+                1700
+              ],
+              [
+                "2027",
+                1800
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "SSNs required",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Child: Social Security number",
+              "Taxpayer: Social Security number",
+              "ITIN not enough for the child"
+            ]
+          }
+        },
+        {
+          "text": "Phase-out: $200,000 / $400,000",
+          "visual_intent": "the income limit",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Single",
+              "points": [
+                "$200,000"
+              ]
+            },
+            "right": {
+              "title": "Married filing jointly",
+              "points": [
+                "$400,000"
+              ]
+            }
+          }
+        },
+        {
+          "text": "-$50 per $1,000 over",
+          "visual_intent": "the phase-out rate",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Income over the limit",
+              "Each $1,000",
+              "Credit minus $50"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Check SSNs and income",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Each child's SSN",
+              "Expected 2027 income",
+              "Returns filed in 2028"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "title": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+          "supports": "Section 3.03: maximum zero rate amounts for 2027: married filing jointly $102,100; married filing separately $51,050; head of household $68,350; all other individuals $51,050. Maximum 15 percent rate amounts: $633,600 joint; $316,800 separate; $598,400 head of household; $563,200 all other individuals. Section 3.05(1): for 2027, the maximum child tax credit under section 24(a) is $2,300. Section 3.05(2): the refundable amount under section 24(d)(1)(A) is $1,800. Released November 5, 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/irs-just-raised-the-child-tax-credit-for-2027",
+          "title": "Kiplinger: IRS Increases Tax Credits for Families and Workers for 2027",
+          "supports": "November 18, 2026. The child tax credit is worth $2,300 per qualifying child for 2027 taxes; the maximum refundable portion is worth $1,800, more than for 2026 tax returns. Both the child and the taxpayer (parent or guardian) must have Social Security numbers.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/child-tax-credit-faqs",
+          "title": "Kiplinger: Child Tax Credit 2026 and 2027: How Much Is It and What's Changed?",
+          "supports": "For 2026 the maximum credit is $2,200 per qualifying child and the refundable portion up to $1,700. The credit phases out above $200,000 for a single filer or head of household and $400,000 for married filing jointly; it is reduced by $50 for every $1,000 above the income cap. An ITIN isn't enough for the child. The 2027 credit is worth $2,300 per qualifying child.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.nbcconnecticut.com/news/national-international/irs-announces-increase-child-tax-credit-deductions-for-2027/3793186/",
+          "title": "NBC: IRS announces increase to child tax credit, deductions for 2027",
+          "supports": "November 6, 2026. The maximum credit will be $2,300 per qualifying child with a valid Social Security number; the maximum refundable portion will be $1,800, an increase of $100 from the previous year. The adjustments are reflected in tax returns filed in 2028.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "child tax credit 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#ChildTaxCredit",
+        "#TaxTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "child tax credit 2027",
+        "$2,300 child tax credit",
+        "refundable child tax credit 2027",
+        "Rev. Proc. 2026-35",
+        "child tax credit phase out",
+        "family tax credits 2027",
+        "tax year 2027"
+      ],
+      "description": "Child tax credit 2027: $2,300 per qualifying child, up $100 from $2,200 (IRS Rev. Proc. 2026-35), with a refundable portion of $1,800 (from $1,700). Child and taxpayer need Social Security numbers; the credit phases out above $200,000 single or $400,000 joint, by $50 per $1,000 over (Kiplinger). Claimed on returns filed in 2028. Education only, not investment or tax advice. Sources: IRS; Kiplinger; NBC. Question for you: did your family claim the credit last year?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Finance format: a new-year official limit with the number in the title ('How Much Can You Gift in 2026? $19,000', 993 views). Never covered (checked all batch-*/jobs). Seasonal: the 2027 figure was set in November for the new year. Gap: most clips give $2,300 without the refundable part and the SSN rule.",
+      "hypothesis": "A family tax figure with the number in the title repeats Finance's best format."
+    },
+    {
+      "n": 4,
+      "title": "0% Capital Gains 2027: Up to $102,100 for Couples",
+      "title_candidates": [
+        "0% Capital Gains 2027: Up to $102,100 for Couples",
+        "0% Capital Gains Tax 2027: $51,050 Single, $102,100 Joint",
+        "Capital Gains Tax 2027: Pay 0% Under $102,100"
+      ],
+      "script": "Married couples can have up to $102,100 of taxable income in 2027 and still pay 0% on long-term gains. That's the IRS limit in Revenue Procedure 2026-35, up from $98,900 for 2026. For single filers, the 0% bracket runs to $51,050. The rates themselves don't change. Long-term gains are still taxed at zero, 15 or 20 percent, depending on taxable income. Only the income lines moved, adjusted for inflation. Above the 0% line, the next dollars of gain are taxed at 15 percent. This is education, not advice. Before you sell an investment this year, estimate your 2027 taxable income first. So a married couple at or under $102,100 of taxable income in 2027 pays a 0% federal rate on long-term gains. Follow DAAS Finance for the tax thresholds that move every January.",
+      "scenes": [
+        {
+          "text": "Couples: 0% up to $102,100",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$102,100",
+            "label": "2027 0% capital gains limit, married filing jointly"
+          }
+        },
+        {
+          "text": "$98,900 → $102,100",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$98,900"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$102,100"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Single $51,050, HoH $68,350",
+          "visual_intent": "other filers",
+          "visual": {
+            "kind": "bars",
+            "title": "2027 0% limit",
+            "items": [
+              [
+                "Single",
+                51050
+              ],
+              [
+                "Head of household",
+                68350
+              ],
+              [
+                "Joint",
+                102100
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "Rates: 0, 15, 20%",
+          "visual_intent": "the rates",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "0%",
+              "15%",
+              "20%"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Adjusted for inflation",
+          "visual_intent": "why it moved",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "2026 limits",
+              "Inflation adjustment",
+              "2027 limits"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Estimate 2027 income first",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Estimate taxable income",
+              "Compare with $102,100",
+              "Then decide when to sell"
+            ]
+          }
+        },
+        {
+          "text": "$102,100: 0% on long-term gains",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "0%",
+            "label": "up to $102,100 taxable income, couples, 2027"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+          "title": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+          "supports": "Section 3.03: maximum zero rate amounts for 2027: married filing jointly $102,100; married filing separately $51,050; head of household $68,350; all other individuals $51,050. Maximum 15 percent rate amounts: $633,600 joint; $316,800 separate; $598,400 head of household; $563,200 all other individuals. Section 3.05(1): for 2027, the maximum child tax credit under section 24(a) is $2,300. Section 3.05(2): the refundable amount under section 24(d)(1)(A) is $1,800. Released November 5, 2026.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.kiplinger.com/taxes/irs-updates-capital-gains-tax-thresholds-for-2027",
+          "title": "Kiplinger: IRS Updates Capital Gains Tax Thresholds for 2027",
+          "supports": "November 19, 2026. Long-term capital gains tax rates remain at 0%, 15%, and 20%, but the income thresholds have shifted. Married filing jointly 0% threshold rises from $98,900 in 2026 to $102,100 in 2027; the 20% threshold from $613,700 to $633,600. The thresholds are adjusted for inflation each year.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.supermoney.com/zero-percent-capital-gains-2027",
+          "title": "SuperMoney: 0% Capital Gains Tax in 2027",
+          "supports": "0% long-term capital gains limits: married filing jointly $98,900 in 2026, rising to $102,100 in 2027; head of household $66,200 to $68,350; single $49,450 to $51,050.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://tscpatax.com/articles/capital-gains-tax-rates-2027",
+          "title": "TS CPA: Capital Gains Tax Rates 2027",
+          "supports": "Rev. Proc. 2026-35 section 3.03: 2027 0% rate up to $51,050 single, $102,100 married filing jointly, $68,350 head of household; 20% starts above $563,200 single and $633,600 joint. 2026: $49,450 single, $98,900 joint, $66,200 head of household.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "0% capital gains 2027",
+      "hashtags": [
+        "#DAASFinance",
+        "#CapitalGains",
+        "#TaxPlanning",
+        "#Shorts"
+      ],
+      "tags": [
+        "0% capital gains 2027",
+        "capital gains tax 2027",
+        "capital gains brackets 2027",
+        "long-term capital gains rate",
+        "0% capital gains bracket",
+        "Rev. Proc. 2026-35",
+        "tax planning 2027"
+      ],
+      "description": "0% capital gains 2027: married couples pay 0% on long-term capital gains with taxable income up to $102,100 (from $98,900 in 2026), single filers up to $51,050 and heads of household up to $68,350 (IRS Rev. Proc. 2026-35). Education only, not investment or tax advice. Sources: IRS; Kiplinger; SuperMoney; TS CPA. Question for you: did you know the 0% bracket goes this high?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        82,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Finance format: a new-year official limit with the figure in the title. Never covered (FIN-20261208-001 is the $3,000 loss cap, a different rule). Seasonal: 2027 thresholds apply from January. Gap: most clips list brackets without stating that the rates are unchanged and only thresholds moved.",
+      "hypothesis": "A 0% figure with a six-figure threshold in the title performs like Finance's new-year limit winners."
+    }
+  ]
+}

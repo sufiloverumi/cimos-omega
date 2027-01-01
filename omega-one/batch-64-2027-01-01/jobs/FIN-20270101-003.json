@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20270101-003",
+  "channel_key": "DAAS-FINANCE",
+  "title": "Child Tax Credit 2027: $2,300 per Child, Up $100",
+  "title_candidates": [
+    "Child Tax Credit 2027: $2,300 per Child, Up $100",
+    "Child Tax Credit 2027: $2,300, With $1,800 Refundable",
+    "2027 Child Tax Credit Rises to $2,300 per Child"
+  ],
+  "description": "Child tax credit 2027: $2,300 per qualifying child, up $100 from $2,200 (IRS Rev. Proc. 2026-35), with a refundable portion of $1,800 (from $1,700). Child and taxpayer need Social Security numbers; the credit phases out above $200,000 single or $400,000 joint, by $50 per $1,000 over (Kiplinger). Claimed on returns filed in 2028. Education only, not investment or tax advice. Sources: IRS; Kiplinger; NBC. Question for you: did your family claim the credit last year?",
+  "hashtags": [
+    "#DAASFinance",
+    "#ChildTaxCredit",
+    "#TaxTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "child tax credit 2027",
+    "$2,300 child tax credit",
+    "refundable child tax credit 2027",
+    "Rev. Proc. 2026-35",
+    "child tax credit phase out",
+    "family tax credits 2027",
+    "tax year 2027"
+  ],
+  "script": "The child tax credit rises to $2,300 per child for 2027, $100 more than for 2026. The IRS set it in Revenue Procedure 2026-35, released in November. The refundable portion rises to $1,800, from $1,700. Both the child and the taxpayer claiming the credit must have valid Social Security numbers, and an ITIN isn't enough for the child. Kiplinger says the credit starts shrinking above $200,000 of income for single filers and $400,000 for married couples filing jointly, by $50 for every $1,000 over. These new amounts will show up on the tax returns people file next year, not this spring. This is education, not advice. Before you plan, confirm each child's Social Security number and compare your expected income with those limits. Follow DAAS Finance for the family tax numbers that reset each year.",
+  "scenes": [
+    {
+      "text": "Child tax credit 2027: $2,300",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "$2,300",
+        "label": "per qualifying child, tax year 2027"
+      }
+    },
+    {
+      "text": "$2,200 → $2,300",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$2,200"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$2,300"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Refundable: $1,800",
+      "visual_intent": "the refundable part",
+      "visual": {
+        "kind": "bars",
+        "title": "Refundable portion per child",
+        "items": [
+          [
+            "2026",
+            1700
+          ],
+          [
+            "2027",
+            1800
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "SSNs required",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Child: Social Security number",
+          "Taxpayer: Social Security number",
+          "ITIN not enough for the child"
+        ]
+      }
+    },
+    {
+      "text": "Phase-out: $200,000 / $400,000",
+      "visual_intent": "the income limit",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Single",
+          "points": [
+            "$200,000"
+          ]
+        },
+        "right": {
+          "title": "Married filing jointly",
+          "points": [
+            "$400,000"
+          ]
+        }
+      }
+    },
+    {
+      "text": "-$50 per $1,000 over",
+      "visual_intent": "the phase-out rate",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Income over the limit",
+          "Each $1,000",
+          "Credit minus $50"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Check SSNs and income",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Each child's SSN",
+          "Expected 2027 income",
+          "Returns filed in 2028"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "title": "IRS Rev. Proc. 2026-35 (tax year 2027 inflation adjustments)",
+      "supports": "Section 3.03: maximum zero rate amounts for 2027: married filing jointly $102,100; married filing separately $51,050; head of household $68,350; all other individuals $51,050. Maximum 15 percent rate amounts: $633,600 joint; $316,800 separate; $598,400 head of household; $563,200 all other individuals. Section 3.05(1): for 2027, the maximum child tax credit under section 24(a) is $2,300. Section 3.05(2): the refundable amount under section 24(d)(1)(A) is $1,800. Released November 5, 2026.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.kiplinger.com/taxes/irs-just-raised-the-child-tax-credit-for-2027",
+      "title": "Kiplinger: IRS Increases Tax Credits for Families and Workers for 2027",
+      "supports": "November 18, 2026. The child tax credit is worth $2,300 per qualifying child for 2027 taxes; the maximum refundable portion is worth $1,800, more than for 2026 tax returns. Both the child and the taxpayer (parent or guardian) must have Social Security numbers.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.kiplinger.com/taxes/child-tax-credit-faqs",
+      "title": "Kiplinger: Child Tax Credit 2026 and 2027: How Much Is It and What's Changed?",
+      "supports": "For 2026 the maximum credit is $2,200 per qualifying child and the refundable portion up to $1,700. The credit phases out above $200,000 for a single filer or head of household and $400,000 for married filing jointly; it is reduced by $50 for every $1,000 above the income cap. An ITIN isn't enough for the child. The 2027 credit is worth $2,300 per qualifying child.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.nbcconnecticut.com/news/national-international/irs-announces-increase-child-tax-credit-deductions-for-2027/3793186/",
+      "title": "NBC: IRS announces increase to child tax credit, deductions for 2027",
+      "supports": "November 6, 2026. The maximum credit will be $2,300 per qualifying child with a valid Social Security number; the maximum refundable portion will be $1,800, an increase of $100 from the previous year. The adjustments are reflected in tax returns filed in 2028.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "child tax credit 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-fin-20270101-003",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "PROVEN Finance format: a new-year official limit with the number in the title ('How Much Can You Gift in 2026? $19,000', 993 views). Never covered (checked all batch-*/jobs). Seasonal: the 2027 figure was set in November for the new year. Gap: most clips give $2,300 without the refundable part and the SSN rule.",
+    "hook": "The child tax credit rises to $2,300 per child for 2027, $100 more than for 2026.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Child tax credit 2027: $2,300'",
+    "cta": "Follow DAAS Finance for the family tax numbers that reset each year.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A family tax figure with the number in the title repeats Finance's best format.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

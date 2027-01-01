@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20270101-003",
+  "channel_key": "DAAS-FACTS",
+  "title": "Mars Opposition 2027: Why Will Mars Look So Small?",
+  "title_candidates": [
+    "Mars Opposition 2027: Why Will Mars Look So Small?",
+    "Mars Opposition 2027: February 19, but Mars Looks Small",
+    "Mars at Opposition February 19: Only 54% of Its Best Size",
+    "Mars Opposition 2027 Is 101 Million Kilometers Away"
+  ],
+  "description": "Mars opposition 2027: on February 19 Earth passes directly between the Sun and Mars, the best time to see the planet, but this opposition is near aphelion: about 101 million km (63 million miles) away, 13.8 arcseconds wide (54% of its maximum size) and magnitude -1.2 in Leo. Oppositions come roughly every 26 months. Sources: Sky at Night; Naked Eye Planets; ALPO; Royal Museums Greenwich; EarthSky. Question for you: have you ever seen Mars through a telescope?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Mars",
+    "#NightSky",
+    "#Shorts"
+  ],
+  "tags": [
+    "Mars opposition 2027",
+    "Mars February 2027",
+    "Mars closest to Earth 2027",
+    "planet viewing February",
+    "Mars in Leo",
+    "night sky 2027",
+    "aphelic opposition"
+  ],
+  "script": "On February 19, Mars reaches opposition, its best showing since January 2025, yet it will look unusually small. Opposition means Earth lies directly between the Sun and the planet Mars. This one happens near the far point of Mars's orbit, so Mars comes only to about 101 million kilometers, or 63 million miles. Its disk will be 13.8 arcseconds wide, only 54 percent of its largest possible size. It will shine at magnitude minus 1.2, in the constellation Leo. At its closest oppositions, Mars comes within about 56 million kilometers and gets much brighter, as it did in 2003. Oppositions return roughly every 26 months. So on any clear night in mid-February, find a bright orange point in Leo. Follow DAAS Facts for the planet dates worth stepping outside for.",
+  "scenes": [
+    {
+      "text": "Feb 19: Mars at opposition",
+      "visual_intent": "hook date",
+      "visual": {
+        "kind": "number",
+        "value": "Feb 19",
+        "label": "Mars opposition, 2027"
+      }
+    },
+    {
+      "text": "Earth between Sun and Mars",
+      "visual_intent": "the definition",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Sun",
+          "Earth",
+          "Mars"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "101 million km away",
+      "visual_intent": "the distance",
+      "visual": {
+        "kind": "bars",
+        "title": "Mars at opposition, million km",
+        "items": [
+          [
+            "Closest",
+            55.7
+          ],
+          [
+            "2027",
+            101.4
+          ]
+        ],
+        "unit": "million km",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "13.8 arcseconds: 54%",
+      "visual_intent": "the size",
+      "visual": {
+        "kind": "number",
+        "value": "54%",
+        "label": "of Mars's largest possible size"
+      }
+    },
+    {
+      "text": "Magnitude -1.2, in Leo",
+      "visual_intent": "where",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Magnitude -1.2",
+          "Constellation Leo"
+        ]
+      }
+    },
+    {
+      "text": "Every ~26 months",
+      "visual_intent": "the cycle",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Jan 2025",
+          "Feb 2027",
+          "Mar 2029"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Look for orange in Leo",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "number",
+        "value": "Leo",
+        "label": "find the bright orange point, mid-February"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.skyatnightmagazine.com/advice/skills/mars-opposition",
+      "title": "Sky at Night: Mars reaches opposition in February 2027",
+      "supports": "Mars reaches opposition on 19 February 2027, marking the best time to observe the Red Planet. Mars opposition occurs roughly every 26 months. Previous: 16 January 2025; next: 25 March 2029. The weeks around opposition are a special time to catch the planet.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://nakedeyeplanets.com/mars-oppositions.htm",
+      "title": "Naked Eye Planets: Oppositions of Mars",
+      "supports": "2027: February 19, in Leo, declination +15.2, magnitude -1.2, apparent diameter 13.8 arcseconds, 54% of maximum size, 0.6780 AU from Earth. Distance at opposition ranges from 0.3728 AU (34.6 million miles or 55.7 million km) at perihelion to 0.6780 AU (63 million miles or 101.4 million km) at aphelion; magnitude -2.9 at perihelion to -1.2 at aphelion. The opposition of 2027 is equally poor as 2012. In 2003 Mars came closer than for almost 60,000 years, apparent diameter 25.1 arcseconds.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://alpo-astronomy.org/jbeish/2027_MARS.htm",
+      "title": "ALPO: The 2026-2027 Aphelic Apparition of Mars",
+      "supports": "Opposition at 1545 UT on February 19, 2027, apparent disk diameter 13.8 arcsec; closest approach 0014 UT on February 20 at 0.6779190 AU, 63,016,511 miles (101,415,244 km). Considered aphelic because the orbital longitude at opposition is only 4.5 degrees from aphelion.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.rmg.co.uk/discover/explore/space-stargazing/planet-opposition-dates-definition",
+      "title": "Royal Museums Greenwich: What is planet opposition?",
+      "supports": "Opposition: the Earth finds itself directly between the Sun and another planet. An opposition of Mars happens roughly every 27 months. Mars: 19 February 2027.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://earthsky.org/astronomy-essentials/what-is-opposition-astronomy",
+      "title": "EarthSky: What is opposition in astronomy?",
+      "supports": "Opposition means a planet is opposite the sun as viewed from Earth. Mars will be in opposition on February 19, 2027. Martian oppositions happen about every 27 months.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "Mars opposition 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-fac-20270101-003",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "PROVEN Facts format: a dated sky event (Geminid peak night 854 views). Never covered (checked all batch-*/jobs; earlier sky videos are the Moon, Venus, meteors). Gap: most Mars-opposition clips say 'closest to Earth' without saying 2027 is a far, small opposition.",
+    "hook": "On February 19, Mars reaches opposition, its best showing since January 2025, yet it will look unusually small.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Feb 19: Mars at opposition'",
+    "cta": "Follow DAAS Facts for the planet dates worth stepping outside for.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A dated planet event seven weeks out gets search traffic through February 19.",
+    "factors": {
+      "audience_demand": 82,
+      "hook_strength": 76,
+      "retention_potential": 72,
+      "originality": 80,
+      "seo_discoverability": 84,
+      "monetization_potential": 72,
+      "production_efficiency": 80
+    },
+    "opportunity_score": 77.6,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

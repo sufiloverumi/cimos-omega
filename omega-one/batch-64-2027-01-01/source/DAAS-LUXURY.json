@@ -1,0 +1,319 @@
+{
+  "channel_key": "DAAS-LUXURY",
+  "items": [
+    {
+      "n": 3,
+      "title": "Diamond Clarity: Why Most Jewelers Never See Flawless",
+      "title_candidates": [
+        "Diamond Clarity: Why Most Jewelers Never See Flawless",
+        "Diamond Clarity Scale: 11 Grades, and Flawless Is Rare",
+        "Diamond Clarity Grades: 11 Steps From FL to I3"
+      ],
+      "script": "Most jewelers have never seen a flawless diamond, the top of GIA's 11 clarity grades. Every stone is judged under 10x magnification. Features inside the stone are inclusions, and features on the surface are blemishes. The scale runs from Flawless and Internally Flawless, through VVS1 and VVS2, VS1 and VS2, SI1 and SI2, down to I1, I2 and I3. Flawless means no inclusions and no blemishes visible to a skilled grader at 10x. GIA calls flawless diamonds exceptionally rare, and rarity affects a diamond's value. Yet many inclusions and blemishes can't be seen with the naked eye. That's why most diamonds in jewelry stores fall in the VS and SI grades. So the top grade on that 11-step scale is one most jewelers never hold. Follow DAAS Luxury for the gem grades hiding behind the price.",
+      "scenes": [
+        {
+          "text": "Flawless: most jewelers never see one",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "11",
+            "label": "GIA clarity grades"
+          }
+        },
+        {
+          "text": "Judged at 10x",
+          "visual_intent": "the method",
+          "visual": {
+            "kind": "number",
+            "value": "10x",
+            "label": "magnification for every grade"
+          }
+        },
+        {
+          "text": "Inclusions vs blemishes",
+          "visual_intent": "the terms",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Inclusions",
+              "points": [
+                "Inside the stone"
+              ]
+            },
+            "right": {
+              "title": "Blemishes",
+              "points": [
+                "On the surface"
+              ]
+            }
+          }
+        },
+        {
+          "text": "FL to I3",
+          "visual_intent": "the scale",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "FL, IF",
+              "VVS1, VVS2",
+              "VS1, VS2",
+              "SI1, SI2",
+              "I1, I2, I3"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Flawless = nothing at 10x",
+          "visual_intent": "the top",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "No inclusions",
+              "No blemishes",
+              "Skilled grader, 10x"
+            ]
+          }
+        },
+        {
+          "text": "Most stores: VS and SI",
+          "visual_intent": "the reality",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Rare",
+              "points": [
+                "FL"
+              ]
+            },
+            "right": {
+              "title": "Typical in stores",
+              "points": [
+                "VS and SI"
+              ]
+            }
+          }
+        },
+        {
+          "text": "11 grades, top one rare",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "number",
+            "value": "FL",
+            "label": "the grade most jewelers never hold"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://4cs.gia.edu/en-us/diamond-clarity/",
+          "title": "GIA 4Cs: Diamond Clarity",
+          "supports": "1 universal system, 11 grades, all under 10x magnification. Every diamond is evaluated under 10x magnification. Internal and surface-reaching characteristics are called inclusions; external features are called blemishes. Flawless (FL): no inclusions and no blemishes visible. Scale: FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2, I1, I2, I3. Many blemishes and inclusions are not visible to the naked eye. Most diamonds you see in jewelry stores fall between VS and SI.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.gia.edu/gia-about/4cs-clarity",
+          "title": "GIA: 4Cs Clarity",
+          "supports": "Known as Flawless diamonds, these are exceptionally rare. Most jewelers have never even seen one. None is absolutely perfect under 10x magnification. Diamonds without these birthmarks are rare, and rarity affects a diamond's value. Most diamonds fall into the VS or SI categories.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://4cs.gia.edu/en-us/blog/diamond-clarity-grading-4cs-qa",
+          "title": "GIA 4Cs blog: Diamond Clarity Grading Q&A",
+          "supports": "The GIA Clarity Scale has six categories, some of which are divided, for a total of 11 specific grades. Flawless: no inclusions and no blemishes are visible to a skilled grader using 10x magnification.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "diamond clarity scale",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Diamonds",
+        "#GIA",
+        "#Shorts"
+      ],
+      "tags": [
+        "diamond clarity scale",
+        "diamond clarity grades",
+        "flawless diamond",
+        "VVS vs VS diamond",
+        "GIA clarity",
+        "4Cs of diamonds",
+        "diamond buying guide"
+      ],
+      "description": "Diamond clarity scale: GIA grades clarity in 11 grades under 10x magnification, from Flawless (FL) and Internally Flawless (IF) through VVS, VS and SI to I1-I3. Flawless diamonds are exceptionally rare; most jewelers have never seen one, and most diamonds in stores fall in VS and SI because many inclusions can't be seen by the naked eye. Sources: GIA 4Cs; GIA. Question for you: could you tell a VS2 from a VVS1 without a loupe?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Luxury format: how a gem measure works (watch power reserve 685 views). Never covered (carat, cut and color covered; clarity not). Gap: few clips give all 11 grades with GIA's own rarity line.",
+      "hypothesis": "A gem grade with a surprising rarity claim performs like Luxury's measurement winners."
+    },
+    {
+      "n": 4,
+      "title": "Watch Jewels: Are the 17 Rubies in Your Watch for Show?",
+      "title_candidates": [
+        "Watch Jewels: Are the 17 Rubies in Your Watch for Show?",
+        "Watch Jewels: Why a Watch Has 17 Synthetic Rubies",
+        "17 Jewels in a Watch: They're Bearings, Not Decoration",
+        "Watch Jewels Explained: 17 Rubies That Fight Friction"
+      ],
+      "script": "A typical mechanical watch has 17 jewels inside, and not one of them is there for decoration. They're bearings. The Swiss watch federation says jewels serve as bearings for the different gears of a watch. The first were real rubies, long since replaced by synthetic stones. Fratello says they're almost always synthetic ruby, a crystal called corundum, and Bob's Watches says ruby is second only to diamond in hardness. The federation also says a standard watch showing hours, minutes and seconds should contain at least fifteen jewels. So is a higher count always better? No. Fratello says more jewels don't necessarily mean a better watch, and some brands once added non-functional jewels just to raise the count. Ask what each stone actually does, not the count. Follow DAAS Luxury for the watch parts you never see.",
+      "scenes": [
+        {
+          "text": "17 jewels, zero decoration",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "17",
+            "label": "jewels in a typical fully jeweled watch"
+          }
+        },
+        {
+          "text": "Jewels are bearings",
+          "visual_intent": "the job",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Gear",
+              "Jewel bearing",
+              "Smooth turning"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Real rubies → synthetic",
+          "visual_intent": "the material",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Originally",
+              "points": [
+                "Real rubies"
+              ]
+            },
+            "right": {
+              "title": "Today",
+              "points": [
+                "Synthetic ruby or sapphire"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Second only to diamond",
+          "visual_intent": "the hardness",
+          "visual": {
+            "kind": "number",
+            "value": "#2",
+            "label": "ruby hardness, after diamond"
+          }
+        },
+        {
+          "text": "At least 15 jewels",
+          "visual_intent": "the minimum",
+          "visual": {
+            "kind": "bars",
+            "title": "Jewels",
+            "items": [
+              [
+                "Minimum (FH)",
+                15
+              ],
+              [
+                "Typical",
+                17
+              ]
+            ],
+            "unit": "jewels",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "More jewels ≠ better",
+          "visual_intent": "the catch",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Functional jewels",
+              "points": [
+                "Reduce friction"
+              ]
+            },
+            "right": {
+              "title": "Added jewels",
+              "points": [
+                "Just raise the count"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Ask what they do",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Functional?",
+              "Where in the movement?",
+              "Not just the count"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fhs.swiss/eng/jewels.html",
+          "title": "Federation of the Swiss Watch Industry FH: What are the jewels of a watch?",
+          "supports": "Jewels serve as bearings for the different gears of a watch. The rubies originally used have long since been replaced by synthetic sapphires. A standard mechanical watch displaying hours, minutes and seconds should in principle contain at least fifteen jewels.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.fratellowatches.com/you-asked-us-why-do-watches-have-jewels/",
+          "title": "Fratello: You asked us: why do watches have jewels?",
+          "supports": "Jewels are almost always made from synthetic ruby (corundum). The presence of more jewels does not necessarily mean a better-quality watch; during the up-jeweling period some brands added non-functional jewels to movements to increase the jewel count.",
+          "retrieved_on": "2027-01-01"
+        },
+        {
+          "url": "https://www.bobswatches.com/rolex-blog/resources/jewels-purpose-watch-movements.html",
+          "title": "Bob's Watches: The Purpose of Jewels in Watch Movements",
+          "supports": "The average mechanical watch will utilize 17 jewels. Ruby is second only to diamonds in hardness. Jewels make your watch run better but don't necessarily make it worth more.",
+          "retrieved_on": "2027-01-01"
+        }
+      ],
+      "primary_query": "watch jewels",
+      "hashtags": [
+        "#DAASLuxury",
+        "#Watches",
+        "#WatchCollector",
+        "#Shorts"
+      ],
+      "tags": [
+        "watch jewels",
+        "17 jewels watch",
+        "why watches have jewels",
+        "jewel bearings",
+        "synthetic ruby watch",
+        "mechanical watch movement",
+        "watch jewel count"
+      ],
+      "description": "Watch jewels: a typical mechanical watch has 17 jewels, synthetic ruby bearings for its gears; the Swiss watch federation says a standard watch should have at least fifteen. Ruby is second only to diamond in hardness, but more jewels don't necessarily mean a better watch, and some brands once added non-functional jewels to raise the count. Sources: FH Swiss watch federation; Fratello; Bob's Watches. Question for you: how many jewels does your watch list on the dial?",
+      "factors": [
+        80,
+        74,
+        72,
+        78,
+        80,
+        72,
+        78
+      ],
+      "rationale": "PROVEN Luxury format: how a watch measure works (watch power reserve 685 views). Never covered (checked all batch-*/jobs). Gap: most clips say 'rubies reduce friction' without the fifteen-jewel minimum or the non-functional-jewel caveat.",
+      "hypothesis": "A number printed on many dials, explained, repeats Luxury's best format."
+    }
+  ]
+}

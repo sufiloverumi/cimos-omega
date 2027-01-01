@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20270101-004",
+  "channel_key": "DAAS-FACTS",
+  "title": "Why Do Icicles Have Ripples? One Centimeter Apart",
+  "title_candidates": [
+    "Why Do Icicles Have Ripples? One Centimeter Apart",
+    "Icicle Ripples: Why Every Icicle Grows Them",
+    "Icicle Ripples: Salt and a Thin Water Film"
+  ],
+  "description": "Icicle ripples are spaced about 1 centimeter apart whatever the icicle's thickness or the air temperature (Physics Today). A thin water film flows down and freezes; Hokkaido University researchers modeled the balance in 2002, and a University of Amsterdam team found in 2023 that salt in the film matters, with pure-water icicles growing more like a dripping candle. Sources: Physics Today; Science News; University of Amsterdam; arXiv. Question for you: have you ever noticed the ripples on an icicle?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Icicles",
+    "#WinterScience",
+    "#Shorts"
+  ],
+  "tags": [
+    "icicle ripples",
+    "why icicles have ripples",
+    "icicle science",
+    "winter science",
+    "how icicles form",
+    "physics of ice",
+    "icicles"
+  ],
+  "script": "Look at an icicle and you'll see ripples spaced about one centimeter apart, on thick icicles and thin ones. Physics Today reports the spacing stays similar whatever the air temperature, humidity, thickness or growth rate. So what sets it? A thin film of water flows down the icicle and freezes as it goes. In 2002, Hokkaido University researchers Naohisa Ogawa and Yoshinori Furukawa modeled it. Bulges lose heat to the cold air faster and grow, while the flowing film evens the temperature out. The balance lands near one centimeter. In 2023, a University of Amsterdam team found salt matters too. With pure water, the salty film was missing, and the icicle grew more like a dripping candle. So every rippled icicle carries a one-centimeter ruler. Follow DAAS Facts for the winter science hanging outside your window.",
+  "scenes": [
+    {
+      "text": "Icicle ripples: ~1 cm apart",
+      "visual_intent": "hook number",
+      "visual": {
+        "kind": "number",
+        "value": "1 cm",
+        "label": "spacing of icicle ripples"
+      }
+    },
+    {
+      "text": "Same spacing, any icicle",
+      "visual_intent": "the surprise",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Any air temperature",
+          "Any humidity",
+          "Any thickness",
+          "Any growth rate"
+        ]
+      }
+    },
+    {
+      "text": "A thin film of water",
+      "visual_intent": "the mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Water film flows down",
+          "Freezes as it goes",
+          "Ripples form"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Bulges vs the film",
+      "visual_intent": "the balance",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Bulges",
+          "points": [
+            "Lose heat faster, grow"
+          ]
+        },
+        "right": {
+          "title": "Flowing film",
+          "points": [
+            "Evens temperature out"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Hokkaido, 2002",
+      "visual_intent": "the model",
+      "visual": {
+        "kind": "number",
+        "value": "2002",
+        "label": "Ogawa and Furukawa's icicle model"
+      }
+    },
+    {
+      "text": "Amsterdam, 2023: salt matters",
+      "visual_intent": "the salt",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Salty water",
+          "points": [
+            "Regular ripples"
+          ]
+        },
+        "right": {
+          "title": "Pure water",
+          "points": [
+            "Like a dripping candle"
+          ]
+        }
+      }
+    },
+    {
+      "text": "A built-in 1 cm ruler",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "1 cm",
+        "label": "the ruler on every rippled icicle"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://physicstoday.aip.org/news/icicle-ripples",
+      "title": "Physics Today: Icicle ripples (January 2003)",
+      "supports": "Ridges on icicles always measure about 1 cm from peak to peak, similar regardless of variations in air temperature, humidity, icicle thickness, or growth rate. Researchers at Hokkaido University (N. Ogawa, Y. Furukawa, Phys. Rev. E 66, 041202, 2002): heat diffuses from the thin water sheath into colder air (Laplace instability) while flow in the thin water layer evens out temperature.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.sciencenews.org/article/icicle-waves-go-flow",
+      "title": "Science News: Icicle waves go with the flow (Dec 10, 2002)",
+      "supports": "The distance between surface bulges always averages around 1 centimeter, no matter how thick the icicle is. Naohisa Ogawa and Yoshinori Furukawa of Hokkaido University, Sapporo, report in the October 2002 Physical Review E. A thin film of meltwater flows down the icicle and refreezes; bulges lose heat faster and collect more ice, while churned water over the bulges counteracts this.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://iop.uva.nl/content/news/2023/02/why-icicles-are-rippled.html",
+      "title": "University of Amsterdam: Why icicles are rippled (6 Feb 2023)",
+      "supports": "Ripples are always around one centimetre wide. The crucial factor in the formation of icicle ripples turned out to be the concentration of salt; the icicle was surrounded by a thin film of liquid, salty water whose flow created the regular ripples. Using pure water, the layer of salty liquid water was absent, and the formation process looked more like a dripping candle. Published 2023 in Physical Review Applied.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://arxiv.org/abs/cond-mat/9907381",
+      "title": "arXiv: Waves on Icicles (Ogawa and Furukawa)",
+      "supports": "Most of these wave patterns are at intervals of about 1 cm; the wavelength can be determined by Laplace instability of the heat field in the atmosphere and by thermal diffusion in thin-layer streams.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "icicle ripples"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-fac-20270101-004",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "PROVEN Facts format: something the viewer can see outside this week (like 'Autumn Leaves Were Yellow All Summer', 988 views). Never covered (checked all batch-*/jobs). Gap: few Shorts give the 1 cm constant together with the 2023 salt finding.",
+    "hook": "Look at an icicle and you'll see ripples spaced about one centimeter apart, on thick icicles and thin ones.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Icicle ripples: ~1 cm apart'",
+    "cta": "Follow DAAS Facts for the winter science hanging outside your window.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A winter object everyone can check outside, with one surprising number, performs like Facts' seasonal winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

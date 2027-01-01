@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "content_id": "LUX-20270101-003",
+  "channel_key": "DAAS-LUXURY",
+  "title": "Diamond Clarity: Why Most Jewelers Never See Flawless",
+  "title_candidates": [
+    "Diamond Clarity: Why Most Jewelers Never See Flawless",
+    "Diamond Clarity Scale: 11 Grades, and Flawless Is Rare",
+    "Diamond Clarity Grades: 11 Steps From FL to I3"
+  ],
+  "description": "Diamond clarity scale: GIA grades clarity in 11 grades under 10x magnification, from Flawless (FL) and Internally Flawless (IF) through VVS, VS and SI to I1-I3. Flawless diamonds are exceptionally rare; most jewelers have never seen one, and most diamonds in stores fall in VS and SI because many inclusions can't be seen by the naked eye. Sources: GIA 4Cs; GIA. Question for you: could you tell a VS2 from a VVS1 without a loupe?",
+  "hashtags": [
+    "#DAASLuxury",
+    "#Diamonds",
+    "#GIA",
+    "#Shorts"
+  ],
+  "tags": [
+    "diamond clarity scale",
+    "diamond clarity grades",
+    "flawless diamond",
+    "VVS vs VS diamond",
+    "GIA clarity",
+    "4Cs of diamonds",
+    "diamond buying guide"
+  ],
+  "script": "Most jewelers have never seen a flawless diamond, the top of GIA's 11 clarity grades. Every stone is judged under 10x magnification. Features inside the stone are inclusions, and features on the surface are blemishes. The scale runs from Flawless and Internally Flawless, through VVS1 and VVS2, VS1 and VS2, SI1 and SI2, down to I1, I2 and I3. Flawless means no inclusions and no blemishes visible to a skilled grader at 10x. GIA calls flawless diamonds exceptionally rare, and rarity affects a diamond's value. Yet many inclusions and blemishes can't be seen with the naked eye. That's why most diamonds in jewelry stores fall in the VS and SI grades. So the top grade on that 11-step scale is one most jewelers never hold. Follow DAAS Luxury for the gem grades hiding behind the price.",
+  "scenes": [
+    {
+      "text": "Flawless: most jewelers never see one",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "number",
+        "value": "11",
+        "label": "GIA clarity grades"
+      }
+    },
+    {
+      "text": "Judged at 10x",
+      "visual_intent": "the method",
+      "visual": {
+        "kind": "number",
+        "value": "10x",
+        "label": "magnification for every grade"
+      }
+    },
+    {
+      "text": "Inclusions vs blemishes",
+      "visual_intent": "the terms",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Inclusions",
+          "points": [
+            "Inside the stone"
+          ]
+        },
+        "right": {
+          "title": "Blemishes",
+          "points": [
+            "On the surface"
+          ]
+        }
+      }
+    },
+    {
+      "text": "FL to I3",
+      "visual_intent": "the scale",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "FL, IF",
+          "VVS1, VVS2",
+          "VS1, VS2",
+          "SI1, SI2",
+          "I1, I2, I3"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Flawless = nothing at 10x",
+      "visual_intent": "the top",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "No inclusions",
+          "No blemishes",
+          "Skilled grader, 10x"
+        ]
+      }
+    },
+    {
+      "text": "Most stores: VS and SI",
+      "visual_intent": "the reality",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Rare",
+          "points": [
+            "FL"
+          ]
+        },
+        "right": {
+          "title": "Typical in stores",
+          "points": [
+            "VS and SI"
+          ]
+        }
+      }
+    },
+    {
+      "text": "11 grades, top one rare",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "FL",
+        "label": "the grade most jewelers never hold"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://4cs.gia.edu/en-us/diamond-clarity/",
+      "title": "GIA 4Cs: Diamond Clarity",
+      "supports": "1 universal system, 11 grades, all under 10x magnification. Every diamond is evaluated under 10x magnification. Internal and surface-reaching characteristics are called inclusions; external features are called blemishes. Flawless (FL): no inclusions and no blemishes visible. Scale: FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2, I1, I2, I3. Many blemishes and inclusions are not visible to the naked eye. Most diamonds you see in jewelry stores fall between VS and SI.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://www.gia.edu/gia-about/4cs-clarity",
+      "title": "GIA: 4Cs Clarity",
+      "supports": "Known as Flawless diamonds, these are exceptionally rare. Most jewelers have never even seen one. None is absolutely perfect under 10x magnification. Diamonds without these birthmarks are rare, and rarity affects a diamond's value. Most diamonds fall into the VS or SI categories.",
+      "retrieved_on": "2027-01-01"
+    },
+    {
+      "url": "https://4cs.gia.edu/en-us/blog/diamond-clarity-grading-4cs-qa",
+      "title": "GIA 4Cs blog: Diamond Clarity Grading Q&A",
+      "supports": "The GIA Clarity Scale has six categories, some of which are divided, for a total of 11 specific grades. Flawless: no inclusions and no blemishes are visible to a skilled grader using 10x magnification.",
+      "retrieved_on": "2027-01-01"
+    }
+  ],
+  "seo": {
+    "primary_query": "diamond clarity scale"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch64-lux-20270101-003",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-01 (batch 64, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Adults curious about luxury goods, watches and premium travel; buyers researching before a purchase",
+    "rationale": "PROVEN Luxury format: how a gem measure works (watch power reserve 685 views). Never covered (carat, cut and color covered; clarity not). Gap: few clips give all 11 grades with GIA's own rarity line.",
+    "hook": "Most jewelers have never seen a flawless diamond, the top of GIA's 11 clarity grades.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Flawless: most jewelers never see one'",
+    "cta": "Follow DAAS Luxury for the gem grades hiding behind the price.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly consumer education; future fit for compliant affiliate links to retailers or care products (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-01 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A gem grade with a surprising rarity claim performs like Luxury's measurement winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-01): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
