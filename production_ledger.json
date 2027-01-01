@@ -3091,6 +3091,29 @@
         "status": "ANIMATED"
       }
     },
+    "BIZ-20270101-004": {
+      "at": "2027-01-01T20:33:34+00:00",
+      "bytes": 10974803,
+      "channel_key": "DAAS-BUSINESS",
+      "duration_s": 57.4,
+      "media_sha256": "3caa9710ac9ebdc49f620f1066c6061adb907da19e4428aa82a583a5faf6a406",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "29f328c776b9d85af9cf20ed0d1d1f1c33b764f26b98e02713cd89084a6d7507",
+        "experiment": null,
+        "mood": "motivational-focused",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20270101-004",
+      "run_id": "53194647993",
+      "script_sha256": "7c0a00e100141e7239cfc0e306b9beaebe4d9947852c4673f62886d7cb6cd1c0",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
     "FAC-20261120-001": {
       "at": "2026-11-30T20:31:24+00:00",
       "bytes": 4302369,
@@ -6179,6 +6202,52 @@
       "request_id": "R-20270101-002",
       "run_id": "53151419897",
       "script_sha256": "2a55bf865dc5accd290ae5b6c06266b5bfffa789a321926bb44601b411913520",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
+    "MON-20270101-003": {
+      "at": "2027-01-01T20:33:34+00:00",
+      "bytes": 11113377,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 58.6,
+      "media_sha256": "5dfd9b22d4b8b906e032cb4460aadfb8a5a9c026c0d7654d5a3616d209edbbdb",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "eb5a3c765db057f743732319609f1084a44f53905b2d0007cab2d4168a4c8441",
+        "experiment": null,
+        "mood": "reassuring-informative",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20270101-004",
+      "run_id": "53194647993",
+      "script_sha256": "cb0f69f5b692d83c533947080b5118c89d247af56e7973c07bfb7863f5154471",
+      "style": {
+        "policy": "animated-v1",
+        "status": "ANIMATED"
+      }
+    },
+    "MON-20270101-004": {
+      "at": "2027-01-01T20:33:34+00:00",
+      "bytes": 10955757,
+      "channel_key": "MONEY-SYSTEMS",
+      "duration_s": 58.41,
+      "media_sha256": "5f6741573a8bef7e9fc05a67afd00c8db05e30cb2d1faf7cd51005704f6829c9",
+      "music": {
+        "arm": "music",
+        "assigned": "music",
+        "bed_sha256": "e67af4b098e598094ffa4a066215bbe8041a81fb150cd4c3fe9d897380237249",
+        "experiment": null,
+        "mood": "reassuring-informative",
+        "status": "MUSIC_MIXED",
+        "voice_over_bed_lu": 11.5
+      },
+      "request_id": "R-20270101-004",
+      "run_id": "53194647993",
+      "script_sha256": "df6284cecc676b505d0414b8f9097ad1a9a3baf255432aeabeb332fecaf5cb96",
       "style": {
         "policy": "animated-v1",
         "status": "ANIMATED"
@@ -13994,6 +14063,19 @@
       "run_id": "53151419897",
       "state": "HANDLED"
     },
+    "R-20270101-004": {
+      "at": "2027-01-01T20:33:34+00:00",
+      "not_rendered": [
+        "BIZ-20270101-003"
+      ],
+      "rendered": [
+        "MON-20270101-003",
+        "BIZ-20270101-004",
+        "MON-20270101-004"
+      ],
+      "run_id": "53194647993",
+      "state": "HANDLED"
+    },
     "R-20270101-808": {
       "at": "2027-01-01T09:34:07+00:00",
       "not_rendered": [],
@@ -14011,10 +14093,10 @@
   },
   "schema": 1,
   "usage": {
-    "actions_minutes_used": 90,
+    "actions_minutes_used": 162,
     "budget_minutes": 3000,
-    "measured_at": "2027-01-01T14:40:32+00:00",
+    "measured_at": "2027-01-01T20:33:34+00:00",
     "month": "2027-01",
-    "run_id": "53151419897"
+    "run_id": "53194647993"
   }
 }
