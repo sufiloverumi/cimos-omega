@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T13:40:49Z (deterministic, from omega-ledger). Verified publications to date: **200**.
+Generated 2027-01-02T13:40:55Z (deterministic, from omega-ledger). Verified publications to date: **200**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -65,4 +65,4 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 257 min in 2027-01 (measured 2027-01-02T08:30:42+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2027-01-02T12:46:37Z
+- Public metrics updated: 2027-01-02T13:40:54Z
