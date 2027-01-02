@@ -1,9 +1,9 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T08:28:47Z (deterministic, from omega-ledger). Verified publications to date: **199**.
+Generated 2027-01-02T08:30:42Z (deterministic, from omega-ledger). Verified publications to date: **199**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
-- RENDER MINUTES SHORT: about 5727 projected this month, cap 3000 (20 % margin); runs out about Sat Jan 16 17:35 PT
+- RENDER MINUTES SHORT: about 5881 projected this month, cap 3000 (20 % margin); runs out about Sat Jan 16 07:27 PT
 - OVERDUE FIN-20261222-003 (DAAS-FINANCE) due Fri Jan 01 21:00 PT: no YouTube ID after 2 h
 - OWNER DECISION: QUARANTINED FAC-20261222-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.)
 - OWNER DECISION: QUARANTINED FAC-20261207-001 (DAAS-FACTS): BUFFER_STATUS_ERROR (Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.)
@@ -36,9 +36,9 @@ Generated 2027-01-02T08:28:47Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FACTS | RED | 0 | 2 | 6 | 4 | Sat Jan 02 13:15 PT | 0 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 48; genuine spares: 38; first active channel runs dry: Sat Jan 02 00:28 PT
+- Usable unpublished: 48; genuine spares: 38; first active channel runs dry: Sat Jan 02 00:30 PT
 - Last 7 days: 28 published (4.0 a day), 9 missed, success 76 %
-- Render minutes: SHORT, 250 of 3000 used (measured Sat Jan 02 00:28 PT), about 5727 projected for the month; counter restarts Sun Jan 31 16:00 PT
+- Render minutes: SHORT, 257 of 3000 used (measured Sat Jan 02 00:30 PT), about 5881 projected for the month; counter restarts Sun Jan 31 16:00 PT
 - Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
 
 ## Channels
@@ -69,6 +69,6 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 
 ## Cost and revenue
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
-- Cost ledger: Actions 250 min in 2027-01 (measured 2027-01-02T08:28:47+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
+- Cost ledger: Actions 257 min in 2027-01 (measured 2027-01-02T08:30:42+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
 - Public metrics updated: 2027-01-02T06:09:42Z
