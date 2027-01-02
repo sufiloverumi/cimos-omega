@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T02:25:18Z (deterministic, from omega-ledger). Verified publications to date: **198**.
+Generated 2027-01-02T02:25:28Z (deterministic, from omega-ledger). Verified publications to date: **198**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -37,9 +37,9 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 ## Channels
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
-| DAAS-LUXURY | 35 | 3 | 8 | Mon Jan 04 15:00 PT | 2 | 4 | 2227 |
+| DAAS-LUXURY | 35 | 3 | 8 | Mon Jan 04 15:00 PT | 2 | 4 | 2230 |
 | DAAS-TECH | 34 | 2 | 7 | Sun Jan 03 18:00 PT | 2 | 4 | 1038 |
-| DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 4 | 1679 |
+| DAAS-FINANCE | 31 | 2 | 8 | Sat Jan 02 21:00 PT | 2 | 4 | 1680 |
 | DAAS-BUSINESS | 32 | 0 | 5 | NONE | 4 | 7 | 498 |
 | MONEY-SYSTEMS | 34 | 0 | 7 | NONE | 4 | 5 | 208 |
 | DAAS-FACTS | 32 | 2 | 8 | Sun Jan 03 13:30 PT | 2 | 4 | 2982 |
@@ -65,4 +65,4 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 184 min in 2027-01 (measured 2027-01-01T21:03:18+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2027-01-01T23:38:28Z
+- Public metrics updated: 2027-01-02T02:25:26Z
