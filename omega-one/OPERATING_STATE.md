@@ -225,3 +225,8 @@ Release request `O-20261202-001` (24 videos) is open in run 46787895652, which i
 ## 2027-01-01 12:40 UTC (Claude scheduled operations run)
 - Render run 53115852877 (08:54Z): 18 of 20 produced; BIZ-20261222-003 and MON-20261230-001 stopped at narrate (raw voice 84.7 s and 69.9 s at speed 0.92; after the 1.10 clamp 73.1 s and 59.7 s, gate 50-59 s) because dollar-and-cent figures read long. Isolated from AUTO by the resolver; not retried.
 - Filed R-20270101-001 (AUTO, max_jobs 5; plan 29/48 publish-ready, 5 renderable). Fired the script writer (scripts 5/24, write_scripts true, no batch branch active since Dec 30).
+
+## 2027-01-02 00:45 UTC (Claude scheduled operations run)
+- Publishing gap widened: DAAS-FACTS last verified Dec 29 (FAC-20261222-003 also refused by Buffer "daily posting limit" on Jan 1; -004 and FAC-20261223-001 still queued there). DAAS-BUSINESS last verified Dec 28 and MONEY-SYSTEMS Dec 29: their Dec 31/Jan 1 backup-route items are INTENT_WITHOUT_POST_ID quarantines and nothing is booked ahead. The Buffer account reachable from this session holds only NIRVANA/TITAN/STOIC, so the DAAS channels' Buffer limit could not be read. Not re-posted. Owner notified once: authorize the direct YouTube route (YOUTUBE_DIRECT_SETUP.md, Facts first) or check the DAAS Buffer channel limits.
+- No render filed although the plan shows a deficit (BIZ 3, MON 1): those channels have no working route and render minutes are projected at about 5,704 of 3,000 this month.
+- Growth report and dashboard regenerated: analytics 6/6 OK, 8 subscribers total, verdicts unchanged, community_api NOT_AVAILABLE, website UNREACHABLE (unchanged, owner deferred). 0 coordination messages open for claude.
