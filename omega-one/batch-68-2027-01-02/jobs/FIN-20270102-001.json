@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "content_id": "FIN-20270102-001",
+  "channel_key": "DAAS-FINANCE",
+  "title": "2027 Tax Brackets: Does a Raise Push All Your Pay Up?",
+  "title_candidates": [
+    "2027 Tax Brackets: Does a Raise Push All Your Pay Up?",
+    "2027 Tax Brackets: 37% Starts Above $661,375",
+    "Tax Brackets 2027: Only Dollars Above the Line Pay More",
+    "2027 Tax Brackets for Single Filers, 10% to 37%"
+  ],
+  "description": "2027 tax brackets: rates run from 10% to 37%, and each rate applies only to income above its line. For single filers, 12% starts above $12,800, 22% above $52,025 and 37% above $661,375 ($793,650 married filing jointly). The standard deduction is $16,600 single and $33,200 joint; these apply to returns filed in 2028. Education only, not investment or tax advice. Sources: IRS IR-2026-133 (Rev. Proc. 2026-35); KPMG; Surgent CPE. Question for you: did you think a raise could push all your pay into a higher bracket?",
+  "hashtags": [
+    "#DAASFinance",
+    "#TaxBrackets",
+    "#TaxTips",
+    "#Shorts"
+  ],
+  "tags": [
+    "2027 tax brackets",
+    "tax brackets 2027",
+    "marginal tax rate",
+    "2027 standard deduction",
+    "Rev. Proc. 2026-35",
+    "federal income tax rates 2027",
+    "how tax brackets work"
+  ],
+  "script": "Cross into a higher tax bracket, and only the income above the line pays the higher rate. The IRS set the 2027 brackets in Revenue Procedure 2026-35. For single filers, 10 percent covers income up to $12,800, 12 percent starts above that, and 22 percent starts above $52,025. The top 37 percent rate begins above $661,375 for single filers. KPMG notes that top rate remains 37 percent. Surgent CPE explains that income below each threshold is still taxed at the lower rates up to that line. These 2027 amounts apply to returns filed in 2028. This is education, not advice. Check the IRS table for your filing status before you plan. So a higher bracket only touches the dollars above the line. Follow DAAS Finance for the tax numbers that reset every year.",
+  "scenes": [
+    {
+      "text": "Only income above the line",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Myth",
+          "points": [
+            "All your pay taxed higher"
+          ]
+        },
+        "right": {
+          "title": "Fact",
+          "points": [
+            "Only dollars above the line"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rev. Proc. 2026-35",
+      "visual_intent": "the source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "IRS inflation release",
+          "Rev. Proc. 2026-35",
+          "2027 brackets"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "10%, 12%, 22%",
+      "visual_intent": "the first lines",
+      "visual": {
+        "kind": "bars",
+        "title": "2027 single bracket starts, $",
+        "items": [
+          [
+            "12%",
+            12800
+          ],
+          [
+            "22%",
+            52025
+          ],
+          [
+            "24%",
+            109125
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "37% above $661,375",
+      "visual_intent": "the top rate",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Single",
+          "points": [
+            "Over $661,375"
+          ]
+        },
+        "right": {
+          "title": "Married jointly",
+          "points": [
+            "Over $793,650"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Lower rates still apply",
+      "visual_intent": "the mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "First $12,800 at 10%",
+          "Next dollars at 12%",
+          "Then 22% and up"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Standard deduction: $16,600",
+      "visual_intent": "the deduction",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Single",
+          "points": [
+            "$16,600"
+          ]
+        },
+        "right": {
+          "title": "Married jointly",
+          "points": [
+            "$33,200"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Only dollars above the line",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "number",
+        "value": "37%",
+        "label": "top 2027 rate, only on income above the line"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "title": "IRS IR-2026-133: IRS releases tax inflation adjustments for tax year 2027",
+      "supports": "Nov. 5, 2026 (Rev. Proc. 2026-35). The tax year 2027 adjustments generally apply to tax returns filed in 2028. Standard deduction: $16,600 for single taxpayers, $33,200 for married couples filing jointly (up $1,000 from 2026), $24,925 for heads of household. Top rate 37% for single incomes greater than $661,375 ($793,650 married filing jointly); 35% over $264,550 ($529,100); 32% over $208,325 ($416,650); 24% over $109,125 ($218,250); 22% over $52,025 ($104,050); 12% over $12,800 ($25,600). The lowest rate is 10% for single incomes of $12,800 or less ($25,600 married filing jointly).",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://kpmg.com/us/en/taxnewsflash/news/2026/11/rev-proc-2026-35-inflation-adjustments-2027.html",
+      "title": "KPMG: Rev. Proc. 2026-35: Inflation adjustments for tax year 2027",
+      "supports": "November 5, 2026. The top income tax rate remains 37% for individual single taxpayers with incomes greater than $661,375 ($793,650 married filing jointly); the same bracket thresholds and standard deduction figures as the IRS release. The adjustments generally apply to tax returns filed in 2028.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://blog.surgentcpe.com/2027-tax-brackets-standard-deduction-figures",
+      "title": "Surgent CPE: 2027 tax brackets and standard deduction figures",
+      "supports": "Published 2026-12-21, citing Rev. Proc. 2026-35 and IR-2026-133 (Nov. 5, 2026). Same 2027 thresholds ('income over'). Every threshold moved upward from its 2026 counterpart. Below each threshold, income is taxed at the lower marginal rates that apply up to each respective threshold.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "2027 tax brackets"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch68-fin-20270102-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 68, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Beginner and intermediate retail investors in the US learning core investing concepts",
+    "rationale": "Finance new-year official figures format (VARIATION): changed element: a myth-busting contrast hook on how marginal brackets work, with the 2027 IRS thresholds as proof. Never covered (checked all batch-*/jobs; earlier scripts gave the standard deduction and 0% capital gains, not the rate brackets). Seasonal: new tax year starts January 1. Gap: bracket clips list numbers or explain marginal rates with old-year figures; few do both with 2027 numbers.",
+    "hook": "Cross into a higher tax bracket, and only the income above the line pays the higher rate.",
+    "narration": "Kokoro voice af_sky, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Only income above the line'",
+    "cta": "Follow DAAS Finance for the tax numbers that reset every year.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational finance content; ad-suitable when no promises of returns are made; no personalised advice; affiliate use would need financial-promotion review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A contrast hook that corrects a common bracket myth retains better than another number-first Finance Short.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 74,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.5,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

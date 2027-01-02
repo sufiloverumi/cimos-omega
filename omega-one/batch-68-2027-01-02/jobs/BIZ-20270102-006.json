@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270102-006",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Dependent Care FSA Limit Raise Isn't Automatic",
+  "title_candidates": [
+    "Dependent Care FSA Limit Raise Isn't Automatic",
+    "Dependent Care FSA Limit: The Raise Needs a Plan Amendment",
+    "Dependent Care FSA Limit: Don't Skip the Plan Amendment"
+  ],
+  "description": "Dependent care FSA limit: the tax-free cap on employer child care help rose from $5,000 to $7,500 ($3,750 if married filing separately) starting with 2026 tax years, the first permanent raise since 1986. It is optional: employers must amend plan documents to use it, and the limit is not indexed for inflation. Sources: SHRM; National Law Review; Polsinelli; HUB International. Question for you: does your plan document still say $5,000?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#EmployeeBenefits",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "dependent care FSA limit",
+    "dependent care FSA $7,500",
+    "DCAP limit",
+    "section 129 limit",
+    "child care benefits",
+    "employee benefits",
+    "small business benefits"
+  ],
+  "script": "The tax-free cap on employer child care help jumped 50 percent, its first permanent raise since 1986. A dependent care FSA can now shelter up to $7,500 a year, up from $5,000, starting with 2026 tax years, SHRM reports. Here's the catch for owners: the raise is optional. Polsinelli notes employers must amend their plan documents to use it, so an old plan can still stop at $5,000. HUB International explains it covers care for children under 13 so parents can work. And SHRM says this limit is not indexed for inflation, unlike most benefit limits. A bigger cap can also strain the 55 percent average benefits test, which keeps plans from favoring high earners. So read your plan document and confirm which cap it really allows. Follow DAAS Business for the benefit limits small firms must update.",
+  "scenes": [
+    {
+      "text": "$5,000 → $7,500 tax-free",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old cap",
+          "points": [
+            "$5,000"
+          ]
+        },
+        "right": {
+          "title": "New cap",
+          "points": [
+            "$7,500"
+          ]
+        }
+      }
+    },
+    {
+      "text": "First raise since 1986",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "bars",
+        "title": "Dependent care FSA cap, $",
+        "items": [
+          [
+            "Since 1986",
+            5000
+          ],
+          [
+            "From 2026",
+            7500
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Filing separately: $3,750",
+      "visual_intent": "the split",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Old",
+          "points": [
+            "$2,500"
+          ]
+        },
+        "right": {
+          "title": "New",
+          "points": [
+            "$3,750"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Optional: amend your plan",
+      "visual_intent": "the catch",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Law raises the cap",
+          "Employer amends plan",
+          "Workers can use $7,500"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Kids under 13, so parents work",
+      "visual_intent": "who it covers",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Child under 13",
+          "Care while you work",
+          "Tax-free reimbursement"
+        ]
+      }
+    },
+    {
+      "text": "Not indexed to inflation",
+      "visual_intent": "the trap",
+      "visual": {
+        "kind": "number",
+        "value": "$7,500",
+        "label": "fixed cap, not indexed for inflation"
+      }
+    },
+    {
+      "text": "Check your plan document",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Which cap does it say?",
+          "55% average benefits test",
+          "Update before claims"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.shrm.org/topics-tools/news/benefits-compensation/annual-dependent-care-fsa-limit-increase-2026",
+      "title": "SHRM: Annual dependent care FSA limit gets 'long-awaited' boost",
+      "supports": "Kathryn Mayer, July 16, 2025. The annual dependent care FSA limit rises to $7,500, effective beginning Jan. 1, 2026, a 50% increase over the $5,000 limit in place since 1986, except for a temporary increase during the pandemic. Other limits are indexed for inflation, but that's not the case for dependent care FSAs. Employers are not required to allow workers to contribute the maximum amount. Plans cannot discriminate in favor of highly compensated employees and often have issues passing the 55% average benefits test.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://natlawreview.com/article/dependent-care-fsa-limit-increased-7500-2026",
+      "title": "National Law Review (Hill Ward Henderson): Dependent care FSA limit increased to $7,500 for 2026",
+      "supports": "September 24, 2025. $7,500 (or $3,750 for married couples filing separately) versus $5,000 (or $2,500), for tax years beginning on or after January 1, 2026; the old limit had been in place since 1986 (excluding certain temporary adjustments). An employer who offers a dependent care FSA program is not required to increase the limit under their program. Employers should consider how the increased limit may affect compliance testing, such as the 55% average benefits test.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.polsinelli.com/public-policy-advocacy/publications/new-year-new-dependent-care-fsa-limits",
+      "title": "Polsinelli: New year, new dependent care FSA limits: don't forget to amend your plan!",
+      "supports": "December 9, 2025. From $5,000 to $7,500 (from $2,500 to $3,750 for married individuals filing separately), starting Jan. 1, 2026, the first such increase since 1986. Adopting the increased limit is optional for plan sponsors. Employers must amend plan documents to implement the higher limit.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.hubinternational.com/hub-resources/employee-benefits-compliance-bulletins/2025/09/dependent-care-assistance-programs-an-employer-guide",
+      "title": "HUB International: Dependent care assistance programs: an employer guide",
+      "supports": "September 18, 2025. DCAPs are most often used for childcare expenses of children who have not reached 13 for the parent to work; expenses qualify only if incurred to enable the taxpayer to be gainfully employed. Except for a one-year increase during the COVID-19 pandemic, the limits had not changed since 1986.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "dependent care FSA limit"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch68-biz-20270102-006",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 68, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed number means for a small firm; changed element: the raise only applies if the employer amends the plan. Seasonal: January benefit elections and first 2027 claims. Never covered (checked all batch-*/jobs; the FSA carryover script covers health FSAs, not dependent care). Gap: most clips say '$7,500' and skip that the raise is optional and not indexed.",
+    "hook": "The tax-free cap on employer child care help jumped 50 percent, its first permanent raise since 1986.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$5,000 → $7,500 tax-free'",
+    "cta": "Follow DAAS Business for the benefit limits small firms must update.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 'your plan may still say the old number' twist on a child care benefit earns more Shorts-feed reach than a plain limit update.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
