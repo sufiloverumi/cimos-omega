@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T12:46:39Z (deterministic, from omega-ledger). Verified publications to date: **199**.
+Generated 2027-01-02T13:40:49Z (deterministic, from omega-ledger). Verified publications to date: **200**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -29,8 +29,8 @@ Generated 2027-01-02T12:46:39Z (deterministic, from omega-ledger). Verified publ
 | DAAS-FACTS | RED | 0 | 2 | 6 | 4 | Sat Jan 02 13:15 PT | 0 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 48; genuine spares: 40; first active channel runs dry: Sat Jan 02 04:46 PT
-- Last 7 days: 28 published (4.0 a day), 8 missed, success 78 %
+- Usable unpublished: 48; genuine spares: 40; first active channel runs dry: Sat Jan 02 05:40 PT
+- Last 7 days: 29 published (4.1 a day), 8 missed, success 78 %
 - Render minutes: SHORT, 257 of 3000 used (measured Sat Jan 02 00:30 PT), about 5881 projected for the month; counter restarts Sun Jan 31 16:00 PT
 - Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
 
@@ -39,17 +39,17 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 35 | 3 | 8 | Mon Jan 04 15:00 PT | 2 | 4 | 2237 |
 | DAAS-TECH | 35 | 2 | 8 | Sun Jan 03 18:00 PT | 2 | 4 | 1054 |
-| DAAS-FINANCE | 31 | 1 | 8 | Sat Jan 02 21:00 PT | 3 | 3 | 1702 |
-| DAAS-BUSINESS | 32 | 0 | 8 | NONE | 4 | 7 | 498 |
+| DAAS-FINANCE | 32 | 1 | 8 | Sat Jan 02 21:00 PT | 3 | 4 | 1702 |
+| DAAS-BUSINESS | 32 | 0 | 8 | NONE | 4 | 8 | 498 |
 | MONEY-SYSTEMS | 34 | 0 | 8 | NONE | 4 | 5 | 208 |
 | DAAS-FACTS | 32 | 2 | 8 | Sun Jan 03 13:30 PT | 2 | 4 | 2982 |
 
 ## Published in the last 24 h
 - Fri Jan 01 15:00 PT DAAS-LUXURY LUX-20261212-003: https://www.youtube.com/watch?v=H7m2qclLS3Q
 - Fri Jan 01 18:00 PT DAAS-TECH TEC-20261212-003: https://www.youtube.com/watch?v=PUGtd09sfG0
+- Fri Jan 01 21:00 PT DAAS-FINANCE FIN-20261222-003: https://www.youtube.com/watch?v=Vo1nTiLt3jI
 
 ## Already public (old Buffer failures later posted another way; never re-post)
-- FIN-20261222-003: https://www.youtube.com/watch?v=Vo1nTiLt3jI
 - MON-20261203-101: https://www.youtube.com/watch?v=5Ucl1AduREk
 - FIN-20261207-002: https://www.youtube.com/watch?v=FUGF3tFWAM0
 - FAC-20261212-001: https://www.youtube.com/watch?v=KshIBDIavYQ

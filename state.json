@@ -1,19 +1,19 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-02T12:46:39Z",
+  "generated_at": "2027-01-02T13:40:49Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "ce7ec11e55823a578cd42d3b52d8102ace41182f",
+    "ledger_parent_commit": "25cfb048bcd99f3b04ee6ee74ac2d971090aba00",
     "production_ledger_sha256": "5817075f069fc12ba73506ba440748e6d2d576d81b4f2242e8adea8f4946f3dc",
-    "publish_ledger_sha256": "2b2d2337ef075bcf46f85156a8eba6e97d6070861454368f3762d48d4a5020a0"
+    "publish_ledger_sha256": "b1def9073f287b2a53d7240d9c94e1795c700222d9a6f0def9d20cb7e5f453e6"
   },
   "counts": {
     "BLOCKED": 11,
     "DELIVERED": 40,
-    "PLANNED": 31,
-    "PUBLISHED": 199,
+    "PLANNED": 33,
+    "PUBLISHED": 200,
     "RETIRED": 8,
-    "SCHEDULED": 9
+    "SCHEDULED": 8
   },
   "unpublished_reserve_by_channel": {
     "DAAS-BUSINESS": 11,
@@ -906,6 +906,12 @@
     },
     {
       "content_id": "BIZ-20270102-005",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20270102-006",
       "channel_key": "DAAS-BUSINESS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
@@ -2135,7 +2141,7 @@
     {
       "content_id": "FIN-20261222-003",
       "channel_key": "DAAS-FINANCE",
-      "stage": "SCHEDULED",
+      "stage": "PUBLISHED",
       "run_id": "51450654835",
       "media_sha256": "ceeb2b5bd247aa44748f0022ab9385f8316bdb856b008c08eb4bbe51071c774d",
       "produced_at": "2026-12-23T22:31:48+00:00",
@@ -2143,7 +2149,9 @@
       "approved_at": "2026-12-24T01:31:52.231517+00:00",
       "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20261222-003/ceeb2b5bd247/video.mp4",
       "due_at": "2027-01-02T05:00:00.000Z",
-      "next_action": "wait for the slot; omega-pilot reconcile after due_at confirms the YouTube link"
+      "youtube": "https://www.youtube.com/shorts/Vo1nTiLt3jI",
+      "youtube_video_id": "Vo1nTiLt3jI",
+      "next_action": "none (collect analytics)"
     },
     {
       "content_id": "FIN-20261222-004",
@@ -2246,6 +2254,12 @@
     },
     {
       "content_id": "FIN-20270101-005",
+      "channel_key": "DAAS-FINANCE",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "FIN-20270102-001",
       "channel_key": "DAAS-FINANCE",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
