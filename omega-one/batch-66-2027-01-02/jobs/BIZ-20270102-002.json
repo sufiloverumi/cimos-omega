@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270102-002",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "SIMPLE IRA 2027: $17,500, or $19,100 at Small Firms",
+  "title_candidates": [
+    "SIMPLE IRA 2027: $17,500, or $19,100 at Small Firms",
+    "SIMPLE IRA Limit 2027: 25 or Fewer Workers Get $19,100",
+    "SIMPLE IRA 2027 Limit: $17,500, Up From $17,000"
+  ],
+  "description": "SIMPLE IRA limit 2027: most savers can defer $17,500 (up from $17,000), and plans at firms with 25 or fewer employees allow $19,100 (up from $18,100). Catch-ups: $4,000, or $3,850 under the higher limit; $5,250 for ages 60 to 63. Employers match up to 3% or contribute 2% for everyone. Sources: Kiplinger; ASPPA (IRS Notice 2026-66); IRS; TIKR. Question for you: does your small business offer a SIMPLE IRA?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "SIMPLE IRA limit 2027",
+    "SIMPLE IRA contribution limit 2027",
+    "$19,100 SIMPLE IRA",
+    "SIMPLE IRA catch-up 2027",
+    "small business retirement plan",
+    "Notice 2026-66",
+    "employer match 3%"
+  ],
+  "script": "Most SIMPLE IRA savers can defer $17,500 in 2027, but small firms can allow $19,100. ASPPA and Kiplinger report both from the IRS's 2027 numbers. The higher one applies at firms with 25 or fewer employees, and Kiplinger says firms with up to 100 workers can use it if the employer contributes more. Each limit rose from 2026. Savers 50 and over can still add a catch-up, and those aged 60 to 63 get a bigger one. SIMPLE plans are for businesses with 100 or fewer employees. The IRS says the employer either matches up to 3 percent of pay or contributes 2 percent for every eligible worker. Before January payroll, check which limit your plan uses. So SIMPLE savers get $17,500 or $19,100, and small firms decide. Follow DAAS Business for small-firm numbers that change each January.",
+  "scenes": [
+    {
+      "text": "$17,500 or $19,100?",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Standard SIMPLE",
+          "points": [
+            "$17,500"
+          ]
+        },
+        "right": {
+          "title": "25 or fewer workers",
+          "points": [
+            "$19,100"
+          ]
+        }
+      }
+    },
+    {
+      "text": "25 or fewer employees",
+      "visual_intent": "who gets it",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "25 or fewer employees",
+          "Higher limit",
+          "Up to 100 if employer adds more"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "2026: $17,000 and $18,100",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "bars",
+        "title": "SIMPLE deferral limit, $",
+        "items": [
+          [
+            "2026 standard",
+            17000
+          ],
+          [
+            "2027 standard",
+            17500
+          ],
+          [
+            "2026 small",
+            18100
+          ],
+          [
+            "2027 small",
+            19100
+          ]
+        ],
+        "unit": "$",
+        "highlight": 3
+      }
+    },
+    {
+      "text": "Catch-up: $4,000 or $3,850",
+      "visual_intent": "catch-ups",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Standard plan, 50+",
+          "points": [
+            "$4,000"
+          ]
+        },
+        "right": {
+          "title": "Higher-limit plan, 50+",
+          "points": [
+            "$3,850"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Ages 60-63: $5,250",
+      "visual_intent": "the super catch-up",
+      "visual": {
+        "kind": "number",
+        "value": "$5,250",
+        "label": "catch-up, ages 60 to 63"
+      }
+    },
+    {
+      "text": "3% match or 2% for all",
+      "visual_intent": "employer side",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "100 or fewer employees",
+          "Match up to 3%",
+          "Or 2% for everyone"
+        ]
+      }
+    },
+    {
+      "text": "Firm size decides",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Bigger firm",
+          "points": [
+            "$17,500"
+          ]
+        },
+        "right": {
+          "title": "25 or fewer",
+          "points": [
+            "$19,100"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.kiplinger.com/retirement/simple-ira/simple-ira-limits",
+      "title": "Kiplinger: SIMPLE IRA contribution limits for 2026 and 2027",
+      "supports": "Updated 23 November 2026. 2027: the SIMPLE IRA contribution limit increases to $17,500 (2026: $17,000); age 50+ catch-up stays at $4,000; ages 60-63 catch-up remains $5,250. For employers with 25 or fewer employees, the 2027 limit increases to $19,100, with a $3,850 catch-up for ages 50-59 or 64+ and $5,250 for ages 60-63. A SIMPLE IRA is a retirement plan for self-employed individuals and small businesses with 100 or fewer employees. Employers make a dollar-for-dollar match of up to 3% of a worker's pay or contribute a flat 2% of compensation.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.asppa-net.org/news/2026/11/breaking-irs-issues-2027-contribution-and-benefits-limits/",
+      "title": "ASPPA: IRS issues 2027 contribution and benefits limits",
+      "supports": "November 12, 2026 (IRS Notice 2026-66). SIMPLE deferral limit increased to $17,500, up from $17,000 for 2026; for certain applicable SIMPLE plans $19,100, up from $18,100 for 2026. SIMPLE catch-up remains $4,000 ($3,850 for applicable plans); ages 60-63 catch-up remains $5,250. 401(k) limit $25,500.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-simple-ira-contribution-limits",
+      "title": "IRS: Retirement topics - SIMPLE IRA contribution limits",
+      "supports": "Last reviewed 06-Mar-2026. Employee salary reduction contributions cannot exceed $17,000 in 2026; catch-up $4,000 in 2026; ages 60-63 higher catch-up $5,250 for 2026. The employer must match dollar-for-dollar up to 3% of compensation or make nonelective contributions of 2% of each eligible employee's compensation.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.tikr.com/blog/if-you-save-in-a-simple-ira-next-years-limit-rises-to-17500-turn-60-and-you-can-put-in-22750",
+      "title": "TIKR: If you save in a SIMPLE IRA, next year's limit rises to $17,500",
+      "supports": "November 2026. The standard SIMPLE IRA limit rises to $17,500 in 2027 from $17,000; catch-up stays at $4,000; ages 60-63 $5,250. The higher limit is $19,100 next year, up from $18,100, with a $3,850 catch-up from age 50.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "SIMPLE IRA limit 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch66-biz-20270102-002",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 66, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number means for a small firm; changed element: the hook contrasts two limits split by firm size. Seasonal: 2027 limits start with January payroll. Never covered (checked all batch-*/jobs). Gap: most clips give $17,500 and skip the $19,100 small-firm limit.",
+    "hook": "Most SIMPLE IRA savers can defer $17,500 in 2027, but small firms can allow $19,100.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$17,500 or $19,100?'",
+    "cta": "Follow DAAS Business for small-firm numbers that change each January.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 'two numbers, your firm size decides' contrast makes a limit topic feel personal to small-business owners.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270102-001",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "FSA Use It or Lose It? The 2027 Carryover Is $700",
+  "title_candidates": [
+    "FSA Use It or Lose It? The 2027 Carryover Is $700",
+    "Health FSA 2027: $3,500 Limit, $700 Carryover",
+    "Health FSA Limit 2027: $3,500, Up From $3,400"
+  ],
+  "description": "FSA carryover 2027: plans that allow a carryover can roll up to $700 of unused health FSA money into the next year, up from $680, and the health FSA limit is $3,500, up from $3,400 (IRS Rev. Proc. 2026-35). Commuter parking and transit benefits rise to $350 a month each. Sources: Mercer; Lockton; Paylocity. Question for you: does your company's FSA allow a carryover?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#EmployeeBenefits",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "health FSA limit 2027",
+    "FSA contribution limit 2027",
+    "FSA carryover 2027",
+    "$3,500 FSA",
+    "Rev. Proc. 2026-35",
+    "employee benefits 2027",
+    "small business payroll"
+  ],
+  "script": "Use it or lose it isn't the whole FSA story: up to $700 can roll over in 2027. Employees can also set aside up to $3,500 in a health FSA for 2027, up from $3,400. Mercer reports the new limit from IRS Revenue Procedure 2026-35, and Lockton and Paylocity list the same figure. The carryover of unused money rose too, from $680, and it applies only in plans that allow a carryover. Lockton describes these as benefits employers may offer, so offering the plan is your choice as the employer. The same IRS update lifts commuter parking and transit benefits to $350 a month each. If you run payroll, check that your benefits setup shows $3,500 before January deductions start. Follow DAAS Business for the benefit limits that reset every January.",
+  "scenes": [
+    {
+      "text": "Not always lose it: $700",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "The myth",
+          "points": [
+            "Use it or lose it"
+          ]
+        },
+        "right": {
+          "title": "2027 carryover",
+          "points": [
+            "Up to $700 rolls over"
+          ]
+        }
+      }
+    },
+    {
+      "text": "$3,400 → $3,500",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$3,400"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$3,500"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Rev. Proc. 2026-35",
+      "visual_intent": "the source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "IRS Rev. Proc. 2026-35",
+          "New 2027 limits",
+          "Payroll updates"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Carryover: $680 → $700",
+      "visual_intent": "the twist",
+      "visual": {
+        "kind": "bars",
+        "title": "Health FSA carryover, $",
+        "items": [
+          [
+            "2026",
+            680
+          ],
+          [
+            "2027",
+            700
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Only if the plan allows",
+      "visual_intent": "the condition",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Plan allows carryover",
+          "Up to $700",
+          "Into the next year"
+        ]
+      }
+    },
+    {
+      "text": "Commuter: $350 a month",
+      "visual_intent": "bonus limit",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Parking: $350/month",
+          "Transit: $350/month"
+        ]
+      }
+    },
+    {
+      "text": "Set $3,500 in payroll",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Update the limit",
+          "Check carryover",
+          "Before January deductions"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mercer.com/insights/law-and-policy/2027-health-fsa-other-health-and-fringe-benefit-limits-now-set/",
+      "title": "Mercer: 2027 health FSA, other health, and fringe benefit limits now set",
+      "supports": "November 6, 2026. IRS Rev. Proc. 2026-35 gives the 2027 limits for health FSAs. Maximum salary reduction contribution: $3,500 (2027), $3,400 (2026), $3,300 (2025). Carryover limit: $700 (2027), $680 (2026). Qualified transportation (parking, transit passes, commuter highway vehicles): $350 a month for 2027, $340 for 2026. QSEHRA maximum 2027: $6,700 self-only, $13,550 family.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://global.lockton.com/us/en/news-insights/irs-announces-health-and-welfare-benefit-plan-limits-for-2027",
+      "title": "Lockton: IRS announces health and welfare benefit plan limits for 2027",
+      "supports": "November 5, 2026. Employees may contribute up to $3,500 to a health FSA, an increase from $3,400 for 2026. The carryover increases from $680 to $700. Qualified parking $350 a month; transit passes and vanpooling $350 a month. Employers may offer these benefits.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.paylocity.com/resources/tax-compliance/alerts/2027-health-fsa-and-other-limits-announced/",
+      "title": "Paylocity: 2027 health FSA and other limits announced",
+      "supports": "November 9, 2026 (Rev. Proc. 2026-35). Health FSA, including a limited purpose health FSA: $3,500 per year (2026: $3,400). Health FSA carryover: $700 (2026: $680). Qualified parking and commuter/transit: $350 per month each (2026: $340).",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "FSA carryover 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch66-biz-20270102-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 66, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: an employee benefit limit plus a 'use it or lose it' myth twist. Seasonal: January payroll setup. Never covered (checked all batch-*/jobs; QSEHRA and commuter benefits are separate scripts). Gap: most clips give the $3,500 figure alone, not the carryover change.",
+    "hook": "Use it or lose it isn't the whole FSA story: up to $700 can roll over in 2027.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Not always lose it: $700'",
+    "cta": "Follow DAAS Business for the benefit limits that reset every January.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A new January limit paired with a common myth draws more Shorts-feed views than a bare limit.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

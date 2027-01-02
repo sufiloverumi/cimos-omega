@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20270102-001",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Whole Chicken Got Cheaper: $2.08 to $2.01 a Pound",
+  "title_candidates": [
+    "Whole Chicken Got Cheaper: $2.08 to $2.01 a Pound",
+    "Chicken Prices: $2.01 a Pound, Down From $2.08",
+    "Chicken Prices Peaked at $2.09 in June 2025"
+  ],
+  "description": "Chicken prices: the BLS average for a fresh whole chicken was $2.08 a pound in November 2024, $2.04 in November 2025 and $2.01 in November 2026 (FRED), after a June 2025 high of $2.09. USDA's broader poultry index was still 1.4% higher than a year earlier. Education only, not financial advice. Sources: FRED (BLS series APU0000706111); USDA ERS Food Price Outlook; USDA ERS Livestock, Dairy, and Poultry Outlook. Question for you: do you buy whole chickens or cut pieces?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#ChickenPrices",
+    "#GroceryBudget",
+    "#Shorts"
+  ],
+  "tags": [
+    "chicken prices",
+    "whole chicken price per pound",
+    "chicken prices 2026",
+    "BLS average price chicken",
+    "grocery prices",
+    "poultry prices",
+    "food budget"
+  ],
+  "script": "Whole chicken is not pricier than two years ago: it was $2.01 a pound in November 2026, versus $2.08. Those are BLS average prices, published on the St. Louis Fed's FRED database. In November 2025, it was $2.04. So whole chicken has drifted slightly lower, after a high of $2.09 in June 2025. Meanwhile, USDA projects 2026 broiler production up 2.8 percent. But USDA's wider poultry index, which covers more than whole birds, was 1.4 percent higher in November than a year earlier. So the cheaper price is for whole birds. This is education, not advice. Compare the price of a whole bird with cut pieces at your own store each week. Follow The Money Systems for the grocery prices that quietly went down while most headlines only went up.",
+  "scenes": [
+    {
+      "text": "Chicken: $2.08 → $2.01",
+      "visual_intent": "hook two prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Nov 2024",
+          "points": [
+            "$2.08 a pound"
+          ]
+        },
+        "right": {
+          "title": "Nov 2026",
+          "points": [
+            "$2.01 a pound"
+          ]
+        }
+      }
+    },
+    {
+      "text": "BLS average, via FRED",
+      "visual_intent": "the source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "BLS collects prices",
+          "FRED publishes",
+          "U.S. city average"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Nov 2025: $2.04",
+      "visual_intent": "the middle year",
+      "visual": {
+        "kind": "bars",
+        "title": "Whole chicken, $ per pound",
+        "items": [
+          [
+            "Nov 2024",
+            2.08
+          ],
+          [
+            "Nov 2025",
+            2.04
+          ],
+          [
+            "Nov 2026",
+            2.01
+          ]
+        ],
+        "unit": "$",
+        "highlight": 2
+      }
+    },
+    {
+      "text": "June 2025 high: $2.09",
+      "visual_intent": "the peak",
+      "visual": {
+        "kind": "number",
+        "value": "$2.09",
+        "label": "June 2025, highest month"
+      }
+    },
+    {
+      "text": "Broiler output +2.8%",
+      "visual_intent": "the supply",
+      "visual": {
+        "kind": "number",
+        "value": "+2.8%",
+        "label": "projected 2026 broiler production (USDA)"
+      }
+    },
+    {
+      "text": "Poultry index: +1.4%",
+      "visual_intent": "the twist",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Whole chicken",
+          "points": [
+            "Slightly cheaper"
+          ]
+        },
+        "right": {
+          "title": "All poultry",
+          "points": [
+            "+1.4% in a year"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Compare per pound",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Whole bird",
+          "Cut pieces",
+          "Price per pound"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fred.stlouisfed.org/data/APU0000706111",
+      "title": "FRED: Average Price: Chicken, Fresh, Whole (Cost per Pound/453.6 Grams) in U.S. City Average (APU0000706111), data table",
+      "supports": "BLS average price, U.S. dollars per pound, last updated 2026-12-10. Nov 2024 2.076 ($2.08); Nov 2025 2.044 ($2.04); Jun 2025 2.086 ($2.09), the highest month in 2025-2026; Nov 2026 2.014 ($2.01), the latest month.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/series/APU0000706111/",
+      "title": "FRED series: Average Price: Chicken, Fresh, Whole, U.S. City Average (APU0000706111)",
+      "supports": "Latest observation Nov 2026: 2.014 dollars per pound, updated Dec 10, 2026. Source: U.S. Bureau of Labor Statistics.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://ers.usda.gov/data-products/food-price-outlook/summary-findings",
+      "title": "USDA ERS: Food Price Outlook, summary findings",
+      "supports": "Updated 12/23/2026 (November 2026 CPI). Poultry prices decreased 0.9 percent from October to November 2026 but were 1.4 percent higher in November 2026 than in November 2025; poultry prices are forecast to increase 1.0 percent in 2026. Retail dairy prices decreased 0.7 percent from October to November 2026 but were 1.1 percent higher than in November 2025; dairy prices are forecast to decrease 0.3 percent in 2026. USDA projects milk production will increase in 2026 over 2025, driven by growth in the size of the dairy herd and increased milk output per cow; increases in milk output are expected to put downward pressure on prices for some key dairy products, including cheese and butter. ERS forecasts farm-level milk prices to decrease 4.8 percent in 2026.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.ers.usda.gov/media/30538/ldp-m-390.pdf",
+      "title": "USDA ERS: Livestock, Dairy, and Poultry Outlook, December 2026 (LDP-M-390)",
+      "supports": "December 16, 2026. Projected broiler production for 2026 is 49,331 million pounds, up 2.8 percent; 2027 49,800 million pounds, up 1.0 percent.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "chicken prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch66-mon-20270102-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 66, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side; changed element: a price that fell, with a contrast title. Official BLS series via FRED plus USDA ERS. Never covered (checked all batch-*/jobs; earlier MON price videos are eggs, coffee, gas, beef, electricity). Gap: grocery clips chase rising prices; few show a staple that got cheaper.",
+    "hook": "Whole chicken is not pricier than two years ago: it was $2.01 a pound in November 2026, versus $2.08.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Chicken: $2.08 → $2.01'",
+    "cta": "Follow The Money Systems for the grocery prices that quietly went down while most headlines only went up.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A 'price that fell' surprise breaks the pattern of rising-price clips and earns more Shorts-feed views.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 74.1,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

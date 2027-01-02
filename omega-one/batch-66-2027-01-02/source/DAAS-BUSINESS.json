@@ -1,0 +1,356 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 1,
+      "title": "FSA Use It or Lose It? The 2027 Carryover Is $700",
+      "title_candidates": [
+        "FSA Use It or Lose It? The 2027 Carryover Is $700",
+        "Health FSA 2027: $3,500 Limit, $700 Carryover",
+        "Health FSA Limit 2027: $3,500, Up From $3,400"
+      ],
+      "script": "Use it or lose it isn't the whole FSA story: up to $700 can roll over in 2027. Employees can also set aside up to $3,500 in a health FSA for 2027, up from $3,400. Mercer reports the new limit from IRS Revenue Procedure 2026-35, and Lockton and Paylocity list the same figure. The carryover of unused money rose too, from $680, and it applies only in plans that allow a carryover. Lockton describes these as benefits employers may offer, so offering the plan is your choice as the employer. The same IRS update lifts commuter parking and transit benefits to $350 a month each. If you run payroll, check that your benefits setup shows $3,500 before January deductions start. Follow DAAS Business for the benefit limits that reset every January.",
+      "scenes": [
+        {
+          "text": "Not always lose it: $700",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "The myth",
+              "points": [
+                "Use it or lose it"
+              ]
+            },
+            "right": {
+              "title": "2027 carryover",
+              "points": [
+                "Up to $700 rolls over"
+              ]
+            }
+          }
+        },
+        {
+          "text": "$3,400 → $3,500",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$3,400"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$3,500"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Rev. Proc. 2026-35",
+          "visual_intent": "the source",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "IRS Rev. Proc. 2026-35",
+              "New 2027 limits",
+              "Payroll updates"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Carryover: $680 → $700",
+          "visual_intent": "the twist",
+          "visual": {
+            "kind": "bars",
+            "title": "Health FSA carryover, $",
+            "items": [
+              [
+                "2026",
+                680
+              ],
+              [
+                "2027",
+                700
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Only if the plan allows",
+          "visual_intent": "the condition",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Plan allows carryover",
+              "Up to $700",
+              "Into the next year"
+            ]
+          }
+        },
+        {
+          "text": "Commuter: $350 a month",
+          "visual_intent": "bonus limit",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Parking: $350/month",
+              "Transit: $350/month"
+            ]
+          }
+        },
+        {
+          "text": "Set $3,500 in payroll",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Update the limit",
+              "Check carryover",
+              "Before January deductions"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mercer.com/insights/law-and-policy/2027-health-fsa-other-health-and-fringe-benefit-limits-now-set/",
+          "title": "Mercer: 2027 health FSA, other health, and fringe benefit limits now set",
+          "supports": "November 6, 2026. IRS Rev. Proc. 2026-35 gives the 2027 limits for health FSAs. Maximum salary reduction contribution: $3,500 (2027), $3,400 (2026), $3,300 (2025). Carryover limit: $700 (2027), $680 (2026). Qualified transportation (parking, transit passes, commuter highway vehicles): $350 a month for 2027, $340 for 2026. QSEHRA maximum 2027: $6,700 self-only, $13,550 family.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://global.lockton.com/us/en/news-insights/irs-announces-health-and-welfare-benefit-plan-limits-for-2027",
+          "title": "Lockton: IRS announces health and welfare benefit plan limits for 2027",
+          "supports": "November 5, 2026. Employees may contribute up to $3,500 to a health FSA, an increase from $3,400 for 2026. The carryover increases from $680 to $700. Qualified parking $350 a month; transit passes and vanpooling $350 a month. Employers may offer these benefits.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.paylocity.com/resources/tax-compliance/alerts/2027-health-fsa-and-other-limits-announced/",
+          "title": "Paylocity: 2027 health FSA and other limits announced",
+          "supports": "November 9, 2026 (Rev. Proc. 2026-35). Health FSA, including a limited purpose health FSA: $3,500 per year (2026: $3,400). Health FSA carryover: $700 (2026: $680). Qualified parking and commuter/transit: $350 per month each (2026: $340).",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "FSA carryover 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#EmployeeBenefits",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "health FSA limit 2027",
+        "FSA contribution limit 2027",
+        "FSA carryover 2027",
+        "$3,500 FSA",
+        "Rev. Proc. 2026-35",
+        "employee benefits 2027",
+        "small business payroll"
+      ],
+      "description": "FSA carryover 2027: plans that allow a carryover can roll up to $700 of unused health FSA money into the next year, up from $680, and the health FSA limit is $3,500, up from $3,400 (IRS Rev. Proc. 2026-35). Commuter parking and transit benefits rise to $350 a month each. Sources: Mercer; Lockton; Paylocity. Question for you: does your company's FSA allow a carryover?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: an employee benefit limit plus a 'use it or lose it' myth twist. Seasonal: January payroll setup. Never covered (checked all batch-*/jobs; QSEHRA and commuter benefits are separate scripts). Gap: most clips give the $3,500 figure alone, not the carryover change.",
+      "hypothesis": "A new January limit paired with a common myth draws more Shorts-feed views than a bare limit."
+    },
+    {
+      "n": 2,
+      "title": "SIMPLE IRA 2027: $17,500, or $19,100 at Small Firms",
+      "title_candidates": [
+        "SIMPLE IRA 2027: $17,500, or $19,100 at Small Firms",
+        "SIMPLE IRA Limit 2027: 25 or Fewer Workers Get $19,100",
+        "SIMPLE IRA 2027 Limit: $17,500, Up From $17,000"
+      ],
+      "script": "Most SIMPLE IRA savers can defer $17,500 in 2027, but small firms can allow $19,100. ASPPA and Kiplinger report both from the IRS's 2027 numbers. The higher one applies at firms with 25 or fewer employees, and Kiplinger says firms with up to 100 workers can use it if the employer contributes more. Each limit rose from 2026. Savers 50 and over can still add a catch-up, and those aged 60 to 63 get a bigger one. SIMPLE plans are for businesses with 100 or fewer employees. The IRS says the employer either matches up to 3 percent of pay or contributes 2 percent for every eligible worker. Before January payroll, check which limit your plan uses. So SIMPLE savers get $17,500 or $19,100, and small firms decide. Follow DAAS Business for small-firm numbers that change each January.",
+      "scenes": [
+        {
+          "text": "$17,500 or $19,100?",
+          "visual_intent": "hook contrast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Standard SIMPLE",
+              "points": [
+                "$17,500"
+              ]
+            },
+            "right": {
+              "title": "25 or fewer workers",
+              "points": [
+                "$19,100"
+              ]
+            }
+          }
+        },
+        {
+          "text": "25 or fewer employees",
+          "visual_intent": "who gets it",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "25 or fewer employees",
+              "Higher limit",
+              "Up to 100 if employer adds more"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "2026: $17,000 and $18,100",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "bars",
+            "title": "SIMPLE deferral limit, $",
+            "items": [
+              [
+                "2026 standard",
+                17000
+              ],
+              [
+                "2027 standard",
+                17500
+              ],
+              [
+                "2026 small",
+                18100
+              ],
+              [
+                "2027 small",
+                19100
+              ]
+            ],
+            "unit": "$",
+            "highlight": 3
+          }
+        },
+        {
+          "text": "Catch-up: $4,000 or $3,850",
+          "visual_intent": "catch-ups",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Standard plan, 50+",
+              "points": [
+                "$4,000"
+              ]
+            },
+            "right": {
+              "title": "Higher-limit plan, 50+",
+              "points": [
+                "$3,850"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Ages 60-63: $5,250",
+          "visual_intent": "the super catch-up",
+          "visual": {
+            "kind": "number",
+            "value": "$5,250",
+            "label": "catch-up, ages 60 to 63"
+          }
+        },
+        {
+          "text": "3% match or 2% for all",
+          "visual_intent": "employer side",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "100 or fewer employees",
+              "Match up to 3%",
+              "Or 2% for everyone"
+            ]
+          }
+        },
+        {
+          "text": "Firm size decides",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Bigger firm",
+              "points": [
+                "$17,500"
+              ]
+            },
+            "right": {
+              "title": "25 or fewer",
+              "points": [
+                "$19,100"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kiplinger.com/retirement/simple-ira/simple-ira-limits",
+          "title": "Kiplinger: SIMPLE IRA contribution limits for 2026 and 2027",
+          "supports": "Updated 23 November 2026. 2027: the SIMPLE IRA contribution limit increases to $17,500 (2026: $17,000); age 50+ catch-up stays at $4,000; ages 60-63 catch-up remains $5,250. For employers with 25 or fewer employees, the 2027 limit increases to $19,100, with a $3,850 catch-up for ages 50-59 or 64+ and $5,250 for ages 60-63. A SIMPLE IRA is a retirement plan for self-employed individuals and small businesses with 100 or fewer employees. Employers make a dollar-for-dollar match of up to 3% of a worker's pay or contribute a flat 2% of compensation.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.asppa-net.org/news/2026/11/breaking-irs-issues-2027-contribution-and-benefits-limits/",
+          "title": "ASPPA: IRS issues 2027 contribution and benefits limits",
+          "supports": "November 12, 2026 (IRS Notice 2026-66). SIMPLE deferral limit increased to $17,500, up from $17,000 for 2026; for certain applicable SIMPLE plans $19,100, up from $18,100 for 2026. SIMPLE catch-up remains $4,000 ($3,850 for applicable plans); ages 60-63 catch-up remains $5,250. 401(k) limit $25,500.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-simple-ira-contribution-limits",
+          "title": "IRS: Retirement topics - SIMPLE IRA contribution limits",
+          "supports": "Last reviewed 06-Mar-2026. Employee salary reduction contributions cannot exceed $17,000 in 2026; catch-up $4,000 in 2026; ages 60-63 higher catch-up $5,250 for 2026. The employer must match dollar-for-dollar up to 3% of compensation or make nonelective contributions of 2% of each eligible employee's compensation.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.tikr.com/blog/if-you-save-in-a-simple-ira-next-years-limit-rises-to-17500-turn-60-and-you-can-put-in-22750",
+          "title": "TIKR: If you save in a SIMPLE IRA, next year's limit rises to $17,500",
+          "supports": "November 2026. The standard SIMPLE IRA limit rises to $17,500 in 2027 from $17,000; catch-up stays at $4,000; ages 60-63 $5,250. The higher limit is $19,100 next year, up from $18,100, with a $3,850 catch-up from age 50.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "SIMPLE IRA limit 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "SIMPLE IRA limit 2027",
+        "SIMPLE IRA contribution limit 2027",
+        "$19,100 SIMPLE IRA",
+        "SIMPLE IRA catch-up 2027",
+        "small business retirement plan",
+        "Notice 2026-66",
+        "employer match 3%"
+      ],
+      "description": "SIMPLE IRA limit 2027: most savers can defer $17,500 (up from $17,000), and plans at firms with 25 or fewer employees allow $19,100 (up from $18,100). Catch-ups: $4,000, or $3,850 under the higher limit; $5,250 for ages 60 to 63. Employers match up to 3% or contribute 2% for everyone. Sources: Kiplinger; ASPPA (IRS Notice 2026-66); IRS; TIKR. Question for you: does your small business offer a SIMPLE IRA?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number means for a small firm; changed element: the hook contrasts two limits split by firm size. Seasonal: 2027 limits start with January payroll. Never covered (checked all batch-*/jobs). Gap: most clips give $17,500 and skip the $19,100 small-firm limit.",
+      "hypothesis": "A 'two numbers, your firm size decides' contrast makes a limit topic feel personal to small-business owners."
+    }
+  ]
+}

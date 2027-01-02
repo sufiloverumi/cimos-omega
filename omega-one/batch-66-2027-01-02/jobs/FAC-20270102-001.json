@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "content_id": "FAC-20270102-001",
+  "channel_key": "DAAS-FACTS",
+  "title": "Chickadee Body Temp: Up to 18°F Lower at Night",
+  "title_candidates": [
+    "Chickadee Body Temp: Up to 18°F Lower at Night",
+    "Chickadees Drop Their Body Temperature Up to 18°F at Night",
+    "Bird Feet at 30°F: The Winter Trick Behind It"
+  ],
+  "description": "Chickadee body temperature can fall by 10 to 18°F on cold nights (Herb Wilson, Colby College). Why do birds fluff up in winter? Fluffed feathers make hundreds of air pockets that trap heat, and bird feet stay near 30°F because warm blood heading down passes cold blood coming back. Sources: Colby College; Audubon; Smithsonian; All About Birds (Cornell Lab); U.S. Fish and Wildlife Service. Question for you: which birds have you seen fluffed up at your feeder this week?",
+  "hashtags": [
+    "#DAASFacts",
+    "#Birds",
+    "#WinterScience",
+    "#Shorts"
+  ],
+  "tags": [
+    "why do birds fluff up in winter",
+    "chickadee body temperature",
+    "how birds stay warm",
+    "winter birds",
+    "bird feet cold",
+    "countercurrent heat exchange",
+    "backyard birds"
+  ],
+  "script": "On cold nights, a chickadee doesn't hold its normal body temperature; it lets it drop 10 to 18 degrees Fahrenheit. That's from biologist Herb Wilson at Colby College. It's one reason the little birds at your feeder look like puffballs this week. Fluffing up creates hundreds of air pockets between the feathers that trap heat, Audubon explains, and the Smithsonian's Peter Marra says the more trapped air, the warmer the bird. Small birds may still shiver all night. Writing for Cornell's All About Birds, Bernd Heinrich says their feet cool to near 30 degrees, while warm blood heading down runs beside cold blood coming back, recovering heat. And chickadees crowd together at night to share warmth. So that round bird is wearing a coat of trapped air. Follow DAAS Facts for the winter tricks outside your window.",
+  "scenes": [
+    {
+      "text": "Up to 18°F lower at night",
+      "visual_intent": "hook contrast",
+      "visual": {
+        "kind": "number",
+        "value": "10–18°F",
+        "label": "chickadee body temperature drop on cold nights"
+      }
+    },
+    {
+      "text": "Puffballs at the feeder",
+      "visual_intent": "what you see",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Round, fluffed birds",
+          "Cold mornings",
+          "This week"
+        ]
+      }
+    },
+    {
+      "text": "Hundreds of air pockets",
+      "visual_intent": "the mechanism",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Feathers lift",
+          "Air pockets form",
+          "Heat is trapped"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "More air, more warmth",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Sleek feathers",
+          "points": [
+            "Less trapped air"
+          ]
+        },
+        "right": {
+          "title": "Fluffed feathers",
+          "points": [
+            "More trapped air"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Shivering all night",
+      "visual_intent": "the cost",
+      "visual": {
+        "kind": "number",
+        "value": "All night",
+        "label": "small birds may shiver to stay warm"
+      }
+    },
+    {
+      "text": "Feet near 30°F",
+      "visual_intent": "the feet trick",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Warm blood flows down",
+          "Passes cold blood coming up",
+          "Heat recovered"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "A coat of trapped air",
+      "visual_intent": "the payoff",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Fluff up",
+          "Drop body temperature",
+          "Huddle together"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.colby.edu/mainebirds/2007/03/30/23/",
+      "title": "Colby College, Herb Wilson: For the Birds - Adaptations to the Cold",
+      "supports": "2007. The erected feathers trap pockets of air. On cold nights, black-capped chickadees may allow their body temperature to fall by 10-18 °F. It is not unusual for small birds like chickadees and goldfinches to spend the entire night shivering.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.audubon.org/news/how-do-birds-cope-cold-winter-weather",
+      "title": "Audubon: How do birds cope with cold winter weather?",
+      "supports": "January 24, 2024. When birds fluff up, they create hundreds of air pockets between their feathers that trap heat. A row or cluster of fluffy birds in winter is combining forces to share heat.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.si.edu/stories/keeping-warm-winter-birds",
+      "title": "Smithsonian: Keeping warm, winter birds",
+      "supports": "January 30, 2015. Peter Marra, Smithsonian Migratory Bird Center: birds fluff up in the cold to trap as much air in their feathers as possible; the more trapped air, the warmer the bird. Many small birds, like black-capped chickadees, gather at night and crowd together in a small, tight space to share body heat.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.allaboutbirds.org/news/how-do-birds-survive-the-winter/",
+      "title": "All About Birds (Cornell Lab): How do birds survive the winter?",
+      "supports": "December 19, 2018, Bernd Heinrich. Birds retain heat by fluffing out their feathers. Their feet cool down to near freezing, close to 30°F. Warm arterial blood headed toward the feet runs next to veins of cooled blood returning to the body, which recovers much of the heat that would otherwise be lost. A bird may have to shiver all night.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.fws.gov/story/how-do-birds-keep-warm-winter",
+      "title": "U.S. Fish and Wildlife Service: How do birds keep warm in the winter?",
+      "supports": "Tina Shaw. All birds stay warm by trapping pockets of air around their bodies. Just like people, birds shiver to stay warm. Tree swallows crowd together to share body heat.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "chickadee body temperature"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch66-fac-20270102-001",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 66, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "General audience, teens to adults, who enjoy short everyday-science explanations",
+    "rationale": "PROVEN Facts format: something the viewer can see outside this week (like 'Autumn Leaves Were Yellow All Summer', 988 views). Never covered (checked all batch-*/jobs; reindeer eyes is the only other winter-animal video). Gap: most clips say 'birds fluff up to stay warm' without the chickadee temperature drop or the 30°F feet.",
+    "hook": "On cold nights, a chickadee doesn't hold its normal body temperature; it lets it drop 10 to 18 degrees Fahrenheit.",
+    "narration": "Kokoro voice am_adam, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Up to 18°F lower at night'",
+    "cta": "Follow DAAS Facts for the winter tricks outside your window.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Broad, advertiser-friendly evergreen science; strongest candidate for ad revenue at scale",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A visible backyard winter moment with one surprising number repeats Facts' seasonal winners.",
+    "factors": {
+      "audience_demand": 80,
+      "hook_strength": 74,
+      "retention_potential": 72,
+      "originality": 78,
+      "seo_discoverability": 82,
+      "monetization_potential": 72,
+      "production_efficiency": 78
+    },
+    "opportunity_score": 76.2,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

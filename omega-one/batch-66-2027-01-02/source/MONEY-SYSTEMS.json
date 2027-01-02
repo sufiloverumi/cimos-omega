@@ -1,0 +1,354 @@
+{
+  "channel_key": "MONEY-SYSTEMS",
+  "items": [
+    {
+      "n": 1,
+      "title": "Whole Chicken Got Cheaper: $2.08 to $2.01 a Pound",
+      "title_candidates": [
+        "Whole Chicken Got Cheaper: $2.08 to $2.01 a Pound",
+        "Chicken Prices: $2.01 a Pound, Down From $2.08",
+        "Chicken Prices Peaked at $2.09 in June 2025"
+      ],
+      "script": "Whole chicken is not pricier than two years ago: it was $2.01 a pound in November 2026, versus $2.08. Those are BLS average prices, published on the St. Louis Fed's FRED database. In November 2025, it was $2.04. So whole chicken has drifted slightly lower, after a high of $2.09 in June 2025. Meanwhile, USDA projects 2026 broiler production up 2.8 percent. But USDA's wider poultry index, which covers more than whole birds, was 1.4 percent higher in November than a year earlier. So the cheaper price is for whole birds. This is education, not advice. Compare the price of a whole bird with cut pieces at your own store each week. Follow The Money Systems for the grocery prices that quietly went down while most headlines only went up.",
+      "scenes": [
+        {
+          "text": "Chicken: $2.08 → $2.01",
+          "visual_intent": "hook two prices",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Nov 2024",
+              "points": [
+                "$2.08 a pound"
+              ]
+            },
+            "right": {
+              "title": "Nov 2026",
+              "points": [
+                "$2.01 a pound"
+              ]
+            }
+          }
+        },
+        {
+          "text": "BLS average, via FRED",
+          "visual_intent": "the source",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "BLS collects prices",
+              "FRED publishes",
+              "U.S. city average"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Nov 2025: $2.04",
+          "visual_intent": "the middle year",
+          "visual": {
+            "kind": "bars",
+            "title": "Whole chicken, $ per pound",
+            "items": [
+              [
+                "Nov 2024",
+                2.08
+              ],
+              [
+                "Nov 2025",
+                2.04
+              ],
+              [
+                "Nov 2026",
+                2.01
+              ]
+            ],
+            "unit": "$",
+            "highlight": 2
+          }
+        },
+        {
+          "text": "June 2025 high: $2.09",
+          "visual_intent": "the peak",
+          "visual": {
+            "kind": "number",
+            "value": "$2.09",
+            "label": "June 2025, highest month"
+          }
+        },
+        {
+          "text": "Broiler output +2.8%",
+          "visual_intent": "the supply",
+          "visual": {
+            "kind": "number",
+            "value": "+2.8%",
+            "label": "projected 2026 broiler production (USDA)"
+          }
+        },
+        {
+          "text": "Poultry index: +1.4%",
+          "visual_intent": "the twist",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Whole chicken",
+              "points": [
+                "Slightly cheaper"
+              ]
+            },
+            "right": {
+              "title": "All poultry",
+              "points": [
+                "+1.4% in a year"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Compare per pound",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Whole bird",
+              "Cut pieces",
+              "Price per pound"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fred.stlouisfed.org/data/APU0000706111",
+          "title": "FRED: Average Price: Chicken, Fresh, Whole (Cost per Pound/453.6 Grams) in U.S. City Average (APU0000706111), data table",
+          "supports": "BLS average price, U.S. dollars per pound, last updated 2026-12-10. Nov 2024 2.076 ($2.08); Nov 2025 2.044 ($2.04); Jun 2025 2.086 ($2.09), the highest month in 2025-2026; Nov 2026 2.014 ($2.01), the latest month.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://fred.stlouisfed.org/series/APU0000706111/",
+          "title": "FRED series: Average Price: Chicken, Fresh, Whole, U.S. City Average (APU0000706111)",
+          "supports": "Latest observation Nov 2026: 2.014 dollars per pound, updated Dec 10, 2026. Source: U.S. Bureau of Labor Statistics.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://ers.usda.gov/data-products/food-price-outlook/summary-findings",
+          "title": "USDA ERS: Food Price Outlook, summary findings",
+          "supports": "Updated 12/23/2026 (November 2026 CPI). Poultry prices decreased 0.9 percent from October to November 2026 but were 1.4 percent higher in November 2026 than in November 2025; poultry prices are forecast to increase 1.0 percent in 2026. Retail dairy prices decreased 0.7 percent from October to November 2026 but were 1.1 percent higher than in November 2025; dairy prices are forecast to decrease 0.3 percent in 2026. USDA projects milk production will increase in 2026 over 2025, driven by growth in the size of the dairy herd and increased milk output per cow; increases in milk output are expected to put downward pressure on prices for some key dairy products, including cheese and butter. ERS forecasts farm-level milk prices to decrease 4.8 percent in 2026.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.ers.usda.gov/media/30538/ldp-m-390.pdf",
+          "title": "USDA ERS: Livestock, Dairy, and Poultry Outlook, December 2026 (LDP-M-390)",
+          "supports": "December 16, 2026. Projected broiler production for 2026 is 49,331 million pounds, up 2.8 percent; 2027 49,800 million pounds, up 1.0 percent.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "chicken prices",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#ChickenPrices",
+        "#GroceryBudget",
+        "#Shorts"
+      ],
+      "tags": [
+        "chicken prices",
+        "whole chicken price per pound",
+        "chicken prices 2026",
+        "BLS average price chicken",
+        "grocery prices",
+        "poultry prices",
+        "food budget"
+      ],
+      "description": "Chicken prices: the BLS average for a fresh whole chicken was $2.08 a pound in November 2024, $2.04 in November 2025 and $2.01 in November 2026 (FRED), after a June 2025 high of $2.09. USDA's broader poultry index was still 1.4% higher than a year earlier. Education only, not financial advice. Sources: FRED (BLS series APU0000706111); USDA ERS Food Price Outlook; USDA ERS Livestock, Dairy, and Poultry Outlook. Question for you: do you buy whole chickens or cut pieces?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        72,
+        76
+      ],
+      "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side; changed element: a price that fell, with a contrast title. Official BLS series via FRED plus USDA ERS. Never covered (checked all batch-*/jobs; earlier MON price videos are eggs, coffee, gas, beef, electricity). Gap: grocery clips chase rising prices; few show a staple that got cheaper.",
+      "hypothesis": "A 'price that fell' surprise breaks the pattern of rising-price clips and earns more Shorts-feed views."
+    },
+    {
+      "n": 2,
+      "title": "Milk Prices: Why $4.19 a Gallon, Down From $4.31?",
+      "title_candidates": [
+        "Milk Prices: Why $4.19 a Gallon, Down From $4.31?",
+        "Milk Price per Gallon: $4.31 in July, $4.19 Now",
+        "Milk Prices Fell: More Cows, More Milk per Cow"
+      ],
+      "script": "A gallon of whole milk averaged $4.19 in November, down from $4.31 in July. Those are BLS city averages, via FRED. Along the way, it dipped to $4.10 in October before ticking back up. Why the slide? USDA's Economic Research Service projects more milk in 2026, from a bigger dairy herd and more milk per cow, and says that output puts downward pressure on cheese and butter prices. It forecasts farm-level milk prices down 4.8 percent this year, and retail dairy prices down 0.3 percent. Still, retail dairy was 1.1 percent higher in November than a year earlier. This is education, not advice. Compare the unit price of gallons and half gallons. So from $4.31 in July to $4.19 now, milk got a little cheaper. Follow The Money Systems for staple prices.",
+      "scenes": [
+        {
+          "text": "Milk: $4.31 → $4.19",
+          "visual_intent": "hook two prices",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "July 2026",
+              "points": [
+                "$4.31 a gallon"
+              ]
+            },
+            "right": {
+              "title": "Nov 2026",
+              "points": [
+                "$4.19 a gallon"
+              ]
+            }
+          }
+        },
+        {
+          "text": "BLS average, via FRED",
+          "visual_intent": "the source",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "BLS collects prices",
+              "FRED publishes",
+              "U.S. city average"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "October low: $4.10",
+          "visual_intent": "the path",
+          "visual": {
+            "kind": "bars",
+            "title": "Whole milk, $ per gallon",
+            "items": [
+              [
+                "Jul",
+                4.31
+              ],
+              [
+                "Aug",
+                4.23
+              ],
+              [
+                "Sep",
+                4.11
+              ],
+              [
+                "Oct",
+                4.1
+              ],
+              [
+                "Nov",
+                4.19
+              ]
+            ],
+            "unit": "$",
+            "highlight": 4
+          }
+        },
+        {
+          "text": "More cows, more milk",
+          "visual_intent": "the cause",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Bigger dairy herd",
+              "More milk per cow",
+              "Downward pressure on prices"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Farm milk: −4.8%",
+          "visual_intent": "the forecast",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Farm-level milk",
+              "points": [
+                "−4.8% in 2026"
+              ]
+            },
+            "right": {
+              "title": "Retail dairy",
+              "points": [
+                "−0.3% in 2026"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Still +1.1% in a year",
+          "visual_intent": "the caution",
+          "visual": {
+            "kind": "number",
+            "value": "+1.1%",
+            "label": "retail dairy, Nov 2026 vs Nov 2025 (USDA)"
+          }
+        },
+        {
+          "text": "$4.31 → $4.19",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "July",
+              "points": [
+                "$4.31"
+              ]
+            },
+            "right": {
+              "title": "November",
+              "points": [
+                "$4.19"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fred.stlouisfed.org/series/APU0000709112",
+          "title": "FRED series: Average Price: Milk, Fresh, Whole, Fortified (Cost per Gallon/3.8 Liters) in U.S. City Average (APU0000709112)",
+          "supports": "BLS average price, dollars per gallon, updated Dec 10, 2026. Nov 2026 4.187 ($4.19, latest); Oct 2026 4.101 ($4.10); Sep 2026 4.106; Aug 2026 4.229; Jul 2026 4.313 ($4.31).",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://ers.usda.gov/data-products/food-price-outlook/summary-findings",
+          "title": "USDA ERS: Food Price Outlook, summary findings",
+          "supports": "Updated 12/23/2026 (November 2026 CPI). Poultry prices decreased 0.9 percent from October to November 2026 but were 1.4 percent higher in November 2026 than in November 2025; poultry prices are forecast to increase 1.0 percent in 2026. Retail dairy prices decreased 0.7 percent from October to November 2026 but were 1.1 percent higher than in November 2025; dairy prices are forecast to decrease 0.3 percent in 2026. USDA projects milk production will increase in 2026 over 2025, driven by growth in the size of the dairy herd and increased milk output per cow; increases in milk output are expected to put downward pressure on prices for some key dairy products, including cheese and butter. ERS forecasts farm-level milk prices to decrease 4.8 percent in 2026.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "milk prices",
+      "hashtags": [
+        "#TheMoneySystems",
+        "#MilkPrices",
+        "#GroceryBudget",
+        "#Shorts"
+      ],
+      "tags": [
+        "milk prices",
+        "milk price per gallon",
+        "milk prices 2026",
+        "BLS average price milk",
+        "dairy prices",
+        "grocery prices",
+        "food budget"
+      ],
+      "description": "Milk prices: the BLS average for a gallon of whole milk was $4.31 in July 2026 and $4.19 in November (FRED), after an October dip to $4.10. USDA ERS projects more milk from a bigger herd and more milk per cow, and forecasts farm-level milk prices down 4.8% in 2026. Education only, not financial advice. Sources: FRED (BLS series APU0000709112); USDA ERS Food Price Outlook. Question for you: do you buy milk by the gallon or the half gallon?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        72,
+        76
+      ],
+      "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side; changed element: a within-year comparison with a question title and the cause as payoff. Official BLS series via FRED plus USDA ERS. Never covered (checked all batch-*/jobs). Gap: dairy clips cite farm prices or old egg-style spikes, not the 2026 retail slide.",
+      "hypothesis": "A 'why' title on a staple price that fell lifts Money Systems' Shorts-feed reach."
+    }
+  ]
+}
