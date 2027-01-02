@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T08:30:42Z (deterministic, from omega-ledger). Verified publications to date: **199**.
+Generated 2027-01-02T12:45:32Z (deterministic, from omega-ledger). Verified publications to date: **199**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -30,13 +30,13 @@ Generated 2027-01-02T08:30:42Z (deterministic, from omega-ledger). Verified publ
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | AMBER | 2 | 0 | 5 | 0 | Sat Jan 02 15:00 PT | 0 |
 | DAAS-TECH | AMBER | 2 | 0 | 6 | 0 | Sat Jan 02 18:00 PT | 0 |
-| DAAS-FINANCE | RED | 1 | 0 | 6 | 0 | Sat Jan 02 21:00 PT | 0 |
+| DAAS-FINANCE | RED | 1 | 0 | 7 | 0 | Sat Jan 02 21:00 PT | 0 |
 | DAAS-BUSINESS | RED | 0 | 0 | 7 | 2 | NONE | 0 |
 | MONEY-SYSTEMS | RED | 0 | 0 | 8 | 1 | NONE | 0 |
 | DAAS-FACTS | RED | 0 | 2 | 6 | 4 | Sat Jan 02 13:15 PT | 0 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 48; genuine spares: 38; first active channel runs dry: Sat Jan 02 00:30 PT
+- Usable unpublished: 48; genuine spares: 39; first active channel runs dry: Sat Jan 02 04:45 PT
 - Last 7 days: 28 published (4.0 a day), 9 missed, success 76 %
 - Render minutes: SHORT, 257 of 3000 used (measured Sat Jan 02 00:30 PT), about 5881 projected for the month; counter restarts Sun Jan 31 16:00 PT
 - Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
@@ -45,10 +45,10 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 | Channel | Published | Scheduled ahead | Publish-ready (target 8) | Covered until | Free slots 48 h | Unrendered scripts (target 4) | Public views (latest feed) |
 |---|---|---|---|---|---|---|---|
 | DAAS-LUXURY | 35 | 3 | 8 | Mon Jan 04 15:00 PT | 2 | 4 | 2230 |
-| DAAS-TECH | 35 | 2 | 8 | Sun Jan 03 18:00 PT | 2 | 3 | 1038 |
+| DAAS-TECH | 35 | 2 | 8 | Sun Jan 03 18:00 PT | 2 | 4 | 1038 |
 | DAAS-FINANCE | 31 | 1 | 8 | Sat Jan 02 21:00 PT | 3 | 3 | 1680 |
-| DAAS-BUSINESS | 32 | 0 | 8 | NONE | 4 | 4 | 498 |
-| MONEY-SYSTEMS | 34 | 0 | 8 | NONE | 4 | 4 | 208 |
+| DAAS-BUSINESS | 32 | 0 | 8 | NONE | 4 | 7 | 498 |
+| MONEY-SYSTEMS | 34 | 0 | 8 | NONE | 4 | 5 | 208 |
 | DAAS-FACTS | 32 | 2 | 8 | Sun Jan 03 13:30 PT | 2 | 4 | 2982 |
 
 ## Published in the last 24 h

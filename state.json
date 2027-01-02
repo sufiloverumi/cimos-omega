@@ -1,17 +1,17 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-02T08:30:42Z",
+  "generated_at": "2027-01-02T12:45:32Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "57c0733a70bf2428a0a4ac82c240de70c6651ce7",
-    "production_ledger_sha256": "d9cf8bd0658cf984c9681a33ecb8b2fb2a71a0d7e5121a714b7d94e8a8ff09bc",
+    "ledger_parent_commit": "19a6888967ce1cbbb4f524087082758e7f0f64ed",
+    "production_ledger_sha256": "9f6fb7fdaea57cadf18c2fb2b4acf54099500fbf73f8168e54d5127ce6728f44",
     "publish_ledger_sha256": "2b2d2337ef075bcf46f85156a8eba6e97d6070861454368f3762d48d4a5020a0"
   },
   "counts": {
     "BLOCKED": 11,
-    "DELIVERED": 38,
-    "PLANNED": 26,
-    "PRODUCED": 2,
+    "DELIVERED": 39,
+    "PLANNED": 31,
+    "PRODUCED": 1,
     "PUBLISHED": 199,
     "RETIRED": 8,
     "SCHEDULED": 9
@@ -34,8 +34,8 @@
   },
   "free_slots_next_48h": {
     "DAAS-LUXURY": [
-      "2027-01-02T11:00:00Z",
-      "2027-01-03T11:00:00Z"
+      "2027-01-03T11:00:00Z",
+      "2027-01-04T11:00:00Z"
     ],
     "DAAS-TECH": [
       "2027-01-02T14:00:00Z",
@@ -59,8 +59,8 @@
       "2027-01-04T08:00:00Z"
     ],
     "DAAS-FACTS": [
-      "2027-01-02T09:00:00Z",
-      "2027-01-03T09:00:00Z"
+      "2027-01-03T09:00:00Z",
+      "2027-01-04T09:00:00Z"
     ]
   },
   "requests_closed": [
@@ -889,6 +889,24 @@
       "media_sha256": "4f0feeb797e2b8b88fc79b28581160a4ca6d343a169c6bd8252c1d2cb5ccf941",
       "produced_at": "2027-01-02T08:28:47+00:00",
       "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+    },
+    {
+      "content_id": "BIZ-20270102-003",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20270102-004",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20270102-005",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
       "content_id": "FAC-20261120-001",
@@ -2203,11 +2221,14 @@
     {
       "content_id": "FIN-20270101-002",
       "channel_key": "DAAS-FINANCE",
-      "stage": "PRODUCED",
+      "stage": "DELIVERED",
       "run_id": "53271863786",
       "media_sha256": "cf44a4ebb30d08d003388b45c93d2d5052139381ea421e212c4d3825f23a61e2",
       "produced_at": "2027-01-02T08:28:47+00:00",
-      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
+      "approved_by": "policy:editorial-v3",
+      "approved_at": "2027-01-02T12:45:24.557850+00:00",
+      "r2_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/DAAS-FINANCE/FIN-20270101-002/cf44a4ebb30d/video.mp4",
+      "next_action": "automatic: scheduled into the next verified free slot by the ops cycle"
     },
     {
       "content_id": "FIN-20270101-003",
@@ -3564,6 +3585,12 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "TEC-20270102-001",
+      "channel_key": "DAAS-TECH",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "001_llc_vs_s_corp.mp4",
       "channel_key": "MONEY-SYSTEMS",
       "stage": "RETIRED",
@@ -4293,6 +4320,12 @@
     },
     {
       "content_id": "MON-20270102-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20270102-003",
       "channel_key": "MONEY-SYSTEMS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
