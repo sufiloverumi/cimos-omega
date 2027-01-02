@@ -1,0 +1,164 @@
+{
+  "channel_key": "DAAS-TECH",
+  "items": [
+    {
+      "n": 1,
+      "title": "Microwave Killing Your Wi-Fi? Both Use 2.4 GHz",
+      "title_candidates": [
+        "Microwave Killing Your Wi-Fi? Both Use 2.4 GHz",
+        "Microwave Wi-Fi Interference: 2.45 GHz vs Your Router",
+        "Wi-Fi Drops When the Microwave Runs? Use 5 GHz"
+      ],
+      "script": "A running microwave can cost you Wi-Fi speed, because both use the 2.4 gigahertz band. A typical oven runs at 2.45 gigahertz, ISPreview notes, with 800 watts or more inside. Shielding should keep that energy in, but a little escapes, and Gizmodo reports ovens leak quite a bit. Researchers at UT Austin found the interference comes in bursts: in the US, it hits during half of each power cycle, about 8.3 milliseconds at a time. ISPreview says it reaches roughly a couple of meters, so a connection near the kitchen can stutter while the oven runs. The fix: move devices to the 5 gigahertz band, try another channel, or keep the router a few meters from the microwave. So that stutter may not be your internet provider. Follow DAAS Tech for the everyday device numbers behind strange glitches.",
+      "scenes": [
+        {
+          "text": "Microwave vs Wi-Fi",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Microwave oven",
+              "points": [
+                "2.45 GHz"
+              ]
+            },
+            "right": {
+              "title": "Wi-Fi band",
+              "points": [
+                "2.4 GHz"
+              ]
+            }
+          }
+        },
+        {
+          "text": "800 watts inside",
+          "visual_intent": "the power",
+          "visual": {
+            "kind": "number",
+            "value": "800 W+",
+            "label": "a typical microwave oven"
+          }
+        },
+        {
+          "text": "A little leaks out",
+          "visual_intent": "the leak",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Shielding holds most",
+              "A little escapes",
+              "Wi-Fi hears noise"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Bursts: 8.3 ms",
+          "visual_intent": "the pattern",
+          "visual": {
+            "kind": "number",
+            "value": "8.3 ms",
+            "label": "interference bursts, half of each US power cycle"
+          }
+        },
+        {
+          "text": "About a couple of meters",
+          "visual_intent": "the range",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Router near the kitchen",
+              "Oven running",
+              "Connection stutters"
+            ]
+          }
+        },
+        {
+          "text": "Switch to 5 GHz",
+          "visual_intent": "the fix",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Use the 5 GHz band",
+              "Try another channel",
+              "Move the router a few meters"
+            ]
+          }
+        },
+        {
+          "text": "Blame the kitchen",
+          "visual_intent": "the payoff",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Suspect",
+              "points": [
+                "Internet provider"
+              ]
+            },
+            "right": {
+              "title": "Often",
+              "points": [
+                "The microwave"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gizmodo.com/why-does-your-microwave-oven-mess-with-the-wi-fi-connec-1666117933",
+          "title": "Gizmodo: Why does your microwave oven mess with the Wi-Fi connection?",
+          "supports": "George Dvorsky, December 3, 2014. Microwave ovens and Wi-Fi operate on the same frequency, 2.4 GHz. In theory a properly shielded microwave shouldn't leak any radiation, but in reality they leak quite a bit. Changing channels can heighten or lessen the jamming effect; upgrade to Wi-Fi equipment that operates in the 5 GHz band.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.ispreview.co.uk/index.php/2021/06/microwave-ovens-cause-wifi-confusion-for-uk-consumers.html",
+          "title": "ISPreview: Microwave ovens cause WiFi confusion for UK consumers",
+          "supports": "Mark Jackson, June 30, 2021. A typical microwave oven (2.45GHz) uses 800 watts or more, and a small bit of its energy escapes during use; the effect reaches roughly a couple of metres. You can often mitigate this by switching to the 5GHz band.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.scienceabc.com/innovation/do-microwaves-interfere-with-wifi-signals.html",
+          "title": "ScienceABC: Do microwaves interfere with WiFi signals?",
+          "supports": "Updated 2 July 2026. A running microwave operates at 2.45 GHz. Shielding should prevent all microwave radiation from escaping, but in reality it does not. Keeping the router and the microwave a few metres apart helps; the best solution is WiFi equipment that operates in the 5 GHz band, which has a smaller range.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://users.ece.utexas.edu/~bevans/papers/2011/microwave/WiFiInterferenceICC2011Paper.pdf",
+          "title": "Nassar, Lin and Evans (UT Austin and Intel): Stochastic modeling of microwave oven interference in WLANs",
+          "supports": "Oven emissions are concentrated in the 2.4-2.5 GHz ISM band used by IEEE 802.11g/n. A transceiver experiences oven-generated interference only during half of the AC cycle (1/2 x 1/60 Hz = 8.3 ms in the US), repeating at the mains frequency.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "microwave Wi-Fi interference",
+      "hashtags": [
+        "#DAASTech",
+        "#WiFi",
+        "#TechTips",
+        "#Shorts"
+      ],
+      "tags": [
+        "microwave Wi-Fi interference",
+        "microwave 2.4 GHz",
+        "Wi-Fi drops when microwave is on",
+        "2.4 GHz vs 5 GHz",
+        "Wi-Fi interference",
+        "home Wi-Fi tips",
+        "router placement"
+      ],
+      "description": "Microwave Wi-Fi interference: microwave ovens run at 2.45 GHz, inside the same 2.4 GHz band as Wi-Fi, and a little of their 800+ watts escapes in bursts of about 8.3 ms. Switching to 5 GHz, changing channel or moving the router a few meters helps. Sources: ISPreview; Gizmodo; ScienceABC; Nassar, Lin and Evans (UT Austin). Question for you: does your Wi-Fi slow down when the microwave is on?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        72,
+        76
+      ],
+      "rationale": "Tech proven format variation (VARIATION): an everyday device number that explains a strange behaviour; changed element: two devices sharing one band instead of a single device's spec. Never covered (checked all batch-*/jobs; the 2.4 vs 5 GHz band script is about room placement, not interference). Gap: most clips say 'microwaves interfere' without the 2.45 GHz and 8.3 ms numbers.",
+      "hypothesis": "A household glitch everyone has seen, explained with two numbers, beats spec explainers for Tech Shorts-feed views."
+    }
+  ]
+}

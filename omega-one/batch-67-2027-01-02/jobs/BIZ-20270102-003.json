@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270102-003",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "Educational Assistance 2027: Is $5,400 Tax-Free?",
+  "title_candidates": [
+    "Educational Assistance 2027: Is $5,400 Tax-Free?",
+    "Educational Assistance 2027: $5,400 Tax-Free per Worker",
+    "Tax-Free Tuition Help 2027: $5,250 Cap Rises to $5,400",
+    "Employer Tuition Help 2027: Owners Can Get Nothing"
+  ],
+  "description": "Educational assistance 2027: tax-free employer tuition help rises to $5,400 per worker, up from $5,250, and the cap now adjusts for inflation. Student loan payments share the same limit. Owners with more than 5% can get at most 5% of the year's benefits, and owner-only firms get none. Sources: Kiplinger; IRS FS-2026-10; Ogletree Deakins. Question for you: does your company help pay for classes or student loans?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#EmployeeBenefits",
+    "#SmallBusiness",
+    "#Shorts"
+  ],
+  "tags": [
+    "educational assistance 2027",
+    "tax-free tuition assistance",
+    "section 127 limit 2027",
+    "$5,400 educational assistance",
+    "student loan repayment benefit",
+    "employee benefits 2027",
+    "small business benefits"
+  ],
+  "script": "Tax-free tuition help rises to $5,400 per worker in 2027, but owner-only firms get nothing. Kiplinger reports the new cap, up from $5,250, and IRS guidance confirms the limit now adjusts for inflation after 2026. The same cap also covers student loan payments, so classes and loans share one limit. In an IRS example, a $2,000 loan payment left only $3,250 for classes. Here's the twist for small firms: the plan can't favor owners, and owners with more than 5 percent can get at most 5 percent of the year's benefits. If the owners are the only employees, they get none. It must be a separate written plan, and unused amounts don't carry over. So check your written plan before the first 2027 tuition bill arrives. Follow DAAS Business for the tax-free benefits small firms can offer.",
+  "scenes": [
+    {
+      "text": "$5,250 → $5,400 tax-free",
+      "visual_intent": "hook stake",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026 cap",
+          "points": [
+            "$5,250"
+          ]
+        },
+        "right": {
+          "title": "2027 cap",
+          "points": [
+            "$5,400"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Now indexed to inflation",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "Flat $5,250 cap",
+          "Indexed after 2026",
+          "$5,400 for 2027"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Classes + loans: one cap",
+      "visual_intent": "the rule",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Tuition",
+          "Student loan payments",
+          "One shared limit"
+        ]
+      }
+    },
+    {
+      "text": "$2,000 loan → $3,250 left",
+      "visual_intent": "worked example",
+      "visual": {
+        "kind": "bars",
+        "title": "IRS example, $",
+        "items": [
+          [
+            "Loan payment",
+            2000
+          ],
+          [
+            "Left for classes",
+            3250
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Owners: at most 5%",
+      "visual_intent": "the twist",
+      "visual": {
+        "kind": "number",
+        "value": "5%",
+        "label": "most of the year's benefits for owners over 5%"
+      }
+    },
+    {
+      "text": "Owners only? Nothing",
+      "visual_intent": "the surprise",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Owners plus staff",
+          "points": [
+            "Limited share"
+          ]
+        },
+        "right": {
+          "title": "Owners only",
+          "points": [
+            "No tax-free help"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Written plan, no carryover",
+      "visual_intent": "the action",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Separate written plan",
+          "Unused amounts lapse",
+          "Check before 2027 bills"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.kiplinger.com/taxes/education-tax-changes-hitting-your-wallet",
+      "title": "Kiplinger: 3 education tax changes hitting your wallet in 2027",
+      "supports": "Published 2026-12-17, updated 2026-12-26. The tax-free employer educational assistance cap is rising from $5,250 to $5,400 per employee in 2027. Student loan repayment under these programs was made permanent by the 2025 tax law. The employer needs a separate written plan document.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs",
+      "title": "IRS FS-2026-10: Updates to frequently asked questions about educational assistance programs",
+      "supports": "April 2026. An educational assistance program is a separate written plan of an employer for the exclusive benefit of its employees. The exclusion is $5,250 (adjusted for increases in the cost of living for taxable years beginning after 2026). Principal or interest payments on qualified education loans and other educational assistance combined are limited to $5,250 per calendar year; example: a $2,000 loan payment leaves only $3,250 for other assistance. Amounts over the limit are not excluded under section 127. The program cannot discriminate in favor of officers, shareholders, self-employed or highly compensated employees. Not more than 5 percent of the amounts paid in the year may go to shareholders or owners who own more than 5 percent; if the owners are the only employees, they cannot receive educational assistance under section 127. Unused amounts cannot be carried forward.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://ogletree.com/insights-resources/blog-posts/irs-clarifies-tax-free-educational-assistance-cap-to-adjust-with-inflation-beginning-in-2027/",
+      "title": "Ogletree Deakins: IRS clarifies tax-free educational assistance cap to adjust with inflation beginning in 2027",
+      "supports": "April 28, 2026. The cap is a flat $5,250 for 2026 and is adjusted for inflation beginning in 2027, rounded to the nearest multiple of $50. The 2026 fact sheet removes the sunset date for student loan repayment benefits entirely.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "educational assistance 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch67-biz-20270102-003",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 67, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: the twist that owner-only firms get nothing. Seasonal: January benefits setup and spring tuition bills. Never covered (checked all batch-*/jobs). Gap: most clips repeat the old $5,250 figure and skip the owner limits.",
+    "hook": "Tax-free tuition help rises to $5,400 per worker in 2027, but owner-only firms get nothing.",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: '$5,250 → $5,400 tax-free'",
+    "cta": "Follow DAAS Business for the tax-free benefits small firms can offer.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A new 2027 number plus an owner-specific surprise draws small-business owners from the Shorts feed.",
+    "factors": {
+      "audience_demand": 78,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 74
+    },
+    "opportunity_score": 73.8,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}
