@@ -1,0 +1,66 @@
+{
+  "batch": "daas_batch_66X",
+  "created": "2027-01-02",
+  "source_manifest": "original Claude scripts in omega-one/batch-66-2027-01-02/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20270102-001",
+      "draft_id": "claude-batch66-biz-20270102-001",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "FSA Use It or Lose It? The 2027 Carryover Is $700",
+      "words": 131,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "fc1ff96a4cfa141d271437a1e845542e3d57223474628b5b57fa52cd618b6c45",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270102-001",
+      "draft_id": "claude-batch66-mon-20270102-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Whole Chicken Got Cheaper: $2.08 to $2.01 a Pound",
+      "words": 130,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "46de8a49d21316edc453d8080935b1262057154e7374cf8ed01cc01fa8cf38d8",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "FAC-20270102-001",
+      "draft_id": "claude-batch66-fac-20270102-001",
+      "channel_key": "DAAS-FACTS",
+      "title": "Chickadee Body Temp: Up to 18°F Lower at Night",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 76.2,
+      "script_sha256": "a34e2f14ef5002f843a649dd224174dd447c3ae37d4694e595f6727600d46bcb",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20270102-002",
+      "draft_id": "claude-batch66-biz-20270102-002",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "SIMPLE IRA 2027: $17,500, or $19,100 at Small Firms",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "05337892cf166e359ca4400da08f38dbd58f84d676bc0dabf885d543f9c21da3",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270102-002",
+      "draft_id": "claude-batch66-mon-20270102-002",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Milk Prices: Why $4.19 a Gallon, Down From $4.31?",
+      "words": 132,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "b722d220cb29525e8d6e14ec910d7d999dc4cf91540807b6db5e64a0e82eaa63",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}
