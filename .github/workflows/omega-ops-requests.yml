@@ -8,6 +8,7 @@ on:
   push:
     branches: [main]
     paths: ['ops/ops-requests/*.json']
+  workflow_dispatch:           # lets omega-autopilot re-run a cycle that GitHub's cron dropped (same as a scheduled run)
   schedule:
     - cron: '17 */3 * * *'   # every 3 h at :17 UTC      # FIXED UTC, every 3 h at :17 (PST = UTC-8, PDT = UTC-7; 8 cycles/day: reconcile, verify IDs, book slots). Public repo: 
                                  # minutes are free. Slot times themselves are DST-correct (America/Los_Angeles in buffer_publish),
@@ -20,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   resolve:
-    if: vars.OMEGA_OPS_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.OMEGA_OPS_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
