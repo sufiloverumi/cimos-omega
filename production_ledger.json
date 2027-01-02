@@ -1496,6 +1496,13 @@
       "released": true,
       "run_id": "53217122063"
     },
+    "MON-20270101-005": {
+      "at": "2027-01-02T06:08:50Z",
+      "decision": "AUTO_PASS",
+      "policy": "editorial-v3",
+      "released": true,
+      "run_id": "53258037197"
+    },
     "TEC-20261120-001": {
       "at": "2026-12-02T17:06:24Z",
       "decision": "AUTO_PASS",
@@ -12279,6 +12286,30 @@
       "stage": "DELIVERED",
       "title": "Gas Prices: $3.23 Last November, $3.95 This November",
       "verified_sha256": "5f6741573a8bef7e9fc05a67afd00c8db05e30cb2d1faf7cd51005704f6829c9"
+    },
+    "MON-20270101-005": {
+      "approval_notes": "AUTO_PASS under owner-authorized editorial-v3 (token v3:f475f7378310); evaluation 62b1dfa49f9f927a3c7cd7cd0f05f7b0c5271c3ab4cd6947bdfd97d61ae4a1d0",
+      "approved_at": "2027-01-02T06:08:42.923112+00:00",
+      "approved_by": "policy:editorial-v3",
+      "approved_media_sha256": "fa1f70fefcf8ff1ec0e14548f296b0088063f8fd00b3ab0520db153284f20f6c",
+      "bytes": 11486622,
+      "channel_key": "MONEY-SYSTEMS",
+      "deliver_run_id": "53258037197",
+      "delivered_at": "2027-01-02T06:08:50Z",
+      "description": "Ground beef prices: the BLS average for 100% ground beef was $5.63 a pound in November 2024, $6.54 in November 2025 and $6.76 in November 2026 (FRED), after an August 2026 high of $6.92. USDA says the cattle herd shrank for a seventh straight year in 2025, to 86.2 million head. Education only, not financial advice. Sources: FRED (BLS series APU0000703112); USDA; USDA ERS; Scripps News. Question for you: have you switched cuts or stores because of beef prices?\n\n#TheMoneySystems #BeefPrices #GroceryBudget #Shorts",
+      "duration_s": 58.64,
+      "github_approval": null,
+      "media_source": "artifact",
+      "media_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20270101-005/fa1f70fefcf8/video.mp4",
+      "metadata_url": "https://pub-69c8cabe692f4b6cabaefa75a817f184.r2.dev/cimos/recovery/MONEY-SYSTEMS/MON-20270101-005/fa1f70fefcf8/metadata.json",
+      "policy_authorization": {
+        "token": "v3:f475f7378310",
+        "variable": "OMEGA_AUTO_EDITORIAL"
+      },
+      "request_id": "AUTO-53258037197",
+      "stage": "DELIVERED",
+      "title": "Ground Beef Prices: Why $6.76 a Pound Now?",
+      "verified_sha256": "fa1f70fefcf8ff1ec0e14548f296b0088063f8fd00b3ab0520db153284f20f6c"
     },
     "TEC-20261120-001": {
       "approval_notes": "AUTO_PASS under owner-authorized editorial-v1 (token v1:eeb6d2e42fe4); evaluation 2b0547affbfaabf4a332d703770082d7651c3b510eac18b66ab849192f31978c",
