@@ -1,24 +1,25 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-02T06:09:44Z",
+  "generated_at": "2027-01-02T08:28:47Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "3bb263cfc811cb5d1806041f53db44e48ae9f844",
-    "production_ledger_sha256": "4ae612b198306bab3be8e4a3bef27c06a7a26d89c94a1a27dc175a802f79fe6b",
+    "ledger_parent_commit": "9a410f27f7bdb14c6e04638978e873ca5fbe6d90",
+    "production_ledger_sha256": "b468e9702c636d4f59bcfe46fe80a815179164b05888cb6423849c594d741c96",
     "publish_ledger_sha256": "2b2d2337ef075bcf46f85156a8eba6e97d6070861454368f3762d48d4a5020a0"
   },
   "counts": {
     "BLOCKED": 11,
     "DELIVERED": 38,
-    "PLANNED": 28,
+    "PLANNED": 26,
+    "PRODUCED": 2,
     "PUBLISHED": 199,
     "RETIRED": 8,
     "SCHEDULED": 9
   },
   "unpublished_reserve_by_channel": {
-    "DAAS-BUSINESS": 10,
+    "DAAS-BUSINESS": 11,
     "DAAS-FACTS": 11,
-    "DAAS-FINANCE": 7,
+    "DAAS-FINANCE": 8,
     "DAAS-LUXURY": 5,
     "MONEY-SYSTEMS": 10,
     "DAAS-TECH": 6
@@ -52,10 +53,10 @@
       "2027-01-04T06:00:00Z"
     ],
     "MONEY-SYSTEMS": [
-      "2027-01-02T08:00:00Z",
       "2027-01-02T20:00:00Z",
       "2027-01-03T08:00:00Z",
-      "2027-01-03T20:00:00Z"
+      "2027-01-03T20:00:00Z",
+      "2027-01-04T08:00:00Z"
     ],
     "DAAS-FACTS": [
       "2027-01-02T09:00:00Z",
@@ -171,7 +172,8 @@
     "R-20270101-004",
     "R-20270101-808",
     "R-20270101-821",
-    "R-20270102-001"
+    "R-20270102-001",
+    "R-20270102-002"
   ],
   "items": [
     {
@@ -881,8 +883,11 @@
     {
       "content_id": "BIZ-20270102-002",
       "channel_key": "DAAS-BUSINESS",
-      "stage": "PLANNED",
-      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+      "stage": "PRODUCED",
+      "run_id": "53271863786",
+      "media_sha256": "4f0feeb797e2b8b88fc79b28581160a4ca6d343a169c6bd8252c1d2cb5ccf941",
+      "produced_at": "2027-01-02T08:28:47+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
     },
     {
       "content_id": "FAC-20261120-001",
@@ -2197,8 +2202,11 @@
     {
       "content_id": "FIN-20270101-002",
       "channel_key": "DAAS-FINANCE",
-      "stage": "PLANNED",
-      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+      "stage": "PRODUCED",
+      "run_id": "53271863786",
+      "media_sha256": "cf44a4ebb30d08d003388b45c93d2d5052139381ea421e212c4d3825f23a61e2",
+      "produced_at": "2027-01-02T08:28:47+00:00",
+      "next_action": "human editorial review of the MP4; then commit an ops release request carrying the approver and the media SHA-256"
     },
     {
       "content_id": "FIN-20270101-003",
