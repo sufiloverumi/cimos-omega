@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-01T23:38:29Z",
+  "generated_at": "2027-01-02T02:25:14Z",
   "authority": "derived view; production_ledger.json and publish_ledger.json are authoritative",
   "source": {
-    "ledger_parent_commit": "be8165c31d4b2f099faa7da01c36aa1428550a54",
-    "production_ledger_sha256": "c3475c47abf9001e49fcfbf7209c9bdbf065f6f04ff470f297ef4eb39ff7ac7d",
+    "ledger_parent_commit": "8182811e612569a7d38bf824921ead1091ffd9bb",
+    "production_ledger_sha256": "c7e0682fb9fb0c12d995f9fcd146e6ef4daf0e7157e7b0353b1bcd7d42e9b1c1",
     "publish_ledger_sha256": "d833c73861a1743086e6fa5f5c72b4dab260455fb2b1eb02c2a6326cae9c76a3"
   },
   "counts": {
     "BLOCKED": 11,
     "DELIVERED": 34,
-    "PLANNED": 27,
+    "PLANNED": 32,
     "PUBLISHED": 197,
     "RETIRED": 8,
     "SCHEDULED": 11
@@ -859,6 +859,18 @@
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
     },
     {
+      "content_id": "BIZ-20270102-001",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "BIZ-20270102-002",
+      "channel_key": "DAAS-BUSINESS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
       "content_id": "FAC-20261120-001",
       "channel_key": "DAAS-FACTS",
       "stage": "PUBLISHED",
@@ -1559,6 +1571,12 @@
     },
     {
       "content_id": "FAC-20270101-005",
+      "channel_key": "DAAS-FACTS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "FAC-20270102-001",
       "channel_key": "DAAS-FACTS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
@@ -4224,6 +4242,18 @@
     },
     {
       "content_id": "MON-20270101-006",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20270102-001",
+      "channel_key": "MONEY-SYSTEMS",
+      "stage": "PLANNED",
+      "next_action": "render: include in the next batch request (ops/render-requests on main)"
+    },
+    {
+      "content_id": "MON-20270102-002",
       "channel_key": "MONEY-SYSTEMS",
       "stage": "PLANNED",
       "next_action": "render: include in the next batch request (ops/render-requests on main)"
