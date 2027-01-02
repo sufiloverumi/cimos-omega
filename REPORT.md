@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T06:09:38Z (deterministic, from omega-ledger). Verified publications to date: **199**.
+Generated 2027-01-02T06:09:44Z (deterministic, from omega-ledger). Verified publications to date: **199**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -17,6 +17,12 @@ Generated 2027-01-02T06:09:38Z (deterministic, from omega-ledger). Verified publ
 - EMPTY SLOTS DAAS-BUSINESS: 4 free in next 48 h
 - EMPTY SLOTS MONEY-SYSTEMS: 4 free in next 48 h
 - EMPTY SLOTS DAAS-FACTS: 2 free in next 48 h
+- METRICS FEED DAAS-BUSINESS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FACTS: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-FINANCE: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-LUXURY: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED DAAS-TECH: HTTPError: HTTP Error 503: Service Unavailable
+- METRICS FEED MONEY-SYSTEMS: HTTPError: HTTP Error 503: Service Unavailable
 
 ## Health
 | Channel | Health | Safely scheduled 48 h | At risk | Spare (unscheduled) | Blocked | Next publication | Short of 8 |
@@ -65,4 +71,4 @@ RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target,
 - Spend: no metered service is configured (public repo: Actions minutes free; Buffer/Make existing plans). Monthly ceiling $10.
 - Cost ledger: Actions 224 min in 2027-01 (measured 2027-01-02T02:34:26+00:00, resolver cap 3000; $0 billed on a public repo); R2 storage UNKNOWN (not measured); Buffer/Make plan fees UNKNOWN (outside the repo).
 - Revenue: UNKNOWN (no monetized channel yet; YPP thresholds in omega-one/MONETIZATION_READINESS.md).
-- Public metrics updated: 2027-01-02T02:25:26Z
+- Public metrics updated: 2027-01-02T06:09:42Z
