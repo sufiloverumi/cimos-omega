@@ -1,5 +1,5 @@
 # OMEGA ONE operations report
-Generated 2027-01-02T06:07:52Z (deterministic, from omega-ledger). Verified publications to date: **198**.
+Generated 2027-01-02T06:08:23Z (deterministic, from omega-ledger). Verified publications to date: **198**.
 
 ## Exceptions (handled automatically unless marked OWNER DECISION)
 - BUFFER ROUTE FAILING: the last 6 Buffer posts did not publish. At risk, still queued there: FAC-20261222-004, FAC-20261223-001. Check status.buffer.com; never re-queue to Buffer until a post succeeds
@@ -24,12 +24,12 @@ Generated 2027-01-02T06:07:52Z (deterministic, from omega-ledger). Verified publ
 | DAAS-LUXURY | AMBER | 2 | 0 | 5 | 0 | Sat Jan 02 15:00 PT | 0 |
 | DAAS-TECH | AMBER | 2 | 0 | 6 | 0 | Sat Jan 02 18:00 PT | 0 |
 | DAAS-FINANCE | AMBER | 1 | 0 | 6 | 0 | Sat Jan 02 21:00 PT | 1 |
-| DAAS-BUSINESS | RED | 0 | 0 | 5 | 2 | NONE | 1 |
+| DAAS-BUSINESS | RED | 0 | 0 | 6 | 2 | NONE | 1 |
 | MONEY-SYSTEMS | RED | 0 | 0 | 7 | 1 | NONE | 0 |
 | DAAS-FACTS | RED | 0 | 2 | 6 | 4 | Sat Jan 02 13:15 PT | 0 |
 
 RED: overdue, or nothing booked in 48 h on a working route. AMBER: below target, a free slot, or a booking on a failing route. PAUSED: owner decision.
-- Usable unpublished: 46; genuine spares: 35; first active channel runs dry: Fri Jan 01 22:07 PT
+- Usable unpublished: 46; genuine spares: 36; first active channel runs dry: Fri Jan 01 22:08 PT
 - Last 7 days: 28 published (4.0 a day), 8 missed, success 78 %
 - Render minutes: SHORT, 224 of 3000 used (measured Fri Jan 01 18:34 PT), about 6271 projected for the month; counter restarts Sun Jan 31 16:00 PT
 - Direct YouTube route: DAAS-LUXURY NOT STARTED, DAAS-TECH NOT STARTED, DAAS-FINANCE NOT STARTED, DAAS-BUSINESS NOT STARTED, MONEY-SYSTEMS NOT STARTED, DAAS-FACTS NOT STARTED
