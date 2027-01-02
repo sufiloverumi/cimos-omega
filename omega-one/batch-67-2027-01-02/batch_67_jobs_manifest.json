@@ -1,0 +1,66 @@
+{
+  "batch": "daas_batch_67X",
+  "created": "2027-01-02",
+  "source_manifest": "original Claude scripts in omega-one/batch-67-2027-01-02/source/*.json",
+  "metered_dispatch_authorized": false,
+  "publish_authorized": false,
+  "fifo_order": "channel-interleaved: one job per channel per round; within a channel, highest opportunity score first",
+  "opportunity_threshold_note": "Scores are uncalibrated priors; growth findings (generated 2026-12-08) name provisional winners only (descriptive titles, question hooks) on small samples. The threshold is a prioritisation heuristic until recalibrated.",
+  "items": [
+    {
+      "content_id": "BIZ-20270102-003",
+      "draft_id": "claude-batch67-biz-20270102-003",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Educational Assistance 2027: Is $5,400 Tax-Free?",
+      "words": 137,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "13cd729f4d162e19552b59169b805b4e9e2a377266d515bfb4d0d210b03803bc",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "TEC-20270102-001",
+      "draft_id": "claude-batch67-tec-20270102-001",
+      "channel_key": "DAAS-TECH",
+      "title": "Microwave Killing Your Wi-Fi? Both Use 2.4 GHz",
+      "words": 138,
+      "job_spec": "VALID",
+      "opportunity_score": 74.1,
+      "script_sha256": "2cf3768b32f926c110a2a813b844dc00f68f4ad546fa7c767c791252e08d14cc",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "MON-20270102-003",
+      "draft_id": "claude-batch67-mon-20270102-003",
+      "channel_key": "MONEY-SYSTEMS",
+      "title": "Why Do Banana Prices Barely Move? 32 Cents to 65 Cents",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 73.7,
+      "script_sha256": "f8879a71d9dc59d30383fb1e2ae7f1e9e0078b1ce9de7ef6b7fb3539631bdee2",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20270102-004",
+      "draft_id": "claude-batch67-biz-20270102-004",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "Excepted Benefit HRA 2027: $2,250 if Workers Skip Your Plan?",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 73.8,
+      "script_sha256": "ce36aaea445e712effb33c7df15aaf76a4652957c2eb4d2469498c47d2655d68",
+      "state": "PREPARED_UNREVIEWED"
+    },
+    {
+      "content_id": "BIZ-20270102-005",
+      "draft_id": "claude-batch67-biz-20270102-005",
+      "channel_key": "DAAS-BUSINESS",
+      "title": "401(k) Pay Cap 2027: Only $375,000 of Salary Counts",
+      "words": 134,
+      "job_spec": "VALID",
+      "opportunity_score": 73.0,
+      "script_sha256": "8f7427cc8b9c04ac5c1bbc227dc4edd4c2011fefdcfaa8441a83d19a104ee233",
+      "state": "PREPARED_UNREVIEWED"
+    }
+  ]
+}

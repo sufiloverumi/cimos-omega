@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "content_id": "MON-20270102-003",
+  "channel_key": "MONEY-SYSTEMS",
+  "title": "Why Do Banana Prices Barely Move? 32 Cents to 65 Cents",
+  "title_candidates": [
+    "Why Do Banana Prices Barely Move? 32 Cents to 65 Cents",
+    "Banana Prices: 62 Cents in 2024, 65 Cents Now",
+    "Why Banana Prices Barely Move: 32 Cents to 65 Cents"
+  ],
+  "description": "Banana prices: the BLS average for a pound of bananas was 62 cents in November 2024 and 65 cents in November 2026 (FRED), after a series high of 67 cents in September 2025. A BLS study found banana prices exceptionally stable: +24% from 2004 to 2014, versus +60% for lemons. Education only, not financial advice. Sources: FRED (BLS series APU0000711211); BLS Beyond the Numbers. Question for you: what do bananas cost a pound at your store?",
+  "hashtags": [
+    "#TheMoneySystems",
+    "#GroceryPrices",
+    "#GroceryBudget",
+    "#Shorts"
+  ],
+  "tags": [
+    "banana prices",
+    "banana price per pound",
+    "banana prices 2026",
+    "BLS average price bananas",
+    "grocery prices",
+    "fruit prices",
+    "food budget"
+  ],
+  "script": "A pound of bananas averaged 65 cents in November, up from 62 cents two Novembers ago. Those are BLS city averages, published on the St. Louis Fed's FRED database. The highest month on record was September 2025, at 67 cents, and prices have eased since. When the series began in 1980, a pound cost 32 cents. A Bureau of Labor Statistics study called banana prices exceptionally stable, with little seasonal variation. From 2004 to 2014, bananas rose about 24 percent while lemons rose 60 percent. FRED notes that average prices show a month's price level best, not change over time. This is education, not advice. Check the per-pound price on your shelf tag against these averages. So bananas went from 62 cents to 65 cents a pound. Follow The Money Systems for grocery staples.",
+  "scenes": [
+    {
+      "text": "Bananas: 62¢ → 65¢",
+      "visual_intent": "hook two prices",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Nov 2024",
+          "points": [
+            "62¢ a pound"
+          ]
+        },
+        "right": {
+          "title": "Nov 2026",
+          "points": [
+            "65¢ a pound"
+          ]
+        }
+      }
+    },
+    {
+      "text": "BLS average, via FRED",
+      "visual_intent": "the source",
+      "visual": {
+        "kind": "flow",
+        "steps": [
+          "BLS collects prices",
+          "FRED publishes",
+          "U.S. city average"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "text": "Record: 67¢, Sep 2025",
+      "visual_intent": "the peak",
+      "visual": {
+        "kind": "bars",
+        "title": "Bananas, ¢ per pound",
+        "items": [
+          [
+            "Nov 2024",
+            62
+          ],
+          [
+            "Sep 2025",
+            67
+          ],
+          [
+            "Nov 2026",
+            65
+          ]
+        ],
+        "unit": "¢",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "1980: 32¢",
+      "visual_intent": "the long view",
+      "visual": {
+        "kind": "number",
+        "value": "32¢",
+        "label": "a pound of bananas, January 1980"
+      }
+    },
+    {
+      "text": "Exceptionally stable",
+      "visual_intent": "the study",
+      "visual": {
+        "kind": "checklist",
+        "items": [
+          "Little seasonal variation",
+          "Cheapest fruit tracked",
+          "Slowest increase"
+        ]
+      }
+    },
+    {
+      "text": "Bananas +24%, lemons +60%",
+      "visual_intent": "the contrast",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Bananas, 2004-2014",
+          "points": [
+            "+24%"
+          ]
+        },
+        "right": {
+          "title": "Lemons, 2004-2014",
+          "points": [
+            "+60%"
+          ]
+        }
+      }
+    },
+    {
+      "text": "62¢ → 65¢",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Two years ago",
+          "points": [
+            "62¢"
+          ]
+        },
+        "right": {
+          "title": "Now",
+          "points": [
+            "65¢"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fred.stlouisfed.org/data/APU0000711211",
+      "title": "FRED: Average Price: Bananas (Cost per Pound/453.6 Grams) in U.S. City Average (APU0000711211), data table",
+      "supports": "BLS average price, dollars per pound, last updated 2026-12-10. Nov 2024 0.622 (62 cents); Nov 2025 0.664; Nov 2026 0.645 (65 cents, latest); Sep 2025 0.670 (67 cents), the highest value in the series; first observation Jan 1980 0.319 (32 cents). Note: average prices are best used to measure the price level in a particular month, not to measure price change over time.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.bls.gov/opub/btn/volume-3/slicing-through-fruit-price-volatility.htm",
+      "title": "BLS Beyond the Numbers: Slicing through fruit price volatility",
+      "supports": "December 22, 2014, Stephen B. Reed. Banana prices are exceptionally stable and show little seasonal variation; bananas have been the cheapest and shown the slowest increase. September 2004 to September 2014: bananas rose 24.2 percent, lemons 60.2 percent.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "banana prices"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch67-mon-20270102-003",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 67, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "US households building budgeting, credit and savings systems",
+    "rationale": "Section 0a Money Systems format (VARIATION): two real prices side by side; changed element: a famously stable staple, with the 1980 price and a fruit contrast. Official BLS series via FRED plus a BLS study. Never covered (checked all batch-*/jobs; earlier MON price videos are eggs, coffee, gas, beef, electricity, chicken, milk). Gap: grocery clips chase big swings; few show what a stable price looks like.",
+    "hook": "A pound of bananas averaged 65 cents in November, up from 62 cents two Novembers ago.",
+    "narration": "Kokoro voice af_heart, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Bananas: 62¢ → 65¢'",
+    "cta": "Follow The Money Systems for grocery staples.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Educational personal finance; ad-suitable; no personalised advice; affiliate use would need review (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "The cheapest, most stable staple is a relatable price pair that lifts Money Systems' Shorts-feed reach.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 74,
+      "seo_discoverability": 80,
+      "monetization_potential": 72,
+      "production_efficiency": 76
+    },
+    "opportunity_score": 73.7,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "content_id": "BIZ-20270102-005",
+  "channel_key": "DAAS-BUSINESS",
+  "title": "401(k) Pay Cap 2027: Only $375,000 of Salary Counts",
+  "title_candidates": [
+    "401(k) Pay Cap 2027: Only $375,000 of Salary Counts",
+    "Highly Compensated Employee 2027: $170,000 Line",
+    "401(k) 2027: $75,000 Total Cap, $375,000 Pay Limit"
+  ],
+  "description": "401(k) compensation limit 2027: a plan can count only $375,000 of pay (up from $360,000), total additions are capped at $75,000 (from $72,000), and the highly compensated employee line rises to $170,000. The key employee line is $245,000 and the deferral limit $25,500. Sources: ASPPA (IRS Notice 2026-66); PLANSPONSOR; IRS IR-2026-136. Question for you: has your plan administrator sent the 2027 numbers yet?",
+  "hashtags": [
+    "#DAASBusiness",
+    "#SmallBusiness",
+    "#Retirement",
+    "#Shorts"
+  ],
+  "tags": [
+    "401(k) compensation limit 2027",
+    "401(a)(17) limit 2027",
+    "415(c) limit 2027",
+    "highly compensated employee 2027",
+    "$375,000 compensation limit",
+    "Notice 2026-66",
+    "small business 401(k)"
+  ],
+  "script": "Paid more than $375,000? In 2027, a retirement plan ignores the rest of your salary. ASPPA reports that compensation limit from IRS Notice 2026-66, up from $360,000 last year. Pay above the line never enters the plan's contribution math. Total additions to one worker's account are capped at $75,000. And the pay line for a highly compensated employee rises to $170,000, which PLANSPONSOR also reports. These are limits the plan itself must apply, so a mistake shows up in the plan, not on your pay stub. If you run a small firm's 401(k), send these new numbers to your plan administrator before the first January payroll. So if you're paid more than $375,000, part of your pay is invisible to the plan. Follow DAAS Business for the yearly retirement plan numbers owners should check.",
+  "scenes": [
+    {
+      "text": "Paid over $375,000?",
+      "visual_intent": "hook question",
+      "visual": {
+        "kind": "number",
+        "value": "$375,000",
+        "label": "most pay a plan can count in 2027"
+      }
+    },
+    {
+      "text": "$360,000 → $375,000",
+      "visual_intent": "the change",
+      "visual": {
+        "kind": "bars",
+        "title": "Compensation limit, $",
+        "items": [
+          [
+            "2026",
+            360000
+          ],
+          [
+            "2027",
+            375000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Pay above the line: ignored",
+      "visual_intent": "the twist",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Pay up to $375,000",
+          "points": [
+            "Counts"
+          ]
+        },
+        "right": {
+          "title": "Pay above it",
+          "points": [
+            "Left out"
+          ]
+        }
+      }
+    },
+    {
+      "text": "Total additions: $75,000",
+      "visual_intent": "account cap",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "2026",
+          "points": [
+            "$72,000"
+          ]
+        },
+        "right": {
+          "title": "2027",
+          "points": [
+            "$75,000"
+          ]
+        }
+      }
+    },
+    {
+      "text": "HCE line: $170,000",
+      "visual_intent": "who is 'highly paid'",
+      "visual": {
+        "kind": "bars",
+        "title": "Highly compensated line, $",
+        "items": [
+          [
+            "2026",
+            160000
+          ],
+          [
+            "2027",
+            170000
+          ]
+        ],
+        "unit": "$",
+        "highlight": 1
+      }
+    },
+    {
+      "text": "Key employee: $245,000",
+      "visual_intent": "another line",
+      "visual": {
+        "kind": "number",
+        "value": "$245,000",
+        "label": "key employee line, 2027"
+      }
+    },
+    {
+      "text": "Paid over $375,000?",
+      "visual_intent": "loop",
+      "visual": {
+        "kind": "compare",
+        "left": {
+          "title": "Pay up to $375,000",
+          "points": [
+            "The plan sees it"
+          ]
+        },
+        "right": {
+          "title": "Pay above it",
+          "points": [
+            "Invisible to the plan"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.asppa-net.org/news/2026/11/breaking-irs-issues-2027-contribution-and-benefits-limits/",
+      "title": "ASPPA: IRS issues 2027 contribution and benefits limits",
+      "supports": "November 12, 2026 (IRS Notice 2026-66). The section 415(c) defined contribution annual additions limit increases to $75,000 for 2027 from $72,000 in 2026. The section 401(a)(17) annual compensation limit increases to $375,000, up from $360,000. The highly compensated employee threshold increases to $170,000 from $160,000. The key employee threshold is $245,000 for 2027, up from $235,000.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.plansponsor.com/irs-raises-401k-contribution-limit-to-25500-ira-limit-to-7500/",
+      "title": "PLANSPONSOR: IRS raises 401(k) contribution limit to $25,500, IRA limit remains $7,500",
+      "supports": "November 2026. The 401(k) deferral limit is $25,500 for 2027. The threshold for highly compensated employees increased to $170,000 from $160,000.",
+      "retrieved_on": "2027-01-02"
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "title": "IRS IR-2026-136: 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+      "supports": "November 12, 2026. The amount individuals can contribute to 401(k), 403(b), governmental 457 plans and the TSP increased to $25,500, up from $24,500 for 2026. Full list in Notice 2026-66.",
+      "retrieved_on": "2027-01-02"
+    }
+  ],
+  "seo": {
+    "primary_query": "401(k) compensation limit 2027"
+  },
+  "ai_disclosure": "REQUIRED",
+  "draft_id": "claude-batch67-biz-20270102-005",
+  "generated_by": "Claude Opus 5.5 original script on 2027-01-02 (batch 67, scheduled script-writer run, growth mode)",
+  "script_review": null,
+  "fact_check": null,
+  "publish_authorized": false,
+  "intelligence": {
+    "audience": "Small business owners, founders and operators who need practical finance and operations basics",
+    "rationale": "Section 0a Business format (VARIATION): why something normal works the opposite way (pay above a line is invisible to the plan), anchored on changed 2027 numbers. Never covered: earlier scripts covered the $25,500 deferral and the Roth catch-up line, not the compensation, annual-additions or HCE lines (checked all batch-*/jobs). Gap: owner-focused clips rarely mention the $375,000 pay cap.",
+    "hook": "Paid more than $375,000?",
+    "narration": "Kokoro voice af_sarah, speed 0.92, 130-138 words targeting about 55 s; one bounded speed retry if outside 50-60 s",
+    "captions": "On-screen scene captions are timed to the narration segments, and the safe zone is measured at render; word-level subtitles are not generated yet",
+    "cover_frame": "Scene 1 title card: 'Paid over $375,000?'",
+    "cta": "Follow DAAS Business for the yearly retirement plan numbers owners should check.",
+    "retention": "Question or contrast hook in the first sentence, one concrete number or worked example mid-video, a twist or practical takeaway before the CTA, and seven scene changes in about 55 s",
+    "monetization": "Advertiser-friendly business education; future fit for disclosed affiliate links to accounting or invoicing tools (none active)",
+    "rights": "Original script; facts cited to listed sources (each fetched and checked on 2027-01-02 (UTC)); diagrams generated in-house; Kokoro TTS (Apache-2.0 model); no third-party footage, music or brands used as visuals; AI disclosure REQUIRED",
+    "hypothesis": "A counter-intuitive 'your pay above $375,000 doesn't count' hook reaches high-earning owners better than a limit list.",
+    "factors": {
+      "audience_demand": 76,
+      "hook_strength": 72,
+      "retention_potential": 70,
+      "originality": 72,
+      "seo_discoverability": 80,
+      "monetization_potential": 70,
+      "production_efficiency": 72
+    },
+    "opportunity_score": 73.0,
+    "threshold": 85,
+    "meets_threshold": false,
+    "score_basis": "uncalibrated editorial prior (2027-01-02): growth findings had too few milestone samples for a calibrated score; recalibrate from analytics"
+  }
+}

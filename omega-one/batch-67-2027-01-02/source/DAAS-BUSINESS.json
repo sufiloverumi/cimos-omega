@@ -1,0 +1,515 @@
+{
+  "channel_key": "DAAS-BUSINESS",
+  "items": [
+    {
+      "n": 3,
+      "title": "Educational Assistance 2027: Is $5,400 Tax-Free?",
+      "title_candidates": [
+        "Educational Assistance 2027: Is $5,400 Tax-Free?",
+        "Educational Assistance 2027: $5,400 Tax-Free per Worker",
+        "Tax-Free Tuition Help 2027: $5,250 Cap Rises to $5,400",
+        "Employer Tuition Help 2027: Owners Can Get Nothing"
+      ],
+      "script": "Tax-free tuition help rises to $5,400 per worker in 2027, but owner-only firms get nothing. Kiplinger reports the new cap, up from $5,250, and IRS guidance confirms the limit now adjusts for inflation after 2026. The same cap also covers student loan payments, so classes and loans share one limit. In an IRS example, a $2,000 loan payment left only $3,250 for classes. Here's the twist for small firms: the plan can't favor owners, and owners with more than 5 percent can get at most 5 percent of the year's benefits. If the owners are the only employees, they get none. It must be a separate written plan, and unused amounts don't carry over. So check your written plan before the first 2027 tuition bill arrives. Follow DAAS Business for the tax-free benefits small firms can offer.",
+      "scenes": [
+        {
+          "text": "$5,250 → $5,400 tax-free",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026 cap",
+              "points": [
+                "$5,250"
+              ]
+            },
+            "right": {
+              "title": "2027 cap",
+              "points": [
+                "$5,400"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Now indexed to inflation",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Flat $5,250 cap",
+              "Indexed after 2026",
+              "$5,400 for 2027"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "Classes + loans: one cap",
+          "visual_intent": "the rule",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Tuition",
+              "Student loan payments",
+              "One shared limit"
+            ]
+          }
+        },
+        {
+          "text": "$2,000 loan → $3,250 left",
+          "visual_intent": "worked example",
+          "visual": {
+            "kind": "bars",
+            "title": "IRS example, $",
+            "items": [
+              [
+                "Loan payment",
+                2000
+              ],
+              [
+                "Left for classes",
+                3250
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Owners: at most 5%",
+          "visual_intent": "the twist",
+          "visual": {
+            "kind": "number",
+            "value": "5%",
+            "label": "most of the year's benefits for owners over 5%"
+          }
+        },
+        {
+          "text": "Owners only? Nothing",
+          "visual_intent": "the surprise",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Owners plus staff",
+              "points": [
+                "Limited share"
+              ]
+            },
+            "right": {
+              "title": "Owners only",
+              "points": [
+                "No tax-free help"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Written plan, no carryover",
+          "visual_intent": "the action",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Separate written plan",
+              "Unused amounts lapse",
+              "Check before 2027 bills"
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kiplinger.com/taxes/education-tax-changes-hitting-your-wallet",
+          "title": "Kiplinger: 3 education tax changes hitting your wallet in 2027",
+          "supports": "Published 2026-12-17, updated 2026-12-26. The tax-free employer educational assistance cap is rising from $5,250 to $5,400 per employee in 2027. Student loan repayment under these programs was made permanent by the 2025 tax law. The employer needs a separate written plan document.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs",
+          "title": "IRS FS-2026-10: Updates to frequently asked questions about educational assistance programs",
+          "supports": "April 2026. An educational assistance program is a separate written plan of an employer for the exclusive benefit of its employees. The exclusion is $5,250 (adjusted for increases in the cost of living for taxable years beginning after 2026). Principal or interest payments on qualified education loans and other educational assistance combined are limited to $5,250 per calendar year; example: a $2,000 loan payment leaves only $3,250 for other assistance. Amounts over the limit are not excluded under section 127. The program cannot discriminate in favor of officers, shareholders, self-employed or highly compensated employees. Not more than 5 percent of the amounts paid in the year may go to shareholders or owners who own more than 5 percent; if the owners are the only employees, they cannot receive educational assistance under section 127. Unused amounts cannot be carried forward.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://ogletree.com/insights-resources/blog-posts/irs-clarifies-tax-free-educational-assistance-cap-to-adjust-with-inflation-beginning-in-2027/",
+          "title": "Ogletree Deakins: IRS clarifies tax-free educational assistance cap to adjust with inflation beginning in 2027",
+          "supports": "April 28, 2026. The cap is a flat $5,250 for 2026 and is adjusted for inflation beginning in 2027, rounded to the nearest multiple of $50. The 2026 fact sheet removes the sunset date for student loan repayment benefits entirely.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "educational assistance 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#EmployeeBenefits",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "educational assistance 2027",
+        "tax-free tuition assistance",
+        "section 127 limit 2027",
+        "$5,400 educational assistance",
+        "student loan repayment benefit",
+        "employee benefits 2027",
+        "small business benefits"
+      ],
+      "description": "Educational assistance 2027: tax-free employer tuition help rises to $5,400 per worker, up from $5,250, and the cap now adjusts for inflation. Student loan payments share the same limit. Owners with more than 5% can get at most 5% of the year's benefits, and owner-only firms get none. Sources: Kiplinger; IRS FS-2026-10; Ogletree Deakins. Question for you: does your company help pay for classes or student loans?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number saves a small firm; changed element: the twist that owner-only firms get nothing. Seasonal: January benefits setup and spring tuition bills. Never covered (checked all batch-*/jobs). Gap: most clips repeat the old $5,250 figure and skip the owner limits.",
+      "hypothesis": "A new 2027 number plus an owner-specific surprise draws small-business owners from the Shorts feed."
+    },
+    {
+      "n": 4,
+      "title": "Excepted Benefit HRA 2027: $2,250 if Workers Skip Your Plan?",
+      "title_candidates": [
+        "Excepted Benefit HRA 2027: $2,250 if Workers Skip Your Plan?",
+        "Excepted Benefit HRA 2027: $2,250 for Dental and Vision",
+        "HRA Limit 2027: $2,250 Even if Workers Skip Your Plan",
+        "Excepted Benefit HRA: $2,200 Rises to $2,250 in 2027"
+      ],
+      "script": "Offer a group health plan, and in 2027 workers can get $2,250 for dental and vision without enrolling. It's called an excepted benefit HRA, and the limit rises from $2,200, under IRS Revenue Procedure 2026-24. Here's the twist: HUB International says the employer must offer a group plan, but workers don't have to join it. So an employee covered on a spouse's plan can still join. It can repay premiums for dental and vision coverage, COBRA, and short-term health plans. It can't repay individual health insurance or Medicare premiums. The employer funds it, and reimbursements are tax-free. It has been available for plan years since 2020. So a group health plan can open up to $2,250 a worker for dental and vision. Follow DAAS Business for the small-firm health benefits that change each year.",
+      "scenes": [
+        {
+          "text": "$2,250 for dental and vision",
+          "visual_intent": "hook stake",
+          "visual": {
+            "kind": "number",
+            "value": "$2,250",
+            "label": "per worker in 2027, excepted benefit HRA"
+          }
+        },
+        {
+          "text": "$2,200 → $2,250",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "bars",
+            "title": "Excepted benefit HRA limit, $",
+            "items": [
+              [
+                "2026",
+                2200
+              ],
+              [
+                "2027",
+                2250
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Offer a plan, no need to enroll",
+          "visual_intent": "the twist",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Employer",
+              "points": [
+                "Must offer a group plan"
+              ]
+            },
+            "right": {
+              "title": "Worker",
+              "points": [
+                "Doesn't have to enroll"
+              ]
+            }
+          }
+        },
+        {
+          "text": "On a spouse's plan? Still in",
+          "visual_intent": "example",
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              "Covered by spouse",
+              "Waives your plan",
+              "Still uses the HRA"
+            ],
+            "loop": false
+          }
+        },
+        {
+          "text": "What it can repay",
+          "visual_intent": "covered",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Dental and vision premiums",
+              "COBRA",
+              "Short-term plans"
+            ]
+          }
+        },
+        {
+          "text": "What it can't repay",
+          "visual_intent": "excluded",
+          "visual": {
+            "kind": "checklist",
+            "items": [
+              "Individual health insurance",
+              "Medicare premiums"
+            ]
+          }
+        },
+        {
+          "text": "Employer-funded, tax-free",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Group health plan",
+              "points": [
+                "Required"
+              ]
+            },
+            "right": {
+              "title": "Dental and vision",
+              "points": [
+                "Up to $2,250"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+          "title": "IRS Rev. Proc. 2026-24: 2027 inflation-adjusted amounts for HSAs and excepted benefit HRAs",
+          "supports": "2027 amounts: the maximum amount newly made available for an excepted benefit HRA is $2,250.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.worldinsurance.com/eb/alerts/2027-hsa-hdhp-dpcsa-hra-limits",
+          "title": "World Insurance: 2027 HSA, HDHP, DPCSA and excepted benefit HRA limits",
+          "supports": "June 4, 2026, citing IRS Rev. Proc. 2026-24. Excepted benefit HRA maximum employer contribution: $2,200 for 2026, $2,250 for 2027, regardless of the medical plan tier. It is an employer-funded account. Eligible: dental (including orthodontia) and vision, hospital indemnity, critical illness, accident-only, short-term limited-duration insurance and COBRA premiums. Employees do not have to give up their other employer coverage to participate.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.hubinternational.com/en-us/hub-resources/employee-benefits-compliance-bulletins/2026/03/excepted-benefit-hras-rules-limits-and-benefits/",
+          "title": "HUB International: Excepted benefit HRAs (EBHRAs): rules, limits and benefits",
+          "supports": "March 27, 2026. An employer-funded HRA; $2,200 per employee for plan years beginning in 2026. The employer must offer a traditional group health plan; the EBHRA is available to employees eligible for that plan, and an employee does not have to enroll (for example, one covered under a spouse's plan may still participate). Reimbursements are made on a tax-free basis. It can reimburse premiums for excepted benefits such as limited-scope dental and vision, COBRA premiums and short-term limited-duration insurance; it cannot reimburse individual health insurance premiums, group health plan premiums other than COBRA, or Medicare Part B or D premiums. Established under the 2019 tri-agency final rules, available for plan years beginning on or after January 1, 2020.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.healthcare.gov/small-businesses/learn-more/hra-guide/",
+          "title": "HealthCare.gov: Deciding between group coverage and an HRA?",
+          "supports": "If you offer group coverage, you may be able to reimburse employees for certain health benefits up to $2,200 for plan years beginning in 2026 (adjusted annually for inflation): vision or dental coverage, coinsurance and copayments for individual coverage, short-term health insurance. Not individual coverage premiums, traditional group health plan premiums other than COBRA, or Medicare premiums.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "excepted benefit HRA 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#EmployeeBenefits",
+        "#SmallBusiness",
+        "#Shorts"
+      ],
+      "tags": [
+        "excepted benefit HRA 2027",
+        "EBHRA limit 2027",
+        "$2,250 HRA",
+        "Rev. Proc. 2026-24",
+        "dental and vision benefits",
+        "small business health benefits",
+        "HRA for employers"
+      ],
+      "description": "Excepted benefit HRA 2027: employers that offer a group health plan can give each worker up to $2,250 (up from $2,200) for dental, vision, COBRA and short-term plan premiums, tax-free, even if the worker does not enroll in the group plan. It cannot repay individual health insurance or Medicare premiums. Sources: IRS Rev. Proc. 2026-24; World Insurance; HUB International; HealthCare.gov. Question for you: does your company help with dental or vision costs?",
+      "factors": [
+        78,
+        72,
+        70,
+        74,
+        80,
+        70,
+        74
+      ],
+      "rationale": "Section 0a Business format (VARIATION): what a changed 2027 number means for a small firm; changed element: a 'works the opposite way' twist (offer the plan, but workers need not enroll). Seasonal: 2027 plan years start in January. Never covered (checked all batch-*/jobs; QSEHRA and FSA are separate scripts). Gap: HRA clips focus on ICHRA and QSEHRA and rarely give the $2,250 EBHRA figure.",
+      "hypothesis": "A 'most owners don't know this benefit exists' angle on a small, concrete number earns more Shorts-feed reach than another limit update."
+    },
+    {
+      "n": 5,
+      "title": "401(k) Pay Cap 2027: Only $375,000 of Salary Counts",
+      "title_candidates": [
+        "401(k) Pay Cap 2027: Only $375,000 of Salary Counts",
+        "Highly Compensated Employee 2027: $170,000 Line",
+        "401(k) 2027: $75,000 Total Cap, $375,000 Pay Limit"
+      ],
+      "script": "Paid more than $375,000? In 2027, a retirement plan ignores the rest of your salary. ASPPA reports that compensation limit from IRS Notice 2026-66, up from $360,000 last year. Pay above the line never enters the plan's contribution math. Total additions to one worker's account are capped at $75,000. And the pay line for a highly compensated employee rises to $170,000, which PLANSPONSOR also reports. These are limits the plan itself must apply, so a mistake shows up in the plan, not on your pay stub. If you run a small firm's 401(k), send these new numbers to your plan administrator before the first January payroll. So if you're paid more than $375,000, part of your pay is invisible to the plan. Follow DAAS Business for the yearly retirement plan numbers owners should check.",
+      "scenes": [
+        {
+          "text": "Paid over $375,000?",
+          "visual_intent": "hook question",
+          "visual": {
+            "kind": "number",
+            "value": "$375,000",
+            "label": "most pay a plan can count in 2027"
+          }
+        },
+        {
+          "text": "$360,000 → $375,000",
+          "visual_intent": "the change",
+          "visual": {
+            "kind": "bars",
+            "title": "Compensation limit, $",
+            "items": [
+              [
+                "2026",
+                360000
+              ],
+              [
+                "2027",
+                375000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Pay above the line: ignored",
+          "visual_intent": "the twist",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Pay up to $375,000",
+              "points": [
+                "Counts"
+              ]
+            },
+            "right": {
+              "title": "Pay above it",
+              "points": [
+                "Left out"
+              ]
+            }
+          }
+        },
+        {
+          "text": "Total additions: $75,000",
+          "visual_intent": "account cap",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "2026",
+              "points": [
+                "$72,000"
+              ]
+            },
+            "right": {
+              "title": "2027",
+              "points": [
+                "$75,000"
+              ]
+            }
+          }
+        },
+        {
+          "text": "HCE line: $170,000",
+          "visual_intent": "who is 'highly paid'",
+          "visual": {
+            "kind": "bars",
+            "title": "Highly compensated line, $",
+            "items": [
+              [
+                "2026",
+                160000
+              ],
+              [
+                "2027",
+                170000
+              ]
+            ],
+            "unit": "$",
+            "highlight": 1
+          }
+        },
+        {
+          "text": "Key employee: $245,000",
+          "visual_intent": "another line",
+          "visual": {
+            "kind": "number",
+            "value": "$245,000",
+            "label": "key employee line, 2027"
+          }
+        },
+        {
+          "text": "Paid over $375,000?",
+          "visual_intent": "loop",
+          "visual": {
+            "kind": "compare",
+            "left": {
+              "title": "Pay up to $375,000",
+              "points": [
+                "The plan sees it"
+              ]
+            },
+            "right": {
+              "title": "Pay above it",
+              "points": [
+                "Invisible to the plan"
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.asppa-net.org/news/2026/11/breaking-irs-issues-2027-contribution-and-benefits-limits/",
+          "title": "ASPPA: IRS issues 2027 contribution and benefits limits",
+          "supports": "November 12, 2026 (IRS Notice 2026-66). The section 415(c) defined contribution annual additions limit increases to $75,000 for 2027 from $72,000 in 2026. The section 401(a)(17) annual compensation limit increases to $375,000, up from $360,000. The highly compensated employee threshold increases to $170,000 from $160,000. The key employee threshold is $245,000 for 2027, up from $235,000.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.plansponsor.com/irs-raises-401k-contribution-limit-to-25500-ira-limit-to-7500/",
+          "title": "PLANSPONSOR: IRS raises 401(k) contribution limit to $25,500, IRA limit remains $7,500",
+          "supports": "November 2026. The 401(k) deferral limit is $25,500 for 2027. The threshold for highly compensated employees increased to $170,000 from $160,000.",
+          "retrieved_on": "2027-01-02"
+        },
+        {
+          "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+          "title": "IRS IR-2026-136: 401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500",
+          "supports": "November 12, 2026. The amount individuals can contribute to 401(k), 403(b), governmental 457 plans and the TSP increased to $25,500, up from $24,500 for 2026. Full list in Notice 2026-66.",
+          "retrieved_on": "2027-01-02"
+        }
+      ],
+      "primary_query": "401(k) compensation limit 2027",
+      "hashtags": [
+        "#DAASBusiness",
+        "#SmallBusiness",
+        "#Retirement",
+        "#Shorts"
+      ],
+      "tags": [
+        "401(k) compensation limit 2027",
+        "401(a)(17) limit 2027",
+        "415(c) limit 2027",
+        "highly compensated employee 2027",
+        "$375,000 compensation limit",
+        "Notice 2026-66",
+        "small business 401(k)"
+      ],
+      "description": "401(k) compensation limit 2027: a plan can count only $375,000 of pay (up from $360,000), total additions are capped at $75,000 (from $72,000), and the highly compensated employee line rises to $170,000. The key employee line is $245,000 and the deferral limit $25,500. Sources: ASPPA (IRS Notice 2026-66); PLANSPONSOR; IRS IR-2026-136. Question for you: has your plan administrator sent the 2027 numbers yet?",
+      "factors": [
+        76,
+        72,
+        70,
+        72,
+        80,
+        70,
+        72
+      ],
+      "rationale": "Section 0a Business format (VARIATION): why something normal works the opposite way (pay above a line is invisible to the plan), anchored on changed 2027 numbers. Never covered: earlier scripts covered the $25,500 deferral and the Roth catch-up line, not the compensation, annual-additions or HCE lines (checked all batch-*/jobs). Gap: owner-focused clips rarely mention the $375,000 pay cap.",
+      "hypothesis": "A counter-intuitive 'your pay above $375,000 doesn't count' hook reaches high-earning owners better than a limit list."
+    }
+  ]
+}
